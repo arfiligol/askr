@@ -38,11 +38,20 @@ askr:
 
 若要建立有編號的定義、定理、命題、引理、推論、備註、範例與證明，請使用 Quarto 原生識別字（`def-`、`thm-`、`prp-`、`lem-`、`cor-`、`rem-`、`exm-`）及 `.proof`。
 
-::: {#def-angular-frequency}
+::::: {#def-angular-frequency}
 ## 角頻率
 
-頻率為 $f$ 時，角頻率為 $\omega = 2\pi f$。
-:::
+:::: {.askr-link-summary}
+角頻率表示相位每秒改變多少弧度。
+
+$$
+\omega = 2\pi f
+$$
+
+- $\omega$ 的單位是 rad/s。
+- $f$ 的單位是 Hz。
+::::
+:::::
 
 ::: {.proof}
 一個週期是 $2\pi$ 弧度，因此將每秒週期數乘以 $2\pi$，即可得到每秒弧度數。

@@ -9,6 +9,12 @@ gets a quiet highlight. Hover shifts from the link color to the tertiary color.
 A [highlighted link](headings.qmd) sits in a sentence. **Strong** and *emphasis*
 stay in the body face. A marked word is [kept visible]{.mark}.
 
+## Link previews {#link-previews}
+
+Hover, focus or tap [angular frequency](mathematics.qmd#def-angular-frequency){.askr-preview} to see its formula and summary. Open the full page from the card, or dismiss it with Escape or by tapping outside.
+
+Use `[link text](mathematics.qmd){.askr-preview}` to opt in. Mark a short summary on the target page with `::: {.askr-link-summary}`. The card can show text, lists and math. A same-site link to a page without a summary, such as [the headings example](headings.qmd){.askr-preview}, opens as usual.
+
 ## Lists
 
 Markers use the tertiary color.

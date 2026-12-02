@@ -91,6 +91,8 @@ website:
           href: components/callouts.qmd
         - text: "Cards"
           href: components/cards.qmd
+        - text: "Labels"
+          href: components/labels.qmd
         - text: "Code"
           href: components/code.qmd
         - text: "Tables"
@@ -364,6 +366,7 @@ website:
 askr:
   languages:
     current: en
+    pairing: same-path
     items:
       - code: en
         label: English
