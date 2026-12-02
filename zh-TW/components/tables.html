@@ -82,9 +82,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-c7e68cbf4fd09285039b7e9a23f813c3.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-dc346bd7425d9dd406837a198dbfcf45.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-77efc18d66acfcd38dcebeeaecd23725.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-dc346bd7425d9dd406837a198dbfcf45.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-f2534a2a93678ad7fd90912a428b55a9.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-c094f9c5f2460500574eb75102d8af61.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-f2534a2a93678ad7fd90912a428b55a9.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script src="../site_libs/quarto-contrib/askr-image-viewer-1/image-viewer.js"></script>
 <link href="../site_libs/quarto-contrib/askr-image-viewer-1/image-viewer.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/askr-reading-0.9.0/reading.js"></script>
@@ -903,6 +903,198 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   else menus();
 })();
 </script>
+<style>
+.askr-preview-card {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  inline-size: min(24rem, calc(100vw - 2rem));
+  max-block-size: min(22rem, calc(100dvh - 2rem));
+  overflow: auto;
+  padding: 1rem 1.15rem;
+  border: 1px solid var(--qdk-border);
+  border-radius: .55rem;
+  background: var(--qdk-canvas);
+  color: var(--qdk-text);
+  font: normal 1rem/1.55 var(--qdk-body-font);
+  box-shadow: 0 10px 30px rgb(0 0 0 / .2);
+}
+.askr-preview-card-title { margin: 0 0 .55rem; color: var(--qdk-heading); font-weight: 650; }
+.askr-preview-card :is(p, ul, ol) { margin: 0 0 .65rem; }
+.askr-preview-card math[display="block"] { margin-block: .65rem; }
+.askr-preview-card a { font-weight: 600; }
+</style>
+<script>
+(() => {
+  const html = new Set(['a', 'b', 'br', 'code', 'em', 'i', 'li', 'ol', 'p', 'span', 'strong', 'sub', 'sup', 'ul']);
+  const math = new Set('math semantics mrow mi mn mo mtext mspace mfrac msqrt mroot msup msub msubsup mover munder munderover mtable mtr mtd mstyle mphantom mpadded'.split(' '));
+  const mathAttributes = ['display', 'mathvariant', 'displaystyle', 'stretchy', 'fence', 'accent', 'accentunder', 'width', 'height', 'depth', 'columnalign', 'linethickness'];
+  const mathNamespace = 'http://www.w3.org/1998/Math/MathML';
+  const chinese = document.documentElement.lang.toLowerCase().startsWith('zh');
+  const cache = new Map();
+  let active;
+  let pending;
+  let closeTimer;
+  let restoringFocus = false;
+
+  function destination(link) {
+    if (!link || !HTMLElement.prototype.showPopover) return null;
+    const url = new URL(link.href);
+    if (!['http:', 'https:'].includes(url.protocol) || url.origin !== location.origin ||
+        url.pathname === location.pathname || link.hasAttribute('download') ||
+        (link.target && link.target !== '_self')) return null;
+    return url;
+  }
+
+  function copySummary(node, base) {
+    if (node.nodeType === Node.TEXT_NODE) return document.createTextNode(node.textContent);
+    if (node.nodeType !== Node.ELEMENT_NODE) return null;
+    const tag = node.localName;
+    let copy;
+    if (node.namespaceURI === mathNamespace && math.has(tag)) {
+      copy = document.createElementNS(mathNamespace, tag);
+      for (const name of mathAttributes) {
+        if (node.hasAttribute(name)) copy.setAttribute(name, node.getAttribute(name));
+      }
+    } else if (node.namespaceURI === 'http://www.w3.org/1999/xhtml' && html.has(tag)) {
+      copy = document.createElement(tag);
+      if (tag === 'a') {
+        const url = new URL(node.getAttribute('href') || base, base);
+        if (['http:', 'https:'].includes(url.protocol) && url.origin === location.origin) copy.href = url.href;
+      }
+    } else return null;
+    for (const child of node.childNodes) {
+      const safe = copySummary(child, base);
+      if (safe) copy.append(safe);
+    }
+    return copy;
+  }
+
+  function loadSummary(url) {
+    const resource = new URL(url);
+    resource.hash = '';
+    const key = resource.href;
+    if (!cache.has(key)) {
+      cache.set(key, fetch(key, {redirect: 'error'}).then(async response => {
+        if (!response.ok || !response.headers.get('content-type')?.startsWith('text/html')) return null;
+        const template = document.createElement('template');
+        template.innerHTML = await response.text();
+        const source = template.content.querySelector('#quarto-document-content .askr-link-summary');
+        if (!source) return null;
+        const summary = document.createDocumentFragment();
+        for (const child of source.childNodes) {
+          const safe = copySummary(child, key);
+          if (safe) summary.append(safe);
+        }
+        return summary.textContent.trim() ? summary : null;
+      }).catch(() => null));
+    }
+    return cache.get(key);
+  }
+
+  function dismiss(restore = false) {
+    clearTimeout(closeTimer);
+    pending = null;
+    if (!active) return;
+    const {link, card} = active;
+    active = null;
+    card.hidePopover();
+    card.remove();
+    link.removeAttribute('aria-expanded');
+    if (restore) {
+      restoringFocus = true;
+      link.focus({preventScroll: true});
+      restoringFocus = false;
+    }
+  }
+
+  function position() {
+    if (!active) return;
+    const {link, card} = active;
+    const rect = link.getBoundingClientRect();
+    const x = Math.max(16, Math.min(rect.left, innerWidth - card.offsetWidth - 16));
+    const y = Math.max(16, Math.min(rect.bottom + 6, innerHeight - card.offsetHeight - 16));
+    card.style.left = x + 'px';
+    card.style.top = (y < rect.bottom && rect.top >= card.offsetHeight + 22 ? rect.top - card.offsetHeight - 6 : y) + 'px';
+  }
+
+  async function show(link, url, mode) {
+    clearTimeout(closeTimer);
+    if (active?.link === link) return true;
+    dismiss();
+    const request = {link};
+    pending = request;
+    const summary = await loadSummary(url);
+    if (pending !== request) return null;
+    pending = null;
+    if (!summary) return false;
+
+    const card = document.createElement('span');
+    card.className = 'askr-preview-card';
+    card.popover = 'manual';
+    card.setAttribute('role', 'region');
+    card.setAttribute('aria-label', chinese ? '連結摘要' : 'Link preview');
+    const title = document.createElement('p');
+    title.className = 'askr-preview-card-title';
+    title.textContent = link.textContent.trim();
+    const more = document.createElement('a');
+    more.href = url.href;
+    more.textContent = chinese ? '開啟完整頁面 →' : 'Open full page →';
+    card.append(title, summary.cloneNode(true), more);
+    link.after(card);
+    link.setAttribute('aria-expanded', 'true');
+    active = {link, card, mode};
+    card.showPopover();
+    position();
+    return true;
+  }
+
+  const trigger = target => target.closest('a.askr-preview');
+  const inside = target => active && (active.link.contains(target) || active.card.contains(target));
+
+  document.addEventListener('pointerover', event => {
+    if (event.pointerType === 'touch') return;
+    if (inside(event.target)) clearTimeout(closeTimer);
+    const link = trigger(event.target);
+    const url = destination(link);
+    if (url && !link.contains(event.relatedTarget)) show(link, url, 'hover');
+  });
+  document.addEventListener('pointerout', event => {
+    if (event.pointerType === 'touch' || inside(event.relatedTarget)) return;
+    if (pending?.link.contains(event.target) && !pending.link.contains(event.relatedTarget) &&
+        document.activeElement !== pending.link) pending = null;
+    if (active?.mode === 'hover' && inside(event.target)) {
+      closeTimer = setTimeout(() => {
+        if (!inside(document.activeElement)) dismiss();
+      }, 180);
+    }
+  });
+  document.addEventListener('focusin', event => {
+    if (restoringFocus || inside(event.target)) return;
+    const link = trigger(event.target);
+    const url = destination(link);
+    if (url) show(link, url, 'focus');
+    else if (active || pending) dismiss();
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && (active || pending)) {
+      event.preventDefault();
+      dismiss(active?.card.contains(document.activeElement));
+    }
+  });
+  document.addEventListener('click', async event => {
+    const link = trigger(event.target);
+    const url = destination(link);
+    if (!inside(event.target) && !url) dismiss();
+    if (!url || event.pointerType !== 'touch' || event.defaultPrevented || event.button ||
+        event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+    event.preventDefault();
+    if (await show(link, url, 'touch') === false) location.assign(url.href);
+  });
+  window.addEventListener('resize', position);
+  window.addEventListener('scroll', position, {passive: true});
+})();
+</script>
 
 
 </head>
@@ -1166,6 +1358,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <div class="sidebar-item-container"> 
   <a href="../components/cards.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">卡片</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../components/labels.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">標籤</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -1617,12 +1815,63 @@ document.addEventListener('DOMContentLoaded', function () {
 </script>
 <script>
 (() => {
+  function pairedDestination(link) {
+    const current = new URL(window.location.href);
+    const home = new URL(link.href, current);
+    const currentRoot = document.documentElement.dataset.askrLanguageRoot;
+    const targetRoot = link.dataset.askrLanguageRoot;
+    if (!currentRoot || !targetRoot || !currentRoot.endsWith('/') || !targetRoot.endsWith('/') ||
+        !current.pathname.startsWith(currentRoot)) return home;
+    const relativePath = current.pathname.slice(currentRoot.length);
+    const candidate = new URL(relativePath, home);
+    candidate.search = current.search;
+    candidate.hash = current.hash;
+    return candidate;
+  }
+
+  document.addEventListener('click', async (event) => {
+    const link = event.target.closest('a[data-askr-language-pair="same-path"]:not([aria-current="true"])');
+    if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const destination = pairedDestination(link);
+    if (destination.href === link.href) return;
+    if (destination.origin !== window.location.origin) {
+      window.location.assign(link.href);
+      return;
+    }
+    event.preventDefault();
+    try {
+      const requestedPage = new URL(destination.href);
+      requestedPage.hash = '';
+      const response = await fetch(requestedPage.href, {
+        method: 'HEAD',
+        credentials: 'same-origin',
+        redirect: 'error'
+      });
+      const responsePage = new URL(response.url);
+      responsePage.hash = '';
+      if (response.ok && responsePage.href === requestedPage.href) {
+        window.location.assign(destination.href);
+        return;
+      }
+    } catch (_) {
+      // A missing or unavailable counterpart uses the configured language homepage.
+    }
+    window.location.assign(link.href);
+  });
+
   function mount() {
     const template = document.getElementById('askr-language-config');
     if (!template || template.dataset.mounted === 'true') return;
     const tools = document.querySelector('#quarto-header .quarto-navbar-tools');
     if (!tools) return;
-    tools.append(template.content.cloneNode(true));
+    const content = template.content.cloneNode(true);
+    const currentLink = content.querySelector('.askr-language-menu a[aria-current="true"]');
+    const currentRoot = currentLink && new URL(currentLink.href, window.location.href).pathname;
+    if (currentRoot) document.documentElement.dataset.askrLanguageRoot = currentRoot;
+    content.querySelectorAll('a[data-askr-language-pair="same-path"]').forEach((link) => {
+      link.dataset.askrLanguageRoot = new URL(link.href, window.location.href).pathname;
+    });
+    tools.append(content);
     template.dataset.mounted = 'true';
     document.getElementById('quarto-header').classList.add('askr-has-language');
   }
@@ -2080,17 +2329,21 @@ document.addEventListener('DOMContentLoaded', function () {
     </div>
   </div>
 </footer>
-<template id="askr-footer-credit"><span class="askr-footer-credit">Powered by <a href="https://arfiligol.github.io/askr/">Askr</a><span aria-hidden="true">·</span><a href="https://github.com/arfiligol/askr/releases/tag/v0.14.0" aria-label="Askr version 0.14.0">0.14.0</a></span></template>
+<template id="askr-footer-credit"><span class="askr-footer-credit">Powered by <a href="https://arfiligol.github.io/askr/">Askr</a><span aria-hidden="true">·</span><a href="https://github.com/arfiligol/askr/releases/tag/v0.15.0" aria-label="Askr version 0.15.0">0.15.0</a></span></template>
 <template id="askr-viewer-config" data-loop="true"></template>
-<template id="askr-language-config"><div class="askr-language-selector dropdown"><button class="askr-language-toggle dropdown-toggle" type="button" id="askr-language-toggle" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Language: 繁體中文" title="Language: 繁體中文"><svg aria-hidden="true" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg></button><ul class="dropdown-menu dropdown-menu-end askr-language-menu" aria-labelledby="askr-language-toggle" aria-label="Available languages"><li><a class="dropdown-item" href="/askr/" lang="en" hreflang="en"><span class="askr-language-label">English</span><span class="askr-language-marker"></span></a></li><li><a class="dropdown-item active" aria-current="true" href="/askr/zh-TW/" lang="zh-TW" hreflang="zh-TW"><span class="askr-language-label">繁體中文</span><span class="askr-language-marker"><span class="askr-language-check" aria-hidden="true">✓</span><span class="visually-hidden">Current</span></span></a></li></ul></div></template>
+<template id="askr-language-config"><div class="askr-language-selector dropdown"><button class="askr-language-toggle dropdown-toggle" type="button" id="askr-language-toggle" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Language: 繁體中文" title="Language: 繁體中文"><svg aria-hidden="true" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg></button><ul class="dropdown-menu dropdown-menu-end askr-language-menu" aria-labelledby="askr-language-toggle" aria-label="Available languages"><li><a class="dropdown-item" data-askr-language-pair="same-path" href="/askr/" lang="en" hreflang="en"><span class="askr-language-label">English</span><span class="askr-language-marker"></span></a></li><li><a class="dropdown-item active" aria-current="true" data-askr-language-pair="same-path" href="/askr/zh-TW/" lang="zh-TW" hreflang="zh-TW"><span class="askr-language-label">繁體中文</span><span class="askr-language-marker"><span class="askr-language-check" aria-hidden="true">✓</span><span class="visually-hidden">Current</span></span></a></li></ul></div></template>
 <script type="application/json" id="askr-versions-local">{
   "mode": "inline",
   "longTitle": "Interferometric Purcell Filter",
   "versions": [
     {
-      "label": "0.14.0",
+      "label": "0.15.0",
       "root": "./",
       "latest": true
+    },
+    {
+      "label": "0.14.0",
+      "root": "../v0.14.0/zh-TW/"
     }
   ]
 }

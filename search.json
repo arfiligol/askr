@@ -33,109 +33,109 @@
     "href": "CHANGELOG.html",
     "title": "Changelog",
     "section": "",
-    "text": "User-visible package changes are recorded here. PR and GitHub Release summaries derive from these entries; an Unreleased entry is not a published release.\n\n\n\n\n\nEnable the Traditional Chinese version menu in the current Gallery build from the shared root manifest; this docs-site correction leaves the v0.14.0 extension tag and older Chinese archives unchanged.\n\n\n\n\n\nClarify that the version guide’s history covers the full English site while the generated Traditional Chinese menu starts at v0.14.0.\n\n\n\n\n\n\n\n\nKeep the accepted Page List density while serializing mobile Areas and Pages disclosures so the last user action wins; Escape and backdrop closure restore focus.\nInitialize language and Logout controls after DOM readiness, and seed the version selector from the local versions manifest while preserving runtime external configuration as the authority.\nGate the initial main-content reveal on document readiness, fonts, native header offsets, responsive Areas, version links, and two stable frames. Show a localized status after 180ms and fail open after 1800ms. Keep content visible without JavaScript; Quarto retains geometry ownership. Navigation stays browser-native full-page navigation.\n\n\n\n\n\nAdd .askr-grid for paired content: equal columns at viewport widths of at least 768px, one column below, and a 1rem gap. (#30)\nAdd the opt-in .askr-figure-fit wrapper, which fits tall images within 70svh while preserving aspect ratio and the native caption. (#29)\n\n\n\n\n\nAdd keyboard support to the callout control.\nRender nested Mermaid edge labels with a readable background. (#28)\nPreserve configured language codes for the language selector’s lang and hreflang attributes. (#31)\nReport Copy failures by cause: HTTP/API failure, permission denied, or source unavailable. When copying is denied, show the manual source; retain code-only compatibility copying.\n\n\n\n\n\nConsolidate the nine historical version sources under archives/, retaining public /v*/ URLs and snapshot bytes; rewrite the README for readers.\nDocument the new components and behavior in English and Traditional Chinese.\n\n\n\n\n\n\n\n\nHighlight the current Page List link with a theme-aware row tint and semibold label.\nPreserve the actual published 0.13.2 documentation site under /v0.13.2/.\n\n\n\n\n\n\n\n\nAdd bilingual License pages and document native footer links for project licenses and third-party notices.\n\n\n\n\n\nStyle Quarto filename code blocks with one shared frame, wrapping filenames, local source scrolling, and the existing Copy control.\nDocument Safari’s clipboard limits on HTTP previews. Copy behavior is unchanged.\n\n\n\n\n\n\n\n\nRemove the extra top space added by shared Copy controls in native code blocks, including displayed Mermaid source, while retaining the text button and copy feedback.\n\n\n\n\n\n\n\n\nAdd askr-chart-view for trusted local interactive HTML, inline or through a button opening a floating window. Charts keep their own controls and colors; the Askr frame follows the site theme. Inline and floating states are independent. The floating toolbar provides Open source and Close.\nGive static images and interactive charts separate bilingual Component pages, retaining the existing Figures image-viewer fragments as links. Group the two pages under a native top-level Viewers sidebar section with current-page expansion.\nInclude an offline Plotly sine-curve demonstration with an explicit MIT license. Plotly is a Gallery asset, not an extension dependency.\n\n\n\n\n\nPreserve the actual published 0.12.1 documentation as an unmaintained archive and retain older release snapshots in the version selector.\nRemove the current standalone CJK specimen pages; the bilingual documentation now demonstrates typography through real pages. Historical snapshots remain intact.\nUse a shared text Copy control for displayed-math source, Mermaid source and native code blocks. A successful copy shows Copied! on the button with a green outline for about two seconds, then restores Copy; native code retains Quarto’s code-copy setting without its icon-and-tooltip control.\n\n\n\n\n\nChart exports are trusted same-origin HTML, served over HTTP(S). Companion resources require native project.resources or a self-contained export. Askr does not recolor the chart, synchronize frame state or add chart zoom controls.\nTouch gestures for the Chart viewer have not been exercised.\n\n\n\n\n\n\n\n\nKeep the mobile Pages button aligned with the navbar when a native site announcement appears above it, including wrapped text and dismissal.\nGive Header controls consistent 150ms ease-in-out color, background, border and shadow transitions, disabled when reduced motion is requested. The Search icon inherits the control color so its visible glyph follows the transition.\n\n\n\n\n\nSupport Quarto’s native site-wide announcement bar with wrapping content, theme-aware colors and an accessible close control.\nAdd English and Traditional Chinese announcement guides and a bilingual Gallery demonstration using the native website.announcement settings.\n\n\n\n\n\n\n\n\nAdd the CSS-only native Card component using .askr-card, .askr-card-body, and .askr-card-title on nested Quarto fenced divs. The heading link is primary navigation; the shell has no click handler, and body links retain their native destinations.\n\n\n\n\n\n\n\n\nNative Mermaid blocks can opt into the floating viewer, with zoom, pan, Fit, on-demand source disclosure and Copy from the authored block.\n\n\n\n\n\nThe current docs selector lists the actual published 0.10.0 and 0.9.0 sites and the frozen 0.3.0 site. A full render generates archive-specific manifests for the modern 0.10 and 0.9 selectors and the legacy 0.3 selector.\nThe generated 0.3.0 manifest marks 0.3.0 as current and links to version homepages; the published 0.3.0 HTML and authored snapshot stay unchanged.\n\n\n\n\n\nDocumented the archived versions as historical, unmaintained sites and the next-release step for preserving the then-current published site.\n\n\n\n\n\n\n\n\nOptional site-level askr.languages adds a current-tab Header language selector, independent of Areas, with validated destinations and an explicit current-language marker. The selector is absent unless configured; existing navbar language links and all other defaults remain unchanged.\nThe Gallery source now builds separate English and Traditional Chinese websites with their own navigation and search. Both use the optional selector to link their homepages, and both render the same three executable examples.\n\n\n\n\n\n\n\n\nSite option askr.reading-width: normal|wide selects a consistent 630px or 780px body base across docked, floating and absent sidebars.\nAccessible table scroll regions, .askr-symbol-table, .askr-table-compact and .askr-table-numeric, including wrapping-div use with captionless tables.\nOrdered askr.page-facts entries with key and label, reading flat scalar page values beneath the title description while preserving native metadata.\n.askr-wide-figure preserves intrinsic diagram size inside an accessible scroll region, and Mermaid follows Askr’s light/dark palette.\nCalm treatments for native theorem-like blocks and proofs.\n\n\n\n\n\nDisplay math Copy is compact and supports labelled equations and tight lists. Source stays in data attributes; manual-copy text is created only after a clipboard failure. Site askr.math-copy, flat page askr-math-copy and per-equation .no-math-copy control availability.\nPublic border tokens use dedicated Askr Sass sources; text-grade muted colors, callout titles, dark important/caution hues and link hover improve contrast. Table headers use a 1px decorative rule and a 1.35 line height.\nDocumented consumer options respect-user-color-scheme: true and smooth-scroll: false. Reader-toggle controls share Askr’s control size, border, radius, colors and hover treatment; spacing beside search accounts for the reader toggle. Other P1 navigation, headings, native-element, CJK, print, root-font, localization and cleanup work is deferred.\nKept the installation format, normal-width default, enabled math Copy, footer credit and Quarto &gt;=1.9.38 &lt;1.11. Palette defaults changed as described above. Sass border overrides now use $qdk-border, and muted text uses $qdk-muted-text; public CSS property names remain available. Invalid reading-width values or malformed page-facts configuration raise render errors.\n\n\n\n\n\n\n\n\nAskr’s image viewer now has a shared inline/modal pan-and-zoom engine for SVG, PNG and JPEG, with zoom controls, Fit, fullscreen and gallery navigation.\nExisting image buttons remain supported; mode=\"inline\" embeds interactive controls and preserves the camera when expanded and returned to the article.\nGLightbox runtime is replaced. Its effect, desc-position and css-class options are not supported and explicit use is reported during rendering.\n\n\n\n\n\nQuarto 1.10.18 remains the release-render environment. lightbox eligibility, exclusions, groups and the existing button syntax remain supported.\nNative touchscreen pinch and JavaScript-disabled browser operation were not exercised. Captions/descriptions are displayed as text. SVG is loaded as an image, not parsed as layout geometry; zoom does not increase raster resolution.\n\n\n\n\n\n\n\n\nNative Header tools and Footer links receive coordinated icon controls, light/dark colors and responsive spacing. Authors retain Quarto configuration.\nDefault opt-out Powered by Askr credit uses the installed extension version, separate from document versions; existing Footer content is preserved.\nHeader and footer links Usage guidance, including accessible native icon links and the credit opt-out. Gallery shows a single Powered by Askr credit line, without additional descriptive right-side text.\n\n\n\n\n\n\n\n\nHeader Areas use the existing navigation disclosure when the title, Areas and controls no longer fit. Long titles retain their accessible name while truncating when necessary; resizing does not leave an open overlay behind.\nThe Gallery no longer loads Zenscroll alongside Notebook RequireJS output, avoiding Mismatched anonymous define() module. Native CSS retains smooth scrolling and respects reduced-motion preferences. RequireJS is not removed.\n\n\n\n\n\nNo new navigation configuration is required. Mobile Pages behavior remains separate from the adaptive Areas menu.\nA consumer that explicitly enables Quarto smooth-scroll: true still asks Quarto to load Zenscroll; use false to avoid that upstream loader conflict.\n\n\n\n\n\n\n\n\nOptional Header Logout entry through askr.logout.href and label, with protected-documentation Usage guidance. Askr navigates to the configured destination; the identity provider owns sessions and logout scope.\nQuarto native image Lightbox by default, with askr-image-view buttons for existing figures or button-only image entries, plus Image viewer Usage.\nViewer styling and focus restoration without a second viewer library.\n\n\n\n\n\nPublic Gallery does not enable Logout. No deployment configuration or real identity-provider logout is performed by Askr.\nLightbox uses the original image; enlargement does not create resolution.\nThe published Figures page had the RequireJS/Zenscroll conflict addressed in the 0.6.1 entry above."
-  },
-  {
-    "objectID": "CHANGELOG.html#unreleased",
-    "href": "CHANGELOG.html#unreleased",
-    "title": "Changelog",
-    "section": "",
-    "text": "Enable the Traditional Chinese version menu in the current Gallery build from the shared root manifest; this docs-site correction leaves the v0.14.0 extension tag and older Chinese archives unchanged.\n\n\n\n\n\nClarify that the version guide’s history covers the full English site while the generated Traditional Chinese menu starts at v0.14.0."
+    "text": "User-visible package changes are recorded here. PR and GitHub Release summaries derive from these entries; an Unreleased entry is not a published release.\n\n\n\n\n\n\n\n\nOpt-in previews for internal links. Open a short target-page summary with text, lists, and formulas on hover, focus, or touch. (#44)\nOpt-in same-path language switching. A matched page opens in the selected language. When a translation is unavailable, the selector opens that site’s configured homepage. (#45)\nSearchable inline labels with 20 translucent colors. Authors choose the text and color independently. Both component guides show the full palette. (#39)\n\n\n\n\n\nPreserve the published v0.14.0 Gallery in English and Traditional Chinese. Both language selectors for versions now include v0.14.0 and v0.15.0.\n\n\n\n\n\n\n\n\nKeep the accepted Page List density while serializing mobile Areas and Pages disclosures so the last user action wins; Escape and backdrop closure restore focus.\nInitialize language and Logout controls after DOM readiness, and seed the version selector from the local versions manifest while preserving runtime external configuration as the authority.\nGate the initial main-content reveal on document readiness, fonts, native header offsets, responsive Areas, version links, and two stable frames. Show a localized status after 180ms and fail open after 1800ms. Keep content visible without JavaScript; Quarto retains geometry ownership. Navigation stays browser-native full-page navigation.\n\n\n\n\n\nAdd .askr-grid for paired content: equal columns at viewport widths of at least 768px, one column below, and a 1rem gap. (#30)\nAdd the opt-in .askr-figure-fit wrapper, which fits tall images within 70svh while preserving aspect ratio and the native caption. (#29)\n\n\n\n\n\nAdd keyboard support to the callout control.\nRender nested Mermaid edge labels with a readable background. (#28)\nPreserve configured language codes for the language selector’s lang and hreflang attributes. (#31)\nReport Copy failures by cause: HTTP/API failure, permission denied, or source unavailable. When copying is denied, show the manual source; retain code-only compatibility copying.\n\n\n\n\n\nConsolidate the nine historical version sources under archives/, retaining public /v*/ URLs and snapshot bytes; rewrite the README for readers.\nDocument the new components and behavior in English and Traditional Chinese.\n\n\n\n\n\n\n\n\nHighlight the current Page List link with a theme-aware row tint and semibold label.\nPreserve the actual published 0.13.2 documentation site under /v0.13.2/.\n\n\n\n\n\n\n\n\nAdd bilingual License pages and document native footer links for project licenses and third-party notices.\n\n\n\n\n\nStyle Quarto filename code blocks with one shared frame, wrapping filenames, local source scrolling, and the existing Copy control.\nDocument Safari’s clipboard limits on HTTP previews. Copy behavior is unchanged.\n\n\n\n\n\n\n\n\nRemove the extra top space added by shared Copy controls in native code blocks, including displayed Mermaid source, while retaining the text button and copy feedback.\n\n\n\n\n\n\n\n\nAdd askr-chart-view for trusted local interactive HTML, inline or through a button opening a floating window. Charts keep their own controls and colors; the Askr frame follows the site theme. Inline and floating states are independent. The floating toolbar provides Open source and Close.\nGive static images and interactive charts separate bilingual Component pages, retaining the existing Figures image-viewer fragments as links. Group the two pages under a native top-level Viewers sidebar section with current-page expansion.\nInclude an offline Plotly sine-curve demonstration with an explicit MIT license. Plotly is a Gallery asset, not an extension dependency.\n\n\n\n\n\nPreserve the actual published 0.12.1 documentation as an unmaintained archive and retain older release snapshots in the version selector.\nRemove the current standalone CJK specimen pages; the bilingual documentation now demonstrates typography through real pages. Historical snapshots remain intact.\nUse a shared text Copy control for displayed-math source, Mermaid source and native code blocks. A successful copy shows Copied! on the button with a green outline for about two seconds, then restores Copy; native code retains Quarto’s code-copy setting without its icon-and-tooltip control.\n\n\n\n\n\nChart exports are trusted same-origin HTML, served over HTTP(S). Companion resources require native project.resources or a self-contained export. Askr does not recolor the chart, synchronize frame state or add chart zoom controls.\nTouch gestures for the Chart viewer have not been exercised.\n\n\n\n\n\n\n\n\nKeep the mobile Pages button aligned with the navbar when a native site announcement appears above it, including wrapped text and dismissal.\nGive Header controls consistent 150ms ease-in-out color, background, border and shadow transitions, disabled when reduced motion is requested. The Search icon inherits the control color so its visible glyph follows the transition.\n\n\n\n\n\nSupport Quarto’s native site-wide announcement bar with wrapping content, theme-aware colors and an accessible close control.\nAdd English and Traditional Chinese announcement guides and a bilingual Gallery demonstration using the native website.announcement settings.\n\n\n\n\n\n\n\n\nAdd the CSS-only native Card component using .askr-card, .askr-card-body, and .askr-card-title on nested Quarto fenced divs. The heading link is primary navigation; the shell has no click handler, and body links retain their native destinations.\n\n\n\n\n\n\n\n\nNative Mermaid blocks can opt into the floating viewer, with zoom, pan, Fit, on-demand source disclosure and Copy from the authored block.\n\n\n\n\n\nThe current docs selector lists the actual published 0.10.0 and 0.9.0 sites and the frozen 0.3.0 site. A full render generates archive-specific manifests for the modern 0.10 and 0.9 selectors and the legacy 0.3 selector.\nThe generated 0.3.0 manifest marks 0.3.0 as current and links to version homepages; the published 0.3.0 HTML and authored snapshot stay unchanged.\n\n\n\n\n\nDocumented the archived versions as historical, unmaintained sites and the next-release step for preserving the then-current published site.\n\n\n\n\n\n\n\n\nOptional site-level askr.languages adds a current-tab Header language selector, independent of Areas, with validated destinations and an explicit current-language marker. The selector is absent unless configured; existing navbar language links and all other defaults remain unchanged.\nThe Gallery source now builds separate English and Traditional Chinese websites with their own navigation and search. Both use the optional selector to link their homepages, and both render the same three executable examples.\n\n\n\n\n\n\n\n\nSite option askr.reading-width: normal|wide selects a consistent 630px or 780px body base across docked, floating and absent sidebars.\nAccessible table scroll regions, .askr-symbol-table, .askr-table-compact and .askr-table-numeric, including wrapping-div use with captionless tables.\nOrdered askr.page-facts entries with key and label, reading flat scalar page values beneath the title description while preserving native metadata.\n.askr-wide-figure preserves intrinsic diagram size inside an accessible scroll region, and Mermaid follows Askr’s light/dark palette.\nCalm treatments for native theorem-like blocks and proofs.\n\n\n\n\n\nDisplay math Copy is compact and supports labelled equations and tight lists. Source stays in data attributes; manual-copy text is created only after a clipboard failure. Site askr.math-copy, flat page askr-math-copy and per-equation .no-math-copy control availability.\nPublic border tokens use dedicated Askr Sass sources; text-grade muted colors, callout titles, dark important/caution hues and link hover improve contrast. Table headers use a 1px decorative rule and a 1.35 line height.\nDocumented consumer options respect-user-color-scheme: true and smooth-scroll: false. Reader-toggle controls share Askr’s control size, border, radius, colors and hover treatment; spacing beside search accounts for the reader toggle. Other P1 navigation, headings, native-element, CJK, print, root-font, localization and cleanup work is deferred.\nKept the installation format, normal-width default, enabled math Copy, footer credit and Quarto &gt;=1.9.38 &lt;1.11. Palette defaults changed as described above. Sass border overrides now use $qdk-border, and muted text uses $qdk-muted-text; public CSS property names remain available. Invalid reading-width values or malformed page-facts configuration raise render errors.\n\n\n\n\n\n\n\n\nAskr’s image viewer now has a shared inline/modal pan-and-zoom engine for SVG, PNG and JPEG, with zoom controls, Fit, fullscreen and gallery navigation.\nExisting image buttons remain supported; mode=\"inline\" embeds interactive controls and preserves the camera when expanded and returned to the article.\nGLightbox runtime is replaced. Its effect, desc-position and css-class options are not supported and explicit use is reported during rendering.\n\n\n\n\n\nQuarto 1.10.18 remains the release-render environment. lightbox eligibility, exclusions, groups and the existing button syntax remain supported.\nNative touchscreen pinch and JavaScript-disabled browser operation were not exercised. Captions/descriptions are displayed as text. SVG is loaded as an image, not parsed as layout geometry; zoom does not increase raster resolution.\n\n\n\n\n\n\n\n\nNative Header tools and Footer links receive coordinated icon controls, light/dark colors and responsive spacing. Authors retain Quarto configuration.\nDefault opt-out Powered by Askr credit uses the installed extension version, separate from document versions; existing Footer content is preserved.\nHeader and footer links Usage guidance, including accessible native icon links and the credit opt-out. Gallery shows a single Powered by Askr credit line, without additional descriptive right-side text.\n\n\n\n\n\n\n\n\nHeader Areas use the existing navigation disclosure when the title, Areas and controls no longer fit. Long titles retain their accessible name while truncating when necessary; resizing does not leave an open overlay behind.\nThe Gallery no longer loads Zenscroll alongside Notebook RequireJS output, avoiding Mismatched anonymous define() module. Native CSS retains smooth scrolling and respects reduced-motion preferences. RequireJS is not removed.\n\n\n\n\n\nNo new navigation configuration is required. Mobile Pages behavior remains separate from the adaptive Areas menu.\nA consumer that explicitly enables Quarto smooth-scroll: true still asks Quarto to load Zenscroll; use false to avoid that upstream loader conflict.\n\n\n\n\n\n\n\n\nOptional Header Logout entry through askr.logout.href and label, with protected-documentation Usage guidance. Askr navigates to the configured destination; the identity provider owns sessions and logout scope.\nQuarto native image Lightbox by default, with askr-image-view buttons for existing figures or button-only image entries, plus Image viewer Usage.\nViewer styling and focus restoration without a second viewer library.\n\n\n\n\n\nPublic Gallery does not enable Logout. No deployment configuration or real identity-provider logout is performed by Askr.\nLightbox uses the original image; enlargement does not create resolution.\nThe published Figures page had the RequireJS/Zenscroll conflict addressed in the 0.6.1 entry above."
   },
   {
     "objectID": "CHANGELOG.html#section",
     "href": "CHANGELOG.html#section",
     "title": "Changelog",
     "section": "",
-    "text": "Keep the accepted Page List density while serializing mobile Areas and Pages disclosures so the last user action wins; Escape and backdrop closure restore focus.\nInitialize language and Logout controls after DOM readiness, and seed the version selector from the local versions manifest while preserving runtime external configuration as the authority.\nGate the initial main-content reveal on document readiness, fonts, native header offsets, responsive Areas, version links, and two stable frames. Show a localized status after 180ms and fail open after 1800ms. Keep content visible without JavaScript; Quarto retains geometry ownership. Navigation stays browser-native full-page navigation.\n\n\n\n\n\nAdd .askr-grid for paired content: equal columns at viewport widths of at least 768px, one column below, and a 1rem gap. (#30)\nAdd the opt-in .askr-figure-fit wrapper, which fits tall images within 70svh while preserving aspect ratio and the native caption. (#29)\n\n\n\n\n\nAdd keyboard support to the callout control.\nRender nested Mermaid edge labels with a readable background. (#28)\nPreserve configured language codes for the language selector’s lang and hreflang attributes. (#31)\nReport Copy failures by cause: HTTP/API failure, permission denied, or source unavailable. When copying is denied, show the manual source; retain code-only compatibility copying.\n\n\n\n\n\nConsolidate the nine historical version sources under archives/, retaining public /v*/ URLs and snapshot bytes; rewrite the README for readers.\nDocument the new components and behavior in English and Traditional Chinese."
+    "text": "Opt-in previews for internal links. Open a short target-page summary with text, lists, and formulas on hover, focus, or touch. (#44)\nOpt-in same-path language switching. A matched page opens in the selected language. When a translation is unavailable, the selector opens that site’s configured homepage. (#45)\nSearchable inline labels with 20 translucent colors. Authors choose the text and color independently. Both component guides show the full palette. (#39)\n\n\n\n\n\nPreserve the published v0.14.0 Gallery in English and Traditional Chinese. Both language selectors for versions now include v0.14.0 and v0.15.0."
   },
   {
     "objectID": "CHANGELOG.html#section-1",
     "href": "CHANGELOG.html#section-1",
     "title": "Changelog",
     "section": "",
-    "text": "Highlight the current Page List link with a theme-aware row tint and semibold label.\nPreserve the actual published 0.13.2 documentation site under /v0.13.2/."
+    "text": "Keep the accepted Page List density while serializing mobile Areas and Pages disclosures so the last user action wins; Escape and backdrop closure restore focus.\nInitialize language and Logout controls after DOM readiness, and seed the version selector from the local versions manifest while preserving runtime external configuration as the authority.\nGate the initial main-content reveal on document readiness, fonts, native header offsets, responsive Areas, version links, and two stable frames. Show a localized status after 180ms and fail open after 1800ms. Keep content visible without JavaScript; Quarto retains geometry ownership. Navigation stays browser-native full-page navigation.\n\n\n\n\n\nAdd .askr-grid for paired content: equal columns at viewport widths of at least 768px, one column below, and a 1rem gap. (#30)\nAdd the opt-in .askr-figure-fit wrapper, which fits tall images within 70svh while preserving aspect ratio and the native caption. (#29)\n\n\n\n\n\nAdd keyboard support to the callout control.\nRender nested Mermaid edge labels with a readable background. (#28)\nPreserve configured language codes for the language selector’s lang and hreflang attributes. (#31)\nReport Copy failures by cause: HTTP/API failure, permission denied, or source unavailable. When copying is denied, show the manual source; retain code-only compatibility copying.\n\n\n\n\n\nConsolidate the nine historical version sources under archives/, retaining public /v*/ URLs and snapshot bytes; rewrite the README for readers.\nDocument the new components and behavior in English and Traditional Chinese."
   },
   {
     "objectID": "CHANGELOG.html#section-2",
     "href": "CHANGELOG.html#section-2",
     "title": "Changelog",
     "section": "",
-    "text": "Add bilingual License pages and document native footer links for project licenses and third-party notices.\n\n\n\n\n\nStyle Quarto filename code blocks with one shared frame, wrapping filenames, local source scrolling, and the existing Copy control.\nDocument Safari’s clipboard limits on HTTP previews. Copy behavior is unchanged."
+    "text": "Highlight the current Page List link with a theme-aware row tint and semibold label.\nPreserve the actual published 0.13.2 documentation site under /v0.13.2/."
   },
   {
     "objectID": "CHANGELOG.html#section-3",
     "href": "CHANGELOG.html#section-3",
     "title": "Changelog",
     "section": "",
-    "text": "Remove the extra top space added by shared Copy controls in native code blocks, including displayed Mermaid source, while retaining the text button and copy feedback."
+    "text": "Add bilingual License pages and document native footer links for project licenses and third-party notices.\n\n\n\n\n\nStyle Quarto filename code blocks with one shared frame, wrapping filenames, local source scrolling, and the existing Copy control.\nDocument Safari’s clipboard limits on HTTP previews. Copy behavior is unchanged."
   },
   {
     "objectID": "CHANGELOG.html#section-4",
     "href": "CHANGELOG.html#section-4",
     "title": "Changelog",
     "section": "",
-    "text": "Add askr-chart-view for trusted local interactive HTML, inline or through a button opening a floating window. Charts keep their own controls and colors; the Askr frame follows the site theme. Inline and floating states are independent. The floating toolbar provides Open source and Close.\nGive static images and interactive charts separate bilingual Component pages, retaining the existing Figures image-viewer fragments as links. Group the two pages under a native top-level Viewers sidebar section with current-page expansion.\nInclude an offline Plotly sine-curve demonstration with an explicit MIT license. Plotly is a Gallery asset, not an extension dependency.\n\n\n\n\n\nPreserve the actual published 0.12.1 documentation as an unmaintained archive and retain older release snapshots in the version selector.\nRemove the current standalone CJK specimen pages; the bilingual documentation now demonstrates typography through real pages. Historical snapshots remain intact.\nUse a shared text Copy control for displayed-math source, Mermaid source and native code blocks. A successful copy shows Copied! on the button with a green outline for about two seconds, then restores Copy; native code retains Quarto’s code-copy setting without its icon-and-tooltip control.\n\n\n\n\n\nChart exports are trusted same-origin HTML, served over HTTP(S). Companion resources require native project.resources or a self-contained export. Askr does not recolor the chart, synchronize frame state or add chart zoom controls.\nTouch gestures for the Chart viewer have not been exercised."
+    "text": "Remove the extra top space added by shared Copy controls in native code blocks, including displayed Mermaid source, while retaining the text button and copy feedback."
   },
   {
     "objectID": "CHANGELOG.html#section-5",
     "href": "CHANGELOG.html#section-5",
     "title": "Changelog",
     "section": "",
-    "text": "Keep the mobile Pages button aligned with the navbar when a native site announcement appears above it, including wrapped text and dismissal.\nGive Header controls consistent 150ms ease-in-out color, background, border and shadow transitions, disabled when reduced motion is requested. The Search icon inherits the control color so its visible glyph follows the transition.\n\n\n\n\n\nSupport Quarto’s native site-wide announcement bar with wrapping content, theme-aware colors and an accessible close control.\nAdd English and Traditional Chinese announcement guides and a bilingual Gallery demonstration using the native website.announcement settings."
+    "text": "Add askr-chart-view for trusted local interactive HTML, inline or through a button opening a floating window. Charts keep their own controls and colors; the Askr frame follows the site theme. Inline and floating states are independent. The floating toolbar provides Open source and Close.\nGive static images and interactive charts separate bilingual Component pages, retaining the existing Figures image-viewer fragments as links. Group the two pages under a native top-level Viewers sidebar section with current-page expansion.\nInclude an offline Plotly sine-curve demonstration with an explicit MIT license. Plotly is a Gallery asset, not an extension dependency.\n\n\n\n\n\nPreserve the actual published 0.12.1 documentation as an unmaintained archive and retain older release snapshots in the version selector.\nRemove the current standalone CJK specimen pages; the bilingual documentation now demonstrates typography through real pages. Historical snapshots remain intact.\nUse a shared text Copy control for displayed-math source, Mermaid source and native code blocks. A successful copy shows Copied! on the button with a green outline for about two seconds, then restores Copy; native code retains Quarto’s code-copy setting without its icon-and-tooltip control.\n\n\n\n\n\nChart exports are trusted same-origin HTML, served over HTTP(S). Companion resources require native project.resources or a self-contained export. Askr does not recolor the chart, synchronize frame state or add chart zoom controls.\nTouch gestures for the Chart viewer have not been exercised."
   },
   {
     "objectID": "CHANGELOG.html#section-6",
     "href": "CHANGELOG.html#section-6",
     "title": "Changelog",
     "section": "",
-    "text": "Add the CSS-only native Card component using .askr-card, .askr-card-body, and .askr-card-title on nested Quarto fenced divs. The heading link is primary navigation; the shell has no click handler, and body links retain their native destinations."
+    "text": "Keep the mobile Pages button aligned with the navbar when a native site announcement appears above it, including wrapped text and dismissal.\nGive Header controls consistent 150ms ease-in-out color, background, border and shadow transitions, disabled when reduced motion is requested. The Search icon inherits the control color so its visible glyph follows the transition.\n\n\n\n\n\nSupport Quarto’s native site-wide announcement bar with wrapping content, theme-aware colors and an accessible close control.\nAdd English and Traditional Chinese announcement guides and a bilingual Gallery demonstration using the native website.announcement settings."
   },
   {
     "objectID": "CHANGELOG.html#section-7",
     "href": "CHANGELOG.html#section-7",
     "title": "Changelog",
     "section": "",
-    "text": "Native Mermaid blocks can opt into the floating viewer, with zoom, pan, Fit, on-demand source disclosure and Copy from the authored block.\n\n\n\n\n\nThe current docs selector lists the actual published 0.10.0 and 0.9.0 sites and the frozen 0.3.0 site. A full render generates archive-specific manifests for the modern 0.10 and 0.9 selectors and the legacy 0.3 selector.\nThe generated 0.3.0 manifest marks 0.3.0 as current and links to version homepages; the published 0.3.0 HTML and authored snapshot stay unchanged.\n\n\n\n\n\nDocumented the archived versions as historical, unmaintained sites and the next-release step for preserving the then-current published site."
+    "text": "Add the CSS-only native Card component using .askr-card, .askr-card-body, and .askr-card-title on nested Quarto fenced divs. The heading link is primary navigation; the shell has no click handler, and body links retain their native destinations."
   },
   {
     "objectID": "CHANGELOG.html#section-8",
     "href": "CHANGELOG.html#section-8",
     "title": "Changelog",
     "section": "",
-    "text": "Optional site-level askr.languages adds a current-tab Header language selector, independent of Areas, with validated destinations and an explicit current-language marker. The selector is absent unless configured; existing navbar language links and all other defaults remain unchanged.\nThe Gallery source now builds separate English and Traditional Chinese websites with their own navigation and search. Both use the optional selector to link their homepages, and both render the same three executable examples."
+    "text": "Native Mermaid blocks can opt into the floating viewer, with zoom, pan, Fit, on-demand source disclosure and Copy from the authored block.\n\n\n\n\n\nThe current docs selector lists the actual published 0.10.0 and 0.9.0 sites and the frozen 0.3.0 site. A full render generates archive-specific manifests for the modern 0.10 and 0.9 selectors and the legacy 0.3 selector.\nThe generated 0.3.0 manifest marks 0.3.0 as current and links to version homepages; the published 0.3.0 HTML and authored snapshot stay unchanged.\n\n\n\n\n\nDocumented the archived versions as historical, unmaintained sites and the next-release step for preserving the then-current published site."
   },
   {
     "objectID": "CHANGELOG.html#section-9",
     "href": "CHANGELOG.html#section-9",
     "title": "Changelog",
     "section": "",
-    "text": "Site option askr.reading-width: normal|wide selects a consistent 630px or 780px body base across docked, floating and absent sidebars.\nAccessible table scroll regions, .askr-symbol-table, .askr-table-compact and .askr-table-numeric, including wrapping-div use with captionless tables.\nOrdered askr.page-facts entries with key and label, reading flat scalar page values beneath the title description while preserving native metadata.\n.askr-wide-figure preserves intrinsic diagram size inside an accessible scroll region, and Mermaid follows Askr’s light/dark palette.\nCalm treatments for native theorem-like blocks and proofs.\n\n\n\n\n\nDisplay math Copy is compact and supports labelled equations and tight lists. Source stays in data attributes; manual-copy text is created only after a clipboard failure. Site askr.math-copy, flat page askr-math-copy and per-equation .no-math-copy control availability.\nPublic border tokens use dedicated Askr Sass sources; text-grade muted colors, callout titles, dark important/caution hues and link hover improve contrast. Table headers use a 1px decorative rule and a 1.35 line height.\nDocumented consumer options respect-user-color-scheme: true and smooth-scroll: false. Reader-toggle controls share Askr’s control size, border, radius, colors and hover treatment; spacing beside search accounts for the reader toggle. Other P1 navigation, headings, native-element, CJK, print, root-font, localization and cleanup work is deferred.\nKept the installation format, normal-width default, enabled math Copy, footer credit and Quarto &gt;=1.9.38 &lt;1.11. Palette defaults changed as described above. Sass border overrides now use $qdk-border, and muted text uses $qdk-muted-text; public CSS property names remain available. Invalid reading-width values or malformed page-facts configuration raise render errors."
+    "text": "Optional site-level askr.languages adds a current-tab Header language selector, independent of Areas, with validated destinations and an explicit current-language marker. The selector is absent unless configured; existing navbar language links and all other defaults remain unchanged.\nThe Gallery source now builds separate English and Traditional Chinese websites with their own navigation and search. Both use the optional selector to link their homepages, and both render the same three executable examples."
   },
   {
     "objectID": "CHANGELOG.html#section-10",
     "href": "CHANGELOG.html#section-10",
     "title": "Changelog",
     "section": "",
-    "text": "Askr’s image viewer now has a shared inline/modal pan-and-zoom engine for SVG, PNG and JPEG, with zoom controls, Fit, fullscreen and gallery navigation.\nExisting image buttons remain supported; mode=\"inline\" embeds interactive controls and preserves the camera when expanded and returned to the article.\nGLightbox runtime is replaced. Its effect, desc-position and css-class options are not supported and explicit use is reported during rendering.\n\n\n\n\n\nQuarto 1.10.18 remains the release-render environment. lightbox eligibility, exclusions, groups and the existing button syntax remain supported.\nNative touchscreen pinch and JavaScript-disabled browser operation were not exercised. Captions/descriptions are displayed as text. SVG is loaded as an image, not parsed as layout geometry; zoom does not increase raster resolution."
+    "text": "Site option askr.reading-width: normal|wide selects a consistent 630px or 780px body base across docked, floating and absent sidebars.\nAccessible table scroll regions, .askr-symbol-table, .askr-table-compact and .askr-table-numeric, including wrapping-div use with captionless tables.\nOrdered askr.page-facts entries with key and label, reading flat scalar page values beneath the title description while preserving native metadata.\n.askr-wide-figure preserves intrinsic diagram size inside an accessible scroll region, and Mermaid follows Askr’s light/dark palette.\nCalm treatments for native theorem-like blocks and proofs.\n\n\n\n\n\nDisplay math Copy is compact and supports labelled equations and tight lists. Source stays in data attributes; manual-copy text is created only after a clipboard failure. Site askr.math-copy, flat page askr-math-copy and per-equation .no-math-copy control availability.\nPublic border tokens use dedicated Askr Sass sources; text-grade muted colors, callout titles, dark important/caution hues and link hover improve contrast. Table headers use a 1px decorative rule and a 1.35 line height.\nDocumented consumer options respect-user-color-scheme: true and smooth-scroll: false. Reader-toggle controls share Askr’s control size, border, radius, colors and hover treatment; spacing beside search accounts for the reader toggle. Other P1 navigation, headings, native-element, CJK, print, root-font, localization and cleanup work is deferred.\nKept the installation format, normal-width default, enabled math Copy, footer credit and Quarto &gt;=1.9.38 &lt;1.11. Palette defaults changed as described above. Sass border overrides now use $qdk-border, and muted text uses $qdk-muted-text; public CSS property names remain available. Invalid reading-width values or malformed page-facts configuration raise render errors."
   },
   {
     "objectID": "CHANGELOG.html#section-11",
     "href": "CHANGELOG.html#section-11",
     "title": "Changelog",
     "section": "",
-    "text": "Native Header tools and Footer links receive coordinated icon controls, light/dark colors and responsive spacing. Authors retain Quarto configuration.\nDefault opt-out Powered by Askr credit uses the installed extension version, separate from document versions; existing Footer content is preserved.\nHeader and footer links Usage guidance, including accessible native icon links and the credit opt-out. Gallery shows a single Powered by Askr credit line, without additional descriptive right-side text."
+    "text": "Askr’s image viewer now has a shared inline/modal pan-and-zoom engine for SVG, PNG and JPEG, with zoom controls, Fit, fullscreen and gallery navigation.\nExisting image buttons remain supported; mode=\"inline\" embeds interactive controls and preserves the camera when expanded and returned to the article.\nGLightbox runtime is replaced. Its effect, desc-position and css-class options are not supported and explicit use is reported during rendering.\n\n\n\n\n\nQuarto 1.10.18 remains the release-render environment. lightbox eligibility, exclusions, groups and the existing button syntax remain supported.\nNative touchscreen pinch and JavaScript-disabled browser operation were not exercised. Captions/descriptions are displayed as text. SVG is loaded as an image, not parsed as layout geometry; zoom does not increase raster resolution."
   },
   {
     "objectID": "CHANGELOG.html#section-12",
     "href": "CHANGELOG.html#section-12",
     "title": "Changelog",
     "section": "",
-    "text": "Header Areas use the existing navigation disclosure when the title, Areas and controls no longer fit. Long titles retain their accessible name while truncating when necessary; resizing does not leave an open overlay behind.\nThe Gallery no longer loads Zenscroll alongside Notebook RequireJS output, avoiding Mismatched anonymous define() module. Native CSS retains smooth scrolling and respects reduced-motion preferences. RequireJS is not removed.\n\n\n\n\n\nNo new navigation configuration is required. Mobile Pages behavior remains separate from the adaptive Areas menu.\nA consumer that explicitly enables Quarto smooth-scroll: true still asks Quarto to load Zenscroll; use false to avoid that upstream loader conflict."
+    "text": "Native Header tools and Footer links receive coordinated icon controls, light/dark colors and responsive spacing. Authors retain Quarto configuration.\nDefault opt-out Powered by Askr credit uses the installed extension version, separate from document versions; existing Footer content is preserved.\nHeader and footer links Usage guidance, including accessible native icon links and the credit opt-out. Gallery shows a single Powered by Askr credit line, without additional descriptive right-side text."
   },
   {
     "objectID": "CHANGELOG.html#section-13",
     "href": "CHANGELOG.html#section-13",
+    "title": "Changelog",
+    "section": "",
+    "text": "Header Areas use the existing navigation disclosure when the title, Areas and controls no longer fit. Long titles retain their accessible name while truncating when necessary; resizing does not leave an open overlay behind.\nThe Gallery no longer loads Zenscroll alongside Notebook RequireJS output, avoiding Mismatched anonymous define() module. Native CSS retains smooth scrolling and respects reduced-motion preferences. RequireJS is not removed.\n\n\n\n\n\nNo new navigation configuration is required. Mobile Pages behavior remains separate from the adaptive Areas menu.\nA consumer that explicitly enables Quarto smooth-scroll: true still asks Quarto to load Zenscroll; use false to avoid that upstream loader conflict."
+  },
+  {
+    "objectID": "CHANGELOG.html#section-14",
+    "href": "CHANGELOG.html#section-14",
     "title": "Changelog",
     "section": "",
     "text": "Optional Header Logout entry through askr.logout.href and label, with protected-documentation Usage guidance. Askr navigates to the configured destination; the identity provider owns sessions and logout scope.\nQuarto native image Lightbox by default, with askr-image-view buttons for existing figures or button-only image entries, plus Image viewer Usage.\nViewer styling and focus restoration without a second viewer library.\n\n\n\n\n\nPublic Gallery does not enable Logout. No deployment configuration or real identity-provider logout is performed by Askr.\nLightbox uses the original image; enlargement does not create resolution.\nThe published Figures page had the RequireJS/Zenscroll conflict addressed in the 0.6.1 entry above."
@@ -167,7 +167,7 @@
     "href": "usage/versions.html#archived-sites",
     "title": "Documentation Versions",
     "section": "Archived sites",
-    "text": "Archived sites\nThe 0.13.3, 0.13.2, 0.13.1, 0.13.0, 0.12.1, 0.12.0, 0.11.0, 0.10.0 and 0.9.0 snapshots each preserve the actual published Pages site for that release; the 0.3.0 snapshot remains unchanged. These archives are historical, unmaintained documentation.\nThe current 0.14.0 selector preserves the page path, query and fragment when switching to another version. For an ordinary same-origin click, it checks the destination; a 404 opens the selected site’s homepage. A network error retains the original destination. Modified clicks (Cmd/Ctrl-click or a new tab) and external URLs keep normal browser behavior, so the host’s error page owns those cases.\nThe 0.13.3, 0.13.2, 0.13.1, 0.13.0, 0.12.1, 0.12.0, 0.11.0, 0.10.0 and 0.9.0 manifests each have a single archive-local root for the current-version marker; all version links open their configured homepages. The frozen 0.3.0 manifest uses origin-root paths and fixed links so navigation works under /askr/. This Gallery’s build helper generates archive manifests from the root list without rewriting old HTML.\nThis page is absent from the 0.3.0 snapshot. Selecting that version opens its homepage rather than a missing page.",
+    "text": "Archived sites\nThe 0.14.0, 0.13.3, 0.13.2, 0.13.1, 0.13.0, 0.12.1, 0.12.0, 0.11.0, 0.10.0 and 0.9.0 snapshots each preserve the actual published Pages site for that release; the 0.3.0 snapshot remains unchanged. These archives are historical, unmaintained documentation.\nThe current selector preserves the page path, query and fragment when switching to another version. For an ordinary same-origin click, it checks the destination; a 404 opens the selected site’s homepage. A network error retains the original destination. Modified clicks (Cmd/Ctrl-click or a new tab) and external URLs keep normal browser behavior, so the host’s error page owns those cases.\nThe 0.14.0, 0.13.3, 0.13.2, 0.13.1, 0.13.0, 0.12.1, 0.12.0, 0.11.0, 0.10.0 and 0.9.0 manifests each have a single archive-local root for the current-version marker; all version links open their configured homepages. The frozen 0.3.0 manifest uses origin-root paths and fixed links so navigation works under /askr/. This Gallery’s build helper generates archive manifests from the root list without rewriting old HTML.\nThis page is absent from the 0.3.0 snapshot. Selecting that version opens its homepage rather than a missing page.",
     "crumbs": [
       "Usage",
       "Versioning Docs"
@@ -178,7 +178,7 @@
     "href": "usage/versions.html#publishing-a-new-version",
     "title": "Documentation Versions",
     "section": "Publishing a new version",
-    "text": "Publishing a new version\nBefore replacing the current site root, place the actual published site in its source archive directory. For example, archive 0.14.0 in archives/v0.14.0/; the next build copies it to _site/v0.14.0/, preserving the public /v0.14.0/ path, and generates its archive-local manifest. Then add v0.14.0 to ARCHIVED_SITES in _scripts/build_zh_tw.py and update the root manifest to name the new current release and retain older entries. Keep a single current-version entry while that release remains at the site root. Consumers own this publishing step for their own sites.\nThe Gallery’s long-title specimen is available at versions.html?askr-version-mode=title. Its longTitle manifest field is optional and does not affect version routing.",
+    "text": "Publishing a new version\nBefore replacing the current site root, place the actual published site in its source archive directory. For example, archive 0.15.0 in archives/v0.15.0/; the next build copies it to _site/v0.15.0/, preserving the public /v0.15.0/ path, and generates its archive-local manifest. Then add v0.15.0 to ARCHIVED_SITES in _scripts/build_zh_tw.py and update the root manifest to name the new current release and retain older entries. Keep a single current-version entry while that release remains at the site root. Consumers own this publishing step for their own sites.\nThe Gallery’s long-title specimen is available at versions.html?askr-version-mode=title. Its longTitle manifest field is optional and does not affect version routing.",
     "crumbs": [
       "Usage",
       "Versioning Docs"
@@ -950,6 +950,17 @@
     ]
   },
   {
+    "objectID": "components/prose.html#link-previews",
+    "href": "components/prose.html#link-previews",
+    "title": "Prose",
+    "section": "Link previews",
+    "text": "Link previews\nHover, focus or tap angular frequency to see its formula and summary. Open the full page from the card, or dismiss it with Escape or by tapping outside.\nUse [link text](mathematics.qmd){.askr-preview} to opt in. Mark a short summary on the target page with ::: {.askr-link-summary}. The card can show text, lists and math. A same-site link to a page without a summary, such as the headings example, opens as usual.",
+    "crumbs": [
+      "Components",
+      "Prose"
+    ]
+  },
+  {
     "objectID": "components/prose.html#lists",
     "href": "components/prose.html#lists",
     "title": "Prose",
@@ -994,87 +1005,270 @@
     ]
   },
   {
-    "objectID": "components/image-viewer.html",
-    "href": "components/image-viewer.html",
-    "title": "Image viewer",
+    "objectID": "components/labels.html",
+    "href": "components/labels.html",
+    "title": "Labels",
     "section": "",
-    "text": "Inspect static SVG, PNG and JPEG images inline or in a floating window. Askr supplies zoom, pan and Fit controls for the image.\nClick an independent figure or its button to open Askr’s floating viewer. Use + / −, Fit, drag to pan or pinch to zoom. Escape returns to the article.\nThis button opens the same image and caption as the figure above. A button-only entry registers its own hidden image source:",
+    "text": "Add a short label below a heading, in a paragraph, or in a table to show a document’s status, topic, or scope.",
     "crumbs": [
       "Components",
-      "Viewers",
-      "Image viewer"
+      "Labels"
     ]
   },
   {
-    "objectID": "components/image-viewer.html#inline-interaction",
-    "href": "components/image-viewer.html#inline-interaction",
-    "title": "Image viewer",
-    "section": "Inline interaction",
-    "text": "Inline interaction\nThis PNG can be inspected directly in the article. Expand it after zooming: the same camera state follows you into the floating viewer and back.\n\n\n\n\n\n\nFigure 2: Bars and markers from Embla, displayed inline without a duplicate figure.",
+    "objectID": "components/labels.html#add-a-label",
+    "href": "components/labels.html#add-a-label",
+    "title": "Labels",
+    "section": "Add a label",
+    "text": "Add a label\nAdd .askr-label for the label style and a second class to select a color. This example uses deep navy for “Technical preview”.\nTechnical preview\n[Technical preview]{.askr-label .askr-label-navy}\nChoose any text and color independently. With just .askr-label, the label uses slate. Quarto site search indexes the visible label text. To filter a page listing by category, use Quarto’s categories metadata.",
     "crumbs": [
       "Components",
-      "Viewers",
-      "Image viewer"
+      "Labels"
     ]
   },
   {
-    "objectID": "components/image-viewer.html#svg-interaction",
-    "href": "components/image-viewer.html#svg-interaction",
-    "title": "Image viewer",
-    "section": "SVG interaction",
-    "text": "SVG interaction\nThis existing Askr icon is vector artwork, not a scientific layout. Its geometry remains sharp when enlarged. Its camera is independent of the PNG.",
+    "objectID": "components/labels.html#color-palette",
+    "href": "components/labels.html#color-palette",
+    "title": "Labels",
+    "section": "Color palette",
+    "text": "Color palette\nEach group lists the color names in display order. Prefix the name with .askr-label- to use it.\n\nNeutrals\nSlate Stone Sand\nslate · stone · sand\n\n\nGreens and teals\nLight mint Sage Olive Muted teal Deep pine\nmint · sage · olive · teal · pine\n\n\nBlues and violets\nLight sky blue Muted denim Deep navy Periwinkle Light lavender Deep plum\nsky · denim · navy · periwinkle · lavender · plum\n\n\nYellows, oranges and reds\nLight butter yellow Soft amber Light peach Terracotta Light rose Deep berry\nbutter · amber · peach · terracotta · rose · berry",
     "crumbs": [
       "Components",
-      "Viewers",
-      "Image viewer"
+      "Labels"
     ]
   },
   {
-    "objectID": "components/image-viewer.html#gallery",
-    "href": "components/image-viewer.html#gallery",
-    "title": "Image viewer",
-    "section": "Gallery",
-    "text": "Gallery\n\n\n\nPublic Embla figure: PNG source.\n\n\n\n\n\nThe same public figure encoded as JPEG; zoom does not add resolution.",
+    "objectID": "components/headings.html",
+    "href": "components/headings.html",
+    "title": "Headings",
+    "section": "",
+    "text": "Quarto’s article theme draws a line under h2. Askr removes that rule, including the anchored heading’s pseudo-element, and clears the extra padding. Headings stay Schibsted Grotesk, weight 700, with a tight letter-spacing. The page title above is the level-one sample.",
     "crumbs": [
       "Components",
-      "Viewers",
-      "Image viewer"
+      "Headings"
     ]
   },
   {
-    "objectID": "components/image-viewer.html#excluded-image",
-    "href": "components/image-viewer.html#excluded-image",
-    "title": "Image viewer",
-    "section": "Excluded image",
-    "text": "Excluded image\nThis image deliberately has no floating viewer:\n\n\n\nExcluded from Lightbox.",
+    "objectID": "components/headings.html#level-two-has-no-underline",
+    "href": "components/headings.html#level-two-has-no-underline",
+    "title": "Headings",
+    "section": "Level two has no underline",
+    "text": "Level two has no underline\nThis heading is the change. There is no bottom border and no padding reserved for one.\n\nLevel three\nUsed for a step inside a section.\n\nLevel four\nUsed for a smaller break. Levels five and six share this size.\n\nLevel five\n\nLevel six\nA reading break is an ordinary thematic break, not a heading rule.\n\nThat rule is the content divider. It is not attached to the heading.",
     "crumbs": [
       "Components",
-      "Viewers",
-      "Image viewer"
+      "Headings"
     ]
   },
   {
-    "objectID": "components/image-viewer.html#image-with-a-link",
-    "href": "components/image-viewer.html#image-with-a-link",
-    "title": "Image viewer",
-    "section": "Image with a link",
-    "text": "Image with a link\nThe image below remains a normal navigation link to the figure Usage page.\n\nSee Image viewer for opt-outs, button syntax, and grouped galleries.",
+    "objectID": "components/headings.html#limits",
+    "href": "components/headings.html#limits",
+    "title": "Headings",
+    "section": "Limits",
+    "text": "Limits\nThe theme contains a heading that wraps onto a second line inside the measure. A heading that is really a paragraph should be split: keep the heading short, and put the explanation in the body.",
     "crumbs": [
       "Components",
-      "Viewers",
-      "Image viewer"
+      "Headings"
     ]
   },
   {
-    "objectID": "components/image-viewer.html#choose-the-viewer",
-    "href": "components/image-viewer.html#choose-the-viewer",
-    "title": "Image viewer",
-    "section": "Choose the viewer",
-    "text": "Choose the viewer\nUse this viewer when the delivered asset is a static image. A chart exported as HTML keeps its own hover, zoom and pan controls in the Chart viewer. See the Image viewer guide for authoring options.",
+    "objectID": "components/code.html",
+    "href": "components/code.html",
+    "title": "Code",
+    "section": "",
+    "text": "Inline code uses IBM Plex Mono on the highlight token. Fenced blocks use a transparent fill within a 1px frame with a 5px radius. Padding keeps the copy control clear of the first line.\nFilename blocks add a softly tinted header inside the same frame. Quarto supplies the source and the code-copy availability setting; Askr uses its shared text Copy button instead of Quarto’s icon-and-tooltip control.\nAfter a successful copy, the button shows Copied! with a green outline for about two seconds, then returns to Copy. Long lines in scroll-enabled blocks stay inside the block instead of widening the page.\nAn inline sample is askr-html.",
+    "crumbs": [
+      "Components",
+      "Code"
+    ]
+  },
+  {
+    "objectID": "components/code.html#filename-inside-a-callout",
+    "href": "components/code.html#filename-inside-a-callout",
+    "title": "Code",
+    "section": "Filename inside a callout",
+    "text": "Filename inside a callout\nA native filename labels the block without adding another card. Long paths scroll within the code area; the filename can wrap on a narrow screen.\n\n\n\n\n\n\nNoteExample output paths\n\n\n\n\n\nThese generic paths illustrate a report manifest, not a live filesystem.\n\n\nreports/example-run/output-manifest.txt\n\nlayout: /work/projects/example-study/runs/reference-model/exports/geometry/component-layout.svg\nresults: /work/projects/example-study/runs/reference-model/analysis/frequency-sweep/results.csv\nreport: /work/projects/example-study/runs/reference-model/reports/summary/index.html",
+    "crumbs": [
+      "Components",
+      "Code"
+    ]
+  },
+  {
+    "objectID": "components/code.html#limits",
+    "href": "components/code.html#limits",
+    "title": "Code",
+    "section": "Limits",
+    "text": "Limits\nThe filename example keeps a long source line inside its scrollable block. Do not wrap a paragraph in a code fence to force a measure; prose belongs in the article, and a fence is for source.",
+    "crumbs": [
+      "Components",
+      "Code"
+    ]
+  },
+  {
+    "objectID": "components/cards.html",
+    "href": "components/cards.html",
+    "title": "Cards",
+    "section": "",
+    "text": "Askr cards use nested Quarto fenced divs. The shell has no click handler, and the heading link supplies the card’s primary navigation. Any links authored in the body keep their own native destinations.\nTo place two cards side by side on wider screens, use .askr-grid. The Figures responsive-groups example shows the breakpoint and a paired card example.",
+    "crumbs": [
+      "Components",
+      "Cards"
+    ]
+  },
+  {
+    "objectID": "components/cards.html#authoring-syntax",
+    "href": "components/cards.html#authoring-syntax",
+    "title": "Cards",
+    "section": "Authoring syntax",
+    "text": "Authoring syntax\nChoose a heading level that fits the surrounding page outline. The .unlisted class keeps the real heading out of the page table of contents; the title link retains native link behavior.\n:::: {.askr-card}\n::: {.askr-card-body}\n### [Title](target.qmd) {.askr-card-title .unlisted}\n\nShort supporting paragraph.\n:::\n::::\nThe outer .askr-card draws the card shell. .askr-card-body groups its content, and .askr-card-title styles the author-chosen heading. No JavaScript or whole-card link is involved.",
+    "crumbs": [
+      "Components",
+      "Cards"
+    ]
+  },
+  {
+    "objectID": "components/cards.html#gallery-examples",
+    "href": "components/cards.html#gallery-examples",
+    "title": "Cards",
+    "section": "Gallery examples",
+    "text": "Gallery examples\nThese two cards link to existing Usage pages. The longer Traditional Chinese heading demonstrates how CJK text wraps inside a card.\n\n\n安裝 Askr\nInstall Askr in a Quarto project and configure the site options you need.\n\n\n\n\n用 Areas、頁面清單與 Sections 整理網站導覽\nReview how Areas, the Page List, and the active page’s Sections work together.",
+    "crumbs": [
+      "Components",
+      "Cards"
+    ]
+  },
+  {
+    "objectID": "components/cards.html#migrate-existing-course-cards",
+    "href": "components/cards.html#migrate-existing-course-cards",
+    "title": "Cards",
+    "section": "Migrate existing course cards",
+    "text": "Migrate existing course cards\nAskr v0.12.0 introduced the Card component. Install the current release in the consumer project:\nquarto add arfiligol/askr@v0.14.0 --no-prompt\nRename only the old card classes as shown. Preserve heading text, heading level, link target, and description content. Remove Bootstrap’s generic card and card-body classes along with the old names.\n\n\n\nExisting class\nAskr Card class\n\n\n\n\n.card.course-card\n.askr-card\n\n\n.card-body\n.askr-card-body\n\n\n.course-card-title\n.askr-card-title\n\n\n\nAfter renaming the markup, remove only local CSS rules for the old course-card classes and retain unrelated consumer styles. Use the fenced-div pattern above for newly authored Cards.",
+    "crumbs": [
+      "Components",
+      "Cards"
+    ]
+  },
+  {
+    "objectID": "components.html",
+    "href": "components.html",
+    "title": "Components",
+    "section": "",
+    "text": "Most pages show how Askr styles native Quarto article components. The Cards page documents one opt-in authoring pattern built from Quarto’s native fenced divs. Each page below focuses on one family or pattern.",
+    "crumbs": [
+      "Components",
+      "Overview"
+    ]
+  },
+  {
+    "objectID": "components.html#already-changed",
+    "href": "components.html#already-changed",
+    "title": "Components",
+    "section": "Already changed",
+    "text": "Already changed\n\nHeadings. Level-two headings no longer draw Quarto’s bottom rule. A divider is an explicit --- instead.\nProse. Article links, highlight, list markers, blockquotes, and the content divider.\nCallouts. The five native types, their shell, icons, and disclosure chevron.\nCards. A CSS-only nested fenced-div pattern with a real heading and one title link.\nLabels. Searchable inline labels in 20 translucent colors.\nCode. Inline code, fenced blocks, and local overflow.\nTables. Header and cell rules.\nMathematics. Display math scrolls inside the measure.\nReferences. In-text citations and the reference list.\nImage viewer. Static SVG, PNG and JPEG with image zoom, pan and Fit, inline or in a floating window.\nChart viewer. An interactive HTML chart with its own hover, zoom, pan and reset controls, inline or in a floating window.",
+    "crumbs": [
+      "Components",
+      "Overview"
+    ]
+  },
+  {
+    "objectID": "components.html#still-quartos-own-presentation",
+    "href": "components.html#still-quartos-own-presentation",
+    "title": "Components",
+    "section": "Still Quarto’s own presentation",
+    "text": "Still Quarto’s own presentation\n\nFigures and groups. Columns, tabsets, diagrams, and an image from Embla. The groups stay Quarto’s own presentation. The image uses Quarto’s folded Source.\nSaved notebook output. A real executed cell, separate from a fenced code block.\n\nChrome such as Areas, the Page List, and the centered measure is recorded on the Layout page.",
+    "crumbs": [
+      "Components",
+      "Overview"
+    ]
+  },
+  {
+    "objectID": "components/callouts.html",
+    "href": "components/callouts.html",
+    "title": "Callouts",
+    "section": "",
+    "text": "The extension maps native Quarto types to a fixed visual meaning: note is muted blue with info, tip is teal with flame, important is lavender with circle alert, warning is amber with triangle alert, and caution is coral with octagon alert. The icons are bundled local Lucide SVGs, exposed as CSS masks rather than a new runtime.\nThe shell, title, semantic alpha border and fill, 5px radius, icon, and chevron follow Quartz’s callout showcase as closely as Quarto’s DOM permits. Quarto’s five native types, their collapse behavior, and nested callouts are the current interface. Quartz’s additional families and aliases are not invented here.\nTo place two callouts side by side on wider screens, use .askr-grid. The Figures responsive-groups example shows the breakpoint and a paired callout example.",
+    "crumbs": [
+      "Components",
+      "Callouts"
+    ]
+  },
+  {
+    "objectID": "components/callouts.html#the-five-types",
+    "href": "components/callouts.html#the-five-types",
+    "title": "Callouts",
+    "section": "The five types",
+    "text": "The five types\n\n\n\n\n\n\nNoteNote\n\n\n\nUse note for context that informs but does not interrupt the main thread.\n\n\n\n\n\n\n\n\nTipTip\n\n\n\nUse tip for a helpful practice. The icon remains the flame at all depths.\n\n\n\n\n\n\n\n\nImportantImportant\n\n\n\nUse important for a material reader decision.\n\n\n\n\n\n\n\n\nWarningWarning\n\n\n\nUse warning when readers should inspect a condition before proceeding.\n\n\n\n\n\n\n\n\nCautionCaution\n\n\n\nUse caution for a concrete risk whose consequence should remain visible.",
+    "crumbs": [
+      "Components",
+      "Callouts"
+    ]
+  },
+  {
+    "objectID": "components/callouts.html#edge-cases",
+    "href": "components/callouts.html#edge-cases",
+    "title": "Callouts",
+    "section": "Edge cases",
+    "text": "Edge cases\n\n\n\n\n\n\nNoteA deliberately long custom native title that wraps naturally on a compact phone without changing the callout type\n\n\n\nLong custom titles remain part of the native header.\n\n\n\n\n\n\n\n\nThis is a native titleless, iconless simple tip. It is still semantically a tip.\n\n\n\n\n\n\n\n\n\nWarningCollapsed native warning\n\n\n\n\n\nThis body is available through Quarto’s own disclosure control. Askr replaces the chevron graphic and keeps the control centered with the title.\n\n\n\n\n\n\n\n\n\nCautionExpanded native caution\n\n\n\n\n\nMinimal appearance continues to be Quarto’s presentation choice, with Askr colors applied to the supported callout DOM.",
+    "crumbs": [
+      "Components",
+      "Callouts"
+    ]
+  },
+  {
+    "objectID": "components/callouts.html#nested-callouts",
+    "href": "components/callouts.html#nested-callouts",
+    "title": "Callouts",
+    "section": "Nested callouts",
+    "text": "Nested callouts\n\n\n\n\n\n\nTipPrepare the reader\n\n\n\nThe teal parent gives a helpful orientation.\n\n\n\n\n\n\nImportantPreserve a decision boundary\n\n\n\nThe lavender child carries the important condition, rather than inheriting teal.",
+    "crumbs": [
+      "Components",
+      "Callouts"
+    ]
+  },
+  {
+    "objectID": "components/callouts.html#limits",
+    "href": "components/callouts.html#limits",
+    "title": "Callouts",
+    "section": "Limits",
+    "text": "Limits\nThe theme contains a long native title and a nested callout without letting either widen the page. Do not put a table, a figure, and several paragraphs inside one callout; move that material into the article and leave the callout as the warning.",
+    "crumbs": [
+      "Components",
+      "Callouts"
+    ]
+  },
+  {
+    "objectID": "components/chart-viewer.html",
+    "href": "components/chart-viewer.html",
+    "title": "Chart viewer",
+    "section": "",
+    "text": "Inspect the sine curve using the chart’s own controls: hover for values, drag a rectangle to zoom, choose Pan to move, and use Reset axes to return. Expand opens the interactive HTML in a floating window. Askr provides the frame and window controls; Plotly draws and operates this example.",
     "crumbs": [
       "Components",
       "Viewers",
-      "Image viewer"
+      "Chart viewer"
+    ]
+  },
+  {
+    "objectID": "components/chart-viewer.html#inline-chart",
+    "href": "components/chart-viewer.html#inline-chart",
+    "title": "Chart viewer",
+    "section": "Inline chart",
+    "text": "Inline chart\nThe curve is a public mathematical illustration of \\(y = \\sin(x)\\), not a solver result. Its data, Plotly JavaScript and author-selected colors are contained in one local HTML file. It makes no runtime CDN request.\nInspect the sine curveOpen source chart\nThe chart’s light background and blue line are deliberate author choices. Changing the Askr theme changes the surrounding controls, while the chart keeps those colors. The floating chart is a separate view: it begins with its own axes, and its zoom does not replace the inline chart’s state.",
+    "crumbs": [
+      "Components",
+      "Viewers",
+      "Chart viewer"
+    ]
+  },
+  {
+    "objectID": "components/chart-viewer.html#button-only-entry",
+    "href": "components/chart-viewer.html#button-only-entry",
+    "title": "Chart viewer",
+    "section": "Button-only entry",
+    "text": "Button-only entry\nA page can offer a larger view without placing another chart in the article:\nOpen interactive chart\nClose the window or press Escape to return to reading. The chart’s own toolbar supplies its zoom, pan and reset commands; this window has no second set of Askr image controls.\nSee the Chart viewer guide for authoring and trusted HTML requirements, or Image viewer for static pictures. The example’s HTML source and Plotly MIT license are included locally.",
+    "crumbs": [
+      "Components",
+      "Viewers",
+      "Chart viewer"
     ]
   },
   {
@@ -1199,237 +1393,87 @@
     ]
   },
   {
-    "objectID": "components/chart-viewer.html",
-    "href": "components/chart-viewer.html",
-    "title": "Chart viewer",
+    "objectID": "components/image-viewer.html",
+    "href": "components/image-viewer.html",
+    "title": "Image viewer",
     "section": "",
-    "text": "Inspect the sine curve using the chart’s own controls: hover for values, drag a rectangle to zoom, choose Pan to move, and use Reset axes to return. Expand opens the interactive HTML in a floating window. Askr provides the frame and window controls; Plotly draws and operates this example.",
+    "text": "Inspect static SVG, PNG and JPEG images inline or in a floating window. Askr supplies zoom, pan and Fit controls for the image.\nClick an independent figure or its button to open Askr’s floating viewer. Use + / −, Fit, drag to pan or pinch to zoom. Escape returns to the article.\nThis button opens the same image and caption as the figure above. A button-only entry registers its own hidden image source:",
     "crumbs": [
       "Components",
       "Viewers",
-      "Chart viewer"
+      "Image viewer"
     ]
   },
   {
-    "objectID": "components/chart-viewer.html#inline-chart",
-    "href": "components/chart-viewer.html#inline-chart",
-    "title": "Chart viewer",
-    "section": "Inline chart",
-    "text": "Inline chart\nThe curve is a public mathematical illustration of \\(y = \\sin(x)\\), not a solver result. Its data, Plotly JavaScript and author-selected colors are contained in one local HTML file. It makes no runtime CDN request.\nInspect the sine curveOpen source chart\nThe chart’s light background and blue line are deliberate author choices. Changing the Askr theme changes the surrounding controls, while the chart keeps those colors. The floating chart is a separate view: it begins with its own axes, and its zoom does not replace the inline chart’s state.",
+    "objectID": "components/image-viewer.html#inline-interaction",
+    "href": "components/image-viewer.html#inline-interaction",
+    "title": "Image viewer",
+    "section": "Inline interaction",
+    "text": "Inline interaction\nThis PNG can be inspected directly in the article. Expand it after zooming: the same camera state follows you into the floating viewer and back.\n\n\n\n\n\n\nFigure 2: Bars and markers from Embla, displayed inline without a duplicate figure.",
     "crumbs": [
       "Components",
       "Viewers",
-      "Chart viewer"
+      "Image viewer"
     ]
   },
   {
-    "objectID": "components/chart-viewer.html#button-only-entry",
-    "href": "components/chart-viewer.html#button-only-entry",
-    "title": "Chart viewer",
-    "section": "Button-only entry",
-    "text": "Button-only entry\nA page can offer a larger view without placing another chart in the article:\nOpen interactive chart\nClose the window or press Escape to return to reading. The chart’s own toolbar supplies its zoom, pan and reset commands; this window has no second set of Askr image controls.\nSee the Chart viewer guide for authoring and trusted HTML requirements, or Image viewer for static pictures. The example’s HTML source and Plotly MIT license are included locally.",
+    "objectID": "components/image-viewer.html#svg-interaction",
+    "href": "components/image-viewer.html#svg-interaction",
+    "title": "Image viewer",
+    "section": "SVG interaction",
+    "text": "SVG interaction\nThis existing Askr icon is vector artwork, not a scientific layout. Its geometry remains sharp when enlarged. Its camera is independent of the PNG.",
     "crumbs": [
       "Components",
       "Viewers",
-      "Chart viewer"
+      "Image viewer"
     ]
   },
   {
-    "objectID": "components/callouts.html",
-    "href": "components/callouts.html",
-    "title": "Callouts",
-    "section": "",
-    "text": "The extension maps native Quarto types to a fixed visual meaning: note is muted blue with info, tip is teal with flame, important is lavender with circle alert, warning is amber with triangle alert, and caution is coral with octagon alert. The icons are bundled local Lucide SVGs, exposed as CSS masks rather than a new runtime.\nThe shell, title, semantic alpha border and fill, 5px radius, icon, and chevron follow Quartz’s callout showcase as closely as Quarto’s DOM permits. Quarto’s five native types, their collapse behavior, and nested callouts are the current interface. Quartz’s additional families and aliases are not invented here.\nTo place two callouts side by side on wider screens, use .askr-grid. The Figures responsive-groups example shows the breakpoint and a paired callout example.",
+    "objectID": "components/image-viewer.html#gallery",
+    "href": "components/image-viewer.html#gallery",
+    "title": "Image viewer",
+    "section": "Gallery",
+    "text": "Gallery\n\n\n\nPublic Embla figure: PNG source.\n\n\n\n\n\nThe same public figure encoded as JPEG; zoom does not add resolution.",
     "crumbs": [
       "Components",
-      "Callouts"
+      "Viewers",
+      "Image viewer"
     ]
   },
   {
-    "objectID": "components/callouts.html#the-five-types",
-    "href": "components/callouts.html#the-five-types",
-    "title": "Callouts",
-    "section": "The five types",
-    "text": "The five types\n\n\n\n\n\n\nNoteNote\n\n\n\nUse note for context that informs but does not interrupt the main thread.\n\n\n\n\n\n\n\n\nTipTip\n\n\n\nUse tip for a helpful practice. The icon remains the flame at all depths.\n\n\n\n\n\n\n\n\nImportantImportant\n\n\n\nUse important for a material reader decision.\n\n\n\n\n\n\n\n\nWarningWarning\n\n\n\nUse warning when readers should inspect a condition before proceeding.\n\n\n\n\n\n\n\n\nCautionCaution\n\n\n\nUse caution for a concrete risk whose consequence should remain visible.",
+    "objectID": "components/image-viewer.html#excluded-image",
+    "href": "components/image-viewer.html#excluded-image",
+    "title": "Image viewer",
+    "section": "Excluded image",
+    "text": "Excluded image\nThis image deliberately has no floating viewer:\n\n\n\nExcluded from Lightbox.",
     "crumbs": [
       "Components",
-      "Callouts"
+      "Viewers",
+      "Image viewer"
     ]
   },
   {
-    "objectID": "components/callouts.html#edge-cases",
-    "href": "components/callouts.html#edge-cases",
-    "title": "Callouts",
-    "section": "Edge cases",
-    "text": "Edge cases\n\n\n\n\n\n\nNoteA deliberately long custom native title that wraps naturally on a compact phone without changing the callout type\n\n\n\nLong custom titles remain part of the native header.\n\n\n\n\n\n\n\n\nThis is a native titleless, iconless simple tip. It is still semantically a tip.\n\n\n\n\n\n\n\n\n\nWarningCollapsed native warning\n\n\n\n\n\nThis body is available through Quarto’s own disclosure control. Askr replaces the chevron graphic and keeps the control centered with the title.\n\n\n\n\n\n\n\n\n\nCautionExpanded native caution\n\n\n\n\n\nMinimal appearance continues to be Quarto’s presentation choice, with Askr colors applied to the supported callout DOM.",
+    "objectID": "components/image-viewer.html#image-with-a-link",
+    "href": "components/image-viewer.html#image-with-a-link",
+    "title": "Image viewer",
+    "section": "Image with a link",
+    "text": "Image with a link\nThe image below remains a normal navigation link to the figure Usage page.\n\nSee Image viewer for opt-outs, button syntax, and grouped galleries.",
     "crumbs": [
       "Components",
-      "Callouts"
+      "Viewers",
+      "Image viewer"
     ]
   },
   {
-    "objectID": "components/callouts.html#nested-callouts",
-    "href": "components/callouts.html#nested-callouts",
-    "title": "Callouts",
-    "section": "Nested callouts",
-    "text": "Nested callouts\n\n\n\n\n\n\nTipPrepare the reader\n\n\n\nThe teal parent gives a helpful orientation.\n\n\n\n\n\n\nImportantPreserve a decision boundary\n\n\n\nThe lavender child carries the important condition, rather than inheriting teal.",
+    "objectID": "components/image-viewer.html#choose-the-viewer",
+    "href": "components/image-viewer.html#choose-the-viewer",
+    "title": "Image viewer",
+    "section": "Choose the viewer",
+    "text": "Choose the viewer\nUse this viewer when the delivered asset is a static image. A chart exported as HTML keeps its own hover, zoom and pan controls in the Chart viewer. See the Image viewer guide for authoring options.",
     "crumbs": [
       "Components",
-      "Callouts"
-    ]
-  },
-  {
-    "objectID": "components/callouts.html#limits",
-    "href": "components/callouts.html#limits",
-    "title": "Callouts",
-    "section": "Limits",
-    "text": "Limits\nThe theme contains a long native title and a nested callout without letting either widen the page. Do not put a table, a figure, and several paragraphs inside one callout; move that material into the article and leave the callout as the warning.",
-    "crumbs": [
-      "Components",
-      "Callouts"
-    ]
-  },
-  {
-    "objectID": "components.html",
-    "href": "components.html",
-    "title": "Components",
-    "section": "",
-    "text": "Most pages show how Askr styles native Quarto article components. The Cards page documents one opt-in authoring pattern built from Quarto’s native fenced divs. Each page below focuses on one family or pattern.",
-    "crumbs": [
-      "Components",
-      "Overview"
-    ]
-  },
-  {
-    "objectID": "components.html#already-changed",
-    "href": "components.html#already-changed",
-    "title": "Components",
-    "section": "Already changed",
-    "text": "Already changed\n\nHeadings. Level-two headings no longer draw Quarto’s bottom rule. A divider is an explicit --- instead.\nProse. Article links, highlight, list markers, blockquotes, and the content divider.\nCallouts. The five native types, their shell, icons, and disclosure chevron.\nCards. A CSS-only nested fenced-div pattern with a real heading and one title link.\nCode. Inline code, fenced blocks, and local overflow.\nTables. Header and cell rules.\nMathematics. Display math scrolls inside the measure.\nReferences. In-text citations and the reference list.\nImage viewer. Static SVG, PNG and JPEG with image zoom, pan and Fit, inline or in a floating window.\nChart viewer. An interactive HTML chart with its own hover, zoom, pan and reset controls, inline or in a floating window.",
-    "crumbs": [
-      "Components",
-      "Overview"
-    ]
-  },
-  {
-    "objectID": "components.html#still-quartos-own-presentation",
-    "href": "components.html#still-quartos-own-presentation",
-    "title": "Components",
-    "section": "Still Quarto’s own presentation",
-    "text": "Still Quarto’s own presentation\n\nFigures and groups. Columns, tabsets, diagrams, and an image from Embla. The groups stay Quarto’s own presentation. The image uses Quarto’s folded Source.\nSaved notebook output. A real executed cell, separate from a fenced code block.\n\nChrome such as Areas, the Page List, and the centered measure is recorded on the Layout page.",
-    "crumbs": [
-      "Components",
-      "Overview"
-    ]
-  },
-  {
-    "objectID": "components/cards.html",
-    "href": "components/cards.html",
-    "title": "Cards",
-    "section": "",
-    "text": "Askr cards use nested Quarto fenced divs. The shell has no click handler, and the heading link supplies the card’s primary navigation. Any links authored in the body keep their own native destinations.\nTo place two cards side by side on wider screens, use .askr-grid. The Figures responsive-groups example shows the breakpoint and a paired card example.",
-    "crumbs": [
-      "Components",
-      "Cards"
-    ]
-  },
-  {
-    "objectID": "components/cards.html#authoring-syntax",
-    "href": "components/cards.html#authoring-syntax",
-    "title": "Cards",
-    "section": "Authoring syntax",
-    "text": "Authoring syntax\nChoose a heading level that fits the surrounding page outline. The .unlisted class keeps the real heading out of the page table of contents; the title link retains native link behavior.\n:::: {.askr-card}\n::: {.askr-card-body}\n### [Title](target.qmd) {.askr-card-title .unlisted}\n\nShort supporting paragraph.\n:::\n::::\nThe outer .askr-card draws the card shell. .askr-card-body groups its content, and .askr-card-title styles the author-chosen heading. No JavaScript or whole-card link is involved.",
-    "crumbs": [
-      "Components",
-      "Cards"
-    ]
-  },
-  {
-    "objectID": "components/cards.html#gallery-examples",
-    "href": "components/cards.html#gallery-examples",
-    "title": "Cards",
-    "section": "Gallery examples",
-    "text": "Gallery examples\nThese two cards link to existing Usage pages. The longer Traditional Chinese heading demonstrates how CJK text wraps inside a card.\n\n\n安裝 Askr\nInstall Askr in a Quarto project and configure the site options you need.\n\n\n\n\n用 Areas、頁面清單與 Sections 整理網站導覽\nReview how Areas, the Page List, and the active page’s Sections work together.",
-    "crumbs": [
-      "Components",
-      "Cards"
-    ]
-  },
-  {
-    "objectID": "components/cards.html#migrate-existing-course-cards",
-    "href": "components/cards.html#migrate-existing-course-cards",
-    "title": "Cards",
-    "section": "Migrate existing course cards",
-    "text": "Migrate existing course cards\nAskr v0.12.0 introduced the Card component. Install the current release in the consumer project:\nquarto add arfiligol/askr@v0.14.0 --no-prompt\nRename only the old card classes as shown. Preserve heading text, heading level, link target, and description content. Remove Bootstrap’s generic card and card-body classes along with the old names.\n\n\n\nExisting class\nAskr Card class\n\n\n\n\n.card.course-card\n.askr-card\n\n\n.card-body\n.askr-card-body\n\n\n.course-card-title\n.askr-card-title\n\n\n\nAfter renaming the markup, remove only local CSS rules for the old course-card classes and retain unrelated consumer styles. Use the fenced-div pattern above for newly authored Cards.",
-    "crumbs": [
-      "Components",
-      "Cards"
-    ]
-  },
-  {
-    "objectID": "components/code.html",
-    "href": "components/code.html",
-    "title": "Code",
-    "section": "",
-    "text": "Inline code uses IBM Plex Mono on the highlight token. Fenced blocks use a transparent fill within a 1px frame with a 5px radius. Padding keeps the copy control clear of the first line.\nFilename blocks add a softly tinted header inside the same frame. Quarto supplies the source and the code-copy availability setting; Askr uses its shared text Copy button instead of Quarto’s icon-and-tooltip control.\nAfter a successful copy, the button shows Copied! with a green outline for about two seconds, then returns to Copy. Long lines in scroll-enabled blocks stay inside the block instead of widening the page.\nAn inline sample is askr-html.",
-    "crumbs": [
-      "Components",
-      "Code"
-    ]
-  },
-  {
-    "objectID": "components/code.html#filename-inside-a-callout",
-    "href": "components/code.html#filename-inside-a-callout",
-    "title": "Code",
-    "section": "Filename inside a callout",
-    "text": "Filename inside a callout\nA native filename labels the block without adding another card. Long paths scroll within the code area; the filename can wrap on a narrow screen.\n\n\n\n\n\n\nNoteExample output paths\n\n\n\n\n\nThese generic paths illustrate a report manifest, not a live filesystem.\n\n\nreports/example-run/output-manifest.txt\n\nlayout: /work/projects/example-study/runs/reference-model/exports/geometry/component-layout.svg\nresults: /work/projects/example-study/runs/reference-model/analysis/frequency-sweep/results.csv\nreport: /work/projects/example-study/runs/reference-model/reports/summary/index.html",
-    "crumbs": [
-      "Components",
-      "Code"
-    ]
-  },
-  {
-    "objectID": "components/code.html#limits",
-    "href": "components/code.html#limits",
-    "title": "Code",
-    "section": "Limits",
-    "text": "Limits\nThe filename example keeps a long source line inside its scrollable block. Do not wrap a paragraph in a code fence to force a measure; prose belongs in the article, and a fence is for source.",
-    "crumbs": [
-      "Components",
-      "Code"
-    ]
-  },
-  {
-    "objectID": "components/headings.html",
-    "href": "components/headings.html",
-    "title": "Headings",
-    "section": "",
-    "text": "Quarto’s article theme draws a line under h2. Askr removes that rule, including the anchored heading’s pseudo-element, and clears the extra padding. Headings stay Schibsted Grotesk, weight 700, with a tight letter-spacing. The page title above is the level-one sample.",
-    "crumbs": [
-      "Components",
-      "Headings"
-    ]
-  },
-  {
-    "objectID": "components/headings.html#level-two-has-no-underline",
-    "href": "components/headings.html#level-two-has-no-underline",
-    "title": "Headings",
-    "section": "Level two has no underline",
-    "text": "Level two has no underline\nThis heading is the change. There is no bottom border and no padding reserved for one.\n\nLevel three\nUsed for a step inside a section.\n\nLevel four\nUsed for a smaller break. Levels five and six share this size.\n\nLevel five\n\nLevel six\nA reading break is an ordinary thematic break, not a heading rule.\n\nThat rule is the content divider. It is not attached to the heading.",
-    "crumbs": [
-      "Components",
-      "Headings"
-    ]
-  },
-  {
-    "objectID": "components/headings.html#limits",
-    "href": "components/headings.html#limits",
-    "title": "Headings",
-    "section": "Limits",
-    "text": "Limits\nThe theme contains a heading that wraps onto a second line inside the measure. A heading that is really a paragraph should be split: keep the heading short, and put the explanation in the body.",
-    "crumbs": [
-      "Components",
-      "Headings"
+      "Viewers",
+      "Image viewer"
     ]
   },
   {
@@ -1459,7 +1503,7 @@
     "href": "components/mathematics.html#native-semantic-blocks",
     "title": "Mathematics",
     "section": "Native semantic blocks",
-    "text": "Native semantic blocks\nUse Quarto’s native identifiers (def-, thm-, prp-, lem-, cor-, rem-, exm-) and .proof for numbered definitions, theorems, propositions, lemmas, corollaries, remarks, examples and proofs.\n\nDefinition 1 (Angular frequency) Angular frequency is \\(\\omega = 2\\pi f\\) for frequency \\(f\\).\n\n\nProof. One cycle is \\(2\\pi\\) radians, so multiplying cycles per second by \\(2\\pi\\) gives radians per second.",
+    "text": "Native semantic blocks\nUse Quarto’s native identifiers (def-, thm-, prp-, lem-, cor-, rem-, exm-) and .proof for numbered definitions, theorems, propositions, lemmas, corollaries, remarks, examples and proofs.\n\nDefinition 1 (Angular frequency)  \n\nAngular frequency is the change in phase in radians per second.\nω=2πf\n\\omega = 2\\pi f\n\n\nω\\omega is measured in radians per second.\nff is measured in hertz.\n\n\n\n\nProof. One cycle is \\(2\\pi\\) radians, so multiplying cycles per second by \\(2\\pi\\) gives radians per second.",
     "crumbs": [
       "Components",
       "Mathematics"
@@ -2066,7 +2110,7 @@
     "href": "usage/add-askr.html",
     "title": "Add Askr",
     "section": "",
-    "text": "0.14.0 is the current release. The public format is askr-html. Quiet Quartz is the visual theme.\nThe installed copy lives at _extensions/arfiligol/askr. Askr does not fetch fonts, icons, or styles from a CDN.\nTo move to a newer tag, install that tag and render the project again. Commit the updated _extensions copy. Reinstall a reviewed tag instead of editing files inside _extensions/arfiligol/askr.",
+    "text": "0.15.0 is the current release. The public format is askr-html. Quiet Quartz is the visual theme.\nThe installed copy lives at _extensions/arfiligol/askr. Askr does not fetch fonts, icons, or styles from a CDN.\nTo move to a newer tag, install that tag and render the project again. Commit the updated _extensions copy. Reinstall a reviewed tag instead of editing files inside _extensions/arfiligol/askr.",
     "crumbs": [
       "Usage",
       "Add Askr"
@@ -2077,7 +2121,7 @@
     "href": "usage/add-askr.html#quarto-compatibility",
     "title": "Add Askr",
     "section": "Quarto compatibility",
-    "text": "Quarto compatibility\nAskr 0.14.0 retains support for stable Quarto releases in &gt;=1.9.38 &lt;1.11. Quarto 1.10.18 remains the reproducible gallery and CI baseline; consumers may use a stable release inside the supported range instead of that exact patch. Older tags retain their original requirements.\nSet respect-user-color-scheme: true to follow the reader’s system preference. Set smooth-scroll: false for consumers using the RequireJS compatibility setup. These remain consumer-selected options; Askr’s format defaults are unchanged.\nThe optional Logout and image viewer retain their existing configuration. See Protected docs and logout and Image viewer for configuration and ownership boundaries.",
+    "text": "Quarto compatibility\nAskr 0.15.0 retains support for stable Quarto releases in &gt;=1.9.38 &lt;1.11. Quarto 1.10.18 remains the reproducible gallery and CI baseline; consumers may use a stable release inside the supported range instead of that exact patch. Older tags retain their original requirements.\nSet respect-user-color-scheme: true to follow the reader’s system preference. Set smooth-scroll: false for consumers using the RequireJS compatibility setup. These remain consumer-selected options; Askr’s format defaults are unchanged.\nThe optional Logout and image viewer retain their existing configuration. See Protected docs and logout and Image viewer for configuration and ownership boundaries.",
     "crumbs": [
       "Usage",
       "Add Askr"
@@ -2209,7 +2253,7 @@
     "href": "usage/languages.html#configure-languages",
     "title": "Language selector",
     "section": "Configure languages",
-    "text": "Configure languages\nSet current to the code for this language project’s pages. Each entry provides a unique code, display label and exact destination href:\naskr:\n  languages:\n    current: zh-TW\n    items:\n      - code: zh-TW\n        label: 繁體中文\n        href: https://docs.example.org/\n      - code: en\n        label: English\n        href: https://docs.example.org/en/\nProvide at least two entries. Codes and labels must be nonempty scalar values, and codes must be unique. Each href must be an absolute HTTPS URL or a domain-root path such as /en/; protocol-relative paths such as //other.org and destinations containing whitespace are rejected during rendering. Set current explicitly in each language project’s configuration; Askr does not infer it from the current URL.",
+    "text": "Configure languages\nSet current to the code for this language project’s pages. Each entry provides a unique code, display label and exact destination href:\naskr:\n  languages:\n    current: zh-TW\n    pairing: same-path\n    items:\n      - code: zh-TW\n        label: 繁體中文\n        href: https://docs.example.org/\n      - code: en\n        label: English\n        href: https://docs.example.org/en/\nProvide at least two entries. Codes and labels must be nonempty scalar values, and codes must be unique. Each href must be an absolute HTTPS URL or a domain-root path such as /en/; protocol-relative paths such as //other.org and destinations containing whitespace are rejected during rendering. Set current explicitly in each language project’s configuration; Askr does not infer it from the current URL.",
     "crumbs": [
       "Usage",
       "Language selector"
@@ -2220,7 +2264,7 @@
     "href": "usage/languages.html#bilingual-gallery-example",
     "title": "Language selector",
     "section": "Bilingual Gallery example",
-    "text": "Bilingual Gallery example\nThe English site remains at /askr/, and its Traditional Chinese edition is a separate Quarto project at /askr/zh-TW/. Each site has its own navigation and search. The root project sets current: en; the Chinese project sets current: zh-TW. Selecting a language opens its configured homepage, not an automatically paired page in the other language.\nRun quarto render from the repository root to build both sites. The build stages the shared Askr extension, images and bibliography for the child project; the three executable examples live once in root _includes/ and are included by both sites. For a local preview, serve the output under the /askr/ path or configure local selector destinations; the published domain-root links do not match a prefix-less preview URL.\nAskr puts the configured href on a normal link, so the browser opens it in the current tab. It uses each code as both lang and hreflang, and marks the current item visually and with aria-current. The button shows the accessible name and tooltip Language: &lt;current label&gt;; the current language is also visible in the menu.\nAskr does not guess URLs, pair translated pages, remember language choices, change search, or translate content. If your native navbar already contains language links, remove those duplicates after configuring the Askr selector; Askr leaves authored navbar tools in place.\nThe selector uses Quarto’s bundled Bootstrap dropdown behavior for keyboard navigation, Escape and outside-click dismissal. Without JavaScript, the configuration stays inert and no button is shown.",
+    "text": "Bilingual Gallery example\nThe English site remains at /askr/, and its Traditional Chinese edition is a separate Quarto project at /askr/zh-TW/. Each site has its own navigation and search. The root project sets current: en; the Chinese project sets current: zh-TW. With pairing: same-path, selecting another language first checks the same path under that language’s configured href. If the page is missing or unavailable, the selector opens the configured homepage. This uses a same-origin HEAD request, so static hosting must return a not-found status for missing pages. With pairing omitted, selection always opens the homepage.\nRun quarto render from the repository root to build both sites. The build stages the shared Askr extension, images and bibliography for the child project; the three executable examples live once in root _includes/ and are included by both sites. For a local preview, serve the output under the /askr/ path or configure local selector destinations; the published domain-root links do not match a prefix-less preview URL.\nAskr puts the configured href on a normal link, so the browser opens it in the current tab. It uses each code as both lang and hreflang, and marks the current item visually and with aria-current. The button shows the accessible name and tooltip Language: &lt;current label&gt;; the current language is also visible in the menu.\nAskr does not guess unrelated URLs, remember language choices, change search, or translate content. If your native navbar already contains language links, remove those duplicates after configuring the Askr selector; Askr leaves authored navbar tools in place.\nThe selector uses Quarto’s bundled Bootstrap dropdown behavior for keyboard navigation, Escape and outside-click dismissal. Without JavaScript, the configuration stays inert and no button is shown.",
     "crumbs": [
       "Usage",
       "Language selector"

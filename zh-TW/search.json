@@ -26,7 +26,7 @@
     "href": "usage/versions.html#歷史版本網站",
     "title": "文件版本",
     "section": "歷史版本網站",
-    "text": "歷史版本網站\n0.13.3、0.13.2、0.13.1、0.13.0、0.12.1、0.12.0、0.11.0、0.10.0 與 0.9.0 快照都取自各版實際發布於 GitHub Pages 的網站；0.3.0 快照維持原樣。這些都是不再維護的歷史文件。\n目前的 0.14.0 版本選擇器在切換版本時會保留目前頁面的路徑、查詢參數與片段識別字。一般同源點擊會先檢查目的頁；若回應為 404，便開啟所選網站的首頁。若發生網路錯誤，則保留原目的頁。使用 Cmd／Ctrl 點擊或在新分頁開啟等特殊點擊，以及外部網址，都維持瀏覽器的原有行為；這些情況由網站主機顯示錯誤頁面。\n0.13.3、0.13.2、0.13.1、0.13.0、0.12.1、0.12.0、0.11.0、0.10.0 與 0.9.0 的版本清單都只有一個封存站內的 root，值為 ./，用來標示目前版本；所有版本連結都會開啟各自設定的首頁。凍結版 0.3.0 的版本清單使用網域根目錄路徑與固定連結，讓 /askr/ 前綴下的導覽正常運作。圖集的建置輔助工具會依根目錄版本清單產生封存版本的清單檔，不會改寫舊版 HTML。\n0.3.0 快照沒有本頁。選擇該版本時會前往其首頁，而不會開啟不存在的頁面。",
+    "text": "歷史版本網站\n0.14.0、0.13.3、0.13.2、0.13.1、0.13.0、0.12.1、0.12.0、0.11.0、0.10.0 與 0.9.0 快照都取自各版實際發布於 GitHub Pages 的網站；0.3.0 快照維持原樣。這些都是不再維護的歷史文件。\n目前的版本選擇器在切換版本時會保留目前頁面的路徑、查詢參數與片段識別字。一般同源點擊會先檢查目的頁；若回應為 404，便開啟所選網站的首頁。若發生網路錯誤，則保留原目的頁。使用 Cmd／Ctrl 點擊或在新分頁開啟等特殊點擊，以及外部網址，都維持瀏覽器的原有行為；這些情況由網站主機顯示錯誤頁面。\n0.14.0、0.13.3、0.13.2、0.13.1、0.13.0、0.12.1、0.12.0、0.11.0、0.10.0 與 0.9.0 的版本清單都只有一個封存站內的 root，值為 ./，用來標示目前版本；所有版本連結都會開啟各自設定的首頁。凍結版 0.3.0 的版本清單使用網域根目錄路徑與固定連結，讓 /askr/ 前綴下的導覽正常運作。圖集的建置輔助工具會依根目錄版本清單產生封存版本的清單檔，不會改寫舊版 HTML。\n0.3.0 快照沒有本頁。選擇該版本時會前往其首頁，而不會開啟不存在的頁面。",
     "crumbs": [
       "使用",
       "版本管理"
@@ -37,7 +37,7 @@
     "href": "usage/versions.html#發布新版本",
     "title": "文件版本",
     "section": "發布新版本",
-    "text": "發布新版本\n替換目前網站根目錄前，請先將實際發布中的網站放入來源封存目錄。例如，下一版發布前，先將 0.14.0 封存至 archives/v0.14.0/；下次建置會將快照複製到 _site/v0.14.0/，公開路徑仍為 /v0.14.0/，並在輸出目錄產生該封存版的清單檔。接著將 v0.14.0 加入 _scripts/build_zh_tw.py 的 ARCHIVED_SITES，並更新根目錄版本清單檔，列出新的目前版本並保留較舊版本。0.14.0 仍是目前版本時，清單只需保留一筆目前版本。網站使用者需自行發布及管理所屬網站。\n圖集也提供長標題範例。其版本清單欄位 longTitle 為選填，不會影響版本導覽。",
+    "text": "發布新版本\n替換目前網站根目錄前，請先將實際發布中的網站放入來源封存目錄。例如，下一版發布前，先將 0.15.0 封存至 archives/v0.15.0/；下次建置會將快照複製到 _site/v0.15.0/，公開路徑仍為 /v0.15.0/，並在輸出目錄產生該封存版的清單檔。接著將 v0.15.0 加入 _scripts/build_zh_tw.py 的 ARCHIVED_SITES，並更新根目錄版本清單檔，列出新的目前版本並保留較舊版本。0.15.0 仍是目前版本時，清單只需保留一筆目前版本。網站使用者需自行發布及管理所屬網站。\n圖集也提供長標題範例。其版本清單欄位 longTitle 為選填，不會影響版本導覽。",
     "crumbs": [
       "使用",
       "版本管理"
@@ -341,6 +341,17 @@
     ]
   },
   {
+    "objectID": "components/prose.html#link-previews",
+    "href": "components/prose.html#link-previews",
+    "title": "內文",
+    "section": "連結預覽",
+    "text": "連結預覽\n將游標移到角頻率、以鍵盤聚焦或用觸控點一下，就能先看公式與摘要。可從卡片開啟完整頁面，或按 Escape、點卡片外關閉。\n作者用 [連結文字](mathematics.qmd){.askr-preview} 啟用預覽，在目標頁用 ::: {.askr-link-summary} 標記一小段摘要。摘要可包含文字、清單和公式。同站目標未提供摘要時，連結照常開啟，例如標題範例。",
+    "crumbs": [
+      "元件",
+      "正文"
+    ]
+  },
+  {
     "objectID": "components/prose.html#清單",
     "href": "components/prose.html#清單",
     "title": "內文",
@@ -385,87 +396,270 @@
     ]
   },
   {
-    "objectID": "components/image-viewer.html",
-    "href": "components/image-viewer.html",
-    "title": "靜態圖片檢視器",
+    "objectID": "components/labels.html",
+    "href": "components/labels.html",
+    "title": "標籤",
     "section": "",
-    "text": "在正文或浮動視窗檢視靜態 SVG、PNG 與 JPEG。Askr 提供圖片縮放、平移與 Fit 控制項。\n點選獨立圖形或其按鈕，即可開啟 Askr 浮動檢視器。使用 + / −、Fit、拖曳平移或雙指縮放。按 Escape 可返回文章。\n此按鈕會開啟與上方圖形相同的圖片與說明文字。只有按鈕的項目會自行註冊隱藏的圖片來源：",
+    "text": "標籤可以放在標題下方、段落或表格中，用短文字標示文件狀態、主題或適用範圍。",
     "crumbs": [
       "元件",
-      "檢視器",
-      "靜態圖片檢視器"
+      "標籤"
     ]
   },
   {
-    "objectID": "components/image-viewer.html#行內互動",
-    "href": "components/image-viewer.html#行內互動",
-    "title": "靜態圖片檢視器",
-    "section": "行內互動",
-    "text": "行內互動\n這張 PNG 可直接在文章內檢視。縮放後再展開：相同的檢視狀態會隨圖片移至浮動檢視器，返回時也會保留。\n\n\n\n\n\n\n圖 2: Embla 的長條與標記圖，直接顯示於本文，沒有重複圖形。",
+    "objectID": "components/labels.html#加入標籤",
+    "href": "components/labels.html#加入標籤",
+    "title": "標籤",
+    "section": "加入標籤",
+    "text": "加入標籤\n用 .askr-label 套用標籤樣式，再加上一個色名類別。下例用深海軍藍標示「技術預覽」。\n技術預覽\n[技術預覽]{.askr-label .askr-label-navy}\n文字與顏色可各自選擇。只寫 .askr-label 時會使用石板灰。標籤文字可用 Quarto 站內搜尋找到。若要依分類篩選頁面清單，請使用 Quarto 的 categories。",
     "crumbs": [
       "元件",
-      "檢視器",
-      "靜態圖片檢視器"
+      "標籤"
     ]
   },
   {
-    "objectID": "components/image-viewer.html#svg-互動",
-    "href": "components/image-viewer.html#svg-互動",
-    "title": "靜態圖片檢視器",
-    "section": "SVG 互動",
-    "text": "SVG 互動\n此既有 Askr 圖示是向量圖稿，不是科學版圖。放大時幾何邊緣仍清晰，且其檢視狀態與 PNG 分開。",
+    "objectID": "components/labels.html#色票",
+    "href": "components/labels.html#色票",
+    "title": "標籤",
+    "section": "色票",
+    "text": "色票\n每組色票下方列出色名；加上 .askr-label- 前綴即可使用。\n\n中性與暖灰\n石板灰 暖石灰 淺砂色\nslate · stone · sand\n\n\n綠與青\n淺薄荷綠 鼠尾草綠 橄欖綠 霧青 深松綠\nmint · sage · olive · teal · pine\n\n\n藍與紫\n淡天空藍 灰牛仔藍 深海軍藍 長春花藍紫 淺薰衣草紫 深梅紫\nsky · denim · navy · periwinkle · lavender · plum\n\n\n黃、橙與紅\n淡奶油黃 柔琥珀 淡蜜桃 陶土橘 淡玫瑰紅 深莓紅\nbutter · amber · peach · terracotta · rose · berry",
     "crumbs": [
       "元件",
-      "檢視器",
-      "靜態圖片檢視器"
+      "標籤"
     ]
   },
   {
-    "objectID": "components/image-viewer.html#圖集",
-    "href": "components/image-viewer.html#圖集",
-    "title": "靜態圖片檢視器",
-    "section": "圖集",
-    "text": "圖集\n\n\n\nEmbla 公開圖形：PNG 來源。\n\n\n\n\n\n同一公開圖形的 JPEG 編碼；縮放不會增加解析度。",
+    "objectID": "components/headings.html",
+    "href": "components/headings.html",
+    "title": "標題",
+    "section": "",
+    "text": "Quarto 文章主題會在 h2 下方畫線。Askr 會移除這條線，包括錨點標題的偽元素，並清除多餘內距。標題仍使用字重 700、字距緊密的 Schibsted Grotesk。上方頁面標題是第一層標題範例。",
     "crumbs": [
       "元件",
-      "檢視器",
-      "靜態圖片檢視器"
+      "標題"
     ]
   },
   {
-    "objectID": "components/image-viewer.html#排除的圖片",
-    "href": "components/image-viewer.html#排除的圖片",
-    "title": "靜態圖片檢視器",
-    "section": "排除的圖片",
-    "text": "排除的圖片\n這張圖片不會開啟浮動檢視器：\n\n\n\n已排除 Lightbox。",
+    "objectID": "components/headings.html#第二層標題沒有底線",
+    "href": "components/headings.html#第二層標題沒有底線",
+    "title": "標題",
+    "section": "第二層標題沒有底線",
+    "text": "第二層標題沒有底線\n此標題展示了這項變更：下方沒有邊框，也不會預留邊框空間。\n\n第三層標題\n用於章節中的步驟。\n\n第四層標題\n用於較小的段落區隔。第五與第六層標題沿用此字級。\n\n第五層標題\n\n第六層標題\n閱讀段落間的分隔是一般主題分隔線，不是標題底線。\n\n這條線是內容分隔線，並不附屬於標題。",
     "crumbs": [
       "元件",
-      "檢視器",
-      "靜態圖片檢視器"
+      "標題"
     ]
   },
   {
-    "objectID": "components/image-viewer.html#帶連結的圖片",
-    "href": "components/image-viewer.html#帶連結的圖片",
-    "title": "靜態圖片檢視器",
-    "section": "帶連結的圖片",
-    "text": "帶連結的圖片\n下方圖片仍是一般導覽連結，會前往圖形使用指南。\n\n請見圖片檢視器，了解排除方式、按鈕語法與分組圖集。",
+    "objectID": "components/headings.html#限制",
+    "href": "components/headings.html#限制",
+    "title": "標題",
+    "section": "限制",
+    "text": "限制\n主題包含一個會在閱讀欄內換成兩行的標題。若標題實際上是段落，應拆開處理：標題保持簡短，說明則放入本文。",
     "crumbs": [
       "元件",
-      "檢視器",
-      "靜態圖片檢視器"
+      "標題"
     ]
   },
   {
-    "objectID": "components/image-viewer.html#選擇檢視器",
-    "href": "components/image-viewer.html#選擇檢視器",
-    "title": "靜態圖片檢視器",
-    "section": "選擇檢視器",
-    "text": "選擇檢視器\n交付內容是靜態圖片時，使用圖片檢視器。匯出為 HTML 的互動圖表則可透過圖表檢視器保留原有的資料提示、縮放與平移控制。撰寫方式請見圖片檢視器指南。",
+    "objectID": "components/code.html",
+    "href": "components/code.html",
+    "title": "程式碼",
+    "section": "",
+    "text": "行內程式碼會在醒目提示底色上使用 IBM Plex Mono。圍欄區塊以透明填色、1px 外框與 5px 圓角呈現，並保留足夠內距，避免 Copy 按鈕遮住第一行。檔名區塊會在同一外框內加上淡色標題列。\n程式碼來源與 code-copy 是否啟用仍由 Quarto 提供；Askr 改用共用的文字 Copy 按鈕，取代 Quarto 原本帶圖示與工具提示的控制項。複製成功後，按鈕本身會顯示 Copied! 並加上綠色外框，約兩秒後恢復為 Copy。\n設為捲動的區塊會讓長行留在區塊內，不會撐寬整頁。\n行內範例為 askr-html。",
+    "crumbs": [
+      "元件",
+      "程式碼"
+    ]
+  },
+  {
+    "objectID": "components/code.html#提示區塊中的檔名",
+    "href": "components/code.html#提示區塊中的檔名",
+    "title": "程式碼",
+    "section": "提示區塊中的檔名",
+    "text": "提示區塊中的檔名\n原生檔名可標示程式碼內容，不必另外套一層卡片。長路徑會在程式碼區域內捲動；窄畫面上的檔名則可換行。\n\n\n\n\n\n\n註釋輸出路徑範例\n\n\n\n\n\n以下通用路徑用來展示報告清單，不對應實際檔案系統。\n\n\nreports/example-run/output-manifest.txt\n\nlayout: /work/projects/example-study/runs/reference-model/exports/geometry/component-layout.svg\nresults: /work/projects/example-study/runs/reference-model/analysis/frequency-sweep/results.csv\nreport: /work/projects/example-study/runs/reference-model/reports/summary/index.html",
+    "crumbs": [
+      "元件",
+      "程式碼"
+    ]
+  },
+  {
+    "objectID": "components/code.html#限制",
+    "href": "components/code.html#限制",
+    "title": "程式碼",
+    "section": "限制",
+    "text": "限制\n檔名範例會讓長行在可捲動區塊內顯示。請勿為了限制閱讀欄寬度而把段落包進程式碼圍欄：內文應放在文章中，圍欄則用來呈現原始碼。",
+    "crumbs": [
+      "元件",
+      "程式碼"
+    ]
+  },
+  {
+    "objectID": "components/cards.html",
+    "href": "components/cards.html",
+    "title": "卡片",
+    "section": "",
+    "text": "Askr 卡片使用 Quarto 原生的 fenced div（圍欄式區塊）語法。卡片外框沒有點擊處理， 標題連結是卡片的主要導覽方式；若在本文加入其他連結，仍會使用各自的原生目的地。\n若要在較寬螢幕並排呈現兩張卡片，請使用 .askr-grid。圖形頁的響應式群組範例說明斷點並展示一組卡片。",
+    "crumbs": [
+      "元件",
+      "卡片"
+    ]
+  },
+  {
+    "objectID": "components/cards.html#撰寫語法",
+    "href": "components/cards.html#撰寫語法",
+    "title": "卡片",
+    "section": "撰寫語法",
+    "text": "撰寫語法\n請依照頁面章節結構選擇標題層級。.unlisted 會讓這個實際標題不列入頁面目錄； 標題連結仍保有原生連結行為。\n:::: {.askr-card}\n::: {.askr-card-body}\n### [標題](target.qmd) {.askr-card-title .unlisted}\n\n簡短的補充段落。\n:::\n::::\n外層 .askr-card 呈現卡片外框，.askr-card-body 群組卡片內容， .askr-card-title 則設定作者選定的標題樣式。此寫法不使用 JavaScript， 也不會讓整張卡片都成為連結。",
+    "crumbs": [
+      "元件",
+      "卡片"
+    ]
+  },
+  {
+    "objectID": "components/cards.html#展示範例",
+    "href": "components/cards.html#展示範例",
+    "title": "卡片",
+    "section": "展示範例",
+    "text": "展示範例\n以下兩張卡片連至既有的使用指南。較長的繁體中文標題可用來檢視中日韓文字在卡片內的換行情形。\n\n\n安裝 Askr\n在 Quarto 專案安裝 Askr，並設定所需的網站選項。\n\n\n\n\n用 Areas、頁面清單與 Sections 整理網站導覽\n了解導覽區域、頁面清單與目前頁面的章節如何搭配運作。",
+    "crumbs": [
+      "元件",
+      "卡片"
+    ]
+  },
+  {
+    "objectID": "components/cards.html#遷移既有課程卡片",
+    "href": "components/cards.html#遷移既有課程卡片",
+    "title": "卡片",
+    "section": "遷移既有課程卡片",
+    "text": "遷移既有課程卡片\nAskr v0.12.0 新增卡片元件。請在使用中的 Quarto 專案安裝目前版本：\nquarto add arfiligol/askr@v0.14.0 --no-prompt\n只替換下列舊卡片類別，保留標題文字、標題層級、連結目的地與說明內容； 同時移除 Bootstrap 通用的 card 與 card-body 類別。\n\n\n\n既有類別\nAskr 卡片類別\n\n\n\n\n.card.course-card\n.askr-card\n\n\n.card-body\n.askr-card-body\n\n\n.course-card-title\n.askr-card-title\n\n\n\n更新標記後，只移除本機針對舊課程卡片類別的 CSS 規則，保留其他專案樣式。 新撰寫的卡片則使用上方 fenced div 語法。",
+    "crumbs": [
+      "元件",
+      "卡片"
+    ]
+  },
+  {
+    "objectID": "components.html",
+    "href": "components.html",
+    "title": "元件",
+    "section": "",
+    "text": "多數頁面介紹 Askr 如何調整 Quarto 原生文章元件的樣式；「卡片」頁則說明一種以 Quarto 原生區塊語法撰寫的選用格式。以下每頁聚焦於一類元件或寫法。",
+    "crumbs": [
+      "元件",
+      "元件總覽"
+    ]
+  },
+  {
+    "objectID": "components.html#已調整",
+    "href": "components.html#已調整",
+    "title": "元件",
+    "section": "已調整",
+    "text": "已調整\n\n標題。第二層標題不再自動畫出 Quarto 底線；分隔線改由明確的 --- 表示。\n內文。文章連結、醒目文字、清單標記、引文與內容分隔線。\n提示框。五種原生類型及其外框、圖示與展開箭頭。\n卡片。以巢狀 fenced div 組成卡片，保留真正的標題與單一標題連結，且不需 JavaScript。\n標籤。可搜尋的行內標籤，提供 20 種半透明配色。\n程式碼。行內程式碼、圍欄程式碼區塊與本機溢位處理。\n表格。表頭與儲存格的分隔線。\n數學公式。展示公式會在內容寬度內捲動。\n參考文獻。文中引用與參考文獻清單。\n靜態圖片檢視器。靜態 SVG、PNG 與 JPEG，可在正文或浮動視窗中縮放、平移與 Fit。\n互動圖表檢視器。互動 HTML 圖表，可在正文或浮動視窗中保留原有的資料提示、縮放、平移與重設控制項。",
+    "crumbs": [
+      "元件",
+      "元件總覽"
+    ]
+  },
+  {
+    "objectID": "components.html#保留-quarto-原有呈現方式",
+    "href": "components.html#保留-quarto-原有呈現方式",
+    "title": "元件",
+    "section": "保留 Quarto 原有呈現方式",
+    "text": "保留 Quarto 原有呈現方式\n\n圖形與群組。欄、分頁、圖表，以及一張來自 Embla 的圖片。群組仍使用 Quarto 原有呈現方式；圖片使用 Quarto 摺疊的 Source。\n已儲存的 Notebook 輸出。實際執行過的儲存格，與圍欄程式碼區塊不同。\n\n網站外框，例如區域、頁面清單與置中閱讀欄，請見版面。",
+    "crumbs": [
+      "元件",
+      "元件總覽"
+    ]
+  },
+  {
+    "objectID": "components/callouts.html",
+    "href": "components/callouts.html",
+    "title": "提示框",
+    "section": "",
+    "text": "擴充套件將 Quarto 原生類型對應至固定的視覺意義：note 使用柔和藍色與資訊圖示，tip 使用藍綠色與火焰圖示，important 使用薰衣草紫與警示圓形圖示，warning 使用琥珀色與三角形警示圖示，caution 使用珊瑚色與八角形警示圖示。圖示是本機隨附的 Lucide SVG，透過 CSS 遮罩呈現，不需新增執行環境。\n在 Quarto DOM 容許的範圍內，外框、標題、語意化透明邊框與填色、5px 圓角、圖示和箭頭都盡量貼近 Quartz 的提示框範例。Quarto 的五種原生類型、收合行為與巢狀提示框就是目前的介面；此處不另行創造 Quartz 的其他類型與別名。\n若要在較寬螢幕並排呈現兩個提示框，請使用 .askr-grid。圖形頁的響應式群組範例說明斷點並展示一組提示框。",
+    "crumbs": [
+      "元件",
+      "提示區塊"
+    ]
+  },
+  {
+    "objectID": "components/callouts.html#五種提示框",
+    "href": "components/callouts.html#五種提示框",
+    "title": "提示框",
+    "section": "五種提示框",
+    "text": "五種提示框\n\n\n\n\n\n\n註釋說明\n\n\n\n使用說明提示提供背景資訊，但不打斷主要脈絡。\n\n\n\n\n\n\n\n\n提示提示\n\n\n\n使用提示提供實用做法。無論巢狀深度為何，圖示都維持火焰。\n\n\n\n\n\n\n\n\n重要重要\n\n\n\n使用重要提示標示會影響讀者決策的資訊。\n\n\n\n\n\n\n\n\n警告警告\n\n\n\n若讀者應先檢查某個條件再繼續，請使用警告。\n\n\n\n\n\n\n\n\n注意注意\n\n\n\n若有具體風險，且其後果應持續清楚可見，請使用注意提示。",
+    "crumbs": [
+      "元件",
+      "提示區塊"
+    ]
+  },
+  {
+    "objectID": "components/callouts.html#邊界案例",
+    "href": "components/callouts.html#邊界案例",
+    "title": "提示框",
+    "section": "邊界案例",
+    "text": "邊界案例\n\n\n\n\n\n\n註釋這段刻意較長的原生自訂標題，在窄版手機上會自然換行，而不會改變提示框類型\n\n\n\n較長的自訂標題仍屬於原生標題列。\n\n\n\n\n\n\n\n\n這是原生的無標題、無圖示簡潔提示框，語意類型仍是 tip。\n\n\n\n\n\n\n\n\n\n警告已收合的原生警告\n\n\n\n\n\n可透過 Quarto 原生展開控制查看本文。Askr 只替換箭頭圖樣，並讓控制項與標題置中對齊。\n\n\n\n\n\n\n\n\n\n注意已展開的原生注意提示\n\n\n\n\n\nminimal 外觀仍由 Quarto 選擇呈現方式，Askr 只套用至受支援的提示框 DOM 色彩。",
+    "crumbs": [
+      "元件",
+      "提示區塊"
+    ]
+  },
+  {
+    "objectID": "components/callouts.html#巢狀提示框",
+    "href": "components/callouts.html#巢狀提示框",
+    "title": "提示框",
+    "section": "巢狀提示框",
+    "text": "巢狀提示框\n\n\n\n\n\n\n提示先協助讀者掌握方向\n\n\n\n藍綠色的外層提供實用導讀。\n\n\n\n\n\n\n重要保留決策界線\n\n\n\n薰衣草紫的內層承載重要條件，不會沿用外層的藍綠色。",
+    "crumbs": [
+      "元件",
+      "提示區塊"
+    ]
+  },
+  {
+    "objectID": "components/callouts.html#限制",
+    "href": "components/callouts.html#限制",
+    "title": "提示框",
+    "section": "限制",
+    "text": "限制\n主題在頁面不變寬的情況下，容納較長的原生標題與巢狀提示框。請勿在單一提示框中放入表格、圖形與多段文字；將這些內容移到文章本文，讓提示框只負責呈現警告。",
+    "crumbs": [
+      "元件",
+      "提示區塊"
+    ]
+  },
+  {
+    "objectID": "components/chart-viewer.html",
+    "href": "components/chart-viewer.html",
+    "title": "互動圖表檢視器",
+    "section": "",
+    "text": "使用圖表本身的控制項探索正弦曲線：將游標移至曲線查看數值，拖曳矩形區域放大，選擇 Pan 平移，或使用 Reset axes 回復座標範圍。「展開」會在浮動視窗開啟互動 HTML。Askr 提供外框與視窗控制項，Plotly 則負責繪圖與圖表操作。",
     "crumbs": [
       "元件",
       "檢視器",
-      "靜態圖片檢視器"
+      "互動圖表檢視器"
+    ]
+  },
+  {
+    "objectID": "components/chart-viewer.html#正文中的圖表",
+    "href": "components/chart-viewer.html#正文中的圖表",
+    "title": "互動圖表檢視器",
+    "section": "正文中的圖表",
+    "text": "正文中的圖表\n這是 \\(y = \\sin(x)\\) 的公開數學示意圖。資料、Plotly JavaScript 與作者指定的配色都包含在同一個本地 HTML 檔案中，載入後不需要向 CDN 請求資源。\n探索正弦曲線開啟原始圖表\n圖表的淺色底與藍線是作者的配色。切換 Askr 主題時，周圍控制項會跟著切換，圖表則保留這些顏色。浮動圖表是獨立的檢視，會以自己的座標範圍開始操作；其中的縮放不會取代正文圖表的狀態。",
+    "crumbs": [
+      "元件",
+      "檢視器",
+      "互動圖表檢視器"
+    ]
+  },
+  {
+    "objectID": "components/chart-viewer.html#只有按鈕的入口",
+    "href": "components/chart-viewer.html#只有按鈕的入口",
+    "title": "互動圖表檢視器",
+    "section": "只有按鈕的入口",
+    "text": "只有按鈕的入口\n若只想提供較大的檢視入口，可在正文放置按鈕：\n開啟互動圖表\n關閉視窗或按 Escape 即可返回閱讀。縮放、平移與重設都由圖表原有工具列提供，浮動視窗不會再加入一組 Askr 圖片控制項。\n撰寫方式與可信任 HTML 的要求請見圖表檢視器指南；靜態圖片請見圖片檢視器。本地也附上範例的 HTML 來源與 Plotly MIT 授權。",
+    "crumbs": [
+      "元件",
+      "檢視器",
+      "互動圖表檢視器"
     ]
   },
   {
@@ -590,237 +784,87 @@
     ]
   },
   {
-    "objectID": "components/chart-viewer.html",
-    "href": "components/chart-viewer.html",
-    "title": "互動圖表檢視器",
+    "objectID": "components/image-viewer.html",
+    "href": "components/image-viewer.html",
+    "title": "靜態圖片檢視器",
     "section": "",
-    "text": "使用圖表本身的控制項探索正弦曲線：將游標移至曲線查看數值，拖曳矩形區域放大，選擇 Pan 平移，或使用 Reset axes 回復座標範圍。「展開」會在浮動視窗開啟互動 HTML。Askr 提供外框與視窗控制項，Plotly 則負責繪圖與圖表操作。",
+    "text": "在正文或浮動視窗檢視靜態 SVG、PNG 與 JPEG。Askr 提供圖片縮放、平移與 Fit 控制項。\n點選獨立圖形或其按鈕，即可開啟 Askr 浮動檢視器。使用 + / −、Fit、拖曳平移或雙指縮放。按 Escape 可返回文章。\n此按鈕會開啟與上方圖形相同的圖片與說明文字。只有按鈕的項目會自行註冊隱藏的圖片來源：",
     "crumbs": [
       "元件",
       "檢視器",
-      "互動圖表檢視器"
+      "靜態圖片檢視器"
     ]
   },
   {
-    "objectID": "components/chart-viewer.html#正文中的圖表",
-    "href": "components/chart-viewer.html#正文中的圖表",
-    "title": "互動圖表檢視器",
-    "section": "正文中的圖表",
-    "text": "正文中的圖表\n這是 \\(y = \\sin(x)\\) 的公開數學示意圖。資料、Plotly JavaScript 與作者指定的配色都包含在同一個本地 HTML 檔案中，載入後不需要向 CDN 請求資源。\n探索正弦曲線開啟原始圖表\n圖表的淺色底與藍線是作者的配色。切換 Askr 主題時，周圍控制項會跟著切換，圖表則保留這些顏色。浮動圖表是獨立的檢視，會以自己的座標範圍開始操作；其中的縮放不會取代正文圖表的狀態。",
+    "objectID": "components/image-viewer.html#行內互動",
+    "href": "components/image-viewer.html#行內互動",
+    "title": "靜態圖片檢視器",
+    "section": "行內互動",
+    "text": "行內互動\n這張 PNG 可直接在文章內檢視。縮放後再展開：相同的檢視狀態會隨圖片移至浮動檢視器，返回時也會保留。\n\n\n\n\n\n\n圖 2: Embla 的長條與標記圖，直接顯示於本文，沒有重複圖形。",
     "crumbs": [
       "元件",
       "檢視器",
-      "互動圖表檢視器"
+      "靜態圖片檢視器"
     ]
   },
   {
-    "objectID": "components/chart-viewer.html#只有按鈕的入口",
-    "href": "components/chart-viewer.html#只有按鈕的入口",
-    "title": "互動圖表檢視器",
-    "section": "只有按鈕的入口",
-    "text": "只有按鈕的入口\n若只想提供較大的檢視入口，可在正文放置按鈕：\n開啟互動圖表\n關閉視窗或按 Escape 即可返回閱讀。縮放、平移與重設都由圖表原有工具列提供，浮動視窗不會再加入一組 Askr 圖片控制項。\n撰寫方式與可信任 HTML 的要求請見圖表檢視器指南；靜態圖片請見圖片檢視器。本地也附上範例的 HTML 來源與 Plotly MIT 授權。",
+    "objectID": "components/image-viewer.html#svg-互動",
+    "href": "components/image-viewer.html#svg-互動",
+    "title": "靜態圖片檢視器",
+    "section": "SVG 互動",
+    "text": "SVG 互動\n此既有 Askr 圖示是向量圖稿，不是科學版圖。放大時幾何邊緣仍清晰，且其檢視狀態與 PNG 分開。",
     "crumbs": [
       "元件",
       "檢視器",
-      "互動圖表檢視器"
+      "靜態圖片檢視器"
     ]
   },
   {
-    "objectID": "components/callouts.html",
-    "href": "components/callouts.html",
-    "title": "提示框",
-    "section": "",
-    "text": "擴充套件將 Quarto 原生類型對應至固定的視覺意義：note 使用柔和藍色與資訊圖示，tip 使用藍綠色與火焰圖示，important 使用薰衣草紫與警示圓形圖示，warning 使用琥珀色與三角形警示圖示，caution 使用珊瑚色與八角形警示圖示。圖示是本機隨附的 Lucide SVG，透過 CSS 遮罩呈現，不需新增執行環境。\n在 Quarto DOM 容許的範圍內，外框、標題、語意化透明邊框與填色、5px 圓角、圖示和箭頭都盡量貼近 Quartz 的提示框範例。Quarto 的五種原生類型、收合行為與巢狀提示框就是目前的介面；此處不另行創造 Quartz 的其他類型與別名。\n若要在較寬螢幕並排呈現兩個提示框，請使用 .askr-grid。圖形頁的響應式群組範例說明斷點並展示一組提示框。",
+    "objectID": "components/image-viewer.html#圖集",
+    "href": "components/image-viewer.html#圖集",
+    "title": "靜態圖片檢視器",
+    "section": "圖集",
+    "text": "圖集\n\n\n\nEmbla 公開圖形：PNG 來源。\n\n\n\n\n\n同一公開圖形的 JPEG 編碼；縮放不會增加解析度。",
     "crumbs": [
       "元件",
-      "提示區塊"
+      "檢視器",
+      "靜態圖片檢視器"
     ]
   },
   {
-    "objectID": "components/callouts.html#五種提示框",
-    "href": "components/callouts.html#五種提示框",
-    "title": "提示框",
-    "section": "五種提示框",
-    "text": "五種提示框\n\n\n\n\n\n\n註釋說明\n\n\n\n使用說明提示提供背景資訊，但不打斷主要脈絡。\n\n\n\n\n\n\n\n\n提示提示\n\n\n\n使用提示提供實用做法。無論巢狀深度為何，圖示都維持火焰。\n\n\n\n\n\n\n\n\n重要重要\n\n\n\n使用重要提示標示會影響讀者決策的資訊。\n\n\n\n\n\n\n\n\n警告警告\n\n\n\n若讀者應先檢查某個條件再繼續，請使用警告。\n\n\n\n\n\n\n\n\n注意注意\n\n\n\n若有具體風險，且其後果應持續清楚可見，請使用注意提示。",
+    "objectID": "components/image-viewer.html#排除的圖片",
+    "href": "components/image-viewer.html#排除的圖片",
+    "title": "靜態圖片檢視器",
+    "section": "排除的圖片",
+    "text": "排除的圖片\n這張圖片不會開啟浮動檢視器：\n\n\n\n已排除 Lightbox。",
     "crumbs": [
       "元件",
-      "提示區塊"
+      "檢視器",
+      "靜態圖片檢視器"
     ]
   },
   {
-    "objectID": "components/callouts.html#邊界案例",
-    "href": "components/callouts.html#邊界案例",
-    "title": "提示框",
-    "section": "邊界案例",
-    "text": "邊界案例\n\n\n\n\n\n\n註釋這段刻意較長的原生自訂標題，在窄版手機上會自然換行，而不會改變提示框類型\n\n\n\n較長的自訂標題仍屬於原生標題列。\n\n\n\n\n\n\n\n\n這是原生的無標題、無圖示簡潔提示框，語意類型仍是 tip。\n\n\n\n\n\n\n\n\n\n警告已收合的原生警告\n\n\n\n\n\n可透過 Quarto 原生展開控制查看本文。Askr 只替換箭頭圖樣，並讓控制項與標題置中對齊。\n\n\n\n\n\n\n\n\n\n注意已展開的原生注意提示\n\n\n\n\n\nminimal 外觀仍由 Quarto 選擇呈現方式，Askr 只套用至受支援的提示框 DOM 色彩。",
+    "objectID": "components/image-viewer.html#帶連結的圖片",
+    "href": "components/image-viewer.html#帶連結的圖片",
+    "title": "靜態圖片檢視器",
+    "section": "帶連結的圖片",
+    "text": "帶連結的圖片\n下方圖片仍是一般導覽連結，會前往圖形使用指南。\n\n請見圖片檢視器，了解排除方式、按鈕語法與分組圖集。",
     "crumbs": [
       "元件",
-      "提示區塊"
+      "檢視器",
+      "靜態圖片檢視器"
     ]
   },
   {
-    "objectID": "components/callouts.html#巢狀提示框",
-    "href": "components/callouts.html#巢狀提示框",
-    "title": "提示框",
-    "section": "巢狀提示框",
-    "text": "巢狀提示框\n\n\n\n\n\n\n提示先協助讀者掌握方向\n\n\n\n藍綠色的外層提供實用導讀。\n\n\n\n\n\n\n重要保留決策界線\n\n\n\n薰衣草紫的內層承載重要條件，不會沿用外層的藍綠色。",
+    "objectID": "components/image-viewer.html#選擇檢視器",
+    "href": "components/image-viewer.html#選擇檢視器",
+    "title": "靜態圖片檢視器",
+    "section": "選擇檢視器",
+    "text": "選擇檢視器\n交付內容是靜態圖片時，使用圖片檢視器。匯出為 HTML 的互動圖表則可透過圖表檢視器保留原有的資料提示、縮放與平移控制。撰寫方式請見圖片檢視器指南。",
     "crumbs": [
       "元件",
-      "提示區塊"
-    ]
-  },
-  {
-    "objectID": "components/callouts.html#限制",
-    "href": "components/callouts.html#限制",
-    "title": "提示框",
-    "section": "限制",
-    "text": "限制\n主題在頁面不變寬的情況下，容納較長的原生標題與巢狀提示框。請勿在單一提示框中放入表格、圖形與多段文字；將這些內容移到文章本文，讓提示框只負責呈現警告。",
-    "crumbs": [
-      "元件",
-      "提示區塊"
-    ]
-  },
-  {
-    "objectID": "components.html",
-    "href": "components.html",
-    "title": "元件",
-    "section": "",
-    "text": "多數頁面介紹 Askr 如何調整 Quarto 原生文章元件的樣式；「卡片」頁則說明一種以 Quarto 原生區塊語法撰寫的選用格式。以下每頁聚焦於一類元件或寫法。",
-    "crumbs": [
-      "元件",
-      "元件總覽"
-    ]
-  },
-  {
-    "objectID": "components.html#已調整",
-    "href": "components.html#已調整",
-    "title": "元件",
-    "section": "已調整",
-    "text": "已調整\n\n標題。第二層標題不再自動畫出 Quarto 底線；分隔線改由明確的 --- 表示。\n內文。文章連結、醒目文字、清單標記、引文與內容分隔線。\n提示框。五種原生類型及其外框、圖示與展開箭頭。\n卡片。以巢狀 fenced div 組成卡片，保留真正的標題與單一標題連結，且不需 JavaScript。\n程式碼。行內程式碼、圍欄程式碼區塊與本機溢位處理。\n表格。表頭與儲存格的分隔線。\n數學公式。展示公式會在內容寬度內捲動。\n參考文獻。文中引用與參考文獻清單。\n靜態圖片檢視器。靜態 SVG、PNG 與 JPEG，可在正文或浮動視窗中縮放、平移與 Fit。\n互動圖表檢視器。互動 HTML 圖表，可在正文或浮動視窗中保留原有的資料提示、縮放、平移與重設控制項。",
-    "crumbs": [
-      "元件",
-      "元件總覽"
-    ]
-  },
-  {
-    "objectID": "components.html#保留-quarto-原有呈現方式",
-    "href": "components.html#保留-quarto-原有呈現方式",
-    "title": "元件",
-    "section": "保留 Quarto 原有呈現方式",
-    "text": "保留 Quarto 原有呈現方式\n\n圖形與群組。欄、分頁、圖表，以及一張來自 Embla 的圖片。群組仍使用 Quarto 原有呈現方式；圖片使用 Quarto 摺疊的 Source。\n已儲存的 Notebook 輸出。實際執行過的儲存格，與圍欄程式碼區塊不同。\n\n網站外框，例如區域、頁面清單與置中閱讀欄，請見版面。",
-    "crumbs": [
-      "元件",
-      "元件總覽"
-    ]
-  },
-  {
-    "objectID": "components/cards.html",
-    "href": "components/cards.html",
-    "title": "卡片",
-    "section": "",
-    "text": "Askr 卡片使用 Quarto 原生的 fenced div（圍欄式區塊）語法。卡片外框沒有點擊處理， 標題連結是卡片的主要導覽方式；若在本文加入其他連結，仍會使用各自的原生目的地。\n若要在較寬螢幕並排呈現兩張卡片，請使用 .askr-grid。圖形頁的響應式群組範例說明斷點並展示一組卡片。",
-    "crumbs": [
-      "元件",
-      "卡片"
-    ]
-  },
-  {
-    "objectID": "components/cards.html#撰寫語法",
-    "href": "components/cards.html#撰寫語法",
-    "title": "卡片",
-    "section": "撰寫語法",
-    "text": "撰寫語法\n請依照頁面章節結構選擇標題層級。.unlisted 會讓這個實際標題不列入頁面目錄； 標題連結仍保有原生連結行為。\n:::: {.askr-card}\n::: {.askr-card-body}\n### [標題](target.qmd) {.askr-card-title .unlisted}\n\n簡短的補充段落。\n:::\n::::\n外層 .askr-card 呈現卡片外框，.askr-card-body 群組卡片內容， .askr-card-title 則設定作者選定的標題樣式。此寫法不使用 JavaScript， 也不會讓整張卡片都成為連結。",
-    "crumbs": [
-      "元件",
-      "卡片"
-    ]
-  },
-  {
-    "objectID": "components/cards.html#展示範例",
-    "href": "components/cards.html#展示範例",
-    "title": "卡片",
-    "section": "展示範例",
-    "text": "展示範例\n以下兩張卡片連至既有的使用指南。較長的繁體中文標題可用來檢視中日韓文字在卡片內的換行情形。\n\n\n安裝 Askr\n在 Quarto 專案安裝 Askr，並設定所需的網站選項。\n\n\n\n\n用 Areas、頁面清單與 Sections 整理網站導覽\n了解導覽區域、頁面清單與目前頁面的章節如何搭配運作。",
-    "crumbs": [
-      "元件",
-      "卡片"
-    ]
-  },
-  {
-    "objectID": "components/cards.html#遷移既有課程卡片",
-    "href": "components/cards.html#遷移既有課程卡片",
-    "title": "卡片",
-    "section": "遷移既有課程卡片",
-    "text": "遷移既有課程卡片\nAskr v0.12.0 新增卡片元件。請在使用中的 Quarto 專案安裝目前版本：\nquarto add arfiligol/askr@v0.14.0 --no-prompt\n只替換下列舊卡片類別，保留標題文字、標題層級、連結目的地與說明內容； 同時移除 Bootstrap 通用的 card 與 card-body 類別。\n\n\n\n既有類別\nAskr 卡片類別\n\n\n\n\n.card.course-card\n.askr-card\n\n\n.card-body\n.askr-card-body\n\n\n.course-card-title\n.askr-card-title\n\n\n\n更新標記後，只移除本機針對舊課程卡片類別的 CSS 規則，保留其他專案樣式。 新撰寫的卡片則使用上方 fenced div 語法。",
-    "crumbs": [
-      "元件",
-      "卡片"
-    ]
-  },
-  {
-    "objectID": "components/code.html",
-    "href": "components/code.html",
-    "title": "程式碼",
-    "section": "",
-    "text": "行內程式碼會在醒目提示底色上使用 IBM Plex Mono。圍欄區塊以透明填色、1px 外框與 5px 圓角呈現，並保留足夠內距，避免 Copy 按鈕遮住第一行。檔名區塊會在同一外框內加上淡色標題列。\n程式碼來源與 code-copy 是否啟用仍由 Quarto 提供；Askr 改用共用的文字 Copy 按鈕，取代 Quarto 原本帶圖示與工具提示的控制項。複製成功後，按鈕本身會顯示 Copied! 並加上綠色外框，約兩秒後恢復為 Copy。\n設為捲動的區塊會讓長行留在區塊內，不會撐寬整頁。\n行內範例為 askr-html。",
-    "crumbs": [
-      "元件",
-      "程式碼"
-    ]
-  },
-  {
-    "objectID": "components/code.html#提示區塊中的檔名",
-    "href": "components/code.html#提示區塊中的檔名",
-    "title": "程式碼",
-    "section": "提示區塊中的檔名",
-    "text": "提示區塊中的檔名\n原生檔名可標示程式碼內容，不必另外套一層卡片。長路徑會在程式碼區域內捲動；窄畫面上的檔名則可換行。\n\n\n\n\n\n\n註釋輸出路徑範例\n\n\n\n\n\n以下通用路徑用來展示報告清單，不對應實際檔案系統。\n\n\nreports/example-run/output-manifest.txt\n\nlayout: /work/projects/example-study/runs/reference-model/exports/geometry/component-layout.svg\nresults: /work/projects/example-study/runs/reference-model/analysis/frequency-sweep/results.csv\nreport: /work/projects/example-study/runs/reference-model/reports/summary/index.html",
-    "crumbs": [
-      "元件",
-      "程式碼"
-    ]
-  },
-  {
-    "objectID": "components/code.html#限制",
-    "href": "components/code.html#限制",
-    "title": "程式碼",
-    "section": "限制",
-    "text": "限制\n檔名範例會讓長行在可捲動區塊內顯示。請勿為了限制閱讀欄寬度而把段落包進程式碼圍欄：內文應放在文章中，圍欄則用來呈現原始碼。",
-    "crumbs": [
-      "元件",
-      "程式碼"
-    ]
-  },
-  {
-    "objectID": "components/headings.html",
-    "href": "components/headings.html",
-    "title": "標題",
-    "section": "",
-    "text": "Quarto 文章主題會在 h2 下方畫線。Askr 會移除這條線，包括錨點標題的偽元素，並清除多餘內距。標題仍使用字重 700、字距緊密的 Schibsted Grotesk。上方頁面標題是第一層標題範例。",
-    "crumbs": [
-      "元件",
-      "標題"
-    ]
-  },
-  {
-    "objectID": "components/headings.html#第二層標題沒有底線",
-    "href": "components/headings.html#第二層標題沒有底線",
-    "title": "標題",
-    "section": "第二層標題沒有底線",
-    "text": "第二層標題沒有底線\n此標題展示了這項變更：下方沒有邊框，也不會預留邊框空間。\n\n第三層標題\n用於章節中的步驟。\n\n第四層標題\n用於較小的段落區隔。第五與第六層標題沿用此字級。\n\n第五層標題\n\n第六層標題\n閱讀段落間的分隔是一般主題分隔線，不是標題底線。\n\n這條線是內容分隔線，並不附屬於標題。",
-    "crumbs": [
-      "元件",
-      "標題"
-    ]
-  },
-  {
-    "objectID": "components/headings.html#限制",
-    "href": "components/headings.html#限制",
-    "title": "標題",
-    "section": "限制",
-    "text": "限制\n主題包含一個會在閱讀欄內換成兩行的標題。若標題實際上是段落，應拆開處理：標題保持簡短，說明則放入本文。",
-    "crumbs": [
-      "元件",
-      "標題"
+      "檢視器",
+      "靜態圖片檢視器"
     ]
   },
   {
@@ -850,7 +894,7 @@
     "href": "components/mathematics.html#原生語意區塊",
     "title": "數學公式",
     "section": "原生語意區塊",
-    "text": "原生語意區塊\n若要建立有編號的定義、定理、命題、引理、推論、備註、範例與證明，請使用 Quarto 原生識別字（def-、thm-、prp-、lem-、cor-、rem-、exm-）及 .proof。\n\n定義 1 (角頻率) 頻率為 \\(f\\) 時，角頻率為 \\(\\omega = 2\\pi f\\)。\n\n\n證明. 一個週期是 \\(2\\pi\\) 弧度，因此將每秒週期數乘以 \\(2\\pi\\)，即可得到每秒弧度數。",
+    "text": "原生語意區塊\n若要建立有編號的定義、定理、命題、引理、推論、備註、範例與證明，請使用 Quarto 原生識別字（def-、thm-、prp-、lem-、cor-、rem-、exm-）及 .proof。\n\n定義 1 (角頻率)  \n\n角頻率表示相位每秒改變多少弧度。\nω=2πf\n\\omega = 2\\pi f\n\n\nω\\omega 的單位是 rad/s。\nff 的單位是 Hz。\n\n\n\n\n證明. 一個週期是 \\(2\\pi\\) 弧度，因此將每秒週期數乘以 \\(2\\pi\\)，即可得到每秒弧度數。",
     "crumbs": [
       "元件",
       "數學"
@@ -988,7 +1032,7 @@
     "href": "usage/add-askr.html",
     "title": "安裝 Askr",
     "section": "",
-    "text": "目前版本為 0.14.0，公開格式名稱為 askr-html，視覺主題為 Quiet Quartz。\n安裝後的擴充套件位於 _extensions/arfiligol/askr。Askr 不會從 CDN 載入字型、圖示或樣式。\n若要升級，請安裝較新的標籤版本，並重新建置專案。將更新後的 _extensions 複本提交至專案。請重新安裝經審查的標籤版本，不要直接編輯 _extensions/arfiligol/askr 內的檔案。",
+    "text": "目前版本為 0.15.0，公開格式名稱為 askr-html，視覺主題為 Quiet Quartz。\n安裝後的擴充套件位於 _extensions/arfiligol/askr。Askr 不會從 CDN 載入字型、圖示或樣式。\n若要升級，請安裝較新的標籤版本，並重新建置專案。將更新後的 _extensions 複本提交至專案。請重新安裝經審查的標籤版本，不要直接編輯 _extensions/arfiligol/askr 內的檔案。",
     "crumbs": [
       "使用",
       "安裝 Askr"
@@ -999,7 +1043,7 @@
     "href": "usage/add-askr.html#quarto-相容性",
     "title": "安裝 Askr",
     "section": "Quarto 相容性",
-    "text": "Quarto 相容性\nAskr 0.14.0 支援穩定版 Quarto &gt;=1.9.38 &lt;1.11。Quarto 1.10.18 仍是可重現圖集與 CI 的基準；使用者可採用支援範圍內的其他穩定版本，不必固定使用該修補版本。較舊標籤版本仍保留其原有需求。\n設定 respect-user-color-scheme: true 可依照讀者的系統偏好選擇配色。若使用 RequireJS 相容設定，請設定 smooth-scroll: false。這些是由使用專案選擇的選項；Askr 格式預設值不變。\n選用的 Logout 與圖片檢視器仍保留原有設定方式。設定與權責範圍請見受保護文件與登出及圖片檢視器。",
+    "text": "Quarto 相容性\nAskr 0.15.0 支援穩定版 Quarto &gt;=1.9.38 &lt;1.11。Quarto 1.10.18 仍是可重現圖集與 CI 的基準；使用者可採用支援範圍內的其他穩定版本，不必固定使用該修補版本。較舊標籤版本仍保留其原有需求。\n設定 respect-user-color-scheme: true 可依照讀者的系統偏好選擇配色。若使用 RequireJS 相容設定，請設定 smooth-scroll: false。這些是由使用專案選擇的選項；Askr 格式預設值不變。\n選用的 Logout 與圖片檢視器仍保留原有設定方式。設定與權責範圍請見受保護文件與登出及圖片檢視器。",
     "crumbs": [
       "使用",
       "安裝 Askr"
@@ -1131,7 +1175,7 @@
     "href": "usage/languages.html#設定語言",
     "title": "語言選擇器",
     "section": "設定語言",
-    "text": "設定語言\n請為每個語言專案明確設定 current，並為各語言提供不重複的 code、顯示用 label 與明確目的地 href。以下是 Askr 雙專案示範中繁體中文網站的設定：\naskr:\n  languages:\n    current: zh-TW\n    items:\n      - code: en\n        label: English\n        href: /askr/\n      - code: zh-TW\n        label: 繁體中文\n        href: /askr/zh-TW/\n英文網站也使用相同的兩個項目，但需將 current 明確設為 en。兩個獨立網站分別使用 /askr/ 與 /askr/zh-TW/ 網域根目錄路徑；選擇語言會前往該專案設定的網站根目錄，不會自動配對目前頁面。\n至少要設定兩個項目。代碼與標籤必須是非空純量值，代碼不得重複。每個 href 都必須是絕對 HTTPS 網址或 /en/ 這類網域根目錄路徑。建置時會拒絕以 // 開頭的協定相對路徑，以及含空白的目的地。每個語言專案都必須明確設定 current；Askr 不會從目前網址推測語言。\nAskr 會將設定的 href 放在一般連結上，因此瀏覽器會在目前分頁開啟目的地。每個代碼會同時用作 lang 與 hreflang，並以視覺樣式和 aria-current 標示目前項目。按鈕會顯示無障礙名稱與 Language: &lt;current label&gt; 提示文字；選單也會顯示目前語言。\nAskr 不會推測網址、自動配對翻譯頁面、記住語言選擇、改變搜尋範圍或翻譯內容。若原生 navbar 已有語言連結，設定 Askr 選擇器後請移除重複項目；Askr 會保留作者設定的 navbar 工具。\n鍵盤導覽、Escape 與點擊外部以關閉選單，使用 Quarto 隨附的 Bootstrap 下拉選單行為。若沒有 JavaScript，設定仍不會啟用，也不會顯示按鈕。",
+    "text": "設定語言\n請為每個語言專案明確設定 current，並為各語言提供不重複的 code、顯示用 label 與明確目的地 href。以下是 Askr 雙專案示範中繁體中文網站的設定：\naskr:\n  languages:\n    current: zh-TW\n    pairing: same-path\n    items:\n      - code: en\n        label: English\n        href: /askr/\n      - code: zh-TW\n        label: 繁體中文\n        href: /askr/zh-TW/\n英文網站也使用相同的兩個項目，但需將 current 明確設為 en。兩個獨立網站分別使用 /askr/ 與 /askr/zh-TW/ 網域根目錄路徑。設定 pairing: same-path 後，選擇另一種語言時，Askr 會先檢查該語言 href 下是否有相同路徑。頁面不存在或無法連線時，會前往設定的首頁。檢查會發出同源 HEAD 請求，因此靜態主機必須對不存在的頁面回傳 not-found 狀態。省略 pairing 時，選擇語言一律前往首頁。\n至少要設定兩個項目。代碼與標籤必須是非空純量值，代碼不得重複。每個 href 都必須是絕對 HTTPS 網址或 /en/ 這類網域根目錄路徑。建置時會拒絕以 // 開頭的協定相對路徑，以及含空白的目的地。每個語言專案都必須明確設定 current；Askr 不會從目前網址推測語言。\nAskr 會將設定的 href 放在一般連結上，因此瀏覽器會在目前分頁開啟目的地。每個代碼會同時用作 lang 與 hreflang，並以視覺樣式和 aria-current 標示目前項目。按鈕會顯示無障礙名稱與 Language: &lt;current label&gt; 提示文字；選單也會顯示目前語言。\nAskr 不會推測其他網址、記住語言選擇、改變搜尋範圍或翻譯內容。若原生 navbar 已有語言連結，設定 Askr 選擇器後請移除重複項目；Askr 會保留作者設定的 navbar 工具。\n鍵盤導覽、Escape 與點擊外部以關閉選單，使用 Quarto 隨附的 Bootstrap 下拉選單行為。若沒有 JavaScript，設定仍不會啟用，也不會顯示按鈕。",
     "crumbs": [
       "使用",
       "語言選擇器"
