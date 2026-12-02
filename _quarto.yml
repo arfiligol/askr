@@ -366,6 +366,7 @@ website:
 askr:
   languages:
     current: en
+    pairing: same-path
     items:
       - code: en
         label: English

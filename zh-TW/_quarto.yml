@@ -147,6 +147,7 @@ website:
 askr:
   languages:
     current: zh-TW
+    pairing: same-path
     items:
       - code: en
         label: English

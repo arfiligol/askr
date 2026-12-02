@@ -5,21 +5,22 @@ derive from these entries; an Unreleased entry is not a published release.
 
 ## Unreleased
 
+## 0.15.0 — 2026-12-02
+
 ### Added
 
+- Opt-in previews for internal links. Open a short target-page summary with
+  text, lists, and formulas on hover, focus, or touch. (#44)
+- Opt-in same-path language switching. A matched page opens in the selected
+  language. When a translation is unavailable, the selector opens that site's
+  configured homepage. (#45)
 - Searchable inline labels with 20 translucent colors. Authors choose the text
-  and color independently. Both component guides show the full palette.
-
-### Fixed
-
-- Enable the Traditional Chinese version menu in the current Gallery build from
-  the shared root manifest; this docs-site correction leaves the v0.14.0
-  extension tag and older Chinese archives unchanged.
+  and color independently. Both component guides show the full palette. (#39)
 
 ### Documentation
 
-- Clarify that the version guide's history covers the full English site while
-  the generated Traditional Chinese menu starts at v0.14.0.
+- Preserve the published v0.14.0 Gallery in English and Traditional Chinese.
+  Both language selectors for versions now include v0.14.0 and v0.15.0.
 
 ## 0.14.0 — 2026-11-03
 
