@@ -22,6 +22,7 @@ ARCHIVED_SITES = (
     "v0.13.1",
     "v0.13.2",
     "v0.13.3",
+    "v0.14.0",
 )
 MODERN_ARCHIVES = ARCHIVED_SITES[1:]
 

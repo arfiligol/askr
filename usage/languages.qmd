@@ -17,6 +17,7 @@ provides a unique `code`, display `label` and exact destination `href`:
 askr:
   languages:
     current: zh-TW
+    pairing: same-path
     items:
       - code: zh-TW
         label: 繁體中文
@@ -38,8 +39,11 @@ not infer it from the current URL.
 The English site remains at `/askr/`, and its Traditional Chinese edition is a
 separate Quarto project at `/askr/zh-TW/`. Each site has its own navigation and
 search. The root project sets `current: en`; the Chinese project sets
-`current: zh-TW`. Selecting a language opens its configured homepage, not an
-automatically paired page in the other language.
+`current: zh-TW`. With `pairing: same-path`, selecting another language first
+checks the same path under that language's configured `href`. If the page is
+missing or unavailable, the selector opens the configured homepage. This uses
+a same-origin `HEAD` request, so static hosting must return a not-found status
+for missing pages. With pairing omitted, selection always opens the homepage.
 
 Run `quarto render` from the repository root to build both sites. The build
 stages the shared Askr extension, images and bibliography for the child project;
@@ -54,8 +58,8 @@ current item visually and with `aria-current`. The button shows the accessible
 name and tooltip `Language: <current label>`; the current language is also
 visible in the menu.
 
-Askr does not guess URLs, pair translated pages, remember language choices,
-change search, or translate content. If your native navbar already contains
+Askr does not guess unrelated URLs, remember language choices, change search,
+or translate content. If your native navbar already contains
 language links, remove those duplicates after configuring the Askr selector;
 Askr leaves authored navbar tools in place.
 

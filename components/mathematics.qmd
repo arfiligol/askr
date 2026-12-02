@@ -55,11 +55,20 @@ Use Quarto's native identifiers (`def-`, `thm-`, `prp-`, `lem-`, `cor-`,
 `rem-`, `exm-`) and `.proof` for numbered definitions, theorems, propositions,
 lemmas, corollaries, remarks, examples and proofs.
 
-::: {#def-angular-frequency}
+::::: {#def-angular-frequency}
 ## Angular frequency
 
-Angular frequency is $\omega = 2\pi f$ for frequency $f$.
-:::
+:::: {.askr-link-summary}
+Angular frequency is the change in phase in radians per second.
+
+$$
+\omega = 2\pi f
+$$
+
+- $\omega$ is measured in radians per second.
+- $f$ is measured in hertz.
+::::
+:::::
 
 ::: {.proof}
 One cycle is $2\pi$ radians, so multiplying cycles per second by $2\pi$
