@@ -47,9 +47,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-c7e68cbf4fd09285039b7e9a23f813c3.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-f2534a2a93678ad7fd90912a428b55a9.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-c094f9c5f2460500574eb75102d8af61.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-f2534a2a93678ad7fd90912a428b55a9.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-f38199689f90f401f016d7f29f6b7f5a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-d564b6d081b8c3e142b3e51c0501c678.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-f38199689f90f401f016d7f29f6b7f5a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script src="../site_libs/quarto-contrib/askr-image-viewer-1/image-viewer.js"></script>
 <link href="../site_libs/quarto-contrib/askr-image-viewer-1/image-viewer.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/askr-reading-0.9.0/reading.js"></script>
@@ -355,6 +355,7 @@ ul.task-list li input[type="checkbox"] {
       var top = navbar ? navbar.getBoundingClientRect().top - bounds.top : 0;
       header.style.setProperty("--askr-navbar-top", top + "px");
       header.style.setProperty("--askr-header-height", bounds.height + "px");
+      document.documentElement.style.setProperty("--askr-header-height", bounds.height + "px");
     }
     function schedule() {
       if (!frame) frame = requestAnimationFrame(update);
@@ -704,7 +705,11 @@ ul.task-list li input[type="checkbox"] {
     if (!window.fetch) return;
     versionManifestReady = false;
     var offset = document.querySelector('meta[name="quarto:offset"]');
-    var manifest = new URL((offset ? offset.getAttribute("content") : "./") + "askr-versions.json", location.href);
+    var projectRoot = new URL(offset ? offset.getAttribute("content") : "./", location.href);
+    var config = document.getElementById("askr-version-config");
+    var manifestUp = config ? Number(config.getAttribute("data-up") || 0) : 0;
+    for (var level = 0; level < manifestUp; level += 1) projectRoot = new URL("../", projectRoot);
+    var manifest = new URL("askr-versions.json", projectRoot);
     var local = document.getElementById("askr-versions-local");
     if (local) {
       try { mountVersions(JSON.parse(local.textContent), brand, slot, new URL("./", manifest)); } catch (error) { /* unusable local manifest */ }
@@ -766,7 +771,7 @@ ul.task-list li input[type="checkbox"] {
     var current = data.versions.filter(function (item) { return item.label === params.get("askr-version"); })[0];
     if (!current) {
       var rooted = data.versions.filter(function (item) { return item.root && pathMatches(versionRoot(item)); })
-        .sort(function (a, b) { return b.root.length - a.root.length; });
+        .sort(function (a, b) { return versionRoot(b).pathname.length - versionRoot(a).pathname.length; });
       current = rooted[0] || data.versions.filter(function (item) { return item.latest; })[0] || data.versions[0];
     }
     var root = document.createElement("div");
@@ -1606,6 +1611,45 @@ ul.task-list li input[type="checkbox"] {
   const timers = new WeakMap();
   const attempts = new WeakMap();
 
+  const chinese = /^zh(?:-|$)/i.test(document.documentElement.lang.trim());
+  const labels = chinese ? {
+    copy: '複製',
+    copied: '已複製！',
+    code: '複製程式碼',
+    math: '複製 LaTeX',
+    mermaid: '複製 Mermaid 原始碼',
+    copiedStatus: '已複製到剪貼簿。',
+    mathSource: 'LaTeX 原始碼',
+    insecure: '此 HTTP 頁面不屬於安全環境，瀏覽器無法使用剪貼簿。請改用 HTTPS。',
+    unavailable: '此瀏覽器未提供剪貼簿功能。',
+    denied: '瀏覽器拒絕剪貼簿存取，請檢查網站權限。',
+    missing: '找不到可複製的原始內容。',
+    failed: '無法複製。',
+    codeSource: '上方程式碼',
+    mathFallback: '公式下方的 LaTeX 原始碼',
+    mermaidSource: 'Mermaid 原始碼',
+    manualPrefix: '請選取',
+    manualSuffix: '並手動複製。'
+  } : {
+    copy: 'Copy',
+    copied: 'Copied!',
+    code: 'Copy code',
+    math: 'Copy LaTeX',
+    mermaid: 'Copy Mermaid source',
+    copiedStatus: 'Copied to clipboard.',
+    mathSource: 'LaTeX source',
+    insecure: 'This HTTP page is not a secure context, so the browser cannot access the clipboard. Use HTTPS.',
+    unavailable: 'Clipboard access is unavailable in this browser.',
+    denied: 'The browser denied clipboard access. Check the site permissions.',
+    missing: 'The source text is unavailable.',
+    failed: 'Copy failed.',
+    codeSource: 'the code above',
+    mathFallback: 'the LaTeX source below',
+    mermaidSource: 'the Mermaid source',
+    manualPrefix: 'Select ',
+    manualSuffix: ' and copy it manually.'
+  };
+
   function statusFor(button) {
     if (button.dataset.askrCopyKind === 'math') {
       return button.closest('.askr-copyable-math')?.querySelector(':scope > .askr-copy-status') || null;
@@ -1621,9 +1665,10 @@ ul.task-list li input[type="checkbox"] {
     timers.delete(button);
     const attempt = (attempts.get(button) || 0) + 1;
     attempts.set(button, attempt);
-    button.textContent = 'Copy';
+    button.textContent = labels.copy;
     button.classList.remove('is-copied');
     button.setAttribute('aria-label', button.dataset.askrCopyLabel);
+    button.title = button.dataset.askrCopyLabel;
     const status = statusFor(button);
     if (status) {
       status.classList.remove('askr-copy-status-success', 'askr-copy-status-error');
@@ -1634,19 +1679,22 @@ ul.task-list li input[type="checkbox"] {
 
   function succeed(button, attempt) {
     if (attempts.get(button) !== attempt) return;
-    button.textContent = 'Copied!';
+    button.textContent = labels.copied;
     button.classList.add('is-copied');
-    button.setAttribute('aria-label', `${button.dataset.askrCopyLabel} copied`);
+    const copiedLabel = chinese ? `${button.dataset.askrCopyLabel}，已複製` : `${button.dataset.askrCopyLabel} copied`;
+    button.setAttribute('aria-label', copiedLabel);
+    button.title = copiedLabel;
     const status = statusFor(button);
     if (status) {
       status.classList.add('askr-copy-status-success');
-      status.textContent = 'Copied to clipboard.';
+      status.textContent = labels.copiedStatus;
     }
     timers.set(button, window.setTimeout(() => {
       if (attempts.get(button) !== attempt) return;
-      button.textContent = 'Copy';
+      button.textContent = labels.copy;
       button.classList.remove('is-copied');
       button.setAttribute('aria-label', button.dataset.askrCopyLabel);
+      button.title = button.dataset.askrCopyLabel;
       if (status) {
         status.classList.remove('askr-copy-status-success');
         status.textContent = '';
@@ -1660,17 +1708,9 @@ ul.task-list li input[type="checkbox"] {
     const status = statusFor(button);
     if (status) {
       status.classList.add('askr-copy-status-error');
-      const zh = document.documentElement.lang.toLowerCase().startsWith('zh-tw');
       const kind = button.dataset.askrCopyKind;
-      const source = kind === 'code' ? (zh ? '上方程式碼' : 'the code above') : kind === 'math' ? (zh ? '公式下方的 LaTeX 原始碼' : 'the LaTeX source below') : (zh ? 'Mermaid 原始碼' : 'the Mermaid source');
-      const messages = {
-        insecure: zh ? '此 HTTP 頁面不屬於安全環境，瀏覽器無法使用剪貼簿。請改用 HTTPS。' : 'This HTTP page is not a secure context, so the browser cannot access the clipboard. Use HTTPS.',
-        unavailable: zh ? '此瀏覽器未提供剪貼簿功能。' : 'Clipboard access is unavailable in this browser.',
-        denied: zh ? '瀏覽器拒絕剪貼簿存取，請檢查網站權限。' : 'The browser denied clipboard access. Check the site permissions.',
-        missing: zh ? '找不到可複製的原始內容。' : 'The source text is unavailable.',
-        failed: zh ? '無法複製。' : 'Copy failed.'
-      };
-      status.textContent = `${messages[reason] || messages.failed}${hasSource ? ` ${zh ? `請選取${source}並手動複製。` : `Select ${source} and copy it manually.`}` : ''}`;
+      const source = kind === 'code' ? labels.codeSource : kind === 'math' ? labels.mathFallback : labels.mermaidSource;
+      status.textContent = `${labels[reason] || labels.failed}${hasSource ? ` ${labels.manualPrefix}${source}${labels.manualSuffix}` : ''}`;
     }
   }
 
@@ -1740,14 +1780,16 @@ ul.task-list li input[type="checkbox"] {
     }
   }
 
-  function createButton(kind, label) {
+  function createButton(kind) {
+    const label = labels[kind];
     const button = document.createElement('button');
     button.type = 'button';
     button.className = `askr-copy-button askr-copy-${kind}`;
     button.dataset.askrCopyKind = kind;
     button.dataset.askrCopyLabel = label;
-    button.textContent = 'Copy';
+    button.textContent = labels.copy;
     button.setAttribute('aria-label', label);
+    button.title = label;
     return button;
   }
 
@@ -1764,7 +1806,7 @@ ul.task-list li input[type="checkbox"] {
       if (component.closest('.no-math-copy') || component.querySelector('.no-math-copy') || component.querySelector(':scope > .askr-math-actions')) return;
       const actions = document.createElement('div');
       actions.className = 'askr-math-actions';
-      const button = createButton('math', 'Copy LaTeX');
+      const button = createButton('math');
       const status = createStatus();
       actions.append(button);
       component.prepend(actions);
@@ -1775,7 +1817,7 @@ ul.task-list li input[type="checkbox"] {
   function replaceNativeCodeButtons() {
     document.querySelectorAll('.code-copy-outer-scaffold > .code-copy-button').forEach(nativeButton => {
       const scaffold = nativeButton.parentElement;
-      const button = createButton('code', 'Copy code');
+      const button = createButton('code');
       nativeButton.replaceWith(button);
       scaffold.classList.add('askr-has-copy-control');
       scaffold.after(createStatus());
@@ -1792,7 +1834,7 @@ ul.task-list li input[type="checkbox"] {
       const textarea = document.createElement('textarea');
       textarea.readOnly = true;
       textarea.spellcheck = false;
-      textarea.setAttribute('aria-label', 'LaTeX source');
+      textarea.setAttribute('aria-label', labels.mathSource);
       textarea.value = text;
       source.append(textarea);
       component.append(source);
@@ -2380,17 +2422,22 @@ document.addEventListener('DOMContentLoaded', function () {
     </div>
   </div>
 </footer>
-<template id="askr-footer-credit"><span class="askr-footer-credit">Powered by <a href="https://arfiligol.github.io/askr/">Askr</a><span aria-hidden="true">·</span><a href="https://github.com/arfiligol/askr/releases/tag/v0.15.0" aria-label="Askr version 0.15.0">0.15.0</a></span></template>
+<template id="askr-footer-credit"><span class="askr-footer-credit">Powered by <a href="https://arfiligol.github.io/askr/">Askr</a><span aria-hidden="true">·</span><a href="https://github.com/arfiligol/askr/releases/tag/v0.15.1" aria-label="Askr version 0.15.1">0.15.1</a></span></template>
 <template id="askr-viewer-config" data-loop="true"></template>
 <template id="askr-language-config"><div class="askr-language-selector dropdown"><button class="askr-language-toggle dropdown-toggle" type="button" id="askr-language-toggle" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Language: 繁體中文" title="Language: 繁體中文"><svg aria-hidden="true" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg></button><ul class="dropdown-menu dropdown-menu-end askr-language-menu" aria-labelledby="askr-language-toggle" aria-label="Available languages"><li><a class="dropdown-item" data-askr-language-pair="same-path" href="/askr/" lang="en" hreflang="en"><span class="askr-language-label">English</span><span class="askr-language-marker"></span></a></li><li><a class="dropdown-item active" aria-current="true" data-askr-language-pair="same-path" href="/askr/zh-TW/" lang="zh-TW" hreflang="zh-TW"><span class="askr-language-label">繁體中文</span><span class="askr-language-marker"><span class="askr-language-check" aria-hidden="true">✓</span><span class="visually-hidden">Current</span></span></a></li></ul></div></template>
+<template id="askr-version-config" data-up="0"></template>
 <script type="application/json" id="askr-versions-local">{
   "mode": "inline",
   "longTitle": "Interferometric Purcell Filter",
   "versions": [
     {
-      "label": "0.15.0",
+      "label": "0.15.1",
       "root": "./",
       "latest": true
+    },
+    {
+      "label": "0.15.0",
+      "root": "../v0.15.0/zh-TW/"
     },
     {
       "label": "0.14.0",
