@@ -5,6 +5,21 @@ derive from these entries; an Unreleased entry is not a published release.
 
 ## Unreleased
 
+## 0.15.1 — 2026-12-03
+
+### Fixed
+
+- Let a nested Quarto project use the published site's shared version manifest.
+  Version switches keep the language path when that page exists. (#48)
+- Land in-page links to table rows, figures, equations, and other non-heading
+  targets below the fixed header. (#49)
+- Localize copy controls and clipboard feedback for Traditional Chinese pages,
+  including accessible labels. (#50)
+
+### Documentation
+
+- Preserve both languages of the published v0.15.0 Gallery in the version menu.
+
 ## 0.15.0 — 2026-12-02
 
 ### Added

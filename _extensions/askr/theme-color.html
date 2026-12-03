@@ -274,6 +274,7 @@
       var top = navbar ? navbar.getBoundingClientRect().top - bounds.top : 0;
       header.style.setProperty("--askr-navbar-top", top + "px");
       header.style.setProperty("--askr-header-height", bounds.height + "px");
+      document.documentElement.style.setProperty("--askr-header-height", bounds.height + "px");
     }
     function schedule() {
       if (!frame) frame = requestAnimationFrame(update);
@@ -623,7 +624,11 @@
     if (!window.fetch) return;
     versionManifestReady = false;
     var offset = document.querySelector('meta[name="quarto:offset"]');
-    var manifest = new URL((offset ? offset.getAttribute("content") : "./") + "askr-versions.json", location.href);
+    var projectRoot = new URL(offset ? offset.getAttribute("content") : "./", location.href);
+    var config = document.getElementById("askr-version-config");
+    var manifestUp = config ? Number(config.getAttribute("data-up") || 0) : 0;
+    for (var level = 0; level < manifestUp; level += 1) projectRoot = new URL("../", projectRoot);
+    var manifest = new URL("askr-versions.json", projectRoot);
     var local = document.getElementById("askr-versions-local");
     if (local) {
       try { mountVersions(JSON.parse(local.textContent), brand, slot, new URL("./", manifest)); } catch (error) { /* unusable local manifest */ }
@@ -685,7 +690,7 @@
     var current = data.versions.filter(function (item) { return item.label === params.get("askr-version"); })[0];
     if (!current) {
       var rooted = data.versions.filter(function (item) { return item.root && pathMatches(versionRoot(item)); })
-        .sort(function (a, b) { return b.root.length - a.root.length; });
+        .sort(function (a, b) { return versionRoot(b).pathname.length - versionRoot(a).pathname.length; });
       current = rooted[0] || data.versions.filter(function (item) { return item.latest; })[0] || data.versions[0];
     }
     var root = document.createElement("div");

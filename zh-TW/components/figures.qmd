@@ -171,7 +171,7 @@ flowchart LR
 :::
 :::
 
-按「檢視圖表」可在浮動檢視器中開啟繪製後的圖表。圖表下方相鄰的 `Mermaid source` 摺疊區可按需展開作者原始區塊；其中的 `Copy` 按鈕會複製來源。控制方式與限制請見[Mermaid 檢視器指南](../usage/image-viewer.qmd#mermaid-viewer)。
+按「檢視圖表」可在浮動檢視器中開啟繪製後的圖表。圖表下方相鄰的「Mermaid 原始碼」摺疊區可按需展開作者原始區塊；其中的「複製」按鈕會複製來源，成功時會短暫顯示「已複製！」。控制方式與限制請見[Mermaid 檢視器指南](../usage/image-viewer.qmd#mermaid-viewer)。
 
 ## 限制
 
