@@ -3,7 +3,7 @@ title: "數學公式"
 subtitle: "展示公式維持在閱讀欄內"
 ---
 
-展示公式可在局部區域捲動。一般內文閱讀欄寬為 630px；全站 `wide` 寬版設定的閱讀欄寬為 780px。精簡的 Copy（複製）控制項會在游標移入或鍵盤焦點停留時出現，並複製不含外層 `$$` 分隔符號的公式原始碼。若無法使用剪貼簿，公式下方會出現可選取的原始碼。複製成功後，按鈕本身會顯示 `Copied!` 並加上綠色外框，約兩秒後恢復為 `Copy`。
+展示公式可在局部區域捲動。一般內文閱讀欄寬為 630px；全站 `wide` 寬版設定的閱讀欄寬為 780px。精簡的「複製」控制項會在游標移入或鍵盤焦點停留時出現，並複製不含外層 `$$` 分隔符號的公式原始碼。若無法使用剪貼簿，公式下方會出現可選取的原始碼。複製成功後，按鈕會顯示「已複製！」並加上綠色外框，約兩秒後恢復為「複製」。
 
 $$
 \omega_r = 2\pi f
@@ -20,9 +20,9 @@ $$
 ## 複製設定
 
 ::: {.callout-warning title="HTTP 預覽的複製限制"}
-檢查 Copy 時，請在 HTTPS 網站上操作。以區域網路或 VPN 位址開啟的 HTTP 預覽不屬於安全環境，因此瀏覽器可能不提供標準剪貼簿 API，導致無法自動複製。此時可選取公式下方顯示的 LaTeX 原始碼，手動複製。
+檢查「複製」功能時，請在 HTTPS 網站上操作。以區域網路或 VPN 位址開啟的 HTTP 預覽不屬於安全環境，因此瀏覽器可能不提供標準剪貼簿 API，導致無法自動複製。此時可選取公式下方顯示的 LaTeX 原始碼，手動複製。
 
-請在 HTTPS 網站上再次確認 Copy；瀏覽器權限仍可能阻擋剪貼簿存取。詳見 [MDN 的安全環境說明](https://developer.mozilla.org/en-US/docs/Web/Security/Secure_Contexts)與 [WebKit 的剪貼簿安全限制](https://webkit.org/blog/10855/async-clipboard-api/#security-and-privacy)。
+請在 HTTPS 網站上再次確認；瀏覽器權限仍可能阻擋剪貼簿存取。詳見 [MDN 的安全環境說明](https://developer.mozilla.org/en-US/docs/Web/Security/Secure_Contexts)與 [WebKit 的剪貼簿安全限制](https://webkit.org/blog/10855/async-clipboard-api/#security-and-privacy)。
 :::
 
 在 `_quarto.yml` 的網站層級設定中，使用巢狀選項 `askr.math-copy: false`：
