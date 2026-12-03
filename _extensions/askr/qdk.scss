@@ -911,6 +911,7 @@ footer.footer .nav-link .bi { line-height: 1; font-size: 1rem; }
 #TOC { color: var(--qdk-muted); }
 
 h1, h2, h3, h4, h5, h6, .quarto-title .title { color: var(--qdk-heading); font-family: var(--qdk-heading-font); font-weight: var(--qdk-heading-weight); letter-spacing: -.018em; scroll-margin-top: 5rem; }
+#quarto-document-content :target:not(:is(h1, h2, h3, h4, h5, h6, section)) { scroll-margin-block-start: calc(var(--askr-header-height, var(--qdk-nav-height)) + .75rem); }
 h1, .quarto-title .title { font-size: $h1-font-size; line-height: 1.2; margin-block: 2.25rem 1rem; }
 .quarto-title .title { margin-top: 0; }
 .quarto-title .subtitle { color: var(--qdk-muted); font-size: 1rem; font-weight: 400; line-height: 1.6rem; }
