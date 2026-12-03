@@ -23,9 +23,14 @@ an Expand control. For an entry that only opens a floating window:
 {{{< askr-chart-view src="images/chart.html" mode="button" label="Open chart" >}}}
 ```
 
-`src` identifies the local `.html` file; remote URLs are not accepted. `label`
-names the chart or button so readers can distinguish multiple entries, and
-defaults to `View chart`. Use `inline` or `button` for `mode`.
+Keep the `.html` export inside the Quarto project. You can use a path relative
+to the page, or start it with `/` to refer to the project root. When rendering
+a standalone document, keep the export in the document's directory or one of
+its subdirectories. Use a regular file and directories within that boundary.
+Quarto stops the build if the source goes outside it or uses a symbolic link.
+
+`label` names the chart or button so readers can distinguish multiple entries.
+The default is `View chart`. Use `inline` or `button` for `mode`.
 
 If the Askr viewer script is unavailable, the inline frame and source link
 remain available; a button-only entry remains a link to the HTML. Chart

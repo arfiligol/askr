@@ -18,7 +18,9 @@ title: "圖表檢視器"
 {{{< askr-chart-view src="images/chart.html" mode="button" label="開啟圖表" >}}}
 ```
 
-`src` 指定本地 `.html` 檔案，不接受遠端網址。`label` 為圖表或按鈕提供名稱，方便讀者區分多個入口，預設為 `View chart`。`mode` 可設定為 `inline` 或 `button`。
+請將匯出的 `.html` 檔放在 Quarto 專案內。`src` 可使用相對於頁面的路徑，或以 `/` 開頭，從專案根目錄指定檔案。單獨建置文件時，請把圖表放在文件所在目錄或其子目錄。若來源超出這個範圍，或範圍內的路徑經過符號連結，Quarto 會停止建置。
+
+`label` 為圖表或按鈕提供名稱，方便讀者區分多個入口，預設為 `View chart`。`mode` 可設定為 `inline` 或 `button`。
 
 Askr 檢視器腳本無法載入時，正文框架與來源連結仍會保留，只有按鈕的入口則維持為 HTML 連結。圖表互動仍需要匯出檔案內的 JavaScript。HTML 以外的輸出格式會保留來源檔案連結。
 

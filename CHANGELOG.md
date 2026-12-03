@@ -5,6 +5,19 @@ derive from these entries; an Unreleased entry is not a published release.
 
 ## Unreleased
 
+## 0.15.2 — 2026-12-03
+
+### Fixed
+
+- Stop rendering when a chart viewer source is outside the Quarto project, or
+  outside the document's directory for standalone renders. The check runs
+  before Askr reads or stages the HTML export. Use a regular file inside the
+  allowed directory. (#53)
+
+### Documentation
+
+- Preserve both languages of the published v0.15.1 Gallery in the version menu.
+
 ## 0.15.1 — 2026-12-03
 
 ### Fixed
