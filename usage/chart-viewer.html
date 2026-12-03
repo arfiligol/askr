@@ -1449,7 +1449,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>{{&lt; askr-chart-view src="images/chart.html" label="Inspect the chart" &gt;}}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p><code>mode="inline"</code> is the default. The frame fits the article width and includes an Expand control. For an entry that only opens a floating window:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>{{&lt; askr-chart-view src="images/chart.html" mode="button" label="Open chart" &gt;}}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p><code>src</code> identifies the local <code>.html</code> file; remote URLs are not accepted. <code>label</code> names the chart or button so readers can distinguish multiple entries, and defaults to <code>View chart</code>. Use <code>inline</code> or <code>button</code> for <code>mode</code>.</p>
+<p>Keep the <code>.html</code> export inside the Quarto project. You can use a path relative to the page, or start it with <code>/</code> to refer to the project root. When rendering a standalone document, keep the export in the document’s directory or one of its subdirectories. Use a regular file and directories within that boundary. Quarto stops the build if the source goes outside it or uses a symbolic link.</p>
+<p><code>label</code> names the chart or button so readers can distinguish multiple entries. The default is <code>View chart</code>. Use <code>inline</code> or <code>button</code> for <code>mode</code>.</p>
 <p>If the Askr viewer script is unavailable, the inline frame and source link remain available; a button-only entry remains a link to the HTML. Chart interaction still requires the export’s own JavaScript. Non-HTML outputs link to that source file.</p>
 <p>Serve the rendered site over HTTP(S), using Quarto preview or a local static server, to enable the floating viewer. Opening the page through <code>file://</code> keeps the native inline frame and source-link behavior. Only the HTML file is copied automatically; for exports with companion scripts or data, declare those files in native <code>project.resources</code>, or use a self-contained export.</p>
 </section>
@@ -2313,7 +2314,7 @@ document.addEventListener('DOMContentLoaded', function () {
     </div>
   </div>
 </footer>
-<template id="askr-footer-credit"><span class="askr-footer-credit">Powered by <a href="https://arfiligol.github.io/askr/">Askr</a><span aria-hidden="true">·</span><a href="https://github.com/arfiligol/askr/releases/tag/v0.15.1" aria-label="Askr version 0.15.1">0.15.1</a></span></template>
+<template id="askr-footer-credit"><span class="askr-footer-credit">Powered by <a href="https://arfiligol.github.io/askr/">Askr</a><span aria-hidden="true">·</span><a href="https://github.com/arfiligol/askr/releases/tag/v0.15.2" aria-label="Askr version 0.15.2">0.15.2</a></span></template>
 <template id="askr-viewer-config" data-loop="true"></template>
 <template id="askr-language-config"><div class="askr-language-selector dropdown"><button class="askr-language-toggle dropdown-toggle" type="button" id="askr-language-toggle" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Language: English" title="Language: English"><svg aria-hidden="true" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg></button><ul class="dropdown-menu dropdown-menu-end askr-language-menu" aria-labelledby="askr-language-toggle" aria-label="Available languages"><li><a class="dropdown-item active" aria-current="true" data-askr-language-pair="same-path" href="/askr/" lang="en" hreflang="en"><span class="askr-language-label">English</span><span class="askr-language-marker"><span class="askr-language-check" aria-hidden="true">✓</span><span class="visually-hidden">Current</span></span></a></li><li><a class="dropdown-item" data-askr-language-pair="same-path" href="/askr/zh-TW/" lang="zh-TW" hreflang="zh-TW"><span class="askr-language-label">繁體中文</span><span class="askr-language-marker"></span></a></li></ul></div></template>
 <template id="askr-version-config" data-up="0"></template>
@@ -2322,9 +2323,13 @@ document.addEventListener('DOMContentLoaded', function () {
   "longTitle": "Interferometric Purcell Filter",
   "versions": [
     {
-      "label": "0.15.1",
+      "label": "0.15.2",
       "root": "/",
       "latest": true
+    },
+    {
+      "label": "0.15.1",
+      "root": "/v0.15.1/"
     },
     {
       "label": "0.15.0",

@@ -1444,7 +1444,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>{{&lt; askr-chart-view src="images/chart.html" label="檢視圖表" &gt;}}</span></code></pre></div><button title="複製到剪貼簿" class="code-copy-button"><i class="bi"></i></button></div>
 <p>預設為 <code>mode="inline"</code>。外框會隨文章寬度調整，並提供「展開」控制項。若正文只需要開啟浮動視窗的按鈕：</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>{{&lt; askr-chart-view src="images/chart.html" mode="button" label="開啟圖表" &gt;}}</span></code></pre></div><button title="複製到剪貼簿" class="code-copy-button"><i class="bi"></i></button></div>
-<p><code>src</code> 指定本地 <code>.html</code> 檔案，不接受遠端網址。<code>label</code> 為圖表或按鈕提供名稱，方便讀者區分多個入口，預設為 <code>View chart</code>。<code>mode</code> 可設定為 <code>inline</code> 或 <code>button</code>。</p>
+<p>請將匯出的 <code>.html</code> 檔放在 Quarto 專案內。<code>src</code> 可使用相對於頁面的路徑，或以 <code>/</code> 開頭，從專案根目錄指定檔案。單獨建置文件時，請把圖表放在文件所在目錄或其子目錄。若來源超出這個範圍，或範圍內的路徑經過符號連結，Quarto 會停止建置。</p>
+<p><code>label</code> 為圖表或按鈕提供名稱，方便讀者區分多個入口，預設為 <code>View chart</code>。<code>mode</code> 可設定為 <code>inline</code> 或 <code>button</code>。</p>
 <p>Askr 檢視器腳本無法載入時，正文框架與來源連結仍會保留，只有按鈕的入口則維持為 HTML 連結。圖表互動仍需要匯出檔案內的 JavaScript。HTML 以外的輸出格式會保留來源檔案連結。</p>
 <p>請使用 Quarto 預覽或本地靜態伺服器，以 HTTP(S) 提供渲染後的網站，才能啟用浮動檢視器。直接以 <code>file://</code> 開啟頁面時，會保留原生正文框架與來源連結。系統只會自動複製 HTML；若匯出內容包含其他腳本或資料檔案，請在原生 <code>project.resources</code> 宣告，或改用獨立匯出檔案。</p>
 </section>
@@ -2303,7 +2304,7 @@ document.addEventListener('DOMContentLoaded', function () {
     </div>
   </div>
 </footer>
-<template id="askr-footer-credit"><span class="askr-footer-credit">Powered by <a href="https://arfiligol.github.io/askr/">Askr</a><span aria-hidden="true">·</span><a href="https://github.com/arfiligol/askr/releases/tag/v0.15.1" aria-label="Askr version 0.15.1">0.15.1</a></span></template>
+<template id="askr-footer-credit"><span class="askr-footer-credit">Powered by <a href="https://arfiligol.github.io/askr/">Askr</a><span aria-hidden="true">·</span><a href="https://github.com/arfiligol/askr/releases/tag/v0.15.2" aria-label="Askr version 0.15.2">0.15.2</a></span></template>
 <template id="askr-viewer-config" data-loop="true"></template>
 <template id="askr-language-config"><div class="askr-language-selector dropdown"><button class="askr-language-toggle dropdown-toggle" type="button" id="askr-language-toggle" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Language: 繁體中文" title="Language: 繁體中文"><svg aria-hidden="true" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg></button><ul class="dropdown-menu dropdown-menu-end askr-language-menu" aria-labelledby="askr-language-toggle" aria-label="Available languages"><li><a class="dropdown-item" data-askr-language-pair="same-path" href="/askr/" lang="en" hreflang="en"><span class="askr-language-label">English</span><span class="askr-language-marker"></span></a></li><li><a class="dropdown-item active" aria-current="true" data-askr-language-pair="same-path" href="/askr/zh-TW/" lang="zh-TW" hreflang="zh-TW"><span class="askr-language-label">繁體中文</span><span class="askr-language-marker"><span class="askr-language-check" aria-hidden="true">✓</span><span class="visually-hidden">Current</span></span></a></li></ul></div></template>
 <template id="askr-version-config" data-up="0"></template>
@@ -2312,9 +2313,13 @@ document.addEventListener('DOMContentLoaded', function () {
   "longTitle": "Interferometric Purcell Filter",
   "versions": [
     {
-      "label": "0.15.1",
+      "label": "0.15.2",
       "root": "./",
       "latest": true
+    },
+    {
+      "label": "0.15.1",
+      "root": "../v0.15.1/zh-TW/"
     },
     {
       "label": "0.15.0",
