@@ -47,9 +47,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-c7e68cbf4fd09285039b7e9a23f813c3.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-f38199689f90f401f016d7f29f6b7f5a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-d564b6d081b8c3e142b3e51c0501c678.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-f38199689f90f401f016d7f29f6b7f5a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-69534f2ae144f3b03075049041850b9e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-824515041d6e2a19527498b7da3b4660.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-69534f2ae144f3b03075049041850b9e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script src="site_libs/quarto-contrib/askr-image-viewer-1/image-viewer.js"></script>
 <link href="site_libs/quarto-contrib/askr-image-viewer-1/image-viewer.css" rel="stylesheet">
 <script src="site_libs/quarto-contrib/askr-reading-0.9.0/reading.js"></script>
@@ -688,7 +688,6 @@ ul.task-list li input[type="checkbox"] {
       header.setAttribute("role", "button");
       header.setAttribute("tabindex", "0");
       if (label) {
-        header.title = label;
         header.setAttribute("aria-label", label);
       }
       header.addEventListener("keydown", function (event) {
@@ -1292,86 +1291,91 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#changelog" id="toc-changelog" class="nav-link active" data-scroll-target="#changelog">Changelog</a>
   <ul class="collapse">
   <li><a href="#unreleased" id="toc-unreleased" class="nav-link" data-scroll-target="#unreleased">Unreleased</a></li>
-  <li><a href="#section" id="toc-section" class="nav-link" data-scroll-target="#section">0.15.2 — 2026-12-03</a>
+  <li><a href="#section" id="toc-section" class="nav-link" data-scroll-target="#section">0.15.3 — 2026-12-06</a>
   <ul class="collapse">
   <li><a href="#fixed" id="toc-fixed" class="nav-link" data-scroll-target="#fixed">Fixed</a></li>
   <li><a href="#documentation" id="toc-documentation" class="nav-link" data-scroll-target="#documentation">Documentation</a></li>
   </ul></li>
-  <li><a href="#section-1" id="toc-section-1" class="nav-link" data-scroll-target="#section-1">0.15.1 — 2026-12-03</a>
+  <li><a href="#section-1" id="toc-section-1" class="nav-link" data-scroll-target="#section-1">0.15.2 — 2026-12-03</a>
   <ul class="collapse">
   <li><a href="#fixed-1" id="toc-fixed-1" class="nav-link" data-scroll-target="#fixed-1">Fixed</a></li>
   <li><a href="#documentation-1" id="toc-documentation-1" class="nav-link" data-scroll-target="#documentation-1">Documentation</a></li>
   </ul></li>
-  <li><a href="#section-2" id="toc-section-2" class="nav-link" data-scroll-target="#section-2">0.15.0 — 2026-12-02</a>
+  <li><a href="#section-2" id="toc-section-2" class="nav-link" data-scroll-target="#section-2">0.15.1 — 2026-12-03</a>
   <ul class="collapse">
-  <li><a href="#added" id="toc-added" class="nav-link" data-scroll-target="#added">Added</a></li>
+  <li><a href="#fixed-2" id="toc-fixed-2" class="nav-link" data-scroll-target="#fixed-2">Fixed</a></li>
   <li><a href="#documentation-2" id="toc-documentation-2" class="nav-link" data-scroll-target="#documentation-2">Documentation</a></li>
   </ul></li>
-  <li><a href="#section-3" id="toc-section-3" class="nav-link" data-scroll-target="#section-3">0.14.0 — 2026-11-03</a>
+  <li><a href="#section-3" id="toc-section-3" class="nav-link" data-scroll-target="#section-3">0.15.0 — 2026-12-02</a>
+  <ul class="collapse">
+  <li><a href="#added" id="toc-added" class="nav-link" data-scroll-target="#added">Added</a></li>
+  <li><a href="#documentation-3" id="toc-documentation-3" class="nav-link" data-scroll-target="#documentation-3">Documentation</a></li>
+  </ul></li>
+  <li><a href="#section-4" id="toc-section-4" class="nav-link" data-scroll-target="#section-4">0.14.0 — 2026-11-03</a>
   <ul class="collapse">
   <li><a href="#changed" id="toc-changed" class="nav-link" data-scroll-target="#changed">Changed</a></li>
   <li><a href="#added-1" id="toc-added-1" class="nav-link" data-scroll-target="#added-1">Added</a></li>
-  <li><a href="#fixed-2" id="toc-fixed-2" class="nav-link" data-scroll-target="#fixed-2">Fixed</a></li>
-  <li><a href="#documentation-3" id="toc-documentation-3" class="nav-link" data-scroll-target="#documentation-3">Documentation</a></li>
+  <li><a href="#fixed-3" id="toc-fixed-3" class="nav-link" data-scroll-target="#fixed-3">Fixed</a></li>
+  <li><a href="#documentation-4" id="toc-documentation-4" class="nav-link" data-scroll-target="#documentation-4">Documentation</a></li>
   </ul></li>
-  <li><a href="#section-4" id="toc-section-4" class="nav-link" data-scroll-target="#section-4">0.13.3 — 2026-10-28</a>
+  <li><a href="#section-5" id="toc-section-5" class="nav-link" data-scroll-target="#section-5">0.13.3 — 2026-10-28</a>
   <ul class="collapse">
   <li><a href="#changed-1" id="toc-changed-1" class="nav-link" data-scroll-target="#changed-1">Changed</a></li>
   </ul></li>
-  <li><a href="#section-5" id="toc-section-5" class="nav-link" data-scroll-target="#section-5">0.13.2 — 2026-10-28</a>
+  <li><a href="#section-6" id="toc-section-6" class="nav-link" data-scroll-target="#section-6">0.13.2 — 2026-10-28</a>
   <ul class="collapse">
   <li><a href="#added-2" id="toc-added-2" class="nav-link" data-scroll-target="#added-2">Added</a></li>
   <li><a href="#changed-2" id="toc-changed-2" class="nav-link" data-scroll-target="#changed-2">Changed</a></li>
   </ul></li>
-  <li><a href="#section-6" id="toc-section-6" class="nav-link" data-scroll-target="#section-6">0.13.1 — 2026-10-27</a>
+  <li><a href="#section-7" id="toc-section-7" class="nav-link" data-scroll-target="#section-7">0.13.1 — 2026-10-27</a>
   <ul class="collapse">
-  <li><a href="#fixed-3" id="toc-fixed-3" class="nav-link" data-scroll-target="#fixed-3">Fixed</a></li>
+  <li><a href="#fixed-4" id="toc-fixed-4" class="nav-link" data-scroll-target="#fixed-4">Fixed</a></li>
   </ul></li>
-  <li><a href="#section-7" id="toc-section-7" class="nav-link" data-scroll-target="#section-7">0.13.0 — 2026-10-27</a>
+  <li><a href="#section-8" id="toc-section-8" class="nav-link" data-scroll-target="#section-8">0.13.0 — 2026-10-27</a>
   <ul class="collapse">
   <li><a href="#added-3" id="toc-added-3" class="nav-link" data-scroll-target="#added-3">Added</a></li>
   <li><a href="#changed-3" id="toc-changed-3" class="nav-link" data-scroll-target="#changed-3">Changed</a></li>
   <li><a href="#limits" id="toc-limits" class="nav-link" data-scroll-target="#limits">Limits</a></li>
   </ul></li>
-  <li><a href="#section-8" id="toc-section-8" class="nav-link" data-scroll-target="#section-8">0.12.1 — 2026-10-26</a>
+  <li><a href="#section-9" id="toc-section-9" class="nav-link" data-scroll-target="#section-9">0.12.1 — 2026-10-26</a>
   <ul class="collapse">
-  <li><a href="#fixed-4" id="toc-fixed-4" class="nav-link" data-scroll-target="#fixed-4">Fixed</a></li>
+  <li><a href="#fixed-5" id="toc-fixed-5" class="nav-link" data-scroll-target="#fixed-5">Fixed</a></li>
   <li><a href="#added-4" id="toc-added-4" class="nav-link" data-scroll-target="#added-4">Added</a></li>
   </ul></li>
-  <li><a href="#section-9" id="toc-section-9" class="nav-link" data-scroll-target="#section-9">0.12.0 — 2026-10-25</a>
+  <li><a href="#section-10" id="toc-section-10" class="nav-link" data-scroll-target="#section-10">0.12.0 — 2026-10-25</a>
   <ul class="collapse">
   <li><a href="#added-5" id="toc-added-5" class="nav-link" data-scroll-target="#added-5">Added</a></li>
   </ul></li>
-  <li><a href="#section-10" id="toc-section-10" class="nav-link" data-scroll-target="#section-10">0.11.0 — 2026-10-21</a>
+  <li><a href="#section-11" id="toc-section-11" class="nav-link" data-scroll-target="#section-11">0.11.0 — 2026-10-21</a>
   <ul class="collapse">
   <li><a href="#added-6" id="toc-added-6" class="nav-link" data-scroll-target="#added-6">Added</a></li>
-  <li><a href="#fixed-5" id="toc-fixed-5" class="nav-link" data-scroll-target="#fixed-5">Fixed</a></li>
-  <li><a href="#documentation-4" id="toc-documentation-4" class="nav-link" data-scroll-target="#documentation-4">Documentation</a></li>
+  <li><a href="#fixed-6" id="toc-fixed-6" class="nav-link" data-scroll-target="#fixed-6">Fixed</a></li>
+  <li><a href="#documentation-5" id="toc-documentation-5" class="nav-link" data-scroll-target="#documentation-5">Documentation</a></li>
   </ul></li>
-  <li><a href="#section-11" id="toc-section-11" class="nav-link" data-scroll-target="#section-11">0.10.0 — 2026-10-21</a>
+  <li><a href="#section-12" id="toc-section-12" class="nav-link" data-scroll-target="#section-12">0.10.0 — 2026-10-21</a>
   <ul class="collapse">
   <li><a href="#added-7" id="toc-added-7" class="nav-link" data-scroll-target="#added-7">Added</a></li>
   </ul></li>
-  <li><a href="#section-12" id="toc-section-12" class="nav-link" data-scroll-target="#section-12">0.9.0 — 2026-10-21</a>
+  <li><a href="#section-13" id="toc-section-13" class="nav-link" data-scroll-target="#section-13">0.9.0 — 2026-10-21</a>
   <ul class="collapse">
   <li><a href="#added-8" id="toc-added-8" class="nav-link" data-scroll-target="#added-8">Added</a></li>
   <li><a href="#changed-4" id="toc-changed-4" class="nav-link" data-scroll-target="#changed-4">Changed</a></li>
   </ul></li>
-  <li><a href="#section-13" id="toc-section-13" class="nav-link" data-scroll-target="#section-13">0.8.0 — 2026-10-10</a>
+  <li><a href="#section-14" id="toc-section-14" class="nav-link" data-scroll-target="#section-14">0.8.0 — 2026-10-10</a>
   <ul class="collapse">
   <li><a href="#changed-5" id="toc-changed-5" class="nav-link" data-scroll-target="#changed-5">Changed</a></li>
   <li><a href="#compatibility-and-observation-limits" id="toc-compatibility-and-observation-limits" class="nav-link" data-scroll-target="#compatibility-and-observation-limits">Compatibility and observation limits</a></li>
   </ul></li>
-  <li><a href="#section-14" id="toc-section-14" class="nav-link" data-scroll-target="#section-14">0.7.0 — 2026-10-09</a>
+  <li><a href="#section-15" id="toc-section-15" class="nav-link" data-scroll-target="#section-15">0.7.0 — 2026-10-09</a>
   <ul class="collapse">
   <li><a href="#added-9" id="toc-added-9" class="nav-link" data-scroll-target="#added-9">Added</a></li>
   </ul></li>
-  <li><a href="#section-15" id="toc-section-15" class="nav-link" data-scroll-target="#section-15">0.6.1 — 2026-10-06</a>
+  <li><a href="#section-16" id="toc-section-16" class="nav-link" data-scroll-target="#section-16">0.6.1 — 2026-10-06</a>
   <ul class="collapse">
-  <li><a href="#fixed-6" id="toc-fixed-6" class="nav-link" data-scroll-target="#fixed-6">Fixed</a></li>
+  <li><a href="#fixed-7" id="toc-fixed-7" class="nav-link" data-scroll-target="#fixed-7">Fixed</a></li>
   <li><a href="#notes" id="toc-notes" class="nav-link" data-scroll-target="#notes">Notes</a></li>
   </ul></li>
-  <li><a href="#section-16" id="toc-section-16" class="nav-link" data-scroll-target="#section-16">0.6.0</a>
+  <li><a href="#section-17" id="toc-section-17" class="nav-link" data-scroll-target="#section-17">0.6.0</a>
   <ul class="collapse">
   <li><a href="#added-10" id="toc-added-10" class="nav-link" data-scroll-target="#added-10">Added</a></li>
   <li><a href="#limits-1" id="toc-limits-1" class="nav-link" data-scroll-target="#limits-1">Limits</a></li>
@@ -1394,39 +1398,55 @@ ul.task-list li input[type="checkbox"] {
 <h2 class="anchored" data-anchor-id="unreleased">Unreleased</h2>
 </section>
 <section id="section" class="level2">
-<h2 class="anchored" data-anchor-id="section">0.15.2 — 2026-12-03</h2>
+<h2 class="anchored" data-anchor-id="section">0.15.3 — 2026-12-06</h2>
 <section id="fixed" class="level3">
 <h3 class="anchored" data-anchor-id="fixed">Fixed</h3>
 <ul>
-<li>Stop rendering when a chart viewer source is outside the Quarto project, or outside the document’s directory for standalone renders. The check runs before Askr reads or stages the HTML export. Use a regular file inside the allowed directory. (#53)</li>
+<li>Remove the redundant hover tooltip from titled callouts. Rendered math, anchors, cross-references and collapse controls remain available. (#56)</li>
+<li>Give links in callout titles the same tinted background as links in the article. Opt-in link previews still work from the title. (#57)</li>
 </ul>
 </section>
 <section id="documentation" class="level3">
 <h3 class="anchored" data-anchor-id="documentation">Documentation</h3>
 <ul>
-<li>Preserve both languages of the published v0.15.1 Gallery in the version menu.</li>
+<li>Preserve both languages of the published v0.15.2 Gallery in the version menu.</li>
 </ul>
 </section>
 </section>
 <section id="section-1" class="level2">
-<h2 class="anchored" data-anchor-id="section-1">0.15.1 — 2026-12-03</h2>
+<h2 class="anchored" data-anchor-id="section-1">0.15.2 — 2026-12-03</h2>
 <section id="fixed-1" class="level3">
 <h3 class="anchored" data-anchor-id="fixed-1">Fixed</h3>
+<ul>
+<li>Stop rendering when a chart viewer source is outside the Quarto project, or outside the document’s directory for standalone renders. The check runs before Askr reads or stages the HTML export. Use a regular file inside the allowed directory. (#53)</li>
+</ul>
+</section>
+<section id="documentation-1" class="level3">
+<h3 class="anchored" data-anchor-id="documentation-1">Documentation</h3>
+<ul>
+<li>Preserve both languages of the published v0.15.1 Gallery in the version menu.</li>
+</ul>
+</section>
+</section>
+<section id="section-2" class="level2">
+<h2 class="anchored" data-anchor-id="section-2">0.15.1 — 2026-12-03</h2>
+<section id="fixed-2" class="level3">
+<h3 class="anchored" data-anchor-id="fixed-2">Fixed</h3>
 <ul>
 <li>Let a nested Quarto project use the published site’s shared version manifest. Version switches keep the language path when that page exists. (#48)</li>
 <li>Land in-page links to table rows, figures, equations, and other non-heading targets below the fixed header. (#49)</li>
 <li>Localize copy controls and clipboard feedback for Traditional Chinese pages, including accessible labels. (#50)</li>
 </ul>
 </section>
-<section id="documentation-1" class="level3">
-<h3 class="anchored" data-anchor-id="documentation-1">Documentation</h3>
+<section id="documentation-2" class="level3">
+<h3 class="anchored" data-anchor-id="documentation-2">Documentation</h3>
 <ul>
 <li>Preserve both languages of the published v0.15.0 Gallery in the version menu.</li>
 </ul>
 </section>
 </section>
-<section id="section-2" class="level2">
-<h2 class="anchored" data-anchor-id="section-2">0.15.0 — 2026-12-02</h2>
+<section id="section-3" class="level2">
+<h2 class="anchored" data-anchor-id="section-3">0.15.0 — 2026-12-02</h2>
 <section id="added" class="level3">
 <h3 class="anchored" data-anchor-id="added">Added</h3>
 <ul>
@@ -1435,15 +1455,15 @@ ul.task-list li input[type="checkbox"] {
 <li>Searchable inline labels with 20 translucent colors. Authors choose the text and color independently. Both component guides show the full palette. (#39)</li>
 </ul>
 </section>
-<section id="documentation-2" class="level3">
-<h3 class="anchored" data-anchor-id="documentation-2">Documentation</h3>
+<section id="documentation-3" class="level3">
+<h3 class="anchored" data-anchor-id="documentation-3">Documentation</h3>
 <ul>
 <li>Preserve the published v0.14.0 Gallery in English and Traditional Chinese. Both language selectors for versions now include v0.14.0 and v0.15.0.</li>
 </ul>
 </section>
 </section>
-<section id="section-3" class="level2">
-<h2 class="anchored" data-anchor-id="section-3">0.14.0 — 2026-11-03</h2>
+<section id="section-4" class="level2">
+<h2 class="anchored" data-anchor-id="section-4">0.14.0 — 2026-11-03</h2>
 <section id="changed" class="level3">
 <h3 class="anchored" data-anchor-id="changed">Changed</h3>
 <ul>
@@ -1459,8 +1479,8 @@ ul.task-list li input[type="checkbox"] {
 <li>Add the opt-in <code>.askr-figure-fit</code> wrapper, which fits tall images within 70svh while preserving aspect ratio and the native caption. (#29)</li>
 </ul>
 </section>
-<section id="fixed-2" class="level3">
-<h3 class="anchored" data-anchor-id="fixed-2">Fixed</h3>
+<section id="fixed-3" class="level3">
+<h3 class="anchored" data-anchor-id="fixed-3">Fixed</h3>
 <ul>
 <li>Add keyboard support to the callout control.</li>
 <li>Render nested Mermaid edge labels with a readable background. (#28)</li>
@@ -1468,16 +1488,16 @@ ul.task-list li input[type="checkbox"] {
 <li>Report Copy failures by cause: HTTP/API failure, permission denied, or source unavailable. When copying is denied, show the manual source; retain code-only compatibility copying.</li>
 </ul>
 </section>
-<section id="documentation-3" class="level3">
-<h3 class="anchored" data-anchor-id="documentation-3">Documentation</h3>
+<section id="documentation-4" class="level3">
+<h3 class="anchored" data-anchor-id="documentation-4">Documentation</h3>
 <ul>
 <li>Consolidate the nine historical version sources under <code>archives/</code>, retaining public <code>/v*/</code> URLs and snapshot bytes; rewrite the README for readers.</li>
 <li>Document the new components and behavior in English and Traditional Chinese.</li>
 </ul>
 </section>
 </section>
-<section id="section-4" class="level2">
-<h2 class="anchored" data-anchor-id="section-4">0.13.3 — 2026-10-28</h2>
+<section id="section-5" class="level2">
+<h2 class="anchored" data-anchor-id="section-5">0.13.3 — 2026-10-28</h2>
 <section id="changed-1" class="level3">
 <h3 class="anchored" data-anchor-id="changed-1">Changed</h3>
 <ul>
@@ -1486,8 +1506,8 @@ ul.task-list li input[type="checkbox"] {
 </ul>
 </section>
 </section>
-<section id="section-5" class="level2">
-<h2 class="anchored" data-anchor-id="section-5">0.13.2 — 2026-10-28</h2>
+<section id="section-6" class="level2">
+<h2 class="anchored" data-anchor-id="section-6">0.13.2 — 2026-10-28</h2>
 <section id="added-2" class="level3">
 <h3 class="anchored" data-anchor-id="added-2">Added</h3>
 <ul>
@@ -1502,17 +1522,17 @@ ul.task-list li input[type="checkbox"] {
 </ul>
 </section>
 </section>
-<section id="section-6" class="level2">
-<h2 class="anchored" data-anchor-id="section-6">0.13.1 — 2026-10-27</h2>
-<section id="fixed-3" class="level3">
-<h3 class="anchored" data-anchor-id="fixed-3">Fixed</h3>
+<section id="section-7" class="level2">
+<h2 class="anchored" data-anchor-id="section-7">0.13.1 — 2026-10-27</h2>
+<section id="fixed-4" class="level3">
+<h3 class="anchored" data-anchor-id="fixed-4">Fixed</h3>
 <ul>
 <li>Remove the extra top space added by shared Copy controls in native code blocks, including displayed Mermaid source, while retaining the text button and copy feedback.</li>
 </ul>
 </section>
 </section>
-<section id="section-7" class="level2">
-<h2 class="anchored" data-anchor-id="section-7">0.13.0 — 2026-10-27</h2>
+<section id="section-8" class="level2">
+<h2 class="anchored" data-anchor-id="section-8">0.13.0 — 2026-10-27</h2>
 <section id="added-3" class="level3">
 <h3 class="anchored" data-anchor-id="added-3">Added</h3>
 <ul>
@@ -1537,10 +1557,10 @@ ul.task-list li input[type="checkbox"] {
 </ul>
 </section>
 </section>
-<section id="section-8" class="level2">
-<h2 class="anchored" data-anchor-id="section-8">0.12.1 — 2026-10-26</h2>
-<section id="fixed-4" class="level3">
-<h3 class="anchored" data-anchor-id="fixed-4">Fixed</h3>
+<section id="section-9" class="level2">
+<h2 class="anchored" data-anchor-id="section-9">0.12.1 — 2026-10-26</h2>
+<section id="fixed-5" class="level3">
+<h3 class="anchored" data-anchor-id="fixed-5">Fixed</h3>
 <ul>
 <li>Keep the mobile Pages button aligned with the navbar when a native site announcement appears above it, including wrapped text and dismissal.</li>
 <li>Give Header controls consistent 150ms ease-in-out color, background, border and shadow transitions, disabled when reduced motion is requested. The Search icon inherits the control color so its visible glyph follows the transition.</li>
@@ -1554,8 +1574,8 @@ ul.task-list li input[type="checkbox"] {
 </ul>
 </section>
 </section>
-<section id="section-9" class="level2">
-<h2 class="anchored" data-anchor-id="section-9">0.12.0 — 2026-10-25</h2>
+<section id="section-10" class="level2">
+<h2 class="anchored" data-anchor-id="section-10">0.12.0 — 2026-10-25</h2>
 <section id="added-5" class="level3">
 <h3 class="anchored" data-anchor-id="added-5">Added</h3>
 <ul>
@@ -1563,30 +1583,30 @@ ul.task-list li input[type="checkbox"] {
 </ul>
 </section>
 </section>
-<section id="section-10" class="level2">
-<h2 class="anchored" data-anchor-id="section-10">0.11.0 — 2026-10-21</h2>
+<section id="section-11" class="level2">
+<h2 class="anchored" data-anchor-id="section-11">0.11.0 — 2026-10-21</h2>
 <section id="added-6" class="level3">
 <h3 class="anchored" data-anchor-id="added-6">Added</h3>
 <ul>
 <li>Native Mermaid blocks can opt into the floating viewer, with zoom, pan, Fit, on-demand source disclosure and Copy from the authored block.</li>
 </ul>
 </section>
-<section id="fixed-5" class="level3">
-<h3 class="anchored" data-anchor-id="fixed-5">Fixed</h3>
+<section id="fixed-6" class="level3">
+<h3 class="anchored" data-anchor-id="fixed-6">Fixed</h3>
 <ul>
 <li>The current docs selector lists the actual published 0.10.0 and 0.9.0 sites and the frozen 0.3.0 site. A full render generates archive-specific manifests for the modern 0.10 and 0.9 selectors and the legacy 0.3 selector.</li>
 <li>The generated 0.3.0 manifest marks 0.3.0 as current and links to version homepages; the published 0.3.0 HTML and authored snapshot stay unchanged.</li>
 </ul>
 </section>
-<section id="documentation-4" class="level3">
-<h3 class="anchored" data-anchor-id="documentation-4">Documentation</h3>
+<section id="documentation-5" class="level3">
+<h3 class="anchored" data-anchor-id="documentation-5">Documentation</h3>
 <ul>
 <li>Documented the archived versions as historical, unmaintained sites and the next-release step for preserving the then-current published site.</li>
 </ul>
 </section>
 </section>
-<section id="section-11" class="level2">
-<h2 class="anchored" data-anchor-id="section-11">0.10.0 — 2026-10-21</h2>
+<section id="section-12" class="level2">
+<h2 class="anchored" data-anchor-id="section-12">0.10.0 — 2026-10-21</h2>
 <section id="added-7" class="level3">
 <h3 class="anchored" data-anchor-id="added-7">Added</h3>
 <ul>
@@ -1595,8 +1615,8 @@ ul.task-list li input[type="checkbox"] {
 </ul>
 </section>
 </section>
-<section id="section-12" class="level2">
-<h2 class="anchored" data-anchor-id="section-12">0.9.0 — 2026-10-21</h2>
+<section id="section-13" class="level2">
+<h2 class="anchored" data-anchor-id="section-13">0.9.0 — 2026-10-21</h2>
 <section id="added-8" class="level3">
 <h3 class="anchored" data-anchor-id="added-8">Added</h3>
 <ul>
@@ -1617,8 +1637,8 @@ ul.task-list li input[type="checkbox"] {
 </ul>
 </section>
 </section>
-<section id="section-13" class="level2">
-<h2 class="anchored" data-anchor-id="section-13">0.8.0 — 2026-10-10</h2>
+<section id="section-14" class="level2">
+<h2 class="anchored" data-anchor-id="section-14">0.8.0 — 2026-10-10</h2>
 <section id="changed-5" class="level3">
 <h3 class="anchored" data-anchor-id="changed-5">Changed</h3>
 <ul>
@@ -1635,8 +1655,8 @@ ul.task-list li input[type="checkbox"] {
 </ul>
 </section>
 </section>
-<section id="section-14" class="level2">
-<h2 class="anchored" data-anchor-id="section-14">0.7.0 — 2026-10-09</h2>
+<section id="section-15" class="level2">
+<h2 class="anchored" data-anchor-id="section-15">0.7.0 — 2026-10-09</h2>
 <section id="added-9" class="level3">
 <h3 class="anchored" data-anchor-id="added-9">Added</h3>
 <ul>
@@ -1646,10 +1666,10 @@ ul.task-list li input[type="checkbox"] {
 </ul>
 </section>
 </section>
-<section id="section-15" class="level2">
-<h2 class="anchored" data-anchor-id="section-15">0.6.1 — 2026-10-06</h2>
-<section id="fixed-6" class="level3">
-<h3 class="anchored" data-anchor-id="fixed-6">Fixed</h3>
+<section id="section-16" class="level2">
+<h2 class="anchored" data-anchor-id="section-16">0.6.1 — 2026-10-06</h2>
+<section id="fixed-7" class="level3">
+<h3 class="anchored" data-anchor-id="fixed-7">Fixed</h3>
 <ul>
 <li>Header Areas use the existing navigation disclosure when the title, Areas and controls no longer fit. Long titles retain their accessible name while truncating when necessary; resizing does not leave an open overlay behind.</li>
 <li>The Gallery no longer loads Zenscroll alongside Notebook RequireJS output, avoiding <code>Mismatched anonymous define() module</code>. Native CSS retains smooth scrolling and respects reduced-motion preferences. RequireJS is not removed.</li>
@@ -1663,8 +1683,8 @@ ul.task-list li input[type="checkbox"] {
 </ul>
 </section>
 </section>
-<section id="section-16" class="level2">
-<h2 class="anchored" data-anchor-id="section-16">0.6.0</h2>
+<section id="section-17" class="level2">
+<h2 class="anchored" data-anchor-id="section-17">0.6.0</h2>
 <section id="added-10" class="level3">
 <h3 class="anchored" data-anchor-id="added-10">Added</h3>
 <ul>
@@ -2510,7 +2530,7 @@ document.addEventListener('DOMContentLoaded', function () {
     </div>
   </div>
 </footer>
-<template id="askr-footer-credit"><span class="askr-footer-credit">Powered by <a href="https://arfiligol.github.io/askr/">Askr</a><span aria-hidden="true">·</span><a href="https://github.com/arfiligol/askr/releases/tag/v0.15.2" aria-label="Askr version 0.15.2">0.15.2</a></span></template>
+<template id="askr-footer-credit"><span class="askr-footer-credit">Powered by <a href="https://arfiligol.github.io/askr/">Askr</a><span aria-hidden="true">·</span><a href="https://github.com/arfiligol/askr/releases/tag/v0.15.3" aria-label="Askr version 0.15.3">0.15.3</a></span></template>
 <template id="askr-viewer-config" data-loop="true"></template>
 <template id="askr-language-config"><div class="askr-language-selector dropdown"><button class="askr-language-toggle dropdown-toggle" type="button" id="askr-language-toggle" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Language: English" title="Language: English"><svg aria-hidden="true" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg></button><ul class="dropdown-menu dropdown-menu-end askr-language-menu" aria-labelledby="askr-language-toggle" aria-label="Available languages"><li><a class="dropdown-item active" aria-current="true" data-askr-language-pair="same-path" href="/askr/" lang="en" hreflang="en"><span class="askr-language-label">English</span><span class="askr-language-marker"><span class="askr-language-check" aria-hidden="true">✓</span><span class="visually-hidden">Current</span></span></a></li><li><a class="dropdown-item" data-askr-language-pair="same-path" href="/askr/zh-TW/" lang="zh-TW" hreflang="zh-TW"><span class="askr-language-label">繁體中文</span><span class="askr-language-marker"></span></a></li></ul></div></template>
 <template id="askr-version-config" data-up="0"></template>
@@ -2519,9 +2539,13 @@ document.addEventListener('DOMContentLoaded', function () {
   "longTitle": "Interferometric Purcell Filter",
   "versions": [
     {
-      "label": "0.15.2",
+      "label": "0.15.3",
       "root": "/",
       "latest": true
+    },
+    {
+      "label": "0.15.2",
+      "root": "/v0.15.2/"
     },
     {
       "label": "0.15.1",
