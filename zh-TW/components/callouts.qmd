@@ -33,6 +33,10 @@ subtitle: "五種原生類型"
 
 ## 邊界案例
 
+::: {.callout-note title="角頻率為 $\omega = 2\pi f$；將游標移到[角頻率的定義](mathematics.qmd#def-angular-frequency){.askr-preview} 上方、以鍵盤聚焦或輕觸，即可預覽"}
+標題中的公式維持可讀，連結也能開啟預覽。
+:::
+
 ::: {.callout-note title="這段刻意較長的原生自訂標題，在窄版手機上會自然換行，而不會改變提示框類型"}
 較長的自訂標題仍屬於原生標題列。
 :::

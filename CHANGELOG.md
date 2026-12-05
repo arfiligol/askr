@@ -5,6 +5,19 @@ derive from these entries; an Unreleased entry is not a published release.
 
 ## Unreleased
 
+## 0.15.3 — 2026-12-06
+
+### Fixed
+
+- Remove the redundant hover tooltip from titled callouts. Rendered math,
+  anchors, cross-references and collapse controls remain available. (#56)
+- Give links in callout titles the same tinted background as links in the
+  article. Opt-in link previews still work from the title. (#57)
+
+### Documentation
+
+- Preserve both languages of the published v0.15.2 Gallery in the version menu.
+
 ## 0.15.2 — 2026-12-03
 
 ### Fixed
