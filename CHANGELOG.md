@@ -5,6 +5,18 @@ derive from these entries; an Unreleased entry is not a published release.
 
 ## Unreleased
 
+## 0.15.4 — 2026-12-06
+
+### Fixed
+
+- Center the icon, title, and toggle when a collapsed callout is the final
+  block inside another callout. Opening it keeps the same body spacing as
+  other nested callouts. (#60)
+
+### Documentation
+
+- Preserve both languages of the published v0.15.3 Gallery in the version menu.
+
 ## 0.15.3 — 2026-12-06
 
 ### Fixed
