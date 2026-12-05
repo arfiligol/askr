@@ -967,6 +967,10 @@ div.callout.callout-style-default > .callout-header[data-bs-toggle="collapse"], 
 div.callout > .callout-header[data-bs-toggle="collapse"] > .callout-title-container { align-self: center; margin: 0; }
 div.callout > .callout-header[data-bs-toggle="collapse"] > .callout-btn-toggle { align-items: center; align-self: center; display: flex; height: 1rem; margin-top: 0; padding: 0; }
 .callout-header[data-bs-toggle="collapse"][role="button"]:focus-visible { outline: 2px solid var(--qdk-link); outline-offset: 3px; border-radius: var(--qdk-radius); }
+// Quarto's final-child spacing rule also matches a nested callout shell.
+// Reset only that shell; paragraphs inside either callout keep their spacing.
+#quarto-document-content .callout.callout-titled .callout-body > .callout:last-child:has(> .callout-header[data-bs-toggle="collapse"]),
+#quarto-document-content .callout.callout-titled .callout-body > div > .callout:last-child:has(> .callout-header[data-bs-toggle="collapse"]) { padding-bottom: 0; }
 
 code, kbd, samp { background: var(--qdk-highlight); border-radius: var(--qdk-code-radius); color: var(--qdk-code-inline-color); font-family: var(--qdk-mono-font); font-size: var(--qdk-code-inline-size); padding: .1rem .2rem; }
 .code-copy-outer-scaffold, div.sourceCode, pre { max-width: 100%; min-width: 0; }
