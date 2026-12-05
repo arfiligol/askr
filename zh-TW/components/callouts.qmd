@@ -63,6 +63,14 @@ minimal 外觀仍由 Quarto 選擇呈現方式，Askr 只套用至受支援的�
 :::
 :::
 
+:::: {.callout-tip appearance="simple" icon=false title="檢視研究結果" collapse="false"}
+先讀結論，再視需要展開檢查步驟。
+
+::: {.callout-important title="檢查步驟" collapse="true"}
+引用結果前，回到原圖核對測量條件與假設。
+:::
+::::
+
 ## 限制
 
 主題在頁面不變寬的情況下，容納較長的原生標題與巢狀提示框。請勿在單一提示框中放入表格、圖形與多段文字；將這些內容移到文章本文，讓提示框只負責呈現警告。
