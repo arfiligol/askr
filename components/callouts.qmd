@@ -67,11 +67,19 @@ colors applied to the supported callout DOM.
 
 ## Nested callouts
 
-:::: {.callout-tip appearance="simple" icon=false title="Prepare the reader" collapse="false"}
-The open outer callout still uses its native disclosure control.
+::: {.callout-tip title="Prepare the reader"}
+The teal parent gives a helpful orientation.
 
-::: {.callout-important title="Preserve a decision boundary" collapse="true"}
-The collapsed inner callout remains vertically centered at the end of the outer body.
+::: {.callout-important title="Preserve a decision boundary"}
+The lavender child carries the important condition, rather than inheriting teal.
+:::
+:::
+
+:::: {.callout-tip appearance="simple" icon=false title="Review a result" collapse="false"}
+Read the conclusion first, then open the verification steps as needed.
+
+::: {.callout-important title="Verification steps" collapse="true"}
+Check the original figure, measurement conditions, and assumptions before citing the result.
 :::
 ::::
 

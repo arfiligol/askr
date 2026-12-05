@@ -55,11 +55,19 @@ minimal 外觀仍由 Quarto 選擇呈現方式，Askr 只套用至受支援的�
 
 ## 巢狀提示框
 
-:::: {.callout-tip appearance="simple" icon=false title="先協助讀者掌握方向" collapse="false"}
-外層保持展開，但仍使用原生的收合控制項。
+::: {.callout-tip title="先協助讀者掌握方向"}
+藍綠色的外層提供實用導讀。
 
-::: {.callout-important title="保留決策界線" collapse="true"}
-收合的內層位於外層本文末端，標題仍保持垂直置中。
+::: {.callout-important title="保留決策界線"}
+薰衣草紫的內層承載重要條件，不會沿用外層的藍綠色。
+:::
+:::
+
+:::: {.callout-tip appearance="simple" icon=false title="檢視研究結果" collapse="false"}
+先讀結論，再視需要展開檢查步驟。
+
+::: {.callout-important title="檢查步驟" collapse="true"}
+引用結果前，回到原圖核對測量條件與假設。
 :::
 ::::
 
