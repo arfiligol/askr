@@ -43,6 +43,10 @@ Use caution for a concrete risk whose consequence should remain visible.
 
 ## Edge cases
 
+::: {.callout-note title="Angular frequency is $\omega = 2\pi f$; hover, focus or tap [its definition](mathematics.qmd#def-angular-frequency){.askr-preview}"}
+The formula stays readable in the title, and the link can open its preview.
+:::
+
 ::: {.callout-note title="A deliberately long custom native title that wraps naturally on a compact phone without changing the callout type"}
 Long custom titles remain part of the native header.
 :::
