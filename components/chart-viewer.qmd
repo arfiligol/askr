@@ -35,3 +35,22 @@ See the [Chart viewer guide](../usage/chart-viewer.qmd) for authoring and truste
 HTML requirements, or [Image viewer](image-viewer.qmd) for static pictures.
 The example's [HTML source](images/plotly-example.html) and
 [Plotly MIT license](images/plotly-example.LICENSE.txt) are included locally.
+
+## Live chart in the article {#live-chart}
+
+An ideal, initially uncharged RC circuit reaches a fraction of its supply
+voltage after time $t$. Its time constant is $\tau=RC$.
+
+$$
+V_C(t)=V_{\mathrm{s}}\!\left(1-e^{-t/\tau}\right).
+$$
+
+Change the time constant, sample time, and supply voltage. The dot follows the
+sample time, and the dashed line marks 90% of the supply voltage. Solving
+$1-e^{-t/\tau}=0.9$ gives $t=\tau\ln 10\approx2.30\tau$.
+
+{{< include ../_includes/rc-response.qmd >}}
+
+The inputs and plot run in the article through Quarto's Observable JS. Switch
+the page theme to see the chart palette follow it. The last cell shows the
+reusable voltage calculation. [Scripted chart colors](../usage/tokens.qmd#scripted-charts) · [Feedback cards and readouts](cards.qmd)

@@ -5,6 +5,28 @@ derive from these entries; an Unreleased entry is not a published release.
 
 ## Unreleased
 
+## 0.16.0 — 2026-12-07
+
+### Added
+
+- Expose the current appearance, a theme-change event, and a CSS palette for
+  live charts on an Askr page. (#64)
+- Theme Observable Inputs using Askr's palette, with native keyboard and
+  touch controls. (#65)
+- Add script-fillable feedback states for Askr cards and a responsive row
+  for grouped numeric readouts. (#66)
+
+### Fixed
+
+- Suppress stray Copy controls over OJS output whose code is hidden, so
+  chart controls can receive clicks. Visible source still supports Copy. (#63)
+
+### Documentation
+
+- Demonstrate a live analytical chart and native Observable inputs in both
+  languages. Preserve the published bilingual v0.15.4 Gallery in the version
+  menu.
+
 ## 0.15.4 — 2026-12-06
 
 ### Fixed

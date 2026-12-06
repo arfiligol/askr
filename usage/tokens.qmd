@@ -93,6 +93,62 @@ Heading Sass sizes `$h1-font-size` through `$h4-font-size` are
 `$code-block-bg` is `transparent` in light and `#1f1f22` in dark.
 `$callout-border-width` is `1px`.
 
+## Scripted chart themes {#scripted-charts}
+
+Page scripts can read the supported theme state from
+`document.documentElement.dataset.askrTheme` (`light` or `dark`). Listen for
+`askr:theme-change` on `document`; the current value is in
+`event.detail.theme`. Askr updates the attribute and dispatches this event
+through its existing Quarto theme synchronization. It fires once when the
+resolved theme changes, after the theme palette is available.
+
+Install the listener before initializing a chart, then read the current value
+as well. This handles both scripts that run before Quarto's initial theme is
+resolved and scripts that start after the page has loaded:
+
+```js
+function applyAskrChartTheme(theme) {
+  const style = getComputedStyle(document.documentElement);
+  const colors = {
+    plot: style.getPropertyValue("--askr-chart-plot").trim(),
+    paper: style.getPropertyValue("--askr-chart-paper").trim(),
+    text: style.getPropertyValue("--askr-chart-text").trim(),
+    muted: style.getPropertyValue("--askr-chart-muted").trim(),
+    grid: style.getPropertyValue("--askr-chart-grid").trim(),
+    axis: style.getPropertyValue("--askr-chart-axis").trim()
+  };
+  renderChart({ theme, colors });
+}
+
+document.addEventListener("askr:theme-change", (event) => {
+  applyAskrChartTheme(event.detail.theme);
+});
+
+const currentTheme = document.documentElement.dataset.askrTheme;
+if (currentTheme) applyAskrChartTheme(currentTheme);
+```
+
+`renderChart` represents the chart library's own update call. The six chart
+properties below resolve to concrete CSS color values, suitable for passing to
+chart libraries that cannot consume CSS `var(...)` expressions directly.
+For a runnable chart that reads the API and updates with the theme, see the
+[live chart example](../components/chart-viewer.qmd#live-chart).
+
+| CSS property | Purpose |
+| --- | --- |
+| `--askr-chart-plot` | Plot area background |
+| `--askr-chart-paper` | Figure or paper background |
+| `--askr-chart-text` | Primary chart text |
+| `--askr-chart-muted` | Secondary labels and annotations |
+| `--askr-chart-grid` | Grid lines |
+| `--askr-chart-axis` | Axis lines and ticks |
+
+The plot area is a subtle 4% body-text tint of the page canvas; paper uses the
+untinted canvas. Both resolve to color values during Sass compilation.
+Read the computed values again each time the event fires. A chart with its own
+theme configuration should map these roles to that library's equivalent
+properties rather than changing the document palette.
+
 ## Global and component properties
 
 Headered callouts share the same block inset and minimum title-row height,

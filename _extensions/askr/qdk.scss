@@ -56,6 +56,7 @@ $qdk-border: #e5e5e5 !default;
 $qdk-divider-content: rgba(43, 43, 43, .18) !default;
 $qdk-divider-layout: rgba(43, 43, 43, .08) !default;
 $qdk-mark: #fff23688 !default;
+$qdk-chart-plot: mix($body-color, $body-bg, 4%) !default;
 $qdk-space: 1rem !default;
 $qdk-chrome: $font-size-root !default;
 $qdk-ui: 1.15 !default;
@@ -171,6 +172,7 @@ $mermaid-node-bg-color: $body-bg !default;
 @font-face { font-family: "IBM Plex Mono"; src: url("#{$qdk-assets-root}/fonts/IBMPlexMono-BoldItalic.woff2") format("woff2"); font-style: italic; font-weight: 700; font-display: swap; }
 
 :root {
+  --_askr-palette-theme: light;
   --qdk-canvas: #{$body-bg};
   --qdk-text: #{$body-color};
   --qdk-heading: #{$headings-color};
@@ -183,6 +185,12 @@ $mermaid-node-bg-color: $body-bg !default;
   --qdk-divider-layout: #{$qdk-divider-layout};
   --qdk-highlight: #{$code-bg};
   --qdk-mark: #{$qdk-mark};
+  --askr-chart-plot: #{$qdk-chart-plot};
+  --askr-chart-paper: #{$body-bg};
+  --askr-chart-text: #{$body-color};
+  --askr-chart-muted: #{$qdk-muted-text};
+  --askr-chart-grid: #{$qdk-divider-content};
+  --askr-chart-axis: #{$qdk-muted-decoration};
   --qdk-callout-note: #{$callout-color-note};
   --qdk-callout-tip: #{$callout-color-tip};
   --qdk-callout-important: #{$callout-color-important};
@@ -324,6 +332,23 @@ strong, #quarto-document-content a:not(:is(.btn, .nav-link, [role="tab"], [role=
 mark { background: var(--qdk-mark); border-radius: var(--qdk-inline-radius); color: inherit; padding-inline: .1rem; }
 ::selection { background: color-mix(in srgb, var(--qdk-tertiary) 60%, transparent); color: var(--qdk-heading); }
 :where(a, button, input, select, textarea, summary):focus-visible { outline: var(--qdk-focus-width) solid var(--qdk-focus); outline-offset: var(--qdk-focus-offset); border-radius: var(--qdk-focus-radius); }
+
+/* Observable Inputs keep native controls and behavior, with Askr colors. */
+#quarto-document-content .observablehq :is(input[type="number"], select) {
+  background-color: var(--qdk-canvas);
+  border: 1px solid var(--qdk-border);
+  border-radius: var(--qdk-control-radius);
+  color: var(--qdk-text);
+  min-block-size: 30px;
+}
+#quarto-document-content .observablehq input[type="range"] {
+  accent-color: var(--qdk-link);
+  border-radius: var(--qdk-control-radius);
+}
+#quarto-document-content .observablehq :is(input[type="number"], input[type="range"], select):focus-visible {
+  outline: var(--qdk-focus-width) solid var(--qdk-focus);
+  outline-offset: var(--qdk-focus-offset);
+}
 
 #quarto-header, #TOC { border-color: var(--qdk-divider-layout); }
 #quarto-sidebar, #quarto-sidebar .sidebar, #quarto-sidebar .sidebar-navigation, #quarto-sidebar .sidebar-menu-container, #quarto-sidebar .sidebar-item-container, .navbar, .offcanvas, .offcanvas-body { background-color: var(--qdk-canvas); }
@@ -974,6 +999,8 @@ div.callout > .callout-header[data-bs-toggle="collapse"] > .callout-btn-toggle {
 
 code, kbd, samp { background: var(--qdk-highlight); border-radius: var(--qdk-code-radius); color: var(--qdk-code-inline-color); font-family: var(--qdk-mono-font); font-size: var(--qdk-code-inline-size); padding: .1rem .2rem; }
 .code-copy-outer-scaffold, div.sourceCode, pre { max-width: 100%; min-width: 0; }
+// Quarto still emits copy chrome for hidden cell source; remove the whole scaffold, including without JavaScript.
+.code-copy-outer-scaffold:has(> .cell-code.hidden) { display: none; }
 div.sourceCode, pre { border: 1px solid var(--qdk-code-border); border-radius: var(--qdk-code-radius); color: var(--qdk-code-color); line-height: var(--qdk-line-height); overflow-x: auto; overflow-y: hidden; }
 div.sourceCode { background: var(--qdk-code-background); }
 pre { background: var(--qdk-code-background); font-family: var(--qdk-mono-font); font-size: var(--qdk-code-size); padding: var(--qdk-code-padding); }
@@ -1221,6 +1248,43 @@ section.askr-card-title { font-size: inherit; margin: 0; }
 .askr-grid > :is(.callout, .askr-card) { margin: 0; max-width: 100%; min-width: 0; }
 @media (min-width: 768px) {
   .askr-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Author-scripted feedback and compact readouts */
+.askr-card[data-askr-feedback] {
+  --askr-feedback-accent: var(--qdk-callout-note);
+  background: color-mix(in srgb, var(--askr-feedback-accent) 7%, var(--qdk-canvas));
+  border: 1px solid color-mix(in srgb, var(--askr-feedback-accent) 32%, var(--qdk-border));
+  color: var(--qdk-text);
+}
+.askr-card[data-askr-feedback="positive"] { --askr-feedback-accent: var(--qdk-callout-tip); }
+.askr-card[data-askr-feedback="negative"] { --askr-feedback-accent: var(--qdk-callout-caution); }
+.askr-metrics {
+  display: grid;
+  gap: .75rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+  margin-block: 1rem;
+  min-width: 0;
+}
+.askr-metrics > div {
+  background: var(--qdk-canvas);
+  border: 1px solid var(--qdk-border);
+  border-radius: var(--qdk-control-radius);
+  color: var(--qdk-text);
+  min-width: 0;
+  padding: .8rem 1rem;
+}
+.askr-metrics dt {
+  color: var(--qdk-muted);
+  font-size: .85em;
+}
+.askr-metrics dd {
+  color: var(--qdk-heading);
+  font-size: 1.35em;
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--qdk-strong-weight);
+  margin: .2rem 0 0;
+  overflow-wrap: anywhere;
 }
 
 /* Native site announcements */
