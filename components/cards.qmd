@@ -53,14 +53,58 @@ Review how Areas, the Page List, and the active page's Sections work together.
 :::
 ::::
 
+## Script-filled feedback and readouts
+
+Use the existing card shell for feedback a script changes at runtime. Set
+`data-askr-feedback` to `neutral`, `positive`, or `negative`; keep the
+state clear in the text as well as the accent color. Give changing feedback
+cards `role="status"` so assistive technology can announce their updates.
+
+:::: {.askr-card #answer data-askr-feedback="positive" role="status"}
+::: {.askr-card-body}
+**Correct.** The units cancel and the result matches the defined scale.
+:::
+::::
+
+:::: {.askr-card data-askr-feedback="neutral" role="status"}
+::: {.askr-card-body}
+**Ready.** Choose an answer to see feedback.
+:::
+::::
+
+:::: {.askr-card data-askr-feedback="negative" role="status"}
+::: {.askr-card-body}
+**Not quite.** The selected relation does not describe this measurement.
+:::
+::::
+
+Change the state and text on the card element. Its appearance follows the
+page's light or dark palette:
+
+```js
+const feedback = document.querySelector("#answer");
+feedback.dataset.askrFeedback = "positive";
+feedback.querySelector(".askr-card-body").textContent =
+  "Correct. The units cancel and the result matches the defined scale.";
+```
+
+For short values, use a description list with `.askr-metrics`. It lays out
+compact readouts in columns when they fit and wraps them on narrow pages:
+
+<dl class="askr-metrics">
+  <div><dt>Frequency</dt><dd>5.20 GHz</dd></div>
+  <div><dt>Quality factor</dt><dd>1.8 × 10⁴</dd></div>
+  <div><dt>Temperature</dt><dd>18 mK</dd></div>
+</dl>
+
+Keep the `<dt>` and `<dd>` inside their `<div>` so each label remains
+associated with its value. Scripts can create or update these elements using
+the same markup. Text and value remain understandable without color.
+
 ## Migrate existing course cards
 
-Askr v0.12.0 introduced the Card component. Install the current release in the
-consumer project:
-
-```bash
-quarto add arfiligol/askr@v0.14.0 --no-prompt
-```
+Askr v0.12.0 introduced the Card component. For the current release, see the
+[installation guide](../usage/add-askr.qmd).
 
 Rename only the old card classes as shown. Preserve heading text, heading
 level, link target, and description content. Remove Bootstrap's generic
