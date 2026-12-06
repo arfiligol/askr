@@ -105,14 +105,18 @@ chargeSample = Number.isFinite(sampleTime)
   </dl>`;
 }
 
+chargingFeedback = html`<div class="askr-card" data-askr-feedback="neutral" role="status">
+  <div class="askr-card-body"></div>
+</div>`
+
 {
   const state = !chargeSample ? "neutral"
     : chargeSample.voltage >= 0.9 * sourceVoltage ? "positive" : "negative";
   const message = !chargeSample ? chargingLabels.emptyTime
     : state === "positive" ? chargingLabels.targetMet : chargingLabels.stillCharging;
-  return html`<div class="askr-card" data-askr-feedback=${state}>
-    <div class="askr-card-body">${message}</div>
-  </div>`;
+  chargingFeedback.dataset.askrFeedback = state;
+  chargingFeedback.querySelector(".askr-card-body").textContent = message;
+  return chargingFeedback;
 }
 ```
 
