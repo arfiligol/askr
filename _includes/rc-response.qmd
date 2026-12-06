@@ -86,9 +86,8 @@ chargeSample = Number.isFinite(sampleTime)
       Plot.dot(chargeSample ? [chargeSample] : [], {x: "time", y: "voltage", fill: chargingPalette.text, r: 4})
     ]
   });
-  const paper = html`<div id="rc-response-plot">${chart}</div>`;
-  paper.style.backgroundColor = chargingPalette.paper;
-  return paper;
+  chart.style.backgroundColor = chargingPalette.paper;
+  return html`<div id="rc-response-plot">${chart}</div>`;
 }
 ```
 
