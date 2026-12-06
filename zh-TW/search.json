@@ -37,7 +37,7 @@
     "href": "usage/versions.html#歷史版本網站",
     "title": "文件版本",
     "section": "歷史版本網站",
-    "text": "歷史版本網站\n0.15.3、0.15.2、0.15.1、0.15.0、0.14.0、0.13.3、0.13.2、0.13.1、0.13.0、0.12.1、0.12.0、0.11.0、0.10.0 與 0.9.0 快照都取自各版實際發布於 GitHub Pages 的網站；0.3.0 快照維持原樣。這些都是不再維護的歷史文件。\n目前的版本選擇器在切換版本時會保留目前頁面的路徑、查詢參數與片段識別字。一般同源點擊會先檢查目的頁；若回應為 404，便開啟所選網站的首頁。若發生網路錯誤，則保留原目的頁。使用 Cmd／Ctrl 點擊或在新分頁開啟等特殊點擊，以及外部網址，都維持瀏覽器的原有行為；這些情況由網站主機顯示錯誤頁面。\n0.15.3、0.15.2、0.15.1、0.15.0、0.14.0、0.13.3、0.13.2、0.13.1、0.13.0、0.12.1、0.12.0、0.11.0、0.10.0 與 0.9.0 的版本清單都只有一個封存站內的 root，值為 ./，用來標示目前版本；所有版本連結都會開啟各自設定的首頁。凍結版 0.3.0 的版本清單使用網域根目錄路徑與固定連結，讓 /askr/ 前綴下的導覽正常運作。圖集的建置輔助工具會依根目錄版本清單產生封存版本的清單檔，不會改寫舊版 HTML。\n0.3.0 快照沒有本頁。選擇該版本時會前往其首頁，而不會開啟不存在的頁面。",
+    "text": "歷史版本網站\n0.15.4、0.15.3、0.15.2、0.15.1、0.15.0、0.14.0、0.13.3、0.13.2、0.13.1、0.13.0、0.12.1、0.12.0、0.11.0、0.10.0 與 0.9.0 快照都取自各版實際發布於 GitHub Pages 的網站；0.3.0 快照維持原樣。這些都是不再維護的歷史文件。\n目前的版本選擇器在切換版本時會保留目前頁面的路徑、查詢參數與片段識別字。一般同源點擊會先檢查目的頁；若回應為 404，便開啟所選網站的首頁。若發生網路錯誤，則保留原目的頁。使用 Cmd／Ctrl 點擊或在新分頁開啟等特殊點擊，以及外部網址，都維持瀏覽器的原有行為；這些情況由網站主機顯示錯誤頁面。\n0.15.4、0.15.3、0.15.2、0.15.1、0.15.0、0.14.0、0.13.3、0.13.2、0.13.1、0.13.0、0.12.1、0.12.0、0.11.0、0.10.0 與 0.9.0 的版本清單都只有一個封存站內的 root，值為 ./，用來標示目前版本；所有版本連結都會開啟各自設定的首頁。凍結版 0.3.0 的版本清單使用網域根目錄路徑與固定連結，讓 /askr/ 前綴下的導覽正常運作。圖集的建置輔助工具會依根目錄版本清單產生封存版本的清單檔，不會改寫舊版 HTML。\n0.3.0 快照沒有本頁。選擇該版本時會前往其首頁，而不會開啟不存在的頁面。",
     "crumbs": [
       "使用",
       "版本管理"
@@ -48,7 +48,7 @@
     "href": "usage/versions.html#發布新版本",
     "title": "文件版本",
     "section": "發布新版本",
-    "text": "發布新版本\n替換目前網站根目錄前，請先將實際發布中的網站放入來源封存目錄。例如，下一版發布前，先將 0.15.4 封存至 archives/v0.15.4/；下次建置會將快照複製到 _site/v0.15.4/，公開路徑仍為 /v0.15.4/，並在輸出目錄產生該封存版的清單檔。接著將 v0.15.4 加入 _scripts/build_zh_tw.py 的 ARCHIVED_SITES，並更新根目錄版本清單檔，列出新的目前版本並保留較舊版本。0.15.4 仍是目前版本時，清單只需保留一筆目前版本。網站使用者需自行發布及管理所屬網站。\n圖集也提供長標題範例。其版本清單欄位 longTitle 為選填，不會影響版本導覽。",
+    "text": "發布新版本\n替換目前網站根目錄前，請先將實際發布中的網站放入來源封存目錄。例如，下一版發布前，先將 0.16.0 封存至 archives/v0.16.0/；下次建置會將快照複製到 _site/v0.16.0/，公開路徑仍為 /v0.16.0/，並在輸出目錄產生該封存版的清單檔。接著將 v0.16.0 加入 _scripts/build_zh_tw.py 的 ARCHIVED_SITES，並更新根目錄版本清單檔，列出新的目前版本並保留較舊版本。0.16.0 仍是目前版本時，清單只需保留一筆目前版本。網站使用者需自行發布及管理所屬網站。\n圖集也提供長標題範例。其版本清單欄位 longTitle 為選填，不會影響版本導覽。",
     "crumbs": [
       "使用",
       "版本管理"
@@ -539,11 +539,22 @@
     ]
   },
   {
+    "objectID": "components/cards.html#由程式更新的回饋與讀數",
+    "href": "components/cards.html#由程式更新的回饋與讀數",
+    "title": "卡片",
+    "section": "由程式更新的回饋與讀數",
+    "text": "由程式更新的回饋與讀數\n若要在執行期間更新答題回饋，請沿用既有卡片外框。將 data-askr-feedback 設為 neutral、positive 或 negative，並在文字 中清楚說明狀態，不只依賴色彩。會動態更新的回饋卡片請加上 role=\"status\"，讓輔助科技能播報更新內容。\n\n\n答對了。 單位可以消去，結果也符合已定義的尺度。\n\n\n\n\n準備作答。 選擇答案後即可查看回饋。\n\n\n\n\n還不正確。 所選關係式無法描述這次測量。\n\n\n更新卡片元素的狀態與文字。外觀會隨頁面的亮暗配色改變：\nconst feedback = document.querySelector(\"#answer\");\nfeedback.dataset.askrFeedback = \"positive\";\nfeedback.querySelector(\".askr-card-body\").textContent =\n  \"答對了。單位可以消去，結果也符合已定義的尺度。\";\n若要呈現簡短數值，請使用描述清單與 .askr-metrics。空間足夠時會以多欄排列， 窄版頁面則會自動換行：\n\n\n\n頻率\n\n\n5.20 GHz\n\n\n\n\n品質因數\n\n\n1.8 × 10⁴\n\n\n\n\n溫度\n\n\n18 mK\n\n\n\n請將 &lt;dt&gt; 與 &lt;dd&gt; 放在同一個 &lt;div&gt; 中，維持標籤與數值的關聯。 程式可用相同標記建立或更新內容；不看色彩，文字與數值仍能理解。",
+    "crumbs": [
+      "元件",
+      "卡片"
+    ]
+  },
+  {
     "objectID": "components/cards.html#遷移既有課程卡片",
     "href": "components/cards.html#遷移既有課程卡片",
     "title": "卡片",
     "section": "遷移既有課程卡片",
-    "text": "遷移既有課程卡片\nAskr v0.12.0 新增卡片元件。請在使用中的 Quarto 專案安裝目前版本：\nquarto add arfiligol/askr@v0.14.0 --no-prompt\n只替換下列舊卡片類別，保留標題文字、標題層級、連結目的地與說明內容； 同時移除 Bootstrap 通用的 card 與 card-body 類別。\n\n\n\n既有類別\nAskr 卡片類別\n\n\n\n\n.card.course-card\n.askr-card\n\n\n.card-body\n.askr-card-body\n\n\n.course-card-title\n.askr-card-title\n\n\n\n更新標記後，只移除本機針對舊課程卡片類別的 CSS 規則，保留其他專案樣式。 新撰寫的卡片則使用上方 fenced div 語法。",
+    "text": "遷移既有課程卡片\nAskr v0.12.0 新增卡片元件。目前版本見安裝指南。\n只替換下列舊卡片類別，保留標題文字、標題層級、連結目的地與說明內容； 同時移除 Bootstrap 通用的 card 與 card-body 類別。\n\n\n\n既有類別\nAskr 卡片類別\n\n\n\n\n.card.course-card\n.askr-card\n\n\n.card-body\n.askr-card-body\n\n\n.course-card-title\n.askr-card-title\n\n\n\n更新標記後，只移除本機針對舊課程卡片類別的 CSS 規則，保留其他專案樣式。 新撰寫的卡片則使用上方 fenced div 語法。",
     "crumbs": [
       "元件",
       "卡片"
@@ -667,6 +678,18 @@
     "title": "互動圖表檢視器",
     "section": "只有按鈕的入口",
     "text": "只有按鈕的入口\n若只想提供較大的檢視入口，可在正文放置按鈕：\n開啟互動圖表\n關閉視窗或按 Escape 即可返回閱讀。縮放、平移與重設都由圖表原有工具列提供，浮動視窗不會再加入一組 Askr 圖片控制項。\n撰寫方式與可信任 HTML 的要求請見圖表檢視器指南；靜態圖片請見圖片檢視器。本地也附上範例的 HTML 來源與 Plotly MIT 授權。",
+    "crumbs": [
+      "元件",
+      "檢視器",
+      "互動圖表檢視器"
+    ]
+  },
+  {
+    "objectID": "components/chart-viewer.html#live-chart",
+    "href": "components/chart-viewer.html#live-chart",
+    "title": "互動圖表檢視器",
+    "section": "正文中的即時圖表",
+    "text": "正文中的即時圖表\n理想 RC 電路中的電容一開始沒有電荷，接上電源後，電壓會隨時間上升。時間常數為 \\(\\tau=RC\\)，經過時間 \\(t\\) 時的電容電壓為\n\n\\[\nV_C(t)=V_{\\mathrm{s}}\\!\\left(1-e^{-t/\\tau}\\right).\n\\]\n\n調整時間常數、讀取時間和電源電壓。實心點會移到選定的時間，虛線標示電源電壓的 90%。解 \\(1-e^{-t/\\tau}=0.9\\)，可得 \\(t=\\tau\\ln 10\\approx2.30\\tau\\)。\n\nchargingLabels = document.documentElement.lang.toLowerCase().startsWith(\"zh\")\n  ? {\n      timeConstant: \"時間常數 τ（秒）\",\n      sampleTime: \"讀取時間 t（秒）\",\n      sourceVoltage: \"電源電壓\",\n      x: \"時間（秒）\",\n      y: \"電容電壓（V）\",\n      chart: \"電容充電曲線，實心點標示讀取時間，虛線標示 90% 電壓。\",\n      voltage: \"電容電壓\",\n      fraction: \"充電比例\",\n      elapsed: \"經過的時間常數\",\n      targetMet: \"已達到電源電壓的 90%。\",\n      stillCharging: \"尚未達到電源電壓的 90%。\",\n      emptyTime: \"輸入 0 到 6 秒之間的讀取時間。\"\n    }\n  : {\n      timeConstant: \"Time constant τ (s)\",\n      sampleTime: \"Read at t (s)\",\n      sourceVoltage: \"Supply voltage\",\n      x: \"Time (s)\",\n      y: \"Capacitor voltage (V)\",\n      chart: \"Capacitor charging curve. The dot marks the sample time and the dashed line marks 90% voltage.\",\n      voltage: \"Capacitor voltage\",\n      fraction: \"Charge fraction\",\n      elapsed: \"Time constants elapsed\",\n      targetMet: \"The capacitor has reached 90% of the supply voltage.\",\n      stillCharging: \"The capacitor is below 90% of the supply voltage.\",\n      emptyTime: \"Enter a sample time between 0 and 6 seconds.\"\n    }\n\nviewof timeConstant = Inputs.range([0.2, 2], {\n  value: 0.7, step: 0.1, label: chargingLabels.timeConstant\n})\n\nviewof sampleTime = Inputs.number([0, 6], {\n  value: 1, step: 0.1, label: chargingLabels.sampleTime\n})\n\nviewof sourceVoltage = Inputs.select([1, 3, 5], {\n  value: 3, format: volts =&gt; `${volts} V`, label: chargingLabels.sourceVoltage\n})\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nchargingPalette = Generators.observe(notify =&gt; {\n  const root = document.documentElement;\n  const update = () =&gt; {\n    const css = getComputedStyle(root);\n    notify(Object.fromEntries(\n      [\"plot\", \"paper\", \"text\", \"muted\", \"grid\", \"axis\"].map(name =&gt;\n        [name, css.getPropertyValue(`--askr-chart-${name}`).trim()])\n    ));\n  };\n  document.addEventListener(\"askr:theme-change\", update);\n  if (root.dataset.askrTheme) update();\n  return () =&gt; document.removeEventListener(\"askr:theme-change\", update);\n})\n\nchargeSample = Number.isFinite(sampleTime)\n  ? {time: sampleTime, voltage: voltageAt(sampleTime, timeConstant, sourceVoltage)}\n  : null\n\n{\n  const samples = Array.from({length: 121}, (_, index) =&gt; {\n    const time = index / 20;\n    return {time, voltage: voltageAt(time, timeConstant, sourceVoltage)};\n  });\n  const chart = Plot.plot({\n    ariaLabel: chargingLabels.chart,\n    width: Math.min(width, 720),\n    height: 280,\n    marginLeft: 58,\n    marginRight: 20,\n    x: {domain: [0, 6], label: chargingLabels.x},\n    y: {domain: [0, sourceVoltage], label: chargingLabels.y},\n    style: {color: chargingPalette.text},\n    marks: [\n      Plot.frame({fill: chargingPalette.plot, stroke: chargingPalette.axis}),\n      Plot.gridY({stroke: chargingPalette.grid, strokeOpacity: 1}),\n      Plot.ruleY([0.9 * sourceVoltage], {stroke: chargingPalette.muted, strokeDasharray: \"4,4\"}),\n      Plot.lineY(samples, {x: \"time\", y: \"voltage\", stroke: chargingPalette.text, strokeWidth: 2.2}),\n      Plot.ruleX(chargeSample ? [chargeSample.time] : [], {stroke: chargingPalette.axis}),\n      Plot.dot(chargeSample ? [chargeSample] : [], {x: \"time\", y: \"voltage\", fill: chargingPalette.text, r: 4})\n    ]\n  });\n  chart.style.backgroundColor = chargingPalette.paper;\n  return html`&lt;div id=\"rc-response-plot\"&gt;${chart}&lt;/div&gt;`;\n}\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n{\n  const voltage = chargeSample?.voltage;\n  const fraction = chargeSample ? voltage / sourceVoltage : null;\n  const elapsed = chargeSample ? chargeSample.time / timeConstant : null;\n  return html`&lt;dl class=\"askr-metrics\"&gt;\n    &lt;div&gt;&lt;dt&gt;${chargingLabels.voltage}&lt;/dt&gt;&lt;dd&gt;${chargeSample ? `${voltage.toFixed(2)} V` : \"–\"}&lt;/dd&gt;&lt;/div&gt;\n    &lt;div&gt;&lt;dt&gt;${chargingLabels.fraction}&lt;/dt&gt;&lt;dd&gt;${chargeSample ? `${(100 * fraction).toFixed(1)}%` : \"–\"}&lt;/dd&gt;&lt;/div&gt;\n    &lt;div&gt;&lt;dt&gt;${chargingLabels.elapsed}&lt;/dt&gt;&lt;dd&gt;${chargeSample ? `${elapsed.toFixed(2)} τ` : \"–\"}&lt;/dd&gt;&lt;/div&gt;\n  &lt;/dl&gt;`;\n}\n\n\n\n\n\n\n\nchargingFeedback = html`&lt;div class=\"askr-card\" data-askr-feedback=\"neutral\" role=\"status\"&gt;\n  &lt;div class=\"askr-card-body\"&gt;&lt;/div&gt;\n&lt;/div&gt;`\n\n{\n  const state = !chargeSample ? \"neutral\"\n    : chargeSample.voltage &gt;= 0.9 * sourceVoltage ? \"positive\" : \"negative\";\n  const message = !chargeSample ? chargingLabels.emptyTime\n    : state === \"positive\" ? chargingLabels.targetMet : chargingLabels.stillCharging;\n  chargingFeedback.dataset.askrFeedback = state;\n  chargingFeedback.querySelector(\".askr-card-body\").textContent = message;\n  return chargingFeedback;\n}\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nvoltageAt = (time, timeConstant, sourceVoltage) =&gt;\n  -sourceVoltage * Math.expm1(-time / timeConstant)\n\n\n\n\n\n\n輸入元件與圖表透過 Quarto 的 Observable JS 在正文執行。切換頁面主題時，圖表會跟著換色。最後一個程式區塊提供可重複使用的電壓計算式。即時圖表配色 · 回饋卡片與讀數",
     "crumbs": [
       "元件",
       "檢視器",
@@ -1043,7 +1066,7 @@
     "href": "usage/add-askr.html",
     "title": "安裝 Askr",
     "section": "",
-    "text": "目前版本為 0.15.4，公開格式名稱為 askr-html，視覺主題為 Quiet Quartz。\n安裝後的擴充套件位於 _extensions/arfiligol/askr。Askr 不會從 CDN 載入字型、圖示或樣式。\n若要升級，請安裝較新的標籤版本，並重新建置專案。將更新後的 _extensions 複本提交至專案。請重新安裝經審查的標籤版本，不要直接編輯 _extensions/arfiligol/askr 內的檔案。",
+    "text": "目前版本為 0.16.0，公開格式名稱為 askr-html，視覺主題為 Quiet Quartz。\n安裝後的擴充套件位於 _extensions/arfiligol/askr。Askr 不會從 CDN 載入字型、圖示或樣式。\n若要升級，請安裝較新的標籤版本，並重新建置專案。將更新後的 _extensions 複本提交至專案。請重新安裝經審查的標籤版本，不要直接編輯 _extensions/arfiligol/askr 內的檔案。",
     "crumbs": [
       "使用",
       "安裝 Askr"
@@ -1054,7 +1077,7 @@
     "href": "usage/add-askr.html#quarto-相容性",
     "title": "安裝 Askr",
     "section": "Quarto 相容性",
-    "text": "Quarto 相容性\nAskr 0.15.4 支援穩定版 Quarto &gt;=1.9.38 &lt;1.11。Quarto 1.10.18 仍是可重現圖集與 CI 的基準；使用者可採用支援範圍內的其他穩定版本，不必固定使用該修補版本。較舊標籤版本仍保留其原有需求。\n設定 respect-user-color-scheme: true 可依照讀者的系統偏好選擇配色。若使用 RequireJS 相容設定，請設定 smooth-scroll: false。這些是由使用專案選擇的選項；Askr 格式預設值不變。\n選用的 Logout 與圖片檢視器仍保留原有設定方式。設定與權責範圍請見受保護文件與登出及圖片檢視器。",
+    "text": "Quarto 相容性\nAskr 0.16.0 支援穩定版 Quarto &gt;=1.9.38 &lt;1.11。Quarto 1.10.18 仍是可重現圖集與 CI 的基準；使用者可採用支援範圍內的其他穩定版本，不必固定使用該修補版本。較舊標籤版本仍保留其原有需求。\n設定 respect-user-color-scheme: true 可依照讀者的系統偏好選擇配色。若使用 RequireJS 相容設定，請設定 smooth-scroll: false。這些是由使用專案選擇的選項；Askr 格式預設值不變。\n選用的 Logout 與圖片檢視器仍保留原有設定方式。設定與權責範圍請見受保護文件與登出及圖片檢視器。",
     "crumbs": [
       "使用",
       "安裝 Askr"
@@ -1120,7 +1143,7 @@
     "href": "usage/chart-viewer.html#信任主題與狀態",
     "title": "圖表檢視器",
     "section": "信任、主題與狀態",
-    "text": "信任、主題與狀態\n請使用自己撰寫或已審查的 HTML。圖表會以網站同源內容執行腳本，因此應將它視為可執行的網站內容。發布前請檢查檔案與資源請求；HTML 內的外部腳本或資料請求仍由作者負責。\n外框與視窗控制項會隨 Askr 亮暗模式切換。圖表本身保留作者選擇的配色與標籤；若需要另一套圖表主題，請在圖表中準備，不由 Askr 重新著色。\n浮動工具列提供「開啟原始圖表」與「關閉」。\n正文與浮動視窗各有獨立狀態。展開時會載入另一份圖表；關閉後，正文圖表保留原本的操作狀態。兩者不會共用縮放、選取或資料狀態。請用圖表本身的控制項探索資料，再關閉視窗或按 Escape 返回文章。",
+    "text": "信任、主題與狀態\n請使用自己撰寫或已審查的 HTML。圖表會以網站同源內容執行腳本，因此應將它視為可執行的網站內容。發布前請檢查檔案與資源請求；HTML 內的外部腳本或資料請求仍由作者負責。\n外框與視窗控制項會隨 Askr 亮暗模式切換。圖表本身保留作者選擇的配色與標籤；Askr 不會將頁面主題傳入 iframe，也不會重新著色 iframe 內容。若頁面內即時繪製的圖表需要跟隨讀者主題，請使用程式化圖表主題 API。匯出的 iframe 圖表需要自行設定主題。\n浮動工具列提供「開啟原始圖表」與「關閉」。\n正文與浮動視窗各有獨立狀態。展開時會載入另一份圖表；關閉後，正文圖表保留原本的操作狀態。兩者不會共用縮放、選取或資料狀態。請用圖表本身的控制項探索資料，再關閉視窗或按 Escape 返回文章。",
     "crumbs": [
       "使用",
       "圖表檢視器"
@@ -1264,6 +1287,17 @@
     "title": "樣式變數",
     "section": "全域調色盤與版面",
     "text": "全域調色盤與版面\n既有 CSS 名稱仍可使用。它們在編譯時的來源，以及淺色／深色主題的確切預設值如下：\n在 0.9.0 中，Askr 邊框請覆寫 $qdk-border，柔和文字請覆寫 $qdk-muted-text。$border-color 與 $toc-color 仍保留 Quarto 原生用途，但不再控制這兩個 Askr 屬性。公開 CSS 名稱仍可使用。\n\n\n\n\n\n\n\n\n\nCSS 屬性\nSass 來源\n淺色\n深色\n\n\n\n\n--qdk-canvas\n$body-bg\n#faf8f8\n#161618\n\n\n--qdk-text\n$body-color\n#4e4e4e\n#d4d4d4\n\n\n--qdk-heading\n$headings-color\n#2b2b2b\n#ebebec\n\n\n--qdk-muted\n$qdk-muted-text\n#6b6b6b\n#a0a0a0\n\n\n--qdk-muted-decoration\n$qdk-muted-decoration\n#b8b8b8\n#646464\n\n\n--qdk-link, --qdk-focus\n$link-color\n#284b63\n#7b97aa\n\n\n--qdk-border\n$qdk-border\n#e5e5e5\n#393639\n\n\n--qdk-highlight\n$code-bg\nrgba(143,159,169,.15)\nsame\n\n\n--qdk-sidebar, --qdk-margin\n$grid-sidebar-width, $grid-margin-width\n264px\nsame\n\n\n--qdk-body\n$grid-body-width\n630px\nsame\n\n\n--qdk-gutter\n$grid-column-gutter-width\n26px\nsame\n\n\n--qdk-callout-note\n$callout-color-note\n#448aff\nsame\n\n\n--qdk-callout-tip\n$callout-color-tip\n#00bfa5\nsame\n\n\n--qdk-callout-important\n$callout-color-important\n#7a43b5\n#c69af0\n\n\n--qdk-callout-warning\n$callout-color-warning\n#db8942\nsame\n\n\n--qdk-callout-caution\n$callout-color-caution\n#db4242\n#ff8f8f\n\n\n\n字型來源預設為 Source Sans 3 內文、Schibsted Grotesk 標題，以及 IBM Plex Mono 程式碼，並採用已安裝平台的後備字型。$font-size-root 為 18px，$line-height-base 為 1.6，$font-weight-base 為 400，$headings-font-weight 為 700。標題 Sass 字級 $h1-font-size 至 $h4-font-size 依序為 1.78rem、1.39rem、1.11rem 與 1rem。$table-border-color 沿用表中列出的主題邊框預設值；$table-striped-bg 為 rgba(143,159,169,.15)。淺色模式下 $code-block-bg 為 transparent，深色模式下則為 #1f1f22。$callout-border-width 為 1px。",
+    "crumbs": [
+      "使用",
+      "樣式變數"
+    ]
+  },
+  {
+    "objectID": "usage/tokens.html#scripted-charts",
+    "href": "usage/tokens.html#scripted-charts",
+    "title": "樣式變數",
+    "section": "程式化圖表主題",
+    "text": "程式化圖表主題\n頁面腳本可從 document.documentElement.dataset.askrTheme 讀取目前主題，值為 light 或 dark。在 document 上監聽 askr:theme-change 事件，最新值位於 event.detail.theme。Askr 沿用既有的 Quarto 主題同步機制更新屬性並派送事件；解析後的主題改變時只會派送一次，且此時對應的調色盤已可讀取。\n請先安裝事件監聽器，再初始化圖表，並同時讀取目前值。這樣無論腳本在 Quarto 首次解析主題前或頁面載入後才啟動，都能取得正確主題：\nfunction applyAskrChartTheme(theme) {\n  const style = getComputedStyle(document.documentElement);\n  const colors = {\n    plot: style.getPropertyValue(\"--askr-chart-plot\").trim(),\n    paper: style.getPropertyValue(\"--askr-chart-paper\").trim(),\n    text: style.getPropertyValue(\"--askr-chart-text\").trim(),\n    muted: style.getPropertyValue(\"--askr-chart-muted\").trim(),\n    grid: style.getPropertyValue(\"--askr-chart-grid\").trim(),\n    axis: style.getPropertyValue(\"--askr-chart-axis\").trim()\n  };\n  renderChart({ theme, colors });\n}\n\ndocument.addEventListener(\"askr:theme-change\", (event) =&gt; {\n  applyAskrChartTheme(event.detail.theme);\n});\n\nconst currentTheme = document.documentElement.dataset.askrTheme;\nif (currentTheme) applyAskrChartTheme(currentTheme);\nrenderChart 代表圖表函式庫自己的更新呼叫。下列六個圖表屬性會解析成具體 CSS 色彩值，可傳入無法直接使用 CSS var(...) 的圖表函式庫。 若要查看會讀取此 API 並隨主題更新的可執行圖表，請參考即時圖表示例。\n\n\n\nCSS 屬性\n用途\n\n\n\n\n--askr-chart-plot\n繪圖區背景\n\n\n--askr-chart-paper\n圖表或畫布背景\n\n\n--askr-chart-text\n主要圖表文字\n\n\n--askr-chart-muted\n次要標籤與註記\n\n\n--askr-chart-grid\n格線\n\n\n--askr-chart-axis\n座標軸線與刻度\n\n\n\n繪圖區背景是頁面畫布混入 4% 本文色的淡色調；paper 則使用未調整的畫布色。兩者都會在 Sass 編譯期間解析為色彩值。 每次事件發生時都重新讀取計算後的色彩值。若圖表有自己的主題設定，請將這些角色對應到該函式庫的相應屬性，不要改寫文件頁面的調色盤。",
     "crumbs": [
       "使用",
       "樣式變數"

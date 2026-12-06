@@ -83,9 +83,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-c7e68cbf4fd09285039b7e9a23f813c3.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-c8141c3341682310e2e9476e785ac43e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-93777e9a0ccc85760eee994536737759.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-c8141c3341682310e2e9476e785ac43e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-15c4ca2243b7fc9805c75a70391cefd6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-3ee4c24c9ded9ce2dc03c016baa63207.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-15c4ca2243b7fc9805c75a70391cefd6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script src="../site_libs/quarto-contrib/askr-image-viewer-1/image-viewer.js"></script>
 <link href="../site_libs/quarto-contrib/askr-image-viewer-1/image-viewer.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/askr-reading-0.9.0/reading.js"></script>
@@ -310,12 +310,32 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   function paint() {
     var link = document.querySelector("link#quarto-bootstrap.quarto-color-alternate");
     var on = link && link.getAttribute("rel") === "stylesheet";
-    var meta = document.querySelector('meta[name="theme-color"]');
-    var canvas = getComputedStyle(document.documentElement).getPropertyValue("--qdk-canvas").trim();
-    if (meta && canvas) meta.setAttribute("content", canvas);
-    document.documentElement.style.colorScheme = on ? "dark" : "light";
+    var root = document.documentElement;
+    var previousTheme = root.dataset.askrTheme;
+    var styles = getComputedStyle(root);
+    var paletteTheme = styles.getPropertyValue("--_askr-palette-theme").trim();
+    var theme = link ? (on ? "dark" : "light") : (paletteTheme || previousTheme || "light");
+    var activePalette = document.querySelector(theme === "dark"
+      ? "link#quarto-bootstrap.quarto-color-alternate"
+      : "link#quarto-bootstrap:not(.quarto-color-alternate)");
+    var paletteReady = paletteTheme
+      ? paletteTheme === theme
+      : !activePalette || !!activePalette.sheet;
+    if (paletteReady) {
+      var meta = document.querySelector('meta[name="theme-color"]');
+      var canvas = styles.getPropertyValue("--qdk-canvas").trim();
+      if (meta && canvas) meta.setAttribute("content", canvas);
+      root.style.colorScheme = theme;
+      root.dataset.askrTheme = theme;
+      if (previousTheme !== theme) {
+        document.dispatchEvent(new CustomEvent("askr:theme-change", {detail: {theme: theme}}));
+      }
+    } else if (paletteTheme) {
+      root.style.colorScheme = paletteTheme;
+    }
   }
   function hook() {
+    paint();
     requestAnimationFrame(paint);
     // A newly enabled alternate sheet may finish loading after the rel change.
     document.querySelectorAll('link.quarto-color-scheme').forEach(function (sheet) {
@@ -330,6 +350,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     if (!orig || orig.__qdk) return;
     window.quartoToggleColorScheme = function () {
       var result = orig.apply(this, arguments);
+      paint();
       requestAnimationFrame(paint);
       return result;
     };
@@ -1444,6 +1465,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <ul>
   <li><a href="#撰寫語法" id="toc-撰寫語法" class="nav-link active" data-scroll-target="#撰寫語法">撰寫語法</a></li>
   <li><a href="#展示範例" id="toc-展示範例" class="nav-link" data-scroll-target="#展示範例">展示範例</a></li>
+  <li><a href="#由程式更新的回饋與讀數" id="toc-由程式更新的回饋與讀數" class="nav-link" data-scroll-target="#由程式更新的回饋與讀數">由程式更新的回饋與讀數</a></li>
   <li><a href="#遷移既有課程卡片" id="toc-遷移既有課程卡片" class="nav-link" data-scroll-target="#遷移既有課程卡片">遷移既有課程卡片</a></li>
   </ul>
 </nav>
@@ -1507,10 +1529,61 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 </div>
 </section>
+<section id="由程式更新的回饋與讀數" class="level2">
+<h2 class="anchored" data-anchor-id="由程式更新的回饋與讀數">由程式更新的回饋與讀數</h2>
+<p>若要在執行期間更新答題回饋，請沿用既有卡片外框。將 <code>data-askr-feedback</code> 設為 <code>neutral</code>、<code>positive</code> 或 <code>negative</code>，並在文字 中清楚說明狀態，不只依賴色彩。會動態更新的回饋卡片請加上 <code>role="status"</code>，讓輔助科技能播報更新內容。</p>
+<div id="answer" class="askr-card" data-askr-feedback="positive" role="status">
+<div class="askr-card-body">
+<p><strong>答對了。</strong> 單位可以消去，結果也符合已定義的尺度。</p>
+</div>
+</div>
+<div class="askr-card" data-askr-feedback="neutral" role="status">
+<div class="askr-card-body">
+<p><strong>準備作答。</strong> 選擇答案後即可查看回饋。</p>
+</div>
+</div>
+<div class="askr-card" data-askr-feedback="negative" role="status">
+<div class="askr-card-body">
+<p><strong>還不正確。</strong> 所選關係式無法描述這次測量。</p>
+</div>
+</div>
+<p>更新卡片元素的狀態與文字。外觀會隨頁面的亮暗配色改變：</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> feedback <span class="op">=</span> <span class="bu">document</span><span class="op">.</span><span class="fu">querySelector</span>(<span class="st">"#answer"</span>)<span class="op">;</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>feedback<span class="op">.</span><span class="at">dataset</span><span class="op">.</span><span class="at">askrFeedback</span> <span class="op">=</span> <span class="st">"positive"</span><span class="op">;</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>feedback<span class="op">.</span><span class="fu">querySelector</span>(<span class="st">".askr-card-body"</span>)<span class="op">.</span><span class="at">textContent</span> <span class="op">=</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  <span class="st">"答對了。單位可以消去，結果也符合已定義的尺度。"</span><span class="op">;</span></span></code></pre></div><button title="複製到剪貼簿" class="code-copy-button"><i class="bi"></i></button></div>
+<p>若要呈現簡短數值，請使用描述清單與 <code>.askr-metrics</code>。空間足夠時會以多欄排列， 窄版頁面則會自動換行：</p>
+<dl class="askr-metrics">
+<div>
+<dt>
+頻率
+</dt>
+<dd>
+5.20 GHz
+</dd>
+</div>
+<div>
+<dt>
+品質因數
+</dt>
+<dd>
+1.8 × 10⁴
+</dd>
+</div>
+<div>
+<dt>
+溫度
+</dt>
+<dd>
+18 mK
+</dd>
+</div>
+</dl>
+<p>請將 <code>&lt;dt&gt;</code> 與 <code>&lt;dd&gt;</code> 放在同一個 <code>&lt;div&gt;</code> 中，維持標籤與數值的關聯。 程式可用相同標記建立或更新內容；不看色彩，文字與數值仍能理解。</p>
+</section>
 <section id="遷移既有課程卡片" class="level2">
 <h2 class="anchored" data-anchor-id="遷移既有課程卡片">遷移既有課程卡片</h2>
-<p>Askr v0.12.0 新增卡片元件。請在使用中的 Quarto 專案安裝目前版本：</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> add arfiligol/askr@v0.14.0 <span class="at">--no-prompt</span></span></code></pre></div><button title="複製到剪貼簿" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Askr v0.12.0 新增卡片元件。目前版本見<a href="../usage/add-askr.html">安裝指南</a>。</p>
 <p>只替換下列舊卡片類別，保留標題文字、標題層級、連結目的地與說明內容； 同時移除 Bootstrap 通用的 <code>card</code> 與 <code>card-body</code> 類別。</p>
 <table class="caption-top table">
 <thead>
@@ -1753,6 +1826,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   function replaceNativeCodeButtons() {
     document.querySelectorAll('.code-copy-outer-scaffold > .code-copy-button').forEach(nativeButton => {
       const scaffold = nativeButton.parentElement;
+      if (scaffold.querySelector(':scope > .cell-code.hidden')) return;
       const button = createButton('code');
       nativeButton.replaceWith(button);
       scaffold.classList.add('askr-has-copy-control');
@@ -2358,7 +2432,7 @@ document.addEventListener('DOMContentLoaded', function () {
     </div>
   </div>
 </footer>
-<template id="askr-footer-credit"><span class="askr-footer-credit">Powered by <a href="https://arfiligol.github.io/askr/">Askr</a><span aria-hidden="true">·</span><a href="https://github.com/arfiligol/askr/releases/tag/v0.15.4" aria-label="Askr version 0.15.4">0.15.4</a></span></template>
+<template id="askr-footer-credit"><span class="askr-footer-credit">Powered by <a href="https://arfiligol.github.io/askr/">Askr</a><span aria-hidden="true">·</span><a href="https://github.com/arfiligol/askr/releases/tag/v0.16.0" aria-label="Askr version 0.16.0">0.16.0</a></span></template>
 <template id="askr-viewer-config" data-loop="true"></template>
 <template id="askr-language-config"><div class="askr-language-selector dropdown"><button class="askr-language-toggle dropdown-toggle" type="button" id="askr-language-toggle" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Language: 繁體中文" title="Language: 繁體中文"><svg aria-hidden="true" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg></button><ul class="dropdown-menu dropdown-menu-end askr-language-menu" aria-labelledby="askr-language-toggle" aria-label="Available languages"><li><a class="dropdown-item" data-askr-language-pair="same-path" href="/askr/" lang="en" hreflang="en"><span class="askr-language-label">English</span><span class="askr-language-marker"></span></a></li><li><a class="dropdown-item active" aria-current="true" data-askr-language-pair="same-path" href="/askr/zh-TW/" lang="zh-TW" hreflang="zh-TW"><span class="askr-language-label">繁體中文</span><span class="askr-language-marker"><span class="askr-language-check" aria-hidden="true">✓</span><span class="visually-hidden">Current</span></span></a></li></ul></div></template>
 <template id="askr-version-config" data-up="0"></template>
@@ -2367,9 +2441,13 @@ document.addEventListener('DOMContentLoaded', function () {
   "longTitle": "Interferometric Purcell Filter",
   "versions": [
     {
-      "label": "0.15.4",
+      "label": "0.16.0",
       "root": "./",
       "latest": true
+    },
+    {
+      "label": "0.15.4",
+      "root": "../v0.15.4/zh-TW/"
     },
     {
       "label": "0.15.3",
