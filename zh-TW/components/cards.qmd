@@ -48,13 +48,55 @@ Askr 卡片使用 Quarto 原生的 fenced div（圍欄式區塊）語法。卡�
 :::
 ::::
 
+## 由程式更新的回饋與讀數
+
+若要在執行期間更新答題回饋，請沿用既有卡片外框。將
+`data-askr-feedback` 設為 `neutral`、`positive` 或 `negative`，並在文字
+中清楚說明狀態，不只依賴色彩。會動態更新的回饋卡片請加上
+`role="status"`，讓輔助科技能播報更新內容。
+
+:::: {.askr-card #answer data-askr-feedback="positive" role="status"}
+::: {.askr-card-body}
+**答對了。** 單位可以消去，結果也符合已定義的尺度。
+:::
+::::
+
+:::: {.askr-card data-askr-feedback="neutral" role="status"}
+::: {.askr-card-body}
+**準備作答。** 選擇答案後即可查看回饋。
+:::
+::::
+
+:::: {.askr-card data-askr-feedback="negative" role="status"}
+::: {.askr-card-body}
+**還不正確。** 所選關係式無法描述這次測量。
+:::
+::::
+
+更新卡片元素的狀態與文字。外觀會隨頁面的亮暗配色改變：
+
+```js
+const feedback = document.querySelector("#answer");
+feedback.dataset.askrFeedback = "positive";
+feedback.querySelector(".askr-card-body").textContent =
+  "答對了。單位可以消去，結果也符合已定義的尺度。";
+```
+
+若要呈現簡短數值，請使用描述清單與 `.askr-metrics`。空間足夠時會以多欄排列，
+窄版頁面則會自動換行：
+
+<dl class="askr-metrics">
+  <div><dt>頻率</dt><dd>5.20 GHz</dd></div>
+  <div><dt>品質因數</dt><dd>1.8 × 10⁴</dd></div>
+  <div><dt>溫度</dt><dd>18 mK</dd></div>
+</dl>
+
+請將 `<dt>` 與 `<dd>` 放在同一個 `<div>` 中，維持標籤與數值的關聯。
+程式可用相同標記建立或更新內容；不看色彩，文字與數值仍能理解。
+
 ## 遷移既有課程卡片
 
-Askr v0.12.0 新增卡片元件。請在使用中的 Quarto 專案安裝目前版本：
-
-```bash
-quarto add arfiligol/askr@v0.14.0 --no-prompt
-```
+Askr v0.12.0 新增卡片元件。目前版本見[安裝指南](../usage/add-askr.qmd)。
 
 只替換下列舊卡片類別，保留標題文字、標題層級、連結目的地與說明內容；
 同時移除 Bootstrap 通用的 `card` 與 `card-body` 類別。

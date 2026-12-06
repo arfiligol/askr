@@ -1,0 +1,127 @@
+```{ojs}
+//| echo: false
+chargingLabels = document.documentElement.lang.toLowerCase().startsWith("zh")
+  ? {
+      timeConstant: "時間常數 τ（秒）",
+      sampleTime: "讀取時間 t（秒）",
+      sourceVoltage: "電源電壓",
+      x: "時間（秒）",
+      y: "電容電壓（V）",
+      chart: "電容充電曲線，實心點標示讀取時間，虛線標示 90% 電壓。",
+      voltage: "電容電壓",
+      fraction: "充電比例",
+      elapsed: "經過的時間常數",
+      targetMet: "已達到電源電壓的 90%。",
+      stillCharging: "尚未達到電源電壓的 90%。",
+      emptyTime: "輸入 0 到 6 秒之間的讀取時間。"
+    }
+  : {
+      timeConstant: "Time constant τ (s)",
+      sampleTime: "Read at t (s)",
+      sourceVoltage: "Supply voltage",
+      x: "Time (s)",
+      y: "Capacitor voltage (V)",
+      chart: "Capacitor charging curve. The dot marks the sample time and the dashed line marks 90% voltage.",
+      voltage: "Capacitor voltage",
+      fraction: "Charge fraction",
+      elapsed: "Time constants elapsed",
+      targetMet: "The capacitor has reached 90% of the supply voltage.",
+      stillCharging: "The capacitor is below 90% of the supply voltage.",
+      emptyTime: "Enter a sample time between 0 and 6 seconds."
+    }
+
+viewof timeConstant = Inputs.range([0.2, 2], {
+  value: 0.7, step: 0.1, label: chargingLabels.timeConstant
+})
+
+viewof sampleTime = Inputs.number([0, 6], {
+  value: 1, step: 0.1, label: chargingLabels.sampleTime
+})
+
+viewof sourceVoltage = Inputs.select([1, 3, 5], {
+  value: 3, format: volts => `${volts} V`, label: chargingLabels.sourceVoltage
+})
+```
+
+```{ojs}
+//| echo: false
+chargingPalette = Generators.observe(notify => {
+  const root = document.documentElement;
+  const update = () => {
+    const css = getComputedStyle(root);
+    notify(Object.fromEntries(
+      ["plot", "paper", "text", "muted", "grid", "axis"].map(name =>
+        [name, css.getPropertyValue(`--askr-chart-${name}`).trim()])
+    ));
+  };
+  document.addEventListener("askr:theme-change", update);
+  if (root.dataset.askrTheme) update();
+  return () => document.removeEventListener("askr:theme-change", update);
+})
+
+chargeSample = Number.isFinite(sampleTime)
+  ? {time: sampleTime, voltage: voltageAt(sampleTime, timeConstant, sourceVoltage)}
+  : null
+
+{
+  const samples = Array.from({length: 121}, (_, index) => {
+    const time = index / 20;
+    return {time, voltage: voltageAt(time, timeConstant, sourceVoltage)};
+  });
+  const chart = Plot.plot({
+    ariaLabel: chargingLabels.chart,
+    width: Math.min(width, 720),
+    height: 280,
+    marginLeft: 58,
+    marginRight: 20,
+    x: {domain: [0, 6], label: chargingLabels.x},
+    y: {domain: [0, sourceVoltage], label: chargingLabels.y},
+    style: {color: chargingPalette.text},
+    marks: [
+      Plot.frame({fill: chargingPalette.plot, stroke: chargingPalette.axis}),
+      Plot.gridY({stroke: chargingPalette.grid, strokeOpacity: 1}),
+      Plot.ruleY([0.9 * sourceVoltage], {stroke: chargingPalette.muted, strokeDasharray: "4,4"}),
+      Plot.lineY(samples, {x: "time", y: "voltage", stroke: chargingPalette.text, strokeWidth: 2.2}),
+      Plot.ruleX(chargeSample ? [chargeSample.time] : [], {stroke: chargingPalette.axis}),
+      Plot.dot(chargeSample ? [chargeSample] : [], {x: "time", y: "voltage", fill: chargingPalette.text, r: 4})
+    ]
+  });
+  const paper = html`<div id="rc-response-plot">${chart}</div>`;
+  paper.style.backgroundColor = chargingPalette.paper;
+  return paper;
+}
+```
+
+```{ojs}
+//| echo: false
+{
+  const voltage = chargeSample?.voltage;
+  const fraction = chargeSample ? voltage / sourceVoltage : null;
+  const elapsed = chargeSample ? chargeSample.time / timeConstant : null;
+  return html`<dl class="askr-metrics">
+    <div><dt>${chargingLabels.voltage}</dt><dd>${chargeSample ? `${voltage.toFixed(2)} V` : "–"}</dd></div>
+    <div><dt>${chargingLabels.fraction}</dt><dd>${chargeSample ? `${(100 * fraction).toFixed(1)}%` : "–"}</dd></div>
+    <div><dt>${chargingLabels.elapsed}</dt><dd>${chargeSample ? `${elapsed.toFixed(2)} τ` : "–"}</dd></div>
+  </dl>`;
+}
+
+chargingFeedback = html`<div class="askr-card" data-askr-feedback="neutral" role="status">
+  <div class="askr-card-body"></div>
+</div>`
+
+{
+  const state = !chargeSample ? "neutral"
+    : chargeSample.voltage >= 0.9 * sourceVoltage ? "positive" : "negative";
+  const message = !chargeSample ? chargingLabels.emptyTime
+    : state === "positive" ? chargingLabels.targetMet : chargingLabels.stillCharging;
+  chargingFeedback.dataset.askrFeedback = state;
+  chargingFeedback.querySelector(".askr-card-body").textContent = message;
+  return chargingFeedback;
+}
+```
+
+```{ojs}
+//| echo: true
+voltageAt = (time, timeConstant, sourceVoltage) =>
+  -sourceVoltage * Math.expm1(-time / timeConstant)
+```

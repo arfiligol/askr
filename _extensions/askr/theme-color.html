@@ -193,12 +193,32 @@
   function paint() {
     var link = document.querySelector("link#quarto-bootstrap.quarto-color-alternate");
     var on = link && link.getAttribute("rel") === "stylesheet";
-    var meta = document.querySelector('meta[name="theme-color"]');
-    var canvas = getComputedStyle(document.documentElement).getPropertyValue("--qdk-canvas").trim();
-    if (meta && canvas) meta.setAttribute("content", canvas);
-    document.documentElement.style.colorScheme = on ? "dark" : "light";
+    var root = document.documentElement;
+    var previousTheme = root.dataset.askrTheme;
+    var styles = getComputedStyle(root);
+    var paletteTheme = styles.getPropertyValue("--_askr-palette-theme").trim();
+    var theme = link ? (on ? "dark" : "light") : (paletteTheme || previousTheme || "light");
+    var activePalette = document.querySelector(theme === "dark"
+      ? "link#quarto-bootstrap.quarto-color-alternate"
+      : "link#quarto-bootstrap:not(.quarto-color-alternate)");
+    var paletteReady = paletteTheme
+      ? paletteTheme === theme
+      : !activePalette || !!activePalette.sheet;
+    if (paletteReady) {
+      var meta = document.querySelector('meta[name="theme-color"]');
+      var canvas = styles.getPropertyValue("--qdk-canvas").trim();
+      if (meta && canvas) meta.setAttribute("content", canvas);
+      root.style.colorScheme = theme;
+      root.dataset.askrTheme = theme;
+      if (previousTheme !== theme) {
+        document.dispatchEvent(new CustomEvent("askr:theme-change", {detail: {theme: theme}}));
+      }
+    } else if (paletteTheme) {
+      root.style.colorScheme = paletteTheme;
+    }
   }
   function hook() {
+    paint();
     requestAnimationFrame(paint);
     // A newly enabled alternate sheet may finish loading after the rel change.
     document.querySelectorAll('link.quarto-color-scheme').forEach(function (sheet) {
@@ -213,6 +233,7 @@
     if (!orig || orig.__qdk) return;
     window.quartoToggleColorScheme = function () {
       var result = orig.apply(this, arguments);
+      paint();
       requestAnimationFrame(paint);
       return result;
     };

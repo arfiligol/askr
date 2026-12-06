@@ -63,6 +63,49 @@ CSS 覆寫會影響使用該屬性的規則；Sass 覆寫也會影響由該 Sass
 
 字型來源預設為 Source Sans 3 內文、Schibsted Grotesk 標題，以及 IBM Plex Mono 程式碼，並採用已安裝平台的後備字型。`$font-size-root` 為 `18px`，`$line-height-base` 為 `1.6`，`$font-weight-base` 為 `400`，`$headings-font-weight` 為 `700`。標題 Sass 字級 `$h1-font-size` 至 `$h4-font-size` 依序為 `1.78rem`、`1.39rem`、`1.11rem` 與 `1rem`。`$table-border-color` 沿用表中列出的主題邊框預設值；`$table-striped-bg` 為 `rgba(143,159,169,.15)`。淺色模式下 `$code-block-bg` 為 `transparent`，深色模式下則為 `#1f1f22`。`$callout-border-width` 為 `1px`。
 
+## 程式化圖表主題 {#scripted-charts}
+
+頁面腳本可從 `document.documentElement.dataset.askrTheme` 讀取目前主題，值為 `light` 或 `dark`。在 `document` 上監聽 `askr:theme-change` 事件，最新值位於 `event.detail.theme`。Askr 沿用既有的 Quarto 主題同步機制更新屬性並派送事件；解析後的主題改變時只會派送一次，且此時對應的調色盤已可讀取。
+
+請先安裝事件監聽器，再初始化圖表，並同時讀取目前值。這樣無論腳本在 Quarto 首次解析主題前或頁面載入後才啟動，都能取得正確主題：
+
+```js
+function applyAskrChartTheme(theme) {
+  const style = getComputedStyle(document.documentElement);
+  const colors = {
+    plot: style.getPropertyValue("--askr-chart-plot").trim(),
+    paper: style.getPropertyValue("--askr-chart-paper").trim(),
+    text: style.getPropertyValue("--askr-chart-text").trim(),
+    muted: style.getPropertyValue("--askr-chart-muted").trim(),
+    grid: style.getPropertyValue("--askr-chart-grid").trim(),
+    axis: style.getPropertyValue("--askr-chart-axis").trim()
+  };
+  renderChart({ theme, colors });
+}
+
+document.addEventListener("askr:theme-change", (event) => {
+  applyAskrChartTheme(event.detail.theme);
+});
+
+const currentTheme = document.documentElement.dataset.askrTheme;
+if (currentTheme) applyAskrChartTheme(currentTheme);
+```
+
+`renderChart` 代表圖表函式庫自己的更新呼叫。下列六個圖表屬性會解析成具體 CSS 色彩值，可傳入無法直接使用 CSS `var(...)` 的圖表函式庫。
+若要查看會讀取此 API 並隨主題更新的可執行圖表，請參考[即時圖表示例](../components/chart-viewer.qmd#live-chart)。
+
+| CSS 屬性 | 用途 |
+| --- | --- |
+| `--askr-chart-plot` | 繪圖區背景 |
+| `--askr-chart-paper` | 圖表或畫布背景 |
+| `--askr-chart-text` | 主要圖表文字 |
+| `--askr-chart-muted` | 次要標籤與註記 |
+| `--askr-chart-grid` | 格線 |
+| `--askr-chart-axis` | 座標軸線與刻度 |
+
+繪圖區背景是頁面畫布混入 4% 本文色的淡色調；paper 則使用未調整的畫布色。兩者都會在 Sass 編譯期間解析為色彩值。
+每次事件發生時都重新讀取計算後的色彩值。若圖表有自己的主題設定，請將這些角色對應到該函式庫的相應屬性，不要改寫文件頁面的調色盤。
+
 ## 全域與元件屬性
 
 有標題的提示框會共用相同的區塊內縮與最小標題列高度，無論是否顯示圖示都一樣。圖示、標題與展開符號會在該列垂直置中；多行標題會自然增加列高。沒有標題的提示框則保留原生本文內縮。

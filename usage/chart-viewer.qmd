@@ -65,8 +65,11 @@ its resource requests before publishing; an external script or data request in
 that HTML remains the author's responsibility.
 
 The frame and window controls follow the Askr light/dark theme. The chart
-retains the colors and labels selected by its author. Prepare any alternative
-chart theme in the chart itself rather than expecting Askr to recolor it.
+retains the colors and labels selected by its author: Askr does not pass the
+page theme into the iframe or recolor its contents. For a live chart rendered
+in the page that should follow the reader's theme, use the documented
+[scripted chart theme API](tokens.qmd#scripted-charts). An exported iframe
+needs its own theme configuration.
 
 The floating toolbar contains Open source and Close.
 

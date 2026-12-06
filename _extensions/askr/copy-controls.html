@@ -211,6 +211,7 @@
   function replaceNativeCodeButtons() {
     document.querySelectorAll('.code-copy-outer-scaffold > .code-copy-button').forEach(nativeButton => {
       const scaffold = nativeButton.parentElement;
+      if (scaffold.querySelector(':scope > .cell-code.hidden')) return;
       const button = createButton('code');
       nativeButton.replaceWith(button);
       scaffold.classList.add('askr-has-copy-control');

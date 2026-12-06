@@ -22,3 +22,17 @@ subtitle: "可互動的數學示意圖"
 關閉視窗或按 Escape 即可返回閱讀。縮放、平移與重設都由圖表原有工具列提供，浮動視窗不會再加入一組 Askr 圖片控制項。
 
 撰寫方式與可信任 HTML 的要求請見[圖表檢視器指南](../usage/chart-viewer.qmd)；靜態圖片請見[圖片檢視器](image-viewer.qmd)。本地也附上範例的 [HTML 來源](images/plotly-example.html)與 [Plotly MIT 授權](images/plotly-example.LICENSE.txt)。
+
+## 正文中的即時圖表 {#live-chart}
+
+理想 RC 電路中的電容一開始沒有電荷，接上電源後，電壓會隨時間上升。時間常數為 $\tau=RC$，經過時間 $t$ 時的電容電壓為
+
+$$
+V_C(t)=V_{\mathrm{s}}\!\left(1-e^{-t/\tau}\right).
+$$
+
+調整時間常數、讀取時間和電源電壓。實心點會移到選定的時間，虛線標示電源電壓的 90%。解 $1-e^{-t/\tau}=0.9$，可得 $t=\tau\ln 10\approx2.30\tau$。
+
+{{< include ../../_includes/rc-response.qmd >}}
+
+輸入元件與圖表透過 Quarto 的 Observable JS 在正文執行。切換頁面主題時，圖表會跟著換色。最後一個程式區塊提供可重複使用的電壓計算式。[即時圖表配色](../usage/tokens.qmd#scripted-charts) · [回饋卡片與讀數](cards.qmd)
