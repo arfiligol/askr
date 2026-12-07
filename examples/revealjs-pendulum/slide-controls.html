@@ -1,0 +1,38 @@
+<nav class="askr-slide-controls" aria-label="簡報控制">
+  <a href="index.html" aria-label="返回文章">返回文章</a>
+  <button id="askr-slide-theme-toggle" type="button" aria-pressed="false">深色模式</button>
+</nav>
+<script>
+(() => {
+  const root = document.documentElement;
+  const button = document.getElementById("askr-slide-theme-toggle");
+  const storageKey = "askr-pendulum-slide-theme";
+  const storedTheme = (() => {
+    try {
+      const value = window.localStorage.getItem(storageKey);
+      return value === "light" || value === "dark" ? value : null;
+    } catch {
+      return null;
+    }
+  })();
+  const initialTheme = storedTheme || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+
+  const applyTheme = (theme, persist = false) => {
+    root.dataset.askrSlideTheme = theme;
+    button.setAttribute("aria-pressed", String(theme === "dark"));
+    if (persist) {
+      try {
+        window.localStorage.setItem(storageKey, theme);
+      } catch {
+        // The current-page theme remains usable when storage is unavailable.
+      }
+    }
+  };
+
+  applyTheme(initialTheme);
+  button.addEventListener("click", () => {
+    const nextTheme = root.dataset.askrSlideTheme === "dark" ? "light" : "dark";
+    applyTheme(nextTheme, true);
+  });
+})();
+</script>

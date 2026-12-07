@@ -1,0 +1,145 @@
+---
+title: "單擺的週期從哪裡來？"
+subtitle: "從重力的切向分量推導小角度下的簡諧運動"
+mathjax4-url: &mathjax4 "https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js"
+format:
+  askr-html:
+    html-math-method:
+      method: mathjax
+      url: *mathjax4
+    toc: true
+    css: article.css
+    format-links: false
+  revealjs:
+    output-file: slides.html
+    html-math-method: plain
+    filters:
+      - reveal-mathjax.lua
+    theme: [simple, slides.scss]
+    include-after-body: slide-controls.html
+    width: 1280
+    height: 720
+    slide-level: 2
+    center: false
+    transition: none
+    controls: true
+    slide-number: c/t
+    pdf-separate-fragments: false
+---
+
+::: {.content-hidden when-format="revealjs"}
+
+一公尺長的單擺，來回一次大約需要兩秒。這個時間由擺長和重力決定。我們從擺錘受力出發，再找出這個結論依賴的近似。
+
+[以投影片開啟](slides.html){.btn .btn-outline-secondary}
+
+:::
+
+## 重力提供回復力 {#restoring-force}
+
+::::: {.columns .figure-derivation}
+
+::: {.column width="44%"}
+
+![張力沿懸線指向支點，重力垂直向下。虛線箭頭是重力沿切線的分量。](figures/pendulum-forces.svg){fig-alt="單擺受力圖，標出懸線與鉛直方向所夾的偏角，以及張力、重力和重力的切向分量。"}
+
+:::
+
+::: {.column width="56%"}
+
+令 $\theta$ 為懸線相對向下鉛直方向的偏角，$L$ 為擺長。把擺錘視為質點，忽略空氣阻力和支點摩擦。
+
+張力沿懸線。取偏角增大的方向為正，重力的切向分量為 $-mg\sin\theta$。
+
+$$
+mL\ddot{\theta}=-mg\sin\theta.
+$$
+
+:::
+
+:::::
+
+::: {.content-hidden when-format="revealjs"}
+
+弧長為 $s=L\theta$，所以切向加速度為 $\ddot{s}=L\ddot{\theta}$。負號代表重力會將擺錘拉回 $\theta=0$ 的平衡位置。
+
+:::
+
+## 小角度下，回復力與偏角成正比 {#small-angle}
+
+在 $\theta=0$ 附近，以弧度表示 $\theta$，可用 $\sin\theta \approx \theta$。將近似代入運動方程，並令 $\omega_0=\sqrt{g/L}$。
+
+::: {.equation-focus}
+
+$$
+\begin{aligned}
+\ddot{\theta} + \frac{g}{L}\sin\theta &= 0, \\
+\ddot{\theta} + \omega_0^2\theta &\approx 0.
+\end{aligned}
+$$
+
+:::
+
+線性近似的角加速度與偏角成正比、方向相反，因此擺錘做簡諧運動。
+
+## 初始偏角決定振幅 {#solution}
+
+::::: {.columns .figure-derivation}
+
+::: {.column width="50%"}
+
+![從最大偏角靜止釋放後，正規化偏角在兩個週期內沿餘弦曲線變化。](figures/harmonic-response.svg){fig-alt="橫軸為時間除以週期，縱軸為偏角除以初始偏角。曲線從一開始，在半週期降到負一，並在一週期回到一。"}
+
+:::
+
+::: {.column width="50%"}
+
+線性方程的通解為
+
+$$
+\theta(t)=A\cos(\omega_0t)+B\sin(\omega_0t).
+$$
+
+從 $\theta(0)=\theta_0$ 靜止釋放，則 $\dot{\theta}(0)=0$，得到 $A=\theta_0$、$B=0$。
+
+$$
+\theta(t)=\theta_0\cos(\omega_0t).
+$$
+
+:::
+
+:::::
+
+## 擺長增加四倍，週期加倍 {#period}
+
+餘弦的相位每增加 $2\pi$ 回到原本的運動狀態，因此 $\omega_0 T_0=2\pi$。
+
+::: {.equation-focus}
+
+$$
+T_0=\frac{2\pi}{\omega_0}=2\pi\sqrt{\frac{L}{g}}.
+$$
+
+:::
+
+以 $g=9.81\,\mathrm{m\,s^{-2}}$ 為例，$L=0.25\,\mathrm{m}$ 時 $T_0\approx1.00\,\mathrm{s}$，$L=1.00\,\mathrm{m}$ 時 $T_0\approx2.01\,\mathrm{s}$。擺錘的質量在受力方程中已約去。
+
+## 先檢查擺角，再使用週期公式 {#validity}
+
+偏角愈大，$\sin\theta$ 偏離 $\theta$ 愈多。首個非線性修正來自泰勒展開中的三次項。
+
+::: {.equation-focus}
+
+$$
+\sin\theta = \theta - \frac{\theta^3}{6} + O(\theta^5).
+$$
+
+:::
+
+在 $10^\circ$ 時，重力切向分量的相對差 $1-\sin\theta/\theta$ 約為 $0.51\%$。這個數值衡量的是受力近似。若要研究振幅如何影響週期，可回到含 $\sin\theta$ 的原始方程。
+
+::: {.content-hidden when-format="revealjs"}
+
+以上推導以固定擺長和均勻重力場為前提。若加上阻尼、外力，或使用質量不能忽略的懸臂，運動方程也需要相應修改。
+
+:::

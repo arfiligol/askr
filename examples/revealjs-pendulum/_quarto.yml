@@ -1,0 +1,16 @@
+project:
+  type: website
+  output-dir: _site
+  render:
+    - index.qmd
+  resources:
+    - figures/
+
+lang: zh-TW
+website:
+  title: 單擺與簡諧運動
+  navbar:
+    left:
+      - href: index.qmd
+        text: 文章
+  search: false

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 450" role="img" aria-labelledby="title desc">
+  <title id="title">Forces on an ideal simple pendulum</title>
+  <desc id="desc">A bob is displaced to the right of the vertical. Tension points up along the string, weight points straight down, and the dashed tangential projection points down and left toward equilibrium.</desc>
+  <defs>
+    <marker id="tension" markerWidth="13" markerHeight="13" refX="12" refY="6.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L13 6.5L0 13Z" fill="#426b80"/></marker>
+    <marker id="weight" markerWidth="13" markerHeight="13" refX="12" refY="6.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L13 6.5L0 13Z" fill="#a05245"/></marker>
+    <marker id="component" markerWidth="13" markerHeight="13" refX="12" refY="6.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L13 6.5L0 13Z" fill="#4e7265"/></marker>
+  </defs>
+  <rect width="640" height="450" rx="16" fill="#f4f1eb"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M214 60H276" stroke="#77848a" stroke-width="5"/>
+    <path d="M245 68V347" stroke="#9da6a6" stroke-width="2.5" stroke-dasharray="8 8"/>
+    <path d="M245 332A264 264 0 0 0 413 272" stroke="#b0b6b4" stroke-width="2.5" stroke-dasharray="6 8"/>
+    <path d="M245 68L413 272" stroke="#334552" stroke-width="4.5"/>
+    <path d="M245 145A77 77 0 0 0 294 127.5" stroke="#426b80" stroke-width="3"/>
+    <path d="M413 272L330 171.2" stroke="#426b80" stroke-width="5" marker-end="url(#tension)"/>
+    <path d="M413 272V395" stroke="#a05245" stroke-width="5" marker-end="url(#weight)"/>
+    <path d="M413 272L352.6 321.7" stroke="#4e7265" stroke-width="5" stroke-dasharray="9 7" marker-end="url(#component)"/>
+    <circle cx="245" cy="68" r="7" fill="#334552"/>
+    <circle cx="413" cy="272" r="18" fill="#426b80" stroke="#f4f1eb" stroke-width="4"/>
+  </g>
+  <g font-family="Georgia, serif" font-style="italic" font-size="28">
+    <text x="315" y="119" fill="#334552">L</text>
+    <text x="267" y="170" fill="#334552">θ</text>
+    <text x="373" y="191" fill="#426b80">F<tspan baseline-shift="sub" font-size="19">T</tspan></text>
+    <text x="430" y="395" fill="#a05245">mg</text>
+    <text x="348" y="355" text-anchor="end" fill="#4e7265">−mg sin θ</text>
+  </g>
+</svg>

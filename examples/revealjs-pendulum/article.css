@@ -1,0 +1,14 @@
+#quarto-document-content .figure-derivation {
+  align-items: center;
+  column-gap: 1rem;
+}
+
+@media (max-width: 600px) {
+  #quarto-document-content .figure-derivation {
+    display: block;
+  }
+
+  #quarto-document-content .figure-derivation > .column {
+    width: auto !important;
+  }
+}

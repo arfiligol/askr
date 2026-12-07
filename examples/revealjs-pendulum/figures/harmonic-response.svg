@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 460" role="img" aria-labelledby="title desc">
+  <title id="title">Normalized small-angle pendulum response</title>
+  <desc id="desc">A smooth cosine curve theta over theta naught equals cos of two pi times t over T naught, plotted from zero to two periods. It starts at one, crosses zero at one quarter period, reaches minus one at half a period, and repeats once.</desc>
+  <rect width="760" height="460" rx="18" fill="#f4f1eb"/>
+  <g stroke="#d5d2cb" stroke-width="1.5">
+    <path d="M100 80H700M100 150H700M100 220H700M100 290H700M100 360H700"/>
+    <path d="M100 80V360M175 80V360M250 80V360M325 80V360M400 80V360M475 80V360M550 80V360M625 80V360M700 80V360"/>
+  </g>
+  <g stroke="#52616a" stroke-width="2.5" fill="none">
+    <path d="M100 80V360H700"/>
+  </g>
+  <g stroke="#52616a" stroke-width="1.7">
+    <path d="M100 355V365M175 355V365M250 355V365M325 355V365M400 355V365M475 355V365M550 355V365M625 355V365M700 355V365"/>
+    <path d="M95 80H105M95 150H105M95 220H105M95 290H105M95 360H105"/>
+  </g>
+  <path d="M100.00 80.00 L104.69 80.67 L109.38 82.69 L114.06 86.03 L118.75 90.66 L123.44 96.53 L128.13 103.59 L132.81 111.78 L137.50 121.01 L142.19 131.18 L146.88 142.22 L151.56 154.00 L156.25 166.42 L160.94 179.36 L165.63 192.69 L170.31 206.28 L175.00 220.00 L179.69 233.72 L184.38 247.31 L189.06 260.64 L193.75 273.58 L198.44 286.00 L203.13 297.78 L207.81 308.82 L212.50 318.99 L217.19 328.22 L221.88 336.41 L226.56 343.47 L231.25 349.34 L235.94 353.97 L240.63 357.31 L245.31 359.33 L250.00 360.00 L254.69 359.33 L259.38 357.31 L264.06 353.97 L268.75 349.34 L273.44 343.47 L278.13 336.41 L282.81 328.22 L287.50 318.99 L292.19 308.82 L296.88 297.78 L301.56 286.00 L306.25 273.58 L310.94 260.64 L315.63 247.31 L320.31 233.72 L325.00 220.00 L329.69 206.28 L334.38 192.69 L339.06 179.36 L343.75 166.42 L348.44 154.00 L353.13 142.22 L357.81 131.18 L362.50 121.01 L367.19 111.78 L371.88 103.59 L376.56 96.53 L381.25 90.66 L385.94 86.03 L390.63 82.69 L395.31 80.67 L400.00 80.00 L404.69 80.67 L409.38 82.69 L414.06 86.03 L418.75 90.66 L423.44 96.53 L428.13 103.59 L432.81 111.78 L437.50 121.01 L442.19 131.18 L446.88 142.22 L451.56 154.00 L456.25 166.42 L460.94 179.36 L465.63 192.69 L470.31 206.28 L475.00 220.00 L479.69 233.72 L484.38 247.31 L489.06 260.64 L493.75 273.58 L498.44 286.00 L503.13 297.78 L507.81 308.82 L512.50 318.99 L517.19 328.22 L521.88 336.41 L526.56 343.47 L531.25 349.34 L535.94 353.97 L540.63 357.31 L545.31 359.33 L550.00 360.00 L554.69 359.33 L559.38 357.31 L564.06 353.97 L568.75 349.34 L573.44 343.47 L578.13 336.41 L582.81 328.22 L587.50 318.99 L592.19 308.82 L596.88 297.78 L601.56 286.00 L606.25 273.58 L610.94 260.64 L615.63 247.31 L620.31 233.72 L625.00 220.00 L629.69 206.28 L634.38 192.69 L639.06 179.36 L643.75 166.42 L648.44 154.00 L653.13 142.22 L657.81 131.18 L662.50 121.01 L667.19 111.78 L671.88 103.59 L676.56 96.53 L681.25 90.66 L685.94 86.03 L690.63 82.69 L695.31 80.67 L700.00 80.00" fill="none" stroke="#52788c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="#334552" font-family="Source Sans 3, sans-serif" font-size="17" text-anchor="middle">
+    <text x="100" y="389">0</text><text x="175" y="389">¼</text><text x="250" y="389">½</text><text x="325" y="389">¾</text>
+    <text x="400" y="389">1</text><text x="475" y="389">1¼</text><text x="550" y="389">1½</text><text x="625" y="389">1¾</text><text x="700" y="389">2</text>
+  </g>
+  <g fill="#334552" font-family="Source Sans 3, sans-serif" font-size="18" text-anchor="end">
+    <text x="84" y="86">1</text><text x="84" y="156">½</text><text x="84" y="226">0</text><text x="84" y="296">−½</text><text x="84" y="366">−1</text>
+  </g>
+  <g fill="#334552" font-family="Georgia, serif" font-size="23" font-style="italic">
+    <text x="373" y="433">t/T₀</text>
+    <text x="31" y="235" transform="rotate(-90 31 235)">θ/θ₀</text>
+  </g>
+  <text x="400" y="43" text-anchor="middle" fill="#647179" font-family="Source Sans 3, sans-serif" font-size="17">θ/θ₀ = cos(2π t/T₀)</text>
+</svg>
