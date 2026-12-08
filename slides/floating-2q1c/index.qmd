@@ -86,6 +86,8 @@ Floating islands have no direct conducting path to the reference. Their coupling
 
 ### Linearization yields a generalized eigenproblem {#normal-modes}
 
+::: {.askr-derivation}
+
 For small flux deviations $\boldsymbol\Phi$ about a stable operating point, the lossless linearized circuit obeys
 
 $$
@@ -103,6 +105,8 @@ The generalized eigenproblem gives candidate angular frequencies $\omega_m$ and 
 ::: {.content-hidden when-format="revealjs"}
 
 The mode pattern drives the electrostatic field reconstruction. Normalization must be declared because it changes amplitudes, while a consistent participation ratio is invariant to an overall scale. The corresponding spatial reconstruction is described in @eq-field-reconstruction.
+
+:::
 
 :::
 

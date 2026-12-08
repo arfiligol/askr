@@ -86,6 +86,8 @@ execute:
 
 ### 線性化後得到廣義本徵值問題 {#normal-modes}
 
+::: {.askr-derivation}
+
 穩定工作點附近的小訊號磁通偏差 $\boldsymbol\Phi$，在無損線性化電路中滿足
 
 $$
@@ -103,6 +105,8 @@ $$ {#eq-generalized-mode}
 ::: {.content-hidden when-format="revealjs"}
 
 此模態分布用於重建靜電場。必須說明正規化方式，因為振幅會隨正規化改變；但一致定義的參與率不受整體縮放影響。對應的空間場重建式見 @eq-field-reconstruction。
+
+:::
 
 :::
 
