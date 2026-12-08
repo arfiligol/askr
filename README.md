@@ -25,13 +25,13 @@ presentation format. [Build an article and slides from one Quarto source](https:
 
 ## Quick start
 
-Askr `v0.18.1` supports stable Quarto `>=1.9.38 <1.12`. The gallery and CI
+Askr `v0.18.2` supports stable Quarto `>=1.9.38 <1.12`. The gallery and CI
 build with Quarto `1.11.9`.
 
 Install the current stable release:
 
 ```bash
-quarto add arfiligol/askr@v0.18.1 --no-prompt
+quarto add arfiligol/askr@v0.18.2 --no-prompt
 ```
 
 Create `_quarto.yml`:
