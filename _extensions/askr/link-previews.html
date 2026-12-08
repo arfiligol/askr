@@ -16,21 +16,99 @@
 }
 .askr-preview-card-title { margin: 0 0 .55rem; color: var(--qdk-heading); font-weight: 650; }
 .askr-preview-card :is(p, ul, ol) { margin: 0 0 .65rem; }
-.askr-preview-card math[display="block"] { margin-block: .65rem; }
+.askr-preview-card .math { visibility: hidden; }
+.askr-preview-card[data-math-ready] .math { visibility: visible; }
+.askr-preview-card .math.display { display: block; margin-block: .65rem; }
 .askr-preview-card a { font-weight: 600; }
 </style>
 <script>
 (() => {
   const html = new Set(['a', 'b', 'br', 'code', 'em', 'i', 'li', 'ol', 'p', 'span', 'strong', 'sub', 'sup', 'ul']);
-  const math = new Set('math semantics mrow mi mn mo mtext mspace mfrac msqrt mroot msup msub msubsup mover munder munderover mtable mtr mtd mstyle mphantom mpadded'.split(' '));
-  const mathAttributes = ['display', 'mathvariant', 'displaystyle', 'stretchy', 'fence', 'accent', 'accentunder', 'width', 'height', 'depth', 'columnalign', 'linethickness'];
-  const mathNamespace = 'http://www.w3.org/1998/Math/MathML';
   const chinese = document.documentElement.lang.toLowerCase().startsWith('zh');
   const cache = new Map();
   let active;
   let pending;
   let closeTimer;
   let restoringFocus = false;
+  let mathJaxPromise;
+  const mathJaxUrl = () => document.querySelector('meta[name="askr-mathjax-url"]')?.content;
+
+  function isConfiguredMathJaxScript(script) {
+    const url = mathJaxUrl();
+    return url && new URL(script.src, location.href).href === new URL(url, location.href).href;
+  }
+
+  document.addEventListener('error', event => {
+    const script = event.target;
+    if (script instanceof HTMLScriptElement && isConfiguredMathJaxScript(script)) {
+      script.dataset.askrLoadFailed = 'true';
+    }
+  }, true);
+
+  function mathJaxReady() {
+    if (!mathJaxPromise) {
+      mathJaxPromise = (async () => {
+        const url = mathJaxUrl();
+        if (!url) throw new Error('This page does not use the MathJax renderer');
+        let library = [...document.scripts].find(isConfiguredMathJaxScript);
+        if (!window.MathJax?.typesetPromise) {
+          if (library?.dataset.askrLoadFailed) {
+            library.remove();
+            library = null;
+          }
+          const script = library || document.createElement('script');
+          await new Promise((resolve, reject) => {
+            if (window.MathJax?.typesetPromise) return resolve();
+            script.addEventListener('load', resolve, {once: true});
+            script.addEventListener('error', () => {
+              script.dataset.askrLoadFailed = 'true';
+              reject(new Error('MathJax failed to load'));
+            }, {once: true});
+            if (!library) {
+              script.src = url;
+              script.async = true;
+              document.head.append(script);
+            }
+          });
+        }
+        await window.MathJax.startup?.promise;
+        if (typeof window.MathJax?.typesetPromise !== 'function') {
+          throw new Error('MathJax did not initialize');
+        }
+        return window.MathJax;
+      })().catch(error => {
+        mathJaxPromise = null;
+        throw error;
+      });
+    }
+    return mathJaxPromise;
+  }
+
+  function keepSafeMathLinks(card) {
+    for (const element of card.querySelectorAll('*')) {
+      for (const attribute of [...element.attributes]) {
+        if (/^on/i.test(attribute.name) || attribute.name === 'srcdoc') {
+          element.removeAttribute(attribute.name);
+        } else if (['href', 'src', 'xlink:href'].includes(attribute.name.toLowerCase())) {
+          try {
+            const url = new URL(attribute.value, location.href);
+            if (!['http:', 'https:'].includes(url.protocol) || url.origin !== location.origin) {
+              element.removeAttribute(attribute.name);
+            } else {
+              element.setAttribute(attribute.name, url.href);
+              if (element.localName === 'a') element.rel = 'noopener noreferrer';
+            }
+          } catch {
+            element.removeAttribute(attribute.name);
+          }
+        }
+      }
+    }
+  }
+
+  function clearTypesetMath(card) {
+    window.MathJax?.typesetClear?.([card]);
+  }
 
   function destination(link) {
     if (!link || !HTMLElement.prototype.showPopover) return null;
@@ -46,16 +124,22 @@
     if (node.nodeType !== Node.ELEMENT_NODE) return null;
     const tag = node.localName;
     let copy;
-    if (node.namespaceURI === mathNamespace && math.has(tag)) {
-      copy = document.createElementNS(mathNamespace, tag);
-      for (const name of mathAttributes) {
-        if (node.hasAttribute(name)) copy.setAttribute(name, node.getAttribute(name));
-      }
+    if (node.namespaceURI === 'http://www.w3.org/1999/xhtml' && tag === 'div' &&
+        node.classList.length === 1 && node.classList.contains('askr-copyable-math')) {
+      copy = document.createElement('div');
     } else if (node.namespaceURI === 'http://www.w3.org/1999/xhtml' && html.has(tag)) {
       copy = document.createElement(tag);
       if (tag === 'a') {
         const url = new URL(node.getAttribute('href') || base, base);
         if (['http:', 'https:'].includes(url.protocol) && url.origin === location.origin) copy.href = url.href;
+      } else if (tag === 'span' && node.classList.contains('math') &&
+                 [...node.classList].every(name => ['math', 'inline', 'display'].includes(name))) {
+        if (node.classList.length !== 2 ||
+            (node.classList.contains('inline') === node.classList.contains('display'))) return null;
+        if ([...node.childNodes].some(child => child.nodeType !== Node.TEXT_NODE)) return null;
+        copy.className = [...node.classList].join(' ');
+      } else if (tag === 'span' && node.classList.contains('math')) {
+        return null;
       }
     } else return null;
     for (const child of node.childNodes) {
@@ -93,6 +177,7 @@
     if (!active) return;
     const {link, card} = active;
     active = null;
+    clearTypesetMath(card);
     card.hidePopover();
     card.remove();
     link.removeAttribute('aria-expanded');
@@ -141,6 +226,22 @@
     active = {link, card, mode};
     card.showPopover();
     position();
+    if (card.querySelector('.math.inline, .math.display')) {
+      try {
+        const mathJax = await mathJaxReady();
+        if (active?.card !== card) return true;
+        await mathJax.typesetPromise([card]);
+        if (active?.card === card) {
+          keepSafeMathLinks(card);
+          card.dataset.mathReady = 'true';
+          position();
+        } else {
+          mathJax.typesetClear?.([card]);
+        }
+      } catch {
+        // Keep the TeX hidden when MathJax cannot load or typeset it.
+      }
+    }
     return true;
   }
 

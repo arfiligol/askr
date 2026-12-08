@@ -13,7 +13,7 @@ stay in the body face. A marked word is [kept visible]{.mark}.
 
 Hover, focus or tap [angular frequency](mathematics.qmd#def-angular-frequency){.askr-preview} to see its formula and summary. Open the full page from the card, or dismiss it with Escape or by tapping outside.
 
-Use `[link text](mathematics.qmd){.askr-preview}` to opt in. Mark a short summary on the target page with `::: {.askr-link-summary}`. The card can show text, lists and math. A same-site link to a page without a summary, such as [the headings example](headings.qmd){.askr-preview}, opens as usual.
+Use `[link text](mathematics.qmd){.askr-preview}` to opt in. Mark a short summary on the target page with `::: {.askr-link-summary}`. The card can show text, lists and equations. MathJax typesets the equations on the target page and in the preview, and loads on demand when the page opening the card has no equations. A same-site link to a page without a summary, such as [the headings example](headings.qmd){.askr-preview}, opens as usual.
 
 ## Lists
 

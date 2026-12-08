@@ -11,7 +11,7 @@ subtitle: "連結、清單、引文與分隔線"
 
 將游標移到[角頻率](mathematics.qmd#def-angular-frequency){.askr-preview}、以鍵盤聚焦或用觸控點一下，就能先看公式與摘要。可從卡片開啟完整頁面，或按 Escape、點卡片外關閉。
 
-作者用 `[連結文字](mathematics.qmd){.askr-preview}` 啟用預覽，在目標頁用 `::: {.askr-link-summary}` 標記一小段摘要。摘要可包含文字、清單和公式。同站目標未提供摘要時，連結照常開啟，例如[標題範例](headings.qmd){.askr-preview}。
+作者用 `[連結文字](mathematics.qmd){.askr-preview}` 啟用預覽，在目標頁用 `::: {.askr-link-summary}` 標記一小段摘要。摘要可包含文字、清單和公式。目標頁和預覽卡片都使用 MathJax 排版公式。若開啟卡片的頁面沒有公式，會在預覽需要時載入 MathJax。同站目標未提供摘要時，連結照常開啟，例如[標題範例](headings.qmd){.askr-preview}。
 
 ## 清單
 
