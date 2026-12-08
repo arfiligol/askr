@@ -107,7 +107,18 @@
     check();
   });
 
-  const setupSpeakerShell = (popup, audience) => {
+  const updateSpeakerNotes = (popup, slide) => {
+    const notesPanel = popup.document.querySelector(".speaker-controls-notes");
+    const notesValue = notesPanel?.querySelector(".value");
+    if (!slide || !notesValue) return;
+    const fragmentNotes = slide.querySelector(".current-fragment aside.notes");
+    const blocks = fragmentNotes ? [fragmentNotes] : slide.querySelectorAll(":scope > aside.notes");
+    const content = Array.from(blocks, note => note.innerHTML).join("\n");
+    notesValue.innerHTML = content;
+    notesPanel.classList.toggle("hidden", !content.trim());
+  };
+
+  const setupSpeakerShell = (popup) => {
     const doc = popup.document;
     const layout = doc.querySelector(".speaker-layout-dropdown");
     const layoutLabel = doc.querySelector(".speaker-layout-label");
@@ -128,24 +139,6 @@
       layout.addEventListener("change", applyLayout);
       applyLayout();
     }
-
-    const notesPanel = doc.querySelector(".speaker-controls-notes");
-    const notesValue = doc.querySelector(".speaker-controls-notes .value");
-    const updateNotes = () => {
-      const slide = audience.Reveal?.getCurrentSlide?.();
-      if (!slide || !notesPanel || !notesValue) return;
-      let blocks = slide.querySelectorAll(":scope > aside.notes");
-      const fragmentNotes = slide.querySelector(".current-fragment aside.notes");
-      if (fragmentNotes) blocks = [fragmentNotes];
-      const content = Array.from(blocks, note => note.innerHTML).join("\n");
-      notesValue.innerHTML = content;
-      notesPanel.classList.toggle("hidden", !content.trim());
-    };
-    if (!audience.__askrPortableNotesBound) {
-      audience.__askrPortableNotesBound = true;
-      for (const name of ["slidechanged", "fragmentshown", "fragmenthidden"]) audience.Reveal.on(name, updateNotes);
-    }
-    updateNotes();
 
     const time = doc.querySelector(".speaker-controls-time");
     if (time && !time.dataset.askrBound) {
@@ -184,11 +177,11 @@
     win.Reveal.layout();
   };
 
-  const previewNavigationActions = new Map([
+  const presenterNavigationActions = new Map([
     ["ArrowLeft", "left"], ["ArrowUp", "up"], ["ArrowRight", "right"], ["ArrowDown", "down"],
     ["PageUp", "prev"], ["PageDown", "next"], ["Home", "first"], ["End", "last"], [" ", "space"]
   ]);
-  const previewKeyboardControls = "input, textarea, select, button, a[href], summary, [contenteditable]:not([contenteditable='false']), [role='textbox'], [role='slider'], .js-plotly-plot";
+  const presenterKeyboardControls = "input, textarea, select, button, a[href], summary, [contenteditable]:not([contenteditable='false']), [role='textbox'], [role='slider'], .js-plotly-plot";
   const navigateAudience = (reveal, action, config) => {
     if (action === "first") return reveal.slide(0);
     if (action === "last") return reveal.slide(reveal.getHorizontalSlides().length - 1);
@@ -206,28 +199,28 @@
     }
     reveal[action]();
   };
-  const bindPreviewNavigation = (registry) => {
+  const onPresenterNavigation = (event) => {
+    const action = presenterNavigationActions.get(event.key);
+    if (!action || !event.isTrusted || event.defaultPrevented || event.isComposing ||
+        event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    const registry = session.registry;
+    if (!registry || session.audience !== registry.audience ||
+        session.presenter !== registry.popup || registry.popup.closed) return;
+    const source = event.currentTarget;
+    const shell = registry.popup.document;
+    if (source !== shell && ![registry.current, registry.upcoming].some(
+      frame => frame.isConnected && frame.contentDocument === source
+    )) return;
     const audience = registry.audience.contentWindow;
-    for (const frame of [registry.current, registry.upcoming]) {
-      const preview = frame.contentDocument;
-      preview.addEventListener("keydown", event => {
-        const action = previewNavigationActions.get(event.key);
-        if (!action || !event.isTrusted || event.defaultPrevented || event.isComposing ||
-            event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
-        if (session.registry !== registry || session.audience !== registry.audience ||
-            session.presenter !== registry.popup || registry.popup.closed ||
-            !frame.isConnected || frame.contentDocument !== preview) return;
-        if (event.composedPath().some(node => node.matches?.(previewKeyboardControls)) ||
-            [preview, registry.popup.document, audience.document].some(doc => doc.querySelector("dialog[open]"))) return;
-        const reveal = audience.Reveal;
-        if (!reveal?.isReady?.()) return;
-        const config = reveal.getConfig();
-        if (config.keyboard === false) return;
-        event.preventDefault();
-        event.stopImmediatePropagation();
-        if (!reveal.isPaused()) navigateAudience(reveal, action, config);
-      }, true);
-    }
+    if (event.composedPath().some(node => node.matches?.(presenterKeyboardControls)) ||
+        [source, shell, audience.document].some(doc => doc.querySelector("dialog[open]"))) return;
+    const reveal = audience.Reveal;
+    if (!reveal?.isReady?.()) return;
+    const config = reveal.getConfig();
+    if (config.keyboard === false) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    if (!reveal.isPaused()) navigateAudience(reveal, action, config);
   };
 
   const writeAudience = async (locale, slideId = "") => {
@@ -297,12 +290,17 @@
     session.registry = registry;
     const attached = audience.askrSlidesPresenterBridge?.attachPortable?.(popup, registry);
     if (!attached) return;
-    bindPreviewNavigation(registry);
+    for (const doc of [popup.document, registry.current.contentDocument, registry.upcoming.contentDocument]) {
+      doc.addEventListener("keydown", onPresenterNavigation, true);
+    }
     popup.document.getElementById("connection-status")?.remove();
-    setupSpeakerShell(popup, audience);
+    setupSpeakerShell(popup);
+    updateSpeakerNotes(popup, audience.Reveal.getCurrentSlide());
     if (!audience.__askrPortableSyncBound) {
       const sync = () => {
-        if (session.audience?.contentWindow !== audience || !session.currentFrame?.isConnected || !session.upcomingFrame?.isConnected) return;
+        const activePopup = session.presenter;
+        if (!activePopup || activePopup.closed || session.registry?.popup !== activePopup ||
+            session.audience?.contentWindow !== audience || !session.currentFrame?.isConnected || !session.upcomingFrame?.isConnected) return;
         const slides = audience.Reveal.getSlides();
         const active = audience.Reveal.getCurrentSlide();
         const index = slides.indexOf(active);
@@ -318,6 +316,7 @@
         const fragmentIndex = audience.Reveal.getIndices().f;
         copyState(session.currentFrame, active, fragmentIndex);
         copyState(session.upcomingFrame, next, next === active ? fragmentIndex : -1);
+        updateSpeakerNotes(activePopup, active);
       };
       audience.__askrPortableSyncBound = true;
       audience.Reveal.on("slidechanged", sync);

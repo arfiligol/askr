@@ -21,6 +21,8 @@ from pathlib import Path
 from typing import Sequence
 from zipfile import ZIP_DEFLATED, ZipFile
 
+from package_slides import parse_tags, section_ids
+
 
 DECK_ID = "floating-2q1c"
 PREVIEW_FILENAME = "floating-2q1c-portable-preview.html"
@@ -185,21 +187,20 @@ def build_html_starter(root: Path, work: Path, npm_cache: Path | None) -> Path:
 
 
 def verify_starter(starter: Path) -> None:
-    pages: dict[str, str] = {}
+    ids: dict[str, list[str]] = {}
     for locale in LOCALES:
         page = starter / locale / "index.html"
         if not page.is_file():
             raise SystemExit(f"Editable HTML starter is missing its {locale} page: {page}")
         source = page.read_text(encoding="utf-8")
-        identifiers = re.findall(r'<section\b[^>]*\bdata-id=["\']([^"\']+)', source, re.I)
+        identifiers = section_ids(parse_tags(source))
         if len(identifiers) != 8 or len(identifiers) != len(set(identifiers)):
-            raise SystemExit(f"Expected eight unique slide data-id values in {page}")
+            raise SystemExit(f"Expected eight unique section ids in {page}")
         if "https://fonts.googleapis.com" in source or re.search(r'<script\b[^>]*\bsrc=["\']https?://', source, re.I):
             raise SystemExit(f"Unexpected remote runtime reference in {page}")
-        pages[locale] = source
-    ids = [re.findall(r'<section\b[^>]*\bdata-id=["\']([^"\']+)', pages[locale], re.I) for locale in LOCALES]
-    if ids[0] != ids[1]:
-        raise SystemExit("Starter language pages do not share the same slide order and data-id values")
+        ids[locale] = identifiers
+    if ids["en"] != ids["zh-TW"]:
+        raise SystemExit("Starter language pages must declare the same slide ids in the same order")
     for relative in (
         "README-standalone-authoring.md",
         "assets/plotly-slide.js",

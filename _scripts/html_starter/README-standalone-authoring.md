@@ -20,9 +20,9 @@ mathjax-fonts/                New Computer Modern 4.0.0 / 數學字型
 
 ## Edit the slides / 編輯投影片
 
-Edit the `<section>` elements in both `en/index.html` and `zh-TW/index.html`. Keep the same `data-id` on corresponding slides so language switching stays on the matching slide. The HTML `id` is the local anchor; `data-id` is the cross-language identity. Keep both stable when revising text.
+Edit the `<section>` elements in both `en/index.html` and `zh-TW/index.html`. Give each slide a unique HTML `id` and reuse that `id` for the corresponding slide in both language files. Askr uses the HTML `id` to keep the current slide and its presenter memo when changing languages, and to pair the slides when packaging them offline.
 
-請直接編輯 `en/index.html` 與 `zh-TW/index.html` 的 `<section>`。對應投影片要保留相同的 `data-id`，語言切換才會停留在相同內容。HTML `id` 是頁內錨點；`data-id` 是跨語言識別碼。修改文字時請保留兩者。
+請直接編輯 `en/index.html` 與 `zh-TW/index.html` 的 `<section>`。每張投影片使用唯一的 HTML `id`，兩個語言檔的對應投影片共用相同的 `id`。Askr 會以 HTML `id` 在切換語言時保留目前頁面與講者備忘錄，也用來配對離線版的投影片。
 
 The current eight-slide sequence is:
 

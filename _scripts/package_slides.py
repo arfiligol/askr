@@ -214,16 +214,20 @@ def read_text(path: Path, description: str) -> str:
         raise PackageError(f"{description} is not UTF-8 text: {path}") from error
 
 
+def section_ids(tags: Sequence[HtmlTag]) -> list[str]:
+    return [
+        tag.attributes["id"]
+        for tag in tags
+        if tag.name == "section" and tag.attributes.get("id")
+    ]
+
+
 def validate_document(source: str, expected_language: str, path: Path) -> set[str]:
     tags = parse_tags(source)
     roots = [tag for tag in tags if tag.name == "html"]
     if len(roots) != 1 or roots[0].attributes.get("lang") != expected_language:
         raise PackageError(f"{path}: expected a single html root with lang={expected_language}")
-    sections = {
-        tag.attributes["id"]
-        for tag in tags
-        if tag.name == "section" and tag.attributes.get("id")
-    }
+    sections = set(section_ids(tags))
     if not sections:
         raise PackageError(f"{path}: no explicitly identified slides were found")
     other_language = "zh-TW" if expected_language == "en" else "en"

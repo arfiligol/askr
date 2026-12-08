@@ -9,6 +9,8 @@ import re
 import shutil
 from pathlib import Path
 
+from package_slides import parse_tags, section_ids
+
 ROOT = Path(__file__).resolve().parent.parent
 SOURCE = ROOT / "_scripts/html_starter"
 FRAGMENTS = (
@@ -116,6 +118,7 @@ def main() -> None:
         ("zh-TW", "繁體中文", "en", "en", "從浮接拓撲到局部界面參與率", "浮接 2Q1C · 來源與講稿見備註"),
     )
     output_hashes = {}
+    paired_ids = []
     for language, _, alt_lang, alt_path, title, footer in page_specs:
         slides_path = SOURCE / "slides" / f"{language}.html"
         slides = slides_path.read_text(encoding="utf-8").strip()
@@ -129,13 +132,16 @@ def main() -> None:
             raise SystemExit(f"Unexpanded template token in {language} output")
         if "<script src=\"https://" in page or "<link rel=\"stylesheet\" href=\"https://" in page:
             raise SystemExit(f"Remote runtime reference found in {language} output")
-        ids = re.findall(r'data-id="([^"]+)"', slides)
+        ids = section_ids(parse_tags(slides))
         if len(ids) != len(set(ids)) or len(ids) < 6:
             raise SystemExit(f"Expected at least six unique stable slide ids in {slides_path}")
+        paired_ids.append(ids)
         target = out / language / "index.html"
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(page, encoding="utf-8")
         output_hashes[str(target.relative_to(out))] = sha256(target)
+    if paired_ids[0] != paired_ids[1]:
+        raise SystemExit("Starter language sources must declare the same slide ids in the same order")
 
     manifest = {
         "reveal": "5.1.0",
