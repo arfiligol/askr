@@ -5,9 +5,11 @@ project:
     - "*.qmd"
     - "components/*.qmd"
     - "gallery/*.qmd"
+    - "slides/**/*.qmd"
     - "usage/*.qmd"
   resources:
     - askr-versions.json
+    - slides/floating-2q1c/assets/plotly.LICENSE.txt
 
 lang: zh-TW
 
@@ -42,6 +44,8 @@ website:
         href: index.qmd
       - text: 元件
         href: components.qmd
+      - text: 簡報
+        href: slides/index.qmd
       - text: 使用
         href: usage/add-askr.qmd
       - text: 致謝
@@ -101,6 +105,18 @@ website:
               href: components/chart-viewer.qmd
         - text: 儲存的 Notebook 輸出
           href: notebook-output.qmd
+    - id: slides
+      title: 頁面
+      style: docked
+      contents:
+        - text: 範本
+          href: slides/index.qmd
+        - text: 浮動式 2Q1C
+          href: slides/floating-2q1c/index.qmd
+        - text: 操作說明
+          href: slides/controls.qmd
+        - text: 編寫文章與簡報
+          href: slides/authoring.qmd
     - id: usage
       title: 頁面
       style: docked

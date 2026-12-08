@@ -1,0 +1,80 @@
+---
+title: Author articles and slides
+description: Build two views of one lesson and choose a layout for each slide.
+---
+
+## Build both outputs
+
+Install Askr v0.17.0 or later to use `askr-revealjs`. Create `lesson/index.qmd` and declare both formats in its front matter. `askr-revealjs` includes the slide layouts, the appearance controls, and the build-time MathJax 4 filter. Set the article to the same MathJax 4 version when it shares equations with the deck.
+
+```yaml
+---
+title: "Floating 2Q1C"
+format:
+  askr-html:
+    format-links: false
+    html-math-method:
+      method: mathjax
+      url: https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js
+  askr-revealjs:
+    output-file: slides.html
+    footer: "Floating 2Q1C · Sources and speaker notes"
+    slide-number: c
+---
+```
+
+Run `quarto render lesson/index.qmd --to all`. The article is `index.html` and the presentation is `slides.html`. Keep both outputs and their resource directories together when serving them from a site subdirectory. The deck has a return-to-article control for this file layout.
+
+Add a play link to the article using Quarto's conditional content.
+
+```markdown
+::: {.content-hidden when-format="revealjs"}
+[Open the slides](slides.html){.btn .btn-outline-secondary}
+:::
+```
+
+## Choose a layout
+
+| Content | Authoring pattern |
+|---|---|
+| Cover | Set `title`, `subtitle`, `author`, and `date` in YAML. Keep author and date brief so they fit in the lower-right corner. |
+| Section break | Add `.askr-section` to a second-level heading. |
+| Figure and explanation | Use Quarto's `.columns` and `.column` with explicit widths. Keep the caption with its figure. |
+| Comparison table | Wrap a Markdown table in `.askr-row-guides` for thin row lines, or `.askr-soft-bands` for alternating fills. |
+| Derivation | Use `.askr-derivation` to group the equations and the assumptions that justify each step. |
+
+Askr uses the section divider's title for the chapter label on its content slides. Set Reveal's `footer` and `slide-number` in the format options to show a footer and sequential page number within the slide. The cover and section dividers keep their own layout.
+
+The deck uses a 16:9 canvas. On phones, landscape playback gives the slide more room. In the article, readers can use the normal page layout at their preferred width. See the [floating 2Q1C example](floating-2q1c/index.qmd) for circuit figures, a worked derivation, and an interactive Plotly chart.
+
+### Set the density for each output
+
+Use `.content-hidden` with `when-format="revealjs"` for extended explanations in the article. Use `.content-visible` with the same condition for a sentence or graphic intended for playback. Put cues, discussion prompts, and details for the presenter inside `::: {.notes}`. [Quarto conditional content](https://quarto.org/docs/authoring/conditional.html) · [Speaker notes](https://quarto.org/docs/presentations/revealjs/#speaker-notes)
+
+Keep equations that are referenced from both outputs in the shared content and in the same order. An equation numbered only in the article shifts the numbers of later equations in that output. Test equation links in the generated deck after moving a derivation to a different slide. [Quarto equation references](https://quarto.org/docs/authoring/cross-references.html#equations)
+
+## Present with two displays
+
+Write the notes in `::: {.notes}` and test a two-display run with the [presentation controls](controls.qmd). Use the **?** button during playback to bring up the keyboard shortcuts. [Quarto Speaker View](https://quarto.org/docs/presentations/revealjs/presenting.html#speaker-view)
+
+To mirror Plotly hover labels from the current-slide preview, add `data-askr-presenter-hover` and a stable `id` to the element passed to `Plotly.newPlot`. Use the same trace and point order in both windows. This works with Cartesian bar and scatter charts in `closest` hover mode.
+
+## Pair English and Traditional Chinese decks
+
+To add a language switch, include a same-site HTML alternate link under `askr-revealjs`. Point each deck at the other language. Use the same explicit slide IDs in both files so the link can open the corresponding slide with the current palette and appearance.
+
+```yaml
+format:
+  askr-revealjs:
+    include-in-header:
+      - text: |
+          <link rel="alternate" hreflang="zh-TW" href="../zh-TW/slides.html">
+```
+
+## Check appearance and print
+
+Choose the palette and light or dark mode with the presentation controls. To share the current view, copy the URL after switching. For example, `slides.html?theme=spring-glass&mode=dark` opens Spring Glass in dark mode.
+
+Live charts can use the [Askr chart palette](../usage/tokens.qmd) in both outputs. Read `data-askr-theme` on the document root and listen for `askr:theme-change` to redraw when the appearance changes. Verify the chart's own background, text, and interaction at presentation size.
+
+Use Reveal's Print to PDF command, then wait for the formulas and images to finish loading before printing. Check the printed pages for clipped text and chart labels. A live chart may need a separate print graphic when its output is not ready at print time. [Reveal PDF export](https://quarto.org/docs/presentations/revealjs/presenting.html#print-to-pdf)

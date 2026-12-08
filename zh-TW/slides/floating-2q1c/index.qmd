@@ -1,0 +1,247 @@
+---
+title: "從浮接電路到局部表面參與率"
+subtitle: "雙量子位元與單一耦合器的建模脈絡"
+author: "Askr 科學教材"
+date: 2026-12-08
+lang: zh-TW
+mathjax4-url: &mathjax4 "https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js"
+format:
+  askr-html:
+    html-math-method:
+      method: mathjax
+      url: *mathjax4
+    toc: true
+    format-links: false
+    css: assets/lesson.css
+    include-in-header:
+      - text: |
+          <script defer src="assets/plotly-basic-3.1.0.min.js"></script>
+    include-after-body:
+      - text: |
+          <script src="assets/plotly-slide.js"></script>
+  askr-revealjs:
+    output-file: slides.html
+    slide-level: 3
+    footer: "浮接 2Q1C · 來源與講稿見備註"
+    slide-number: c
+    css: assets/lesson.css
+    include-in-header:
+      - text: |
+          <script defer src="assets/plotly-basic-3.1.0.min.js"></script>
+          <link rel="alternate" hreflang="en" href="../../../slides/floating-2q1c/slides.html">
+    include-after-body:
+      - text: |
+          <script src="assets/plotly-slide.js"></script>
+execute:
+  echo: false
+---
+
+::: {.content-hidden when-format="revealjs"}
+
+浮接的雙量子位元、單一耦合器（2Q1C）電路，適合用來說明為何正常模態頻率不足以完整描述器件。電路模型先給出候選模態電壓；靜電端點響應再把這些電壓轉為空間電場；最後才能計算特定介面中的電能比例。每個步驟都有自己的假設與檢查方式。
+
+[以投影片開啟](slides.html){.btn .btn-outline-secondary}
+
+:::
+
+## 從拓樸到模態 {#from-topology .askr-section}
+
+::: {.askr-slide-kicker}
+先把每個浮接島視為節點，再簡化電路。
+:::
+
+### 八個島，三個浮接子系統 {#circuit-model}
+
+::::: {.columns}
+
+::: {.column width="57%"}
+
+![八島電路拓樸示意。](assets/floating-topology.svg){fig-alt="八個浮接島以電容互相耦合。三對島各有接面電感及並聯電容。兩個被動島都對耦合器的兩個端點有電容。八個島都對同一參考端有電容。"}
+
+:::
+
+:::: {.column width="41%"}
+
+::: {.askr-row-guides}
+
+| 電路部分 | 模型 |
+|:---|:---|
+| $Q_1$、$C$、$Q_2$ | 三個接面支路，各含並聯電容 |
+| $P_1$、$P_2$ | 各自透過電容連到鄰近量子位元與耦合器兩端 |
+| 每個島 | 對參考端 $G$ 的電容 |
+
+:::
+
+其餘寄生項由完整的電容矩陣納入。
+
+::::
+
+:::::
+
+::: {.content-hidden when-format="revealjs"}
+
+浮接島與參考端之間沒有直接導通路徑，對參考端的電容仍會進入電容矩陣。縮約成三個動態座標前，要用完整網路與電荷約束一起求解各島電壓。示意圖改編自作者《Floating 2Q1C》研究演講所討論的概念性浮接節點拓撲；器件幾何與材料參數由個別模型提供。
+
+:::
+
+### 線性化後得到廣義本徵值問題 {#normal-modes}
+
+在穩定工作點附近，線性化的集總模型具有電容矩陣 $\mathbf C$ 與剛度矩陣 $\mathbf K$。角頻率為諧振形式的節點電壓向量 $\mathbf v_m$ 滿足
+
+$$
+\mathbf K\mathbf v_m=\omega_m^2\mathbf C\mathbf v_m。
+$$ {#eq-generalized-mode}
+
+本徵值給出候選角頻率 $\omega_m$；本徵向量描述各島的相對電壓，後續可用於重建靜電場。必須說明正規化方式，因為振幅會隨正規化改變；但一致定義的參與率不受整體縮放影響。對應的空間場重建式見 @eq-field-reconstruction。
+
+::: {.askr-row-guides}
+
+| 階段 | 提供的資訊 | 無法單獨證明的事 |
+|:--|:--|:--|
+| 電路模型 | 候選頻率與節點電壓分布 | 局部介面電場 |
+| 靜電基底 | 指定端點激發下的空間響應 | 模態本身 |
+| 區域電能 | 特定材料區域內的電能比例 | 未提供損耗參數的壽命 |
+
+:::
+
+::: {.notes}
+對保守線性電路而言，C 在選定的獨立座標上為正定矩陣；互易支路則使 K 對稱。這是小訊號模型；非線性接面動態與驅動效應需要額外分析。
+:::
+
+## 頻率不是電場分布 {#frequency-not-field-map .askr-section}
+
+::: {.askr-slide-kicker}
+本徵值並不能完整決定本徵向量的空間分布。
+:::
+
+### 固定頻譜並旋轉雙座標基底 {#regional-participation}
+
+固定角頻率 $\omega_1=1$ 與 $\omega_2=2$，旋轉本徵向量以改變座標權重。
+
+::: {.content-hidden when-format="revealjs"}
+
+令 $\mathbf C=\mathbf I$、$\mathbf K_0=\mathrm{diag}(1,4)$，並構造 $\mathbf K(\theta)=\mathbf R(\theta)\mathbf K_0\mathbf R(\theta)^\mathsf T$。旋轉會改變座標權重，但無因次角頻率 $\omega_1=1$ 與 $\omega_2=2$ 固定。對座標一的投影矩陣 $\mathbf P_1=\mathrm{diag}(1,0)$，$p_{1,1}=\cos^2\theta$，$p_{2,1}=\sin^2\theta$。來源示例用這組等本徵值矩陣，說明模態頻率本身無法決定局部分布。
+
+:::
+
+<div class="askr-toy-chart" role="group" aria-labelledby="mixing-control-label">
+  <label id="mixing-control-label" for="regional-mixing-angle">本徵向量混合角 θ：<output id="regional-mixing-angle-value" for="regional-mixing-angle">45°</output></label>
+  <input id="regional-mixing-angle" type="range" min="0" max="90" step="5" value="45" aria-describedby="mixing-model-note" data-askr-presenter-sync>
+  <div id="regional-participation-plot" role="img" aria-label="可互動 Plotly 圖表，顯示兩個模態在兩個區域的正規化座標權重。本徵頻率固定，混合角會改變權重分布。" aria-describedby="mixing-model-note" data-askr-presenter-hover></div>
+</div>
+
+<p id="mixing-model-note" class="askr-figure-note">調整 θ、停在長條上讀取權重，或拖曳選取放大區域。無因次示例改寫自作者的 Floating 2Q1C 研究演講。</p>
+
+::: {.notes}
+θ = 0° 時，每個模態只分布在一個座標上；θ = 45° 時，兩個座標上的平方振幅相等；θ = 90° 時，座標權重交換。K 與同一對角矩陣正交相似，因此這是一組完全等本徵值的矩陣。它是數學示意，不是器件參與率的證據。來源演講接著用這個差異說明局部表面參與率；本教材會分開推導電場與電能步驟。
+:::
+
+## 從節點電壓到介面電能 {#node-to-interface-energy .askr-section}
+
+::: {.askr-slide-kicker}
+先求端點激發的靜電基底場，再依各模態向量線性組合。
+:::
+
+### 端點基底響應可重建模態電場 {#field-basis}
+
+對每個獨立端點或島激發，在明確的參考定義下求解靜電基底場 $\mathbf b_i(\mathbf r)$。線性靜電問題可用疊加原理得到模態電場：
+
+$$
+\mathbf E_m(\mathbf r)=\sum_i v_{m,i}\,\mathbf b_i(\mathbf r)。
+$$ {#eq-field-reconstruction}
+
+@eq-field-reconstruction 的電場對模態電壓呈線性，但電能呈二次關係，因此相對符號與交叉項都很重要。單一基底解不是器件模態；通常也不能把各基底解的純量參與率相加成模態結果。
+
+### 區域參與率是電能比例 {#surface-participation}
+
+對介電常數為實數、線性且不具色散的指定介電區域 $R$，電能比例為
+
+$$
+p_{m,R}=\frac{\int_R \epsilon(\mathbf r)|\mathbf E_m(\mathbf r)|^2\,\mathrm dV}
+{\int_{\mathrm{device}} \epsilon(\mathbf r)|\mathbf E_m(\mathbf r)|^2\,\mathrm dV}。
+$$ {#eq-surface-participation}
+
+依 @eq-field-reconstruction 展開 $|\sum_i v_i\mathbf b_i|^2$ 會出現 $v_i^*v_j\,\mathbf b_i^*\!\cdot\mathbf b_j$ 乘積。這些交叉項說明為何必須先組合完整模態場，再積分區域電能。如果介面區域只涵蓋部分材料，@eq-surface-participation 中不同區域的參與率總和也不一定是 1。
+
+::: {.askr-derivation}
+
+$$
+U_R\propto \mathbf v_m^{\dagger}\mathbf C_R\mathbf v_m,
+\qquad \mathbf C_R=\left[\int_R\epsilon\,\mathbf b_i^*\!\cdot\mathbf b_j\,\mathrm dV\right]_{ij}。
+$$ {#eq-regional-quadratic}
+
+:::
+
+::: {.notes}
+此推導假設靜電場問題是線性的，且電能定義一致。遇到有損耗且具色散的材料、有限厚度介面近似或超導動能電感時，模型必須納入相應的材料關係與能量項。不能把這個靜電比例直接視為完整的 T1 預測。
+:::
+
+## 驗證你真正要使用的量 {#validate-target-quantity .askr-section}
+
+::: {.askr-slide-kicker}
+頻率一致可能是必要條件，但不足以驗證局部電能。
+:::
+
+### 比較同一模態、幾何與區域定義 {#validation}
+
+| 檢查 | 比較內容 | 原因 |
+|:--|:--|:--|
+| 模態識別 | 角頻率與島電壓分布 | 避免在交叉附近比較到不同模態 |
+| 空間解 | 端點基底場與重建後的電場 | 局部電能對場集中很敏感 |
+| 區域量 | 相同介面、厚度、介電常數與分母 | 參與率取決於區域定義 |
+| 數值穩定性 | 網格、邊緣處理與積分收斂 | 金屬尖銳邊緣會增加局部場估計難度 |
+
+即使角頻率固定，兩個模型在一個很小的高場區域仍可能不一致。反過來說，區域參與率本身也無法預測 $T_1$：還需要材料損耗正切、其他損耗通道，以及介面模型有效性的依據。
+
+::: {.content-hidden when-format="revealjs"}
+
+在弱損耗介電近似下，常用關係式為 $Q^{-1}\approx\sum_R p_R\tan\delta_R$，並須一致納入其他損耗通道。由 $Q$ 推得 $T_1$ 還需要模態頻率與可信的損耗參數；玩具圖未提供這些量。
+
+:::
+
+### 分別驗證預測與診斷基底 {#validation-paths}
+
+::: {.askr-row-guides}
+
+| 路徑 | 輸入 | 輸出 |
+|:---|:---|:---|
+| 全波（FW） | 幾何、材料與接面電感 | 頻率、電場與參與率的數值參考 |
+| ES-circuit | 靜電基底與獨立求得的電路模態 | 各模態的預測電場與參與率 |
+| ES-fit | 全波電場與靜電基底 | 投影殘差，用來檢查基底能表達多少全波電場 |
+
+:::
+
+如果投影殘差小、獨立預測誤差大，就檢查電路權重、模態配對與電壓回代；作者的 Floating 2Q1C 研究演講也討論了這種比較流程。
+
+::: {.content-hidden when-format="revealjs"}
+
+比較時使用相同幾何、材料區域與電能正規化，並先對齊全波模態的相位。若投影殘差偏大，先確認網格與場轉移，再判斷靜電基底能否表達所需的場形。若要評估掃描電感時重用基底的效益，應在輸出精度相當的條件下，比較各方法的前置網格與基底成本，以及每個掃描點需要的計算。
+
+:::
+
+### 範圍與證據界線 {#scope}
+
+本教材建立可重複使用的推理脈絡，而非特定晶片的研究結果。內容沒有特定器件尺寸、模擬電場、實測頻率、參與率或相干時間。Plotly 圖由文中明確列出的雙座標矩陣模型產生；電路圖僅為概念圖。研究主張還需要可追溯的幾何、求解器設定、收斂證據、材料假設與比較資料。
+
+::: {.notes}
+混合工作流程可讓電路分析選出候選模態與掃描範圍，靜電分析估計局部電能分布，全波求解器或測量則可補足缺少的物理效應。本教材不主張任何速度或準確度提升。
+:::
+
+### 延伸閱讀 {#references}
+
+- 作者的 Floating 2Q1C 研究演講：概念拓撲、等本徵值座標權重示意與電場重建討論的來源。
+- Z. Wang 等人，[〈SesQ: A Surface Electrostatic Simulator for Precise Energy Participation Ratio Simulation in Superconducting Qubits〉](https://arxiv.org/abs/2603.28524)，arXiv:2603.28524（2026）。介紹超導量子位元的表面靜電場與電能參與率計算方法。
+- J. M. Martinis，[〈Surface loss calculations and design of a superconducting transmon qubit with tapered wiring〉](https://www.nature.com/articles/s41534-022-00530-6)，*npj Quantum Information* **8**, 26（2022）。表面損耗與參與率設計背景。
+- A. Blais 等人，[〈Circuit quantum electrodynamics〉](https://doi.org/10.1103/RevModPhys.93.025005)，*Reviews of Modern Physics* **93**, 025005（2021）。電路 QED 與模態電路描述綜述。
+
+::: {.content-hidden when-format="revealjs"}
+
+[返回文章](index.html){.btn .btn-outline-secondary}
+
+:::
+
+::: {.content-hidden when-format="html"}
+
+[English article](../../../slides/floating-2q1c/index.html)
+
+:::

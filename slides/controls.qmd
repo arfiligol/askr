@@ -1,0 +1,47 @@
+---
+title: Presentation controls
+description: Navigate an Askr deck, change its appearance, and present with two displays.
+---
+
+Open the [floating 2Q1C deck](floating-2q1c/slides.html) to try the controls. The **?** button opens this deck's shortcut reference without leaving the current slide. On a narrow window, the toolbar uses icons so the slide controls stay within reach.
+
+## Single-window presentation {#single-window}
+
+Use the toolbar and shortcuts in the main presentation.
+
+| Key | Action |
+|---|---|
+| <kbd>F</kbd> / <kbd>Esc</kbd> | Enter or exit fullscreen. Esc also closes the open panel. |
+| <kbd>←</kbd> / <kbd>→</kbd>, <kbd>Space</kbd> | Move through the deck in reading order. Space advances one slide. |
+| <kbd>Home</kbd> / <kbd>End</kbd> | First or last slide. |
+| <kbd>M</kbd> | Open or close the table of contents. |
+| <kbd>O</kbd> | Toggle the thumbnail overview. You can also open it from Contents. |
+| <kbd>T</kbd> | Switch between light and dark for the current palette. |
+| <kbd>L</kbd> | Toggle the laser pointer. |
+| <kbd>S</kbd> | Open Presenter view. |
+| <kbd>?</kbd> | Open the shortcut reference. |
+
+The palette selector changes the deck's color family. If the author linked a translation, the language selector opens the matching slide with your selected palette and appearance.
+
+## Presentation with Presenter View {#presenter-view}
+
+For two displays, extend the desktop and open **Presenter View**. Keep the presenter window on your display and move the main presentation to the audience display. If the presenter window fails to open, allow pop-ups for the site and try again. Once it connects, the toolbar moves to the presenter window.
+
+### Main presentation (audience display)
+
+- To enter **fullscreen**, click a blank area on the main slide, then press <kbd>F</kbd>. Press <kbd>Esc</kbd> in the same window to exit.
+- The **left and right arrow keys** change the slide in both windows.
+- Plotly dragging and zooming apply in the window where you use them. To show these interactions to the audience, use the chart controls in the main presentation.
+
+### Presenter window
+
+- **Change slides** with the toolbar or arrow keys. Use <kbd>M</kbd> for Contents, <kbd>O</kbd> for the thumbnail overview, <kbd>T</kbd> for light or dark mode, and <kbd>?</kbd> for the shortcut reference.
+- In the floating 2Q1C deck, adjust the **mixing angle slider** in either the main presentation or the current-slide preview. The chart updates in both windows.
+- Hover over a bar in the floating 2Q1C deck's **current-slide preview** to show its tooltip on the main presentation. The tooltip follows the same bar even if the two charts are different sizes. Move off the bar to clear it.
+- To use the **laser pointer**, press <kbd>L</kbd> and move the pointer over the **current** slide preview. Both windows show the fading trail.
+- The presenter window shows the **current and upcoming slides**, the timer, and the author's read-only [speaker notes](authoring.qmd) from the source `.qmd`. If the deck has a translation, switch languages in the toolbar to load the matching slides and notes and keep the timer running.
+- Use **Presenter memo** to type plain text for the current slide. Before closing the presenter window, open **Presenter files** in the toolbar and choose **Export JSON**. The file includes all nonempty memos for the current deck and language. You can keep it in any folder. To continue editing, open the same deck and language and choose **Presenter files** → **Import JSON**. Closing the presenter window clears the draft. Export JSON again after each change.
+- If this browser has older memos for this deck and language, choose **Presenter files** → **Recover previous memos**, then export them to keep a copy. Import and recovery add memos to slides without one. If there is a conflict, the current draft stays in place.
+- **Presenter files** → **Print / Save as PDF** opens the complete deck in the current language in a new print-view tab. In the browser's **Print** dialog, choose **Save as PDF**. The PDF contains only the slides. The 2Q1C chart uses its initial slider value in this view.
+
+Closing the presenter window returns the toolbar to the main presentation. Open Presenter View from the presentation to pair the two windows.
