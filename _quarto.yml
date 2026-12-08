@@ -10,6 +10,7 @@ project:
     - "usage/*.qmd"
     - "notebooks/*.ipynb"
     - "!README.md"
+    - "!AGENTS.md"
     - "!zh-TW/"
   post-render: python3 _scripts/build_zh_tw.py
   resources:

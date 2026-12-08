@@ -5,6 +5,21 @@ derive from these entries; an Unreleased entry is not a published release.
 
 ## Unreleased
 
+## 0.18.3 — 2026-12-09
+
+### Changed
+
+- No change to the theme, components, slides or their rendered output. The
+  Gallery's build scripts now share one module for pinned versions, license
+  sources and file helpers, and the duplicate license texts are removed. (#96)
+- Every pull request now runs lint, syntax and version-consistency checks
+  for the extension and its build scripts. (#97)
+
+### Documentation
+
+- Add a repository map for contributors in `AGENTS.md` and section indexes
+  in the theme stylesheets. (#95)
+
 ## 0.18.2 — 2026-12-09
 
 ### Fixed

@@ -1,0 +1,152 @@
+# Askr
+
+Askr is a Quarto extension: an HTML theme and a Reveal.js slides theme with a few
+small filters and viewers. The product is `_extensions/askr/`. Everything else
+in this repository is the Gallery, the documentation site that demonstrates the
+product, built by the same Quarto and published to GitHub Pages, plus the scripts
+that build the Gallery's offline slide downloads and its Traditional Chinese copy.
+`README.md` is for people who install Askr; this file is for people who change it.
+
+## Repository map
+
+### `_extensions/askr/` (the product)
+
+`_extension.yml` declares two formats and two shortcodes. Each format loads the
+files below; files not named in `_extension.yml` are loaded by a Lua filter
+(through `quarto.doc.add_html_dependency`) or by a script.
+
+**Format `askr-html`** (documents)
+
+| Part | Files |
+| --- | --- |
+| Theme SCSS | `qdk.scss` (light theme; defaults, tokens and all rules), `qdk-dark.scss` (dark overrides, loaded after `qdk.scss`) |
+| `include-in-header` | `theme-color.html` (theme-color meta, layout gate, Areas drawer behavior, theme runtime), `link-previews.html` (hover preview cards) |
+| `include-after-body` | `copy-controls.html` (code and math copy), `viewer-controls.html` (logout link), `footer-links.html` (credit in the footer), `language-controls.html` (language selector behavior) |
+| Filters, in order | `mermaid-view.lua` (pre-ast; validates Mermaid blocks), `callout-title.lua` (post-render; drops the duplicate callout title attribute), `viewer-prepare.lua` (captures lightbox settings; registers `image-viewer.js` and `image-viewer.css`), `math-copy.lua` (copy source attributes on math), `link-preview-math.lua` (keeps the MathJax URL for previews), `reading.lua` (`askr.reading-width` and `askr.page-facts`; registers `reading.js`), `footer-credit.lua` (appends the package credit; reads the version from `_extension.yml`), `viewer-config.lua` (post-render; registers rendered figures), `language-config.lua` (post-render; language selector data), `version-config.lua` (post-render; embeds `askr-versions.json` for the version selector) |
+
+**Shortcodes**: `image-view.lua` (`{{< image-view >}}` inline and modal image views), `chart-view.lua` (`{{< chart-view >}}` trusted local HTML charts; registers `chart-viewer.js` and `chart-viewer.css`).
+
+**Format `askr-revealjs`** (slides)
+
+| Part | Files |
+| --- | --- |
+| Theme SCSS | `slides.scss` (slide palette, Reveal canvas, controls toolbar) on top of Reveal's `simple` |
+| `include-in-header` | `slides-theme-init.html` (reads `?theme=` and `?mode=`, sets the palette) |
+| `include-after-body` | `slides-controls.html` (toolbar), `slides-chrome.html` (footer label and slide chrome), `slides-contents.html` (contents dialog), `slides-help.html` (help dialog), `slides-laser.html` (laser pointer), `slides-presenter.html` (presenter and receiver windows) |
+| Filter | `slides-mathjax.lua` (post-quarto; MathJax 4) |
+
+**Viewer JS and CSS** (loaded by the filters above, never by `_extension.yml`): `image-viewer.js` and `image-viewer.css` (one camera for inline and modal images), `chart-viewer.js` and `chart-viewer.css` (chart frame), `reading.js` (focusable regions for scrolling content).
+
+**Offline runtime**: `slides-portable.js` runs inside an exported single-file presentation; it is read by `_scripts/build_2q1c_portable.py` and `_scripts/package_html_slides.py`, not by Quarto.
+
+**Assets and licenses**: `assets/fonts/` (IBM Plex Mono, Schibsted Grotesk, Source Sans 3 as woff2) and `assets/icons/` (callout icons) are referenced from `qdk.scss` through `$qdk-assets-root`; `licenses/` holds the original license texts; `LICENSE` is Askr's MIT license; `THIRD_PARTY.md` is the provenance table packaged with the extension (the root copy is the Gallery's page).
+
+`qdk.scss` and `slides.scss` start with a section index in `//` comments. Sass drops `//` comments, so they never reach compiled CSS; do not use `/* */` for an index.
+
+### `_scripts/` (build and check tools; none is part of the extension)
+
+| Script | What it does | Who runs it |
+| --- | --- | --- |
+| `askr_build.py` | Shared module: the checkout path (`ROOT`), every pinned third-party version (MathJax, NewCM, Reveal.js, Plotly, Quarto), the npm packages and assets pinned by hash, where each bundled license notice comes from (`LICENSE_NOTICE_SOURCES`), and the file helpers (hashing, copying, data URIs, listing tracked files) | imported by the other scripts; runs nothing itself |
+| `build_zh_tw.py` | Copies archives into `_site`, generates version manifests, copies the extension and shared assets into `zh-TW/`, then renders `zh-TW/` | `_quarto.yml` `post-render`, on full renders only |
+| `build_2q1c_portable.py` | After `quarto render`: builds the bilingual offline 2Q1C slide file and the HTML starter zip, and adds the download links to the hosted slide pages | CI (`check-gallery.yml`, `publish-pages.yml`), manual |
+| `package_slides.py` | Packs the two Quarto Reveal outputs into one offline bilingual HTML file | `build_2q1c_portable.py`, `package_html_slides.py`, manual |
+| `package_html_slides.py` | Normalizes hand-written Reveal HTML pairs, then calls `package_slides.py` | manual (see `slides/authoring-html.qmd`) |
+| `prepare_slides_assets.py` | Stages pinned offline slide assets (Reveal files, fonts, licenses) | `build_2q1c_portable.py`, `prepare_html_starter.py`, manual |
+| `prepare_html_starter.py` | Prepares the pinned local browser tree (MathJax, fonts) for the HTML starter | `build_2q1c_portable.py`, manual |
+| `build_html_starter.py` | Builds two no-Quarto Reveal pages from `html_starter/` and the prepared assets | `build_2q1c_portable.py`, manual |
+| `build_chart_demo.py` | Rebuilds the public Plotly sine-curve demo from a hash-pinned npm tarball | manual (see `THIRD_PARTY.md`) |
+| `check_consistency.py` | Checks that the Askr version, Quarto build version and supported Quarto range agree across metadata, manifest, changelog, workflows, scripts and docs, and that `ASSET_MANIFEST.md` hashes match | CI (`verify.yml`), manual |
+| `check_js_syntax.py` | Runs `node --check` on Askr's `.js` files and the inline `<script>` bodies of `_extensions/askr/*.html` and `html_starter/` | CI (`verify.yml`), manual |
+| `add_slides_export.lua` | Pandoc filter that adds the portable-export link to the hosted slide page | `build_2q1c_portable.py` |
+| `html_starter/` | Source of the editable HTML starter: `page.html`, `deck.css`, `slides/`, `README-standalone-authoring.md` | `build_html_starter.py` |
+| `slides-licenses/` | The Plotly and Quarto license notices bundled into exported slides; the other notices come from `_extensions/askr/licenses/` through `askr_build.LICENSE_NOTICE_SOURCES` | `package_slides.py`, `prepare_slides_assets.py` |
+
+### The Gallery site
+
+| Path | Role |
+| --- | --- |
+| `_quarto.yml` | Site config: render list, navbar and sidebars, `post-render`, `resources`; the `askr-html` theme list and Gallery-only `gallery-assets.scss` |
+| `index.qmd`, `components.qmd`, `credits.qmd`, `license.qmd`, `notebook-output.qmd`, `404.qmd` | Top-level pages |
+| `usage/` | How consumers adopt Askr, one feature per page |
+| `components/` | One page per Askr component (headings, callouts, code, tables, viewers, ...), with `images/` and `references.bib` |
+| `slides/` | Slides area: authoring guides, controls, examples; `floating-2q1c/` is the bilingual 2Q1C lesson deck and its assets |
+| `gallery/` | Layout, rhythm and callout demonstration pages and the long-list page |
+| `notebooks/`, `_includes/` | Saved notebook output example and the shared cells pages include |
+| `examples/` | Consumer override example (`consumer-override.yml`, `styles.scss`) |
+| `docs/images/` | Images used by `README.md` |
+| `zh-TW/` | Traditional Chinese copy of the site, with its own `_quarto.yml`; rendered by `build_zh_tw.py`, which also copies the extension into it. Edit its pages by hand; do not edit the copied `zh-TW/_extensions/` |
+| `archives/` | Frozen builds of past releases, served under `/vX.Y.Z/`. Never edited |
+| `askr-versions.json` | Single manifest of released versions and their roots; drives the version selector and which archives are copied |
+| `CHANGELOG.md` | Release notes per version |
+| `THIRD_PARTY.md`, `ASSET_MANIFEST.md` | Provenance and SHA-256 of bundled third-party material, rendered as Gallery pages |
+| `PLAN.md`, `VALIDATION.md` | Historical release records up to v0.14.0 (later release evidence lives in PRs); published as Gallery pages, not current rules |
+| `README.md` | Installation and maintenance guide for users |
+| `.github/workflows/` | `check-gallery.yml` (PRs into `develop` and `main`), `verify.yml` (lint, syntax and consistency checks; PRs into `develop` and `main`, push to `develop`), `issue-structure.yml` (the Issues a PR closes carry `ready` and hang under a Topic; every PR, except `develop` to `main`), `publish-pages.yml` (push to `main`); `pull_request_template.md` is the PR body template |
+
+`AGENTS.md` is excluded from the render list in `_quarto.yml` so it does not become a Gallery page.
+
+## Naming
+
+`qdk` is the historical name ("Quarto Design Kit"): `qdk.scss`, `qdk-dark.scss` and the `--qdk-*` custom properties. Consumers override them, so they are a public surface. New code keeps existing names and never renames them; new names in the extension use the `askr` prefix.
+
+## Local verification
+
+CI runs two workflows on each PR into `develop` or `main`. `verify.yml` runs the fast source checks; run them first. They need Python 3.12, Node.js, a Lua 5.4 or later `luac` (CI uses 5.4, as Pandoc does) and Ruff 0.17.6, the version `ruff.toml` requires:
+
+```bash
+uvx ruff@0.17.6 check _scripts
+uvx ruff@0.17.6 format --check _scripts
+git ls-files -z '*.lua' ':(exclude)archives/' | xargs -0 -n1 luac -p
+python3 _scripts/check_js_syntax.py
+python3 _scripts/check_consistency.py
+```
+
+Each check prints a problem as `path:line: message`. A release or a Quarto upgrade changes every copy of a version together, and `check_consistency.py` names each copy still stating the old one. When it flags a sentence that names a past release on purpose, adjust the patterns at the top of the script instead of the sentence. `ruff.toml` lists the findings in older scripts that are not fixed yet; remove an entry when its file is fixed.
+
+`check-gallery.yml` renders the Gallery, then builds the offline slide downloads. Run the same commands:
+
+```bash
+python -m pip install jupyter ipykernel pyyaml   # Python 3.12
+quarto render                                     # Quarto 1.11.9, as pinned in askr_build.py and the workflows
+python3 _scripts/build_2q1c_portable.py
+```
+
+`quarto render` also runs `build_zh_tw.py` (post-render) and executes the notebook cells in the pages. A change to SCSS, filters or scripts is checked by rendering before and after and comparing the files in `_site`.
+
+## Branches and delivery
+
+- `develop` is the integration branch and the default branch. Each Issue gets one branch and one PR into `develop`.
+- A release is a version-bump PR into `develop`, then a `develop` to `main` promotion PR, then the tag `vX.Y.Z`, the GitHub Release, and the Pages deploy from `main` (`publish-pages.yml`). The promotion PR carries only changes already merged and is exempt from the Issue-link rule (P-1). Merge it with a merge commit, never squash: a squashed promotion leaves `main` with a commit `develop` does not contain, and the next promotion conflicts on every file both releases touched.
+- Promotion to `main`, tags and releases are the Human's decisions unless the Human explicitly authorizes otherwise.
+- Work follows Agent-Workflow-Harness `github-flow`: Issues in Traditional Chinese; PRs, commits and reviews in English.
+
+## Codebase Architecture
+
+The standing Topic is #94 `[Topic] Codebase Architecture`. A round runs after each Topic that changed code closes, and at least once a month, counted from the last round's close.
+
+## Code Review Rules
+
+- Review against the Issue named on the PR's `Issue:` line; a PR with no
+  readable Issue has unverified acceptance.
+- Review in two stages. First look for counterexamples from the change's
+  normal entry points, including combinations that break assumptions (two
+  valid inputs paired wrongly, two calls writing one output target, a result
+  that passes quality but exceeds a limit the caller set). Then weigh each
+  against the Issue, the public docs and the callers you can see.
+- Each finding states the condition that reproduces it, what the code does,
+  the code or assumption that causes it, and a proposed disposition with its
+  basis: `fix` (a supported use breaks a promised behavior), `document` (the
+  formal flow guarantees a precondition nothing states) or `observe` (no
+  known caller reaches it). "Callers outside this repository not checked" is
+  a valid basis.
+- Flag as P1: a supported use breaking an acceptance criterion, a public
+  contract, data or security, or Human-confirmed UI; an out-of-scope input
+  that silently produces a plausible but wrong result; a test double
+  standing in for the result being claimed (a real solver, database,
+  authorization or integration). A counterexample outside the supported use
+  is not P1 by itself.
+- Test doubles that isolate dependencies are fine; call counts are fine when
+  the count is the contract. Do not ask for checks the Issue does not need.
+- A CI change must say in the PR what runs when, before and after, the
+  expected time change and what could break.

@@ -10,7 +10,7 @@ Create one lesson in `.qmd` and render it as both an article and a presentation.
 From your Quarto project directory, install the released extension and create a folder for the lesson and its local figure.
 
 ```bash
-quarto add arfiligol/askr@v0.18.2 --no-prompt
+quarto add arfiligol/askr@v0.18.3 --no-prompt
 mkdir -p lesson/assets
 ```
 
