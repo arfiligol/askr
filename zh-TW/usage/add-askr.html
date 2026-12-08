@@ -1796,8 +1796,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p>目前版本為 <code>0.18.0</code>。文件使用 <code>askr-html</code>，簡報使用 <a href="../slides/authoring-quarto.html"><code>askr-revealjs</code></a>。</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> add arfiligol/askr@v0.18.0 <span class="at">--no-prompt</span></span></code></pre></div><button title="複製到剪貼簿" class="code-copy-button"><i class="bi"></i></button></div>
+<p>目前版本為 <code>0.18.1</code>。文件使用 <code>askr-html</code>，簡報使用 <a href="../slides/authoring-quarto.html"><code>askr-revealjs</code></a>。</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> add arfiligol/askr@v0.18.1 <span class="at">--no-prompt</span></span></code></pre></div><button title="複製到剪貼簿" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">project</span><span class="kw">:</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">type</span><span class="kw">:</span><span class="at"> website</span></span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -1816,7 +1816,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>若要升級，請安裝較新的標籤版本，並重新建置專案。將更新後的 <code>_extensions</code> 複本提交至專案。請重新安裝經審查的標籤版本，不要直接編輯 <code>_extensions/arfiligol/askr</code> 內的檔案。</p>
 <section id="quarto-相容性" class="level2">
 <h2 class="anchored" data-anchor-id="quarto-相容性">Quarto 相容性</h2>
-<p>Askr 0.18.0 支援穩定版 Quarto <code>&gt;=1.9.38 &lt;1.12</code>。圖集與發布流程使用 Quarto 1.11.9。</p>
+<p>Askr 0.18.1 支援穩定版 Quarto <code>&gt;=1.9.38 &lt;1.12</code>。圖集與發布流程使用 Quarto 1.11.9。</p>
 <p>既有專案可先安裝 <a href="https://github.com/quarto-dev/quarto-cli/releases/tag/v1.11.9">Quarto 1.11.9</a>，用 <code>quarto --version</code> 確認版本。Mac 上的 Quarto 1.11 需要 macOS 12 或更新版本。接著執行上方的 Askr 安裝指令，再用 <code>quarto preview</code> 檢查網站。你也可以沿用支援範圍內的 Quarto 版本來更新 Askr。</p>
 <p>設定 <code>respect-user-color-scheme: true</code> 可依照讀者的系統偏好選擇配色。若使用 RequireJS 相容設定，請設定 <code>smooth-scroll: false</code>。這些是由使用專案選擇的選項；Askr 格式預設值不變。</p>
 <p>選用的 Logout 與圖片檢視器仍保留原有設定方式。設定與權責範圍請見<a href="../usage/protected-docs.html">受保護文件與登出</a>及<a href="../usage/image-viewer.html">圖片檢視器</a>。</p>
@@ -2781,7 +2781,7 @@ document.addEventListener('DOMContentLoaded', function () {
     </div>
   </div>
 </footer>
-<template id="askr-footer-credit"><span class="askr-footer-credit">Powered by <a href="https://arfiligol.github.io/askr/">Askr</a><span aria-hidden="true">·</span><a href="https://github.com/arfiligol/askr/releases/tag/v0.18.0" aria-label="Askr version 0.18.0">0.18.0</a></span></template>
+<template id="askr-footer-credit"><span class="askr-footer-credit">Powered by <a href="https://arfiligol.github.io/askr/">Askr</a><span aria-hidden="true">·</span><a href="https://github.com/arfiligol/askr/releases/tag/v0.18.1" aria-label="Askr version 0.18.1">0.18.1</a></span></template>
 <template id="askr-viewer-config" data-loop="true"></template>
 <template id="askr-language-config"><div class="askr-language-selector dropdown"><button class="askr-language-toggle dropdown-toggle" type="button" id="askr-language-toggle" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Language: 繁體中文" title="Language: 繁體中文"><svg aria-hidden="true" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg></button><ul class="dropdown-menu dropdown-menu-end askr-language-menu" aria-labelledby="askr-language-toggle" aria-label="Available languages"><li><a class="dropdown-item" data-askr-language-pair="same-path" href="/askr/" lang="en" hreflang="en"><span class="askr-language-label">English</span><span class="askr-language-marker"></span></a></li><li><a class="dropdown-item active" aria-current="true" data-askr-language-pair="same-path" href="/askr/zh-TW/" lang="zh-TW" hreflang="zh-TW"><span class="askr-language-label">繁體中文</span><span class="askr-language-marker"><span class="askr-language-check" aria-hidden="true">✓</span><span class="visually-hidden">Current</span></span></a></li></ul></div></template>
 <template id="askr-version-config" data-up="0"></template>
@@ -2790,9 +2790,13 @@ document.addEventListener('DOMContentLoaded', function () {
   "longTitle": "Interferometric Purcell Filter",
   "versions": [
     {
-      "label": "0.18.0",
+      "label": "0.18.1",
       "root": "./",
       "latest": true
+    },
+    {
+      "label": "0.18.0",
+      "root": "../v0.18.0/zh-TW/"
     },
     {
       "label": "0.17.1",
