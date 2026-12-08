@@ -64,19 +64,28 @@
   function configurePreviewMathJax(script) {
     const previous = window.MathJax;
     const config = {...previous, startup: {...previous?.startup, typeset: false}};
-    config.typeset ??= elements => {
-      // Keep Quarto's footnote and reference popups usable while MathJax loads.
-      const placeholder = window.MathJax;
+    const quarto = window.Quarto;
+    const typeset = quarto?.typesetMath;
+    const useKaTeX = window.katex && typeof typeset === 'function';
+
+    const typesetWithNativeRenderer = element => {
+      const previewRuntime = window.MathJax;
       delete window.MathJax;
       try {
-        for (const element of elements) window.Quarto?.typesetMath?.(element);
+        return typeset?.call(quarto, element);
       } finally {
-        window.MathJax = placeholder;
+        if (previewRuntime !== undefined) window.MathJax = previewRuntime;
       }
+    };
+    // Quarto chooses MathJax first. Keep a KaTeX page's own popups on KaTeX.
+    if (useKaTeX) quarto.typesetMath = typesetWithNativeRenderer;
+    config.typeset ??= elements => {
+      for (const element of elements) typesetWithNativeRenderer(element);
     };
     window.MathJax = config;
 
     const restore = () => {
+      if (useKaTeX && quarto.typesetMath === typesetWithNativeRenderer) quarto.typesetMath = typeset;
       if (window.MathJax !== config) return;
       if (previous === undefined) delete window.MathJax;
       else window.MathJax = previous;
