@@ -5,6 +5,14 @@ derive from these entries; an Unreleased entry is not a published release.
 
 ## Unreleased
 
+## 0.18.1 — 2026-12-09
+
+### Fixed
+
+- Match cover subtitles and section labels to the PowerPoint presentation
+  accent across all four slide themes in light and dark mode. Use the
+  master text color for the cover byline and the muted color for the date.
+
 ## 0.18.0 — 2026-12-08
 
 ### Added
