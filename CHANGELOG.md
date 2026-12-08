@@ -5,6 +5,41 @@ derive from these entries; an Unreleased entry is not a published release.
 
 ## Unreleased
 
+## 0.17.0 — 2026-12-08
+
+### Added
+
+- Add the `askr-revealjs` presentation format with four light/dark theme pairs,
+  reusable slide layouts, MathJax 4, and presentation controls with a separate
+  speaker view. (#41)
+- Add a bilingual Slides Area with template previews, a floating 2Q1C article
+  and deck with an interactive Plotly chart, and instructions for building
+  both outputs from the same source. (#41)
+- Pair English and Traditional Chinese decks with same-slide language switches
+  that carry the selected theme and appearance. (#41)
+- Match the presentation contents and chapter navigation to the active theme,
+  with a thumbnail overview available from the same dialog. (#41)
+- Move the presentation controls to the connected presenter window and relay
+  the laser trail between its current-slide preview and the audience. Keep the
+  same presenter window and timer when switching between paired translations.
+  Add localized help for single-window and two-window presentations. Keep the
+  layout controls clear of the upcoming slide preview. (#41)
+- Show the current chapter, footer text, and page number inside the slide
+  canvas. Give the connected presenter window a same-origin address. (#41)
+- Add editable per-slide Presenter memos, separate from the author's speaker
+  notes. Import and export memos as JSON from Presenter files in the presenter
+  toolbar. (#41)
+- Open a slides-only print view for the complete deck in the current language
+  from Presenter files. (#41)
+- Synchronize the floating 2Q1C chart's mixing angle slider between the audience
+  slide and the current-slide preview in Presenter View. Mirror the current
+  preview's Plotly hover label on the audience chart. (#41)
+
+### Compatibility
+
+- Support stable Quarto 1.11 releases and use Quarto 1.11.9 to build and
+  deploy the Gallery. The supported range is `>=1.9.38 <1.12`.
+
 ## 0.16.2 — 2026-12-08
 
 ### Fixed
