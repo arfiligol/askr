@@ -55,6 +55,9 @@ QUARTO_BUILD_VERSION_IN_DOCS = (
 # sentences stay correct when the build version moves.
 PAST_QUARTO_RELEASES = frozenset({"1.10.18"})
 
+TABLE_SEPARATOR = re.compile(r"^\|[\s:|-]+\|\s*$")
+SHA256_HEX = re.compile(r"[0-9a-f]{64}")
+
 QUARTO_RANGE_IN_DOCS = (re.compile(r"Quarto[^`\n]{0,20}`(?P<value>[<>=][^`]+)`"),)
 
 
@@ -65,6 +68,15 @@ class Statement:
     path: str
     line: int
     value: str
+
+
+@dataclass(frozen=True)
+class AssetRow:
+    """One `| path | SHA-256 |` row of ASSET_MANIFEST.md, cells as written."""
+
+    line: int
+    asset: str
+    sha256: str
 
 
 def main() -> int:
@@ -139,20 +151,24 @@ def check_asset_manifest() -> list[str]:
     rows = asset_manifest_rows()
     if not rows:
         return [f"{ASSET_MANIFEST}:1: no asset rows found"]
-    problems = []
-    for row in rows:
-        asset = ROOT / EXTENSION_DIRECTORY / row.asset
-        if not asset.is_file():
-            problems.append(
-                f"{ASSET_MANIFEST}:{row.line}: {row.asset} does not exist in {EXTENSION_DIRECTORY}/"
-            )
-            continue
-        actual = file_sha256(asset)
-        if actual != row.sha256:
-            problems.append(
-                f"{ASSET_MANIFEST}:{row.line}: {row.asset} has SHA-256 {actual}, the manifest records {row.sha256}"
-            )
-    return problems
+    return [problem for row in rows for problem in asset_row_problems(row)]
+
+
+def asset_row_problems(row: AssetRow) -> list[str]:
+    """Compare one manifest row with the file it names."""
+    where = f"{ASSET_MANIFEST}:{row.line}: {row.asset or '(no path)'}"
+    asset = ROOT / EXTENSION_DIRECTORY / row.asset
+    if not row.asset or not asset.is_file():
+        return [f"{where} does not exist in {EXTENSION_DIRECTORY}/"]
+    actual = file_sha256(asset)
+    if not SHA256_HEX.fullmatch(row.sha256):
+        return [
+            f"{where} records {row.sha256!r}, which is not a 64-character "
+            f"lowercase hex SHA-256; the file's SHA-256 is {actual}"
+        ]
+    if actual != row.sha256:
+        return [f"{where} has SHA-256 {actual}, the manifest records {row.sha256}"]
+    return []
 
 
 def mismatches(
@@ -295,23 +311,28 @@ def quarto_setup_versions() -> list[Statement]:
     return statements
 
 
-@dataclass(frozen=True)
-class AssetRow:
-    """One `| path | SHA-256 |` row of ASSET_MANIFEST.md."""
-
-    line: int
-    asset: str
-    sha256: str
-
-
 def asset_manifest_rows() -> list[AssetRow]:
-    """Read the asset table; paths are relative to the extension directory."""
-    row = re.compile(r"^\|\s*`(?P<asset>[^`]+)`\s*\|\s*`(?P<sha256>[0-9a-f]{64})`\s*\|")
-    return [
-        AssetRow(number, match.group("asset"), match.group("sha256"))
-        for number, text in enumerate(read_lines(ASSET_MANIFEST), start=1)
-        if (match := row.match(text))
-    ]
+    """Read every data row of the asset table, as written.
+
+    Every table row except a header and its `| --- |` separator counts, so a
+    row with a malformed digest or path is reported instead of skipped. Paths
+    are relative to the extension directory.
+    """
+    lines = read_lines(ASSET_MANIFEST)
+    separators = {
+        number
+        for number, text in enumerate(lines, start=1)
+        if TABLE_SEPARATOR.match(text)
+    }
+    headers = {number - 1 for number in separators}
+    rows = []
+    for number, text in enumerate(lines, start=1):
+        if not text.startswith("|") or number in separators | headers:
+            continue
+        cells = [cell.strip().strip("`") for cell in text.strip().strip("|").split("|")]
+        cells += ["", ""]
+        rows.append(AssetRow(number, cells[0], cells[1]))
+    return rows
 
 
 def first_line_containing(path: str, text: str) -> int:
