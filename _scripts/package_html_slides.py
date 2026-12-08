@@ -8,9 +8,6 @@ package_slides.py for the existing single-file presenter transport.
 from __future__ import annotations
 
 import argparse
-import base64
-import hashlib
-import mimetypes
 import re
 import subprocess
 import sys
@@ -19,16 +16,12 @@ from pathlib import Path
 from typing import Sequence
 from urllib.parse import quote, unquote, urlsplit
 
+from askr_build import NEWCM_VERSION, ROOT, data_uri, file_sha256
 from package_slides import parse_tags, render_tag, replace_spans
 
 
 NEWCM_DYNAMIC_SHA256 = "06632edfc5bd2d36567cfc95a3f1b013c20aeb8bef55bce4a56358a163609573"
 NEWCM_SS_WOFF_SHA256 = "6539658ab3f85c769ff024b20e0fff00ce6b835534c46d32703e9b8f267a2413"
-
-
-def data_uri(path: Path) -> str:
-    media_type = mimetypes.guess_type(path.name)[0] or "application/octet-stream"
-    return f"data:{media_type};base64,{base64.b64encode(path.read_bytes()).decode('ascii')}"
 
 
 def resolve_local(raw: str, base_dir: Path, allowed_root: Path, kind: str) -> Path:
@@ -127,14 +120,14 @@ def normalize(source_path: Path, output_path: Path, allowed_root: Path) -> dict[
     dynamic_module = (allowed_root / "mathjax-fonts/chtml/dynamic/sans-serif.js").resolve()
     if allowed_root not in dynamic_module.parents or not dynamic_module.is_file():
         raise ValueError(f"{source_path}: pinned NewCM dynamic module is missing inside the asset root")
-    if hashlib.sha256(dynamic_module.read_bytes()).hexdigest() != NEWCM_DYNAMIC_SHA256:
-        raise ValueError(f"{source_path}: NewCM dynamic module is not the pinned 4.0.0 asset")
+    if file_sha256(dynamic_module) != NEWCM_DYNAMIC_SHA256:
+        raise ValueError(f"{source_path}: NewCM dynamic module is not the pinned {NEWCM_VERSION} asset")
     module_data = data_uri(dynamic_module)
     ss_font = (allowed_root / "mathjax-fonts/chtml/woff2/mjx-ncm-ss.woff2").resolve()
     if allowed_root not in ss_font.parents or not ss_font.is_file():
         raise ValueError(f"{source_path}: pinned NewCM sans-serif font is missing inside the asset root")
-    if hashlib.sha256(ss_font.read_bytes()).hexdigest() != NEWCM_SS_WOFF_SHA256:
-        raise ValueError(f"{source_path}: NewCM sans-serif font is not the pinned 4.0.0 asset")
+    if file_sha256(ss_font) != NEWCM_SS_WOFF_SHA256:
+        raise ValueError(f"{source_path}: NewCM sans-serif font is not the pinned {NEWCM_VERSION} asset")
     sans_serif_url = 'url("%%URL%%/mjx-ncm-ss.woff2")'
     if source.count(sans_serif_url) != 1:
         raise ValueError(f"{source_path}: expected one pinned MathJax sans-serif font record")
@@ -191,8 +184,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--en-html", type=Path, required=True)
     parser.add_argument("--zh-tw-html", type=Path, required=True)
     parser.add_argument("--speaker-shell", type=Path, required=True)
-    script_dir = Path(__file__).resolve().parent
-    parser.add_argument("--wrapper-js", type=Path, default=script_dir.parent / "_extensions/askr/slides-portable.js")
+    parser.add_argument("--wrapper-js", type=Path, default=ROOT / "_extensions/askr/slides-portable.js")
     parser.add_argument("--assets-dir", type=Path, required=True)
     parser.add_argument("--licenses-dir", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
@@ -215,7 +207,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         except (OSError, ValueError) as error:
             parser.error(str(error))
         command = [
-            sys.executable, str(script_dir / "package_slides.py"),
+            sys.executable, str(ROOT / "_scripts/package_slides.py"),
             "--en-html", str(inputs_dir / "en.html"),
             "--zh-tw-html", str(inputs_dir / "zh-TW.html"),
             "--speaker-shell", str(args.speaker_shell.resolve()),

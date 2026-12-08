@@ -1,23 +1,21 @@
 """Rebuild the public mathematical chart fixture; no solver or runtime CDN."""
 
-import base64
-import hashlib
 import io
 import json
 import math
 import tarfile
 import urllib.request
-from pathlib import Path
+
+from askr_build import PLOTLY_VERSION, ROOT, bytes_sha256, npm_integrity
 
 
-ROOT = Path(__file__).resolve().parents[1]
-VERSION = "3.1.0"
 URL = (
     "https://registry.npmjs.org/plotly.js-basic-dist-min/-/"
-    f"plotly.js-basic-dist-min-{VERSION}.tgz"
+    f"plotly.js-basic-dist-min-{PLOTLY_VERSION}.tgz"
 )
-TARBALL_SHA512 = (
-    "LEB0VGnW2XMXvW89qi8jXe+GBZTp6VwBYn+kMDM77LSbSXtPikPnh7nZY5ZBnLd"
+# These two hashes pin the PLOTLY_VERSION release; update them with it.
+TARBALL_INTEGRITY = (
+    "sha512-LEB0VGnW2XMXvW89qi8jXe+GBZTp6VwBYn+kMDM77LSbSXtPikPnh7nZY5ZBnLd"
     "LMzP0Q88skEY7C0LiVdB9ZA=="
 )
 SCRIPT_SHA256 = "80d756297ee4b5e701cee4e5c88aa52ec822c3ed84fd23bda6e20b03d10492a6"
@@ -26,13 +24,12 @@ SCRIPT_SHA256 = "80d756297ee4b5e701cee4e5c88aa52ec822c3ed84fd23bda6e20b03d10492a
 def main() -> None:
     with urllib.request.urlopen(URL) as response:
         archive = response.read()
-    actual = base64.b64encode(hashlib.sha512(archive).digest()).decode("ascii")
-    if actual != TARBALL_SHA512:
+    if npm_integrity(archive) != TARBALL_INTEGRITY:
         raise ValueError("Plotly fixture archive differs from its pinned integrity")
     with tarfile.open(fileobj=io.BytesIO(archive), mode="r:gz") as tar:
         script = tar.extractfile("package/plotly-basic.min.js").read()
         license_text = tar.extractfile("package/LICENSE").read()
-    if hashlib.sha256(script).hexdigest() != SCRIPT_SHA256:
+    if bytes_sha256(script) != SCRIPT_SHA256:
         raise ValueError("Plotly fixture script differs from its pinned SHA-256")
 
     x = [round(i * math.pi / 40, 12) for i in range(161)]
@@ -70,7 +67,7 @@ html, body { width: 100%; height: 100%; margin: 0; background: #faf8f8; }
 </head>
 <body>
 <div id="chart" role="img" aria-label="Interactive illustrative sine curve. Use Plotly controls to inspect values, zoom, pan and reset."></div>
-<!-- Plotly.js basic 3.1.0; MIT license in plotly-example.LICENSE.txt. -->
+<!-- Plotly.js basic """ + PLOTLY_VERSION + """; MIT license in plotly-example.LICENSE.txt. -->
 <script>""" + script.decode("utf-8").replace("</script", "<\\/script") + "</script>\n<script>\n"
     html += "Plotly.newPlot('chart', " + json.dumps([trace], separators=(",", ":")) + ", "
     html += json.dumps(layout, separators=(",", ":")) + ", " + json.dumps(config, separators=(",", ":")) + ");\n"
@@ -79,7 +76,7 @@ html, body { width: 100%; height: 100%; margin: 0; background: #faf8f8; }
     directory.mkdir(parents=True, exist_ok=True)
     (directory / "plotly-example.html").write_text(html, encoding="utf-8")
     (directory / "plotly-example.LICENSE.txt").write_bytes(license_text)
-    print(f"Wrote self-contained Plotly {VERSION} sine fixture and upstream MIT license")
+    print(f"Wrote self-contained Plotly {PLOTLY_VERSION} sine fixture and upstream MIT license")
 
 
 if __name__ == "__main__":
