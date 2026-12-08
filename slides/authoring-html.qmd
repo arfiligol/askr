@@ -1,0 +1,66 @@
+---
+title: Standalone HTML
+description: Edit an Askr Reveal.js starter and package it for offline playback.
+---
+
+Edit the Reveal.js slides directly in HTML. The editable project runs over local HTTP. The finished single-file export opens directly in a browser.
+
+The [standalone starter ZIP](assets/askr-slides-html-starter.zip) contains an eight-slide 2Q1C lesson in English and Traditional Chinese, Askr's controls and theme, local Reveal.js and MathJax 4 resources, and `README-standalone-authoring.md`.
+
+## 1. Unpack the starter and preview it over HTTP
+
+Keep the extracted folder structure and serve the project over HTTP so MathJax 4 can load its local speech worker.
+
+```bash
+unzip askr-slides-html-starter.zip
+cd askr-standalone-html-minimal
+python3 -m http.server 8000 --bind 127.0.0.1
+```
+
+Open `http://127.0.0.1:8000/en/index.html` or `http://127.0.0.1:8000/zh-TW/index.html`.
+
+## 2. Edit the language pages and keep slide IDs aligned
+
+Edit `en/index.html` and `zh-TW/index.html`. Each direct child `<section>` inside `.reveal .slides` is one slide. Give corresponding `<section>` elements the same stable `id` in both files. This keeps the current slide and its presenter memo when switching languages. Put presenter notes inside `<aside class="notes">` and keep the existing controls, language link, and presenter bridge in each page.
+
+The starter's local `assets/floating-topology.svg` is the figure used by the circuit slide. Add your figures under `assets/` and preserve the relative paths. Do not remove or relocate `site_libs/`, `mathjax/`, or `mathjax-fonts/`: the theme, Reveal runtime, equations, and fonts load from those folders.
+
+## 3. Use the four Askr palettes and light/dark modes
+
+The toolbar already provides Spring Glass, Tech Slate, Nordic Calm, and Coffee Terminal, each in light and dark mode. Use a URL such as `en/index.html?theme=spring-glass&mode=dark` to open the deck with a chosen palette and mode. The toolbar can change both during playback. Keep `site_libs/revealjs/dist/theme/askr-slides-offline.css` beside its local font resources so its relative font imports continue to work.
+
+## 4. Add equations, notes, and an interactive Plotly chart
+
+Use `\(...\)` for inline TeX and `\[...\]` for displayed equations. The starter already configures its local MathJax 4 bundle and font path. Keep the setup in `<head>` and the local script references intact. Reveal notes use `<aside class="notes">`; in Speaker View, Askr shows the current slide, next-slide preview, notes, timer, and presenter tools.
+
+The starter includes a working Plotly chart and its local `assets/plotly-slide.js` module. Keep the Plotly.js and chart assets in place when editing either language page. The included `README-standalone-authoring.md` documents the chart markup and local asset paths.
+
+## 5. Validate both pages before sharing
+
+With the local server running, visit both language pages. Check all eight slides, same-ID language switching, each palette in light and dark mode, MathJax equations, speaker notes, figures, and the Plotly chart. Try the slider and hover interactions in the presentation and Speaker View. Publish the complete extracted folder to a static host to preserve local runtimes and fonts.
+
+## 6. Package a single HTML file for playback
+
+The extracted starter remains the editable multi-file project. To make one portable playback file, run the packager from the starter root. Python 3 and npm are needed to prepare the pinned assets; recipients can open the resulting HTML directly in a browser without Quarto, npm, or a server. External links still need an internet connection. Presenter memo drafts remain separate JSON files.
+
+```bash
+askr_repo=/path/to/askr
+python3 "$askr_repo/_scripts/prepare_slides_assets.py" --reveal-dir site_libs/revealjs --out portable-assets
+python3 "$askr_repo/_scripts/package_html_slides.py" \
+  --asset-root . \
+  --en-html en/index.html \
+  --zh-tw-html zh-TW/index.html \
+  --speaker-shell site_libs/revealjs/plugin/notes/speaker-view.html \
+  --assets-dir portable-assets/assets \
+  --licenses-dir portable-assets/licenses \
+  --deck-id floating-2q1c-html \
+  --output portable-deck.html
+```
+
+The `askr_repo` value points to an Askr checkout containing the packaging scripts. Set `--starting-locale zh-TW` to open the Traditional Chinese slides first. After adding math extensions, figures, or interactive effects, test the exported file offline to make sure their resources are included.
+
+## Agent-assisted authoring
+
+Ask the agent to edit only the intended language HTML and local assets, preserve matching section IDs and dependency paths, and report the results of the browser checks. After editing the source, rebuild the one-file playback copy.
+
+For additional charts and language pairs, see [advanced integration](authoring-advanced.qmd). See [two-display controls and keyboard shortcuts](controls.qmd) for presenter operation.

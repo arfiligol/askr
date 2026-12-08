@@ -1,0 +1,75 @@
+---
+title: Advanced integration
+description: Pair translated slides, integrate interactive charts, and package a custom Askr presentation.
+---
+
+Use this page after you can preview a deck from the [Quarto project](authoring-quarto.qmd) or [standalone HTML](authoring-html.qmd) tutorial.
+
+## Pair language editions {#paired-languages}
+
+In both decks, give corresponding slides the same unique `id`. Declare a same-site alternate for the other language in each deck. This keeps the current slide, palette, and appearance when switching languages. A matching slide also shares one presenter memo between the two editions.
+
+For Quarto, add the alternate link under `askr-revealjs`. For example, the English deck in `en/` can point to the Traditional Chinese deck in the neighboring `zh-TW/` folder.
+
+```yaml
+format:
+  askr-revealjs:
+    include-in-header:
+      - text: |
+          <link rel="alternate" hreflang="zh-TW" href="../zh-TW/slides.html">
+```
+
+In the Traditional Chinese deck, set `hreflang="en"` and point back to the English `slides.html`. In a direct HTML deck, put the same kind of link in each document's `<head>` and use the actual HTML filename, such as `index.html`.
+
+## Integrate Plotly with the palette and presenter {#plotly-integration}
+
+Read `data-askr-theme` on the document root and listen for `askr:theme-change` when redrawing a custom chart. Use Askr's chart tokens for the chart background, text, and axes. [Askr chart color tokens](../usage/tokens.qmd).
+
+To mirror a Plotly hover label from the current-slide preview, put a stable `id` and `data-askr-presenter-hover` on the element passed to `Plotly.newPlot`. Keep the trace and point order the same between the two language editions. Hover mirroring supports Cartesian bar and scatter charts with `closest` hover mode.
+
+## Package a custom Quarto deck for offline playback {#quarto-portable}
+
+To build the Gallery's portable 2Q1C example, render the site with `quarto render` and run `python3 _scripts/build_2q1c_portable.py`. This adds a download to each language version of the example.
+
+This maintainer workflow embeds resources and MathJax in both language decks, prepares pinned assets, and packages them with the local Speaker View shell and Askr wrapper. Run the Python scripts from an Askr source checkout with a normally rendered `_site`; replace each `<...>` placeholder with paths for your project. Asset preparation and packaging currently require Quarto 1.11.9 on the build machine.
+
+```bash
+quarto render <english-source.qmd> --to askr-revealjs -M embed-resources:true -M self-contained-math:true
+quarto render <traditional-chinese-source.qmd> --to askr-revealjs -M embed-resources:true -M self-contained-math:true
+python3 _scripts/prepare_slides_assets.py --quarto-site _site --out <new-assets-dir>
+python3 _scripts/package_slides.py \
+  --en-html <embedded-english-slides.html> \
+  --zh-tw-html <embedded-traditional-chinese-slides.html> \
+  --speaker-shell _site/site_libs/revealjs/plugin/notes/speaker-view.html \
+  --wrapper-js _extensions/askr/slides-portable.js \
+  --assets-dir <new-assets-dir>/assets \
+  --licenses-dir <new-assets-dir>/licenses \
+  --deck-id <stable-deck-id> \
+  --starting-locale en \
+  --output <portable-deck.html>
+```
+
+Place the output in the published site, then add a relative link to it under `askr-revealjs` in each source's `include-in-header`. Provide one same-site `.html` link to the deployed package so Presenter files can offer **Export HTML**.
+
+```yaml
+format:
+  askr-revealjs:
+    include-in-header:
+      - text: |
+          <link rel="askr-portable-html" href="../assets/portable-deck.html">
+```
+
+Use the path from each rendered deck to the same published package; the English and Traditional Chinese deck folders may need different relative paths. Open each language's deck in Presenter View and confirm the export downloads and opens before sharing it.
+
+## Rebuild the editable HTML starter {#rebuild-html-starter}
+
+After rendering the Gallery, run the following commands from the Askr checkout. Choose fresh output directories. The resulting HTML project can be edited with a text editor and previewed over local HTTP.
+
+```bash
+python3 _scripts/prepare_html_starter.py --quarto-site _site --out /tmp/askr-starter-assets
+python3 _scripts/build_html_starter.py --deps /tmp/askr-starter-assets --out /tmp/askr-standalone-html-minimal
+```
+
+## Check print output
+
+Wait for equations and images to load, then check the PDF for clipped content. If a live chart is still missing in print, provide a static print figure. [Reveal PDF export](https://quarto.org/docs/presentations/revealjs/presenting.html#print-to-pdf).

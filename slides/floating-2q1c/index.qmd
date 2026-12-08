@@ -7,6 +7,7 @@ lang: en
 mathjax4-url: &mathjax4 "https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js"
 format:
   askr-html:
+    sidebar: slides
     html-math-method:
       method: mathjax
       url: *mathjax4
