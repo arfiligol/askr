@@ -1,27 +1,31 @@
 ---
-title: 簡報
-description: 從一份 Quarto 原始檔產生可閱讀的文章與可播放的簡報。
+title: 簡報總覽
+description: 使用 Quarto 或 HTML 編寫 Askr 簡報，也可以帶到另一台電腦播放。
 ---
 
-## 浮動式 2Q1C
+請依網站的建置方式選擇簡報流程。
 
-只知道電路頻率，能推知多少局部電場資訊？本範例從兩個超導量子位元與一個可調耦合器的電路模型出發，介紹如何比較場分布。文章與簡報共用圖、公式與 Plotly 互動示範。
+:::: {.askr-grid}
+::::: {.askr-card}
+::: {.askr-card-body}
+### [Quarto 單一來源](authoring-quarto.qmd) {.askr-card-title .unlisted}
 
-::: {.askr-slides-actions role="group" aria-label="浮動式 2Q1C 簡報操作"}
-[閱讀文章](floating-2q1c/index.qmd){.btn .askr-slides-action}
-[開啟簡報](floating-2q1c/slides.html){.btn .askr-slides-action .askr-slides-action-primary}
-[試用 Plotly 投影片](floating-2q1c/slides.html#/regional-participation){.btn .askr-slides-action}
+以一份 `.qmd` 同時產生 Askr 文章與 Reveal.js 簡報。共用說明、圖片與公式，再為投影片安排專屬版面與資訊密度。
 :::
+:::::
 
-## 比較範本
+::::: {.askr-card}
+::: {.askr-card-body}
+### [獨立 HTML 與 Reveal.js](authoring-html.qmd) {.askr-card-title .unlisted}
 
-每個連結都開啟同一份簡報。播放時可用控制項切換主題與亮暗模式，留在同一張投影片比較效果。
+直接編輯 Askr 的 Reveal.js HTML 範本。靜態網站也能使用相同的主題、版型與講者工具。
+:::
+:::::
+::::
 
-| 主題 | 淺色 | 深色 |
-|---|---|---|
-| Spring Glass | [淺色](floating-2q1c/slides.html?theme=spring-glass&mode=light){aria-label="Spring Glass 淺色"} | [深色](floating-2q1c/slides.html?theme=spring-glass&mode=dark){aria-label="Spring Glass 深色"} |
-| Tech Slate | [淺色](floating-2q1c/slides.html?theme=tech-slate&mode=light){aria-label="Tech Slate 淺色"} | [深色](floating-2q1c/slides.html?theme=tech-slate&mode=dark){aria-label="Tech Slate 深色"} |
-| Nordic Calm | [淺色](floating-2q1c/slides.html?theme=nordic-calm&mode=light){aria-label="Nordic Calm 淺色"} | [深色](floating-2q1c/slides.html?theme=nordic-calm&mode=dark){aria-label="Nordic Calm 深色"} |
-| Coffee Terminal | [淺色](floating-2q1c/slides.html?theme=coffee-terminal&mode=light){aria-label="Coffee Terminal 淺色"} | [深色](floating-2q1c/slides.html?theme=coffee-terminal&mode=dark){aria-label="Coffee Terminal 深色"} |
+要把簡報帶到另一台電腦播放，可參考[可攜 HTML 操作說明](controls.qmd#portable-html)。
 
-在[操作說明](controls.qmd)查閱快捷鍵與雙螢幕設定，在[編寫指南](authoring.qmd)查看兩種輸出與投影片版面的用法。
+## 範例與操作說明
+
+- [範例](examples.qmd)包含 2Q1C 科學文章與簡報，以及簡報配色比較。
+- [操作說明](controls.qmd)介紹播放導覽與講者工具。

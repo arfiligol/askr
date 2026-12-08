@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="{{LANG}}" data-askr-palette="spring-glass" data-askr-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{TITLE}}</title>
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/reset.css">
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/reveal.css">
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/askr-slides-offline.css">
+  <link rel="stylesheet" href="../assets/deck.css">
+  <link rel="alternate" hreflang="{{ALT_LANG}}" href="../{{ALT_DIR}}/index.html">
+  {{THEME_INIT}}
+  <script>
+    window.MathJax = {
+      output: { fontURL: "../mathjax-fonts/chtml/woff2", dynamicPrefix: "../mathjax-fonts/chtml/dynamic" },
+      tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["\\[", "\\]"]] }
+    };
+  </script>
+  <script defer src="../mathjax/tex-chtml.js"></script>
+</head>
+<body>
+  <div class="reveal">
+    <div class="slides">
+{{SLIDES}}
+    </div>
+    <div class="footer">{{FOOTER}}</div>
+  </div>
+  <script defer src="../assets/plotly-basic-3.1.0.min.js"></script>
+  <script src="../site_libs/revealjs/dist/reveal.js"></script>
+  <script src="../site_libs/revealjs/plugin/notes/notes.js"></script>
+  <script>
+    const portable = window.askrSlidesBootstrap?.kind === "standalone";
+    Reveal.initialize({
+      hash: !portable,
+      respondToHashChanges: !portable,
+      scrollActivationWidth: 0,
+      controls: false,
+      progress: false,
+      menu: false,
+      width: 1280,
+      height: 720,
+      margin: 0,
+      center: false,
+      transition: "none",
+      slideNumber: "c",
+      showSlideNumber: "all",
+      plugins: [RevealNotes]
+    });
+  </script>
+  <script src="../assets/plotly-slide.js"></script>
+{{ASKR_FRAGMENTS}}
+</body>
+</html>

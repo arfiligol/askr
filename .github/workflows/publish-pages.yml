@@ -11,6 +11,7 @@ permissions:
 
 jobs:
   publish:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -26,8 +27,15 @@ jobs:
         with:
           version: "1.11.9"
 
+      - name: Render the Gallery
+        run: quarto render
+
+      - name: Build and verify standalone slide downloads
+        run: python3 _scripts/build_2q1c_portable.py
+
       - uses: quarto-dev/quarto-actions/publish@v2
         with:
           target: gh-pages
+          render: false
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -1,0 +1,27 @@
+---
+title: 簡報範例
+description: 瀏覽科學教材並比較 Reveal.js 配色。
+---
+
+## 浮動式 2Q1C {#floating-2q1c}
+
+只知道電路頻率，能推知多少局部電場資訊？本範例從兩個超導量子位元與一個可調耦合器的電路模型出發，介紹如何比較場分布。文章與簡報共用圖、公式與 Plotly 互動示範。
+
+::: {.askr-slides-actions role="group" aria-label="浮動式 2Q1C 簡報操作"}
+[閱讀文章](floating-2q1c/index.qmd){.btn .askr-slides-action}
+[開啟簡報](floating-2q1c/slides.html){.btn .askr-slides-action .askr-slides-action-primary}
+[試用 Plotly 投影片](floating-2q1c/slides.html#/regional-participation){.btn .askr-slides-action}
+:::
+
+## 比較範本
+
+每個連結都開啟同一份簡報。播放時可用控制項切換主題與亮暗模式，留在同一張投影片比較效果。
+
+| 主題 | 淺色 | 深色 |
+|---|---|---|
+| Spring Glass | [淺色](floating-2q1c/slides.html?theme=spring-glass&mode=light){aria-label="Spring Glass 淺色"} | [深色](floating-2q1c/slides.html?theme=spring-glass&mode=dark){aria-label="Spring Glass 深色"} |
+| Tech Slate | [淺色](floating-2q1c/slides.html?theme=tech-slate&mode=light){aria-label="Tech Slate 淺色"} | [深色](floating-2q1c/slides.html?theme=tech-slate&mode=dark){aria-label="Tech Slate 深色"} |
+| Nordic Calm | [淺色](floating-2q1c/slides.html?theme=nordic-calm&mode=light){aria-label="Nordic Calm 淺色"} | [深色](floating-2q1c/slides.html?theme=nordic-calm&mode=dark){aria-label="Nordic Calm 深色"} |
+| Coffee Terminal | [淺色](floating-2q1c/slides.html?theme=coffee-terminal&mode=light){aria-label="Coffee Terminal 淺色"} | [深色](floating-2q1c/slides.html?theme=coffee-terminal&mode=dark){aria-label="Coffee Terminal 深色"} |
+
+請參閱[操作說明](controls.qmd)了解快捷鍵與雙螢幕播放；[編寫教學](authoring.qmd)介紹兩種輸出與投影片版面。
