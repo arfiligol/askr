@@ -21,7 +21,9 @@ from dataclasses import dataclass
 from html.parser import HTMLParser
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
+from askr_build import ROOT
+
+
 HTML_WITH_SCRIPTS = ("_extensions/askr/*.html", "_scripts/html_starter/*.html")
 # Values of <script type> that hold JavaScript; any other type (JSON, an
 # import map, a template) is data and is skipped.

@@ -16,7 +16,6 @@ only for its top released heading.
 """
 
 import ast
-import hashlib
 import json
 import re
 import subprocess
@@ -24,7 +23,9 @@ import sys
 from dataclasses import dataclass
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
+from askr_build import ROOT, file_sha256
+
+
 EXTENSION_METADATA = "_extensions/askr/_extension.yml"
 EXTENSION_DIRECTORY = "_extensions/askr"
 VERSION_MANIFEST = "askr-versions.json"
@@ -147,7 +148,7 @@ def check_asset_manifest() -> list[str]:
                 f"{ASSET_MANIFEST}:{row.line}: {row.asset} does not exist in {EXTENSION_DIRECTORY}/"
             )
             continue
-        actual = hashlib.sha256(asset.read_bytes()).hexdigest()
+        actual = file_sha256(asset)
         if actual != row.sha256:
             problems.append(
                 f"{ASSET_MANIFEST}:{row.line}: {row.asset} has SHA-256 {actual}, the manifest records {row.sha256}"
@@ -225,7 +226,7 @@ def documentation_files() -> list[str]:
 
 
 def quarto_pins_in_scripts() -> list[Statement]:
-    """Find module-level constants such as `QUARTO_VERSION` in the build scripts.
+    """Find module-level constants such as `askr_build.QUARTO_VERSION` in the scripts.
 
     A pin may be a string ("1.11.9") or a version tuple ((1, 11, 9)).
     """

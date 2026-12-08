@@ -21,6 +21,7 @@ from askr_build import (
 )
 from package_slides import parse_tags, section_ids
 
+
 SOURCE = ROOT / "_scripts/html_starter"
 FRAGMENTS = (
     "slides-controls.html",

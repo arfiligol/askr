@@ -30,6 +30,7 @@ from askr_build import (
     npm_integrity,
 )
 
+
 NEWCM_LICENSE_PREAMBLE = (
     f"MathJax NewCM fonts {NEWCM_VERSION}\n"
     f"Package: {NPM_PACKAGES['newcm'].spec}\n"
