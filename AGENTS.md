@@ -117,7 +117,7 @@ python3 _scripts/build_2q1c_portable.py
 ## Branches and delivery
 
 - `develop` is the integration branch and the default branch. Each Issue gets one branch and one PR into `develop`.
-- A release is a version-bump PR into `develop`, then a `develop` to `main` promotion PR, then the tag `vX.Y.Z`, the GitHub Release, and the Pages deploy from `main` (`publish-pages.yml`). The promotion PR carries only changes already merged and is exempt from the Issue-link rule (P-1).
+- A release is a version-bump PR into `develop`, then a `develop` to `main` promotion PR, then the tag `vX.Y.Z`, the GitHub Release, and the Pages deploy from `main` (`publish-pages.yml`). The promotion PR carries only changes already merged and is exempt from the Issue-link rule (P-1). Merge it with a merge commit, never squash: a squashed promotion leaves `main` with a commit `develop` does not contain, and the next promotion conflicts on every file both releases touched.
 - Promotion to `main`, tags and releases are the Human's decisions unless the Human explicitly authorizes otherwise.
 - Work follows Agent-Workflow-Harness `github-flow`: Issues in Traditional Chinese; PRs, commits and reviews in English.
 
