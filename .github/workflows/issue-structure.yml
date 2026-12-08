@@ -1,0 +1,129 @@
+# Check `issue-structure`: the Issues this PR closes follow the Issue and PR
+# structure (workflow/github-flow/references/issue-structure.md):
+#
+#   P-1  each one carries `ready`
+#   K-4  each one is a Topic (title `[Topic] ...`), or a sub-issue whose
+#        parent is an open Topic in this repository
+#
+# The Issues a PR closes are its closing references in the body (close[sd],
+# fix(es|ed), resolve[sd], optionally with a colon, before #N, owner/repo#N or
+# an Issue URL; HTML comments are skipped, and an unclosed one runs to the end
+# of the body), plus every Issue GitHub itself links to close on merge. The
+# body is read for every base branch: GitHub links keywords only on the
+# default branch, and P-7 lets a repository close Issues another way when its
+# integration branch is not the default. Keywords in commit messages, which
+# GitHub also honors there, are not read.
+#
+# Passes without checking:
+#   - a draft PR (P-1); marking it Ready runs the check
+#   - a PR with no closing reference: a small change with no Issue (github-flow
+#     Issues and PRs), or a PR whose Issue a later PR closes (P-5, P-7)
+#   - a PR from a branch of this repository whose head:base pair is in EXEMPT:
+#     the exceptions the repository's AGENTS.md lists (P-1), such as a release
+#     PR that only carries merged changes onward
+#
+# Labels and parents are read when the job runs. Adding `ready` to an Issue
+# does not start a run: push, edit the PR, or re-run the job.
+#
+# It runs on `pull_request`, never `pull_request_target`, with a read-only
+# token: no checkout, no secret, no third-party action. A PR that edits this
+# file runs its own copy; the Code Owner review of .github/ covers that.
+name: Issue structure
+
+on:
+  pull_request:
+    types: [opened, edited, reopened, synchronize, ready_for_review, converted_to_draft]
+
+permissions: {}
+
+concurrency:
+  group: issue-structure-${{ github.event.pull_request.number }}
+  cancel-in-progress: true  # every run reads the current PR and Issues
+
+jobs:
+  issue-structure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      issues: read
+      pull-requests: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      R: ${{ github.repository }}
+      NUM: ${{ github.event.pull_request.number }}
+      # Space-separated head:base pairs that AGENTS.md exempts, for example 'develop:main'.
+      EXEMPT: 'develop:main'
+    steps:
+      - name: Check the Issues this PR closes
+        run: |
+          set -euo pipefail
+          say() { printf '%s\n' "$*"; printf '%s\n\n' "$*" >> "${GITHUB_STEP_SUMMARY:-/dev/null}"; }
+          lower() { tr '[:upper:]' '[:lower:]' <<<"$1"; }
+          err=$(mktemp)
+          issue() { # number -> the Issue's JSON; nothing when it does not exist; exit on any other error
+            if gh api "repos/$R/issues/$1" 2>"$err"; then return 0; fi
+            grep -qE 'HTTP (404|410)' "$err" || { cat "$err" >&2; exit 1; }
+          }
+          is_topic() { [[ $(jq -r .title <<<"$1") == '[Topic]'* ]]; }
+
+          pr=$(gh api "repos/$R/pulls/$NUM")
+          if [[ $(jq -r .draft <<<"$pr") == true ]]; then
+            say 'Draft PR: not checked (P-1). Marking it Ready runs the check.'; exit 0
+          fi
+          pair="$(jq -r .head.ref <<<"$pr"):$(jq -r .base.ref <<<"$pr")"
+          if [[ $(lower "$(jq -r '.head.repo.full_name // ""' <<<"$pr")") == $(lower "$R") && " $EXEMPT " == *" $pair "* ]]; then
+            say "$pair is an exception this repository lists (EXEMPT): not checked."; exit 0
+          fi
+
+          # Closing references as owner/repo#N: the body's, then GitHub's own links, every page.
+          # An HTML comment with no closing --> hides the rest of the body, as Markdown renders it.
+          body_refs=$(jq -r --arg repo "$R" '(.body // "") | gsub("<!--[\\s\\S]*?(?:-->|\\z)"; "")
+            | match("\\b(?:close[sd]?|fix(?:e[sd])?|resolve[sd]?):?\\s+(?:https://github\\.com/([\\w.-]+/[\\w.-]+)/issues/|([\\w.-]+/[\\w.-]+)#|#)(\\d+)\\b"; "gi")
+            | "\(.captures[0].string // .captures[1].string // $repo)#\(.captures[2].string)"' <<<"$pr")
+          linked=$(gh api graphql --paginate -F owner="${R%/*}" -F name="${R#*/}" -F num="$NUM" -f query='
+            query($owner:String!,$name:String!,$num:Int!,$endCursor:String){repository(owner:$owner,name:$name){pullRequest(number:$num){
+              closingIssuesReferences(first:100,after:$endCursor){pageInfo{hasNextPage endCursor}
+                nodes{number repository{nameWithOwner}}}}}}' \
+            | jq -r '.data.repository.pullRequest.closingIssuesReferences.nodes[] | "\(.repository.nameWithOwner)#\(.number)"')
+          refs=$(printf '%s\n%s\n' "$body_refs" "$linked" | awk 'NF && !seen[tolower($0)]++')
+          if [[ -z $refs ]]; then
+            say 'No closing reference: nothing to check. A small change needs no Issue (github-flow Issues and PRs); a PR whose Issue a later PR closes keeps only its Issue line (P-5, P-7).'
+            exit 0
+          fi
+
+          problems=(); shown=()
+          while read -r ref; do
+            n=${ref##*#}
+            if [[ $(lower "${ref%#*}") != $(lower "$R") ]]; then
+              shown+=("$ref")
+              problems+=("$ref is in another repository: that repository closes it (K-7), and this check cannot read its labels."); continue
+            fi
+            shown+=("#$n")
+            it=$(issue "$n")
+            if [[ -z $it ]]; then problems+=("#$n does not exist."); continue; fi
+            if jq -e .pull_request <<<"$it" >/dev/null; then problems+=("#$n is a pull request, not an Issue."); continue; fi
+            jq -e 'any(.labels[]; .name == "ready")' <<<"$it" >/dev/null \
+              || problems+=("#$n has no \`ready\` (P-1): add it when the Human has said yes to this Issue (K-8), then re-run this check.")
+            is_topic "$it" && continue
+            parent=$(jq -r '.parent_issue_url // ""' <<<"$it")
+            parent_repo=${parent%/issues/*}; parent_repo=${parent_repo##*/repos/}
+            if [[ -z $parent ]]; then
+              problems+=("#$n is neither a Topic nor a sub-issue of one (K-4): hang it under its Topic.")
+            elif [[ $(lower "$parent_repo") != $(lower "$R") ]]; then
+              problems+=("#$n hangs under an Issue in another repository (K-4, K-7).")
+            else
+              top=$(issue "${parent##*/}")
+              if [[ -z $top ]] || ! is_topic "$top"; then
+                problems+=("#$n hangs under #${parent##*/}, which is not a Topic (K-4).")
+              elif [[ $(jq -r .state <<<"$top") != open ]]; then
+                problems+=("#$n hangs under Topic #${parent##*/}, which is closed (K-4): reopen it or move this Issue, as the Human decides.")
+              fi
+            fi
+          done <<<"$refs"
+
+          if (( ${#problems[@]} )); then
+            say "Issue structure: ${#problems[@]} problem(s) in the Issues this PR closes (${shown[*]})"
+            for p in "${problems[@]}"; do say "- $p"; echo "::error::$p"; done
+            exit 1
+          fi
+          say "Every Issue this PR closes (${shown[*]}) carries \`ready\` and is a Topic or a sub-issue of an open Topic."

@@ -121,9 +121,7 @@ def zh_tw_target_root(item: dict) -> str:
     return posixpath.join(root, "zh-TW") + "/"
 
 
-def generate_zh_tw_manifest(
-    path: Path, source: dict, site_root: str = "zh-TW"
-) -> None:
+def generate_zh_tw_manifest(path: Path, source: dict, site_root: str = "zh-TW") -> None:
     manifest = zh_tw_manifest(source)
     for item in manifest["versions"]:
         item["root"] = relative_site_root(site_root, zh_tw_target_root(item))
@@ -144,9 +142,7 @@ def generate_archive_zh_tw_manifests(
         version = stable_version(archive.removeprefix("v"))
         if version is None or version < ZH_TW_MIN_VERSION:
             continue
-        generate_zh_tw_manifest(
-            site / "askr-versions.json", source, f"{archive}/zh-TW"
-        )
+        generate_zh_tw_manifest(site / "askr-versions.json", source, f"{archive}/zh-TW")
 
 
 def main() -> None:
@@ -164,7 +160,9 @@ def main() -> None:
     generate_zh_tw_manifest(child / "askr-versions.json", manifest)
     copy_required(ROOT / "_extensions" / "askr", child / "_extensions" / "askr")
     copy_required(ROOT / "components" / "images", child / "components" / "images")
-    copy_required(ROOT / "components" / "references.bib", child / "components" / "references.bib")
+    copy_required(
+        ROOT / "components" / "references.bib", child / "components" / "references.bib"
+    )
     slide_assets = Path("slides/floating-2q1c/assets")
     copy_required(ROOT / slide_assets, child / slide_assets)
     subprocess.run(["quarto", "render", str(child)], cwd=ROOT, check=True)

@@ -43,9 +43,21 @@ def main() -> None:
         "hovertemplate": "x = %{x:.3f}<br>sin(x) = %{y:.3f}<extra></extra>",
     }
     layout = {
-        "title": {"text": "Illustrative mathematical curve: y = sin(x)", "font": {"size": 18}},
-        "xaxis": {"title": {"text": "x (radians)"}, "gridcolor": "#e5e5e5", "zerolinecolor": "#b8b8b8"},
-        "yaxis": {"title": {"text": "sin(x)"}, "range": [-1.2, 1.2], "gridcolor": "#e5e5e5", "zerolinecolor": "#b8b8b8"},
+        "title": {
+            "text": "Illustrative mathematical curve: y = sin(x)",
+            "font": {"size": 18},
+        },
+        "xaxis": {
+            "title": {"text": "x (radians)"},
+            "gridcolor": "#e5e5e5",
+            "zerolinecolor": "#b8b8b8",
+        },
+        "yaxis": {
+            "title": {"text": "sin(x)"},
+            "range": [-1.2, 1.2],
+            "gridcolor": "#e5e5e5",
+            "zerolinecolor": "#b8b8b8",
+        },
         "font": {"family": "system-ui, sans-serif", "color": "#2b2b2b"},
         "paper_bgcolor": "#faf8f8",
         "plot_bgcolor": "#faf8f8",
@@ -53,8 +65,14 @@ def main() -> None:
         "dragmode": "zoom",
         "showlegend": False,
     }
-    config = {"responsive": True, "displaylogo": False, "displayModeBar": True, "scrollZoom": True}
-    html = """<!doctype html>
+    config = {
+        "responsive": True,
+        "displaylogo": False,
+        "displayModeBar": True,
+        "scrollZoom": True,
+    }
+    html = (
+        """<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -67,16 +85,30 @@ html, body { width: 100%; height: 100%; margin: 0; background: #faf8f8; }
 </head>
 <body>
 <div id="chart" role="img" aria-label="Interactive illustrative sine curve. Use Plotly controls to inspect values, zoom, pan and reset."></div>
-<!-- Plotly.js basic """ + PLOTLY_VERSION + """; MIT license in plotly-example.LICENSE.txt. -->
-<script>""" + script.decode("utf-8").replace("</script", "<\\/script") + "</script>\n<script>\n"
-    html += "Plotly.newPlot('chart', " + json.dumps([trace], separators=(",", ":")) + ", "
-    html += json.dumps(layout, separators=(",", ":")) + ", " + json.dumps(config, separators=(",", ":")) + ");\n"
+<!-- Plotly.js basic """
+        + PLOTLY_VERSION
+        + """; MIT license in plotly-example.LICENSE.txt. -->
+<script>"""
+        + script.decode("utf-8").replace("</script", "<\\/script")
+        + "</script>\n<script>\n"
+    )
+    html += (
+        "Plotly.newPlot('chart', " + json.dumps([trace], separators=(",", ":")) + ", "
+    )
+    html += (
+        json.dumps(layout, separators=(",", ":"))
+        + ", "
+        + json.dumps(config, separators=(",", ":"))
+        + ");\n"
+    )
     html += "</script>\n</body>\n</html>\n"
     directory = ROOT / "components" / "images"
     directory.mkdir(parents=True, exist_ok=True)
     (directory / "plotly-example.html").write_text(html, encoding="utf-8")
     (directory / "plotly-example.LICENSE.txt").write_bytes(license_text)
-    print(f"Wrote self-contained Plotly {PLOTLY_VERSION} sine fixture and upstream MIT license")
+    print(
+        f"Wrote self-contained Plotly {PLOTLY_VERSION} sine fixture and upstream MIT license"
+    )
 
 
 if __name__ == "__main__":

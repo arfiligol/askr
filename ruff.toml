@@ -1,0 +1,42 @@
+# Ruff settings for the Python scripts in _scripts/. The Verify workflow runs
+# `ruff check _scripts` and `ruff format --check _scripts` with this file.
+# The rule selection follows the python-quality-gates Skill of
+# Agent-Workflow-Harness.
+required-version = "==0.17.6"
+target-version = "py312"
+
+[lint]
+select = [
+    "E",
+    "F",
+    "W",
+    "I",
+    "B",
+    "C901",
+    "SLF",
+    "BLE",
+    "PLC0415",
+    "PLR0912",
+    "PLR0913",
+    "PLR0915",
+    "D100",
+    "D101",
+    "D102",
+    "D103",
+]
+ignore = ["E501"]
+
+[lint.mccabe]
+max-complexity = 15
+
+[lint.per-file-ignores]
+# These are standalone scripts, not a package: the function-size and
+# docstring limits stay review guidance here, as the Skill sets for scripts.
+"_scripts/**" = ["PLC0415", "PLR0912", "PLR0913", "PLR0915", "D100", "D101", "D102", "D103"]
+# Findings in scripts that predate this check (#97). Remove an entry when its
+# file is fixed; new scripts get no entry.
+"_scripts/package_html_slides.py" = ["C901"]  # normalize() has complexity 27
+
+[lint.isort]
+# The scripts already leave two blank lines after their imports.
+lines-after-imports = 2

@@ -1,0 +1,62 @@
+# Fast source checks for every PR: Python lint, Lua and JavaScript syntax,
+# and agreement of the versions and asset hashes repeated across files.
+# Rendering the Gallery stays in check-gallery.yml.
+name: Verify
+
+on:
+  pull_request:
+    branches:
+      - develop
+      - main
+  push:
+    branches:
+      - develop
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verify-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true  # a newer commit replaces these checks
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # ruff.toml requires this exact Ruff; Pandoc's Lua is 5.4.
+      - name: Install Ruff and Lua
+        id: tools
+        run: |
+          python -m pip install --disable-pip-version-check ruff==0.17.6
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends lua5.4
+
+      # Each check runs even when an earlier one fails, so one run lists every problem.
+      - name: Python lint
+        if: ${{ !cancelled() && steps.tools.outcome == 'success' }}
+        run: ruff check --output-format=github _scripts
+
+      - name: Python format
+        if: ${{ !cancelled() && steps.tools.outcome == 'success' }}
+        run: ruff format --check _scripts
+
+      - name: Lua syntax
+        if: ${{ !cancelled() && steps.tools.outcome == 'success' }}
+        run: git ls-files -z '*.lua' ':(exclude)archives/' | xargs -0 -n1 luac5.4 -p
+
+      - name: JavaScript syntax
+        if: ${{ !cancelled() && steps.tools.outcome == 'success' }}
+        run: python3 _scripts/check_js_syntax.py
+
+      - name: Versions and asset hashes agree
+        if: ${{ !cancelled() && steps.tools.outcome == 'success' }}
+        run: python3 _scripts/check_consistency.py

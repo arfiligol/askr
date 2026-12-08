@@ -7,12 +7,14 @@ script used to define for itself. It runs no build step of its own.
 The scripts run as `python3 _scripts/<name>.py`, so Python puts `_scripts/` on
 the import path and they import this module by name.
 """
+
 from __future__ import annotations
 
 import base64
 import hashlib
 import mimetypes
 import shutil
+import subprocess
 from dataclasses import dataclass
 from pathlib import Path
 from typing import NamedTuple
@@ -90,16 +92,56 @@ class PinnedAsset(NamedTuple):
 # Keyed by the path inside the staged assets folder. The order is the order of
 # the asset integrity list inside the exported HTML.
 PINNED_ASSETS = {
-    "mathjax/boldsymbol.js": PinnedAsset("mathjax", "input/tex/extensions/boldsymbol.js", "f7f3415069429d1d70a371961213bd20b78d928b097cdaa2df84848fa6467110"),
-    "mathjax/speech-worker.js": PinnedAsset("mathjax", "sre/speech-worker.js", "2c5b0691ac3f7cb7bae7ff22f8c0e86f4ea8e166f6fa98b89e4f1c271e4f61aa"),
-    "mathjax/mathmaps/base.json": PinnedAsset("mathjax", "sre/mathmaps/base.json", "11957a3cb228674cbdb0b6faf95dc462525ab6e98836e94ef56ee6ed23a8632d"),
-    "mathjax/mathmaps/en.json": PinnedAsset("mathjax", "sre/mathmaps/en.json", "f8007b522fa58710ffd495402adeefeba40b5aa76d8fcbf88b1561ec7cf02176"),
-    "mathjax/mathmaps/nemeth.json": PinnedAsset("mathjax", "sre/mathmaps/nemeth.json", "16f30ad5bc7db02bbcce4623b108626f1a73d65660799891f23efd76dcaa333e"),
-    "newcm/mjx-ncm-zero.woff2": PinnedAsset("newcm", "chtml/woff2/mjx-ncm-zero.woff2", "bffb401878772d813b9da4cdfdead61436d87175a32baada00bfa7455d1b9961"),
-    "newcm/mjx-ncm-n.woff2": PinnedAsset("newcm", "chtml/woff2/mjx-ncm-n.woff2", "d0024b2948cdfc34b1693283459791d50e0769ff81a47f082db5bc6737e267ad"),
-    "newcm/mjx-ncm-brk.woff2": PinnedAsset("newcm", "chtml/woff2/mjx-ncm-brk.woff2", "fe3268dc6d731e2d25a4ecb09fa877e35e8624fe154bea14354a26b3866511e1"),
-    "newcm/mjx-ncm-lo.woff2": PinnedAsset("newcm", "chtml/woff2/mjx-ncm-lo.woff2", "06c120b75bd77b0fbd3ed526c04311a8886f14de7d076e1cfe8ef4d1fe494118"),
-    "newcm/mjx-ncm-s5.woff2": PinnedAsset("newcm", "chtml/woff2/mjx-ncm-s5.woff2", "00a3fb74bec52ae36f6a3227b27955dd70dd5c21c16b9584374f40650839d657"),
+    "mathjax/boldsymbol.js": PinnedAsset(
+        "mathjax",
+        "input/tex/extensions/boldsymbol.js",
+        "f7f3415069429d1d70a371961213bd20b78d928b097cdaa2df84848fa6467110",
+    ),
+    "mathjax/speech-worker.js": PinnedAsset(
+        "mathjax",
+        "sre/speech-worker.js",
+        "2c5b0691ac3f7cb7bae7ff22f8c0e86f4ea8e166f6fa98b89e4f1c271e4f61aa",
+    ),
+    "mathjax/mathmaps/base.json": PinnedAsset(
+        "mathjax",
+        "sre/mathmaps/base.json",
+        "11957a3cb228674cbdb0b6faf95dc462525ab6e98836e94ef56ee6ed23a8632d",
+    ),
+    "mathjax/mathmaps/en.json": PinnedAsset(
+        "mathjax",
+        "sre/mathmaps/en.json",
+        "f8007b522fa58710ffd495402adeefeba40b5aa76d8fcbf88b1561ec7cf02176",
+    ),
+    "mathjax/mathmaps/nemeth.json": PinnedAsset(
+        "mathjax",
+        "sre/mathmaps/nemeth.json",
+        "16f30ad5bc7db02bbcce4623b108626f1a73d65660799891f23efd76dcaa333e",
+    ),
+    "newcm/mjx-ncm-zero.woff2": PinnedAsset(
+        "newcm",
+        "chtml/woff2/mjx-ncm-zero.woff2",
+        "bffb401878772d813b9da4cdfdead61436d87175a32baada00bfa7455d1b9961",
+    ),
+    "newcm/mjx-ncm-n.woff2": PinnedAsset(
+        "newcm",
+        "chtml/woff2/mjx-ncm-n.woff2",
+        "d0024b2948cdfc34b1693283459791d50e0769ff81a47f082db5bc6737e267ad",
+    ),
+    "newcm/mjx-ncm-brk.woff2": PinnedAsset(
+        "newcm",
+        "chtml/woff2/mjx-ncm-brk.woff2",
+        "fe3268dc6d731e2d25a4ecb09fa877e35e8624fe154bea14354a26b3866511e1",
+    ),
+    "newcm/mjx-ncm-lo.woff2": PinnedAsset(
+        "newcm",
+        "chtml/woff2/mjx-ncm-lo.woff2",
+        "06c120b75bd77b0fbd3ed526c04311a8886f14de7d076e1cfe8ef4d1fe494118",
+    ),
+    "newcm/mjx-ncm-s5.woff2": PinnedAsset(
+        "newcm",
+        "chtml/woff2/mjx-ncm-s5.woff2",
+        "00a3fb74bec52ae36f6a3227b27955dd70dd5c21c16b9584374f40650839d657",
+    ),
 }
 
 
@@ -162,3 +204,18 @@ def data_uri(path: Path, media_type: str | None = None) -> str:
         media_type = mimetypes.guess_type(path.name)[0] or "application/octet-stream"
     encoded = base64.b64encode(path.read_bytes()).decode("ascii")
     return f"data:{media_type};base64,{encoded}"
+
+
+def tracked_files(*patterns: str) -> list[str]:
+    """List the checkout's tracked files that match git pathspecs, sorted.
+
+    Paths are relative to `ROOT`. Build output and other untracked files never
+    count, and `*` in a pathspec also matches `/`.
+    """
+    listing = subprocess.run(
+        ["git", "-C", str(ROOT), "ls-files", "-z", "--", *patterns],
+        check=True,
+        capture_output=True,
+        text=True,
+    ).stdout
+    return sorted(path for path in listing.split("\0") if path)

@@ -47,6 +47,7 @@ files below; files not named in `_extension.yml` are loaded by a Lua filter
 
 | Script | What it does | Who runs it |
 | --- | --- | --- |
+| `askr_build.py` | Shared module: the checkout path (`ROOT`), every pinned third-party version (MathJax, NewCM, Reveal.js, Plotly, Quarto), the npm packages and assets pinned by hash, where each bundled license notice comes from (`LICENSE_NOTICE_SOURCES`), and the file helpers (hashing, copying, data URIs, listing tracked files) | imported by the other scripts; runs nothing itself |
 | `build_zh_tw.py` | Copies archives into `_site`, generates version manifests, copies the extension and shared assets into `zh-TW/`, then renders `zh-TW/` | `_quarto.yml` `post-render`, on full renders only |
 | `build_2q1c_portable.py` | After `quarto render`: builds the bilingual offline 2Q1C slide file and the HTML starter zip, and adds the download links to the hosted slide pages | CI (`check-gallery.yml`, `publish-pages.yml`), manual |
 | `package_slides.py` | Packs the two Quarto Reveal outputs into one offline bilingual HTML file | `build_2q1c_portable.py`, `package_html_slides.py`, manual |
@@ -55,9 +56,11 @@ files below; files not named in `_extension.yml` are loaded by a Lua filter
 | `prepare_html_starter.py` | Prepares the pinned local browser tree (MathJax, fonts) for the HTML starter | `build_2q1c_portable.py`, manual |
 | `build_html_starter.py` | Builds two no-Quarto Reveal pages from `html_starter/` and the prepared assets | `build_2q1c_portable.py`, manual |
 | `build_chart_demo.py` | Rebuilds the public Plotly sine-curve demo from a hash-pinned npm tarball | manual (see `THIRD_PARTY.md`) |
+| `check_consistency.py` | Checks that the Askr version, Quarto build version and supported Quarto range agree across metadata, manifest, changelog, workflows, scripts and docs, and that `ASSET_MANIFEST.md` hashes match | CI (`verify.yml`), manual |
+| `check_js_syntax.py` | Runs `node --check` on Askr's `.js` files and the inline `<script>` bodies of `_extensions/askr/*.html` and `html_starter/` | CI (`verify.yml`), manual |
 | `add_slides_export.lua` | Pandoc filter that adds the portable-export link to the hosted slide page | `build_2q1c_portable.py` |
 | `html_starter/` | Source of the editable HTML starter: `page.html`, `deck.css`, `slides/`, `README-standalone-authoring.md` | `build_html_starter.py` |
-| `slides-licenses/` | License texts bundled into exported slides | `package_slides.py`, `prepare_slides_assets.py` |
+| `slides-licenses/` | The Plotly and Quarto license notices bundled into exported slides; the other notices come from `_extensions/askr/licenses/` through `askr_build.LICENSE_NOTICE_SOURCES` | `package_slides.py`, `prepare_slides_assets.py` |
 
 ### The Gallery site
 
@@ -79,7 +82,7 @@ files below; files not named in `_extension.yml` are loaded by a Lua filter
 | `THIRD_PARTY.md`, `ASSET_MANIFEST.md` | Provenance and SHA-256 of bundled third-party material, rendered as Gallery pages |
 | `PLAN.md`, `VALIDATION.md` | Historical release records up to v0.14.0 (later release evidence lives in PRs); published as Gallery pages, not current rules |
 | `README.md` | Installation and maintenance guide for users |
-| `.github/workflows/` | `check-gallery.yml` (PRs into `develop` and `main`), `publish-pages.yml` (push to `main`); `pull_request_template.md` is the PR body template |
+| `.github/workflows/` | `check-gallery.yml` (PRs into `develop` and `main`), `verify.yml` (lint, syntax and consistency checks; PRs into `develop` and `main`, push to `develop`), `issue-structure.yml` (the Issues a PR closes carry `ready` and hang under a Topic; every PR, except `develop` to `main`), `publish-pages.yml` (push to `main`); `pull_request_template.md` is the PR body template |
 
 `AGENTS.md` is excluded from the render list in `_quarto.yml` so it does not become a Gallery page.
 
@@ -89,11 +92,23 @@ files below; files not named in `_extension.yml` are loaded by a Lua filter
 
 ## Local verification
 
-CI renders the Gallery, then builds the offline slide downloads. Run the same two commands:
+CI runs two workflows on each PR into `develop` or `main`. `verify.yml` runs the fast source checks; run them first. They need Python 3.12, Node.js, a Lua 5.4 or later `luac` (CI uses 5.4, as Pandoc does) and Ruff 0.17.6, the version `ruff.toml` requires:
+
+```bash
+uvx ruff@0.17.6 check _scripts
+uvx ruff@0.17.6 format --check _scripts
+git ls-files -z '*.lua' ':(exclude)archives/' | xargs -0 -n1 luac -p
+python3 _scripts/check_js_syntax.py
+python3 _scripts/check_consistency.py
+```
+
+Each check prints a problem as `path:line: message`. A release or a Quarto upgrade changes every copy of a version together, and `check_consistency.py` names each copy still stating the old one. When it flags a sentence that names a past release on purpose, adjust the patterns at the top of the script instead of the sentence. `ruff.toml` lists the findings in older scripts that are not fixed yet; remove an entry when its file is fixed.
+
+`check-gallery.yml` renders the Gallery, then builds the offline slide downloads. Run the same commands:
 
 ```bash
 python -m pip install jupyter ipykernel pyyaml   # Python 3.12
-quarto render                                     # Quarto 1.11.9, as pinned in the workflows
+quarto render                                     # Quarto 1.11.9, as pinned in askr_build.py and the workflows
 python3 _scripts/build_2q1c_portable.py
 ```
 
