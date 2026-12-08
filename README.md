@@ -109,5 +109,6 @@ quarto preview .
 ```
 
 The root Quarto project builds English and runs the Traditional Chinese
-post-render step. Historical source snapshots live under `archives/v*/`; the
-published site continues to serve their pages at `/v*/`.
+post-render step. The Askr Gallery keeps the highest patch release in each
+major/minor series. The current release is at the site root, and the retained
+historical snapshots in `archives/v*/` are published at `/v*/`.

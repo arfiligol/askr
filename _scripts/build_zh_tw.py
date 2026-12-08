@@ -11,32 +11,38 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 PUBLIC_SITE_PREFIX = "/askr/"
 ZH_TW_MIN_VERSION = (0, 14, 0)
-ARCHIVED_SITES = (
-    "v0.3.0",
-    "v0.9.0",
-    "v0.10.0",
-    "v0.11.0",
-    "v0.12.0",
-    "v0.12.1",
-    "v0.13.0",
-    "v0.13.1",
-    "v0.13.2",
-    "v0.13.3",
-    "v0.14.0",
-    "v0.15.0",
-    "v0.15.1",
-    "v0.15.2",
-    "v0.15.3",
-    "v0.15.4",
-    "v0.16.0",
-    "v0.16.1",
-    "v0.16.2",
-    "v0.17.0",
-    "v0.17.1",
-    "v0.18.0",
-    "v0.18.1",
-)
-MODERN_ARCHIVES = ARCHIVED_SITES[1:]
+LEGACY_ARCHIVE = "v0.3.0"
+
+
+def archived_sites(manifest: dict) -> tuple[str, ...]:
+    """Derive the Gallery snapshots from its single version manifest."""
+    versions = manifest["versions"]
+    current = [item for item in versions if item.get("latest")]
+    if len(current) != 1 or current[0].get("root") != "/":
+        raise ValueError("The Gallery manifest must have one current site at `/`.")
+
+    seen_series = set()
+    archives = []
+    for item in versions:
+        label = str(item.get("label", ""))
+        version = stable_version(label)
+        if version is None:
+            raise ValueError(f"Unsupported Gallery version label: {label!r}")
+        series = version[:2]
+        if series in seen_series:
+            raise ValueError(
+                f"Gallery manifest contains multiple versions in series {series}."
+            )
+        seen_series.add(series)
+
+        if item.get("latest"):
+            continue
+        label = item["label"]
+        archive = f"v{label}"
+        if item.get("root") != f"/{archive}/":
+            raise ValueError(f"Archive root must be `/{archive}/` for {label}.")
+        archives.append(archive)
+    return tuple(archives)
 
 
 def copy_directory(source: Path, destination: Path) -> None:
@@ -57,8 +63,8 @@ def version_manifest() -> dict:
     return json.loads(source.read_text(encoding="utf-8"))
 
 
-def copy_archives(output: Path) -> None:
-    for archive in ARCHIVED_SITES:
+def copy_archives(output: Path, archives: tuple[str, ...]) -> None:
+    for archive in archives:
         copy_directory(ROOT / "archives" / archive, output / archive)
 
 
@@ -76,10 +82,12 @@ def write_manifest(path: Path, manifest: dict) -> None:
     )
 
 
-def generate_archive_manifests(output: Path) -> None:
-    source = version_manifest()
-
-    for archive in MODERN_ARCHIVES:
+def generate_archive_manifests(
+    output: Path, source: dict, archives: tuple[str, ...]
+) -> None:
+    for archive in archives:
+        if archive == LEGACY_ARCHIVE:
+            continue
         modern = copy.deepcopy(source)
         for item in modern["versions"]:
             root = relative_site_root(archive, item["root"])
@@ -90,6 +98,9 @@ def generate_archive_manifests(output: Path) -> None:
                 item.pop("root", None)
         write_manifest(output / archive / "askr-versions.json", modern)
 
+    if LEGACY_ARCHIVE not in archives:
+        return
+
     # The frozen 0.3 selector matches origin-root paths and resolves fixed hrefs
     # from the origin. Supply its repository prefix without changing its HTML.
     legacy = copy.deepcopy(source)
@@ -98,7 +109,7 @@ def generate_archive_manifests(output: Path) -> None:
         root = PUBLIC_SITE_PREFIX + (suffix + "/" if suffix else "")
         item["root"] = root
         item["href"] = root
-    write_manifest(output / "v0.3.0" / "askr-versions.json", legacy)
+    write_manifest(output / LEGACY_ARCHIVE / "askr-versions.json", legacy)
 
 
 def stable_version(label: str) -> tuple[int, int, int] | None:
@@ -106,9 +117,8 @@ def stable_version(label: str) -> tuple[int, int, int] | None:
     return tuple(map(int, match.groups())) if match else None
 
 
-def zh_tw_manifest() -> dict:
+def zh_tw_manifest(source: dict) -> dict:
     """Build a language-local manifest from the root manifest authority."""
-    source = version_manifest()
     manifest = copy.deepcopy(source)
     manifest["versions"] = [
         copy.deepcopy(item)
@@ -124,22 +134,32 @@ def zh_tw_target_root(item: dict) -> str:
     return posixpath.join(root, "zh-TW") + "/"
 
 
-def generate_zh_tw_manifest(path: Path, site_root: str = "zh-TW") -> None:
-    manifest = zh_tw_manifest()
+def generate_zh_tw_manifest(
+    path: Path, source: dict, site_root: str = "zh-TW"
+) -> None:
+    manifest = zh_tw_manifest(source)
     for item in manifest["versions"]:
         item["root"] = relative_site_root(site_root, zh_tw_target_root(item))
         item.pop("href", None)
     write_manifest(path, manifest)
 
 
-def generate_archive_zh_tw_manifests(output: Path) -> None:
+def generate_archive_zh_tw_manifests(
+    output: Path, source: dict, archives: tuple[str, ...]
+) -> None:
     """Write manifests only into copied modern archives that contain zh-TW."""
-    for site in sorted(output.glob("v*/zh-TW")):
-        archive = site.parent.name
+    for archive in archives:
+        if archive == LEGACY_ARCHIVE:
+            continue
+        site = output / archive / "zh-TW"
+        if not site.is_dir():
+            continue
         version = stable_version(archive.removeprefix("v"))
         if version is None or version < ZH_TW_MIN_VERSION:
             continue
-        generate_zh_tw_manifest(site / "askr-versions.json", f"{archive}/zh-TW")
+        generate_zh_tw_manifest(
+            site / "askr-versions.json", source, f"{archive}/zh-TW"
+        )
 
 
 def main() -> None:
@@ -147,12 +167,14 @@ def main() -> None:
         return
 
     output = ROOT / "_site"
-    copy_archives(output)
-    generate_archive_manifests(output)
-    generate_archive_zh_tw_manifests(output)
+    manifest = version_manifest()
+    archives = archived_sites(manifest)
+    copy_archives(output, archives)
+    generate_archive_manifests(output, manifest, archives)
+    generate_archive_zh_tw_manifests(output, manifest, archives)
 
     child = ROOT / "zh-TW"
-    generate_zh_tw_manifest(child / "askr-versions.json")
+    generate_zh_tw_manifest(child / "askr-versions.json", manifest)
     copy_directory(ROOT / "_extensions" / "askr", child / "_extensions" / "askr")
     copy_directory(ROOT / "components" / "images", child / "components" / "images")
     copy_file(ROOT / "components" / "references.bib", child / "components" / "references.bib")
