@@ -3,15 +3,10 @@
   "longTitle": "Interferometric Purcell Filter",
   "versions": [
     {
-      "label": "0.18.1",
+      "label": "0.18.2",
       "root": "/askr/",
       "latest": true,
       "href": "/askr/"
-    },
-    {
-      "label": "0.18.0",
-      "root": "/askr/v0.18.0/",
-      "href": "/askr/v0.18.0/"
     },
     {
       "label": "0.17.1",
@@ -19,49 +14,14 @@
       "href": "/askr/v0.17.1/"
     },
     {
-      "label": "0.17.0",
-      "root": "/askr/v0.17.0/",
-      "href": "/askr/v0.17.0/"
-    },
-    {
       "label": "0.16.2",
       "root": "/askr/v0.16.2/",
       "href": "/askr/v0.16.2/"
     },
     {
-      "label": "0.16.1",
-      "root": "/askr/v0.16.1/",
-      "href": "/askr/v0.16.1/"
-    },
-    {
-      "label": "0.16.0",
-      "root": "/askr/v0.16.0/",
-      "href": "/askr/v0.16.0/"
-    },
-    {
       "label": "0.15.4",
       "root": "/askr/v0.15.4/",
       "href": "/askr/v0.15.4/"
-    },
-    {
-      "label": "0.15.3",
-      "root": "/askr/v0.15.3/",
-      "href": "/askr/v0.15.3/"
-    },
-    {
-      "label": "0.15.2",
-      "root": "/askr/v0.15.2/",
-      "href": "/askr/v0.15.2/"
-    },
-    {
-      "label": "0.15.1",
-      "root": "/askr/v0.15.1/",
-      "href": "/askr/v0.15.1/"
-    },
-    {
-      "label": "0.15.0",
-      "root": "/askr/v0.15.0/",
-      "href": "/askr/v0.15.0/"
     },
     {
       "label": "0.14.0",
@@ -74,29 +34,9 @@
       "href": "/askr/v0.13.3/"
     },
     {
-      "label": "0.13.2",
-      "root": "/askr/v0.13.2/",
-      "href": "/askr/v0.13.2/"
-    },
-    {
-      "label": "0.13.1",
-      "root": "/askr/v0.13.1/",
-      "href": "/askr/v0.13.1/"
-    },
-    {
-      "label": "0.13.0",
-      "root": "/askr/v0.13.0/",
-      "href": "/askr/v0.13.0/"
-    },
-    {
       "label": "0.12.1",
       "root": "/askr/v0.12.1/",
       "href": "/askr/v0.12.1/"
-    },
-    {
-      "label": "0.12.0",
-      "root": "/askr/v0.12.0/",
-      "href": "/askr/v0.12.0/"
     },
     {
       "label": "0.11.0",
