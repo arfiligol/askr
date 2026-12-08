@@ -1,0 +1,75 @@
+---
+title: 進階整合
+description: 配對中英文投影片、整合互動式圖表，並封裝自己的 Askr 簡報。
+---
+
+完成 [Quarto 專案](authoring-quarto.qmd)或[獨立 HTML](authoring-html.qmd)教學的預覽後，再依需要加入以下功能。
+
+## 配對不同語言的簡報 {#paired-languages}
+
+中英文兩份簡報的對應投影片請使用相同且唯一的 `id`，並在兩份簡報各放一條指向另一個語言版本的同站連結。切換語言時，會保留目前投影片、配色及亮暗模式。對應投影片也共用同一則講者備忘錄。
+
+使用 Quarto 時，請把語言連結加在 `askr-revealjs` 下。例如，放在 `zh-TW/` 的繁中簡報可以指向相鄰 `en/` 資料夾中的英文簡報。
+
+```yaml
+format:
+  askr-revealjs:
+    include-in-header:
+      - text: |
+          <link rel="alternate" hreflang="en" href="../en/slides.html">
+```
+
+在英文簡報設定 `hreflang="zh-TW"`，並連回繁中 `slides.html`。直接編輯 HTML 時，將同樣的連結放在兩份文件的 `<head>`，並使用實際檔名，例如 `index.html`。
+
+## 讓 Plotly 圖表配合主題與講者檢視 {#plotly-integration}
+
+重繪互動式圖表時，可從文件根元素讀取 `data-askr-theme` 並監聽 `askr:theme-change`。圖表背景、文字和座標軸可使用 Askr 的配色變數。 [Askr 圖表配色變數](../usage/tokens.qmd)。
+
+若要從講者視窗的目前投影片預覽同步 Plotly 懸停提示，請為傳入 `Plotly.newPlot` 的元素設定固定 `id` 並加上 `data-askr-presenter-hover`。中英文頁應維持相同的資料序列與資料點順序。這項功能支援使用 `closest` 模式的直角座標長條圖與散佈圖。
+
+## 封裝自訂 Quarto 簡報供離線播放 {#quarto-portable}
+
+要建置文件站的 2Q1C 可攜範例，先執行 `quarto render`，再執行 `python3 _scripts/build_2q1c_portable.py`。中英文範例各有自己的下載入口。
+
+以下是維護者建置流程：將兩種語言簡報的資源與 MathJax 嵌入，準備固定版本資源，再與本機 Speaker View 外殼及 Askr wrapper 封裝。請在已建置一般網站、含 `_site` 的 Askr 原始碼庫執行 Python 腳本，並將每個 `<...>` 替換成專案路徑。資源準備與封裝目前需要在 Quarto 1.11.9 建置環境執行。
+
+```bash
+quarto render <英文來源.qmd> --to askr-revealjs -M embed-resources:true -M self-contained-math:true
+quarto render <繁體中文來源.qmd> --to askr-revealjs -M embed-resources:true -M self-contained-math:true
+python3 _scripts/prepare_slides_assets.py --quarto-site _site --out <新的資源資料夾>
+python3 _scripts/package_slides.py \
+  --en-html <已嵌入資源的英文簡報.html> \
+  --zh-tw-html <已嵌入資源的繁中簡報.html> \
+  --speaker-shell _site/site_libs/revealjs/plugin/notes/speaker-view.html \
+  --wrapper-js _extensions/askr/slides-portable.js \
+  --assets-dir <新的資源資料夾>/assets \
+  --licenses-dir <新的資源資料夾>/licenses \
+  --deck-id <固定的簡報識別碼> \
+  --starting-locale zh-TW \
+  --output <可攜式簡報.html>
+```
+
+將輸出檔放到發布網站，再於兩種語言來源檔的 `askr-revealjs` 設定下，以相對路徑加入 `include-in-header`。請提供一條指向同站已部署 `.html` 封裝檔的連結，讓講者檔案選單可顯示**匯出 HTML**。
+
+```yaml
+format:
+  askr-revealjs:
+    include-in-header:
+      - text: |
+          <link rel="askr-portable-html" href="../assets/portable-deck.html">
+```
+
+從每份簡報輸出目錄到同一個網站封裝檔的相對路徑可能不同。分享前，請分別開啟兩種語言的簡報及講者檢視，確認選單能下載檔案，並實際開啟檢查。
+
+## 重建可編輯的 HTML 入門範本 {#rebuild-html-starter}
+
+建置 Askr 文件站後，在 Askr 原始碼庫執行以下命令。請使用新的輸出目錄。產出的 HTML 專案可用文字編輯器修改，並透過本機 HTTP 預覽。
+
+```bash
+python3 _scripts/prepare_html_starter.py --quarto-site _site --out /tmp/askr-starter-assets
+python3 _scripts/build_html_starter.py --deps /tmp/askr-starter-assets --out /tmp/askr-standalone-html-minimal
+```
+
+## 檢查列印結果
+
+等公式與圖片載入後再列印，並檢查 PDF 有無裁切。若互動圖表在列印時尚未顯示，請另外提供靜態圖。 [Reveal 匯出 PDF](https://quarto.org/docs/presentations/revealjs/presenting.html#print-to-pdf)。

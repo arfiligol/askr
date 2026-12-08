@@ -5,6 +5,29 @@ derive from these entries; an Unreleased entry is not a published release.
 
 ## Unreleased
 
+## 0.18.0 — 2026-12-08
+
+### Added
+
+- Export the bilingual 2Q1C deck as a single offline HTML file from the
+  Presenter files menu. The exported deck includes the Reveal.js player,
+  MathJax 4, figures, Plotly, and the four light and dark theme pairs. (#82)
+- Add a downloadable bilingual HTML and Reveal.js starter with instructions
+  for editing the deck directly, previewing it, and packaging it as a single
+  file. (#82)
+
+### Changed
+
+- Keep the audience and presenter windows synchronized in offline decks. The
+  presenter preview's arrow keys, laser pointer, and supported Plotly controls
+  also work in the exported file. (#82)
+- Share presenter memos between matching slides in paired languages. Dismiss
+  the import summary after five seconds and ask before closing or reloading
+  with memos still in the session. (#82)
+- Organize the English and Traditional Chinese Slides areas into Overview,
+  Tutorial, Examples, and Presentation controls. The Tutorial sidebar lists
+  separate pages for Quarto, standalone HTML, and advanced integrations. (#82)
+
 ## 0.17.1 — 2026-12-08
 
 ### Fixed

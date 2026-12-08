@@ -1,0 +1,158 @@
+---
+title: Quarto 專案
+description: 以同一份 Quarto 教材建置 Askr 文章與簡報。
+---
+
+建立一份 `.qmd` 教材，建置文章與投影片兩種格式。公式、圖片與講者備註都放在同一份可編輯來源。
+
+## 1. 安裝 Askr 並準備教材資料夾
+
+在 Quarto 專案目錄安裝正式版擴充套件，並建立教材與本機圖片資料夾。
+
+```bash
+quarto add arfiligol/askr@v0.18.0 --no-prompt
+mkdir -p lesson/assets
+```
+
+下載[浮接電路 SVG](../../slides/floating-2q1c/assets/floating-topology.svg) 到 `lesson/assets/`，並命名為 `circuit.svg`。圖片與教材放在一起，發布文章、簡報及其資源資料夾時就能一併攜帶。
+
+## 2. 建立 `lesson/index.qmd`
+
+將以下範例複製到該檔案。YAML 宣告兩種輸出格式；內文使用章節標題、圖文雙欄、短推導、講者備註與表格版型。
+
+```markdown
+---
+title: "浮接電路的正常模態"
+subtitle: "雙量子位元與單一耦合器的小訊號模型"
+author: "作者姓名"
+date: "2026-12-08"
+lang: zh-TW
+format:
+  askr-html:
+    format-links: false
+    html-math-method:
+      method: mathjax
+      url: https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js
+  askr-revealjs:
+    output-file: slides.html
+    slide-level: 3
+    footer: "電路筆記 · 來源與講稿見備註"
+    slide-number: c
+---
+
+::: {.content-hidden when-format="revealjs"}
+[開啟簡報](slides.html){.btn .btn-outline-secondary}
+:::
+
+## 電路模型 {.askr-section}
+
+### 將每個島視為節點
+
+:::: {.columns}
+
+::: {.column width="56%"}
+![浮接電路的概念拓撲圖。](assets/circuit.svg){fig-alt="兩個量子位元島透過耦合器連接；各島以電容耦合至焊墊與參考環境。"}
+:::
+
+::: {.column width="42%"}
+縮約電路之前，先保留每個浮接島及其對參考端的電容。縮約座標必須根據完整網路及電荷約束推導。
+
+::: {.askr-row-guides}
+
+| 電路部分 | 作用 |
+|:--|:--|
+| 量子位元支路 | 提供非線性電感與並聯電容 |
+| 耦合器焊墊 | 以電容耦合兩個量子位元 |
+| 參考端 | 完成電容模型 |
+
+:::
+:::
+
+::::
+
+### 在穩定工作點附近線性化
+
+對小訊號磁通偏差 $\boldsymbol\Phi$，無損線性化電路滿足
+
+::: {.askr-derivation}
+
+$$
+\mathbf C\ddot{\boldsymbol\Phi}+\mathbf K\boldsymbol\Phi=0。
+$$ {#eq-circuit-motion}
+
+其中 $\mathbf C$ 是電容矩陣，$\mathbf K$ 是位能對磁通的 Hessian。代入諧振模態 $\boldsymbol\Phi(t)=\mathbf v_m e^{i\omega_m t}$，可得
+
+$$
+\mathbf K\mathbf v_m=\omega_m^2\mathbf C\mathbf v_m。
+$$ {#eq-normal-mode}
+
+將諧振形式代入 @eq-circuit-motion，即得到廣義本徵值問題 @eq-normal-mode。其本徵值給出候選角頻率與各島的相對分布；單靠頻率無法決定局部電場。
+
+:::
+
+::: {.notes}
+解讀模態前，先說明工作點與座標慣例。這裡採用無損小訊號模型，不用來預測器件壽命。
+:::
+
+## 用適當的模型解讀模態 {#field-and-energy .askr-section}
+
+### 區分頻率與局部電場
+
+| 階段 | 結果 | 還需要什麼 |
+|:--|:--|:--|
+| 電路模型 | 候選頻率與模態形狀 | 靜電場解 |
+| 場重建 | 由端點響應組合出的空間電場 | 明確定義的材料區域 |
+| 區域電能 | 指定區域內的參與率 | 用於估算壽命的損耗參數 |
+
+```
+
+圖片與說明適合用 `.columns` 並排；精簡比較可用 `.askr-row-guides`；公式需要緊湊排版時，可用 `.askr-derivation` 群組呈現。每張投影片聚焦在論述的一個步驟。
+
+## 3. 從同一份來源建置兩種格式
+
+```bash
+quarto render lesson/index.qmd --to all
+```
+
+Quarto 會在專案設定的輸出目錄中，將兩份 HTML 放在同一個位置。一般網站專案若設定 `output-dir: _site`，輸出路徑會是 `_site/lesson/index.html` 與 `_site/lesson/slides.html`。簡報工具列的**返回文章**會開啟旁邊的 `index.html`。部署時請發布整個輸出目錄（通常是 `_site/`），不要只發布 `lesson/`：教材資源以及 Reveal.js、Bootstrap 等共用程式庫可能分別放在網站輸出目錄的不同位置，例如 `site_libs/`。
+
+## 4. 預覽並檢查結果
+
+在專案根目錄執行 `quarto preview .`，開啟教材文章和簡報，再以實際播放尺寸檢查投影片。使用工具列逐一查看 Spring Glass、Tech Slate、Nordic Calm、Coffee Terminal 四套主題的亮暗模式。確認封面、章節頁、圖片與表格位置、兩個公式編號及連結、講者檢視頁備註、返回文章連結，以及窄螢幕上的版面。修改 `index.qmd` 後重新建置並複查。
+
+## 5. 選擇並調整版型
+
+| 投影片內容 | Askr 寫法 |
+|---|---|
+| 封面 | 在 YAML 設定 `title`、`subtitle`、`author` 和 `date`。作者與日期請簡短呈現。 |
+| 章節頁 | 在二級標題（`##`）加上 `.askr-section`。 |
+| 圖文並排 | 用 `.columns` 包住 `.column` 區塊並明確設定欄寬；圖說與圖片放在一起。 |
+| 比較內容 | 將 Markdown 表格包在 `.askr-row-guides` 或 `.askr-soft-bands` 中。 |
+| 公式推導 | 用 `.askr-derivation` 群組相關公式與假設，並為編號公式設定固定 ID。 |
+| 講者提示 | 將給講者的提示與提問放入 `::: {.notes}`。 |
+
+章節頁標題會成為後續投影片的頁首標籤。可在 `askr-revealjs` 格式設定中加入 Reveal 的 `footer` 與 `slide-number`。主題與亮暗模式由工具列選擇，網址也會記錄目前選項，例如 `slides.html?theme=spring-glass&mode=dark`。
+
+## 試用可離線播放的 2Q1C 範例
+
+從[浮接式 2Q1C 投影片範例](examples.qmd#floating-2q1c)開啟英文或繁中簡報，按 <kbd>S</kbd> 開啟講者檢視，再選擇**講者檔案** → **匯出 HTML**。存下 `.html` 檔後，可以直接用瀏覽器開啟，無需安裝 Quarto 或啟動網站伺服器。投影片和內嵌資源可離線播放，外部參考資料的連結需要網路。請在 `.qmd` 來源檔繼續編輯，並以獨立 JSON 檔匯出講者備忘錄。
+
+[封裝自己的 Quarto 簡報供離線播放](authoring-advanced.qmd#quarto-portable)。
+
+## Agent 協作
+
+Agent 編修 Quarto 教材時，先遵循專案的 `AGENTS.md`，並依照這份簡短交接清單執行：
+
+1. 先檢查專案的 Quarto 與 Askr 版本、來源 `.qmd` 和本機圖片。修改共用來源，保留投影片／公式 ID、備註與連結。
+2. 執行 `quarto render lesson/index.qmd --to all` 建置兩種格式，不要手改輸出的 HTML 或資源檔。
+3. 在亮暗模式檢查文章與簡報的公式、圖片大小、頁尾間距、講者檢視備註及返回文章連結。回報修改的來源檔、建置命令、檢查結果，以及仍需人類審查的問題。
+
+::: {.callout-note collapse="true" appearance="minimal"}
+
+## 相關寫法與操作
+
+- [完整浮接式 2Q1C 教材](floating-2q1c/index.qmd)包含 Plotly 互動圖、電場重建、參與率與參考資料。
+- [雙螢幕控制與快捷鍵](controls.qmd)說明觀眾簡報與講者視窗的操作方式。
+- [Quarto 條件內容](https://quarto.org/docs/authoring/conditional.html)、[Reveal 講者備註](https://quarto.org/docs/presentations/revealjs/#speaker-notes)和[公式交互參照](https://quarto.org/docs/authoring/cross-references.html#equations)說明本教材使用的語法。不同輸出格式共用的公式應維持相同順序，移動公式後也請檢查連結。
+
+:::

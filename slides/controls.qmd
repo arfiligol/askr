@@ -5,6 +5,12 @@ description: Navigate an Askr deck, change its appearance, and present with two 
 
 Open the [floating 2Q1C deck](floating-2q1c/slides.html) to try the controls. The **?** button opens this deck's shortcut reference without leaving the current slide. On a narrow window, the toolbar uses icons so the slide controls stay within reach.
 
+## Export one HTML file {#portable-html}
+
+When a deck provides a portable file, open **Presenter View** with <kbd>S</kbd>, then choose **Presenter files** → **Export HTML** in the presenter toolbar. The action appears only when the deck author has linked a packaged file. Save the `.html` file and open it directly in a browser; playback needs neither Quarto nor a web server. The package contains the slide runtime and its required assets, so it works offline. Links from the slides to external websites still need an internet connection.
+
+The exported deck is a snapshot of the rendered source. Source-authored speaker notes remain read-only. Editable Presenter memos are separate drafts: use **Presenter files** → **Export JSON** to keep them, then **Import JSON** to continue editing them in Presenter View.
+
 ## Single-window presentation {#single-window}
 
 Use the toolbar and shortcuts in the main presentation.
@@ -40,8 +46,9 @@ For two displays, extend the desktop and open **Presenter View**. Keep the prese
 - Hover over a bar in the floating 2Q1C deck's **current-slide preview** to show its tooltip on the main presentation. The tooltip follows the same bar even if the two charts are different sizes. Move off the bar to clear it.
 - To use the **laser pointer**, press <kbd>L</kbd> and move the pointer over the **current** slide preview. Both windows show the fading trail.
 - The presenter window shows the **current and upcoming slides**, the timer, and the author's read-only [speaker notes](authoring.qmd) from the source `.qmd`. If the deck has a translation, switch languages in the toolbar to load the matching slides and notes and keep the timer running.
-- Use **Presenter memo** to type plain text for the current slide. Before closing the presenter window, open **Presenter files** in the toolbar and choose **Export JSON**. The file includes all nonempty memos for the current deck and language. You can keep it in any folder. To continue editing, open the same deck and language and choose **Presenter files** → **Import JSON**. Closing the presenter window clears the draft. Export JSON again after each change.
+- Use **Presenter memo** to type plain text for the current slide. Matching slides in the two languages share the same memo. You can edit it from either version. Before closing the presenter window, open **Presenter files** in the toolbar and choose **Export JSON**. The file includes all nonempty memos for the slides in the current deck. To continue editing, open the same deck in the language you exported from and choose **Presenter files** → **Import JSON**. The imported memos are also available on matching slides in the other language. While the session has memos, supported browsers can ask before closing or reloading either window. Export again after editing and confirm the JSON has finished downloading before leaving, since closing the presenter window clears the drafts.
 - If this browser has older memos for this deck and language, choose **Presenter files** → **Recover previous memos**, then export them to keep a copy. Import and recovery add memos to slides without one. If there is a conflict, the current draft stays in place.
 - **Presenter files** → **Print / Save as PDF** opens the complete deck in the current language in a new print-view tab. In the browser's **Print** dialog, choose **Save as PDF**. The PDF contains only the slides. The 2Q1C chart uses its initial slider value in this view.
+
 
 Closing the presenter window returns the toolbar to the main presentation. Open Presenter View from the presentation to pair the two windows.

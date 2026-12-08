@@ -1,0 +1,158 @@
+---
+title: Quarto project
+description: Build an Askr article and slide deck from one Quarto lesson.
+---
+
+Create one lesson in `.qmd` and render it as both an article and a presentation. This route keeps equations, figures, and speaker notes in the same editable source.
+
+## 1. Install Askr and prepare the lesson folder
+
+From your Quarto project directory, install the released extension and create a folder for the lesson and its local figure.
+
+```bash
+quarto add arfiligol/askr@v0.18.0 --no-prompt
+mkdir -p lesson/assets
+```
+
+Download the [floating-circuit SVG](floating-2q1c/assets/floating-topology.svg) into `lesson/assets/` and name it `circuit.svg`. Keeping the figure beside the lesson makes the rendered article and deck portable with their resource folders.
+
+## 2. Create `lesson/index.qmd`
+
+Copy this example into that file. The YAML declares two output formats; the body uses section headings, a two-column figure and table, a short derivation, speaker notes, and a table layout.
+
+```markdown
+---
+title: "A floating circuit has normal modes"
+subtitle: "A small-signal model of two qubits and one coupler"
+author: "Your name"
+date: "2026-12-08"
+lang: en
+format:
+  askr-html:
+    format-links: false
+    html-math-method:
+      method: mathjax
+      url: https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js
+  askr-revealjs:
+    output-file: slides.html
+    slide-level: 3
+    footer: "Circuit notes · Sources and speaker notes"
+    slide-number: c
+---
+
+::: {.content-hidden when-format="revealjs"}
+[Open the slides](slides.html){.btn .btn-outline-secondary}
+:::
+
+## Circuit model {.askr-section}
+
+### Treat each island as a node
+
+:::: {.columns}
+
+::: {.column width="56%"}
+![Conceptual topology of the floating circuit.](assets/circuit.svg){fig-alt="Two qubit islands connected through a coupler, with capacitive links to pads and the reference environment."}
+:::
+
+::: {.column width="42%"}
+Before reducing the circuit, retain every floating island and its capacitance to the reference. The reduced coordinates must follow from the full network and its charge constraints.
+
+::: {.askr-row-guides}
+
+| Model part | Role |
+|:--|:--|
+| Qubit branches | Supply nonlinear inductance and shunt capacitance |
+| Coupler pads | Couple the qubits capacitively |
+| Reference | Closes the capacitance model |
+
+:::
+:::
+
+::::
+
+### Linearize around a stable operating point
+
+For small flux deviations $\boldsymbol\Phi$, the lossless linearized circuit obeys
+
+::: {.askr-derivation}
+
+$$
+\mathbf C\ddot{\boldsymbol\Phi}+\mathbf K\boldsymbol\Phi=0.
+$$ {#eq-circuit-motion}
+
+Here $\mathbf C$ is the capacitance matrix and $\mathbf K$ is the potential-energy Hessian with respect to flux. A harmonic mode $\boldsymbol\Phi(t)=\mathbf v_m e^{i\omega_m t}$ gives
+
+$$
+\mathbf K\mathbf v_m=\omega_m^2\mathbf C\mathbf v_m.
+$$ {#eq-normal-mode}
+
+Substituting the harmonic form into @eq-circuit-motion gives the generalized eigenproblem @eq-normal-mode. Its eigenvalues give candidate angular frequencies and relative island patterns; frequency alone does not determine the local electric field.
+
+:::
+
+::: {.notes}
+State the operating point and coordinate convention before interpreting a mode. The model here is lossless and small-signal; it does not predict a device lifetime.
+:::
+
+## Read the mode with the right model {#field-and-energy .askr-section}
+
+### Keep frequency and local field distinct
+
+| Stage | Result | Still needed |
+|:--|:--|:--|
+| Circuit model | Candidate frequency and mode shape | Electrostatic field solution |
+| Field reconstruction | Spatial field from terminal responses | Declared material regions |
+| Regional energy | Participation in a chosen region | Loss parameters for a lifetime estimate |
+
+```
+
+Use `.columns` when a figure and its explanation belong together, `.askr-row-guides` for a compact comparison, and `.askr-derivation` when equations need a tighter grouped presentation. Keep each slide focused on one step of the argument.
+
+## 3. Render both formats from the same source
+
+```bash
+quarto render lesson/index.qmd --to all
+```
+
+Quarto writes the two HTML files beside each other under the project's configured output directory. In a typical website project with `output-dir: _site`, they are `_site/lesson/index.html` and `_site/lesson/slides.html`. The presentation toolbar's **Return to article** action opens the neighboring `index.html`. Deploy the entire output directory (often `_site/`), not just `lesson/`: generated lesson assets and shared libraries such as `site_libs/` may be stored in different parts of the site.
+
+## 4. Preview and check the result
+
+Run `quarto preview .` from the project directory and open the lesson’s article and slides. Check the deck at presentation size. In the presentation toolbar, try all four palettes—Spring Glass, Tech Slate, Nordic Calm, and Coffee Terminal—in both light and dark mode. Check the cover, section dividers, figure and table alignment, both equation numbers and links, the notes in Speaker View, the return-to-article action, and the deck on a narrow screen. Make edits in `index.qmd`, render again, and repeat the checks.
+
+## 5. Choose and adapt a layout
+
+| Slide content | Askr pattern |
+|---|---|
+| Cover | Set `title`, `subtitle`, `author`, and `date` in YAML. Keep author and date concise. |
+| Section divider | Add `.askr-section` to a level-two heading (`##`). |
+| Figure with explanation | Put `.columns` around `.column` blocks; set explicit widths and keep the caption with the figure. |
+| Comparison | Wrap a Markdown table in `.askr-row-guides` or `.askr-soft-bands`. |
+| Equation derivation | Wrap related equations and assumptions in `.askr-derivation`; give numbered equations stable IDs. |
+| Speaker prompts | Put private-to-the-audience cues and prompts in `::: {.notes}`. |
+
+The section divider title becomes the chapter label on following slides. `footer` and `slide-number` are Reveal options under `askr-revealjs`. Choose a palette and appearance with the toolbar; the selected theme is shareable in the URL, for example `slides.html?theme=spring-glass&mode=dark`.
+
+## Try the offline 2Q1C example
+
+Open either language of the [2Q1C slide example](examples.qmd#floating-2q1c), press <kbd>S</kbd> for **Presenter View**, then choose **Presenter files** → **Export HTML**. Save the `.html` file and open it directly in a browser. Playback needs no Quarto installation or web server. Slides and their packaged assets work offline. Links to external references need an internet connection. Keep editing the `.qmd` source and export Presenter memos separately as JSON.
+
+[Package your own Quarto deck for offline playback](authoring-advanced.qmd#quarto-portable).
+
+## Agent-assisted authoring
+
+When an agent edits a Quarto lesson, ask it to follow the repository's `AGENTS.md` and use this short handoff:
+
+1. Check the project's Quarto and Askr versions, source `.qmd`, and local assets. Keep edits in the shared source; preserve slide/equation IDs, notes, and links.
+2. Render both formats with `quarto render lesson/index.qmd --to all`. Do not patch generated HTML or resource files.
+3. Inspect the article and deck in light and dark mode, including formulas, figure sizing, footer clearance, Speaker View notes, and the return link. Report the source changes, render command, checks, and any issue needing human review.
+
+::: {.callout-note collapse="true" appearance="minimal"}
+
+## Related authoring references
+
+- [Complete floating 2Q1C lesson](floating-2q1c/index.qmd) develops the model further with Plotly, field reconstruction, participation ratios, and sources.
+- [Two-display controls and keyboard shortcuts](controls.qmd) covers the audience and presenter windows.
+- [Quarto conditional content](https://quarto.org/docs/authoring/conditional.html), [Reveal speaker notes](https://quarto.org/docs/presentations/revealjs/#speaker-notes), and [Quarto equation references](https://quarto.org/docs/authoring/cross-references.html#equations) cover the syntax used in this lesson. Keep shared equation order consistent across outputs and recheck links after moving equations.
+
+:::

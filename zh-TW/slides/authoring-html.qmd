@@ -1,0 +1,67 @@
+---
+title: 獨立 HTML
+description: 編輯 Askr Reveal.js 入門範本，並封裝成離線播放檔。
+---
+
+直接在 HTML 編輯 Reveal.js 投影片。編輯期間透過本機 HTTP 預覽；完成的單一 HTML 檔可直接用瀏覽器開啟。
+
+[獨立簡報入門 ZIP](../../slides/assets/askr-slides-html-starter.zip)包含一份八張投影片的中英文 2Q1C 教材、Askr 工具列與主題、本機 Reveal.js 和 MathJax 4 資源，以及 `README-standalone-authoring.md`。
+
+## 1. 解壓縮範例並透過 HTTP 預覽
+
+解壓縮 ZIP，保留資料夾結構，並透過本機 HTTP 提供頁面，讓 MathJax 4 能載入語音輔助程式。
+
+```bash
+unzip askr-slides-html-starter.zip
+cd askr-standalone-html-minimal
+python3 -m http.server 8000 --bind 127.0.0.1
+```
+
+開啟 `http://127.0.0.1:8000/en/index.html` 或 `http://127.0.0.1:8000/zh-TW/index.html`。
+
+## 2. 編輯語言頁面並維持投影片 ID 一致
+
+編輯 `en/index.html` 與 `zh-TW/index.html`。`.reveal .slides` 裡的每個直接子層 `<section>` 就是一張投影片。對應的中英文 `<section>` 請使用相同且固定的 `id`，切換語言時便能留在同一張投影片，並看到同一則講者備忘錄。講者備註放在 `<aside class="notes">`。每個語言頁面都要保留既有工具列、語言連結和講者檢視橋接程式。
+
+範例電路圖使用本機的 `assets/floating-topology.svg`。新增圖片時也放入 `assets/` 並維持相對路徑。不要移除或搬動 `site_libs/`、`mathjax/` 或 `mathjax-fonts/`：主題、Reveal 執行環境、公式及字體都從這些資料夾載入。
+
+## 3. 使用 Askr 四套配色與亮暗模式
+
+工具列已提供 Spring Glass、Tech Slate、Nordic Calm、Coffee Terminal 四套主題，各自都有亮暗模式。網址可指定開場配色和亮暗模式，例如 `zh-TW/index.html?theme=spring-glass&mode=dark`。播放時也可以用工具列切換。請讓 `site_libs/revealjs/dist/theme/askr-slides-offline.css` 留在本機字體資源旁，才能正確載入相對路徑的字體。
+
+## 4. 加入公式、講者備註與互動式 Plotly 圖
+
+行內 TeX 使用 `\(...\)`，獨立公式使用 `\[...\]`。範例已設定本機 MathJax 4 與字體路徑，請保留 `<head>` 內的設定及本機腳本連結。Reveal 講者備註使用 `<aside class="notes">`；Askr 講者檢視頁會顯示目前投影片、下一張預覽、備註、計時器與講者工具。
+
+範例已包含可操作的 Plotly 圖表與本機 `assets/plotly-slide.js` 模組。編輯任一語言頁時，請保留 Plotly.js 與圖表資源。圖表標記與本機資源路徑見 ZIP 內的 `README-standalone-authoring.md`。
+
+## 5. 分享前檢查兩份頁面
+
+保持本機伺服器運作，分別檢查兩個語言頁面：八張投影片、中英文同 ID 切換、四套主題的亮暗模式、MathJax 公式、講者備註、圖片與 Plotly 圖表。也請在簡報和講者檢視中試用滑桿與 Hover。部署到靜態網站時，請發布整個解壓縮資料夾，讓本機執行環境與字體都能載入。
+
+## 6. 封裝成單一 HTML 檔供播放
+
+解壓縮後的入門範例仍是可編輯的多檔案專案。若要產生一個可攜式播放檔，請在入門範例根目錄執行封裝器。準備固定版本資源需要 Python 3 與 npm；接收者可直接用瀏覽器開啟輸出的 HTML，不需要 Quarto、npm 或伺服器。外部連結仍需要網路。講者備忘錄草稿仍以獨立 JSON 檔保存。
+
+```bash
+askr_repo=/path/to/askr
+python3 "$askr_repo/_scripts/prepare_slides_assets.py" --reveal-dir site_libs/revealjs --out portable-assets
+python3 "$askr_repo/_scripts/package_html_slides.py" \
+  --asset-root . \
+  --en-html en/index.html \
+  --zh-tw-html zh-TW/index.html \
+  --speaker-shell site_libs/revealjs/plugin/notes/speaker-view.html \
+  --assets-dir portable-assets/assets \
+  --licenses-dir portable-assets/licenses \
+  --deck-id floating-2q1c-html \
+  --starting-locale zh-TW \
+  --output portable-deck.html
+```
+
+`askr_repo` 請設為含有封裝腳本的 Askr 原始碼庫路徑。若要預設先開英文投影片，將 `--starting-locale` 改為 `en`。加入新的數學擴充、圖片或互動功能後，請斷網測試匯出檔，確認相關資源都有包含在內。
+
+## Agent 協作
+
+請 Agent 只修改指定語言的 HTML 與本機資源，保留對應投影片 ID 及依賴檔路徑，並回報瀏覽器檢查結果。修改來源檔後，再重新封裝單一播放檔。
+
+新增圖表或配對語言版本時，可參考[進階整合](authoring-advanced.qmd)。講者檢視的操作方式見[雙螢幕控制與快捷鍵](controls.qmd)。

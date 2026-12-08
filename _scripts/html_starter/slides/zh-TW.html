@@ -1,0 +1,63 @@
+<section id="title-slide" data-id="title-slide" class="askr-section">
+  <p class="askr-slide-kicker">超導電路 · 從模型到場</p>
+  <h1>從浮接拓撲到局部界面參與率</h1>
+  <p>以雙量子位元與單一耦合器為例，沿著電路座標推進至區域電場能量。</p>
+  <p class="askr-slide-author">Askr · 科學文件</p>
+</section>
+<section id="chapter-topology" data-id="topology-to-modes" class="askr-section">
+  <p class="askr-slide-kicker">從拓撲到模態</p>
+  <h1>先辨識浮接島</h1>
+  <p>電路模型提供候選模態，但尚未描述界面上的空間電場。</p>
+</section>
+<section id="circuit-model" data-id="circuit-model">
+  <h2>八個島構成三個浮接子系統</h2>
+  <img src="../assets/floating-topology.svg" alt="八個浮接島的概念拓撲。三組島對具有接面支路與並聯電容；兩個被動島分別耦合至兩個耦合器端點；每個島都透過電容耦合至參考 G。" class="topology">
+  <p>兩個量子位元與耦合器各有一條接面支路。兩個被動島以電容耦合至相鄰島與兩個耦合器端點。每個島都透過電容耦合至參考 G，沒有導體直接接地。</p>
+  <aside class="notes">這是概念拓撲，不是實際元件幾何或含參數的網表。完整電容矩陣包含互耦及寄生項；將模型化簡為獨立座標前，須處理浮接電荷條件。</aside>
+</section>
+<section id="normal-modes" data-id="normal-modes">
+  <h2>線性化後得到廣義特徵值問題</h2>
+  <p>在穩定工作點附近，小訊號集總電路由電容矩陣 <em>C</em> 與剛度矩陣 <em>K</em> 描述。</p>
+  <div class="equation">\[\mathbf K\mathbf v_m=\omega_m^2\mathbf C\mathbf v_m\]</div>
+  <p>特徵值給出候選角頻率，特徵向量則給出各島的相對電壓。比較振幅前，必須先說明正規化方式。</p>
+  <aside class="notes">對保守且互易的電路，C 在選定的獨立座標上為正定，K 為對稱矩陣。這是線性化模型；非線性接面動態與驅動相關效應需要額外分析。</aside>
+</section>
+<section id="frequency-is-not-field" data-id="frequency-is-not-field">
+  <h2>相同頻譜仍可有不同的座標權重</h2>
+  <p>考慮無因次例子 \(\mathbf C=\mathbf I\)、\(\mathbf K(\theta)=\mathbf R(\theta)\operatorname{diag}(1,4)\mathbf R(\theta)^\mathsf T\)，以及區域投影算符 \(\mathbf P_1=\operatorname{diag}(1,0)\)。</p>
+  <div class="equation">\[\omega_1=1,\quad \omega_2=2,\quad p_{1,1}=\cos^2\theta\]</div>
+  <p>旋轉特徵向量會改變區域 1 的權重，但兩個特徵頻率保持不變。這個玩具模型說明，頻率吻合本身不能證明局部參與率正確。</p>
+  <aside class="notes">這是精確等譜的二座標構造，不是元件資料。旋轉矩陣為正交矩陣，因此 K(theta) 與 diag(1,4) 有相同特徵值；投影算符量測第一個座標。</aside>
+
+<div class="askr-toy-chart" role="group" aria-labelledby="mixing-control-label">
+  <label id="mixing-control-label" for="regional-mixing-angle">本徵向量混合角 θ：<output id="regional-mixing-angle-value" for="regional-mixing-angle">45°</output></label>
+  <input id="regional-mixing-angle" type="range" min="0" max="90" step="5" value="45" aria-describedby="mixing-model-note" data-askr-presenter-sync>
+  <div id="regional-participation-plot" role="img" aria-label="可互動 Plotly 圖表，顯示兩個模態在兩個區域的正規化座標權重。本徵頻率固定，混合角會改變權重分布。" aria-describedby="mixing-model-note" data-askr-presenter-hover></div>
+</div>
+<p id="mixing-model-note" class="askr-figure-note">調整 θ、停在長條上讀取權重，或拖曳選取放大區域。無因次模型，非元件資料。</p>
+</section>
+<section id="field-basis" data-id="field-basis">
+  <h2>先重建模態電場，再積分能量</h2>
+  <p>對每一個獨立端點激發，在明確的參考慣例下求解靜電基底電場 \(\mathbf b_i(\mathbf r)\)。</p>
+  <div class="equation">\[\mathbf E_m(\mathbf r)=\sum_i v_{m,i}\,\mathbf b_i(\mathbf r)\]</div>
+  <p>線性性讓電場可以疊加；能量則是二次量，因此相對符號與交叉項都很重要。不同基底計算所得的純量參與率，通常不能直接相加成模態結果。</p>
+  <aside class="notes">基底電場必須採用一致的幾何、材料模型、端點慣例與正規化方式。單一基底響應本身並不是元件模態。</aside>
+</section>
+<section id="surface-participation" data-id="surface-participation">
+  <h2>區域參與率是電場能量比</h2>
+  <p>對指定區域 R，若介電常數 \(\epsilon(\mathbf r)\) 為實數、線性且非色散，定義</p>
+  <div class="equation">\[p_{m,R}=\frac{\int_R\epsilon(\mathbf r)|\mathbf E_m(\mathbf r)|^2\,\mathrm dV}{\int_{\mathrm{device}}\epsilon(\mathbf r)|\mathbf E_m(\mathbf r)|^2\,\mathrm dV}\]</div>
+  <p>這個比值本身不是壽命預測。損耗角正切、其他損耗通道，以及界面模型是否適用，都需要另外提供。</p>
+  <aside class="notes">如果 R 僅涵蓋部分材料，分母仍代表明確指定的元件計算域。對有損色散材料或動能電感，應採用適當的本構關係與能量項。</aside>
+</section>
+<section id="validation" data-id="validation">
+  <h2>驗證你真正要使用的物理量</h2>
+  <ul>
+    <li>配對同一個模態，同時檢查頻率與各島的電壓分布。</li>
+    <li>比較端點基底電場與重建後的空間電場。</li>
+    <li>確保界面厚度、介電常數與積分分母一致。</li>
+    <li>檢查網格、邊緣處理與積分收斂。</li>
+  </ul>
+  <p>介電損耗估算需要可信的區域參與率與損耗參數；將品質因數換算為壽命，還需要模態頻率及其他相關損耗通道。</p>
+  <aside class="notes">小的電場投影殘差支持基底表示方式，但不能驗證材料假設。若殘差很大，應先檢查網格、場轉移與相位對齊，再解讀參與率差異。</aside>
+</section>

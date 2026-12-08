@@ -1,0 +1,598 @@
+#!/usr/bin/env python3
+"""Build one offline bilingual HTML file from Quarto Reveal.js outputs."""
+from __future__ import annotations
+
+import argparse
+import base64
+import hashlib
+import html
+import json
+import re
+import sys
+from dataclasses import dataclass
+from html.parser import HTMLParser
+from pathlib import Path
+from typing import Sequence
+from urllib.parse import unquote
+
+
+MATHJAX_VERSION = "4.0.0"
+FONT_VERSION = "4.0.0"
+REVEAL_VERSION = "5.1.0"
+PLOTLY_VERSION = "3.1.0"
+QUARTO_VERSION = "1.11.9"
+ASSETS = {
+    "mathjax/boldsymbol.js": "f7f3415069429d1d70a371961213bd20b78d928b097cdaa2df84848fa6467110",
+    "mathjax/speech-worker.js": "2c5b0691ac3f7cb7bae7ff22f8c0e86f4ea8e166f6fa98b89e4f1c271e4f61aa",
+    "mathjax/mathmaps/base.json": "11957a3cb228674cbdb0b6faf95dc462525ab6e98836e94ef56ee6ed23a8632d",
+    "mathjax/mathmaps/en.json": "f8007b522fa58710ffd495402adeefeba40b5aa76d8fcbf88b1561ec7cf02176",
+    "mathjax/mathmaps/nemeth.json": "16f30ad5bc7db02bbcce4623b108626f1a73d65660799891f23efd76dcaa333e",
+    "newcm/mjx-ncm-zero.woff2": "bffb401878772d813b9da4cdfdead61436d87175a32baada00bfa7455d1b9961",
+    "newcm/mjx-ncm-n.woff2": "d0024b2948cdfc34b1693283459791d50e0769ff81a47f082db5bc6737e267ad",
+    "newcm/mjx-ncm-brk.woff2": "fe3268dc6d731e2d25a4ecb09fa877e35e8624fe154bea14354a26b3866511e1",
+    "newcm/mjx-ncm-lo.woff2": "06c120b75bd77b0fbd3ed526c04311a8886f14de7d076e1cfe8ef4d1fe494118",
+    "newcm/mjx-ncm-s5.woff2": "00a3fb74bec52ae36f6a3227b27955dd70dd5c21c16b9584374f40650839d657",
+}
+LICENSE_INPUTS = {
+    f"MathJax {MATHJAX_VERSION}": ("mathjax-apache-2.0.txt", "Apache-2.0", "https://github.com/mathjax/MathJax"),
+    f"MathJax NewCM fonts {FONT_VERSION}": ("newcm-apache-2.0.txt", "Apache-2.0", "https://github.com/mathjax/MathJax-fonts"),
+    f"Reveal.js {REVEAL_VERSION}": ("reveal-mit.txt", "MIT", "https://github.com/hakimel/reveal.js"),
+    f"Plotly.js {PLOTLY_VERSION}": ("plotly-mit.txt", "MIT", "https://github.com/plotly/plotly.js"),
+    f"Quarto CLI {QUARTO_VERSION} (build tool)": ("quarto-mit.txt", "MIT", "https://github.com/quarto-dev/quarto-cli"),
+    "Askr theme and extension": ("askr-mit.txt", "MIT", "https://github.com/arfiligol/askr"),
+    "Source Sans fonts": ("source-sans-ofl.txt", "OFL-1.1", "https://github.com/adobe-fonts/source-sans"),
+    "IBM Plex fonts": ("ibm-plex-ofl.txt", "OFL-1.1", "https://github.com/IBM/plex"),
+    "Schibsted Grotesk fonts": ("schibsted-grotesk-ofl.txt", "OFL-1.1", "https://github.com/Schibsted/Schibsted-Grotesk"),
+    "Lucide and Feather icons": ("lucide-isc-feather-mit.txt", "ISC and MIT", "https://github.com/lucide-icons/lucide"),
+    "Quartz-derived design references": ("quartz-mit.txt", "MIT", "https://github.com/jackyzha0/quartz"),
+}
+ASSET_SOURCES = {
+    "mathjax/boldsymbol.js": f"https://cdn.jsdelivr.net/npm/mathjax@{MATHJAX_VERSION}/input/tex/extensions/boldsymbol.js",
+    "mathjax/speech-worker.js": f"https://cdn.jsdelivr.net/npm/mathjax@{MATHJAX_VERSION}/sre/speech-worker.js",
+    "mathjax/mathmaps/base.json": f"https://cdn.jsdelivr.net/npm/mathjax@{MATHJAX_VERSION}/sre/mathmaps/base.json",
+    "mathjax/mathmaps/en.json": f"https://cdn.jsdelivr.net/npm/mathjax@{MATHJAX_VERSION}/sre/mathmaps/en.json",
+    "mathjax/mathmaps/nemeth.json": f"https://cdn.jsdelivr.net/npm/mathjax@{MATHJAX_VERSION}/sre/mathmaps/nemeth.json",
+}
+FONT_FILES = tuple(Path(name).name for name in ASSETS if name.startswith("newcm/"))
+MAP_FILES = ("base.json", "en.json", "nemeth.json")
+WORKER_IMPORT = "importScripts('${Gi(n)}');"
+MATHJAX_BUNDLE_MARKER = "var __webpack_modules__="
+
+
+class PackageError(ValueError):
+    """An input does not match the verified offline package contract."""
+
+
+@dataclass(frozen=True)
+class HtmlTag:
+    name: str
+    attributes: dict[str, str | None]
+    start: int
+    end: int
+    raw: str
+
+
+@dataclass(frozen=True)
+class PackageInputs:
+    english_html: Path
+    chinese_html: Path
+    speaker_shell: Path
+    wrapper_script: Path
+    assets_dir: Path
+    licenses_dir: Path
+    output: Path
+    deck_id: str
+    starting_locale: str
+
+
+class TagCollector(HTMLParser):
+    """Record HTML start tags with exact source offsets for structural edits."""
+
+    def __init__(self, source: str):
+        super().__init__(convert_charrefs=False)
+        self.source = source
+        self.line_offsets = [0]
+        self.tags: list[HtmlTag] = []
+        for match in re.finditer("\n", source):
+            self.line_offsets.append(match.end())
+        self.feed(source)
+
+    def _record(self, name: str, attributes: list[tuple[str, str | None]]) -> None:
+        line, column = self.getpos()
+        start = self.line_offsets[line - 1] + column
+        raw = self.get_starttag_text()
+        self.tags.append(
+            HtmlTag(
+                name=name.lower(),
+                attributes={key.lower(): value for key, value in attributes},
+                start=start,
+                end=start + len(raw),
+                raw=raw,
+            )
+        )
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        self._record(tag, attrs)
+
+    def handle_startendtag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        self._record(tag, attrs)
+
+
+def parse_tags(source: str) -> list[HtmlTag]:
+    return TagCollector(source).tags
+
+
+class TitleCollector(HTMLParser):
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.in_title = False
+        self.parts: list[str] = []
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        if tag.lower() == "title":
+            self.in_title = True
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag.lower() == "title":
+            self.in_title = False
+
+    def handle_data(self, data: str) -> None:
+        if self.in_title:
+            self.parts.append(data)
+
+
+def document_title(source: str) -> str:
+    collector = TitleCollector()
+    collector.feed(source)
+    return " ".join("".join(collector.parts).split())
+
+
+def render_tag(tag: HtmlTag, updates: dict[str, str | None], remove: Sequence[str] = ()) -> str:
+    """Serialize one parsed tag while preserving unrelated attributes."""
+    attributes = {name: value for name, value in tag.attributes.items() if name not in remove}
+    attributes.update(updates)
+    pieces = [f"<{tag.name}"]
+    for name, value in attributes.items():
+        if value is None:
+            pieces.append(f" {name}")
+        else:
+            pieces.append(f' {name}="{html.escape(value, quote=True)}"')
+    pieces.append(" />" if tag.raw.rstrip().endswith("/>") else ">")
+    return "".join(pieces)
+
+
+def replace_spans(source: str, replacements: Sequence[tuple[int, int, str]]) -> str:
+    for start, end, replacement in sorted(replacements, reverse=True):
+        source = source[:start] + replacement + source[end:]
+    return source
+
+
+def locate_script(source: str, marker: str, path: Path) -> tuple[HtmlTag, int, int]:
+    for tag in parse_tags(source):
+        if tag.name != "script":
+            continue
+        closing = source.lower().find("</script", tag.end)
+        if closing < 0:
+            raise PackageError(f"{path}: script tag has no closing tag")
+        if marker in source[tag.end:closing]:
+            return tag, tag.end, closing
+    raise PackageError(f"{path}: required script marker not found: {marker}")
+
+
+def sha256(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def require_asset(assets_dir: Path, relative_path: str) -> Path:
+    asset = assets_dir / relative_path
+    if not asset.is_file():
+        raise PackageError(f"missing pinned asset: {asset}")
+    expected = ASSETS[relative_path]
+    actual = sha256(asset)
+    if actual != expected:
+        raise PackageError(
+            f"integrity mismatch for {relative_path}: expected {expected}, got {actual}"
+        )
+    return asset
+
+
+def data_uri(path: Path, media_type: str) -> str:
+    encoded = base64.b64encode(path.read_bytes()).decode("ascii")
+    return f"data:{media_type};base64,{encoded}"
+
+
+def base64_text(value: str) -> str:
+    return base64.b64encode(value.encode("utf-8")).decode("ascii")
+
+
+def read_text(path: Path, description: str) -> str:
+    if not path.is_file():
+        raise PackageError(f"missing {description}: {path}")
+    try:
+        return path.read_text(encoding="utf-8")
+    except UnicodeDecodeError as error:
+        raise PackageError(f"{description} is not UTF-8 text: {path}") from error
+
+
+def section_ids(tags: Sequence[HtmlTag]) -> list[str]:
+    return [
+        tag.attributes["id"]
+        for tag in tags
+        if tag.name == "section" and tag.attributes.get("id")
+    ]
+
+
+def validate_document(source: str, expected_language: str, path: Path) -> set[str]:
+    tags = parse_tags(source)
+    roots = [tag for tag in tags if tag.name == "html"]
+    if len(roots) != 1 or roots[0].attributes.get("lang") != expected_language:
+        raise PackageError(f"{path}: expected a single html root with lang={expected_language}")
+    sections = set(section_ids(tags))
+    if not sections:
+        raise PackageError(f"{path}: no explicitly identified slides were found")
+    other_language = "zh-TW" if expected_language == "en" else "en"
+    alternate_matches = [
+        tag for tag in tags
+        if tag.name == "link"
+        and tag.attributes.get("rel", "").lower() == "alternate"
+        and tag.attributes.get("hreflang") == other_language
+        and tag.attributes.get("href")
+    ]
+    if not alternate_matches:
+        raise PackageError(f"{path}: alternate language link for {other_language} is missing")
+    if MATHJAX_BUNDLE_MARKER not in source:
+        raise PackageError(f"{path}: Quarto MathJax 4 bundle marker not found")
+    if source.count(WORKER_IMPORT) != 1:
+        raise PackageError(f"{path}: expected one pinned MathJax speech worker anchor")
+    for font in FONT_FILES:
+        if source.count(f'url("%%URL%%/{font}")') != 1:
+            raise PackageError(f"{path}: expected one MathJax font record for {font}")
+    return sections
+
+
+def css_text_from_data_uri(href: str) -> str:
+    if not href.startswith("data:text/css,"):
+        return ""
+    return unquote(href.split(",", 1)[1])
+
+
+def strip_speaker_transport(source: str, path: Path) -> str:
+    """Remove Quarto's opener/postMessage script; Askr owns this transport."""
+    removals = []
+    for tag in parse_tags(source):
+        if tag.name != "script":
+            continue
+        closing = source.lower().find("</script", tag.end)
+        if closing < 0:
+            raise PackageError(f"{path}: speaker shell contains an unclosed script")
+        script = source[tag.end:closing]
+        if "window.opener" in script and "postMessage" in script:
+            closing_end = source.find(">", closing)
+            if closing_end < 0:
+                raise PackageError(f"{path}: speaker transport script has no closing delimiter")
+            removals.append((tag.start, closing_end + 1, ""))
+    if len(removals) != 1:
+        raise PackageError(
+            f"{path}: expected one Quarto opener/postMessage transport script; found {len(removals)}"
+        )
+    shell = replace_spans(source, removals)
+    external_resources = [
+        tag.attributes.get("src") or tag.attributes.get("href")
+        for tag in parse_tags(shell)
+        if tag.name in ("link", "script", "img")
+        and (tag.attributes.get("src") or tag.attributes.get("href"))
+        and not str(tag.attributes.get("src") or tag.attributes.get("href")).startswith(("data:", "#"))
+    ]
+    if external_resources:
+        raise PackageError(
+            f"{path}: speaker shell still references external/relative resources: "
+            + ", ".join(str(item) for item in external_resources[:8])
+        )
+    return shell
+
+
+def prepare_locale(
+    source: str,
+    path: Path,
+    language: str,
+    assets_dir: Path,
+    deck_id: str,
+) -> str:
+    validate_document(source, language, path)
+    tags = parse_tags(source)
+    roots = [tag for tag in tags if tag.name == "html"]
+    heads = [tag for tag in tags if tag.name == "head"]
+    if len(heads) != 1:
+        raise PackageError(f"{path}: expected one head element")
+
+    theme_links = []
+    for tag in tags:
+        if tag.name == "link" and tag.attributes.get("rel", "").lower() == "stylesheet":
+            css = css_text_from_data_uri(tag.attributes.get("href") or "")
+            if "--askr-slide-bg" in css:
+                theme_links.append(tag)
+    if len(theme_links) != 1:
+        raise PackageError(f"{path}: expected exactly one embedded Askr slide theme stylesheet")
+
+    edits: list[tuple[int, int, str]] = []
+    root = roots[0]
+    edits.append(
+        (
+            root.start,
+            root.end,
+            render_tag(root, {
+                "data-askr-slides-standalone": "true",
+                "data-askr-slides-deck-id": deck_id,
+            }),
+        )
+    )
+    theme = theme_links[0]
+    edits.append((theme.start, theme.end, render_tag(theme, {"data-askr-slides-theme": "true"})))
+    prepared = replace_spans(source, edits)
+
+    prepared_tags = parse_tags(prepared)
+    head = next(tag for tag in prepared_tags if tag.name == "head")
+    # Tell MathJax's documented loader to serve the pinned extension as data.
+    # The priority-1 path filter stops the default URL prefix/suffix processing.
+    extension_path = "mathjax/boldsymbol.js"
+    extension = data_uri(require_asset(assets_dir, extension_path), "text/javascript")
+    loader_config = (
+        "<script>window.MathJax=window.MathJax||{};"
+        "const __askrLoader=window.MathJax.loader||{};"
+        "window.MathJax.loader=Object.assign({},__askrLoader,{"
+        "source:Object.assign({},__askrLoader.source,{\"[tex]/boldsymbol\":"
+        + json.dumps(extension + "#boldsymbol.js")
+        + "}),pathFilters:[[resource=>!resource.name.startsWith('data:'),1],"
+        "...(__askrLoader.pathFilters||[])]});</script>\n"
+    )
+
+    engine_tag, _, _ = locate_script(prepared, MATHJAX_BUNDLE_MARKER, path)
+    prepared = prepared[:engine_tag.start] + loader_config + prepared[engine_tag.start:]
+    # Re-find after insertion; offsets changed, but HTMLParser keeps edits structural.
+    _, worker_start, worker_end = locate_script(prepared, WORKER_IMPORT, path)
+    worker_source = prepared[worker_start:worker_end]
+    speech_worker = data_uri(
+        require_asset(assets_dir, "mathjax/speech-worker.js"), "text/javascript"
+    )
+    maps: dict[str, str] = {}
+    for filename in MAP_FILES:
+        map_path = require_asset(assets_dir, f"mathjax/mathmaps/{filename}")
+        maps[filename] = read_text(map_path, f"MathJax speech map {filename}")
+    maps_json_base64 = base64_text(json.dumps(maps, ensure_ascii=False, separators=(",", ":")))
+    worker_prelude = (
+        "const __askrMaps=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob("
+        + json.dumps(maps_json_base64)
+        + "),c=>c.charCodeAt(0))));"
+        "const __askrFetch=self.fetch.bind(self);"
+        "self.fetch=(input,options)=>{const key=String(input).split('/').pop();"
+        "if(Object.prototype.hasOwnProperty.call(__askrMaps,key))"
+        "return Promise.resolve(new Response(__askrMaps[key],"
+        "{headers:{'Content-Type':'application/json'}}));"
+        "return __askrFetch(input,options)};self.maps='file:///sre/mathmaps';"
+    )
+    patched_worker = worker_source.replace(
+        WORKER_IMPORT,
+        worker_prelude + "importScripts(" + json.dumps(speech_worker) + ");",
+        1,
+    )
+    if patched_worker == worker_source:
+        raise PackageError(f"{path}: MathJax worker anchor was not changed")
+    prepared = prepared[:worker_start] + patched_worker + prepared[worker_end:]
+
+    embedded_fonts: dict[str, str] = {}
+    for filename in FONT_FILES:
+        relative_path = f"newcm/{filename}"
+        font = require_asset(assets_dir, relative_path)
+        embedded_fonts[filename] = data_uri(font, "font/woff2")
+        marker = f'url("%%URL%%/{filename}")'
+        if prepared.count(marker) != 1:
+            raise PackageError(f"{path}: MathJax font marker changed unexpectedly: {filename}")
+        prepared = prepared.replace(marker, f'url("{embedded_fonts[filename]}")', 1)
+
+    # Reject relative/external runtime requests that Quarto should already have embedded.
+    remaining_external = [
+        tag.attributes.get("src") or tag.attributes.get("href")
+        for tag in parse_tags(prepared)
+        if tag.name in ("script", "link")
+        and (tag.attributes.get("src") or tag.attributes.get("href"))
+        and not str(tag.attributes.get("src") or tag.attributes.get("href")).startswith(("data:", "#"))
+        and tag.attributes.get("rel") != "alternate"
+    ]
+    if remaining_external:
+        raise PackageError(
+            f"{path}: generated output still has external/relative runtime assets: "
+            + ", ".join(str(item) for item in remaining_external[:8])
+        )
+    return prepared
+
+
+def asset_manifest(assets_dir: Path) -> list[dict[str, str]]:
+    manifest = []
+    for relative_path, expected in ASSETS.items():
+        asset = require_asset(assets_dir, relative_path)
+        manifest.append({
+            "path": relative_path,
+            "sha256": expected,
+            "package": "mathjax@4.0.0" if relative_path.startswith("mathjax/") else "@mathjax/mathjax-newcm-font@4.0.0",
+            "license": "Apache-2.0",
+            "source": ASSET_SOURCES.get(relative_path)
+            or f"https://cdn.jsdelivr.net/npm/@mathjax/mathjax-newcm-font@{FONT_VERSION}/chtml/woff2/{asset.name}",
+        })
+    return manifest
+
+
+def license_notices(licenses_dir: Path) -> list[dict[str, str]]:
+    notices = []
+    for package, (filename, license_id, source_url) in LICENSE_INPUTS.items():
+        license_text = read_text(licenses_dir / filename, f"license text for {package}")
+        notices.append({
+            "package": package,
+            "license": license_id,
+            "source": source_url,
+            "license_text": license_text,
+        })
+    return notices
+
+
+def safe_json_script(value: object) -> str:
+    return json.dumps(value, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
+
+
+def build_outer_document(
+    english: str,
+    chinese: str,
+    speaker_shell: str,
+    wrapper_script: str,
+    manifest: list[dict[str, str]],
+    notices: list[dict[str, str]],
+    deck_id: str,
+    starting_locale: str,
+    title: str,
+) -> str:
+    payload = safe_json_script({"en": english, "zh-TW": chinese})
+    shell_payload = safe_json_script(speaker_shell)
+    manifest_payload = safe_json_script(manifest)
+    licenses_payload = safe_json_script(notices)
+    safe_deck_id = html.escape(deck_id, quote=True)
+    safe_title = html.escape(title, quote=True)
+    return f'''<!doctype html>
+<html lang="{starting_locale}" data-askr-slides-standalone="true" data-askr-slides-deck-id="{safe_deck_id}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{safe_title}</title>
+  <style>html,body{{width:100%;height:100%;margin:0;overflow:hidden}}#askr-slides-audience{{position:fixed;inset:0;width:100%;height:100%}}#askr-slides-audience iframe{{display:block;width:100%;height:100%;border:0}}</style>
+</head>
+<body>
+  <main id="askr-slides-audience" aria-label="Presentation"></main>
+  <script id="askr-slides-locale-documents" type="application/json">{payload}</script>
+  <script id="askr-slides-speaker-shell" type="application/json">{shell_payload}</script>
+  <script id="askr-slides-asset-integrity" type="application/json">{manifest_payload}</script>
+  <script id="askr-slides-license-notices" type="application/json">{licenses_payload}</script>
+  <script>{wrapper_script}</script>
+</body>
+</html>
+'''
+
+
+def parse_arguments(argv: Sequence[str] | None = None) -> PackageInputs:
+    parser = argparse.ArgumentParser(
+        description=(
+            "Package Quarto-generated English and Traditional Chinese Reveal.js "
+            "slides into one offline HTML document."
+        ),
+        epilog=(
+            "Assets are pinned by SHA-256 to MathJax 4.0.0 and its NewCM font "
+            "package. The assets directory must contain mathjax/{boldsymbol.js, "
+            "speech-worker.js, mathmaps/*.json} and newcm/*.woff2 from the "
+            "pinned npm packages. License directory filenames: "
+            + ", ".join(filename for filename, _, _ in LICENSE_INPUTS.values())
+            + ". This candidate fails if generated HTML shape or external-resource "
+            "closure changes. See README.md for the source-asset extraction map."
+        ),
+    )
+    parser.add_argument("--en-html", type=Path, required=True, help="Quarto output HTML for lang=en")
+    parser.add_argument("--zh-tw-html", type=Path, required=True, help="Quarto output HTML for lang=zh-TW")
+    parser.add_argument("--speaker-shell", type=Path, required=True, help="Quarto Reveal speaker-view.html shell")
+    parser.add_argument("--wrapper-js", type=Path, required=True, help="Askr standalone presenter wrapper JavaScript")
+    parser.add_argument("--assets-dir", type=Path, required=True, help="Pinned assets extracted from mathjax@4.0.0 and @mathjax/mathjax-newcm-font@4.0.0")
+    parser.add_argument("--licenses-dir", type=Path, required=True, help="Directory containing the license text filenames listed by --help")
+    parser.add_argument("--deck-id", default="floating-2q1c", help="Stable deck identifier (letters, digits, dot, underscore, hyphen)")
+    parser.add_argument("--starting-locale", choices=("en", "zh-TW"), default="en", help="Locale initially shown when the file opens")
+    parser.add_argument("--output", type=Path, required=True, help="Destination single-file HTML path")
+    parsed = parser.parse_args(argv)
+    return PackageInputs(
+        english_html=parsed.en_html,
+        chinese_html=parsed.zh_tw_html,
+        speaker_shell=parsed.speaker_shell,
+        wrapper_script=parsed.wrapper_js,
+        assets_dir=parsed.assets_dir,
+        licenses_dir=parsed.licenses_dir,
+        output=parsed.output,
+        deck_id=parsed.deck_id,
+        starting_locale=parsed.starting_locale,
+    )
+
+
+def validate_inputs(inputs: PackageInputs) -> None:
+    paths = (
+        inputs.english_html,
+        inputs.chinese_html,
+        inputs.speaker_shell,
+        inputs.wrapper_script,
+    )
+    for path in paths:
+        if not path.is_file():
+            raise PackageError(f"input file does not exist: {path}")
+    if inputs.output.resolve() in {path.resolve() for path in paths}:
+        raise PackageError("output path must differ from all source inputs")
+    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", inputs.deck_id):
+        raise PackageError("deck ID must use only letters, digits, dot, underscore, or hyphen")
+    shell = read_text(inputs.speaker_shell, "Quarto speaker view shell")
+    for selector in ("current-slide", "upcoming-slide", "speaker-controls"):
+        if selector not in shell:
+            raise PackageError(f"speaker shell is missing required selector: #{selector}")
+    wrapper = read_text(inputs.wrapper_script, "Askr standalone wrapper script")
+    for contract in ("askr-slides-locale-documents", "askr-slides-speaker-shell", "askr-slides-audience"):
+        if contract not in wrapper:
+            raise PackageError(f"wrapper script does not implement the expected contract: {contract}")
+    for asset in ASSETS:
+        require_asset(inputs.assets_dir, asset)
+    license_notices(inputs.licenses_dir)
+
+
+def make_package(inputs: PackageInputs) -> dict[str, object]:
+    validate_inputs(inputs)
+    english_source = read_text(inputs.english_html, "Quarto English slide output")
+    chinese_source = read_text(inputs.chinese_html, "Quarto Traditional Chinese slide output")
+    english_sections = validate_document(english_source, "en", inputs.english_html)
+    chinese_sections = validate_document(chinese_source, "zh-TW", inputs.chinese_html)
+    if english_sections != chinese_sections:
+        missing_zh = sorted(english_sections - chinese_sections)
+        missing_en = sorted(chinese_sections - english_sections)
+        raise PackageError(f"locale slide IDs differ; missing zh-TW={missing_zh}, missing en={missing_en}")
+
+    english = prepare_locale(english_source, inputs.english_html, "en", inputs.assets_dir, inputs.deck_id)
+    chinese = prepare_locale(chinese_source, inputs.chinese_html, "zh-TW", inputs.assets_dir, inputs.deck_id)
+    raw_shell = read_text(inputs.speaker_shell, "Quarto Reveal speaker view shell")
+    shell = strip_speaker_transport(raw_shell, inputs.speaker_shell)
+    wrapper = read_text(inputs.wrapper_script, "Askr standalone presenter wrapper script")
+    document = build_outer_document(
+        english,
+        chinese,
+        shell,
+        wrapper,
+        asset_manifest(inputs.assets_dir),
+        license_notices(inputs.licenses_dir),
+        inputs.deck_id,
+        inputs.starting_locale,
+        document_title(english_source) or inputs.deck_id,
+    )
+    inputs.output.parent.mkdir(parents=True, exist_ok=True)
+    inputs.output.write_text(document, encoding="utf-8")
+    return {
+        "output": str(inputs.output),
+        "bytes": inputs.output.stat().st_size,
+        "deck_id": inputs.deck_id,
+        "languages": ["en", "zh-TW"],
+        "starting_locale": inputs.starting_locale,
+        "slides": len(english_sections),
+        "pinned_assets": len(ASSETS),
+        "license_notices": len(LICENSE_INPUTS),
+        "sha256": sha256(inputs.output),
+    }
+
+
+def main(argv: Sequence[str] | None = None) -> int:
+    try:
+        inputs = parse_arguments(argv)
+        result = make_package(inputs)
+    except PackageError as error:
+        print(f"packager: error: {error}", file=sys.stderr)
+        return 2
+    print(json.dumps(result, ensure_ascii=False, indent=2))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
