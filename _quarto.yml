@@ -6,6 +6,7 @@ project:
     - "*.md"
     - "components/*.qmd"
     - "gallery/**/*.qmd"
+    - "slides/**/*.qmd"
     - "usage/*.qmd"
     - "notebooks/*.ipynb"
     - "!README.md"
@@ -14,6 +15,7 @@ project:
   resources:
     - askr-versions.json
     - LICENSE
+    - slides/floating-2q1c/assets/plotly.LICENSE.txt
     - "!archives/**"
 
 lang: en
@@ -56,6 +58,8 @@ website:
         text: Gallery
       - href: components.qmd
         text: Components
+      - href: slides/index.qmd
+        text: Slides
       - href: usage/add-askr.qmd
         text: Usage
       - href: credits.qmd
@@ -111,6 +115,18 @@ website:
               href: components/chart-viewer.qmd
         - text: "Saved notebook output"
           href: notebook-output.qmd
+    - id: slides
+      title: "Pages"
+      style: docked
+      contents:
+        - text: "Templates"
+          href: slides/index.qmd
+        - text: "Floating 2Q1C"
+          href: slides/floating-2q1c/index.qmd
+        - text: "Presentation controls"
+          href: slides/controls.qmd
+        - text: "Author articles and slides"
+          href: slides/authoring.qmd
     - id: usage
       title: "Pages"
       style: docked

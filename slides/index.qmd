@@ -1,0 +1,23 @@
+---
+title: Slides
+description: Build a readable article and a presentation from one Quarto source.
+---
+
+## Floating 2Q1C
+
+How much can a circuit's frequencies tell us about its local electric fields? This example follows two superconducting qubits and a tunable coupler from the circuit model to the quantities used to compare field distributions. The article and slides share figures, equations, and a Plotly demonstration.
+
+[Read the article](floating-2q1c/index.qmd){.btn .btn-outline-secondary} [Open the slides](floating-2q1c/slides.html){.btn .btn-outline-secondary} [Try the Plotly slide](floating-2q1c/slides.html#/regional-participation)
+
+## Compare the templates
+
+Each link opens the same presentation. Change the theme or appearance from the presentation controls to compare the current slide in place.
+
+| Theme | Light | Dark |
+|---|---|---|
+| Spring Glass | [Light](floating-2q1c/slides.html?theme=spring-glass&mode=light){aria-label="Spring Glass Light"} | [Dark](floating-2q1c/slides.html?theme=spring-glass&mode=dark){aria-label="Spring Glass Dark"} |
+| Tech Slate | [Light](floating-2q1c/slides.html?theme=tech-slate&mode=light){aria-label="Tech Slate Light"} | [Dark](floating-2q1c/slides.html?theme=tech-slate&mode=dark){aria-label="Tech Slate Dark"} |
+| Nordic Calm | [Light](floating-2q1c/slides.html?theme=nordic-calm&mode=light){aria-label="Nordic Calm Light"} | [Dark](floating-2q1c/slides.html?theme=nordic-calm&mode=dark){aria-label="Nordic Calm Dark"} |
+| Coffee Terminal | [Light](floating-2q1c/slides.html?theme=coffee-terminal&mode=light){aria-label="Coffee Terminal Light"} | [Dark](floating-2q1c/slides.html?theme=coffee-terminal&mode=dark){aria-label="Coffee Terminal Dark"} |
+
+See the [presentation controls](controls.qmd) for keyboard shortcuts and using two displays. The [authoring guide](authoring.qmd) covers both outputs and slide layouts.

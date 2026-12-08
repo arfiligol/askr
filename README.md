@@ -20,18 +20,18 @@ native authoring and site behavior.
 
 Quarto remains responsible for authoring, rendering, site navigation, search,
 the table of contents, and native document behavior. Askr is an installable
-HTML format that styles those pages and adds documented scientific reading
-components.
+extension that provides the `askr-html` document format and the `askr-revealjs`
+presentation format. [Build an article and slides from one Quarto source](https://arfiligol.github.io/askr/slides/authoring.html).
 
 ## Quick start
 
-Askr `v0.16.2` supports stable Quarto `>=1.9.38 <1.11`; the gallery and CI
-baseline is Quarto `1.10.18`.
+Askr `v0.17.0` supports stable Quarto `>=1.9.38 <1.12`. The gallery and CI
+build with Quarto `1.11.9`.
 
 Install the current stable release:
 
 ```bash
-quarto add arfiligol/askr@v0.16.2 --no-prompt
+quarto add arfiligol/askr@v0.17.0 --no-prompt
 ```
 
 Create `_quarto.yml`:
@@ -76,6 +76,7 @@ quarto preview .
 | Static figures or interactive charts | [Figures](https://arfiligol.github.io/askr/components/figures.html) · [Image viewer](https://arfiligol.github.io/askr/components/image-viewer.html) · [Chart viewer](https://arfiligol.github.io/askr/components/chart-viewer.html) |
 | Organize Areas, pages, and section links | [Navigation](https://arfiligol.github.io/askr/usage/navigation.html) · [Layout gallery](https://arfiligol.github.io/askr/gallery/layout.html) |
 | Set a reading width, language menu, or site announcement | [Add Askr](https://arfiligol.github.io/askr/usage/add-askr.html) · [Language selector](https://arfiligol.github.io/askr/usage/languages.html) · [Announcements](https://arfiligol.github.io/askr/usage/announcements.html) |
+| Build slides from a Quarto article | [Slides gallery](https://arfiligol.github.io/askr/slides/) · [Authoring guide](https://arfiligol.github.io/askr/slides/authoring.html) |
 | Change theme tokens and local styles | [Token customization](https://arfiligol.github.io/askr/usage/tokens.html) |
 
 ## Customize

@@ -30,6 +30,7 @@ ARCHIVED_SITES = (
     "v0.15.4",
     "v0.16.0",
     "v0.16.1",
+    "v0.16.2",
 )
 MODERN_ARCHIVES = ARCHIVED_SITES[1:]
 
@@ -151,6 +152,8 @@ def main() -> None:
     copy_directory(ROOT / "_extensions" / "askr", child / "_extensions" / "askr")
     copy_directory(ROOT / "components" / "images", child / "components" / "images")
     copy_file(ROOT / "components" / "references.bib", child / "components" / "references.bib")
+    slide_assets = Path("slides/floating-2q1c/assets")
+    copy_directory(ROOT / slide_assets, child / slide_assets)
     subprocess.run(["quarto", "render", str(child)], cwd=ROOT, check=True)
 
 

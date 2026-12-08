@@ -2,11 +2,11 @@
 title: "Add Askr"
 ---
 
-`0.16.2` is the current release. The public format is `askr-html`. Quiet Quartz
-is the visual theme.
+`0.17.0` is the current release. Use `askr-html` for documents and
+[`askr-revealjs` for presentations](../slides/authoring.qmd).
 
 ```bash
-quarto add arfiligol/askr@v0.16.2 --no-prompt
+quarto add arfiligol/askr@v0.17.0 --no-prompt
 ```
 
 ```yaml
@@ -35,10 +35,13 @@ files inside `_extensions/arfiligol/askr`.
 
 ## Quarto compatibility
 
-Askr 0.16.2 retains support for stable Quarto releases in `>=1.9.38 <1.11`.
-Quarto 1.10.18 remains the reproducible gallery and CI baseline; consumers
-may use a stable release inside the supported range instead of that exact patch.
-Older tags retain their original requirements.
+Askr 0.17.0 supports stable Quarto releases in `>=1.9.38 <1.12`.
+The Gallery and its publishing workflow use Quarto 1.11.9.
+
+To upgrade an existing project, install [Quarto 1.11.9](https://github.com/quarto-dev/quarto-cli/releases/tag/v1.11.9)
+and check it with `quarto --version`. Quarto 1.11 requires macOS 12 or later on
+Mac. Run the Askr install command above and use `quarto preview` to check your
+site. You can also upgrade Askr with the supported Quarto version you already use.
 
 Set `respect-user-color-scheme: true` to follow the reader's system preference.
 Set `smooth-scroll: false` for consumers using the RequireJS compatibility setup.
@@ -92,16 +95,5 @@ Unset values produce no facts row. See [Tables](../components/tables.qmd),
 [Mathematics](../components/mathematics.qmd) and [Figures](figures.qmd) for
 table classes, three-level Copy settings and the wide-figure utility.
 
-Actual non-executing renders and browser observations cover stable 1.9.38
-and 1.10.18, plus 1.10.16 as a diagnostic prerelease across upstream Sass
-changes. This is not an observation of every intervening patch or a promise
-that prereleases are supported. The native grouped-tab runtime, Bootstrap tab
-implementation and tabset markup used by Askr were unchanged at the inspected
-boundaries. Exact inputs, findings and limits are recorded in
-[the validation receipt](../VALIDATION.md).
-
-Before extending the range, inspect upstream changes to native tabs, theme
-switching, navigation/search and grid markup, then render and operate the
-affected Askr components using the proposed version. Quarto 1.11 is excluded
-from this candidate because it changes navigation and theme-control markup;
-support requires its own investigation, not a multi-version adapter framework.
+The prior compatibility checks for native grouped tabs and Sass changes
+are recorded in [the validation receipt](../VALIDATION.md).

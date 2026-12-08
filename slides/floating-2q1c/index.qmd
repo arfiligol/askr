@@ -1,0 +1,251 @@
+---
+title: "From a floating circuit to local surface participation"
+subtitle: "A modeling thread for a two-qubit, one-coupler device"
+author: "Askr scientific lesson"
+date: 2026-12-08
+lang: en
+mathjax4-url: &mathjax4 "https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js"
+format:
+  askr-html:
+    html-math-method:
+      method: mathjax
+      url: *mathjax4
+    toc: true
+    format-links: false
+    css: assets/lesson.css
+    include-in-header:
+      - text: |
+          <script defer src="assets/plotly-basic-3.1.0.min.js"></script>
+    include-after-body:
+      - text: |
+          <script src="assets/plotly-slide.js"></script>
+  askr-revealjs:
+    output-file: slides.html
+    slide-level: 3
+    footer: "Floating 2Q1C · Sources and speaker notes"
+    slide-number: c
+    css: assets/lesson.css
+    include-in-header:
+      - text: |
+          <script defer src="assets/plotly-basic-3.1.0.min.js"></script>
+          <link rel="alternate" hreflang="zh-TW" href="../../zh-TW/slides/floating-2q1c/slides.html">
+    include-after-body:
+      - text: |
+          <script src="assets/plotly-slide.js"></script>
+execute:
+  echo: false
+---
+
+::: {.content-hidden when-format="revealjs"}
+
+A floating two-qubit, one-coupler (2Q1C) circuit is a useful case study in why a normal-mode frequency is not a complete description of a device. The circuit gives candidate mode voltages; electrostatic terminal responses turn those voltages into spatial fields; only then can an interface-specific electric-energy fraction be evaluated. Each step has its own assumptions and checks.
+
+[Open the slide version](slides.html){.btn .btn-outline-secondary}
+
+:::
+
+## From topology to modes {#from-topology .askr-section}
+
+::: {.askr-slide-kicker}
+Treat every floating island as a node before reducing the circuit.
+:::
+
+### Eight islands, three floating subsystems {#circuit-model}
+
+::::: {.columns}
+
+::: {.column width="57%"}
+
+![Conceptual topology of the eight islands.](assets/floating-topology.svg){fig-alt="Eight floating islands connect capacitively. Three pairs have junction inductance and shunt capacitance. Both passive pads couple to the two coupler terminals. All eight islands have capacitance to the same reference."}
+
+:::
+
+:::: {.column width="41%"}
+
+::: {.askr-row-guides}
+
+| Part | Model |
+|:---|:---|
+| $Q_1$, $C$, $Q_2$ | Three junction branches and their shunt capacitance |
+| $P_1$, $P_2$ | Each pad couples capacitively to its adjacent qubit and both coupler terminals |
+| Every island | Capacitance to reference $G$ |
+
+:::
+
+The full capacitance matrix also includes the parasitic terms.
+
+::::
+
+:::::
+
+::: {.content-hidden when-format="revealjs"}
+
+Floating islands have no direct conducting path to the reference. Their coupling to it enters the capacitance matrix. Solve for each island's voltage with the full network and its charge constraints before reducing to the three dynamical coordinates. The sketch adapts the conceptual floating-node topology discussed in the author's *Floating 2Q1C* research talk; device geometry and material parameters belong to the model inputs.
+
+:::
+
+### Linearization yields a generalized eigenproblem {#normal-modes}
+
+::: {.askr-derivation}
+
+For small flux deviations $\boldsymbol\Phi$ about a stable operating point, the lossless linearized circuit obeys
+
+$$
+\mathbf C\ddot{\boldsymbol\Phi}+\mathbf K\boldsymbol\Phi=0.
+$$ {#eq-circuit-motion}
+
+Here $\mathbf C$ is the capacitance matrix and $\mathbf K$ is the potential-energy Hessian with respect to flux. Substituting $\boldsymbol\Phi(t)=\mathbf v_m e^{i\omega_m t}$ gives
+
+$$
+\mathbf K\mathbf v_m=\omega_m^2\mathbf C\mathbf v_m.
+$$ {#eq-generalized-mode}
+
+The generalized eigenproblem gives candidate angular frequencies $\omega_m$ and mode shapes $\mathbf v_m$. Node voltage is $\dot{\boldsymbol\Phi}$, so voltage and flux modes share the same relative island pattern.
+
+::: {.content-hidden when-format="revealjs"}
+
+The mode pattern drives the electrostatic field reconstruction. Normalization must be declared because it changes amplitudes, while a consistent participation ratio is invariant to an overall scale. The corresponding spatial reconstruction is described in @eq-field-reconstruction.
+
+:::
+
+:::
+
+::: {.askr-row-guides}
+
+| Stage | What it supplies | What it does not establish |
+|:--|:--|:--|
+| Circuit model | Candidate frequencies and node-voltage patterns | Local interface fields |
+| Electrostatic basis | Spatial response to declared terminal excitations | The mode by itself |
+| Regional energy | Fraction stored in a chosen material region | A lifetime without loss parameters |
+
+:::
+
+::: {.notes}
+For a conservative linear circuit, C is positive definite on the chosen independent coordinates and K is symmetric for reciprocal branches. This is a small-signal model; nonlinear junction dynamics and drive-dependent effects require additional analysis.
+:::
+
+## Frequency is not a field map {#frequency-not-field-map .askr-section}
+
+::: {.askr-slide-kicker}
+An eigenvalue does not uniquely specify how its eigenvector is distributed.
+:::
+
+### Rotate a two-coordinate basis while keeping the spectrum fixed {#regional-participation}
+
+Rotate the eigenvectors while keeping $\omega_1=1$ and $\omega_2=2$ fixed.
+
+::: {.content-hidden when-format="revealjs"}
+
+Let $\mathbf C=\mathbf I$, $\mathbf K_0=\mathrm{diag}(1,4)$, and $\mathbf K(\theta)=\mathbf R(\theta)\mathbf K_0\mathbf R(\theta)^\mathsf T$. Rotation changes coordinate weights while the dimensionless angular eigenfrequencies $\omega_1=1$ and $\omega_2=2$ remain fixed. With projector $\mathbf P_1=\mathrm{diag}(1,0)$ onto coordinate 1, $p_{1,1}=\cos^2\theta$ and $p_{2,1}=\sin^2\theta$. The source example uses this isospectral construction to show that mode frequency alone does not determine local distribution.
+
+:::
+
+<div class="askr-toy-chart" role="group" aria-labelledby="mixing-control-label">
+  <label id="mixing-control-label" for="regional-mixing-angle">Eigenvector mixing angle θ: <output id="regional-mixing-angle-value" for="regional-mixing-angle">45°</output></label>
+  <input id="regional-mixing-angle" type="range" min="0" max="90" step="5" value="45" aria-describedby="mixing-model-note" data-askr-presenter-sync>
+  <div id="regional-participation-plot" role="img" aria-label="Interactive Plotly chart of normalized coordinate weights in two regions for two modes. The mixing angle changes the weights while the toy eigenfrequencies remain fixed." aria-describedby="mixing-model-note" data-askr-presenter-hover></div>
+</div>
+
+<p id="mixing-model-note" class="askr-figure-note">Adjust θ, hover for weights, or drag to zoom. Dimensionless example adapted from the author's Floating 2Q1C research talk.</p>
+
+::: {.notes}
+At theta = 0 degrees, each mode occupies one coordinate; at 45 degrees, each has equal squared coordinate amplitude on both; at 90 degrees, the coordinate weights exchange. This is an exactly isospectral family because K is orthogonally similar to the same diagonal matrix. It is a mathematical demonstration, not evidence about this device’s participation ratios. The source talk then applies this distinction to local surface participation; the lesson derives the field and energy steps separately below.
+:::
+
+## From node voltages to interface energy {#node-to-interface-energy .askr-section}
+
+::: {.askr-slide-kicker}
+Solve spatial basis fields once, then combine them with each mode vector.
+:::
+
+### Terminal basis responses reconstruct the mode field {#field-basis}
+
+For each independent terminal or island excitation, solve an electrostatic basis field $\mathbf b_i(\mathbf r)$ under a stated reference convention. For a linear electrostatic problem, the mode field follows by superposition:
+
+$$
+\mathbf E_m(\mathbf r)=\sum_i v_{m,i}\,\mathbf b_i(\mathbf r).
+$$ {#eq-field-reconstruction}
+
+The field in @eq-field-reconstruction is linear in mode voltages. Its energy is quadratic, so relative signs and cross terms matter. A basis solution is not itself the device mode, and scalar participation values from separate basis runs cannot generally be added to obtain a modal result.
+
+### A regional participation is an energy ratio {#surface-participation}
+
+For a declared dielectric region $R$ with real, linear, nondispersive permittivity $\epsilon(\mathbf r)$, the electric energy fraction is
+
+$$
+p_{m,R}=\frac{\int_R \epsilon(\mathbf r)|\mathbf E_m(\mathbf r)|^2\,\mathrm dV}
+{\int_{\mathrm{device}} \epsilon(\mathbf r)|\mathbf E_m(\mathbf r)|^2\,\mathrm dV}.
+$$ {#eq-surface-participation}
+
+Expanding $|\sum_i v_i\mathbf b_i|^2$ in @eq-field-reconstruction produces products $v_i^*v_j\,\mathbf b_i^*\!\cdot\mathbf b_j$. These cross terms explain why the full modal field must be combined before regional energies are integrated. Different interface regions also need not exhaust the denominator in @eq-surface-participation if the regions cover only selected materials.
+
+::: {.askr-derivation}
+
+$$
+U_R\propto \mathbf v_m^{\dagger}\mathbf C_R\mathbf v_m,
+\qquad \mathbf C_R=\left[\int_R\epsilon\,\mathbf b_i^*\!\cdot\mathbf b_j\,\mathrm dV\right]_{ij}.
+$$ {#eq-regional-quadratic}
+
+:::
+
+::: {.notes}
+This derivation assumes a linear electrostatic field problem and a consistent energy convention. For lossy dispersive materials, finite-thickness interface approximations, or superconducting kinetic inductance, the model must include the appropriate constitutive and energy terms. Do not quietly reinterpret this electrostatic ratio as a complete T1 prediction.
+:::
+
+## Validate the quantity you intend to use {#validate-target-quantity .askr-section}
+
+::: {.askr-slide-kicker}
+Agreement in frequency is necessary for some comparisons, but it is not validation of local energy.
+:::
+
+### Compare the same mode, geometry, and region definition {#validation}
+
+| Check | Compare | Why |
+|:--|:--|:--|
+| Modal identity | Angular frequency and island-voltage pattern | Avoid comparing different modes near a crossing |
+| Spatial solution | Terminal basis fields and reconstructed fields | Local energy is sensitive to field concentration |
+| Regional quantity | Same interface, thickness, permittivity, and denominator | Participation depends on the region definition |
+| Numerical stability | Mesh, edge treatment, and integration convergence | Sharp metal edges challenge local field estimates |
+
+At a fixed angular frequency, two models can still disagree in a small high-field region. Conversely, a regional participation does not predict $T_1$ by itself: the material loss tangent, other loss channels, and the validity of the interface model also matter.
+
+::: {.content-hidden when-format="revealjs"}
+
+For a dielectric-loss estimate, a commonly used weak-loss relation is $Q^{-1}\approx\sum_R p_R\tan\delta_R$, with additional channels added consistently. Turning $Q$ into $T_1$ also requires the mode frequency and a defensible set of loss parameters. These quantities are not supplied by the toy chart.
+
+:::
+
+### Test the prediction and diagnose the basis {#validation-paths}
+
+::: {.askr-row-guides}
+
+| Path | Inputs | Output |
+|:---|:---|:---|
+| Full wave (FW) | Geometry, materials, and junction inductances | Numerical reference for frequency, field, and participation |
+| ES-circuit | Electrostatic basis and independent circuit modes | Predicted field and participation for each mode |
+| ES-fit | Full-wave field and the electrostatic basis | Projection residual showing how much of the field the basis can represent |
+
+:::
+
+With a small projection residual and a large prediction error, check the circuit weights, mode pairing, and voltage reconstruction, following the comparison workflow discussed in the author's *Floating 2Q1C* research talk.
+
+::: {.content-hidden when-format="revealjs"}
+
+Compare both methods on shared geometry, material regions, and energy normalization. Align the phase of each full-wave mode before comparing field residuals. A large residual calls for checking mesh and field transfer before judging the electrostatic basis. To evaluate reuse across an inductance sweep, compare the initial mesh and basis costs plus the per-point work for each method at comparable output accuracy.
+
+:::
+
+### Scope and evidence boundary {#scope}
+
+This lesson defines a reusable reasoning chain, not a result for a particular chip. No device-specific dimensions, simulated fields, measured frequencies, participation values, or coherence times are included. The toy Plotly chart is generated from its stated two-coordinate matrix model; the circuit drawing is conceptual. A research claim would need traceable geometry, solver settings, convergence evidence, material assumptions, and comparison data.
+
+::: {.notes}
+This separation is useful when designing a hybrid workflow: circuit analysis can select candidate modes and sweeps; electrostatics can estimate local electric-energy distribution; a full-wave solver or measurement may be needed to assess missing physics. No runtime or accuracy improvement is asserted here.
+:::
+
+### Reading trail {#references}
+
+- Author's *Floating 2Q1C* research talk. Conceptual source for the topology, two-mode isospectral coordinate-weight illustration and field-reconstruction discussion.
+- Z. Wang *et al.*, [“SesQ: A Surface Electrostatic Simulator for Precise Energy Participation Ratio Simulation in Superconducting Qubits”](https://arxiv.org/abs/2603.28524), arXiv:2603.28524 (2026). A recent method paper on surface electrostatic field and energy-participation calculations.
+- J. M. Martinis, [“Surface loss calculations and design of a superconducting transmon qubit with tapered wiring”](https://www.nature.com/articles/s41534-022-00530-6), *npj Quantum Information* **8**, 26 (2022). Background on participation-based surface-loss design.
+- A. Blais *et al.*, [“Circuit quantum electrodynamics”](https://doi.org/10.1103/RevModPhys.93.025005), *Reviews of Modern Physics* **93**, 025005 (2021). Review of circuit QED and mode-based circuit descriptions.
