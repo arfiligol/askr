@@ -44,6 +44,22 @@
       script.dataset.askrLoadFailed = 'true';
     }
   }, true);
+  document.addEventListener('load', event => {
+    const script = event.target;
+    if (script instanceof HTMLScriptElement && isConfiguredMathJaxScript(script)) {
+      script.dataset.askrLoadComplete = 'true';
+    }
+  }, true);
+
+  function withinTimeout(promise, milliseconds, message) {
+    let timeout;
+    return Promise.race([
+      promise,
+      new Promise((_, reject) => {
+        timeout = setTimeout(() => reject(new Error(message)), milliseconds);
+      })
+    ]).finally(() => clearTimeout(timeout));
+  }
 
   function mathJaxReady() {
     if (!mathJaxPromise) {
@@ -51,27 +67,34 @@
         const url = mathJaxUrl();
         if (!url) throw new Error('This page does not use the MathJax renderer');
         let library = [...document.scripts].find(isConfiguredMathJaxScript);
-        if (!window.MathJax?.typesetPromise) {
-          if (library?.dataset.askrLoadFailed) {
+        if (!window.MathJax?.startup?.promise && typeof window.MathJax?.typesetPromise !== 'function') {
+          if (library && (library.dataset.askrLoadFailed || library.dataset.askrLoadComplete ||
+              (document.readyState === 'complete' && library.defer && !library.async))) {
             library.remove();
             library = null;
           }
           const script = library || document.createElement('script');
-          await new Promise((resolve, reject) => {
-            if (window.MathJax?.typesetPromise) return resolve();
-            script.addEventListener('load', resolve, {once: true});
-            script.addEventListener('error', () => {
-              script.dataset.askrLoadFailed = 'true';
-              reject(new Error('MathJax failed to load'));
-            }, {once: true});
-            if (!library) {
-              script.src = url;
-              script.async = true;
-              document.head.append(script);
-            }
-          });
+          const controller = new AbortController();
+          try {
+            await withinTimeout(new Promise((resolve, reject) => {
+              script.addEventListener('load', resolve, {once: true, signal: controller.signal});
+              script.addEventListener('error', () => {
+                script.dataset.askrLoadFailed = 'true';
+                reject(new Error('MathJax failed to load'));
+              }, {once: true, signal: controller.signal});
+              if (!library) {
+                script.src = url;
+                script.async = true;
+                document.head.append(script);
+              }
+            }), 30000, 'MathJax script load timed out');
+          } finally {
+            controller.abort();
+          }
         }
-        await window.MathJax.startup?.promise;
+        if (window.MathJax?.startup?.promise) {
+          await withinTimeout(window.MathJax.startup.promise, 30000, 'MathJax startup timed out');
+        }
         if (typeof window.MathJax?.typesetPromise !== 'function') {
           throw new Error('MathJax did not initialize');
         }
