@@ -48,7 +48,7 @@
     "href": "usage/versions.html#發布新版本",
     "title": "文件版本",
     "section": "發布新版本",
-    "text": "發布新版本\n替換目前網站根目錄前，請先將實際發布中的網站放入來源封存目錄。例如，下一版發布前，先將 0.16.2 封存至 archives/v0.16.2/；下次建置會將快照複製到 _site/v0.16.2/，公開路徑仍為 /v0.16.2/，並在輸出目錄產生該封存版的清單檔。接著將 v0.16.2 加入 _scripts/build_zh_tw.py 的 ARCHIVED_SITES，並更新根目錄版本清單檔，列出新的目前版本並保留較舊版本。0.16.2 仍是目前版本時，清單只需保留一筆目前版本。網站使用者需自行發布及管理所屬網站。\n圖集也提供長標題範例。其版本清單欄位 longTitle 為選填，不會影響版本導覽。",
+    "text": "發布新版本\n替換目前網站根目錄前，請先將實際發布中的網站放入來源封存目錄。例如，下一版發布前，先將 0.17.0 封存至 archives/v0.17.0/；下次建置會將快照複製到 _site/v0.17.0/，公開路徑仍為 /v0.17.0/，並在輸出目錄產生該封存版的清單檔。接著將 v0.17.0 加入 _scripts/build_zh_tw.py 的 ARCHIVED_SITES，並更新根目錄版本清單檔，列出新的目前版本並保留較舊版本。0.17.0 仍是目前版本時，清單只需保留一筆目前版本。網站使用者需自行發布及管理所屬網站。\n圖集也提供長標題範例。其版本清單欄位 longTitle 為選填，不會影響版本導覽。",
     "crumbs": [
       "使用",
       "版本管理"
@@ -217,6 +217,72 @@
     "crumbs": [
       "使用",
       "公告列"
+    ]
+  },
+  {
+    "objectID": "slides/index.html",
+    "href": "slides/index.html",
+    "title": "簡報",
+    "section": "",
+    "text": "只知道電路頻率，能推知多少局部電場資訊？本範例從兩個超導量子位元與一個可調耦合器的電路模型出發，介紹如何比較場分布。文章與簡報共用圖、公式與 Plotly 互動示範。\n閱讀文章 開啟簡報 試用 Plotly 投影片",
+    "crumbs": [
+      "簡報",
+      "範本"
+    ]
+  },
+  {
+    "objectID": "slides/index.html#浮動式-2q1c",
+    "href": "slides/index.html#浮動式-2q1c",
+    "title": "簡報",
+    "section": "",
+    "text": "只知道電路頻率，能推知多少局部電場資訊？本範例從兩個超導量子位元與一個可調耦合器的電路模型出發，介紹如何比較場分布。文章與簡報共用圖、公式與 Plotly 互動示範。\n閱讀文章 開啟簡報 試用 Plotly 投影片",
+    "crumbs": [
+      "簡報",
+      "範本"
+    ]
+  },
+  {
+    "objectID": "slides/index.html#比較範本",
+    "href": "slides/index.html#比較範本",
+    "title": "簡報",
+    "section": "比較範本",
+    "text": "比較範本\n每個連結都開啟同一份簡報。播放時可用控制項切換主題與亮暗模式，留在同一張投影片比較效果。\n\n\n\n主題\n淺色\n深色\n\n\n\n\nSpring Glass\n淺色\n深色\n\n\nTech Slate\n淺色\n深色\n\n\nNordic Calm\n淺色\n深色\n\n\nCoffee Terminal\n淺色\n深色\n\n\n\n在操作說明查閱快捷鍵與雙螢幕設定，在編寫指南查看兩種輸出與投影片版面的用法。",
+    "crumbs": [
+      "簡報",
+      "範本"
+    ]
+  },
+  {
+    "objectID": "slides/controls.html",
+    "href": "slides/controls.html",
+    "title": "操作說明",
+    "section": "",
+    "text": "開啟浮動式 2Q1C 簡報即可試用。按工具列上的 ?，會在目前投影片上開啟快捷鍵說明。當視窗較窄時，工具列會縮成圖示，保留操作空間。",
+    "crumbs": [
+      "簡報",
+      "操作說明"
+    ]
+  },
+  {
+    "objectID": "slides/controls.html#single-window",
+    "href": "slides/controls.html#single-window",
+    "title": "操作說明",
+    "section": "單視窗放映",
+    "text": "單視窗放映\n工具列與快捷鍵都在主簡報操作。\n\n\n\n\n\n\n\n按鍵\n操作\n\n\n\n\nF / Esc\n進入或退出全螢幕。Esc 也可關閉目前面板。\n\n\n← / →、空白鍵\n依閱讀順序切換投影片。空白鍵前進一張。\n\n\nHome / End\n第一張或最後一張投影片。\n\n\nM\n開啟或關閉目錄。\n\n\nO\n切換縮圖總覽，也可以從目錄內開啟。\n\n\nT\n切換目前配色的淺色或深色模式。\n\n\nL\n開啟或關閉雷射筆。\n\n\nS\n開啟講者檢視。\n\n\n?\n開啟快捷鍵說明。\n\n\n\n主題選單可切換整套配色。若作者提供對應語言版本，可以用語言選單切到相同的投影片，並帶入目前的主題與亮暗模式。",
+    "crumbs": [
+      "簡報",
+      "操作說明"
+    ]
+  },
+  {
+    "objectID": "slides/controls.html#presenter-view",
+    "href": "slides/controls.html#presenter-view",
+    "title": "操作說明",
+    "section": "雙視窗放映（使用講者檢視）",
+    "text": "雙視窗放映（使用講者檢視）\n使用雙螢幕時，先將螢幕設定為延伸顯示。開啟講者檢視後，把講者視窗留在自己的螢幕，並把主簡報移到觀眾螢幕。若講者視窗未開啟，請確認瀏覽器允許這個網站開啟彈出式視窗。連線完成後，工具列會移到講者視窗。\n\n主簡報（觀眾畫面）\n\n點一下主簡報的空白處，再按 F 進入全螢幕。要退出時，在同一個視窗按 Esc。\n按左右方向鍵，兩個視窗會同步換頁。\nPlotly 圖表的拖曳和縮放會在操作的視窗生效。若要讓觀眾看到這些操作，請使用主簡報上的圖表控制項。\n\n\n\n講者檢視\n\n用工具列或左右鍵翻頁。M 開啟目錄，O 開啟縮圖總覽，T 切換亮暗模式，? 開啟操作說明。\n在浮動式 2Q1C 簡報中，可從主簡報或講者檢視的目前投影片預覽調整混合角滑桿，兩個視窗的圖表會同步更新。\n將游標停在浮動式 2Q1C 簡報目前投影片預覽中的長條上，主簡報也會顯示該長條的提示。即使兩邊圖表的尺寸不同，提示仍會對應同一根長條。移開游標即可清除提示。\n按 L 開啟雷射筆，再在目前這張投影片的預覽上移動游標。兩個視窗都會顯示逐漸消失的軌跡。\n講者視窗會顯示目前與下一張投影片、計時，以及來源 .qmd 中作者撰寫的唯讀講者備註。若有對應譯本，可在工具列切換語言，兩個視窗會載入對應投影片，備註會隨之切換，計時則會繼續。\n在講者備忘錄輸入目前這張投影片的純文字備忘。關閉講者視窗前，請從工具列開啟講者檔案，再選擇匯出 JSON。檔案包含目前簡報與語言版本中所有有內容的備忘錄，可存放在任意資料夾。要繼續編輯時，請開啟同一份簡報的同一語言版本，再選擇講者檔案 → 匯入 JSON。草稿會在講者視窗關閉時清除。每次修改後請重新匯出 JSON。\n如果這個瀏覽器曾存下這份簡報同語言版本的備忘錄，可選擇講者檔案 → 取回舊版備忘錄，再匯出留存。匯入和取回都只會把備忘錄填入沒有備忘錄的投影片，若有衝突會保留目前的草稿。\n選擇講者檔案 → 列印／另存 PDF，會在新分頁開啟目前語言版本的整份簡報列印畫面。從瀏覽器的列印對話框選擇另存為 PDF。PDF 只包含投影片，2Q1C 圖表在列印畫面會使用滑桿的初始值。\n\n關閉講者視窗後，工具列會回到主簡報。請從主簡報開啟講者檢視，讓兩個視窗配對。",
+    "crumbs": [
+      "簡報",
+      "操作說明"
     ]
   },
   {
@@ -789,7 +855,7 @@
     "href": "components/figures.html#圖表",
     "title": "圖形與群組",
     "section": "圖表",
-    "text": "圖表\n下方未加包裝的簡單 Mermaid 區塊會維持原生文章呈現，不會新增檢視器控制項：\n\nflowchart LR\n  Areas[Areas] --&gt; Pages[Page List]\n  Pages --&gt; Article[Article]\n  Article --&gt; Sections[Section List]\n\n\n\n\nflowchart LR\n  Areas[Areas] --&gt; Pages[Page List]\n  Pages --&gt; Article[Article]\n  Article --&gt; Sections[Section List]\n\n\n\n\n\n\n本圖集不附照片。\nMermaid 也支援在分支上使用條件標籤。此範例使用既有的圖表檢視器包裝：\n\n\nflowchart TD\n  Start[開始] --&gt; Check{準備好了嗎？}\n  Check --&gt;|是| Done[繼續]\n  Check --&gt;|否| Wait[準備輸入資料]\n\n\n\n\nflowchart TD\n  Start[開始] --&gt; Check{準備好了嗎？}\n  Check --&gt;|是| Done[繼續]\n  Check --&gt;|否| Wait[準備輸入資料]",
+    "text": "圖表\n下方未加包裝的簡單 Mermaid 區塊會維持原生文章呈現，不會新增檢視器控制項：\n\nflowchart LR\n  Areas[Areas] --&gt; Pages[Page List]\n  Pages --&gt; Article[Article]\n  Article --&gt; Sections[Section List]\n\n\n\n\n\nflowchart LR\n  Areas[Areas] --&gt; Pages[Page List]\n  Pages --&gt; Article[Article]\n  Article --&gt; Sections[Section List]\n\n\n\n\n\n\n本圖集不附照片。\nMermaid 也支援在分支上使用條件標籤。此範例使用既有的圖表檢視器包裝：\n\n\nflowchart TD\n  Start[開始] --&gt; Check{準備好了嗎？}\n  Check --&gt;|是| Done[繼續]\n  Check --&gt;|否| Wait[準備輸入資料]\n\n\n\n\n\nflowchart TD\n  Start[開始] --&gt; Check{準備好了嗎？}\n  Check --&gt;|是| Done[繼續]\n  Check --&gt;|否| Wait[準備輸入資料]",
     "crumbs": [
       "元件",
       "圖片與分組"
@@ -800,7 +866,7 @@
     "href": "components/figures.html#mermaid-viewer",
     "title": "圖形與群組",
     "section": "Mermaid 檢視器",
-    "text": "Mermaid 檢視器\n將單一原生 Mermaid 區塊包在 .askr-mermaid-view 中，即可在繪製完成的圖表下方加入「檢視圖表」按鈕。圖表仍會顯示在文章中；按鈕則會開啟浮動檢視器。下方的寬幅流程圖以自然寬度顯示，並可在可由鍵盤聚焦的水平捲動區域內檢視。\n\n\n\nflowchart LR\n  subgraph author[\"編寫\"]\n    direction TB\n    source[\"撰寫原生&lt;br/&gt;Mermaid 區塊\"] --&gt; wrapper[\"加入選用的&lt;br/&gt;檢視器包裝\"]\n  end\n  subgraph build[\"建置與發布\"]\n    direction TB\n    render[\"Quarto 產生&lt;br/&gt;HTML 頁面\"] --&gt; publish[\"發布&lt;br/&gt;文件網站\"]\n  end\n  subgraph reader[\"閱讀\"]\n    direction TB\n    article[\"圖表顯示於&lt;br/&gt;文章中\"] --&gt; open[\"選擇「檢視圖表」\"] --&gt; inspect[\"在浮動檢視器中&lt;br/&gt;縮放、平移或 Fit\"] --&gt; close[\"關閉並返回&lt;br/&gt;文章\"]\n  end\n  wrapper --&gt; render\n  publish --&gt; article\n\n\n\n\nflowchart LR\n  subgraph author[\"編寫\"]\n    direction TB\n    source[\"撰寫原生&lt;br/&gt;Mermaid 區塊\"] --&gt; wrapper[\"加入選用的&lt;br/&gt;檢視器包裝\"]\n  end\n  subgraph build[\"建置與發布\"]\n    direction TB\n    render[\"Quarto 產生&lt;br/&gt;HTML 頁面\"] --&gt; publish[\"發布&lt;br/&gt;文件網站\"]\n  end\n  subgraph reader[\"閱讀\"]\n    direction TB\n    article[\"圖表顯示於&lt;br/&gt;文章中\"] --&gt; open[\"選擇「檢視圖表」\"] --&gt; inspect[\"在浮動檢視器中&lt;br/&gt;縮放、平移或 Fit\"] --&gt; close[\"關閉並返回&lt;br/&gt;文章\"]\n  end\n  wrapper --&gt; render\n  publish --&gt; article\n\n\n\n\n\n\n\n\n按「檢視圖表」可在浮動檢視器中開啟繪製後的圖表。圖表下方相鄰的「Mermaid 原始碼」摺疊區可按需展開作者原始區塊；其中的「複製」按鈕會複製來源，成功時會短暫顯示「已複製！」。控制方式與限制請見Mermaid 檢視器指南。",
+    "text": "Mermaid 檢視器\n將單一原生 Mermaid 區塊包在 .askr-mermaid-view 中，即可在繪製完成的圖表下方加入「檢視圖表」按鈕。圖表仍會顯示在文章中；按鈕則會開啟浮動檢視器。下方的寬幅流程圖以自然寬度顯示，並可在可由鍵盤聚焦的水平捲動區域內檢視。\n\n\n\nflowchart LR\n  subgraph author[\"編寫\"]\n    direction TB\n    source[\"撰寫原生&lt;br/&gt;Mermaid 區塊\"] --&gt; wrapper[\"加入選用的&lt;br/&gt;檢視器包裝\"]\n  end\n  subgraph build[\"建置與發布\"]\n    direction TB\n    render[\"Quarto 產生&lt;br/&gt;HTML 頁面\"] --&gt; publish[\"發布&lt;br/&gt;文件網站\"]\n  end\n  subgraph reader[\"閱讀\"]\n    direction TB\n    article[\"圖表顯示於&lt;br/&gt;文章中\"] --&gt; open[\"選擇「檢視圖表」\"] --&gt; inspect[\"在浮動檢視器中&lt;br/&gt;縮放、平移或 Fit\"] --&gt; close[\"關閉並返回&lt;br/&gt;文章\"]\n  end\n  wrapper --&gt; render\n  publish --&gt; article\n\n\n\n\n\nflowchart LR\n  subgraph author[\"編寫\"]\n    direction TB\n    source[\"撰寫原生&lt;br/&gt;Mermaid 區塊\"] --&gt; wrapper[\"加入選用的&lt;br/&gt;檢視器包裝\"]\n  end\n  subgraph build[\"建置與發布\"]\n    direction TB\n    render[\"Quarto 產生&lt;br/&gt;HTML 頁面\"] --&gt; publish[\"發布&lt;br/&gt;文件網站\"]\n  end\n  subgraph reader[\"閱讀\"]\n    direction TB\n    article[\"圖表顯示於&lt;br/&gt;文章中\"] --&gt; open[\"選擇「檢視圖表」\"] --&gt; inspect[\"在浮動檢視器中&lt;br/&gt;縮放、平移或 Fit\"] --&gt; close[\"關閉並返回&lt;br/&gt;文章\"]\n  end\n  wrapper --&gt; render\n  publish --&gt; article\n\n\n\n\n\n\n\n\n按「檢視圖表」可在浮動檢視器中開啟繪製後的圖表。圖表下方相鄰的「Mermaid 原始碼」摺疊區可按需展開作者原始區塊；其中的「複製」按鈕會複製來源，成功時會短暫顯示「已複製！」。控制方式與限制請見Mermaid 檢視器指南。",
     "crumbs": [
       "元件",
       "圖片與分組"
@@ -1062,11 +1128,160 @@
     "text": "Askr 採用下方的 MIT 授權條款。這是 Askr 專案本身的授權；使用此主題的文件站仍由各專案決定自己的授權。\n下方保留英文法律原文，與專案根目錄的 LICENSE 使用同一份來源。\n下載原始 LICENSE\nMIT License\nCopyright (c) 2026 arfiligol\nPermission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the “Software”), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:\nThe above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.\nTHE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE."
   },
   {
+    "objectID": "slides/authoring.html",
+    "href": "slides/authoring.html",
+    "title": "編寫文章與簡報",
+    "section": "",
+    "text": "安裝 Askr v0.17.0 或更新版本，即可使用 askr-revealjs。建立 lesson/index.qmd，在檔案開頭宣告兩種格式。askr-revealjs 隨附版型、亮暗控制項和建置時執行的 MathJax 4 filter。文章若與簡報共用公式，請設定相同的 MathJax 4 版本。\n---\ntitle: \"浮動式 2Q1C\"\nformat:\n  askr-html:\n    format-links: false\n    html-math-method:\n      method: mathjax\n      url: https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js\n  askr-revealjs:\n    output-file: slides.html\n    footer: \"浮接 2Q1C · 來源與講稿見備註\"\n    slide-number: c\n---\n執行 quarto render lesson/index.qmd --to all，會產生文章 lesson/index.html 和簡報 lesson/slides.html。工具列的返回連結固定指向簡報同一個目錄下的 index.html。部署時請將兩份輸出與各自的資源目錄一起發布，即可使用這個連結。\n用 Quarto 的條件內容在文章中加入播放連結。\n::: {.content-hidden when-format=\"revealjs\"}\n[開啟簡報](slides.html){.btn .btn-outline-secondary}\n:::",
+    "crumbs": [
+      "簡報",
+      "編寫文章與簡報"
+    ]
+  },
+  {
+    "objectID": "slides/authoring.html#建置兩種輸出",
+    "href": "slides/authoring.html#建置兩種輸出",
+    "title": "編寫文章與簡報",
+    "section": "",
+    "text": "安裝 Askr v0.17.0 或更新版本，即可使用 askr-revealjs。建立 lesson/index.qmd，在檔案開頭宣告兩種格式。askr-revealjs 隨附版型、亮暗控制項和建置時執行的 MathJax 4 filter。文章若與簡報共用公式，請設定相同的 MathJax 4 版本。\n---\ntitle: \"浮動式 2Q1C\"\nformat:\n  askr-html:\n    format-links: false\n    html-math-method:\n      method: mathjax\n      url: https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js\n  askr-revealjs:\n    output-file: slides.html\n    footer: \"浮接 2Q1C · 來源與講稿見備註\"\n    slide-number: c\n---\n執行 quarto render lesson/index.qmd --to all，會產生文章 lesson/index.html 和簡報 lesson/slides.html。工具列的返回連結固定指向簡報同一個目錄下的 index.html。部署時請將兩份輸出與各自的資源目錄一起發布，即可使用這個連結。\n用 Quarto 的條件內容在文章中加入播放連結。\n::: {.content-hidden when-format=\"revealjs\"}\n[開啟簡報](slides.html){.btn .btn-outline-secondary}\n:::",
+    "crumbs": [
+      "簡報",
+      "編寫文章與簡報"
+    ]
+  },
+  {
+    "objectID": "slides/authoring.html#選擇版型",
+    "href": "slides/authoring.html#選擇版型",
+    "title": "編寫文章與簡報",
+    "section": "選擇版型",
+    "text": "選擇版型\n\n\n\n\n\n\n\n內容\n寫法\n\n\n\n\n封面\n在 YAML 設定 title、subtitle、author 和 date。作者與日期盡量簡短，以便放在右下角。\n\n\n章節頁\n在二級標題加上 .askr-section。\n\n\n圖片與說明\n用 Quarto 的 .columns 和 .column 設定欄寬，圖說留在圖片旁。\n\n\n比較表格\n將 Markdown 表格包在 .askr-row-guides 內可使用細水平分隔線，或用 .askr-soft-bands 交錯填色。\n\n\n推導\n用 .askr-derivation 組織公式及各步驟所依據的假設。\n\n\n\nAskr 會以分節頁的標題作為接續投影片的頁首。可在格式選項設定 Reveal 的 footer 與 slide-number，把頁尾和連續頁碼放在投影片畫布內。封面與分節頁沿用各自的版面。\n簡報使用 16:9 畫布，手機橫向播放時畫面較寬。文章沿用文件版面，讀者可依裝置寬度閱讀。浮動式 2Q1C 範例示範了電路圖、公式推導與 Plotly 互動圖表。\n\n控制兩種輸出的資訊密度\n以 .content-hidden 搭配 when-format=\"revealjs\" 保留文章中的詳細說明。投影片專用的重點句或圖形可用 .content-visible 搭配相同條件。把講者提示、討論題目和補充說明放入 ::: {.notes}。 Quarto 條件內容 · 講者備註\n兩種輸出都會引用的公式應放在共用內容，並維持相同順序。只在文章出現的編號公式會改變其後的式號。調整推導頁後，請在建置完成的簡報中點選式號連結，確認會跳到公式所在頁。 Quarto 公式引用",
+    "crumbs": [
+      "簡報",
+      "編寫文章與簡報"
+    ]
+  },
+  {
+    "objectID": "slides/authoring.html#用雙螢幕播放",
+    "href": "slides/authoring.html#用雙螢幕播放",
+    "title": "編寫文章與簡報",
+    "section": "用雙螢幕播放",
+    "text": "用雙螢幕播放\n用 ::: {.notes} 撰寫備註，再依操作說明試跑一次雙螢幕播放。播放中可以按工具列上的 ? 查看快捷鍵。Quarto 講者檢視\n若要將講者目前頁預覽中的 Plotly 提示同步到主簡報，請在傳給 Plotly.newPlot 的元素加上 data-askr-presenter-hover 和固定的 id。兩個視窗的資料序列與資料點順序須一致。目前支援使用 closest 懸停模式的直角座標長條圖與散佈圖。",
+    "crumbs": [
+      "簡報",
+      "編寫文章與簡報"
+    ]
+  },
+  {
+    "objectID": "slides/authoring.html#配對繁中與英文簡報",
+    "href": "slides/authoring.html#配對繁中與英文簡報",
+    "title": "編寫文章與簡報",
+    "section": "配對繁中與英文簡報",
+    "text": "配對繁中與英文簡報\n在 askr-revealjs 設定中加入同站的 HTML 語言版本連結，讓兩份簡報互相指向對方。兩份原始檔使用相同的投影片 ID，切換時就能開啟對應頁面，並帶入目前的主題與亮暗模式。\nformat:\n  askr-revealjs:\n    include-in-header:\n      - text: |\n          &lt;link rel=\"alternate\" hreflang=\"en\" href=\"../en/slides.html\"&gt;",
+    "crumbs": [
+      "簡報",
+      "編寫文章與簡報"
+    ]
+  },
+  {
+    "objectID": "slides/authoring.html#檢查配色與列印",
+    "href": "slides/authoring.html#檢查配色與列印",
+    "title": "編寫文章與簡報",
+    "section": "檢查配色與列印",
+    "text": "檢查配色與列印\n用簡報控制項選擇主題與亮暗模式。切換後複製網址即可分享目前的畫面，例如 slides.html?theme=spring-glass&mode=dark 會開啟 Spring Glass 深色版。\n互動圖在文章和簡報都可讀取 Askr 圖表配色。從文件根元素取得 data-askr-theme，並監聽 askr:theme-change，在切換外觀後重新繪圖。請在投影尺寸下檢查圖表本身的背景、文字與操作。\n使用 Reveal 的 PDF 列印功能，等公式和圖片載入後再列印。檢查頁面有無截斷文字或圖表標籤。互動圖若在列印時尚未就緒，可另外提供列印用圖。 Reveal PDF 匯出",
+    "crumbs": [
+      "簡報",
+      "編寫文章與簡報"
+    ]
+  },
+  {
+    "objectID": "slides/floating-2q1c/slides.html#from-topology",
+    "href": "slides/floating-2q1c/slides.html#from-topology",
+    "title": "從浮接電路到局部表面參與率",
+    "section": "從拓樸到模態",
+    "text": "從拓樸到模態\n\n先把每個浮接島視為節點，再簡化電路。"
+  },
+  {
+    "objectID": "slides/floating-2q1c/slides.html#frequency-not-field-map",
+    "href": "slides/floating-2q1c/slides.html#frequency-not-field-map",
+    "title": "從浮接電路到局部表面參與率",
+    "section": "頻率不是電場分布",
+    "text": "頻率不是電場分布\n\n本徵值並不能完整決定本徵向量的空間分布。"
+  },
+  {
+    "objectID": "slides/floating-2q1c/slides.html#node-to-interface-energy",
+    "href": "slides/floating-2q1c/slides.html#node-to-interface-energy",
+    "title": "從浮接電路到局部表面參與率",
+    "section": "從節點電壓到介面電能",
+    "text": "從節點電壓到介面電能\n\n先求端點激發的靜電基底場，再依各模態向量線性組合。"
+  },
+  {
+    "objectID": "slides/floating-2q1c/slides.html#validate-target-quantity",
+    "href": "slides/floating-2q1c/slides.html#validate-target-quantity",
+    "title": "從浮接電路到局部表面參與率",
+    "section": "驗證你真正要使用的量",
+    "text": "驗證你真正要使用的量\n\n頻率一致可能是必要條件，但不足以驗證局部電能。"
+  },
+  {
+    "objectID": "slides/floating-2q1c/index.html",
+    "href": "slides/floating-2q1c/index.html",
+    "title": "從浮接電路到局部表面參與率",
+    "section": "",
+    "text": "浮接的雙量子位元、單一耦合器（2Q1C）電路，適合用來說明為何正常模態頻率不足以完整描述器件。電路模型先給出候選模態電壓；靜電端點響應再把這些電壓轉為空間電場；最後才能計算特定介面中的電能比例。每個步驟都有自己的假設與檢查方式。\n以投影片開啟",
+    "crumbs": [
+      "簡報",
+      "浮動式 2Q1C"
+    ]
+  },
+  {
+    "objectID": "slides/floating-2q1c/index.html#from-topology",
+    "href": "slides/floating-2q1c/index.html#from-topology",
+    "title": "從浮接電路到局部表面參與率",
+    "section": "從拓樸到模態",
+    "text": "從拓樸到模態\n\n先把每個浮接島視為節點，再簡化電路。\n\n\n八個島，三個浮接子系統\n\n\n\n\n\n八島電路拓樸示意。\n\n\n\n\n\n\n\n電路部分\n模型\n\n\n\n\n\\(Q_1\\)、\\(C\\)、\\(Q_2\\)\n三個接面支路，各含並聯電容\n\n\n\\(P_1\\)、\\(P_2\\)\n各自透過電容連到鄰近量子位元與耦合器兩端\n\n\n每個島\n對參考端 \\(G\\) 的電容\n\n\n\n\n其餘寄生項由完整的電容矩陣納入。\n\n\n浮接島與參考端之間沒有直接導通路徑，對參考端的電容仍會進入電容矩陣。縮約成三個動態座標前，要用完整網路與電荷約束一起求解各島電壓。示意圖改編自作者《Floating 2Q1C》研究演講所討論的概念性浮接節點拓撲；器件幾何與材料參數由個別模型提供。\n\n\n線性化後得到廣義本徵值問題\n\n穩定工作點附近的小訊號磁通偏差 \\(\\boldsymbol\\Phi\\)，在無損線性化電路中滿足\n\n\\[\n\\mathbf C\\ddot{\\boldsymbol\\Phi}+\\mathbf K\\boldsymbol\\Phi=0。\n\\tag{1}\\]\n\n其中 \\(\\mathbf C\\) 是電容矩陣，\\(\\mathbf K\\) 是位能對磁通的 Hessian。代入 \\(\\boldsymbol\\Phi(t)=\\mathbf v_m e^{i\\omega_m t}\\)，可得\n\n\\[\n\\mathbf K\\mathbf v_m=\\omega_m^2\\mathbf C\\mathbf v_m。\n\\tag{2}\\]\n\n所得的廣義本徵值問題給出候選角頻率 \\(\\omega_m\\) 與模態形狀 \\(\\mathbf v_m\\)。節點電壓是 \\(\\dot{\\boldsymbol\\Phi}\\)，因此電壓與磁通模態具有相同的各島相對分布。\n此模態分布用於重建靜電場。必須說明正規化方式，因為振幅會隨正規化改變；但一致定義的參與率不受整體縮放影響。對應的空間場重建式見 方程式 3。\n\n\n\n\n\n階段\n提供的資訊\n無法單獨證明的事\n\n\n\n\n電路模型\n候選頻率與節點電壓分布\n局部介面電場\n\n\n靜電基底\n指定端點激發下的空間響應\n模態本身\n\n\n區域電能\n特定材料區域內的電能比例\n未提供損耗參數的壽命\n\n\n\n\n\n對保守線性電路而言，C 在選定的獨立座標上為正定矩陣；互易支路則使 K 對稱。這是小訊號模型；非線性接面動態與驅動效應需要額外分析。",
+    "crumbs": [
+      "簡報",
+      "浮動式 2Q1C"
+    ]
+  },
+  {
+    "objectID": "slides/floating-2q1c/index.html#frequency-not-field-map",
+    "href": "slides/floating-2q1c/index.html#frequency-not-field-map",
+    "title": "從浮接電路到局部表面參與率",
+    "section": "頻率不是電場分布",
+    "text": "頻率不是電場分布\n\n本徵值並不能完整決定本徵向量的空間分布。\n\n\n固定頻譜並旋轉雙座標基底\n固定角頻率 \\(\\omega_1=1\\) 與 \\(\\omega_2=2\\)，旋轉本徵向量以改變座標權重。\n令 \\(\\mathbf C=\\mathbf I\\)、\\(\\mathbf K_0=\\mathrm{diag}(1,4)\\)，並構造 \\(\\mathbf K(\\theta)=\\mathbf R(\\theta)\\mathbf K_0\\mathbf R(\\theta)^\\mathsf T\\)。旋轉會改變座標權重，但無因次角頻率 \\(\\omega_1=1\\) 與 \\(\\omega_2=2\\) 固定。對座標一的投影矩陣 \\(\\mathbf P_1=\\mathrm{diag}(1,0)\\)，\\(p_{1,1}=\\cos^2\\theta\\)，\\(p_{2,1}=\\sin^2\\theta\\)。來源示例用這組等本徵值矩陣，說明模態頻率本身無法決定局部分布。\n\n本徵向量混合角 θ：\n\n45°\n\n \n\n\n\n\n\n調整 θ、停在長條上讀取權重，或拖曳選取放大區域。無因次示例改寫自作者的 Floating 2Q1C 研究演講。\n\n\nθ = 0° 時，每個模態只分布在一個座標上；θ = 45° 時，兩個座標上的平方振幅相等；θ = 90° 時，座標權重交換。K 與同一對角矩陣正交相似，因此這是一組完全等本徵值的矩陣。它是數學示意，不是器件參與率的證據。來源演講接著用這個差異說明局部表面參與率；本教材會分開推導電場與電能步驟。",
+    "crumbs": [
+      "簡報",
+      "浮動式 2Q1C"
+    ]
+  },
+  {
+    "objectID": "slides/floating-2q1c/index.html#node-to-interface-energy",
+    "href": "slides/floating-2q1c/index.html#node-to-interface-energy",
+    "title": "從浮接電路到局部表面參與率",
+    "section": "從節點電壓到介面電能",
+    "text": "從節點電壓到介面電能\n\n先求端點激發的靜電基底場，再依各模態向量線性組合。\n\n\n端點基底響應可重建模態電場\n對每個獨立端點或島激發，在明確的參考定義下求解靜電基底場 \\(\\mathbf b_i(\\mathbf r)\\)。線性靜電問題可用疊加原理得到模態電場：\n\n\\[\n\\mathbf E_m(\\mathbf r)=\\sum_i v_{m,i}\\,\\mathbf b_i(\\mathbf r)。\n\\tag{3}\\]\n\n方程式 3 的電場對模態電壓呈線性，但電能呈二次關係，因此相對符號與交叉項都很重要。單一基底解不是器件模態；通常也不能把各基底解的純量參與率相加成模態結果。\n\n\n區域參與率是電能比例\n對介電常數為實數、線性且不具色散的指定介電區域 \\(R\\)，電能比例為\n\n\\[\np_{m,R}=\\frac{\\int_R \\epsilon(\\mathbf r)|\\mathbf E_m(\\mathbf r)|^2\\,\\mathrm dV}\n{\\int_{\\mathrm{device}} \\epsilon(\\mathbf r)|\\mathbf E_m(\\mathbf r)|^2\\,\\mathrm dV}。\n\\tag{4}\\]\n\n依 方程式 3 展開 \\(|\\sum_i v_i\\mathbf b_i|^2\\) 會出現 \\(v_i^*v_j\\,\\mathbf b_i^*\\!\\cdot\\mathbf b_j\\) 乘積。這些交叉項說明為何必須先組合完整模態場，再積分區域電能。如果介面區域只涵蓋部分材料，方程式 4 中不同區域的參與率總和也不一定是 1。\n\n\n\\[\nU_R\\propto \\mathbf v_m^{\\dagger}\\mathbf C_R\\mathbf v_m,\n\\qquad \\mathbf C_R=\\left[\\int_R\\epsilon\\,\\mathbf b_i^*\\!\\cdot\\mathbf b_j\\,\\mathrm dV\\right]_{ij}。\n\\tag{5}\\]\n\n\n\n此推導假設靜電場問題是線性的，且電能定義一致。遇到有損耗且具色散的材料、有限厚度介面近似或超導動能電感時，模型必須納入相應的材料關係與能量項。不能把這個靜電比例直接視為完整的 T1 預測。",
+    "crumbs": [
+      "簡報",
+      "浮動式 2Q1C"
+    ]
+  },
+  {
+    "objectID": "slides/floating-2q1c/index.html#validate-target-quantity",
+    "href": "slides/floating-2q1c/index.html#validate-target-quantity",
+    "title": "從浮接電路到局部表面參與率",
+    "section": "驗證你真正要使用的量",
+    "text": "驗證你真正要使用的量\n\n頻率一致可能是必要條件，但不足以驗證局部電能。\n\n\n比較同一模態、幾何與區域定義\n\n\n\n\n\n\n\n\n檢查\n比較內容\n原因\n\n\n\n\n模態識別\n角頻率與島電壓分布\n避免在交叉附近比較到不同模態\n\n\n空間解\n端點基底場與重建後的電場\n局部電能對場集中很敏感\n\n\n區域量\n相同介面、厚度、介電常數與分母\n參與率取決於區域定義\n\n\n數值穩定性\n網格、邊緣處理與積分收斂\n金屬尖銳邊緣會增加局部場估計難度\n\n\n\n即使角頻率固定，兩個模型在一個很小的高場區域仍可能不一致。反過來說，區域參與率本身也無法預測 \\(T_1\\)：還需要材料損耗正切、其他損耗通道，以及介面模型有效性的依據。\n在弱損耗介電近似下，常用關係式為 \\(Q^{-1}\\approx\\sum_R p_R\\tan\\delta_R\\)，並須一致納入其他損耗通道。由 \\(Q\\) 推得 \\(T_1\\) 還需要模態頻率與可信的損耗參數；玩具圖未提供這些量。\n\n\n分別驗證預測與診斷基底\n\n\n\n\n\n\n\n\n\n路徑\n輸入\n輸出\n\n\n\n\n全波（FW）\n幾何、材料與接面電感\n頻率、電場與參與率的數值參考\n\n\nES-circuit\n靜電基底與獨立求得的電路模態\n各模態的預測電場與參與率\n\n\nES-fit\n全波電場與靜電基底\n投影殘差，用來檢查基底能表達多少全波電場\n\n\n\n\n如果投影殘差小、獨立預測誤差大，就檢查電路權重、模態配對與電壓回代；作者的 Floating 2Q1C 研究演講也討論了這種比較流程。\n比較時使用相同幾何、材料區域與電能正規化，並先對齊全波模態的相位。若投影殘差偏大，先確認網格與場轉移，再判斷靜電基底能否表達所需的場形。若要評估掃描電感時重用基底的效益，應在輸出精度相當的條件下，比較各方法的前置網格與基底成本，以及每個掃描點需要的計算。\n\n\n範圍與證據界線\n本教材建立可重複使用的推理脈絡，而非特定晶片的研究結果。內容沒有特定器件尺寸、模擬電場、實測頻率、參與率或相干時間。Plotly 圖由文中明確列出的雙座標矩陣模型產生；電路圖僅為概念圖。研究主張還需要可追溯的幾何、求解器設定、收斂證據、材料假設與比較資料。\n\n混合工作流程可讓電路分析選出候選模態與掃描範圍，靜電分析估計局部電能分布，全波求解器或測量則可補足缺少的物理效應。本教材不主張任何速度或準確度提升。\n\n\n\n延伸閱讀\n\n作者的 Floating 2Q1C 研究演講：概念拓撲、等本徵值座標權重示意與電場重建討論的來源。\nZ. Wang 等人，〈SesQ: A Surface Electrostatic Simulator for Precise Energy Participation Ratio Simulation in Superconducting Qubits〉，arXiv:2603.28524（2026）。介紹超導量子位元的表面靜電場與電能參與率計算方法。\nJ. M. Martinis，〈Surface loss calculations and design of a superconducting transmon qubit with tapered wiring〉，npj Quantum Information 8, 26（2022）。表面損耗與參與率設計背景。\nA. Blais 等人，〈Circuit quantum electrodynamics〉，Reviews of Modern Physics 93, 025005（2021）。電路 QED 與模態電路描述綜述。",
+    "crumbs": [
+      "簡報",
+      "浮動式 2Q1C"
+    ]
+  },
+  {
     "objectID": "usage/add-askr.html",
     "href": "usage/add-askr.html",
     "title": "安裝 Askr",
     "section": "",
-    "text": "目前版本為 0.16.2，公開格式名稱為 askr-html，視覺主題為 Quiet Quartz。\n安裝後的擴充套件位於 _extensions/arfiligol/askr。Askr 不會從 CDN 載入字型、圖示或樣式。\n若要升級，請安裝較新的標籤版本，並重新建置專案。將更新後的 _extensions 複本提交至專案。請重新安裝經審查的標籤版本，不要直接編輯 _extensions/arfiligol/askr 內的檔案。",
+    "text": "目前版本為 0.17.0。文件使用 askr-html，簡報使用 askr-revealjs。\n安裝後的擴充套件位於 _extensions/arfiligol/askr。Askr 不會從 CDN 載入字型、圖示或樣式。\n若要升級，請安裝較新的標籤版本，並重新建置專案。將更新後的 _extensions 複本提交至專案。請重新安裝經審查的標籤版本，不要直接編輯 _extensions/arfiligol/askr 內的檔案。",
     "crumbs": [
       "使用",
       "安裝 Askr"
@@ -1077,7 +1292,7 @@
     "href": "usage/add-askr.html#quarto-相容性",
     "title": "安裝 Askr",
     "section": "Quarto 相容性",
-    "text": "Quarto 相容性\nAskr 0.16.2 支援穩定版 Quarto &gt;=1.9.38 &lt;1.11。Quarto 1.10.18 仍是可重現圖集與 CI 的基準；使用者可採用支援範圍內的其他穩定版本，不必固定使用該修補版本。較舊標籤版本仍保留其原有需求。\n設定 respect-user-color-scheme: true 可依照讀者的系統偏好選擇配色。若使用 RequireJS 相容設定，請設定 smooth-scroll: false。這些是由使用專案選擇的選項；Askr 格式預設值不變。\n選用的 Logout 與圖片檢視器仍保留原有設定方式。設定與權責範圍請見受保護文件與登出及圖片檢視器。",
+    "text": "Quarto 相容性\nAskr 0.17.0 支援穩定版 Quarto &gt;=1.9.38 &lt;1.12。圖集與發布流程使用 Quarto 1.11.9。\n既有專案可先安裝 Quarto 1.11.9，用 quarto --version 確認版本。Mac 上的 Quarto 1.11 需要 macOS 12 或更新版本。接著執行上方的 Askr 安裝指令，再用 quarto preview 檢查網站。你也可以沿用支援範圍內的 Quarto 版本來更新 Askr。\n設定 respect-user-color-scheme: true 可依照讀者的系統偏好選擇配色。若使用 RequireJS 相容設定，請設定 smooth-scroll: false。這些是由使用專案選擇的選項；Askr 格式預設值不變。\n選用的 Logout 與圖片檢視器仍保留原有設定方式。設定與權責範圍請見受保護文件與登出及圖片檢視器。",
     "crumbs": [
       "使用",
       "安裝 Askr"
@@ -1099,7 +1314,7 @@
     "href": "usage/add-askr.html#密集的科學文件",
     "title": "安裝 Askr",
     "section": "密集的科學文件",
-    "text": "密集的科學文件\n若要使用 780px 的內文基準寬度，請在網站層級設定 askr.reading-width: wide；normal 則維持 630px。兩者都會依 Askr 的自適應規則縮放，並保留 Quarto 原生的寬度擴展方式。\naskr:\n  reading-width: wide\n  page-facts:\n    - {key: node-role, label: Role}\n    - {key: reader-task, label: Reader task}\n頁面可在 front matter 使用扁平欄位，例如 node-role: Concept 與 reader-task: \"Distinguish the modes and their response.\"。Askr 會將已設定的資料放在描述下方，並保留原生作者與日期資訊。未設定的欄位不會形成資訊列。表格類別、三層 Copy 設定與寬圖工具，請見表格、數學公式與圖形。\n不執行程式的文件建置與瀏覽器觀察涵蓋穩定版 1.9.38、1.10.18，也以 1.10.16 作為上游 Sass 變更的診斷預先版本。這不代表已檢查所有中間修補版本，也不表示支援預先版本。檢查範圍內，Quarto 原生分組分頁執行環境、Bootstrap 分頁實作與 Askr 使用的分頁標記都未變。確切輸入、發現與限制記錄於驗證收據（原文）。\n擴大支援範圍前，請先檢查 Quarto 原生分頁、主題切換、導覽與搜尋，以及格線標記的上游變更，再用預定版本建置並操作受影響的 Askr 元件。此候選版本不支援 Quarto 1.11，因為該版本變更了導覽與主題控制標記；支援它需要另行調查，不應建立多版本轉接框架。",
+    "text": "密集的科學文件\n若要使用 780px 的內文基準寬度，請在網站層級設定 askr.reading-width: wide；normal 則維持 630px。兩者都會依 Askr 的自適應規則縮放，並保留 Quarto 原生的寬度擴展方式。\naskr:\n  reading-width: wide\n  page-facts:\n    - {key: node-role, label: Role}\n    - {key: reader-task, label: Reader task}\n頁面可在 front matter 使用扁平欄位，例如 node-role: Concept 與 reader-task: \"Distinguish the modes and their response.\"。Askr 會將已設定的資料放在描述下方，並保留原生作者與日期資訊。未設定的欄位不會形成資訊列。表格類別、三層 Copy 設定與寬圖工具，請見表格、數學公式與圖形。\n先前對 Quarto 原生分組分頁與 Sass 變更的相容性檢查，請見驗證紀錄（英文）。",
     "crumbs": [
       "使用",
       "安裝 Askr"
