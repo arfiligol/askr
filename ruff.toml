@@ -1,0 +1,58 @@
+# Ruff settings for the Python scripts in _scripts/. The Verify workflow runs
+# `ruff check _scripts` and `ruff format --check _scripts` with this file.
+# The rule selection follows the python-quality-gates Skill of
+# Agent-Workflow-Harness.
+required-version = "==0.17.6"
+target-version = "py312"
+
+[lint]
+select = [
+    "E",
+    "F",
+    "W",
+    "I",
+    "B",
+    "C901",
+    "SLF",
+    "BLE",
+    "PLC0415",
+    "PLR0912",
+    "PLR0913",
+    "PLR0915",
+    "D100",
+    "D101",
+    "D102",
+    "D103",
+]
+ignore = ["E501"]
+
+[lint.mccabe]
+max-complexity = 15
+
+[lint.per-file-ignores]
+# These are standalone scripts, not a package: the function-size and
+# docstring limits stay review guidance here, as the Skill sets for scripts.
+"_scripts/**" = ["PLC0415", "PLR0912", "PLR0913", "PLR0915", "D100", "D101", "D102", "D103"]
+# Findings in scripts that predate this check (#97). Remove an entry when its
+# file is fixed; new scripts get no entry.
+"_scripts/build_2q1c_portable.py" = ["I001"]
+"_scripts/build_chart_demo.py" = ["I001"]
+"_scripts/build_zh_tw.py" = ["I001"]
+"_scripts/package_html_slides.py" = ["I001", "C901"]
+"_scripts/package_slides.py" = ["I001", "F841"]
+"_scripts/prepare_html_starter.py" = ["I001"]
+"_scripts/prepare_slides_assets.py" = ["F401", "C901"]
+
+[format]
+# Scripts that predate this check and are not yet formatted (#97). Remove an
+# entry when its file is reformatted; new scripts are formatted from the start.
+exclude = [
+    "_scripts/build_2q1c_portable.py",
+    "_scripts/build_chart_demo.py",
+    "_scripts/build_html_starter.py",
+    "_scripts/build_zh_tw.py",
+    "_scripts/package_html_slides.py",
+    "_scripts/package_slides.py",
+    "_scripts/prepare_html_starter.py",
+    "_scripts/prepare_slides_assets.py",
+]
