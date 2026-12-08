@@ -36,23 +36,7 @@ max-complexity = 15
 # Findings in scripts that predate this check (#97). Remove an entry when its
 # file is fixed; new scripts get no entry.
 "_scripts/package_html_slides.py" = ["C901"]  # normalize() has complexity 27
-"_scripts/package_slides.py" = ["F841"]  # unused `head`; its next() also rejects a page without <head>
 
 [lint.isort]
 # The scripts already leave two blank lines after their imports.
 lines-after-imports = 2
-
-[format]
-# Scripts that predate this check and are not yet formatted (#97). Remove an
-# entry when its file is reformatted; new scripts are formatted from the start.
-exclude = [
-    "_scripts/askr_build.py",
-    "_scripts/build_2q1c_portable.py",
-    "_scripts/build_chart_demo.py",
-    "_scripts/build_html_starter.py",
-    "_scripts/build_zh_tw.py",
-    "_scripts/package_html_slides.py",
-    "_scripts/package_slides.py",
-    "_scripts/prepare_html_starter.py",
-    "_scripts/prepare_slides_assets.py",
-]

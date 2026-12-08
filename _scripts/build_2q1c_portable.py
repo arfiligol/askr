@@ -7,6 +7,7 @@ prepares exact hash-pinned build assets, renders temporary self-contained
 copies of the two lesson sources, packages each starting locale, and refreshes
 the hosted slide pages with their export links.
 """
+
 from __future__ import annotations
 
 import argparse
@@ -41,7 +42,9 @@ HOSTED_SLIDES_PATHS = {
 LOCALES = ("en", "zh-TW")
 
 
-def run(command: Sequence[str], *, cwd: Path, env: dict[str, str] | None = None) -> None:
+def run(
+    command: Sequence[str], *, cwd: Path, env: dict[str, str] | None = None
+) -> None:
     print("+", " ".join(command), flush=True)
     subprocess.run(command, cwd=cwd, env=env, check=True)
 
@@ -74,7 +77,9 @@ def make_temp_project(root: Path, work: Path, locale: str) -> tuple[Path, Path]:
     )
     extensions = project / "_extensions"
     extensions.mkdir()
-    (extensions / "askr").symlink_to(root / "_extensions/askr", target_is_directory=True)
+    (extensions / "askr").symlink_to(
+        root / "_extensions/askr", target_is_directory=True
+    )
 
     source = root / SOURCE_PATHS[locale]
     copied = project / "slides/floating-2q1c/index.qmd"
@@ -88,20 +93,28 @@ def make_temp_project(root: Path, work: Path, locale: str) -> tuple[Path, Path]:
 
 def mark_counterpart_external(qmd_text: str, locale: str) -> str:
     expected_language = "zh-TW" if locale == "en" else "en"
-    link_pattern = re.compile(r"(?m)^(\s*<link\b[^\n]*\brel=[\"']alternate[\"'][^\n]*)(>)")
+    link_pattern = re.compile(
+        r"(?m)^(\s*<link\b[^\n]*\brel=[\"']alternate[\"'][^\n]*)(>)"
+    )
     matches = list(link_pattern.finditer(qmd_text))
     if len(matches) != 1:
-        raise SystemExit(f"Expected one alternate link in {locale} source; found {len(matches)}")
+        raise SystemExit(
+            f"Expected one alternate link in {locale} source; found {len(matches)}"
+        )
     match = matches[0]
     tag = match.group(1)
     if not re.search(rf"\bhreflang=[\"']{re.escape(expected_language)}[\"']", tag):
-        raise SystemExit(f"Alternate link in {locale} source does not target {expected_language}")
+        raise SystemExit(
+            f"Alternate link in {locale} source does not target {expected_language}"
+        )
     if re.search(r"\bdata-external\s*=", tag):
         return qmd_text
-    return qmd_text[:match.end(1)] + ' data-external="1"' + qmd_text[match.end(1):]
+    return qmd_text[: match.end(1)] + ' data-external="1"' + qmd_text[match.end(1) :]
 
 
-def render_portable_source(quarto: str, project: Path, copied_qmd: Path, work: Path) -> Path:
+def render_portable_source(
+    quarto: str, project: Path, copied_qmd: Path, work: Path
+) -> Path:
     output_dir = work / "rendered"
     command = [
         quarto,
@@ -120,11 +133,15 @@ def render_portable_source(quarto: str, project: Path, copied_qmd: Path, work: P
     run(command, cwd=project)
     rendered = output_dir / "slides/floating-2q1c/slides.html"
     if not rendered.is_file():
-        raise SystemExit(f"Quarto did not create the expected standalone source: {rendered}")
+        raise SystemExit(
+            f"Quarto did not create the expected standalone source: {rendered}"
+        )
     return rendered
 
 
-def prepare_assets(root: Path, work: Path, quarto: str, npm_cache: Path | None) -> tuple[Path, Path]:
+def prepare_assets(
+    root: Path, work: Path, quarto: str, npm_cache: Path | None
+) -> tuple[Path, Path]:
     staged = work / "staged-assets"
     command = [
         "python3",
@@ -178,16 +195,22 @@ def verify_starter(starter: Path) -> None:
     for locale in LOCALES:
         page = starter / locale / "index.html"
         if not page.is_file():
-            raise SystemExit(f"Editable HTML starter is missing its {locale} page: {page}")
+            raise SystemExit(
+                f"Editable HTML starter is missing its {locale} page: {page}"
+            )
         source = page.read_text(encoding="utf-8")
         identifiers = section_ids(parse_tags(source))
         if len(identifiers) != 8 or len(identifiers) != len(set(identifiers)):
             raise SystemExit(f"Expected eight unique section ids in {page}")
-        if "https://fonts.googleapis.com" in source or re.search(r'<script\b[^>]*\bsrc=["\']https?://', source, re.I):
+        if "https://fonts.googleapis.com" in source or re.search(
+            r'<script\b[^>]*\bsrc=["\']https?://', source, re.I
+        ):
             raise SystemExit(f"Unexpected remote runtime reference in {page}")
         ids[locale] = identifiers
     if ids["en"] != ids["zh-TW"]:
-        raise SystemExit("Starter language pages must declare the same slide ids in the same order")
+        raise SystemExit(
+            "Starter language pages must declare the same slide ids in the same order"
+        )
     for relative in (
         "README-standalone-authoring.md",
         "assets/plotly-slide.js",
@@ -196,7 +219,9 @@ def verify_starter(starter: Path) -> None:
         "mathjax/tex-chtml.js",
     ):
         if not (starter / relative).is_file():
-            raise SystemExit(f"Editable HTML starter is missing required file: {starter / relative}")
+            raise SystemExit(
+                f"Editable HTML starter is missing required file: {starter / relative}"
+            )
 
 
 def write_starter_zip(root: Path, starter: Path) -> Path:
@@ -249,7 +274,9 @@ def package_locale(
         str(output),
     ]
     print("+", " ".join(command), flush=True)
-    result = subprocess.run(command, cwd=root, check=True, capture_output=True, text=True)
+    result = subprocess.run(
+        command, cwd=root, check=True, capture_output=True, text=True
+    )
     print(result.stdout, end="", flush=True)
     return json.loads(result.stdout)
 
@@ -273,17 +300,27 @@ def render_hosted_page(root: Path, quarto: str, locale: str) -> Path:
     run(command, cwd=root, env=env)
     rendered = output_dir / HOSTED_SLIDES_PATHS[locale]
     if not rendered.is_file():
-        raise SystemExit(f"Quarto did not create the expected hosted slide page: {rendered}")
+        raise SystemExit(
+            f"Quarto did not create the expected hosted slide page: {rendered}"
+        )
     verify_export_link(rendered, export_path, locale)
     return rendered
 
 
 def verify_export_link(slide_html: Path, expected_href: str, locale: str) -> None:
     source = slide_html.read_text(encoding="utf-8")
-    if not re.search(rf"<html\b[^>]*\blang=[\"']{re.escape(locale)}[\"']", source, re.I):
-        raise SystemExit(f"Hosted {locale} slides rendered in the wrong language: {slide_html}")
-    links = re.findall(r"<link\b[^>]*\brel=[\"']askr-portable-html[\"'][^>]*>", source, re.I)
-    if len(links) != 1 or not re.search(rf"\bhref=[\"']{re.escape(expected_href)}[\"']", links[0]):
+    if not re.search(
+        rf"<html\b[^>]*\blang=[\"']{re.escape(locale)}[\"']", source, re.I
+    ):
+        raise SystemExit(
+            f"Hosted {locale} slides rendered in the wrong language: {slide_html}"
+        )
+    links = re.findall(
+        r"<link\b[^>]*\brel=[\"']askr-portable-html[\"'][^>]*>", source, re.I
+    )
+    if len(links) != 1 or not re.search(
+        rf"\bhref=[\"']{re.escape(expected_href)}[\"']", links[0]
+    ):
         raise SystemExit(f"Portable export link missing or incorrect in {slide_html}")
 
 
@@ -295,7 +332,9 @@ def build(root: Path, quarto: str, npm_cache: Path | None) -> list[dict[str, obj
         rendered_sources: dict[str, Path] = {}
         for locale in LOCALES:
             project, copied_qmd = make_temp_project(root, work, locale)
-            rendered_sources[locale] = render_portable_source(quarto, project, copied_qmd, work / locale)
+            rendered_sources[locale] = render_portable_source(
+                quarto, project, copied_qmd, work / locale
+            )
 
         staged_outputs: dict[str, Path] = {}
         reports = []
@@ -314,8 +353,7 @@ def build(root: Path, quarto: str, npm_cache: Path | None) -> list[dict[str, obj
             reports.append(report)
 
         hosted_pages = {
-            locale: render_hosted_page(root, quarto, locale)
-            for locale in LOCALES
+            locale: render_hosted_page(root, quarto, locale) for locale in LOCALES
         }
 
         starter = build_html_starter(root, work, npm_cache)
@@ -328,28 +366,39 @@ def build(root: Path, quarto: str, npm_cache: Path | None) -> list[dict[str, obj
             target_hash = file_sha256(target)
             if staged_hash != target_hash:
                 raise SystemExit(f"Preview copy hash mismatch: {target}")
-            published_reports.append({
-                "locale": locale,
-                "preview": str(target),
-                "bytes": target.stat().st_size,
-                "sha256": target_hash,
-                "hosted_slides": str(hosted_pages[locale]),
-                "export_link": "../assets/" + PREVIEW_FILENAME,
-                "starting_locale": reports[LOCALES.index(locale)]["starting_locale"],
-                "slide_count": reports[LOCALES.index(locale)]["slides"],
-            })
-        published_reports.append({
-            "asset": str(starter_zip),
-            "bytes": starter_zip.stat().st_size,
-            "sha256": file_sha256(starter_zip),
-            "archive_root": starter.name + "/",
-        })
+            published_reports.append(
+                {
+                    "locale": locale,
+                    "preview": str(target),
+                    "bytes": target.stat().st_size,
+                    "sha256": target_hash,
+                    "hosted_slides": str(hosted_pages[locale]),
+                    "export_link": "../assets/" + PREVIEW_FILENAME,
+                    "starting_locale": reports[LOCALES.index(locale)][
+                        "starting_locale"
+                    ],
+                    "slide_count": reports[LOCALES.index(locale)]["slides"],
+                }
+            )
+        published_reports.append(
+            {
+                "asset": str(starter_zip),
+                "bytes": starter_zip.stat().st_size,
+                "sha256": file_sha256(starter_zip),
+                "archive_root": starter.name + "/",
+            }
+        )
         return published_reports
 
 
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--root", type=Path, default=ROOT, help="Askr checkout containing the rendered _site")
+    parser.add_argument(
+        "--root",
+        type=Path,
+        default=ROOT,
+        help="Askr checkout containing the rendered _site",
+    )
     parser.add_argument("--quarto", default="quarto", help="Quarto CLI executable")
     parser.add_argument(
         "--npm-cache",

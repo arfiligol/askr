@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Build one offline bilingual HTML file from Quarto Reveal.js outputs."""
+
 from __future__ import annotations
 
 import argparse
@@ -28,17 +29,57 @@ from askr_build import (
 
 
 LICENSE_INPUTS = {
-    f"MathJax {MATHJAX_VERSION}": ("mathjax-apache-2.0.txt", "Apache-2.0", "https://github.com/mathjax/MathJax"),
-    f"MathJax NewCM fonts {NEWCM_VERSION}": ("newcm-apache-2.0.txt", "Apache-2.0", "https://github.com/mathjax/MathJax-fonts"),
-    f"Reveal.js {REVEAL_VERSION}": ("reveal-mit.txt", "MIT", "https://github.com/hakimel/reveal.js"),
-    f"Plotly.js {PLOTLY_VERSION}": ("plotly-mit.txt", "MIT", "https://github.com/plotly/plotly.js"),
-    f"Quarto CLI {QUARTO_VERSION} (build tool)": ("quarto-mit.txt", "MIT", "https://github.com/quarto-dev/quarto-cli"),
-    "Askr theme and extension": ("askr-mit.txt", "MIT", "https://github.com/arfiligol/askr"),
-    "Source Sans fonts": ("source-sans-ofl.txt", "OFL-1.1", "https://github.com/adobe-fonts/source-sans"),
+    f"MathJax {MATHJAX_VERSION}": (
+        "mathjax-apache-2.0.txt",
+        "Apache-2.0",
+        "https://github.com/mathjax/MathJax",
+    ),
+    f"MathJax NewCM fonts {NEWCM_VERSION}": (
+        "newcm-apache-2.0.txt",
+        "Apache-2.0",
+        "https://github.com/mathjax/MathJax-fonts",
+    ),
+    f"Reveal.js {REVEAL_VERSION}": (
+        "reveal-mit.txt",
+        "MIT",
+        "https://github.com/hakimel/reveal.js",
+    ),
+    f"Plotly.js {PLOTLY_VERSION}": (
+        "plotly-mit.txt",
+        "MIT",
+        "https://github.com/plotly/plotly.js",
+    ),
+    f"Quarto CLI {QUARTO_VERSION} (build tool)": (
+        "quarto-mit.txt",
+        "MIT",
+        "https://github.com/quarto-dev/quarto-cli",
+    ),
+    "Askr theme and extension": (
+        "askr-mit.txt",
+        "MIT",
+        "https://github.com/arfiligol/askr",
+    ),
+    "Source Sans fonts": (
+        "source-sans-ofl.txt",
+        "OFL-1.1",
+        "https://github.com/adobe-fonts/source-sans",
+    ),
     "IBM Plex fonts": ("ibm-plex-ofl.txt", "OFL-1.1", "https://github.com/IBM/plex"),
-    "Schibsted Grotesk fonts": ("schibsted-grotesk-ofl.txt", "OFL-1.1", "https://github.com/Schibsted/Schibsted-Grotesk"),
-    "Lucide and Feather icons": ("lucide-isc-feather-mit.txt", "ISC and MIT", "https://github.com/lucide-icons/lucide"),
-    "Quartz-derived design references": ("quartz-mit.txt", "MIT", "https://github.com/jackyzha0/quartz"),
+    "Schibsted Grotesk fonts": (
+        "schibsted-grotesk-ofl.txt",
+        "OFL-1.1",
+        "https://github.com/Schibsted/Schibsted-Grotesk",
+    ),
+    "Lucide and Feather icons": (
+        "lucide-isc-feather-mit.txt",
+        "ISC and MIT",
+        "https://github.com/lucide-icons/lucide",
+    ),
+    "Quartz-derived design references": (
+        "quartz-mit.txt",
+        "MIT",
+        "https://github.com/jackyzha0/quartz",
+    ),
 }
 ASSET_SOURCES = {
     "mathjax/boldsymbol.js": f"https://cdn.jsdelivr.net/npm/mathjax@{MATHJAX_VERSION}/input/tex/extensions/boldsymbol.js",
@@ -47,7 +88,9 @@ ASSET_SOURCES = {
     "mathjax/mathmaps/en.json": f"https://cdn.jsdelivr.net/npm/mathjax@{MATHJAX_VERSION}/sre/mathmaps/en.json",
     "mathjax/mathmaps/nemeth.json": f"https://cdn.jsdelivr.net/npm/mathjax@{MATHJAX_VERSION}/sre/mathmaps/nemeth.json",
 }
-FONT_FILES = tuple(Path(name).name for name in PINNED_ASSETS if name.startswith("newcm/"))
+FONT_FILES = tuple(
+    Path(name).name for name in PINNED_ASSETS if name.startswith("newcm/")
+)
 MAP_FILES = ("base.json", "en.json", "nemeth.json")
 WORKER_IMPORT = "importScripts('${Gi(n)}');"
 MATHJAX_BUNDLE_MARKER = "var __webpack_modules__="
@@ -141,9 +184,13 @@ def document_title(source: str) -> str:
     return " ".join("".join(collector.parts).split())
 
 
-def render_tag(tag: HtmlTag, updates: dict[str, str | None], remove: Sequence[str] = ()) -> str:
+def render_tag(
+    tag: HtmlTag, updates: dict[str, str | None], remove: Sequence[str] = ()
+) -> str:
     """Serialize one parsed tag while preserving unrelated attributes."""
-    attributes = {name: value for name, value in tag.attributes.items() if name not in remove}
+    attributes = {
+        name: value for name, value in tag.attributes.items() if name not in remove
+    }
     attributes.update(updates)
     pieces = [f"<{tag.name}"]
     for name, value in attributes.items():
@@ -168,7 +215,7 @@ def locate_script(source: str, marker: str, path: Path) -> tuple[HtmlTag, int, i
         closing = source.lower().find("</script", tag.end)
         if closing < 0:
             raise PackageError(f"{path}: script tag has no closing tag")
-        if marker in source[tag.end:closing]:
+        if marker in source[tag.end : closing]:
             return tag, tag.end, closing
     raise PackageError(f"{path}: required script marker not found: {marker}")
 
@@ -211,20 +258,25 @@ def validate_document(source: str, expected_language: str, path: Path) -> set[st
     tags = parse_tags(source)
     roots = [tag for tag in tags if tag.name == "html"]
     if len(roots) != 1 or roots[0].attributes.get("lang") != expected_language:
-        raise PackageError(f"{path}: expected a single html root with lang={expected_language}")
+        raise PackageError(
+            f"{path}: expected a single html root with lang={expected_language}"
+        )
     sections = set(section_ids(tags))
     if not sections:
         raise PackageError(f"{path}: no explicitly identified slides were found")
     other_language = "zh-TW" if expected_language == "en" else "en"
     alternate_matches = [
-        tag for tag in tags
+        tag
+        for tag in tags
         if tag.name == "link"
         and tag.attributes.get("rel", "").lower() == "alternate"
         and tag.attributes.get("hreflang") == other_language
         and tag.attributes.get("href")
     ]
     if not alternate_matches:
-        raise PackageError(f"{path}: alternate language link for {other_language} is missing")
+        raise PackageError(
+            f"{path}: alternate language link for {other_language} is missing"
+        )
     if MATHJAX_BUNDLE_MARKER not in source:
         raise PackageError(f"{path}: Quarto MathJax 4 bundle marker not found")
     if source.count(WORKER_IMPORT) != 1:
@@ -250,11 +302,13 @@ def strip_speaker_transport(source: str, path: Path) -> str:
         closing = source.lower().find("</script", tag.end)
         if closing < 0:
             raise PackageError(f"{path}: speaker shell contains an unclosed script")
-        script = source[tag.end:closing]
+        script = source[tag.end : closing]
         if "window.opener" in script and "postMessage" in script:
             closing_end = source.find(">", closing)
             if closing_end < 0:
-                raise PackageError(f"{path}: speaker transport script has no closing delimiter")
+                raise PackageError(
+                    f"{path}: speaker transport script has no closing delimiter"
+                )
             removals.append((tag.start, closing_end + 1, ""))
     if len(removals) != 1:
         raise PackageError(
@@ -266,7 +320,9 @@ def strip_speaker_transport(source: str, path: Path) -> str:
         for tag in parse_tags(shell)
         if tag.name in ("link", "script", "img")
         and (tag.attributes.get("src") or tag.attributes.get("href"))
-        and not str(tag.attributes.get("src") or tag.attributes.get("href")).startswith(("data:", "#"))
+        and not str(tag.attributes.get("src") or tag.attributes.get("href")).startswith(
+            ("data:", "#")
+        )
     ]
     if external_resources:
         raise PackageError(
@@ -297,7 +353,9 @@ def prepare_locale(
             if "--askr-slide-bg" in css:
                 theme_links.append(tag)
     if len(theme_links) != 1:
-        raise PackageError(f"{path}: expected exactly one embedded Askr slide theme stylesheet")
+        raise PackageError(
+            f"{path}: expected exactly one embedded Askr slide theme stylesheet"
+        )
 
     edits: list[tuple[int, int, str]] = []
     root = roots[0]
@@ -305,18 +363,24 @@ def prepare_locale(
         (
             root.start,
             root.end,
-            render_tag(root, {
-                "data-askr-slides-standalone": "true",
-                "data-askr-slides-deck-id": deck_id,
-            }),
+            render_tag(
+                root,
+                {
+                    "data-askr-slides-standalone": "true",
+                    "data-askr-slides-deck-id": deck_id,
+                },
+            ),
         )
     )
     theme = theme_links[0]
-    edits.append((theme.start, theme.end, render_tag(theme, {"data-askr-slides-theme": "true"})))
+    edits.append(
+        (theme.start, theme.end, render_tag(theme, {"data-askr-slides-theme": "true"}))
+    )
     prepared = replace_spans(source, edits)
 
     prepared_tags = parse_tags(prepared)
-    head = next(tag for tag in prepared_tags if tag.name == "head")
+    # Reject a page without <head> (StopIteration) before editing it.
+    next(tag for tag in prepared_tags if tag.name == "head")
     # Tell MathJax's documented loader to serve the pinned extension as data.
     # The priority-1 path filter stops the default URL prefix/suffix processing.
     extension_path = "mathjax/boldsymbol.js"
@@ -325,14 +389,16 @@ def prepare_locale(
         "<script>window.MathJax=window.MathJax||{};"
         "const __askrLoader=window.MathJax.loader||{};"
         "window.MathJax.loader=Object.assign({},__askrLoader,{"
-        "source:Object.assign({},__askrLoader.source,{\"[tex]/boldsymbol\":"
+        'source:Object.assign({},__askrLoader.source,{"[tex]/boldsymbol":'
         + json.dumps(extension + "#boldsymbol.js")
         + "}),pathFilters:[[resource=>!resource.name.startsWith('data:'),1],"
         "...(__askrLoader.pathFilters||[])]});</script>\n"
     )
 
     engine_tag, _, _ = locate_script(prepared, MATHJAX_BUNDLE_MARKER, path)
-    prepared = prepared[:engine_tag.start] + loader_config + prepared[engine_tag.start:]
+    prepared = (
+        prepared[: engine_tag.start] + loader_config + prepared[engine_tag.start :]
+    )
     # Re-find after insertion; offsets changed, but HTMLParser keeps edits structural.
     _, worker_start, worker_end = locate_script(prepared, WORKER_IMPORT, path)
     worker_source = prepared[worker_start:worker_end]
@@ -343,7 +409,9 @@ def prepare_locale(
     for filename in MAP_FILES:
         map_path = require_asset(assets_dir, f"mathjax/mathmaps/{filename}")
         maps[filename] = read_text(map_path, f"MathJax speech map {filename}")
-    maps_json_base64 = base64_text(json.dumps(maps, ensure_ascii=False, separators=(",", ":")))
+    maps_json_base64 = base64_text(
+        json.dumps(maps, ensure_ascii=False, separators=(",", ":"))
+    )
     worker_prelude = (
         "const __askrMaps=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob("
         + json.dumps(maps_json_base64)
@@ -371,7 +439,9 @@ def prepare_locale(
         embedded_fonts[filename] = data_uri(font, "font/woff2")
         marker = f'url("%%URL%%/{filename}")'
         if prepared.count(marker) != 1:
-            raise PackageError(f"{path}: MathJax font marker changed unexpectedly: {filename}")
+            raise PackageError(
+                f"{path}: MathJax font marker changed unexpectedly: {filename}"
+            )
         prepared = prepared.replace(marker, f'url("{embedded_fonts[filename]}")', 1)
 
     # Reject relative/external runtime requests that Quarto should already have embedded.
@@ -380,7 +450,9 @@ def prepare_locale(
         for tag in parse_tags(prepared)
         if tag.name in ("script", "link")
         and (tag.attributes.get("src") or tag.attributes.get("href"))
-        and not str(tag.attributes.get("src") or tag.attributes.get("href")).startswith(("data:", "#"))
+        and not str(tag.attributes.get("src") or tag.attributes.get("href")).startswith(
+            ("data:", "#")
+        )
         and tag.attributes.get("rel") != "alternate"
     ]
     if remaining_external:
@@ -395,14 +467,16 @@ def asset_manifest(assets_dir: Path) -> list[dict[str, str]]:
     manifest = []
     for relative_path, pinned in PINNED_ASSETS.items():
         asset = require_asset(assets_dir, relative_path)
-        manifest.append({
-            "path": relative_path,
-            "sha256": pinned.sha256,
-            "package": NPM_PACKAGES[pinned.package].spec,
-            "license": "Apache-2.0",
-            "source": ASSET_SOURCES.get(relative_path)
-            or f"https://cdn.jsdelivr.net/npm/@mathjax/mathjax-newcm-font@{NEWCM_VERSION}/chtml/woff2/{asset.name}",
-        })
+        manifest.append(
+            {
+                "path": relative_path,
+                "sha256": pinned.sha256,
+                "package": NPM_PACKAGES[pinned.package].spec,
+                "license": "Apache-2.0",
+                "source": ASSET_SOURCES.get(relative_path)
+                or f"https://cdn.jsdelivr.net/npm/@mathjax/mathjax-newcm-font@{NEWCM_VERSION}/chtml/woff2/{asset.name}",
+            }
+        )
     return manifest
 
 
@@ -410,17 +484,21 @@ def license_notices(licenses_dir: Path) -> list[dict[str, str]]:
     notices = []
     for package, (filename, license_id, source_url) in LICENSE_INPUTS.items():
         license_text = read_text(licenses_dir / filename, f"license text for {package}")
-        notices.append({
-            "package": package,
-            "license": license_id,
-            "source": source_url,
-            "license_text": license_text,
-        })
+        notices.append(
+            {
+                "package": package,
+                "license": license_id,
+                "source": source_url,
+                "license_text": license_text,
+            }
+        )
     return notices
 
 
 def safe_json_script(value: object) -> str:
-    return json.dumps(value, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
+    return json.dumps(value, ensure_ascii=False, separators=(",", ":")).replace(
+        "<", "\\u003c"
+    )
 
 
 def build_outer_document(
@@ -476,15 +554,53 @@ def parse_arguments(argv: Sequence[str] | None = None) -> PackageInputs:
             "closure changes. See README.md for the source-asset extraction map."
         ),
     )
-    parser.add_argument("--en-html", type=Path, required=True, help="Quarto output HTML for lang=en")
-    parser.add_argument("--zh-tw-html", type=Path, required=True, help="Quarto output HTML for lang=zh-TW")
-    parser.add_argument("--speaker-shell", type=Path, required=True, help="Quarto Reveal speaker-view.html shell")
-    parser.add_argument("--wrapper-js", type=Path, required=True, help="Askr standalone presenter wrapper JavaScript")
-    parser.add_argument("--assets-dir", type=Path, required=True, help=f"Pinned assets extracted from {NPM_PACKAGES['mathjax'].spec} and {NPM_PACKAGES['newcm'].spec}")
-    parser.add_argument("--licenses-dir", type=Path, required=True, help="Directory containing the license text filenames listed by --help")
-    parser.add_argument("--deck-id", default="floating-2q1c", help="Stable deck identifier (letters, digits, dot, underscore, hyphen)")
-    parser.add_argument("--starting-locale", choices=("en", "zh-TW"), default="en", help="Locale initially shown when the file opens")
-    parser.add_argument("--output", type=Path, required=True, help="Destination single-file HTML path")
+    parser.add_argument(
+        "--en-html", type=Path, required=True, help="Quarto output HTML for lang=en"
+    )
+    parser.add_argument(
+        "--zh-tw-html",
+        type=Path,
+        required=True,
+        help="Quarto output HTML for lang=zh-TW",
+    )
+    parser.add_argument(
+        "--speaker-shell",
+        type=Path,
+        required=True,
+        help="Quarto Reveal speaker-view.html shell",
+    )
+    parser.add_argument(
+        "--wrapper-js",
+        type=Path,
+        required=True,
+        help="Askr standalone presenter wrapper JavaScript",
+    )
+    parser.add_argument(
+        "--assets-dir",
+        type=Path,
+        required=True,
+        help=f"Pinned assets extracted from {NPM_PACKAGES['mathjax'].spec} and {NPM_PACKAGES['newcm'].spec}",
+    )
+    parser.add_argument(
+        "--licenses-dir",
+        type=Path,
+        required=True,
+        help="Directory containing the license text filenames listed by --help",
+    )
+    parser.add_argument(
+        "--deck-id",
+        default="floating-2q1c",
+        help="Stable deck identifier (letters, digits, dot, underscore, hyphen)",
+    )
+    parser.add_argument(
+        "--starting-locale",
+        choices=("en", "zh-TW"),
+        default="en",
+        help="Locale initially shown when the file opens",
+    )
+    parser.add_argument(
+        "--output", type=Path, required=True, help="Destination single-file HTML path"
+    )
     parsed = parser.parse_args(argv)
     return PackageInputs(
         english_html=parsed.en_html,
@@ -512,15 +628,25 @@ def validate_inputs(inputs: PackageInputs) -> None:
     if inputs.output.resolve() in {path.resolve() for path in paths}:
         raise PackageError("output path must differ from all source inputs")
     if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", inputs.deck_id):
-        raise PackageError("deck ID must use only letters, digits, dot, underscore, or hyphen")
+        raise PackageError(
+            "deck ID must use only letters, digits, dot, underscore, or hyphen"
+        )
     shell = read_text(inputs.speaker_shell, "Quarto speaker view shell")
     for selector in ("current-slide", "upcoming-slide", "speaker-controls"):
         if selector not in shell:
-            raise PackageError(f"speaker shell is missing required selector: #{selector}")
+            raise PackageError(
+                f"speaker shell is missing required selector: #{selector}"
+            )
     wrapper = read_text(inputs.wrapper_script, "Askr standalone wrapper script")
-    for contract in ("askr-slides-locale-documents", "askr-slides-speaker-shell", "askr-slides-audience"):
+    for contract in (
+        "askr-slides-locale-documents",
+        "askr-slides-speaker-shell",
+        "askr-slides-audience",
+    ):
         if contract not in wrapper:
-            raise PackageError(f"wrapper script does not implement the expected contract: {contract}")
+            raise PackageError(
+                f"wrapper script does not implement the expected contract: {contract}"
+            )
     for asset in PINNED_ASSETS:
         require_asset(inputs.assets_dir, asset)
     license_notices(inputs.licenses_dir)
@@ -529,19 +655,29 @@ def validate_inputs(inputs: PackageInputs) -> None:
 def make_package(inputs: PackageInputs) -> dict[str, object]:
     validate_inputs(inputs)
     english_source = read_text(inputs.english_html, "Quarto English slide output")
-    chinese_source = read_text(inputs.chinese_html, "Quarto Traditional Chinese slide output")
+    chinese_source = read_text(
+        inputs.chinese_html, "Quarto Traditional Chinese slide output"
+    )
     english_sections = validate_document(english_source, "en", inputs.english_html)
     chinese_sections = validate_document(chinese_source, "zh-TW", inputs.chinese_html)
     if english_sections != chinese_sections:
         missing_zh = sorted(english_sections - chinese_sections)
         missing_en = sorted(chinese_sections - english_sections)
-        raise PackageError(f"locale slide IDs differ; missing zh-TW={missing_zh}, missing en={missing_en}")
+        raise PackageError(
+            f"locale slide IDs differ; missing zh-TW={missing_zh}, missing en={missing_en}"
+        )
 
-    english = prepare_locale(english_source, inputs.english_html, "en", inputs.assets_dir, inputs.deck_id)
-    chinese = prepare_locale(chinese_source, inputs.chinese_html, "zh-TW", inputs.assets_dir, inputs.deck_id)
+    english = prepare_locale(
+        english_source, inputs.english_html, "en", inputs.assets_dir, inputs.deck_id
+    )
+    chinese = prepare_locale(
+        chinese_source, inputs.chinese_html, "zh-TW", inputs.assets_dir, inputs.deck_id
+    )
     raw_shell = read_text(inputs.speaker_shell, "Quarto Reveal speaker view shell")
     shell = strip_speaker_transport(raw_shell, inputs.speaker_shell)
-    wrapper = read_text(inputs.wrapper_script, "Askr standalone presenter wrapper script")
+    wrapper = read_text(
+        inputs.wrapper_script, "Askr standalone presenter wrapper script"
+    )
     document = build_outer_document(
         english,
         chinese,

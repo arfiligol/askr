@@ -18,12 +18,11 @@ only for its top released heading.
 import ast
 import json
 import re
-import subprocess
 import sys
 from dataclasses import dataclass
 from pathlib import Path
 
-from askr_build import ROOT, file_sha256
+from askr_build import ROOT, file_sha256, tracked_files
 
 
 EXTENSION_METADATA = "_extensions/askr/_extension.yml"
@@ -321,17 +320,6 @@ def first_line_containing(path: str, text: str) -> int:
         if text in line:
             return number
     return 1
-
-
-def tracked_files(*patterns: str) -> list[str]:
-    """List tracked files matching git pathspecs, so build output never counts."""
-    listing = subprocess.run(
-        ["git", "-C", str(ROOT), "ls-files", "-z", "--", *patterns],
-        check=True,
-        capture_output=True,
-        text=True,
-    ).stdout
-    return sorted(path for path in listing.split("\0") if path)
 
 
 def read_lines(path: str) -> list[str]:

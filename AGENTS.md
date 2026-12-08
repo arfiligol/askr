@@ -47,7 +47,7 @@ files below; files not named in `_extension.yml` are loaded by a Lua filter
 
 | Script | What it does | Who runs it |
 | --- | --- | --- |
-| `askr_build.py` | Shared module: the checkout path (`ROOT`), every pinned third-party version (MathJax, NewCM, Reveal.js, Plotly, Quarto), the npm packages and assets pinned by hash, where each bundled license notice comes from (`LICENSE_NOTICE_SOURCES`), and the file helpers (hashing, copying, data URIs) | imported by the other scripts; runs nothing itself |
+| `askr_build.py` | Shared module: the checkout path (`ROOT`), every pinned third-party version (MathJax, NewCM, Reveal.js, Plotly, Quarto), the npm packages and assets pinned by hash, where each bundled license notice comes from (`LICENSE_NOTICE_SOURCES`), and the file helpers (hashing, copying, data URIs, listing tracked files) | imported by the other scripts; runs nothing itself |
 | `build_zh_tw.py` | Copies archives into `_site`, generates version manifests, copies the extension and shared assets into `zh-TW/`, then renders `zh-TW/` | `_quarto.yml` `post-render`, on full renders only |
 | `build_2q1c_portable.py` | After `quarto render`: builds the bilingual offline 2Q1C slide file and the HTML starter zip, and adds the download links to the hosted slide pages | CI (`check-gallery.yml`, `publish-pages.yml`), manual |
 | `package_slides.py` | Packs the two Quarto Reveal outputs into one offline bilingual HTML file | `build_2q1c_portable.py`, `package_html_slides.py`, manual |

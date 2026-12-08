@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Build two no-Quarto Reveal pages from editable HTML and pinned local assets."""
+
 from __future__ import annotations
 
 import argparse
@@ -35,22 +36,41 @@ FRAGMENTS = (
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--repo", type=Path, default=ROOT, help="Askr checkout with the slides extension and topology SVG")
-    parser.add_argument("--deps", type=Path, required=True, help="Verified Reveal/MathJax asset tree from the pinned dependency bundle")
-    parser.add_argument("--out", type=Path, required=True, help="Fresh output directory")
+    parser.add_argument(
+        "--repo",
+        type=Path,
+        default=ROOT,
+        help="Askr checkout with the slides extension and topology SVG",
+    )
+    parser.add_argument(
+        "--deps",
+        type=Path,
+        required=True,
+        help="Verified Reveal/MathJax asset tree from the pinned dependency bundle",
+    )
+    parser.add_argument(
+        "--out", type=Path, required=True, help="Fresh output directory"
+    )
     args = parser.parse_args()
 
     repo = args.repo.resolve()
     deps = args.deps.resolve()
     out = args.out.resolve()
-    if out == Path("/") or out in (repo, deps) or repo in out.parents or deps in out.parents:
+    if (
+        out == Path("/")
+        or out in (repo, deps)
+        or repo in out.parents
+        or deps in out.parents
+    ):
         raise SystemExit("Refusing to use a source or dependency directory as output")
     if out.exists() and (not out.is_dir() or any(out.iterdir())):
         raise SystemExit("Choose a new or empty output directory")
 
     theme_css = sorted((deps / "site_libs/revealjs/dist/theme").glob("quarto-*.css"))
     if len(theme_css) != 1:
-        raise SystemExit(f"Expected one compiled Quarto/Askr theme CSS, found {len(theme_css)}")
+        raise SystemExit(
+            f"Expected one compiled Quarto/Askr theme CSS, found {len(theme_css)}"
+        )
     reveal_js = deps / "site_libs/revealjs/dist/reveal.js"
     reveal_head = reveal_js.read_text(encoding="utf-8")[:120]
     if f"reveal.js {REVEAL_VERSION}" not in reveal_head:
@@ -62,12 +82,27 @@ def main() -> None:
     copy_required(repo / "LICENSE", out / "LICENSE-Askr.txt")
     copy_required(LICENSE_NOTICE_SOURCES["plotly-mit.txt"], out / "LICENSE-Plotly.txt")
     copy_required(LICENSE_NOTICE_SOURCES["quarto-mit.txt"], out / "LICENSE-Quarto.txt")
-    copy_required(LICENSE_NOTICE_SOURCES["lucide-isc-feather-mit.txt"], out / "LICENSE-Lucide-Feather.txt")
-    copy_required(repo / "slides/floating-2q1c/assets/floating-topology.svg", out / "assets/floating-topology.svg")
-    copy_required(repo / "slides/floating-2q1c/assets" / PLOTLY_BASIC_SCRIPT, out / "assets" / PLOTLY_BASIC_SCRIPT)
-    copy_required(repo / "slides/floating-2q1c/assets/plotly-slide.js", out / "assets/plotly-slide.js")
+    copy_required(
+        LICENSE_NOTICE_SOURCES["lucide-isc-feather-mit.txt"],
+        out / "LICENSE-Lucide-Feather.txt",
+    )
+    copy_required(
+        repo / "slides/floating-2q1c/assets/floating-topology.svg",
+        out / "assets/floating-topology.svg",
+    )
+    copy_required(
+        repo / "slides/floating-2q1c/assets" / PLOTLY_BASIC_SCRIPT,
+        out / "assets" / PLOTLY_BASIC_SCRIPT,
+    )
+    copy_required(
+        repo / "slides/floating-2q1c/assets/plotly-slide.js",
+        out / "assets/plotly-slide.js",
+    )
     copy_required(SOURCE / "deck.css", out / "assets/deck.css")
-    copy_required(SOURCE / "README-standalone-authoring.md", out / "README-standalone-authoring.md")
+    copy_required(
+        SOURCE / "README-standalone-authoring.md",
+        out / "README-standalone-authoring.md",
+    )
     (out / "NOTICES.md").write_text(
         "# Third-party notices\n\n"
         "- Askr presentation fragments and theme: MIT; see `LICENSE-Askr.txt`.\n"
@@ -85,13 +120,21 @@ def main() -> None:
     copied_theme = out / "site_libs/revealjs/dist/theme" / theme_css[0].name
     copy_required(theme_css[0], copied_theme)
     css = copied_theme.read_text(encoding="utf-8")
-    css, removed = re.subn(r'@import\s*(?:url\()?"https://fonts\.googleapis\.com[^;]*;', "", css)
+    css, removed = re.subn(
+        r'@import\s*(?:url\()?"https://fonts\.googleapis\.com[^;]*;', "", css
+    )
     if removed != 2 or "fonts.googleapis.com" in css:
-        raise SystemExit(f"Expected to remove exactly two remote font imports; removed {removed}")
+        raise SystemExit(
+            f"Expected to remove exactly two remote font imports; removed {removed}"
+        )
     offline_css = copied_theme.with_name("askr-slides-offline.css")
     offline_css.write_text(css, encoding="utf-8")
 
-    theme_init = (repo / "_extensions/askr/slides-theme-init.html").read_text(encoding="utf-8").strip()
+    theme_init = (
+        (repo / "_extensions/askr/slides-theme-init.html")
+        .read_text(encoding="utf-8")
+        .strip()
+    )
     fragments = []
     fragment_hashes = {}
     for name in FRAGMENTS:
@@ -105,8 +148,22 @@ def main() -> None:
 
     template = (SOURCE / "page.html").read_text(encoding="utf-8")
     page_specs = (
-        ("en", "English", "zh-TW", "zh-TW", "From floating topology to local interface participation", "Floating 2Q1C · Sources and speaker notes"),
-        ("zh-TW", "繁體中文", "en", "en", "從浮接拓撲到局部界面參與率", "浮接 2Q1C · 來源與講稿見備註"),
+        (
+            "en",
+            "English",
+            "zh-TW",
+            "zh-TW",
+            "From floating topology to local interface participation",
+            "Floating 2Q1C · Sources and speaker notes",
+        ),
+        (
+            "zh-TW",
+            "繁體中文",
+            "en",
+            "en",
+            "從浮接拓撲到局部界面參與率",
+            "浮接 2Q1C · 來源與講稿見備註",
+        ),
     )
     output_hashes = {}
     paired_ids = []
@@ -117,22 +174,31 @@ def main() -> None:
         page = page.replace("{{ALT_LANG}}", alt_lang).replace("{{ALT_DIR}}", alt_path)
         page = page.replace("{{TITLE}}", title).replace("{{FOOTER}}", footer)
         page = page.replace("{{THEME_INIT}}", theme_init)
-        page = page.replace("{{SLIDES}}", "\n".join("      " + line for line in slides.splitlines()))
+        page = page.replace(
+            "{{SLIDES}}", "\n".join("      " + line for line in slides.splitlines())
+        )
         page = page.replace("{{ASKR_FRAGMENTS}}", all_fragments)
         if re.search(r"\{\{[A-Z_]+\}\}", page):
             raise SystemExit(f"Unexpanded template token in {language} output")
-        if "<script src=\"https://" in page or "<link rel=\"stylesheet\" href=\"https://" in page:
+        if (
+            '<script src="https://' in page
+            or '<link rel="stylesheet" href="https://' in page
+        ):
             raise SystemExit(f"Remote runtime reference found in {language} output")
         ids = section_ids(parse_tags(slides))
         if len(ids) != len(set(ids)) or len(ids) < 6:
-            raise SystemExit(f"Expected at least six unique stable slide ids in {slides_path}")
+            raise SystemExit(
+                f"Expected at least six unique stable slide ids in {slides_path}"
+            )
         paired_ids.append(ids)
         target = out / language / "index.html"
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(page, encoding="utf-8")
         output_hashes[str(target.relative_to(out))] = file_sha256(target)
     if paired_ids[0] != paired_ids[1]:
-        raise SystemExit("Starter language sources must declare the same slide ids in the same order")
+        raise SystemExit(
+            "Starter language sources must declare the same slide ids in the same order"
+        )
 
     mathjax, newcm = NPM_PACKAGES["mathjax"], NPM_PACKAGES["newcm"]
     manifest = {
@@ -155,7 +221,9 @@ def main() -> None:
             "zh-TW.html": file_sha256(SOURCE / "slides/zh-TW.html"),
         },
     }
-    (out / "BUILD-MANIFEST.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    (out / "BUILD-MANIFEST.json").write_text(
+        json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
     (out / "RESOURCE-MANIFEST.md").write_text(
         "# Local presentation resource manifest\n\n"
         "The editable HTML pages are assembled by `_scripts/build_html_starter.py`. The generated pages call no remote scripts, stylesheets, fonts, or data services.\n\n"

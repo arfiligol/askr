@@ -21,7 +21,7 @@ from dataclasses import dataclass
 from html.parser import HTMLParser
 from pathlib import Path
 
-from askr_build import ROOT
+from askr_build import ROOT, tracked_files
 
 
 HTML_WITH_SCRIPTS = ("_extensions/askr/*.html", "_scripts/html_starter/*.html")
@@ -169,17 +169,6 @@ def node_version(node: str) -> str:
         [node, "--version"], capture_output=True, text=True, check=True
     )
     return f"Node.js {version.stdout.strip()}"
-
-
-def tracked_files(*patterns: str) -> list[str]:
-    """List tracked files matching git pathspecs, so build output never counts."""
-    listing = subprocess.run(
-        ["git", "-C", str(ROOT), "ls-files", "-z", "--", *patterns],
-        check=True,
-        capture_output=True,
-        text=True,
-    ).stdout
-    return sorted(path for path in listing.split("\0") if path)
 
 
 if __name__ == "__main__":
