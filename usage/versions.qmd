@@ -8,7 +8,8 @@ and unmaintained.
 
 | Site | Path | Status |
 | --- | --- | --- |
-| 0.16.1 | `/` | Current site |
+| 0.16.2 | `/` | Current site |
+| 0.16.1 | `/v0.16.1/` | Snapshot of the published 0.16.1 site |
 | 0.16.0 | `/v0.16.0/` | Snapshot of the published 0.16.0 site |
 | 0.15.4 | `/v0.15.4/` | Snapshot of the published 0.15.4 site |
 | 0.15.3 | `/v0.15.3/` | Snapshot of the published 0.15.3 site |
@@ -38,7 +39,8 @@ begins at v0.14.0; its v0.13.3-and-older snapshots remain unchanged.
   "mode": "inline",
   "longTitle": "Interferometric Purcell Filter",
   "versions": [
-    {"label": "0.16.1", "root": "/", "latest": true},
+    {"label": "0.16.2", "root": "/", "latest": true},
+    {"label": "0.16.1", "root": "/v0.16.1/"},
     {"label": "0.16.0", "root": "/v0.16.0/"},
     {"label": "0.15.4", "root": "/v0.15.4/"},
     {"label": "0.15.3", "root": "/v0.15.3/"},
@@ -146,10 +148,10 @@ homepage rather than a missing page.
 ## Publishing a new version
 
 Before replacing the current site root, place the actual published site in its
-source archive directory. For example, archive 0.16.1 in
-`archives/v0.16.1/`; the next build copies it to `_site/v0.16.1/`, preserving
-the public `/v0.16.1/` path, and generates its archive-local manifest. Then
-add `v0.16.1` to `ARCHIVED_SITES` in `_scripts/build_zh_tw.py` and update the
+source archive directory. For example, archive 0.16.2 in
+`archives/v0.16.2/`; the next build copies it to `_site/v0.16.2/`, preserving
+the public `/v0.16.2/` path, and generates its archive-local manifest. Then
+add `v0.16.2` to `ARCHIVED_SITES` in `_scripts/build_zh_tw.py` and update the
 root manifest to name the new current release and retain older entries. Keep a
 single current-version entry while that release remains at the site root.
 Consumers own this publishing step for their own sites.
