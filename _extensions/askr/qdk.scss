@@ -359,6 +359,7 @@ mark { background: var(--qdk-mark); border-radius: var(--qdk-inline-radius); col
   color: var(--qdk-canvas);
 }
 #quarto-document-content .observablehq button.btn.btn-quarto:focus-visible {
+  box-shadow: none;
   outline: var(--qdk-focus-width) solid var(--qdk-focus);
   outline-offset: var(--qdk-focus-offset);
 }

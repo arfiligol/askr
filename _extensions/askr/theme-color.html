@@ -23,6 +23,9 @@
   var onLayoutPageshow;
   var calloutNavigationGeneration = 0;
   var calloutNavigationBound = false;
+  var calloutHashchangeTimer = 0;
+  var pendingCalloutKeyboardHash = null;
+  var pendingLayoutCallback = null;
   if (layoutGateActive) {
     document.documentElement.classList.add("askr-layout-pending");
     window.setTimeout(showLayoutStatus, 180);
@@ -174,6 +177,9 @@
     document.documentElement.dataset.askrLayoutReadyReason = reason;
     if (layoutStatus) layoutStatus.remove();
     layoutStatus = null;
+    var afterLayoutReady = pendingLayoutCallback;
+    pendingLayoutCallback = null;
+    if (afterLayoutReady) afterLayoutReady();
   }
   window.addEventListener("click", coordinateDrawerClick, true);
   function coordinateDrawerClick(event) {
@@ -671,25 +677,42 @@
       });
     }
 
-    function scrollToHashTarget(target, generation) {
-      requestAnimationFrame(function () {
-        if (generation !== calloutNavigationGeneration) return;
-        var style = getComputedStyle(target);
-        var scrollMargin = parseFloat(style.scrollMarginBlockStart || style.scrollMarginTop) || 0;
-        var header = document.querySelector("header.fixed-top");
-        var rootFontSize = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
-        var rootStyle = getComputedStyle(document.documentElement);
-        var configuredHeaderHeight = parseFloat(rootStyle.getPropertyValue("--askr-header-height")) ||
-          parseFloat(rootStyle.getPropertyValue("--qdk-nav-height")) || 0;
-        var measuredHeaderHeight = header ? Math.max(header.getBoundingClientRect().bottom, header.clientHeight) : 0;
-        var headerOffset = header ? Math.max(configuredHeaderHeight, measuredHeaderHeight) + rootFontSize * 0.75 : 0;
-        var offset = Math.max(scrollMargin, headerOffset);
-        var targetTop = target.getBoundingClientRect().top + window.pageYOffset - offset;
-        window.scrollTo({top: Math.max(0, targetTop), behavior: "auto"});
-      });
+    function focusHashTarget(target) {
+      var temporaryTabindex = !target.hasAttribute("tabindex");
+      if (temporaryTabindex) {
+        target.setAttribute("tabindex", "-1");
+      }
+      target.focus({preventScroll: true});
+      if (temporaryTabindex) {
+        if (document.activeElement !== target) {
+          target.removeAttribute("tabindex");
+          return;
+        }
+        target.addEventListener("blur", function removeTemporaryTabindex() {
+          if (target.getAttribute("tabindex") === "-1") target.removeAttribute("tabindex");
+        }, {once: true});
+      }
     }
 
-    async function revealHashTarget(hash, generation) {
+    function scrollToHashTarget(target, generation, focusTarget) {
+      function scrollAfterLayout() {
+        requestAnimationFrame(function () {
+          if (generation !== calloutNavigationGeneration || targetForHash(location.hash) !== target) return;
+          var style = getComputedStyle(target);
+          var scrollMargin = parseFloat(style.scrollMarginBlockStart || style.scrollMarginTop) || 0;
+          var header = document.querySelector("header.fixed-top");
+          var headerOffset = header ? Math.max(header.getBoundingClientRect().bottom, header.clientHeight) : 0;
+          var offset = Math.max(scrollMargin, headerOffset);
+          var targetTop = target.getBoundingClientRect().top + window.pageYOffset - offset;
+          window.scrollTo({top: Math.max(0, targetTop), behavior: "auto"});
+          if (focusTarget) focusHashTarget(target);
+        });
+      }
+      if (layoutGateActive && !layoutGateReleased) pendingLayoutCallback = scrollAfterLayout;
+      else scrollAfterLayout();
+    }
+
+    async function revealHashTarget(hash, generation, focusTarget) {
       var target = targetForHash(hash);
       if (!target) return;
       var ancestors = collapsedCalloutAncestors(target);
@@ -713,12 +736,22 @@
           if (generation !== calloutNavigationGeneration) return;
         }
       }
-      if (generation === calloutNavigationGeneration) scrollToHashTarget(target, generation);
+      if (generation === calloutNavigationGeneration) scrollToHashTarget(target, generation, focusTarget);
     }
 
-    function navigateToCurrentHash() {
+    function navigateToCurrentHash(focusTarget) {
       var generation = ++calloutNavigationGeneration;
-      revealHashTarget(location.hash, generation);
+      revealHashTarget(location.hash, generation, focusTarget);
+    }
+
+    function scheduleHashNavigation() {
+      window.clearTimeout(calloutHashchangeTimer);
+      calloutHashchangeTimer = window.setTimeout(function () {
+        calloutHashchangeTimer = 0;
+        var focusTarget = pendingCalloutKeyboardHash === location.hash;
+        pendingCalloutKeyboardHash = null;
+        navigateToCurrentHash(focusTarget);
+      }, 0);
     }
 
     document.addEventListener("click", function (event) {
@@ -730,11 +763,17 @@
       if (destination.origin !== location.origin || destination.pathname !== location.pathname || destination.search !== location.search || !destination.hash) return;
       var target = targetForHash(destination.hash);
       if (!target || !collapsedCalloutAncestors(target).length) return;
-      event.preventDefault();
-      if (destination.href !== location.href) history.pushState(null, "", destination.href);
-      navigateToCurrentHash();
+      if (destination.hash === location.hash) {
+        event.preventDefault();
+        window.clearTimeout(calloutHashchangeTimer);
+        calloutHashchangeTimer = 0;
+        pendingCalloutKeyboardHash = null;
+        navigateToCurrentHash(event.detail === 0);
+        return;
+      }
+      pendingCalloutKeyboardHash = event.detail === 0 ? destination.hash : null;
     }, true);
-    window.addEventListener("hashchange", navigateToCurrentHash);
+    window.addEventListener("hashchange", scheduleHashNavigation);
     navigateToCurrentHash();
   }
   function versions() {
