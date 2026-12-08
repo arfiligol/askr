@@ -5,6 +5,21 @@ derive from these entries; an Unreleased entry is not a published release.
 
 ## Unreleased
 
+## 0.16.2 — 2026-12-08
+
+### Fixed
+
+- Use Askr colors for Observable Inputs buttons, with a readable label in light
+  and dark mode and visible keyboard focus. (#70)
+- Open collapsed callouts before scrolling to a linked heading, equation, or
+  other target inside them. This also works when opening a URL with a fragment
+  directly. (#71)
+
+### Documentation
+
+- Preserve the published English and Traditional Chinese v0.16.1 Gallery in
+  the version menu.
+
 ## 0.16.1 — 2026-12-08
 
 ### Fixed
