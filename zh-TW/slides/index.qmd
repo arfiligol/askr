@@ -7,7 +7,11 @@ description: 從一份 Quarto 原始檔產生可閱讀的文章與可播放的�
 
 只知道電路頻率，能推知多少局部電場資訊？本範例從兩個超導量子位元與一個可調耦合器的電路模型出發，介紹如何比較場分布。文章與簡報共用圖、公式與 Plotly 互動示範。
 
-[閱讀文章](floating-2q1c/index.qmd){.btn .btn-outline-secondary} [開啟簡報](floating-2q1c/slides.html){.btn .btn-outline-secondary} [試用 Plotly 投影片](floating-2q1c/slides.html#/regional-participation)
+::: {.askr-slides-actions role="group" aria-label="浮動式 2Q1C 簡報操作"}
+[閱讀文章](floating-2q1c/index.qmd){.btn .askr-slides-action}
+[開啟簡報](floating-2q1c/slides.html){.btn .askr-slides-action .askr-slides-action-primary}
+[試用 Plotly 投影片](floating-2q1c/slides.html#/regional-participation){.btn .askr-slides-action}
+:::
 
 ## 比較範本
 

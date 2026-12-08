@@ -7,7 +7,11 @@ description: Build a readable article and a presentation from one Quarto source.
 
 How much can a circuit's frequencies tell us about its local electric fields? This example follows two superconducting qubits and a tunable coupler from the circuit model to the quantities used to compare field distributions. The article and slides share figures, equations, and a Plotly demonstration.
 
-[Read the article](floating-2q1c/index.qmd){.btn .btn-outline-secondary} [Open the slides](floating-2q1c/slides.html){.btn .btn-outline-secondary} [Try the Plotly slide](floating-2q1c/slides.html#/regional-participation)
+::: {.askr-slides-actions role="group" aria-label="Floating 2Q1C actions"}
+[Read the article](floating-2q1c/index.qmd){.btn .askr-slides-action}
+[Open the slides](floating-2q1c/slides.html){.btn .askr-slides-action .askr-slides-action-primary}
+[Try the Plotly slide](floating-2q1c/slides.html#/regional-participation){.btn .askr-slides-action}
+:::
 
 ## Compare the templates
 

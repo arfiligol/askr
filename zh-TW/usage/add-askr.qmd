@@ -2,10 +2,10 @@
 title: "安裝 Askr"
 ---
 
-目前版本為 `0.17.0`。文件使用 `askr-html`，簡報使用 [`askr-revealjs`](../slides/authoring.qmd)。
+目前版本為 `0.17.1`。文件使用 `askr-html`，簡報使用 [`askr-revealjs`](../slides/authoring.qmd)。
 
 ```bash
-quarto add arfiligol/askr@v0.17.0 --no-prompt
+quarto add arfiligol/askr@v0.17.1 --no-prompt
 ```
 
 ```yaml
@@ -31,7 +31,7 @@ format:
 
 ## Quarto 相容性
 
-Askr 0.17.0 支援穩定版 Quarto `>=1.9.38 <1.12`。圖集與發布流程使用 Quarto 1.11.9。
+Askr 0.17.1 支援穩定版 Quarto `>=1.9.38 <1.12`。圖集與發布流程使用 Quarto 1.11.9。
 
 既有專案可先安裝 [Quarto 1.11.9](https://github.com/quarto-dev/quarto-cli/releases/tag/v1.11.9)，用 `quarto --version` 確認版本。Mac 上的 Quarto 1.11 需要 macOS 12 或更新版本。接著執行上方的 Askr 安裝指令，再用 `quarto preview` 檢查網站。你也可以沿用支援範圍內的 Quarto 版本來更新 Askr。
 
