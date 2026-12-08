@@ -61,6 +61,30 @@
     ]).finally(() => clearTimeout(timeout));
   }
 
+  function configurePreviewMathJax(script) {
+    const previous = window.MathJax;
+    const config = {...previous, startup: {...previous?.startup, typeset: false}};
+    config.typeset ??= elements => {
+      // Keep Quarto's footnote and reference popups usable while MathJax loads.
+      const placeholder = window.MathJax;
+      delete window.MathJax;
+      try {
+        for (const element of elements) window.Quarto?.typesetMath?.(element);
+      } finally {
+        window.MathJax = placeholder;
+      }
+    };
+    window.MathJax = config;
+
+    const restore = () => {
+      if (window.MathJax !== config) return;
+      if (previous === undefined) delete window.MathJax;
+      else window.MathJax = previous;
+    };
+    script.addEventListener('error', restore, {once: true});
+    script.addEventListener('load', () => script.removeEventListener('error', restore), {once: true});
+  }
+
   function mathJaxReady() {
     if (!mathJaxPromise) {
       mathJaxPromise = (async () => {
@@ -84,12 +108,7 @@
                 reject(new Error('MathJax failed to load'));
               }, {once: true, signal: controller.signal});
               if (!library) {
-                if (!hasPageMathJax) {
-                  // The lazy runtime is for preview cards. Leave the document's math alone.
-                  const config = window.MathJax ||= {};
-                  const startup = config.startup ||= {};
-                  startup.typeset = false;
-                }
+                if (!hasPageMathJax) configurePreviewMathJax(script);
                 script.src = url;
                 script.async = true;
                 document.head.append(script);
