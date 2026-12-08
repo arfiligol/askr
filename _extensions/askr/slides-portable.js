@@ -199,13 +199,19 @@
     }
     reveal[action]();
   };
+  const livePresenterRegistry = () => {
+    const registry = session.registry;
+    if (!registry || registry.audience !== session.audience ||
+        registry.popup !== session.presenter || registry.popup.closed) return null;
+    return registry;
+  };
+
   const onPresenterNavigation = (event) => {
     const action = presenterNavigationActions.get(event.key);
     if (!action || !event.isTrusted || event.defaultPrevented || event.isComposing ||
         event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
-    const registry = session.registry;
-    if (!registry || session.audience !== registry.audience ||
-        session.presenter !== registry.popup || registry.popup.closed) return;
+    const registry = livePresenterRegistry();
+    if (!registry) return;
     const source = event.currentTarget;
     const shell = registry.popup.document;
     if (source !== shell && ![registry.current, registry.upcoming].some(
@@ -221,6 +227,23 @@
     event.preventDefault();
     event.stopImmediatePropagation();
     if (!reveal.isPaused()) navigateAudience(reveal, action, config);
+  };
+
+  const onPresenterOverviewSelection = (event) => {
+    if (!event.isTrusted || event.defaultPrevented || event.button !== 0) return;
+    const registry = livePresenterRegistry();
+    if (!registry || !registry.current.isConnected || event.currentTarget !== registry.current.contentDocument) return;
+    const preview = registry.current.contentWindow.Reveal;
+    if (!preview?.isOverview?.()) return;
+    const slide = event.target.closest?.("section");
+    if (!slide?.id || slide.classList.contains("disabled") || !preview.getSlides().includes(slide)) return;
+    const audience = registry.audience.contentWindow;
+    if (!audience.Reveal?.isReady?.() || !audience.document.getElementById(slide.id)) return;
+    // Send only the thumbnail selection. Audience updates already mirror back to both previews.
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    preview.toggleOverview(false);
+    moveToId(audience, slide.id);
   };
 
   const writeAudience = async (locale, slideId = "") => {
@@ -293,6 +316,7 @@
     for (const doc of [popup.document, registry.current.contentDocument, registry.upcoming.contentDocument]) {
       doc.addEventListener("keydown", onPresenterNavigation, true);
     }
+    registry.current.contentDocument.addEventListener("click", onPresenterOverviewSelection, true);
     popup.document.getElementById("connection-status")?.remove();
     setupSpeakerShell(popup);
     updateSpeakerNotes(popup, audience.Reveal.getCurrentSlide());
