@@ -10,17 +10,16 @@ the hosted slide pages with their export links.
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import os
 import re
-import shutil
 import subprocess
 import tempfile
 from pathlib import Path
 from typing import Sequence
 from zipfile import ZIP_DEFLATED, ZipFile
 
+from askr_build import PLOTLY_BASIC_SCRIPT, ROOT, copy_required, file_sha256
 from package_slides import parse_tags, section_ids
 
 
@@ -42,21 +41,9 @@ HOSTED_SLIDES_PATHS = {
 LOCALES = ("en", "zh-TW")
 
 
-def sha256(path: Path) -> str:
-    digest = hashlib.sha256()
-    with path.open("rb") as source:
-        for chunk in iter(lambda: source.read(1024 * 1024), b""):
-            digest.update(chunk)
-    return digest.hexdigest()
-
-
 def run(command: Sequence[str], *, cwd: Path, env: dict[str, str] | None = None) -> None:
     print("+", " ".join(command), flush=True)
     subprocess.run(command, cwd=cwd, env=env, check=True)
-
-
-def locate_checkout() -> Path:
-    return Path(__file__).resolve().parent.parent
 
 
 def validate_site(root: Path) -> None:
@@ -92,7 +79,7 @@ def make_temp_project(root: Path, work: Path, locale: str) -> tuple[Path, Path]:
     source = root / SOURCE_PATHS[locale]
     copied = project / "slides/floating-2q1c/index.qmd"
     copied.parent.mkdir(parents=True)
-    shutil.copytree(source.parent / "assets", copied.parent / "assets")
+    copy_required(source.parent / "assets", copied.parent / "assets")
     qmd_text = source.read_text(encoding="utf-8")
     qmd_text = mark_counterpart_external(qmd_text, locale)
     copied.write_text(qmd_text, encoding="utf-8")
@@ -204,7 +191,7 @@ def verify_starter(starter: Path) -> None:
     for relative in (
         "README-standalone-authoring.md",
         "assets/plotly-slide.js",
-        "assets/plotly-basic-3.1.0.min.js",
+        f"assets/{PLOTLY_BASIC_SCRIPT}",
         "site_libs/revealjs/plugin/notes/notes.js",
         "mathjax/tex-chtml.js",
     ):
@@ -336,10 +323,9 @@ def build(root: Path, quarto: str, npm_cache: Path | None) -> list[dict[str, obj
         published_reports = []
         for locale in LOCALES:
             target = root / "_site" / PREVIEW_PATHS[locale]
-            target.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(staged_outputs[locale], target)
-            staged_hash = sha256(staged_outputs[locale])
-            target_hash = sha256(target)
+            copy_required(staged_outputs[locale], target)
+            staged_hash = file_sha256(staged_outputs[locale])
+            target_hash = file_sha256(target)
             if staged_hash != target_hash:
                 raise SystemExit(f"Preview copy hash mismatch: {target}")
             published_reports.append({
@@ -355,7 +341,7 @@ def build(root: Path, quarto: str, npm_cache: Path | None) -> list[dict[str, obj
         published_reports.append({
             "asset": str(starter_zip),
             "bytes": starter_zip.stat().st_size,
-            "sha256": sha256(starter_zip),
+            "sha256": file_sha256(starter_zip),
             "archive_root": starter.name + "/",
         })
         return published_reports
@@ -363,7 +349,7 @@ def build(root: Path, quarto: str, npm_cache: Path | None) -> list[dict[str, obj
 
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--root", type=Path, default=locate_checkout(), help="Askr checkout containing the rendered _site")
+    parser.add_argument("--root", type=Path, default=ROOT, help="Askr checkout containing the rendered _site")
     parser.add_argument("--quarto", default="quarto", help="Quarto CLI executable")
     parser.add_argument(
         "--npm-cache",

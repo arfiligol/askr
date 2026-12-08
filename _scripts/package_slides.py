@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import argparse
 import base64
-import hashlib
 import html
 import json
 import re
@@ -15,27 +14,22 @@ from pathlib import Path
 from typing import Sequence
 from urllib.parse import unquote
 
+from askr_build import (
+    MATHJAX_VERSION,
+    NEWCM_VERSION,
+    NPM_PACKAGES,
+    PINNED_ASSETS,
+    PLOTLY_VERSION,
+    QUARTO_VERSION,
+    REVEAL_VERSION,
+    data_uri,
+    file_sha256,
+)
 
-MATHJAX_VERSION = "4.0.0"
-FONT_VERSION = "4.0.0"
-REVEAL_VERSION = "5.1.0"
-PLOTLY_VERSION = "3.1.0"
-QUARTO_VERSION = "1.11.9"
-ASSETS = {
-    "mathjax/boldsymbol.js": "f7f3415069429d1d70a371961213bd20b78d928b097cdaa2df84848fa6467110",
-    "mathjax/speech-worker.js": "2c5b0691ac3f7cb7bae7ff22f8c0e86f4ea8e166f6fa98b89e4f1c271e4f61aa",
-    "mathjax/mathmaps/base.json": "11957a3cb228674cbdb0b6faf95dc462525ab6e98836e94ef56ee6ed23a8632d",
-    "mathjax/mathmaps/en.json": "f8007b522fa58710ffd495402adeefeba40b5aa76d8fcbf88b1561ec7cf02176",
-    "mathjax/mathmaps/nemeth.json": "16f30ad5bc7db02bbcce4623b108626f1a73d65660799891f23efd76dcaa333e",
-    "newcm/mjx-ncm-zero.woff2": "bffb401878772d813b9da4cdfdead61436d87175a32baada00bfa7455d1b9961",
-    "newcm/mjx-ncm-n.woff2": "d0024b2948cdfc34b1693283459791d50e0769ff81a47f082db5bc6737e267ad",
-    "newcm/mjx-ncm-brk.woff2": "fe3268dc6d731e2d25a4ecb09fa877e35e8624fe154bea14354a26b3866511e1",
-    "newcm/mjx-ncm-lo.woff2": "06c120b75bd77b0fbd3ed526c04311a8886f14de7d076e1cfe8ef4d1fe494118",
-    "newcm/mjx-ncm-s5.woff2": "00a3fb74bec52ae36f6a3227b27955dd70dd5c21c16b9584374f40650839d657",
-}
+
 LICENSE_INPUTS = {
     f"MathJax {MATHJAX_VERSION}": ("mathjax-apache-2.0.txt", "Apache-2.0", "https://github.com/mathjax/MathJax"),
-    f"MathJax NewCM fonts {FONT_VERSION}": ("newcm-apache-2.0.txt", "Apache-2.0", "https://github.com/mathjax/MathJax-fonts"),
+    f"MathJax NewCM fonts {NEWCM_VERSION}": ("newcm-apache-2.0.txt", "Apache-2.0", "https://github.com/mathjax/MathJax-fonts"),
     f"Reveal.js {REVEAL_VERSION}": ("reveal-mit.txt", "MIT", "https://github.com/hakimel/reveal.js"),
     f"Plotly.js {PLOTLY_VERSION}": ("plotly-mit.txt", "MIT", "https://github.com/plotly/plotly.js"),
     f"Quarto CLI {QUARTO_VERSION} (build tool)": ("quarto-mit.txt", "MIT", "https://github.com/quarto-dev/quarto-cli"),
@@ -53,7 +47,7 @@ ASSET_SOURCES = {
     "mathjax/mathmaps/en.json": f"https://cdn.jsdelivr.net/npm/mathjax@{MATHJAX_VERSION}/sre/mathmaps/en.json",
     "mathjax/mathmaps/nemeth.json": f"https://cdn.jsdelivr.net/npm/mathjax@{MATHJAX_VERSION}/sre/mathmaps/nemeth.json",
 }
-FONT_FILES = tuple(Path(name).name for name in ASSETS if name.startswith("newcm/"))
+FONT_FILES = tuple(Path(name).name for name in PINNED_ASSETS if name.startswith("newcm/"))
 MAP_FILES = ("base.json", "en.json", "nemeth.json")
 WORKER_IMPORT = "importScripts('${Gi(n)}');"
 MATHJAX_BUNDLE_MARKER = "var __webpack_modules__="
@@ -179,26 +173,17 @@ def locate_script(source: str, marker: str, path: Path) -> tuple[HtmlTag, int, i
     raise PackageError(f"{path}: required script marker not found: {marker}")
 
 
-def sha256(path: Path) -> str:
-    return hashlib.sha256(path.read_bytes()).hexdigest()
-
-
 def require_asset(assets_dir: Path, relative_path: str) -> Path:
     asset = assets_dir / relative_path
     if not asset.is_file():
         raise PackageError(f"missing pinned asset: {asset}")
-    expected = ASSETS[relative_path]
-    actual = sha256(asset)
+    expected = PINNED_ASSETS[relative_path].sha256
+    actual = file_sha256(asset)
     if actual != expected:
         raise PackageError(
             f"integrity mismatch for {relative_path}: expected {expected}, got {actual}"
         )
     return asset
-
-
-def data_uri(path: Path, media_type: str) -> str:
-    encoded = base64.b64encode(path.read_bytes()).decode("ascii")
-    return f"data:{media_type};base64,{encoded}"
 
 
 def base64_text(value: str) -> str:
@@ -408,15 +393,15 @@ def prepare_locale(
 
 def asset_manifest(assets_dir: Path) -> list[dict[str, str]]:
     manifest = []
-    for relative_path, expected in ASSETS.items():
+    for relative_path, pinned in PINNED_ASSETS.items():
         asset = require_asset(assets_dir, relative_path)
         manifest.append({
             "path": relative_path,
-            "sha256": expected,
-            "package": "mathjax@4.0.0" if relative_path.startswith("mathjax/") else "@mathjax/mathjax-newcm-font@4.0.0",
+            "sha256": pinned.sha256,
+            "package": NPM_PACKAGES[pinned.package].spec,
             "license": "Apache-2.0",
             "source": ASSET_SOURCES.get(relative_path)
-            or f"https://cdn.jsdelivr.net/npm/@mathjax/mathjax-newcm-font@{FONT_VERSION}/chtml/woff2/{asset.name}",
+            or f"https://cdn.jsdelivr.net/npm/@mathjax/mathjax-newcm-font@{NEWCM_VERSION}/chtml/woff2/{asset.name}",
         })
     return manifest
 
@@ -482,7 +467,7 @@ def parse_arguments(argv: Sequence[str] | None = None) -> PackageInputs:
             "slides into one offline HTML document."
         ),
         epilog=(
-            "Assets are pinned by SHA-256 to MathJax 4.0.0 and its NewCM font "
+            f"Assets are pinned by SHA-256 to MathJax {MATHJAX_VERSION} and its NewCM font "
             "package. The assets directory must contain mathjax/{boldsymbol.js, "
             "speech-worker.js, mathmaps/*.json} and newcm/*.woff2 from the "
             "pinned npm packages. License directory filenames: "
@@ -495,7 +480,7 @@ def parse_arguments(argv: Sequence[str] | None = None) -> PackageInputs:
     parser.add_argument("--zh-tw-html", type=Path, required=True, help="Quarto output HTML for lang=zh-TW")
     parser.add_argument("--speaker-shell", type=Path, required=True, help="Quarto Reveal speaker-view.html shell")
     parser.add_argument("--wrapper-js", type=Path, required=True, help="Askr standalone presenter wrapper JavaScript")
-    parser.add_argument("--assets-dir", type=Path, required=True, help="Pinned assets extracted from mathjax@4.0.0 and @mathjax/mathjax-newcm-font@4.0.0")
+    parser.add_argument("--assets-dir", type=Path, required=True, help=f"Pinned assets extracted from {NPM_PACKAGES['mathjax'].spec} and {NPM_PACKAGES['newcm'].spec}")
     parser.add_argument("--licenses-dir", type=Path, required=True, help="Directory containing the license text filenames listed by --help")
     parser.add_argument("--deck-id", default="floating-2q1c", help="Stable deck identifier (letters, digits, dot, underscore, hyphen)")
     parser.add_argument("--starting-locale", choices=("en", "zh-TW"), default="en", help="Locale initially shown when the file opens")
@@ -536,7 +521,7 @@ def validate_inputs(inputs: PackageInputs) -> None:
     for contract in ("askr-slides-locale-documents", "askr-slides-speaker-shell", "askr-slides-audience"):
         if contract not in wrapper:
             raise PackageError(f"wrapper script does not implement the expected contract: {contract}")
-    for asset in ASSETS:
+    for asset in PINNED_ASSETS:
         require_asset(inputs.assets_dir, asset)
     license_notices(inputs.licenses_dir)
 
@@ -577,9 +562,9 @@ def make_package(inputs: PackageInputs) -> dict[str, object]:
         "languages": ["en", "zh-TW"],
         "starting_locale": inputs.starting_locale,
         "slides": len(english_sections),
-        "pinned_assets": len(ASSETS),
+        "pinned_assets": len(PINNED_ASSETS),
         "license_notices": len(LICENSE_INPUTS),
-        "sha256": sha256(inputs.output),
+        "sha256": file_sha256(inputs.output),
     }
 
 

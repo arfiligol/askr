@@ -3,12 +3,12 @@ import json
 import os
 import posixpath
 import re
-import shutil
 import subprocess
 from pathlib import Path
 
+from askr_build import ROOT, copy_required
 
-ROOT = Path(__file__).resolve().parents[1]
+
 PUBLIC_SITE_PREFIX = "/askr/"
 ZH_TW_MIN_VERSION = (0, 14, 0)
 LEGACY_ARCHIVE = "v0.3.0"
@@ -45,19 +45,6 @@ def archived_sites(manifest: dict) -> tuple[str, ...]:
     return tuple(archives)
 
 
-def copy_directory(source: Path, destination: Path) -> None:
-    if not source.is_dir():
-        raise FileNotFoundError(f"Required shared directory is missing: {source}")
-    shutil.copytree(source, destination, dirs_exist_ok=True)
-
-
-def copy_file(source: Path, destination: Path) -> None:
-    if not source.is_file():
-        raise FileNotFoundError(f"Required shared file is missing: {source}")
-    destination.parent.mkdir(parents=True, exist_ok=True)
-    shutil.copy2(source, destination)
-
-
 def version_manifest() -> dict:
     source = ROOT / "askr-versions.json"
     return json.loads(source.read_text(encoding="utf-8"))
@@ -65,7 +52,7 @@ def version_manifest() -> dict:
 
 def copy_archives(output: Path, archives: tuple[str, ...]) -> None:
     for archive in archives:
-        copy_directory(ROOT / "archives" / archive, output / archive)
+        copy_required(ROOT / "archives" / archive, output / archive)
 
 
 def relative_site_root(archive: str, root: str) -> str:
@@ -175,11 +162,11 @@ def main() -> None:
 
     child = ROOT / "zh-TW"
     generate_zh_tw_manifest(child / "askr-versions.json", manifest)
-    copy_directory(ROOT / "_extensions" / "askr", child / "_extensions" / "askr")
-    copy_directory(ROOT / "components" / "images", child / "components" / "images")
-    copy_file(ROOT / "components" / "references.bib", child / "components" / "references.bib")
+    copy_required(ROOT / "_extensions" / "askr", child / "_extensions" / "askr")
+    copy_required(ROOT / "components" / "images", child / "components" / "images")
+    copy_required(ROOT / "components" / "references.bib", child / "components" / "references.bib")
     slide_assets = Path("slides/floating-2q1c/assets")
-    copy_directory(ROOT / slide_assets, child / slide_assets)
+    copy_required(ROOT / slide_assets, child / slide_assets)
     subprocess.run(["quarto", "render", str(child)], cwd=ROOT, check=True)
 
 
