@@ -86,13 +86,25 @@ execute:
 
 ### 線性化後得到廣義本徵值問題 {#normal-modes}
 
-在穩定工作點附近，線性化的集總模型具有電容矩陣 $\mathbf C$ 與剛度矩陣 $\mathbf K$。角頻率為諧振形式的節點電壓向量 $\mathbf v_m$ 滿足
+穩定工作點附近的小訊號磁通偏差 $\boldsymbol\Phi$，在無損線性化電路中滿足
+
+$$
+\mathbf C\ddot{\boldsymbol\Phi}+\mathbf K\boldsymbol\Phi=0。
+$$ {#eq-circuit-motion}
+
+其中 $\mathbf C$ 是電容矩陣，$\mathbf K$ 是位能對磁通的 Hessian。代入 $\boldsymbol\Phi(t)=\mathbf v_m e^{i\omega_m t}$，可得
 
 $$
 \mathbf K\mathbf v_m=\omega_m^2\mathbf C\mathbf v_m。
 $$ {#eq-generalized-mode}
 
-本徵值給出候選角頻率 $\omega_m$；本徵向量描述各島的相對電壓，後續可用於重建靜電場。必須說明正規化方式，因為振幅會隨正規化改變；但一致定義的參與率不受整體縮放影響。對應的空間場重建式見 @eq-field-reconstruction。
+所得的廣義本徵值問題給出候選角頻率 $\omega_m$ 與模態形狀 $\mathbf v_m$。節點電壓是 $\dot{\boldsymbol\Phi}$，因此電壓與磁通模態具有相同的各島相對分布。
+
+::: {.content-hidden when-format="revealjs"}
+
+此模態分布用於重建靜電場。必須說明正規化方式，因為振幅會隨正規化改變；但一致定義的參與率不受整體縮放影響。對應的空間場重建式見 @eq-field-reconstruction。
+
+:::
 
 ::: {.askr-row-guides}
 
@@ -233,15 +245,3 @@ $$ {#eq-regional-quadratic}
 - Z. Wang 等人，[〈SesQ: A Surface Electrostatic Simulator for Precise Energy Participation Ratio Simulation in Superconducting Qubits〉](https://arxiv.org/abs/2603.28524)，arXiv:2603.28524（2026）。介紹超導量子位元的表面靜電場與電能參與率計算方法。
 - J. M. Martinis，[〈Surface loss calculations and design of a superconducting transmon qubit with tapered wiring〉](https://www.nature.com/articles/s41534-022-00530-6)，*npj Quantum Information* **8**, 26（2022）。表面損耗與參與率設計背景。
 - A. Blais 等人，[〈Circuit quantum electrodynamics〉](https://doi.org/10.1103/RevModPhys.93.025005)，*Reviews of Modern Physics* **93**, 025005（2021）。電路 QED 與模態電路描述綜述。
-
-::: {.content-hidden when-format="revealjs"}
-
-[返回文章](index.html){.btn .btn-outline-secondary}
-
-:::
-
-::: {.content-hidden when-format="html"}
-
-[English article](../../../slides/floating-2q1c/index.html)
-
-:::

@@ -23,7 +23,7 @@ format:
 ---
 ```
 
-執行 `quarto render lesson/index.qmd --to all`，會產生文章 `index.html` 和簡報 `slides.html`。若部署在網站的子目錄，請一起放置兩份輸出與資源目錄。簡報工具列可返回同一目錄的文章。
+執行 `quarto render lesson/index.qmd --to all`，會產生文章 `lesson/index.html` 和簡報 `lesson/slides.html`。工具列的返回連結固定指向簡報同一個目錄下的 `index.html`。部署時請將兩份輸出與各自的資源目錄一起發布，即可使用這個連結。
 
 用 Quarto 的條件內容在文章中加入播放連結。
 

@@ -23,7 +23,7 @@ format:
 ---
 ```
 
-Run `quarto render lesson/index.qmd --to all`. The article is `index.html` and the presentation is `slides.html`. Keep both outputs and their resource directories together when serving them from a site subdirectory. The deck has a return-to-article control for this file layout.
+Run `quarto render lesson/index.qmd --to all`. Quarto creates the article at `lesson/index.html` and the presentation at `lesson/slides.html`. The toolbar's return link always points to `index.html` in the same directory as the presentation. Publish both files together with their resource directories to use that link.
 
 Add a play link to the article using Quarto's conditional content.
 

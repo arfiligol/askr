@@ -86,13 +86,25 @@ Floating islands have no direct conducting path to the reference. Their coupling
 
 ### Linearization yields a generalized eigenproblem {#normal-modes}
 
-Near a stable operating point, a linearized lumped model has capacitance matrix $\mathbf C$ and stiffness matrix $\mathbf K$. A harmonic node-voltage vector $\mathbf v_m$ obeys
+For small flux deviations $\boldsymbol\Phi$ about a stable operating point, the lossless linearized circuit obeys
+
+$$
+\mathbf C\ddot{\boldsymbol\Phi}+\mathbf K\boldsymbol\Phi=0.
+$$ {#eq-circuit-motion}
+
+Here $\mathbf C$ is the capacitance matrix and $\mathbf K$ is the potential-energy Hessian with respect to flux. Substituting $\boldsymbol\Phi(t)=\mathbf v_m e^{i\omega_m t}$ gives
 
 $$
 \mathbf K\mathbf v_m=\omega_m^2\mathbf C\mathbf v_m.
 $$ {#eq-generalized-mode}
 
-The eigenvalue gives a candidate angular frequency $\omega_m$; the eigenvector carries the relative island voltages that will later drive the electrostatic field reconstruction. Normalization must be declared because it changes amplitudes, while a consistent participation ratio is invariant to an overall scale. The corresponding spatial reconstruction is described in @eq-field-reconstruction.
+The generalized eigenproblem gives candidate angular frequencies $\omega_m$ and mode shapes $\mathbf v_m$. Node voltage is $\dot{\boldsymbol\Phi}$, so voltage and flux modes share the same relative island pattern.
+
+::: {.content-hidden when-format="revealjs"}
+
+The mode pattern drives the electrostatic field reconstruction. Normalization must be declared because it changes amplitudes, while a consistent participation ratio is invariant to an overall scale. The corresponding spatial reconstruction is described in @eq-field-reconstruction.
+
+:::
 
 ::: {.askr-row-guides}
 
@@ -233,15 +245,3 @@ This separation is useful when designing a hybrid workflow: circuit analysis can
 - Z. Wang *et al.*, [“SesQ: A Surface Electrostatic Simulator for Precise Energy Participation Ratio Simulation in Superconducting Qubits”](https://arxiv.org/abs/2603.28524), arXiv:2603.28524 (2026). A recent method paper on surface electrostatic field and energy-participation calculations.
 - J. M. Martinis, [“Surface loss calculations and design of a superconducting transmon qubit with tapered wiring”](https://www.nature.com/articles/s41534-022-00530-6), *npj Quantum Information* **8**, 26 (2022). Background on participation-based surface-loss design.
 - A. Blais *et al.*, [“Circuit quantum electrodynamics”](https://doi.org/10.1103/RevModPhys.93.025005), *Reviews of Modern Physics* **93**, 025005 (2021). Review of circuit QED and mode-based circuit descriptions.
-
-::: {.content-hidden when-format="revealjs"}
-
-[Return to the article](index.html){.btn .btn-outline-secondary}
-
-:::
-
-::: {.content-hidden when-format="html"}
-
-[繁體中文文章](../../zh-TW/slides/floating-2q1c/index.html)
-
-:::
