@@ -10,7 +10,8 @@ derive from these entries; an Unreleased entry is not a published release.
 ### Fixed
 
 - Render equations in link summaries and their preview cards with MathJax.
-  Load MathJax on demand when a preview opens on a page without equations. (#73)
+  Load MathJax on demand for previews, including on pages that use another
+  Quarto math renderer. (#73)
 
 ### Documentation
 
