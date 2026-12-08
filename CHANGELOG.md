@@ -5,6 +5,19 @@ derive from these entries; an Unreleased entry is not a published release.
 
 ## Unreleased
 
+## 0.16.1 — 2026-12-08
+
+### Fixed
+
+- Render equations in link summaries and their preview cards with MathJax.
+  Load MathJax on demand for previews, including on pages that use another
+  Quarto math renderer. (#73)
+
+### Documentation
+
+- Preserve the published English and Traditional Chinese v0.16.0 Gallery in
+  the version menu.
+
 ## 0.16.0 — 2026-12-07
 
 ### Added

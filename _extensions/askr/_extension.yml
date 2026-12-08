@@ -1,7 +1,7 @@
 # askr-html is a native Quarto format extension; consumer content and runtime stay native.
 title: Askr
 author: arfiligol
-version: 0.16.0
+version: 0.16.1
 quarto-required: ">=1.9.38 <1.11"
 contributes:
   shortcodes:
@@ -21,8 +21,8 @@ contributes:
         - path: callout-title.lua
           at: post-render
         - viewer-prepare.lua
-        - link-preview-math.lua
         - math-copy.lua
+        - link-preview-math.lua
         - reading.lua
         - footer-credit.lua
         - path: viewer-config.lua
