@@ -5,6 +5,21 @@ derive from these entries; an Unreleased entry is not a published release.
 
 ## Unreleased
 
+## 0.17.1 — 2026-12-08
+
+### Fixed
+
+- Give Quarto 1.11's collapsible page-list section buttons the full row on
+  narrow screens, so short labels stay readable beside their chevrons. (#80)
+- Group the three actions on the English and Traditional Chinese Slides landing
+  pages and use theme colors that keep their labels legible at rest, including
+  in dark mode. (#80)
+
+### Documentation
+
+- Preserve the published English and Traditional Chinese v0.17.0 Gallery in
+  the version menus.
+
 ## 0.17.0 — 2026-12-08
 
 ### Added
