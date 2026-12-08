@@ -47,6 +47,7 @@ files below; files not named in `_extension.yml` are loaded by a Lua filter
 
 | Script | What it does | Who runs it |
 | --- | --- | --- |
+| `askr_build.py` | Shared module: the checkout path (`ROOT`), every pinned third-party version (MathJax, NewCM, Reveal.js, Plotly, Quarto), the npm packages and assets pinned by hash, where each bundled license notice comes from (`LICENSE_NOTICE_SOURCES`), and the file helpers (hashing, copying, data URIs) | imported by the other scripts; runs nothing itself |
 | `build_zh_tw.py` | Copies archives into `_site`, generates version manifests, copies the extension and shared assets into `zh-TW/`, then renders `zh-TW/` | `_quarto.yml` `post-render`, on full renders only |
 | `build_2q1c_portable.py` | After `quarto render`: builds the bilingual offline 2Q1C slide file and the HTML starter zip, and adds the download links to the hosted slide pages | CI (`check-gallery.yml`, `publish-pages.yml`), manual |
 | `package_slides.py` | Packs the two Quarto Reveal outputs into one offline bilingual HTML file | `build_2q1c_portable.py`, `package_html_slides.py`, manual |
@@ -59,7 +60,7 @@ files below; files not named in `_extension.yml` are loaded by a Lua filter
 | `check_js_syntax.py` | Runs `node --check` on Askr's `.js` files and the inline `<script>` bodies of `_extensions/askr/*.html` and `html_starter/` | CI (`verify.yml`), manual |
 | `add_slides_export.lua` | Pandoc filter that adds the portable-export link to the hosted slide page | `build_2q1c_portable.py` |
 | `html_starter/` | Source of the editable HTML starter: `page.html`, `deck.css`, `slides/`, `README-standalone-authoring.md` | `build_html_starter.py` |
-| `slides-licenses/` | License texts bundled into exported slides | `package_slides.py`, `prepare_slides_assets.py` |
+| `slides-licenses/` | The Plotly and Quarto license notices bundled into exported slides; the other notices come from `_extensions/askr/licenses/` through `askr_build.LICENSE_NOTICE_SOURCES` | `package_slides.py`, `prepare_slides_assets.py` |
 
 ### The Gallery site
 
@@ -107,7 +108,7 @@ Each check prints a problem as `path:line: message`. A release or a Quarto upgra
 
 ```bash
 python -m pip install jupyter ipykernel pyyaml   # Python 3.12
-quarto render                                     # Quarto 1.11.9, as pinned in the workflows
+quarto render                                     # Quarto 1.11.9, as pinned in askr_build.py and the workflows
 python3 _scripts/build_2q1c_portable.py
 ```
 

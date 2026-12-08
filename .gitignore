@@ -9,3 +9,4 @@ _site/
 /zh-TW/components/references.bib
 /zh-TW/askr-versions.json
 /zh-TW/slides/floating-2q1c/assets/
+__pycache__/
