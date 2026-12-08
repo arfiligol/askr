@@ -5,6 +5,17 @@ derive from these entries; an Unreleased entry is not a published release.
 
 ## Unreleased
 
+## 0.18.2 — 2026-12-09
+
+### Fixed
+
+- Align unlinked section rows with linked page rows and keep keyboard focus
+  indicators within their row bounds in the sidebar. (#90)
+
+### Documentation
+
+- Keep only the latest patch documentation site for each Askr minor release.
+
 ## 0.18.1 — 2026-12-09
 
 ### Fixed

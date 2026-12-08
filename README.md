@@ -25,13 +25,13 @@ presentation format. [Build an article and slides from one Quarto source](https:
 
 ## Quick start
 
-Askr `v0.18.1` supports stable Quarto `>=1.9.38 <1.12`. The gallery and CI
+Askr `v0.18.2` supports stable Quarto `>=1.9.38 <1.12`. The gallery and CI
 build with Quarto `1.11.9`.
 
 Install the current stable release:
 
 ```bash
-quarto add arfiligol/askr@v0.18.1 --no-prompt
+quarto add arfiligol/askr@v0.18.2 --no-prompt
 ```
 
 Create `_quarto.yml`:
@@ -109,5 +109,6 @@ quarto preview .
 ```
 
 The root Quarto project builds English and runs the Traditional Chinese
-post-render step. Historical source snapshots live under `archives/v*/`; the
-published site continues to serve their pages at `/v*/`.
+post-render step. The Askr Gallery keeps the highest patch release in each
+major/minor series. The current release is at the site root, and the retained
+historical snapshots in `archives/v*/` are published at `/v*/`.

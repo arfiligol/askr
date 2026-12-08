@@ -2,31 +2,21 @@
 title: "Documentation Versions"
 ---
 
-The documentation site keeps each actual release in a versioned directory.
-The current release stays at the site root; older directories are historical
-and unmaintained.
+The current documentation site stays at the root, with retained releases in
+versioned directories. Askr's Gallery keeps only the highest patch release for
+each X.Y series, counting the current root as that series' entry. This is the
+Gallery's own documentation policy; projects using Askr choose their own
+version and archive retention.
 
 | Site | Path | Status |
 | --- | --- | --- |
-| 0.18.1 | `/` | Current site |
-| 0.18.0 | `/v0.18.0/` | Snapshot of the published 0.18.0 site |
+| 0.18.2 | `/` | Current site |
 | 0.17.1 | `/v0.17.1/` | Snapshot of the published 0.17.1 site |
-| 0.17.0 | `/v0.17.0/` | Snapshot of the published 0.17.0 site |
 | 0.16.2 | `/v0.16.2/` | Snapshot of the published 0.16.2 site |
-| 0.16.1 | `/v0.16.1/` | Snapshot of the published 0.16.1 site |
-| 0.16.0 | `/v0.16.0/` | Snapshot of the published 0.16.0 site |
 | 0.15.4 | `/v0.15.4/` | Snapshot of the published 0.15.4 site |
-| 0.15.3 | `/v0.15.3/` | Snapshot of the published 0.15.3 site |
-| 0.15.2 | `/v0.15.2/` | Snapshot of the published 0.15.2 site |
-| 0.15.1 | `/v0.15.1/` | Snapshot of the published 0.15.1 site |
-| 0.15.0 | `/v0.15.0/` | Snapshot of the published 0.15.0 site |
 | 0.14.0 | `/v0.14.0/` | Snapshot of the published 0.14.0 site |
 | 0.13.3 | `/v0.13.3/` | Snapshot of the actual published 0.13.3 site |
-| 0.13.2 | `/v0.13.2/` | Snapshot of the actual published 0.13.2 site |
-| 0.13.1 | `/v0.13.1/` | Snapshot of the actual published 0.13.1 site |
-| 0.13.0 | `/v0.13.0/` | Snapshot of the actual published 0.13.0 site |
 | 0.12.1 | `/v0.12.1/` | Snapshot of the actual published 0.12.1 site |
-| 0.12.0 | `/v0.12.0/` | Snapshot of the actual published 0.12.0 site |
 | 0.11.0 | `/v0.11.0/` | Snapshot of the actual published 0.11.0 site |
 | 0.10.0 | `/v0.10.0/` | Snapshot of the actual published 0.10.0 site |
 | 0.9.0 | `/v0.9.0/` | Snapshot of the actual published 0.9.0 site |
@@ -35,33 +25,21 @@ and unmaintained.
 These paths are relative to the deployed site, so the same list works under a
 repository prefix such as `/askr/`. Askr's root `askr-versions.json` is the
 single maintained version-list source. The table and JSON example below show
-the full English site history. The current Traditional Chinese header menu
-begins at v0.14.0; its v0.13.3-and-older snapshots remain unchanged.
+the English Docs Sites currently retained. The Traditional Chinese header
+menu begins at v0.14.0; older Chinese snapshots keep their frozen manifests.
 
 ```json
 {
   "mode": "inline",
   "longTitle": "Interferometric Purcell Filter",
   "versions": [
-    {"label": "0.18.1", "root": "/", "latest": true},
-    {"label": "0.18.0", "root": "/v0.18.0/"},
+    {"label": "0.18.2", "root": "/", "latest": true},
     {"label": "0.17.1", "root": "/v0.17.1/"},
-    {"label": "0.17.0", "root": "/v0.17.0/"},
     {"label": "0.16.2", "root": "/v0.16.2/"},
-    {"label": "0.16.1", "root": "/v0.16.1/"},
-    {"label": "0.16.0", "root": "/v0.16.0/"},
     {"label": "0.15.4", "root": "/v0.15.4/"},
-    {"label": "0.15.3", "root": "/v0.15.3/"},
-    {"label": "0.15.2", "root": "/v0.15.2/"},
-    {"label": "0.15.1", "root": "/v0.15.1/"},
-    {"label": "0.15.0", "root": "/v0.15.0/"},
     {"label": "0.14.0", "root": "/v0.14.0/"},
     {"label": "0.13.3", "root": "/v0.13.3/"},
-    {"label": "0.13.2", "root": "/v0.13.2/"},
-    {"label": "0.13.1", "root": "/v0.13.1/"},
-    {"label": "0.13.0", "root": "/v0.13.0/"},
     {"label": "0.12.1", "root": "/v0.12.1/"},
-    {"label": "0.12.0", "root": "/v0.12.0/"},
     {"label": "0.11.0", "root": "/v0.11.0/"},
     {"label": "0.10.0", "root": "/v0.10.0/"},
     {"label": "0.9.0", "root": "/v0.9.0/"},
@@ -78,10 +56,11 @@ manifest. In this Gallery, source snapshots live in `archives/v*/`; a full
 copies the snapshots to public `_site/v*/` paths. The current Gallery build
 derives the Traditional Chinese selector manifest from this root list using
 entries from v0.14.0 onward. Its current Chinese root is `./`; archive roots
-remain relative to each Chinese site. This is Gallery build configuration, not
-an extension feature, and older Chinese archives remain unchanged. No second
-version list is maintained. The helper is source-repository tooling and is
-not installed by `quarto add`.
+remain relative to each Chinese site. The Gallery build derives its archive
+set from the root manifest and checks that only one release represents each
+X.Y series. This is Gallery build configuration, not an extension feature.
+No second version list is maintained. The helper is source-repository tooling
+and is not installed by `quarto add`.
 
 Use `href` for a fixed destination instead of a `root`. Relative and
 single-slash `href` values are site-relative; absolute URLs keep their origin.
@@ -131,10 +110,10 @@ The current version link has `aria-current="true"`.
 
 ## Archived sites
 
-The 0.15.4, 0.15.3, 0.15.2, 0.15.1, 0.15.0, 0.14.0, 0.13.3, 0.13.2, 0.13.1, 0.13.0, 0.12.1, 0.12.0, 0.11.0, 0.10.0 and
-0.9.0 snapshots each preserve the actual published Pages site for that
-release; the 0.3.0 snapshot remains unchanged. These archives are historical,
-unmaintained documentation.
+The Askr Gallery keeps the highest patch version in each `X.Y` series. The
+current release is served at the site root. The other entries in the table
+are historical snapshots. Git tags and GitHub Releases retain the full release
+history. Sites that use Askr choose their own documentation versions.
 
 The current selector preserves the page path, query and fragment when
 switching to another version. For an ordinary same-origin click, it checks the
@@ -143,9 +122,8 @@ the original destination. Modified clicks (Cmd/Ctrl-click or a new tab) and
 external URLs keep normal browser behavior, so the host's error page owns
 those cases.
 
-The 0.15.4, 0.15.3, 0.15.2, 0.15.1, 0.15.0, 0.14.0, 0.13.3, 0.13.2, 0.13.1, 0.13.0, 0.12.1, 0.12.0, 0.11.0, 0.10.0 and
-0.9.0 manifests each have a single archive-local `root` for the current-version
-marker; all version links open their configured homepages.
+Each retained modern archive has a single archive-local `root` (`./`) for its
+current-version marker; other version links open their configured homepages.
 The frozen 0.3.0 manifest uses origin-root paths and fixed links so navigation
 works under `/askr/`. This Gallery's build helper generates archive manifests
 from the root list without rewriting old HTML.
@@ -155,14 +133,12 @@ homepage rather than a missing page.
 
 ## Publishing a new version
 
-Before replacing the current site root, place the actual published site in its
-source archive directory. For example, archive 0.18.1 in
-`archives/v0.18.1/`; the next build copies it to `_site/v0.18.1/`, preserving
-the public `/v0.18.1/` path, and generates its archive-local manifest. Then
-add `v0.18.1` to `ARCHIVED_SITES` in `_scripts/build_zh_tw.py` and update the
-root manifest to name the new current release and retain older entries. Keep a
-single current-version entry while that release remains at the site root.
-Consumers own this publishing step for their own sites.
+For an Askr Gallery release, update the root manifest with the current version
+and one entry per earlier `X.Y` series. A release in the same series replaces
+the previous site at the root. When moving to a new series, copy the previously
+published site into `archives/vX.Y.Z/`. For example, a move from 0.18.2 to
+0.19.0 preserves 0.18.2 in `archives/v0.18.2/` and serves it at `/v0.18.2/`.
+The Gallery build reads the archive list from the root manifest.
 
 The Gallery's long-title specimen is available at
 [`versions.html?askr-version-mode=title`](versions.html?askr-version-mode=title).
