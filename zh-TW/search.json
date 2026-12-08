@@ -48,7 +48,7 @@
     "href": "usage/versions.html#發布新版本",
     "title": "文件版本",
     "section": "發布新版本",
-    "text": "發布新版本\n替換目前網站根目錄前，請先將實際發布中的網站放入來源封存目錄。例如，下一版發布前，先將 0.16.0 封存至 archives/v0.16.0/；下次建置會將快照複製到 _site/v0.16.0/，公開路徑仍為 /v0.16.0/，並在輸出目錄產生該封存版的清單檔。接著將 v0.16.0 加入 _scripts/build_zh_tw.py 的 ARCHIVED_SITES，並更新根目錄版本清單檔，列出新的目前版本並保留較舊版本。0.16.0 仍是目前版本時，清單只需保留一筆目前版本。網站使用者需自行發布及管理所屬網站。\n圖集也提供長標題範例。其版本清單欄位 longTitle 為選填，不會影響版本導覽。",
+    "text": "發布新版本\n替換目前網站根目錄前，請先將實際發布中的網站放入來源封存目錄。例如，下一版發布前，先將 0.16.1 封存至 archives/v0.16.1/；下次建置會將快照複製到 _site/v0.16.1/，公開路徑仍為 /v0.16.1/，並在輸出目錄產生該封存版的清單檔。接著將 v0.16.1 加入 _scripts/build_zh_tw.py 的 ARCHIVED_SITES，並更新根目錄版本清單檔，列出新的目前版本並保留較舊版本。0.16.1 仍是目前版本時，清單只需保留一筆目前版本。網站使用者需自行發布及管理所屬網站。\n圖集也提供長標題範例。其版本清單欄位 longTitle 為選填，不會影響版本導覽。",
     "crumbs": [
       "使用",
       "版本管理"
@@ -356,7 +356,7 @@
     "href": "components/prose.html#link-previews",
     "title": "內文",
     "section": "連結預覽",
-    "text": "連結預覽\n將游標移到角頻率、以鍵盤聚焦或用觸控點一下，就能先看公式與摘要。可從卡片開啟完整頁面，或按 Escape、點卡片外關閉。\n作者用 [連結文字](mathematics.qmd){.askr-preview} 啟用預覽，在目標頁用 ::: {.askr-link-summary} 標記一小段摘要。摘要可包含文字、清單和公式。同站目標未提供摘要時，連結照常開啟，例如標題範例。",
+    "text": "連結預覽\n將游標移到角頻率、以鍵盤聚焦或用觸控點一下，就能先看公式與摘要。可從卡片開啟完整頁面，或按 Escape、點卡片外關閉。\n作者用 [連結文字](mathematics.qmd){.askr-preview} 啟用預覽，在目標頁用 ::: {.askr-link-summary} 標記一小段摘要。摘要可包含文字、清單和公式。要預覽的公式請直接放在段落或清單項目中。即使目標頁使用 Quarto 的其他公式排版方式，預覽卡片也會用 MathJax 顯示公式。Askr 會沿用目前頁面的 MathJax 設定，需要時才載入 MathJax。如果預覽無法載入，仍可循連結閱讀完整頁面。同站目標未提供摘要時，連結照常開啟，例如標題範例。",
     "crumbs": [
       "元件",
       "正文"
@@ -928,7 +928,7 @@
     "href": "components/mathematics.html#原生語意區塊",
     "title": "數學公式",
     "section": "原生語意區塊",
-    "text": "原生語意區塊\n若要建立有編號的定義、定理、命題、引理、推論、備註、範例與證明，請使用 Quarto 原生識別字（def-、thm-、prp-、lem-、cor-、rem-、exm-）及 .proof。\n\n定義 1 (角頻率)  \n\n角頻率表示相位每秒改變多少弧度。\nω=2πf\n\\omega = 2\\pi f\n\n\nω\\omega 的單位是 rad/s。\nff 的單位是 Hz。\n\n\n\n\n證明. 一個週期是 \\(2\\pi\\) 弧度，因此將每秒週期數乘以 \\(2\\pi\\)，即可得到每秒弧度數。",
+    "text": "原生語意區塊\n若要建立有編號的定義、定理、命題、引理、推論、備註、範例與證明，請使用 Quarto 原生識別字（def-、thm-、prp-、lem-、cor-、rem-、exm-）及 .proof。\n\n定義 1 (角頻率)  \n\n角頻率表示相位每秒改變多少弧度。\n\n\\[\n\\omega = 2\\pi f\n\\]\n\n\n\\(\\omega\\) 的單位是 rad/s。\n\\(f\\) 的單位是 Hz。\n\n\n\n\n證明. 一個週期是 \\(2\\pi\\) 弧度，因此將每秒週期數乘以 \\(2\\pi\\)，即可得到每秒弧度數。",
     "crumbs": [
       "元件",
       "數學"
@@ -1066,7 +1066,7 @@
     "href": "usage/add-askr.html",
     "title": "安裝 Askr",
     "section": "",
-    "text": "目前版本為 0.16.0，公開格式名稱為 askr-html，視覺主題為 Quiet Quartz。\n安裝後的擴充套件位於 _extensions/arfiligol/askr。Askr 不會從 CDN 載入字型、圖示或樣式。\n若要升級，請安裝較新的標籤版本，並重新建置專案。將更新後的 _extensions 複本提交至專案。請重新安裝經審查的標籤版本，不要直接編輯 _extensions/arfiligol/askr 內的檔案。",
+    "text": "目前版本為 0.16.1，公開格式名稱為 askr-html，視覺主題為 Quiet Quartz。\n安裝後的擴充套件位於 _extensions/arfiligol/askr。Askr 不會從 CDN 載入字型、圖示或樣式。\n若要升級，請安裝較新的標籤版本，並重新建置專案。將更新後的 _extensions 複本提交至專案。請重新安裝經審查的標籤版本，不要直接編輯 _extensions/arfiligol/askr 內的檔案。",
     "crumbs": [
       "使用",
       "安裝 Askr"
@@ -1077,7 +1077,7 @@
     "href": "usage/add-askr.html#quarto-相容性",
     "title": "安裝 Askr",
     "section": "Quarto 相容性",
-    "text": "Quarto 相容性\nAskr 0.16.0 支援穩定版 Quarto &gt;=1.9.38 &lt;1.11。Quarto 1.10.18 仍是可重現圖集與 CI 的基準；使用者可採用支援範圍內的其他穩定版本，不必固定使用該修補版本。較舊標籤版本仍保留其原有需求。\n設定 respect-user-color-scheme: true 可依照讀者的系統偏好選擇配色。若使用 RequireJS 相容設定，請設定 smooth-scroll: false。這些是由使用專案選擇的選項；Askr 格式預設值不變。\n選用的 Logout 與圖片檢視器仍保留原有設定方式。設定與權責範圍請見受保護文件與登出及圖片檢視器。",
+    "text": "Quarto 相容性\nAskr 0.16.1 支援穩定版 Quarto &gt;=1.9.38 &lt;1.11。Quarto 1.10.18 仍是可重現圖集與 CI 的基準；使用者可採用支援範圍內的其他穩定版本，不必固定使用該修補版本。較舊標籤版本仍保留其原有需求。\n設定 respect-user-color-scheme: true 可依照讀者的系統偏好選擇配色。若使用 RequireJS 相容設定，請設定 smooth-scroll: false。這些是由使用專案選擇的選項；Askr 格式預設值不變。\n選用的 Logout 與圖片檢視器仍保留原有設定方式。設定與權責範圍請見受保護文件與登出及圖片檢視器。",
     "crumbs": [
       "使用",
       "安裝 Askr"
