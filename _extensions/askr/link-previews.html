@@ -65,8 +65,9 @@
     if (!mathJaxPromise) {
       mathJaxPromise = (async () => {
         const url = mathJaxUrl();
-        if (!url) throw new Error('This page does not use the MathJax renderer');
+        if (!url) throw new Error('No MathJax URL configured for previews');
         let library = [...document.scripts].find(isConfiguredMathJaxScript);
+        const hasPageMathJax = Boolean(library && !library.async);
         if (!window.MathJax?.startup?.promise && typeof window.MathJax?.typesetPromise !== 'function') {
           if (library && (library.dataset.askrLoadFailed || library.dataset.askrLoadComplete ||
               (document.readyState === 'complete' && library.defer && !library.async))) {
@@ -83,6 +84,12 @@
                 reject(new Error('MathJax failed to load'));
               }, {once: true, signal: controller.signal});
               if (!library) {
+                if (!hasPageMathJax) {
+                  // The lazy runtime is for preview cards. Leave the document's math alone.
+                  const config = window.MathJax ||= {};
+                  const startup = config.startup ||= {};
+                  startup.typeset = false;
+                }
                 script.src = url;
                 script.async = true;
                 document.head.append(script);
@@ -172,6 +179,23 @@
     return copy;
   }
 
+  function restoreSummaryMath(source) {
+    const data = source.dataset.askrMathTex;
+    if (!data) return true;
+    const formulas = JSON.parse(data);
+    const rendered = source.querySelectorAll('span.math, math, img.math, eq');
+    if (!Array.isArray(formulas) || rendered.length !== formulas.length) return false;
+
+    // Replace the rendered math in the inert document before running the allowlist.
+    for (const [index, formula] of formulas.entries()) {
+      const span = document.createElement('span');
+      span.className = formula.display ? 'math display' : 'math inline';
+      span.textContent = formula.display ? '\\[' + formula.tex + '\\]' : '\\(' + formula.tex + '\\)';
+      rendered[index].replaceWith(span);
+    }
+    return true;
+  }
+
   function loadSummary(url) {
     const resource = new URL(url);
     resource.hash = '';
@@ -182,12 +206,14 @@
         const template = document.createElement('template');
         template.innerHTML = await response.text();
         const source = template.content.querySelector('#quarto-document-content .askr-link-summary');
-        if (!source) return null;
+        if (!source || !restoreSummaryMath(source)) return null;
         const summary = document.createDocumentFragment();
         for (const child of source.childNodes) {
           const safe = copySummary(child, key);
           if (safe) summary.append(safe);
         }
+        const mathCount = Number(source.dataset.askrMathCount);
+        if (mathCount && summary.querySelectorAll('span.math').length !== mathCount) return null;
         return summary.textContent.trim() ? summary : null;
       }).catch(() => null));
     }
@@ -249,12 +275,17 @@
     active = {link, card, mode};
     card.showPopover();
     position();
-    if (card.querySelector('.math.inline, .math.display')) {
+    const formulas = [...card.querySelectorAll('span.math')];
+    if (formulas.length) {
       try {
         const mathJax = await mathJaxReady();
         if (active?.card !== card) return true;
         await mathJax.typesetPromise([card]);
         if (active?.card === card) {
+          if (formulas.some(formula => !formula.querySelector('mjx-container'))) {
+            dismiss(card.contains(document.activeElement));
+            return false;
+          }
           keepSafeMathLinks(card);
           card.dataset.mathReady = 'true';
           position();
@@ -262,7 +293,10 @@
           mathJax.typesetClear?.([card]);
         }
       } catch {
-        // Keep the TeX hidden when MathJax cannot load or typeset it.
+        if (active?.card === card) {
+          dismiss(card.contains(document.activeElement));
+          return false;
+        }
       }
     }
     return true;
