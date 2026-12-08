@@ -5,6 +5,8 @@ derive from these entries; an Unreleased entry is not a published release.
 
 ## Unreleased
 
+## 0.18.0 — 2026-12-08
+
 ### Added
 
 - Export the bilingual 2Q1C deck as a single offline HTML file from the

@@ -1,0 +1,35 @@
+name: Check gallery
+
+on:
+  pull_request:
+    branches:
+      - develop
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  gallery:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install the notebook kernel used by the gallery
+        run: python -m pip install jupyter ipykernel pyyaml
+
+      - uses: quarto-dev/quarto-actions/setup@v2
+        with:
+          version: "1.11.9"
+
+      - name: Render the Gallery
+        run: quarto render
+
+      - name: Build and verify standalone slide downloads
+        run: python3 _scripts/build_2q1c_portable.py
