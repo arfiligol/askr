@@ -33,172 +33,179 @@
     "href": "CHANGELOG.html",
     "title": "Changelog",
     "section": "",
-    "text": "User-visible package changes are recorded here. PR and GitHub Release summaries derive from these entries; an Unreleased entry is not a published release.\n\n\n\n\n\n\n\n\nGive Quarto 1.11’s collapsible page-list section buttons the full row on narrow screens, so short labels stay readable beside their chevrons. (#80)\nGroup the three actions on the English and Traditional Chinese Slides landing pages and use theme colors that keep their labels legible at rest, including in dark mode. (#80)\n\n\n\n\n\nPreserve the published English and Traditional Chinese v0.17.0 Gallery in the version menus.\n\n\n\n\n\n\n\n\nAdd the askr-revealjs presentation format with four light/dark theme pairs, reusable slide layouts, MathJax 4, and presentation controls with a separate speaker view. (#41)\nAdd a bilingual Slides Area with template previews, a floating 2Q1C article and deck with an interactive Plotly chart, and instructions for building both outputs from the same source. (#41)\nPair English and Traditional Chinese decks with same-slide language switches that carry the selected theme and appearance. (#41)\nMatch the presentation contents and chapter navigation to the active theme, with a thumbnail overview available from the same dialog. (#41)\nMove the presentation controls to the connected presenter window and relay the laser trail between its current-slide preview and the audience. Keep the same presenter window and timer when switching between paired translations. Add localized help for single-window and two-window presentations. Keep the layout controls clear of the upcoming slide preview. (#41)\nShow the current chapter, footer text, and page number inside the slide canvas. Give the connected presenter window a same-origin address. (#41)\nAdd editable per-slide Presenter memos, separate from the author’s speaker notes. Import and export memos as JSON from Presenter files in the presenter toolbar. (#41)\nOpen a slides-only print view for the complete deck in the current language from Presenter files. (#41)\nSynchronize the floating 2Q1C chart’s mixing angle slider between the audience slide and the current-slide preview in Presenter View. Mirror the current preview’s Plotly hover label on the audience chart. (#41)\n\n\n\n\n\nSupport stable Quarto 1.11 releases and use Quarto 1.11.9 to build and deploy the Gallery. The supported range is &gt;=1.9.38 &lt;1.12.\n\n\n\n\n\n\n\n\nUse Askr colors for Observable Inputs buttons, with a readable label in light and dark mode and visible keyboard focus. (#70)\nOpen collapsed callouts before scrolling to a linked heading, equation, or other target inside them. This also works when opening a URL with a fragment directly. (#71)\n\n\n\n\n\nPreserve the published English and Traditional Chinese v0.16.1 Gallery in the version menu.\n\n\n\n\n\n\n\n\nRender equations in link summaries and their preview cards with MathJax. Load MathJax on demand for previews, including on pages that use another Quarto math renderer. (#73)\n\n\n\n\n\nPreserve the published English and Traditional Chinese v0.16.0 Gallery in the version menu.\n\n\n\n\n\n\n\n\nExpose the current appearance, a theme-change event, and a CSS palette for live charts on an Askr page. (#64)\nTheme Observable Inputs using Askr’s palette, with native keyboard and touch controls. (#65)\nAdd script-fillable feedback states for Askr cards and a responsive row for grouped numeric readouts. (#66)\n\n\n\n\n\nSuppress stray Copy controls over OJS output whose code is hidden, so chart controls can receive clicks. Visible source still supports Copy. (#63)\n\n\n\n\n\nDemonstrate a live analytical chart and native Observable inputs in both languages. Preserve the published bilingual v0.15.4 Gallery in the version menu.\n\n\n\n\n\n\n\n\nCenter the icon, title, and toggle when a collapsed callout is the final block inside another callout. Opening it keeps the same body spacing as other nested callouts. (#60)\n\n\n\n\n\nPreserve both languages of the published v0.15.3 Gallery in the version menu.\n\n\n\n\n\n\n\n\nRemove the redundant hover tooltip from titled callouts. Rendered math, anchors, cross-references and collapse controls remain available. (#56)\nGive links in callout titles the same tinted background as links in the article. Opt-in link previews still work from the title. (#57)\n\n\n\n\n\nPreserve both languages of the published v0.15.2 Gallery in the version menu.\n\n\n\n\n\n\n\n\nStop rendering when a chart viewer source is outside the Quarto project, or outside the document’s directory for standalone renders. The check runs before Askr reads or stages the HTML export. Use a regular file inside the allowed directory. (#53)\n\n\n\n\n\nPreserve both languages of the published v0.15.1 Gallery in the version menu.\n\n\n\n\n\n\n\n\nLet a nested Quarto project use the published site’s shared version manifest. Version switches keep the language path when that page exists. (#48)\nLand in-page links to table rows, figures, equations, and other non-heading targets below the fixed header. (#49)\nLocalize copy controls and clipboard feedback for Traditional Chinese pages, including accessible labels. (#50)\n\n\n\n\n\nPreserve both languages of the published v0.15.0 Gallery in the version menu.\n\n\n\n\n\n\n\n\nOpt-in previews for internal links. Open a short target-page summary with text, lists, and formulas on hover, focus, or touch. (#44)\nOpt-in same-path language switching. A matched page opens in the selected language. When a translation is unavailable, the selector opens that site’s configured homepage. (#45)\nSearchable inline labels with 20 translucent colors. Authors choose the text and color independently. Both component guides show the full palette. (#39)\n\n\n\n\n\nPreserve the published v0.14.0 Gallery in English and Traditional Chinese. Both language selectors for versions now include v0.14.0 and v0.15.0.\n\n\n\n\n\n\n\n\nKeep the accepted Page List density while serializing mobile Areas and Pages disclosures so the last user action wins; Escape and backdrop closure restore focus.\nInitialize language and Logout controls after DOM readiness, and seed the version selector from the local versions manifest while preserving runtime external configuration as the authority.\nGate the initial main-content reveal on document readiness, fonts, native header offsets, responsive Areas, version links, and two stable frames. Show a localized status after 180ms and fail open after 1800ms. Keep content visible without JavaScript; Quarto retains geometry ownership. Navigation stays browser-native full-page navigation.\n\n\n\n\n\nAdd .askr-grid for paired content: equal columns at viewport widths of at least 768px, one column below, and a 1rem gap. (#30)\nAdd the opt-in .askr-figure-fit wrapper, which fits tall images within 70svh while preserving aspect ratio and the native caption. (#29)\n\n\n\n\n\nAdd keyboard support to the callout control.\nRender nested Mermaid edge labels with a readable background. (#28)\nPreserve configured language codes for the language selector’s lang and hreflang attributes. (#31)\nReport Copy failures by cause: HTTP/API failure, permission denied, or source unavailable. When copying is denied, show the manual source; retain code-only compatibility copying.\n\n\n\n\n\nConsolidate the nine historical version sources under archives/, retaining public /v*/ URLs and snapshot bytes; rewrite the README for readers.\nDocument the new components and behavior in English and Traditional Chinese.\n\n\n\n\n\n\n\n\nHighlight the current Page List link with a theme-aware row tint and semibold label.\nPreserve the actual published 0.13.2 documentation site under /v0.13.2/.\n\n\n\n\n\n\n\n\nAdd bilingual License pages and document native footer links for project licenses and third-party notices.\n\n\n\n\n\nStyle Quarto filename code blocks with one shared frame, wrapping filenames, local source scrolling, and the existing Copy control.\nDocument Safari’s clipboard limits on HTTP previews. Copy behavior is unchanged.\n\n\n\n\n\n\n\n\nRemove the extra top space added by shared Copy controls in native code blocks, including displayed Mermaid source, while retaining the text button and copy feedback.\n\n\n\n\n\n\n\n\nAdd askr-chart-view for trusted local interactive HTML, inline or through a button opening a floating window. Charts keep their own controls and colors; the Askr frame follows the site theme. Inline and floating states are independent. The floating toolbar provides Open source and Close.\nGive static images and interactive charts separate bilingual Component pages, retaining the existing Figures image-viewer fragments as links. Group the two pages under a native top-level Viewers sidebar section with current-page expansion.\nInclude an offline Plotly sine-curve demonstration with an explicit MIT license. Plotly is a Gallery asset, not an extension dependency.\n\n\n\n\n\nPreserve the actual published 0.12.1 documentation as an unmaintained archive and retain older release snapshots in the version selector.\nRemove the current standalone CJK specimen pages; the bilingual documentation now demonstrates typography through real pages. Historical snapshots remain intact.\nUse a shared text Copy control for displayed-math source, Mermaid source and native code blocks. A successful copy shows Copied! on the button with a green outline for about two seconds, then restores Copy; native code retains Quarto’s code-copy setting without its icon-and-tooltip control.\n\n\n\n\n\nChart exports are trusted same-origin HTML, served over HTTP(S). Companion resources require native project.resources or a self-contained export. Askr does not recolor the chart, synchronize frame state or add chart zoom controls.\nTouch gestures for the Chart viewer have not been exercised.\n\n\n\n\n\n\n\n\nKeep the mobile Pages button aligned with the navbar when a native site announcement appears above it, including wrapped text and dismissal.\nGive Header controls consistent 150ms ease-in-out color, background, border and shadow transitions, disabled when reduced motion is requested. The Search icon inherits the control color so its visible glyph follows the transition.\n\n\n\n\n\nSupport Quarto’s native site-wide announcement bar with wrapping content, theme-aware colors and an accessible close control.\nAdd English and Traditional Chinese announcement guides and a bilingual Gallery demonstration using the native website.announcement settings.\n\n\n\n\n\n\n\n\nAdd the CSS-only native Card component using .askr-card, .askr-card-body, and .askr-card-title on nested Quarto fenced divs. The heading link is primary navigation; the shell has no click handler, and body links retain their native destinations.\n\n\n\n\n\n\n\n\nNative Mermaid blocks can opt into the floating viewer, with zoom, pan, Fit, on-demand source disclosure and Copy from the authored block.\n\n\n\n\n\nThe current docs selector lists the actual published 0.10.0 and 0.9.0 sites and the frozen 0.3.0 site. A full render generates archive-specific manifests for the modern 0.10 and 0.9 selectors and the legacy 0.3 selector.\nThe generated 0.3.0 manifest marks 0.3.0 as current and links to version homepages; the published 0.3.0 HTML and authored snapshot stay unchanged.\n\n\n\n\n\nDocumented the archived versions as historical, unmaintained sites and the next-release step for preserving the then-current published site.\n\n\n\n\n\n\n\n\nOptional site-level askr.languages adds a current-tab Header language selector, independent of Areas, with validated destinations and an explicit current-language marker. The selector is absent unless configured; existing navbar language links and all other defaults remain unchanged.\nThe Gallery source now builds separate English and Traditional Chinese websites with their own navigation and search. Both use the optional selector to link their homepages, and both render the same three executable examples.\n\n\n\n\n\n\n\n\nSite option askr.reading-width: normal|wide selects a consistent 630px or 780px body base across docked, floating and absent sidebars.\nAccessible table scroll regions, .askr-symbol-table, .askr-table-compact and .askr-table-numeric, including wrapping-div use with captionless tables.\nOrdered askr.page-facts entries with key and label, reading flat scalar page values beneath the title description while preserving native metadata.\n.askr-wide-figure preserves intrinsic diagram size inside an accessible scroll region, and Mermaid follows Askr’s light/dark palette.\nCalm treatments for native theorem-like blocks and proofs.\n\n\n\n\n\nDisplay math Copy is compact and supports labelled equations and tight lists. Source stays in data attributes; manual-copy text is created only after a clipboard failure. Site askr.math-copy, flat page askr-math-copy and per-equation .no-math-copy control availability.\nPublic border tokens use dedicated Askr Sass sources; text-grade muted colors, callout titles, dark important/caution hues and link hover improve contrast. Table headers use a 1px decorative rule and a 1.35 line height.\nDocumented consumer options respect-user-color-scheme: true and smooth-scroll: false. Reader-toggle controls share Askr’s control size, border, radius, colors and hover treatment; spacing beside search accounts for the reader toggle. Other P1 navigation, headings, native-element, CJK, print, root-font, localization and cleanup work is deferred.\nKept the installation format, normal-width default, enabled math Copy, footer credit and Quarto &gt;=1.9.38 &lt;1.11. Palette defaults changed as described above. Sass border overrides now use $qdk-border, and muted text uses $qdk-muted-text; public CSS property names remain available. Invalid reading-width values or malformed page-facts configuration raise render errors.\n\n\n\n\n\n\n\n\nAskr’s image viewer now has a shared inline/modal pan-and-zoom engine for SVG, PNG and JPEG, with zoom controls, Fit, fullscreen and gallery navigation.\nExisting image buttons remain supported; mode=\"inline\" embeds interactive controls and preserves the camera when expanded and returned to the article.\nGLightbox runtime is replaced. Its effect, desc-position and css-class options are not supported and explicit use is reported during rendering.\n\n\n\n\n\nQuarto 1.10.18 remains the release-render environment. lightbox eligibility, exclusions, groups and the existing button syntax remain supported.\nNative touchscreen pinch and JavaScript-disabled browser operation were not exercised. Captions/descriptions are displayed as text. SVG is loaded as an image, not parsed as layout geometry; zoom does not increase raster resolution.\n\n\n\n\n\n\n\n\nNative Header tools and Footer links receive coordinated icon controls, light/dark colors and responsive spacing. Authors retain Quarto configuration.\nDefault opt-out Powered by Askr credit uses the installed extension version, separate from document versions; existing Footer content is preserved.\nHeader and footer links Usage guidance, including accessible native icon links and the credit opt-out. Gallery shows a single Powered by Askr credit line, without additional descriptive right-side text.\n\n\n\n\n\n\n\n\nHeader Areas use the existing navigation disclosure when the title, Areas and controls no longer fit. Long titles retain their accessible name while truncating when necessary; resizing does not leave an open overlay behind.\nThe Gallery no longer loads Zenscroll alongside Notebook RequireJS output, avoiding Mismatched anonymous define() module. Native CSS retains smooth scrolling and respects reduced-motion preferences. RequireJS is not removed.\n\n\n\n\n\nNo new navigation configuration is required. Mobile Pages behavior remains separate from the adaptive Areas menu.\nA consumer that explicitly enables Quarto smooth-scroll: true still asks Quarto to load Zenscroll; use false to avoid that upstream loader conflict.\n\n\n\n\n\n\n\n\nOptional Header Logout entry through askr.logout.href and label, with protected-documentation Usage guidance. Askr navigates to the configured destination; the identity provider owns sessions and logout scope.\nQuarto native image Lightbox by default, with askr-image-view buttons for existing figures or button-only image entries, plus Image viewer Usage.\nViewer styling and focus restoration without a second viewer library.\n\n\n\n\n\nPublic Gallery does not enable Logout. No deployment configuration or real identity-provider logout is performed by Askr.\nLightbox uses the original image; enlargement does not create resolution.\nThe published Figures page had the RequireJS/Zenscroll conflict addressed in the 0.6.1 entry above."
+    "text": "User-visible package changes are recorded here. PR and GitHub Release summaries derive from these entries; an Unreleased entry is not a published release.\n\n\n\n\n\n\n\n\nExport the bilingual 2Q1C deck as a single offline HTML file from the Presenter files menu. The exported deck includes the Reveal.js player, MathJax 4, figures, Plotly, and the four light and dark theme pairs. (#82)\nAdd a downloadable bilingual HTML and Reveal.js starter with instructions for editing the deck directly, previewing it, and packaging it as a single file. (#82)\n\n\n\n\n\nKeep the audience and presenter windows synchronized in offline decks. The presenter preview’s arrow keys, laser pointer, and supported Plotly controls also work in the exported file. (#82)\nShare presenter memos between matching slides in paired languages. Dismiss the import summary after five seconds and ask before closing or reloading with memos still in the session. (#82)\nOrganize the English and Traditional Chinese Slides areas into Overview, Tutorial, Examples, and Presentation controls. The Tutorial sidebar lists separate pages for Quarto, standalone HTML, and advanced integrations. (#82)\n\n\n\n\n\n\n\n\nGive Quarto 1.11’s collapsible page-list section buttons the full row on narrow screens, so short labels stay readable beside their chevrons. (#80)\nGroup the three actions on the English and Traditional Chinese Slides landing pages and use theme colors that keep their labels legible at rest, including in dark mode. (#80)\n\n\n\n\n\nPreserve the published English and Traditional Chinese v0.17.0 Gallery in the version menus.\n\n\n\n\n\n\n\n\nAdd the askr-revealjs presentation format with four light/dark theme pairs, reusable slide layouts, MathJax 4, and presentation controls with a separate speaker view. (#41)\nAdd a bilingual Slides Area with template previews, a floating 2Q1C article and deck with an interactive Plotly chart, and instructions for building both outputs from the same source. (#41)\nPair English and Traditional Chinese decks with same-slide language switches that carry the selected theme and appearance. (#41)\nMatch the presentation contents and chapter navigation to the active theme, with a thumbnail overview available from the same dialog. (#41)\nMove the presentation controls to the connected presenter window and relay the laser trail between its current-slide preview and the audience. Keep the same presenter window and timer when switching between paired translations. Add localized help for single-window and two-window presentations. Keep the layout controls clear of the upcoming slide preview. (#41)\nShow the current chapter, footer text, and page number inside the slide canvas. Give the connected presenter window a same-origin address. (#41)\nAdd editable per-slide Presenter memos, separate from the author’s speaker notes. Import and export memos as JSON from Presenter files in the presenter toolbar. (#41)\nOpen a slides-only print view for the complete deck in the current language from Presenter files. (#41)\nSynchronize the floating 2Q1C chart’s mixing angle slider between the audience slide and the current-slide preview in Presenter View. Mirror the current preview’s Plotly hover label on the audience chart. (#41)\n\n\n\n\n\nSupport stable Quarto 1.11 releases and use Quarto 1.11.9 to build and deploy the Gallery. The supported range is &gt;=1.9.38 &lt;1.12.\n\n\n\n\n\n\n\n\nUse Askr colors for Observable Inputs buttons, with a readable label in light and dark mode and visible keyboard focus. (#70)\nOpen collapsed callouts before scrolling to a linked heading, equation, or other target inside them. This also works when opening a URL with a fragment directly. (#71)\n\n\n\n\n\nPreserve the published English and Traditional Chinese v0.16.1 Gallery in the version menu.\n\n\n\n\n\n\n\n\nRender equations in link summaries and their preview cards with MathJax. Load MathJax on demand for previews, including on pages that use another Quarto math renderer. (#73)\n\n\n\n\n\nPreserve the published English and Traditional Chinese v0.16.0 Gallery in the version menu.\n\n\n\n\n\n\n\n\nExpose the current appearance, a theme-change event, and a CSS palette for live charts on an Askr page. (#64)\nTheme Observable Inputs using Askr’s palette, with native keyboard and touch controls. (#65)\nAdd script-fillable feedback states for Askr cards and a responsive row for grouped numeric readouts. (#66)\n\n\n\n\n\nSuppress stray Copy controls over OJS output whose code is hidden, so chart controls can receive clicks. Visible source still supports Copy. (#63)\n\n\n\n\n\nDemonstrate a live analytical chart and native Observable inputs in both languages. Preserve the published bilingual v0.15.4 Gallery in the version menu.\n\n\n\n\n\n\n\n\nCenter the icon, title, and toggle when a collapsed callout is the final block inside another callout. Opening it keeps the same body spacing as other nested callouts. (#60)\n\n\n\n\n\nPreserve both languages of the published v0.15.3 Gallery in the version menu.\n\n\n\n\n\n\n\n\nRemove the redundant hover tooltip from titled callouts. Rendered math, anchors, cross-references and collapse controls remain available. (#56)\nGive links in callout titles the same tinted background as links in the article. Opt-in link previews still work from the title. (#57)\n\n\n\n\n\nPreserve both languages of the published v0.15.2 Gallery in the version menu.\n\n\n\n\n\n\n\n\nStop rendering when a chart viewer source is outside the Quarto project, or outside the document’s directory for standalone renders. The check runs before Askr reads or stages the HTML export. Use a regular file inside the allowed directory. (#53)\n\n\n\n\n\nPreserve both languages of the published v0.15.1 Gallery in the version menu.\n\n\n\n\n\n\n\n\nLet a nested Quarto project use the published site’s shared version manifest. Version switches keep the language path when that page exists. (#48)\nLand in-page links to table rows, figures, equations, and other non-heading targets below the fixed header. (#49)\nLocalize copy controls and clipboard feedback for Traditional Chinese pages, including accessible labels. (#50)\n\n\n\n\n\nPreserve both languages of the published v0.15.0 Gallery in the version menu.\n\n\n\n\n\n\n\n\nOpt-in previews for internal links. Open a short target-page summary with text, lists, and formulas on hover, focus, or touch. (#44)\nOpt-in same-path language switching. A matched page opens in the selected language. When a translation is unavailable, the selector opens that site’s configured homepage. (#45)\nSearchable inline labels with 20 translucent colors. Authors choose the text and color independently. Both component guides show the full palette. (#39)\n\n\n\n\n\nPreserve the published v0.14.0 Gallery in English and Traditional Chinese. Both language selectors for versions now include v0.14.0 and v0.15.0.\n\n\n\n\n\n\n\n\nKeep the accepted Page List density while serializing mobile Areas and Pages disclosures so the last user action wins; Escape and backdrop closure restore focus.\nInitialize language and Logout controls after DOM readiness, and seed the version selector from the local versions manifest while preserving runtime external configuration as the authority.\nGate the initial main-content reveal on document readiness, fonts, native header offsets, responsive Areas, version links, and two stable frames. Show a localized status after 180ms and fail open after 1800ms. Keep content visible without JavaScript; Quarto retains geometry ownership. Navigation stays browser-native full-page navigation.\n\n\n\n\n\nAdd .askr-grid for paired content: equal columns at viewport widths of at least 768px, one column below, and a 1rem gap. (#30)\nAdd the opt-in .askr-figure-fit wrapper, which fits tall images within 70svh while preserving aspect ratio and the native caption. (#29)\n\n\n\n\n\nAdd keyboard support to the callout control.\nRender nested Mermaid edge labels with a readable background. (#28)\nPreserve configured language codes for the language selector’s lang and hreflang attributes. (#31)\nReport Copy failures by cause: HTTP/API failure, permission denied, or source unavailable. When copying is denied, show the manual source; retain code-only compatibility copying.\n\n\n\n\n\nConsolidate the nine historical version sources under archives/, retaining public /v*/ URLs and snapshot bytes; rewrite the README for readers.\nDocument the new components and behavior in English and Traditional Chinese.\n\n\n\n\n\n\n\n\nHighlight the current Page List link with a theme-aware row tint and semibold label.\nPreserve the actual published 0.13.2 documentation site under /v0.13.2/.\n\n\n\n\n\n\n\n\nAdd bilingual License pages and document native footer links for project licenses and third-party notices.\n\n\n\n\n\nStyle Quarto filename code blocks with one shared frame, wrapping filenames, local source scrolling, and the existing Copy control.\nDocument Safari’s clipboard limits on HTTP previews. Copy behavior is unchanged.\n\n\n\n\n\n\n\n\nRemove the extra top space added by shared Copy controls in native code blocks, including displayed Mermaid source, while retaining the text button and copy feedback.\n\n\n\n\n\n\n\n\nAdd askr-chart-view for trusted local interactive HTML, inline or through a button opening a floating window. Charts keep their own controls and colors; the Askr frame follows the site theme. Inline and floating states are independent. The floating toolbar provides Open source and Close.\nGive static images and interactive charts separate bilingual Component pages, retaining the existing Figures image-viewer fragments as links. Group the two pages under a native top-level Viewers sidebar section with current-page expansion.\nInclude an offline Plotly sine-curve demonstration with an explicit MIT license. Plotly is a Gallery asset, not an extension dependency.\n\n\n\n\n\nPreserve the actual published 0.12.1 documentation as an unmaintained archive and retain older release snapshots in the version selector.\nRemove the current standalone CJK specimen pages; the bilingual documentation now demonstrates typography through real pages. Historical snapshots remain intact.\nUse a shared text Copy control for displayed-math source, Mermaid source and native code blocks. A successful copy shows Copied! on the button with a green outline for about two seconds, then restores Copy; native code retains Quarto’s code-copy setting without its icon-and-tooltip control.\n\n\n\n\n\nChart exports are trusted same-origin HTML, served over HTTP(S). Companion resources require native project.resources or a self-contained export. Askr does not recolor the chart, synchronize frame state or add chart zoom controls.\nTouch gestures for the Chart viewer have not been exercised.\n\n\n\n\n\n\n\n\nKeep the mobile Pages button aligned with the navbar when a native site announcement appears above it, including wrapped text and dismissal.\nGive Header controls consistent 150ms ease-in-out color, background, border and shadow transitions, disabled when reduced motion is requested. The Search icon inherits the control color so its visible glyph follows the transition.\n\n\n\n\n\nSupport Quarto’s native site-wide announcement bar with wrapping content, theme-aware colors and an accessible close control.\nAdd English and Traditional Chinese announcement guides and a bilingual Gallery demonstration using the native website.announcement settings.\n\n\n\n\n\n\n\n\nAdd the CSS-only native Card component using .askr-card, .askr-card-body, and .askr-card-title on nested Quarto fenced divs. The heading link is primary navigation; the shell has no click handler, and body links retain their native destinations.\n\n\n\n\n\n\n\n\nNative Mermaid blocks can opt into the floating viewer, with zoom, pan, Fit, on-demand source disclosure and Copy from the authored block.\n\n\n\n\n\nThe current docs selector lists the actual published 0.10.0 and 0.9.0 sites and the frozen 0.3.0 site. A full render generates archive-specific manifests for the modern 0.10 and 0.9 selectors and the legacy 0.3 selector.\nThe generated 0.3.0 manifest marks 0.3.0 as current and links to version homepages; the published 0.3.0 HTML and authored snapshot stay unchanged.\n\n\n\n\n\nDocumented the archived versions as historical, unmaintained sites and the next-release step for preserving the then-current published site.\n\n\n\n\n\n\n\n\nOptional site-level askr.languages adds a current-tab Header language selector, independent of Areas, with validated destinations and an explicit current-language marker. The selector is absent unless configured; existing navbar language links and all other defaults remain unchanged.\nThe Gallery source now builds separate English and Traditional Chinese websites with their own navigation and search. Both use the optional selector to link their homepages, and both render the same three executable examples.\n\n\n\n\n\n\n\n\nSite option askr.reading-width: normal|wide selects a consistent 630px or 780px body base across docked, floating and absent sidebars.\nAccessible table scroll regions, .askr-symbol-table, .askr-table-compact and .askr-table-numeric, including wrapping-div use with captionless tables.\nOrdered askr.page-facts entries with key and label, reading flat scalar page values beneath the title description while preserving native metadata.\n.askr-wide-figure preserves intrinsic diagram size inside an accessible scroll region, and Mermaid follows Askr’s light/dark palette.\nCalm treatments for native theorem-like blocks and proofs.\n\n\n\n\n\nDisplay math Copy is compact and supports labelled equations and tight lists. Source stays in data attributes; manual-copy text is created only after a clipboard failure. Site askr.math-copy, flat page askr-math-copy and per-equation .no-math-copy control availability.\nPublic border tokens use dedicated Askr Sass sources; text-grade muted colors, callout titles, dark important/caution hues and link hover improve contrast. Table headers use a 1px decorative rule and a 1.35 line height.\nDocumented consumer options respect-user-color-scheme: true and smooth-scroll: false. Reader-toggle controls share Askr’s control size, border, radius, colors and hover treatment; spacing beside search accounts for the reader toggle. Other P1 navigation, headings, native-element, CJK, print, root-font, localization and cleanup work is deferred.\nKept the installation format, normal-width default, enabled math Copy, footer credit and Quarto &gt;=1.9.38 &lt;1.11. Palette defaults changed as described above. Sass border overrides now use $qdk-border, and muted text uses $qdk-muted-text; public CSS property names remain available. Invalid reading-width values or malformed page-facts configuration raise render errors.\n\n\n\n\n\n\n\n\nAskr’s image viewer now has a shared inline/modal pan-and-zoom engine for SVG, PNG and JPEG, with zoom controls, Fit, fullscreen and gallery navigation.\nExisting image buttons remain supported; mode=\"inline\" embeds interactive controls and preserves the camera when expanded and returned to the article.\nGLightbox runtime is replaced. Its effect, desc-position and css-class options are not supported and explicit use is reported during rendering.\n\n\n\n\n\nQuarto 1.10.18 remains the release-render environment. lightbox eligibility, exclusions, groups and the existing button syntax remain supported.\nNative touchscreen pinch and JavaScript-disabled browser operation were not exercised. Captions/descriptions are displayed as text. SVG is loaded as an image, not parsed as layout geometry; zoom does not increase raster resolution.\n\n\n\n\n\n\n\n\nNative Header tools and Footer links receive coordinated icon controls, light/dark colors and responsive spacing. Authors retain Quarto configuration.\nDefault opt-out Powered by Askr credit uses the installed extension version, separate from document versions; existing Footer content is preserved.\nHeader and footer links Usage guidance, including accessible native icon links and the credit opt-out. Gallery shows a single Powered by Askr credit line, without additional descriptive right-side text.\n\n\n\n\n\n\n\n\nHeader Areas use the existing navigation disclosure when the title, Areas and controls no longer fit. Long titles retain their accessible name while truncating when necessary; resizing does not leave an open overlay behind.\nThe Gallery no longer loads Zenscroll alongside Notebook RequireJS output, avoiding Mismatched anonymous define() module. Native CSS retains smooth scrolling and respects reduced-motion preferences. RequireJS is not removed.\n\n\n\n\n\nNo new navigation configuration is required. Mobile Pages behavior remains separate from the adaptive Areas menu.\nA consumer that explicitly enables Quarto smooth-scroll: true still asks Quarto to load Zenscroll; use false to avoid that upstream loader conflict.\n\n\n\n\n\n\n\n\nOptional Header Logout entry through askr.logout.href and label, with protected-documentation Usage guidance. Askr navigates to the configured destination; the identity provider owns sessions and logout scope.\nQuarto native image Lightbox by default, with askr-image-view buttons for existing figures or button-only image entries, plus Image viewer Usage.\nViewer styling and focus restoration without a second viewer library.\n\n\n\n\n\nPublic Gallery does not enable Logout. No deployment configuration or real identity-provider logout is performed by Askr.\nLightbox uses the original image; enlargement does not create resolution.\nThe published Figures page had the RequireJS/Zenscroll conflict addressed in the 0.6.1 entry above."
   },
   {
     "objectID": "CHANGELOG.html#section",
     "href": "CHANGELOG.html#section",
     "title": "Changelog",
     "section": "",
-    "text": "Give Quarto 1.11’s collapsible page-list section buttons the full row on narrow screens, so short labels stay readable beside their chevrons. (#80)\nGroup the three actions on the English and Traditional Chinese Slides landing pages and use theme colors that keep their labels legible at rest, including in dark mode. (#80)\n\n\n\n\n\nPreserve the published English and Traditional Chinese v0.17.0 Gallery in the version menus."
+    "text": "Export the bilingual 2Q1C deck as a single offline HTML file from the Presenter files menu. The exported deck includes the Reveal.js player, MathJax 4, figures, Plotly, and the four light and dark theme pairs. (#82)\nAdd a downloadable bilingual HTML and Reveal.js starter with instructions for editing the deck directly, previewing it, and packaging it as a single file. (#82)\n\n\n\n\n\nKeep the audience and presenter windows synchronized in offline decks. The presenter preview’s arrow keys, laser pointer, and supported Plotly controls also work in the exported file. (#82)\nShare presenter memos between matching slides in paired languages. Dismiss the import summary after five seconds and ask before closing or reloading with memos still in the session. (#82)\nOrganize the English and Traditional Chinese Slides areas into Overview, Tutorial, Examples, and Presentation controls. The Tutorial sidebar lists separate pages for Quarto, standalone HTML, and advanced integrations. (#82)"
   },
   {
     "objectID": "CHANGELOG.html#section-1",
     "href": "CHANGELOG.html#section-1",
     "title": "Changelog",
     "section": "",
-    "text": "Add the askr-revealjs presentation format with four light/dark theme pairs, reusable slide layouts, MathJax 4, and presentation controls with a separate speaker view. (#41)\nAdd a bilingual Slides Area with template previews, a floating 2Q1C article and deck with an interactive Plotly chart, and instructions for building both outputs from the same source. (#41)\nPair English and Traditional Chinese decks with same-slide language switches that carry the selected theme and appearance. (#41)\nMatch the presentation contents and chapter navigation to the active theme, with a thumbnail overview available from the same dialog. (#41)\nMove the presentation controls to the connected presenter window and relay the laser trail between its current-slide preview and the audience. Keep the same presenter window and timer when switching between paired translations. Add localized help for single-window and two-window presentations. Keep the layout controls clear of the upcoming slide preview. (#41)\nShow the current chapter, footer text, and page number inside the slide canvas. Give the connected presenter window a same-origin address. (#41)\nAdd editable per-slide Presenter memos, separate from the author’s speaker notes. Import and export memos as JSON from Presenter files in the presenter toolbar. (#41)\nOpen a slides-only print view for the complete deck in the current language from Presenter files. (#41)\nSynchronize the floating 2Q1C chart’s mixing angle slider between the audience slide and the current-slide preview in Presenter View. Mirror the current preview’s Plotly hover label on the audience chart. (#41)\n\n\n\n\n\nSupport stable Quarto 1.11 releases and use Quarto 1.11.9 to build and deploy the Gallery. The supported range is &gt;=1.9.38 &lt;1.12."
+    "text": "Give Quarto 1.11’s collapsible page-list section buttons the full row on narrow screens, so short labels stay readable beside their chevrons. (#80)\nGroup the three actions on the English and Traditional Chinese Slides landing pages and use theme colors that keep their labels legible at rest, including in dark mode. (#80)\n\n\n\n\n\nPreserve the published English and Traditional Chinese v0.17.0 Gallery in the version menus."
   },
   {
     "objectID": "CHANGELOG.html#section-2",
     "href": "CHANGELOG.html#section-2",
     "title": "Changelog",
     "section": "",
-    "text": "Use Askr colors for Observable Inputs buttons, with a readable label in light and dark mode and visible keyboard focus. (#70)\nOpen collapsed callouts before scrolling to a linked heading, equation, or other target inside them. This also works when opening a URL with a fragment directly. (#71)\n\n\n\n\n\nPreserve the published English and Traditional Chinese v0.16.1 Gallery in the version menu."
+    "text": "Add the askr-revealjs presentation format with four light/dark theme pairs, reusable slide layouts, MathJax 4, and presentation controls with a separate speaker view. (#41)\nAdd a bilingual Slides Area with template previews, a floating 2Q1C article and deck with an interactive Plotly chart, and instructions for building both outputs from the same source. (#41)\nPair English and Traditional Chinese decks with same-slide language switches that carry the selected theme and appearance. (#41)\nMatch the presentation contents and chapter navigation to the active theme, with a thumbnail overview available from the same dialog. (#41)\nMove the presentation controls to the connected presenter window and relay the laser trail between its current-slide preview and the audience. Keep the same presenter window and timer when switching between paired translations. Add localized help for single-window and two-window presentations. Keep the layout controls clear of the upcoming slide preview. (#41)\nShow the current chapter, footer text, and page number inside the slide canvas. Give the connected presenter window a same-origin address. (#41)\nAdd editable per-slide Presenter memos, separate from the author’s speaker notes. Import and export memos as JSON from Presenter files in the presenter toolbar. (#41)\nOpen a slides-only print view for the complete deck in the current language from Presenter files. (#41)\nSynchronize the floating 2Q1C chart’s mixing angle slider between the audience slide and the current-slide preview in Presenter View. Mirror the current preview’s Plotly hover label on the audience chart. (#41)\n\n\n\n\n\nSupport stable Quarto 1.11 releases and use Quarto 1.11.9 to build and deploy the Gallery. The supported range is &gt;=1.9.38 &lt;1.12."
   },
   {
     "objectID": "CHANGELOG.html#section-3",
     "href": "CHANGELOG.html#section-3",
     "title": "Changelog",
     "section": "",
-    "text": "Render equations in link summaries and their preview cards with MathJax. Load MathJax on demand for previews, including on pages that use another Quarto math renderer. (#73)\n\n\n\n\n\nPreserve the published English and Traditional Chinese v0.16.0 Gallery in the version menu."
+    "text": "Use Askr colors for Observable Inputs buttons, with a readable label in light and dark mode and visible keyboard focus. (#70)\nOpen collapsed callouts before scrolling to a linked heading, equation, or other target inside them. This also works when opening a URL with a fragment directly. (#71)\n\n\n\n\n\nPreserve the published English and Traditional Chinese v0.16.1 Gallery in the version menu."
   },
   {
     "objectID": "CHANGELOG.html#section-4",
     "href": "CHANGELOG.html#section-4",
     "title": "Changelog",
     "section": "",
-    "text": "Expose the current appearance, a theme-change event, and a CSS palette for live charts on an Askr page. (#64)\nTheme Observable Inputs using Askr’s palette, with native keyboard and touch controls. (#65)\nAdd script-fillable feedback states for Askr cards and a responsive row for grouped numeric readouts. (#66)\n\n\n\n\n\nSuppress stray Copy controls over OJS output whose code is hidden, so chart controls can receive clicks. Visible source still supports Copy. (#63)\n\n\n\n\n\nDemonstrate a live analytical chart and native Observable inputs in both languages. Preserve the published bilingual v0.15.4 Gallery in the version menu."
+    "text": "Render equations in link summaries and their preview cards with MathJax. Load MathJax on demand for previews, including on pages that use another Quarto math renderer. (#73)\n\n\n\n\n\nPreserve the published English and Traditional Chinese v0.16.0 Gallery in the version menu."
   },
   {
     "objectID": "CHANGELOG.html#section-5",
     "href": "CHANGELOG.html#section-5",
     "title": "Changelog",
     "section": "",
-    "text": "Center the icon, title, and toggle when a collapsed callout is the final block inside another callout. Opening it keeps the same body spacing as other nested callouts. (#60)\n\n\n\n\n\nPreserve both languages of the published v0.15.3 Gallery in the version menu."
+    "text": "Expose the current appearance, a theme-change event, and a CSS palette for live charts on an Askr page. (#64)\nTheme Observable Inputs using Askr’s palette, with native keyboard and touch controls. (#65)\nAdd script-fillable feedback states for Askr cards and a responsive row for grouped numeric readouts. (#66)\n\n\n\n\n\nSuppress stray Copy controls over OJS output whose code is hidden, so chart controls can receive clicks. Visible source still supports Copy. (#63)\n\n\n\n\n\nDemonstrate a live analytical chart and native Observable inputs in both languages. Preserve the published bilingual v0.15.4 Gallery in the version menu."
   },
   {
     "objectID": "CHANGELOG.html#section-6",
     "href": "CHANGELOG.html#section-6",
     "title": "Changelog",
     "section": "",
-    "text": "Remove the redundant hover tooltip from titled callouts. Rendered math, anchors, cross-references and collapse controls remain available. (#56)\nGive links in callout titles the same tinted background as links in the article. Opt-in link previews still work from the title. (#57)\n\n\n\n\n\nPreserve both languages of the published v0.15.2 Gallery in the version menu."
+    "text": "Center the icon, title, and toggle when a collapsed callout is the final block inside another callout. Opening it keeps the same body spacing as other nested callouts. (#60)\n\n\n\n\n\nPreserve both languages of the published v0.15.3 Gallery in the version menu."
   },
   {
     "objectID": "CHANGELOG.html#section-7",
     "href": "CHANGELOG.html#section-7",
     "title": "Changelog",
     "section": "",
-    "text": "Stop rendering when a chart viewer source is outside the Quarto project, or outside the document’s directory for standalone renders. The check runs before Askr reads or stages the HTML export. Use a regular file inside the allowed directory. (#53)\n\n\n\n\n\nPreserve both languages of the published v0.15.1 Gallery in the version menu."
+    "text": "Remove the redundant hover tooltip from titled callouts. Rendered math, anchors, cross-references and collapse controls remain available. (#56)\nGive links in callout titles the same tinted background as links in the article. Opt-in link previews still work from the title. (#57)\n\n\n\n\n\nPreserve both languages of the published v0.15.2 Gallery in the version menu."
   },
   {
     "objectID": "CHANGELOG.html#section-8",
     "href": "CHANGELOG.html#section-8",
     "title": "Changelog",
     "section": "",
-    "text": "Let a nested Quarto project use the published site’s shared version manifest. Version switches keep the language path when that page exists. (#48)\nLand in-page links to table rows, figures, equations, and other non-heading targets below the fixed header. (#49)\nLocalize copy controls and clipboard feedback for Traditional Chinese pages, including accessible labels. (#50)\n\n\n\n\n\nPreserve both languages of the published v0.15.0 Gallery in the version menu."
+    "text": "Stop rendering when a chart viewer source is outside the Quarto project, or outside the document’s directory for standalone renders. The check runs before Askr reads or stages the HTML export. Use a regular file inside the allowed directory. (#53)\n\n\n\n\n\nPreserve both languages of the published v0.15.1 Gallery in the version menu."
   },
   {
     "objectID": "CHANGELOG.html#section-9",
     "href": "CHANGELOG.html#section-9",
     "title": "Changelog",
     "section": "",
-    "text": "Opt-in previews for internal links. Open a short target-page summary with text, lists, and formulas on hover, focus, or touch. (#44)\nOpt-in same-path language switching. A matched page opens in the selected language. When a translation is unavailable, the selector opens that site’s configured homepage. (#45)\nSearchable inline labels with 20 translucent colors. Authors choose the text and color independently. Both component guides show the full palette. (#39)\n\n\n\n\n\nPreserve the published v0.14.0 Gallery in English and Traditional Chinese. Both language selectors for versions now include v0.14.0 and v0.15.0."
+    "text": "Let a nested Quarto project use the published site’s shared version manifest. Version switches keep the language path when that page exists. (#48)\nLand in-page links to table rows, figures, equations, and other non-heading targets below the fixed header. (#49)\nLocalize copy controls and clipboard feedback for Traditional Chinese pages, including accessible labels. (#50)\n\n\n\n\n\nPreserve both languages of the published v0.15.0 Gallery in the version menu."
   },
   {
     "objectID": "CHANGELOG.html#section-10",
     "href": "CHANGELOG.html#section-10",
     "title": "Changelog",
     "section": "",
-    "text": "Keep the accepted Page List density while serializing mobile Areas and Pages disclosures so the last user action wins; Escape and backdrop closure restore focus.\nInitialize language and Logout controls after DOM readiness, and seed the version selector from the local versions manifest while preserving runtime external configuration as the authority.\nGate the initial main-content reveal on document readiness, fonts, native header offsets, responsive Areas, version links, and two stable frames. Show a localized status after 180ms and fail open after 1800ms. Keep content visible without JavaScript; Quarto retains geometry ownership. Navigation stays browser-native full-page navigation.\n\n\n\n\n\nAdd .askr-grid for paired content: equal columns at viewport widths of at least 768px, one column below, and a 1rem gap. (#30)\nAdd the opt-in .askr-figure-fit wrapper, which fits tall images within 70svh while preserving aspect ratio and the native caption. (#29)\n\n\n\n\n\nAdd keyboard support to the callout control.\nRender nested Mermaid edge labels with a readable background. (#28)\nPreserve configured language codes for the language selector’s lang and hreflang attributes. (#31)\nReport Copy failures by cause: HTTP/API failure, permission denied, or source unavailable. When copying is denied, show the manual source; retain code-only compatibility copying.\n\n\n\n\n\nConsolidate the nine historical version sources under archives/, retaining public /v*/ URLs and snapshot bytes; rewrite the README for readers.\nDocument the new components and behavior in English and Traditional Chinese."
+    "text": "Opt-in previews for internal links. Open a short target-page summary with text, lists, and formulas on hover, focus, or touch. (#44)\nOpt-in same-path language switching. A matched page opens in the selected language. When a translation is unavailable, the selector opens that site’s configured homepage. (#45)\nSearchable inline labels with 20 translucent colors. Authors choose the text and color independently. Both component guides show the full palette. (#39)\n\n\n\n\n\nPreserve the published v0.14.0 Gallery in English and Traditional Chinese. Both language selectors for versions now include v0.14.0 and v0.15.0."
   },
   {
     "objectID": "CHANGELOG.html#section-11",
     "href": "CHANGELOG.html#section-11",
     "title": "Changelog",
     "section": "",
-    "text": "Highlight the current Page List link with a theme-aware row tint and semibold label.\nPreserve the actual published 0.13.2 documentation site under /v0.13.2/."
+    "text": "Keep the accepted Page List density while serializing mobile Areas and Pages disclosures so the last user action wins; Escape and backdrop closure restore focus.\nInitialize language and Logout controls after DOM readiness, and seed the version selector from the local versions manifest while preserving runtime external configuration as the authority.\nGate the initial main-content reveal on document readiness, fonts, native header offsets, responsive Areas, version links, and two stable frames. Show a localized status after 180ms and fail open after 1800ms. Keep content visible without JavaScript; Quarto retains geometry ownership. Navigation stays browser-native full-page navigation.\n\n\n\n\n\nAdd .askr-grid for paired content: equal columns at viewport widths of at least 768px, one column below, and a 1rem gap. (#30)\nAdd the opt-in .askr-figure-fit wrapper, which fits tall images within 70svh while preserving aspect ratio and the native caption. (#29)\n\n\n\n\n\nAdd keyboard support to the callout control.\nRender nested Mermaid edge labels with a readable background. (#28)\nPreserve configured language codes for the language selector’s lang and hreflang attributes. (#31)\nReport Copy failures by cause: HTTP/API failure, permission denied, or source unavailable. When copying is denied, show the manual source; retain code-only compatibility copying.\n\n\n\n\n\nConsolidate the nine historical version sources under archives/, retaining public /v*/ URLs and snapshot bytes; rewrite the README for readers.\nDocument the new components and behavior in English and Traditional Chinese."
   },
   {
     "objectID": "CHANGELOG.html#section-12",
     "href": "CHANGELOG.html#section-12",
     "title": "Changelog",
     "section": "",
-    "text": "Add bilingual License pages and document native footer links for project licenses and third-party notices.\n\n\n\n\n\nStyle Quarto filename code blocks with one shared frame, wrapping filenames, local source scrolling, and the existing Copy control.\nDocument Safari’s clipboard limits on HTTP previews. Copy behavior is unchanged."
+    "text": "Highlight the current Page List link with a theme-aware row tint and semibold label.\nPreserve the actual published 0.13.2 documentation site under /v0.13.2/."
   },
   {
     "objectID": "CHANGELOG.html#section-13",
     "href": "CHANGELOG.html#section-13",
     "title": "Changelog",
     "section": "",
-    "text": "Remove the extra top space added by shared Copy controls in native code blocks, including displayed Mermaid source, while retaining the text button and copy feedback."
+    "text": "Add bilingual License pages and document native footer links for project licenses and third-party notices.\n\n\n\n\n\nStyle Quarto filename code blocks with one shared frame, wrapping filenames, local source scrolling, and the existing Copy control.\nDocument Safari’s clipboard limits on HTTP previews. Copy behavior is unchanged."
   },
   {
     "objectID": "CHANGELOG.html#section-14",
     "href": "CHANGELOG.html#section-14",
     "title": "Changelog",
     "section": "",
-    "text": "Add askr-chart-view for trusted local interactive HTML, inline or through a button opening a floating window. Charts keep their own controls and colors; the Askr frame follows the site theme. Inline and floating states are independent. The floating toolbar provides Open source and Close.\nGive static images and interactive charts separate bilingual Component pages, retaining the existing Figures image-viewer fragments as links. Group the two pages under a native top-level Viewers sidebar section with current-page expansion.\nInclude an offline Plotly sine-curve demonstration with an explicit MIT license. Plotly is a Gallery asset, not an extension dependency.\n\n\n\n\n\nPreserve the actual published 0.12.1 documentation as an unmaintained archive and retain older release snapshots in the version selector.\nRemove the current standalone CJK specimen pages; the bilingual documentation now demonstrates typography through real pages. Historical snapshots remain intact.\nUse a shared text Copy control for displayed-math source, Mermaid source and native code blocks. A successful copy shows Copied! on the button with a green outline for about two seconds, then restores Copy; native code retains Quarto’s code-copy setting without its icon-and-tooltip control.\n\n\n\n\n\nChart exports are trusted same-origin HTML, served over HTTP(S). Companion resources require native project.resources or a self-contained export. Askr does not recolor the chart, synchronize frame state or add chart zoom controls.\nTouch gestures for the Chart viewer have not been exercised."
+    "text": "Remove the extra top space added by shared Copy controls in native code blocks, including displayed Mermaid source, while retaining the text button and copy feedback."
   },
   {
     "objectID": "CHANGELOG.html#section-15",
     "href": "CHANGELOG.html#section-15",
     "title": "Changelog",
     "section": "",
-    "text": "Keep the mobile Pages button aligned with the navbar when a native site announcement appears above it, including wrapped text and dismissal.\nGive Header controls consistent 150ms ease-in-out color, background, border and shadow transitions, disabled when reduced motion is requested. The Search icon inherits the control color so its visible glyph follows the transition.\n\n\n\n\n\nSupport Quarto’s native site-wide announcement bar with wrapping content, theme-aware colors and an accessible close control.\nAdd English and Traditional Chinese announcement guides and a bilingual Gallery demonstration using the native website.announcement settings."
+    "text": "Add askr-chart-view for trusted local interactive HTML, inline or through a button opening a floating window. Charts keep their own controls and colors; the Askr frame follows the site theme. Inline and floating states are independent. The floating toolbar provides Open source and Close.\nGive static images and interactive charts separate bilingual Component pages, retaining the existing Figures image-viewer fragments as links. Group the two pages under a native top-level Viewers sidebar section with current-page expansion.\nInclude an offline Plotly sine-curve demonstration with an explicit MIT license. Plotly is a Gallery asset, not an extension dependency.\n\n\n\n\n\nPreserve the actual published 0.12.1 documentation as an unmaintained archive and retain older release snapshots in the version selector.\nRemove the current standalone CJK specimen pages; the bilingual documentation now demonstrates typography through real pages. Historical snapshots remain intact.\nUse a shared text Copy control for displayed-math source, Mermaid source and native code blocks. A successful copy shows Copied! on the button with a green outline for about two seconds, then restores Copy; native code retains Quarto’s code-copy setting without its icon-and-tooltip control.\n\n\n\n\n\nChart exports are trusted same-origin HTML, served over HTTP(S). Companion resources require native project.resources or a self-contained export. Askr does not recolor the chart, synchronize frame state or add chart zoom controls.\nTouch gestures for the Chart viewer have not been exercised."
   },
   {
     "objectID": "CHANGELOG.html#section-16",
     "href": "CHANGELOG.html#section-16",
     "title": "Changelog",
     "section": "",
-    "text": "Add the CSS-only native Card component using .askr-card, .askr-card-body, and .askr-card-title on nested Quarto fenced divs. The heading link is primary navigation; the shell has no click handler, and body links retain their native destinations."
+    "text": "Keep the mobile Pages button aligned with the navbar when a native site announcement appears above it, including wrapped text and dismissal.\nGive Header controls consistent 150ms ease-in-out color, background, border and shadow transitions, disabled when reduced motion is requested. The Search icon inherits the control color so its visible glyph follows the transition.\n\n\n\n\n\nSupport Quarto’s native site-wide announcement bar with wrapping content, theme-aware colors and an accessible close control.\nAdd English and Traditional Chinese announcement guides and a bilingual Gallery demonstration using the native website.announcement settings."
   },
   {
     "objectID": "CHANGELOG.html#section-17",
     "href": "CHANGELOG.html#section-17",
     "title": "Changelog",
     "section": "",
-    "text": "Native Mermaid blocks can opt into the floating viewer, with zoom, pan, Fit, on-demand source disclosure and Copy from the authored block.\n\n\n\n\n\nThe current docs selector lists the actual published 0.10.0 and 0.9.0 sites and the frozen 0.3.0 site. A full render generates archive-specific manifests for the modern 0.10 and 0.9 selectors and the legacy 0.3 selector.\nThe generated 0.3.0 manifest marks 0.3.0 as current and links to version homepages; the published 0.3.0 HTML and authored snapshot stay unchanged.\n\n\n\n\n\nDocumented the archived versions as historical, unmaintained sites and the next-release step for preserving the then-current published site."
+    "text": "Add the CSS-only native Card component using .askr-card, .askr-card-body, and .askr-card-title on nested Quarto fenced divs. The heading link is primary navigation; the shell has no click handler, and body links retain their native destinations."
   },
   {
     "objectID": "CHANGELOG.html#section-18",
     "href": "CHANGELOG.html#section-18",
     "title": "Changelog",
     "section": "",
-    "text": "Optional site-level askr.languages adds a current-tab Header language selector, independent of Areas, with validated destinations and an explicit current-language marker. The selector is absent unless configured; existing navbar language links and all other defaults remain unchanged.\nThe Gallery source now builds separate English and Traditional Chinese websites with their own navigation and search. Both use the optional selector to link their homepages, and both render the same three executable examples."
+    "text": "Native Mermaid blocks can opt into the floating viewer, with zoom, pan, Fit, on-demand source disclosure and Copy from the authored block.\n\n\n\n\n\nThe current docs selector lists the actual published 0.10.0 and 0.9.0 sites and the frozen 0.3.0 site. A full render generates archive-specific manifests for the modern 0.10 and 0.9 selectors and the legacy 0.3 selector.\nThe generated 0.3.0 manifest marks 0.3.0 as current and links to version homepages; the published 0.3.0 HTML and authored snapshot stay unchanged.\n\n\n\n\n\nDocumented the archived versions as historical, unmaintained sites and the next-release step for preserving the then-current published site."
   },
   {
     "objectID": "CHANGELOG.html#section-19",
     "href": "CHANGELOG.html#section-19",
     "title": "Changelog",
     "section": "",
-    "text": "Site option askr.reading-width: normal|wide selects a consistent 630px or 780px body base across docked, floating and absent sidebars.\nAccessible table scroll regions, .askr-symbol-table, .askr-table-compact and .askr-table-numeric, including wrapping-div use with captionless tables.\nOrdered askr.page-facts entries with key and label, reading flat scalar page values beneath the title description while preserving native metadata.\n.askr-wide-figure preserves intrinsic diagram size inside an accessible scroll region, and Mermaid follows Askr’s light/dark palette.\nCalm treatments for native theorem-like blocks and proofs.\n\n\n\n\n\nDisplay math Copy is compact and supports labelled equations and tight lists. Source stays in data attributes; manual-copy text is created only after a clipboard failure. Site askr.math-copy, flat page askr-math-copy and per-equation .no-math-copy control availability.\nPublic border tokens use dedicated Askr Sass sources; text-grade muted colors, callout titles, dark important/caution hues and link hover improve contrast. Table headers use a 1px decorative rule and a 1.35 line height.\nDocumented consumer options respect-user-color-scheme: true and smooth-scroll: false. Reader-toggle controls share Askr’s control size, border, radius, colors and hover treatment; spacing beside search accounts for the reader toggle. Other P1 navigation, headings, native-element, CJK, print, root-font, localization and cleanup work is deferred.\nKept the installation format, normal-width default, enabled math Copy, footer credit and Quarto &gt;=1.9.38 &lt;1.11. Palette defaults changed as described above. Sass border overrides now use $qdk-border, and muted text uses $qdk-muted-text; public CSS property names remain available. Invalid reading-width values or malformed page-facts configuration raise render errors."
+    "text": "Optional site-level askr.languages adds a current-tab Header language selector, independent of Areas, with validated destinations and an explicit current-language marker. The selector is absent unless configured; existing navbar language links and all other defaults remain unchanged.\nThe Gallery source now builds separate English and Traditional Chinese websites with their own navigation and search. Both use the optional selector to link their homepages, and both render the same three executable examples."
   },
   {
     "objectID": "CHANGELOG.html#section-20",
     "href": "CHANGELOG.html#section-20",
     "title": "Changelog",
     "section": "",
-    "text": "Askr’s image viewer now has a shared inline/modal pan-and-zoom engine for SVG, PNG and JPEG, with zoom controls, Fit, fullscreen and gallery navigation.\nExisting image buttons remain supported; mode=\"inline\" embeds interactive controls and preserves the camera when expanded and returned to the article.\nGLightbox runtime is replaced. Its effect, desc-position and css-class options are not supported and explicit use is reported during rendering.\n\n\n\n\n\nQuarto 1.10.18 remains the release-render environment. lightbox eligibility, exclusions, groups and the existing button syntax remain supported.\nNative touchscreen pinch and JavaScript-disabled browser operation were not exercised. Captions/descriptions are displayed as text. SVG is loaded as an image, not parsed as layout geometry; zoom does not increase raster resolution."
+    "text": "Site option askr.reading-width: normal|wide selects a consistent 630px or 780px body base across docked, floating and absent sidebars.\nAccessible table scroll regions, .askr-symbol-table, .askr-table-compact and .askr-table-numeric, including wrapping-div use with captionless tables.\nOrdered askr.page-facts entries with key and label, reading flat scalar page values beneath the title description while preserving native metadata.\n.askr-wide-figure preserves intrinsic diagram size inside an accessible scroll region, and Mermaid follows Askr’s light/dark palette.\nCalm treatments for native theorem-like blocks and proofs.\n\n\n\n\n\nDisplay math Copy is compact and supports labelled equations and tight lists. Source stays in data attributes; manual-copy text is created only after a clipboard failure. Site askr.math-copy, flat page askr-math-copy and per-equation .no-math-copy control availability.\nPublic border tokens use dedicated Askr Sass sources; text-grade muted colors, callout titles, dark important/caution hues and link hover improve contrast. Table headers use a 1px decorative rule and a 1.35 line height.\nDocumented consumer options respect-user-color-scheme: true and smooth-scroll: false. Reader-toggle controls share Askr’s control size, border, radius, colors and hover treatment; spacing beside search accounts for the reader toggle. Other P1 navigation, headings, native-element, CJK, print, root-font, localization and cleanup work is deferred.\nKept the installation format, normal-width default, enabled math Copy, footer credit and Quarto &gt;=1.9.38 &lt;1.11. Palette defaults changed as described above. Sass border overrides now use $qdk-border, and muted text uses $qdk-muted-text; public CSS property names remain available. Invalid reading-width values or malformed page-facts configuration raise render errors."
   },
   {
     "objectID": "CHANGELOG.html#section-21",
     "href": "CHANGELOG.html#section-21",
     "title": "Changelog",
     "section": "",
-    "text": "Native Header tools and Footer links receive coordinated icon controls, light/dark colors and responsive spacing. Authors retain Quarto configuration.\nDefault opt-out Powered by Askr credit uses the installed extension version, separate from document versions; existing Footer content is preserved.\nHeader and footer links Usage guidance, including accessible native icon links and the credit opt-out. Gallery shows a single Powered by Askr credit line, without additional descriptive right-side text."
+    "text": "Askr’s image viewer now has a shared inline/modal pan-and-zoom engine for SVG, PNG and JPEG, with zoom controls, Fit, fullscreen and gallery navigation.\nExisting image buttons remain supported; mode=\"inline\" embeds interactive controls and preserves the camera when expanded and returned to the article.\nGLightbox runtime is replaced. Its effect, desc-position and css-class options are not supported and explicit use is reported during rendering.\n\n\n\n\n\nQuarto 1.10.18 remains the release-render environment. lightbox eligibility, exclusions, groups and the existing button syntax remain supported.\nNative touchscreen pinch and JavaScript-disabled browser operation were not exercised. Captions/descriptions are displayed as text. SVG is loaded as an image, not parsed as layout geometry; zoom does not increase raster resolution."
   },
   {
     "objectID": "CHANGELOG.html#section-22",
     "href": "CHANGELOG.html#section-22",
     "title": "Changelog",
     "section": "",
-    "text": "Header Areas use the existing navigation disclosure when the title, Areas and controls no longer fit. Long titles retain their accessible name while truncating when necessary; resizing does not leave an open overlay behind.\nThe Gallery no longer loads Zenscroll alongside Notebook RequireJS output, avoiding Mismatched anonymous define() module. Native CSS retains smooth scrolling and respects reduced-motion preferences. RequireJS is not removed.\n\n\n\n\n\nNo new navigation configuration is required. Mobile Pages behavior remains separate from the adaptive Areas menu.\nA consumer that explicitly enables Quarto smooth-scroll: true still asks Quarto to load Zenscroll; use false to avoid that upstream loader conflict."
+    "text": "Native Header tools and Footer links receive coordinated icon controls, light/dark colors and responsive spacing. Authors retain Quarto configuration.\nDefault opt-out Powered by Askr credit uses the installed extension version, separate from document versions; existing Footer content is preserved.\nHeader and footer links Usage guidance, including accessible native icon links and the credit opt-out. Gallery shows a single Powered by Askr credit line, without additional descriptive right-side text."
   },
   {
     "objectID": "CHANGELOG.html#section-23",
     "href": "CHANGELOG.html#section-23",
+    "title": "Changelog",
+    "section": "",
+    "text": "Header Areas use the existing navigation disclosure when the title, Areas and controls no longer fit. Long titles retain their accessible name while truncating when necessary; resizing does not leave an open overlay behind.\nThe Gallery no longer loads Zenscroll alongside Notebook RequireJS output, avoiding Mismatched anonymous define() module. Native CSS retains smooth scrolling and respects reduced-motion preferences. RequireJS is not removed.\n\n\n\n\n\nNo new navigation configuration is required. Mobile Pages behavior remains separate from the adaptive Areas menu.\nA consumer that explicitly enables Quarto smooth-scroll: true still asks Quarto to load Zenscroll; use false to avoid that upstream loader conflict."
+  },
+  {
+    "objectID": "CHANGELOG.html#section-24",
+    "href": "CHANGELOG.html#section-24",
     "title": "Changelog",
     "section": "",
     "text": "Optional Header Logout entry through askr.logout.href and label, with protected-documentation Usage guidance. Askr navigates to the configured destination; the identity provider owns sessions and logout scope.\nQuarto native image Lightbox by default, with askr-image-view buttons for existing figures or button-only image entries, plus Image viewer Usage.\nViewer styling and focus restoration without a second viewer library.\n\n\n\n\n\nPublic Gallery does not enable Logout. No deployment configuration or real identity-provider logout is performed by Askr.\nLightbox uses the original image; enlargement does not create resolution.\nThe published Figures page had the RequireJS/Zenscroll conflict addressed in the 0.6.1 entry above."
@@ -252,7 +259,7 @@
     "href": "usage/versions.html#publishing-a-new-version",
     "title": "Documentation Versions",
     "section": "Publishing a new version",
-    "text": "Publishing a new version\nBefore replacing the current site root, place the actual published site in its source archive directory. For example, archive 0.17.1 in archives/v0.17.1/; the next build copies it to _site/v0.17.1/, preserving the public /v0.17.1/ path, and generates its archive-local manifest. Then add v0.17.1 to ARCHIVED_SITES in _scripts/build_zh_tw.py and update the root manifest to name the new current release and retain older entries. Keep a single current-version entry while that release remains at the site root. Consumers own this publishing step for their own sites.\nThe Gallery’s long-title specimen is available at versions.html?askr-version-mode=title. Its longTitle manifest field is optional and does not affect version routing.",
+    "text": "Publishing a new version\nBefore replacing the current site root, place the actual published site in its source archive directory. For example, archive 0.18.0 in archives/v0.18.0/; the next build copies it to _site/v0.18.0/, preserving the public /v0.18.0/ path, and generates its archive-local manifest. Then add v0.18.0 to ARCHIVED_SITES in _scripts/build_zh_tw.py and update the root manifest to name the new current release and retain older entries. Keep a single current-version entry while that release remains at the site root. Consumers own this publishing step for their own sites.\nThe Gallery’s long-title specimen is available at versions.html?askr-version-mode=title. Its longTitle manifest field is optional and does not affect version routing.",
     "crumbs": [
       "Usage",
       "Versioning Docs"
@@ -426,67 +433,196 @@
   {
     "objectID": "slides/index.html",
     "href": "slides/index.html",
-    "title": "Slides",
+    "title": "Slides overview",
+    "section": "",
+    "text": "Choose a presentation path based on how your site is built.\nTo present away from your site, follow the portable HTML instructions.",
+    "crumbs": [
+      "Slides",
+      "Overview"
+    ]
+  },
+  {
+    "objectID": "slides/index.html#browse-examples-and-controls",
+    "href": "slides/index.html#browse-examples-and-controls",
+    "title": "Slides overview",
+    "section": "Browse examples and controls",
+    "text": "Browse examples and controls\n\nExamples includes the 2Q1C scientific article and deck, plus presentation palette comparisons.\nPresentation controls explains navigation and presenter tools.",
+    "crumbs": [
+      "Slides",
+      "Overview"
+    ]
+  },
+  {
+    "objectID": "slides/examples.html",
+    "href": "slides/examples.html",
+    "title": "Slides examples",
     "section": "",
     "text": "How much can a circuit’s frequencies tell us about its local electric fields? This example follows two superconducting qubits and a tunable coupler from the circuit model to the quantities used to compare field distributions. The article and slides share figures, equations, and a Plotly demonstration.\n\nRead the article Open the slides Try the Plotly slide",
     "crumbs": [
       "Slides",
-      "Templates"
+      "Examples"
     ]
   },
   {
-    "objectID": "slides/index.html#floating-2q1c",
-    "href": "slides/index.html#floating-2q1c",
-    "title": "Slides",
+    "objectID": "slides/examples.html#floating-2q1c",
+    "href": "slides/examples.html#floating-2q1c",
+    "title": "Slides examples",
     "section": "",
     "text": "How much can a circuit’s frequencies tell us about its local electric fields? This example follows two superconducting qubits and a tunable coupler from the circuit model to the quantities used to compare field distributions. The article and slides share figures, equations, and a Plotly demonstration.\n\nRead the article Open the slides Try the Plotly slide",
     "crumbs": [
       "Slides",
-      "Templates"
+      "Examples"
     ]
   },
   {
-    "objectID": "slides/index.html#compare-the-templates",
-    "href": "slides/index.html#compare-the-templates",
-    "title": "Slides",
+    "objectID": "slides/examples.html#compare-the-templates",
+    "href": "slides/examples.html#compare-the-templates",
+    "title": "Slides examples",
     "section": "Compare the templates",
-    "text": "Compare the templates\nEach link opens the same presentation. Change the theme or appearance from the presentation controls to compare the current slide in place.\n\n\n\nTheme\nLight\nDark\n\n\n\n\nSpring Glass\nLight\nDark\n\n\nTech Slate\nLight\nDark\n\n\nNordic Calm\nLight\nDark\n\n\nCoffee Terminal\nLight\nDark\n\n\n\nSee the presentation controls for keyboard shortcuts and using two displays. The authoring guide covers both outputs and slide layouts.",
+    "text": "Compare the templates\nEach link opens the same presentation. Change the theme or appearance from the presentation controls to compare the current slide in place.\n\n\n\nTheme\nLight\nDark\n\n\n\n\nSpring Glass\nLight\nDark\n\n\nTech Slate\nLight\nDark\n\n\nNordic Calm\nLight\nDark\n\n\nCoffee Terminal\nLight\nDark\n\n\n\nSee the presentation controls for keyboard shortcuts and using two displays. The authoring tutorial covers both outputs and slide layouts.",
     "crumbs": [
       "Slides",
-      "Templates"
+      "Examples"
     ]
   },
   {
-    "objectID": "slides/controls.html",
-    "href": "slides/controls.html",
-    "title": "Presentation controls",
+    "objectID": "slides/authoring.html",
+    "href": "slides/authoring.html",
+    "title": "Tutorial",
     "section": "",
-    "text": "Open the floating 2Q1C deck to try the controls. The ? button opens this deck’s shortcut reference without leaving the current slide. On a narrow window, the toolbar uses icons so the slide controls stay within reach.",
+    "text": "Choose how you want to edit your slides. Both routes can produce a single HTML file that your audience can open offline in a browser.",
     "crumbs": [
       "Slides",
-      "Presentation controls"
+      "Tutorial"
     ]
   },
   {
-    "objectID": "slides/controls.html#single-window",
-    "href": "slides/controls.html#single-window",
-    "title": "Presentation controls",
-    "section": "Single-window presentation",
-    "text": "Single-window presentation\nUse the toolbar and shortcuts in the main presentation.\n\n\n\n\n\n\n\nKey\nAction\n\n\n\n\nF / Esc\nEnter or exit fullscreen. Esc also closes the open panel.\n\n\n← / →, Space\nMove through the deck in reading order. Space advances one slide.\n\n\nHome / End\nFirst or last slide.\n\n\nM\nOpen or close the table of contents.\n\n\nO\nToggle the thumbnail overview. You can also open it from Contents.\n\n\nT\nSwitch between light and dark for the current palette.\n\n\nL\nToggle the laser pointer.\n\n\nS\nOpen Presenter view.\n\n\n?\nOpen the shortcut reference.\n\n\n\nThe palette selector changes the deck’s color family. If the author linked a translation, the language selector opens the matching slide with your selected palette and appearance.",
+    "objectID": "slides/authoring.html#quarto-workflow",
+    "href": "slides/authoring.html#quarto-workflow",
+    "title": "Tutorial",
+    "section": "Quarto project",
+    "text": "Quarto project\nUse Quarto when you want one .qmd file to produce an article and a slide deck. The tutorial starts with a complete lesson and builds both formats together. Follow the Quarto tutorial.",
     "crumbs": [
       "Slides",
-      "Presentation controls"
+      "Tutorial"
     ]
   },
   {
-    "objectID": "slides/controls.html#presenter-view",
-    "href": "slides/controls.html#presenter-view",
-    "title": "Presentation controls",
-    "section": "Presentation with Presenter View",
-    "text": "Presentation with Presenter View\nFor two displays, extend the desktop and open Presenter View. Keep the presenter window on your display and move the main presentation to the audience display. If the presenter window fails to open, allow pop-ups for the site and try again. Once it connects, the toolbar moves to the presenter window.\n\nMain presentation (audience display)\n\nTo enter fullscreen, click a blank area on the main slide, then press F. Press Esc in the same window to exit.\nThe left and right arrow keys change the slide in both windows.\nPlotly dragging and zooming apply in the window where you use them. To show these interactions to the audience, use the chart controls in the main presentation.\n\n\n\nPresenter window\n\nChange slides with the toolbar or arrow keys. Use M for Contents, O for the thumbnail overview, T for light or dark mode, and ? for the shortcut reference.\nIn the floating 2Q1C deck, adjust the mixing angle slider in either the main presentation or the current-slide preview. The chart updates in both windows.\nHover over a bar in the floating 2Q1C deck’s current-slide preview to show its tooltip on the main presentation. The tooltip follows the same bar even if the two charts are different sizes. Move off the bar to clear it.\nTo use the laser pointer, press L and move the pointer over the current slide preview. Both windows show the fading trail.\nThe presenter window shows the current and upcoming slides, the timer, and the author’s read-only speaker notes from the source .qmd. If the deck has a translation, switch languages in the toolbar to load the matching slides and notes and keep the timer running.\nUse Presenter memo to type plain text for the current slide. Before closing the presenter window, open Presenter files in the toolbar and choose Export JSON. The file includes all nonempty memos for the current deck and language. You can keep it in any folder. To continue editing, open the same deck and language and choose Presenter files → Import JSON. Closing the presenter window clears the draft. Export JSON again after each change.\nIf this browser has older memos for this deck and language, choose Presenter files → Recover previous memos, then export them to keep a copy. Import and recovery add memos to slides without one. If there is a conflict, the current draft stays in place.\nPresenter files → Print / Save as PDF opens the complete deck in the current language in a new print-view tab. In the browser’s Print dialog, choose Save as PDF. The PDF contains only the slides. The 2Q1C chart uses its initial slider value in this view.\n\nClosing the presenter window returns the toolbar to the main presentation. Open Presenter View from the presentation to pair the two windows.",
+    "objectID": "slides/authoring.html#html-workflow",
+    "href": "slides/authoring.html#html-workflow",
+    "title": "Tutorial",
+    "section": "Standalone HTML",
+    "text": "Standalone HTML\nUse the HTML starter when you want to edit Reveal.js slides directly. Preview the editable files over local HTTP, then package a single playback file when you are ready to share. Follow the standalone HTML tutorial.",
     "crumbs": [
       "Slides",
-      "Presentation controls"
+      "Tutorial"
+    ]
+  },
+  {
+    "objectID": "slides/authoring.html#advanced-integration",
+    "href": "slides/authoring.html#advanced-integration",
+    "title": "Tutorial",
+    "section": "Advanced integration",
+    "text": "Advanced integration\nPair language editions, synchronize charts, or enable offline HTML export for your own Quarto deck. See advanced integration.",
+    "crumbs": [
+      "Slides",
+      "Tutorial"
+    ]
+  },
+  {
+    "objectID": "slides/authoring-html.html",
+    "href": "slides/authoring-html.html",
+    "title": "Standalone HTML",
+    "section": "",
+    "text": "Edit the Reveal.js slides directly in HTML. The editable project runs over local HTTP. The finished single-file export opens directly in a browser.\nThe standalone starter ZIP contains an eight-slide 2Q1C lesson in English and Traditional Chinese, Askr’s controls and theme, local Reveal.js and MathJax 4 resources, and README-standalone-authoring.md.",
+    "crumbs": [
+      "Slides",
+      "Tutorial",
+      "Standalone HTML + Reveal.js"
+    ]
+  },
+  {
+    "objectID": "slides/authoring-html.html#unpack-the-starter-and-preview-it-over-http",
+    "href": "slides/authoring-html.html#unpack-the-starter-and-preview-it-over-http",
+    "title": "Standalone HTML",
+    "section": "1. Unpack the starter and preview it over HTTP",
+    "text": "1. Unpack the starter and preview it over HTTP\nKeep the extracted folder structure and serve the project over HTTP so MathJax 4 can load its local speech worker.\nunzip askr-slides-html-starter.zip\ncd askr-standalone-html-minimal\npython3 -m http.server 8000 --bind 127.0.0.1\nOpen http://127.0.0.1:8000/en/index.html or http://127.0.0.1:8000/zh-TW/index.html.",
+    "crumbs": [
+      "Slides",
+      "Tutorial",
+      "Standalone HTML + Reveal.js"
+    ]
+  },
+  {
+    "objectID": "slides/authoring-html.html#edit-the-language-pages-and-keep-slide-ids-aligned",
+    "href": "slides/authoring-html.html#edit-the-language-pages-and-keep-slide-ids-aligned",
+    "title": "Standalone HTML",
+    "section": "2. Edit the language pages and keep slide IDs aligned",
+    "text": "2. Edit the language pages and keep slide IDs aligned\nEdit en/index.html and zh-TW/index.html. Each direct child &lt;section&gt; inside .reveal .slides is one slide. Give corresponding &lt;section&gt; elements the same stable id in both files. This keeps the current slide and its presenter memo when switching languages. Put presenter notes inside &lt;aside class=\"notes\"&gt; and keep the existing controls, language link, and presenter bridge in each page.\nThe starter’s local assets/floating-topology.svg is the figure used by the circuit slide. Add your figures under assets/ and preserve the relative paths. Do not remove or relocate site_libs/, mathjax/, or mathjax-fonts/: the theme, Reveal runtime, equations, and fonts load from those folders.",
+    "crumbs": [
+      "Slides",
+      "Tutorial",
+      "Standalone HTML + Reveal.js"
+    ]
+  },
+  {
+    "objectID": "slides/authoring-html.html#use-the-four-askr-palettes-and-lightdark-modes",
+    "href": "slides/authoring-html.html#use-the-four-askr-palettes-and-lightdark-modes",
+    "title": "Standalone HTML",
+    "section": "3. Use the four Askr palettes and light/dark modes",
+    "text": "3. Use the four Askr palettes and light/dark modes\nThe toolbar already provides Spring Glass, Tech Slate, Nordic Calm, and Coffee Terminal, each in light and dark mode. Use a URL such as en/index.html?theme=spring-glass&mode=dark to open the deck with a chosen palette and mode. The toolbar can change both during playback. Keep site_libs/revealjs/dist/theme/askr-slides-offline.css beside its local font resources so its relative font imports continue to work.",
+    "crumbs": [
+      "Slides",
+      "Tutorial",
+      "Standalone HTML + Reveal.js"
+    ]
+  },
+  {
+    "objectID": "slides/authoring-html.html#add-equations-notes-and-an-interactive-plotly-chart",
+    "href": "slides/authoring-html.html#add-equations-notes-and-an-interactive-plotly-chart",
+    "title": "Standalone HTML",
+    "section": "4. Add equations, notes, and an interactive Plotly chart",
+    "text": "4. Add equations, notes, and an interactive Plotly chart\nUse \\(...\\) for inline TeX and \\[...\\] for displayed equations. The starter already configures its local MathJax 4 bundle and font path. Keep the setup in &lt;head&gt; and the local script references intact. Reveal notes use &lt;aside class=\"notes\"&gt;; in Speaker View, Askr shows the current slide, next-slide preview, notes, timer, and presenter tools.\nThe starter includes a working Plotly chart and its local assets/plotly-slide.js module. Keep the Plotly.js and chart assets in place when editing either language page. The included README-standalone-authoring.md documents the chart markup and local asset paths.",
+    "crumbs": [
+      "Slides",
+      "Tutorial",
+      "Standalone HTML + Reveal.js"
+    ]
+  },
+  {
+    "objectID": "slides/authoring-html.html#validate-both-pages-before-sharing",
+    "href": "slides/authoring-html.html#validate-both-pages-before-sharing",
+    "title": "Standalone HTML",
+    "section": "5. Validate both pages before sharing",
+    "text": "5. Validate both pages before sharing\nWith the local server running, visit both language pages. Check all eight slides, same-ID language switching, each palette in light and dark mode, MathJax equations, speaker notes, figures, and the Plotly chart. Try the slider and hover interactions in the presentation and Speaker View. Publish the complete extracted folder to a static host to preserve local runtimes and fonts.",
+    "crumbs": [
+      "Slides",
+      "Tutorial",
+      "Standalone HTML + Reveal.js"
+    ]
+  },
+  {
+    "objectID": "slides/authoring-html.html#package-a-single-html-file-for-playback",
+    "href": "slides/authoring-html.html#package-a-single-html-file-for-playback",
+    "title": "Standalone HTML",
+    "section": "6. Package a single HTML file for playback",
+    "text": "6. Package a single HTML file for playback\nThe extracted starter remains the editable multi-file project. To make one portable playback file, run the packager from the starter root. Python 3 and npm are needed to prepare the pinned assets; recipients can open the resulting HTML directly in a browser without Quarto, npm, or a server. External links still need an internet connection. Presenter memo drafts remain separate JSON files.\naskr_repo=/path/to/askr\npython3 \"$askr_repo/_scripts/prepare_slides_assets.py\" --reveal-dir site_libs/revealjs --out portable-assets\npython3 \"$askr_repo/_scripts/package_html_slides.py\" \\\n  --asset-root . \\\n  --en-html en/index.html \\\n  --zh-tw-html zh-TW/index.html \\\n  --speaker-shell site_libs/revealjs/plugin/notes/speaker-view.html \\\n  --assets-dir portable-assets/assets \\\n  --licenses-dir portable-assets/licenses \\\n  --deck-id floating-2q1c-html \\\n  --output portable-deck.html\nThe askr_repo value points to an Askr checkout containing the packaging scripts. Set --starting-locale zh-TW to open the Traditional Chinese slides first. After adding math extensions, figures, or interactive effects, test the exported file offline to make sure their resources are included.",
+    "crumbs": [
+      "Slides",
+      "Tutorial",
+      "Standalone HTML + Reveal.js"
+    ]
+  },
+  {
+    "objectID": "slides/authoring-html.html#agent-assisted-authoring",
+    "href": "slides/authoring-html.html#agent-assisted-authoring",
+    "title": "Standalone HTML",
+    "section": "Agent-assisted authoring",
+    "text": "Agent-assisted authoring\nAsk the agent to edit only the intended language HTML and local assets, preserve matching section IDs and dependency paths, and report the results of the browser checks. After editing the source, rebuild the one-file playback copy.\nFor additional charts and language pairs, see advanced integration. See two-display controls and keyboard shortcuts for presenter operation.",
+    "crumbs": [
+      "Slides",
+      "Tutorial",
+      "Standalone HTML + Reveal.js"
     ]
   },
   {
@@ -2269,69 +2405,215 @@
     "text": "Askr is distributed under the MIT License below. This is Askr’s project license; a documentation site using the theme chooses its own project license.\nDownload the original LICENSE\nMIT License\nCopyright (c) 2026 arfiligol\nPermission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the “Software”), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:\nThe above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.\nTHE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE."
   },
   {
-    "objectID": "slides/authoring.html",
-    "href": "slides/authoring.html",
-    "title": "Author articles and slides",
+    "objectID": "slides/authoring-advanced.html",
+    "href": "slides/authoring-advanced.html",
+    "title": "Advanced integration",
     "section": "",
-    "text": "Install Askr v0.17.0 or later to use askr-revealjs. Create lesson/index.qmd and declare both formats in its front matter. askr-revealjs includes the slide layouts, the appearance controls, and the build-time MathJax 4 filter. Set the article to the same MathJax 4 version when it shares equations with the deck.\n---\ntitle: \"Floating 2Q1C\"\nformat:\n  askr-html:\n    format-links: false\n    html-math-method:\n      method: mathjax\n      url: https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js\n  askr-revealjs:\n    output-file: slides.html\n    footer: \"Floating 2Q1C · Sources and speaker notes\"\n    slide-number: c\n---\nRun quarto render lesson/index.qmd --to all. Quarto creates the article at lesson/index.html and the presentation at lesson/slides.html. The toolbar’s return link always points to index.html in the same directory as the presentation. Publish both files together with their resource directories to use that link.\nAdd a play link to the article using Quarto’s conditional content.\n::: {.content-hidden when-format=\"revealjs\"}\n[Open the slides](slides.html){.btn .btn-outline-secondary}\n:::",
+    "text": "Use this page after you can preview a deck from the Quarto project or standalone HTML tutorial.",
     "crumbs": [
       "Slides",
-      "Author articles and slides"
+      "Tutorial",
+      "Advanced integrations"
     ]
   },
   {
-    "objectID": "slides/authoring.html#build-both-outputs",
-    "href": "slides/authoring.html#build-both-outputs",
-    "title": "Author articles and slides",
+    "objectID": "slides/authoring-advanced.html#paired-languages",
+    "href": "slides/authoring-advanced.html#paired-languages",
+    "title": "Advanced integration",
+    "section": "Pair language editions",
+    "text": "Pair language editions\nIn both decks, give corresponding slides the same unique id. Declare a same-site alternate for the other language in each deck. This keeps the current slide, palette, and appearance when switching languages. A matching slide also shares one presenter memo between the two editions.\nFor Quarto, add the alternate link under askr-revealjs. For example, the English deck in en/ can point to the Traditional Chinese deck in the neighboring zh-TW/ folder.\nformat:\n  askr-revealjs:\n    include-in-header:\n      - text: |\n          &lt;link rel=\"alternate\" hreflang=\"zh-TW\" href=\"../zh-TW/slides.html\"&gt;\nIn the Traditional Chinese deck, set hreflang=\"en\" and point back to the English slides.html. In a direct HTML deck, put the same kind of link in each document’s &lt;head&gt; and use the actual HTML filename, such as index.html.",
+    "crumbs": [
+      "Slides",
+      "Tutorial",
+      "Advanced integrations"
+    ]
+  },
+  {
+    "objectID": "slides/authoring-advanced.html#plotly-integration",
+    "href": "slides/authoring-advanced.html#plotly-integration",
+    "title": "Advanced integration",
+    "section": "Integrate Plotly with the palette and presenter",
+    "text": "Integrate Plotly with the palette and presenter\nRead data-askr-theme on the document root and listen for askr:theme-change when redrawing a custom chart. Use Askr’s chart tokens for the chart background, text, and axes. Askr chart color tokens.\nTo mirror a Plotly hover label from the current-slide preview, put a stable id and data-askr-presenter-hover on the element passed to Plotly.newPlot. Keep the trace and point order the same between the two language editions. Hover mirroring supports Cartesian bar and scatter charts with closest hover mode.",
+    "crumbs": [
+      "Slides",
+      "Tutorial",
+      "Advanced integrations"
+    ]
+  },
+  {
+    "objectID": "slides/authoring-advanced.html#quarto-portable",
+    "href": "slides/authoring-advanced.html#quarto-portable",
+    "title": "Advanced integration",
+    "section": "Package a custom Quarto deck for offline playback",
+    "text": "Package a custom Quarto deck for offline playback\nTo build the Gallery’s portable 2Q1C example, render the site with quarto render and run python3 _scripts/build_2q1c_portable.py. This adds a download to each language version of the example.\nThis maintainer workflow embeds resources and MathJax in both language decks, prepares pinned assets, and packages them with the local Speaker View shell and Askr wrapper. Run the Python scripts from an Askr source checkout with a normally rendered _site; replace each &lt;...&gt; placeholder with paths for your project. Asset preparation and packaging currently require Quarto 1.11.9 on the build machine.\nquarto render &lt;english-source.qmd&gt; --to askr-revealjs -M embed-resources:true -M self-contained-math:true\nquarto render &lt;traditional-chinese-source.qmd&gt; --to askr-revealjs -M embed-resources:true -M self-contained-math:true\npython3 _scripts/prepare_slides_assets.py --quarto-site _site --out &lt;new-assets-dir&gt;\npython3 _scripts/package_slides.py \\\n  --en-html &lt;embedded-english-slides.html&gt; \\\n  --zh-tw-html &lt;embedded-traditional-chinese-slides.html&gt; \\\n  --speaker-shell _site/site_libs/revealjs/plugin/notes/speaker-view.html \\\n  --wrapper-js _extensions/askr/slides-portable.js \\\n  --assets-dir &lt;new-assets-dir&gt;/assets \\\n  --licenses-dir &lt;new-assets-dir&gt;/licenses \\\n  --deck-id &lt;stable-deck-id&gt; \\\n  --starting-locale en \\\n  --output &lt;portable-deck.html&gt;\nPlace the output in the published site, then add a relative link to it under askr-revealjs in each source’s include-in-header. Provide one same-site .html link to the deployed package so Presenter files can offer Export HTML.\nformat:\n  askr-revealjs:\n    include-in-header:\n      - text: |\n          &lt;link rel=\"askr-portable-html\" href=\"../assets/portable-deck.html\"&gt;\nUse the path from each rendered deck to the same published package; the English and Traditional Chinese deck folders may need different relative paths. Open each language’s deck in Presenter View and confirm the export downloads and opens before sharing it.",
+    "crumbs": [
+      "Slides",
+      "Tutorial",
+      "Advanced integrations"
+    ]
+  },
+  {
+    "objectID": "slides/authoring-advanced.html#rebuild-html-starter",
+    "href": "slides/authoring-advanced.html#rebuild-html-starter",
+    "title": "Advanced integration",
+    "section": "Rebuild the editable HTML starter",
+    "text": "Rebuild the editable HTML starter\nAfter rendering the Gallery, run the following commands from the Askr checkout. Choose fresh output directories. The resulting HTML project can be edited with a text editor and previewed over local HTTP.\npython3 _scripts/prepare_html_starter.py --quarto-site _site --out /tmp/askr-starter-assets\npython3 _scripts/build_html_starter.py --deps /tmp/askr-starter-assets --out /tmp/askr-standalone-html-minimal",
+    "crumbs": [
+      "Slides",
+      "Tutorial",
+      "Advanced integrations"
+    ]
+  },
+  {
+    "objectID": "slides/authoring-advanced.html#check-print-output",
+    "href": "slides/authoring-advanced.html#check-print-output",
+    "title": "Advanced integration",
+    "section": "Check print output",
+    "text": "Check print output\nWait for equations and images to load, then check the PDF for clipped content. If a live chart is still missing in print, provide a static print figure. Reveal PDF export.",
+    "crumbs": [
+      "Slides",
+      "Tutorial",
+      "Advanced integrations"
+    ]
+  },
+  {
+    "objectID": "slides/authoring-quarto.html",
+    "href": "slides/authoring-quarto.html",
+    "title": "Quarto project",
     "section": "",
-    "text": "Install Askr v0.17.0 or later to use askr-revealjs. Create lesson/index.qmd and declare both formats in its front matter. askr-revealjs includes the slide layouts, the appearance controls, and the build-time MathJax 4 filter. Set the article to the same MathJax 4 version when it shares equations with the deck.\n---\ntitle: \"Floating 2Q1C\"\nformat:\n  askr-html:\n    format-links: false\n    html-math-method:\n      method: mathjax\n      url: https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js\n  askr-revealjs:\n    output-file: slides.html\n    footer: \"Floating 2Q1C · Sources and speaker notes\"\n    slide-number: c\n---\nRun quarto render lesson/index.qmd --to all. Quarto creates the article at lesson/index.html and the presentation at lesson/slides.html. The toolbar’s return link always points to index.html in the same directory as the presentation. Publish both files together with their resource directories to use that link.\nAdd a play link to the article using Quarto’s conditional content.\n::: {.content-hidden when-format=\"revealjs\"}\n[Open the slides](slides.html){.btn .btn-outline-secondary}\n:::",
+    "text": "Create one lesson in .qmd and render it as both an article and a presentation. This route keeps equations, figures, and speaker notes in the same editable source.",
     "crumbs": [
       "Slides",
-      "Author articles and slides"
+      "Tutorial",
+      "Quarto"
     ]
   },
   {
-    "objectID": "slides/authoring.html#choose-a-layout",
-    "href": "slides/authoring.html#choose-a-layout",
-    "title": "Author articles and slides",
-    "section": "Choose a layout",
-    "text": "Choose a layout\n\n\n\n\n\n\n\nContent\nAuthoring pattern\n\n\n\n\nCover\nSet title, subtitle, author, and date in YAML. Keep author and date brief so they fit in the lower-right corner.\n\n\nSection break\nAdd .askr-section to a second-level heading.\n\n\nFigure and explanation\nUse Quarto’s .columns and .column with explicit widths. Keep the caption with its figure.\n\n\nComparison table\nWrap a Markdown table in .askr-row-guides for thin row lines, or .askr-soft-bands for alternating fills.\n\n\nDerivation\nUse .askr-derivation to group the equations and the assumptions that justify each step.\n\n\n\nAskr uses the section divider’s title for the chapter label on its content slides. Set Reveal’s footer and slide-number in the format options to show a footer and sequential page number within the slide. The cover and section dividers keep their own layout.\nThe deck uses a 16:9 canvas. On phones, landscape playback gives the slide more room. In the article, readers can use the normal page layout at their preferred width. See the floating 2Q1C example for circuit figures, a worked derivation, and an interactive Plotly chart.\n\nSet the density for each output\nUse .content-hidden with when-format=\"revealjs\" for extended explanations in the article. Use .content-visible with the same condition for a sentence or graphic intended for playback. Put cues, discussion prompts, and details for the presenter inside ::: {.notes}. Quarto conditional content · Speaker notes\nKeep equations that are referenced from both outputs in the shared content and in the same order. An equation numbered only in the article shifts the numbers of later equations in that output. Test equation links in the generated deck after moving a derivation to a different slide. Quarto equation references",
+    "objectID": "slides/authoring-quarto.html#install-askr-and-prepare-the-lesson-folder",
+    "href": "slides/authoring-quarto.html#install-askr-and-prepare-the-lesson-folder",
+    "title": "Quarto project",
+    "section": "1. Install Askr and prepare the lesson folder",
+    "text": "1. Install Askr and prepare the lesson folder\nFrom your Quarto project directory, install the released extension and create a folder for the lesson and its local figure.\nquarto add arfiligol/askr@v0.18.0 --no-prompt\nmkdir -p lesson/assets\nDownload the floating-circuit SVG into lesson/assets/ and name it circuit.svg. Keeping the figure beside the lesson makes the rendered article and deck portable with their resource folders.",
     "crumbs": [
       "Slides",
-      "Author articles and slides"
+      "Tutorial",
+      "Quarto"
     ]
   },
   {
-    "objectID": "slides/authoring.html#present-with-two-displays",
-    "href": "slides/authoring.html#present-with-two-displays",
-    "title": "Author articles and slides",
-    "section": "Present with two displays",
-    "text": "Present with two displays\nWrite the notes in ::: {.notes} and test a two-display run with the presentation controls. Use the ? button during playback to bring up the keyboard shortcuts. Quarto Speaker View\nTo mirror Plotly hover labels from the current-slide preview, add data-askr-presenter-hover and a stable id to the element passed to Plotly.newPlot. Use the same trace and point order in both windows. This works with Cartesian bar and scatter charts in closest hover mode.",
+    "objectID": "slides/authoring-quarto.html#create-lessonindex.qmd",
+    "href": "slides/authoring-quarto.html#create-lessonindex.qmd",
+    "title": "Quarto project",
+    "section": "2. Create lesson/index.qmd",
+    "text": "2. Create lesson/index.qmd\nCopy this example into that file. The YAML declares two output formats; the body uses section headings, a two-column figure and table, a short derivation, speaker notes, and a table layout.\n---\ntitle: \"A floating circuit has normal modes\"\nsubtitle: \"A small-signal model of two qubits and one coupler\"\nauthor: \"Your name\"\ndate: \"2026-12-08\"\nlang: en\nformat:\n  askr-html:\n    format-links: false\n    html-math-method:\n      method: mathjax\n      url: https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js\n  askr-revealjs:\n    output-file: slides.html\n    slide-level: 3\n    footer: \"Circuit notes · Sources and speaker notes\"\n    slide-number: c\n---\n\n::: {.content-hidden when-format=\"revealjs\"}\n[Open the slides](slides.html){.btn .btn-outline-secondary}\n:::\n\n## Circuit model {.askr-section}\n\n### Treat each island as a node\n\n:::: {.columns}\n\n::: {.column width=\"56%\"}\n![Conceptual topology of the floating circuit.](assets/circuit.svg){fig-alt=\"Two qubit islands connected through a coupler, with capacitive links to pads and the reference environment.\"}\n:::\n\n::: {.column width=\"42%\"}\nBefore reducing the circuit, retain every floating island and its capacitance to the reference. The reduced coordinates must follow from the full network and its charge constraints.\n\n::: {.askr-row-guides}\n\n| Model part | Role |\n|:--|:--|\n| Qubit branches | Supply nonlinear inductance and shunt capacitance |\n| Coupler pads | Couple the qubits capacitively |\n| Reference | Closes the capacitance model |\n\n:::\n:::\n\n::::\n\n### Linearize around a stable operating point\n\nFor small flux deviations $\\boldsymbol\\Phi$, the lossless linearized circuit obeys\n\n::: {.askr-derivation}\n\n$$\n\\mathbf C\\ddot{\\boldsymbol\\Phi}+\\mathbf K\\boldsymbol\\Phi=0.\n$$ {#eq-circuit-motion}\n\nHere $\\mathbf C$ is the capacitance matrix and $\\mathbf K$ is the potential-energy Hessian with respect to flux. A harmonic mode $\\boldsymbol\\Phi(t)=\\mathbf v_m e^{i\\omega_m t}$ gives\n\n$$\n\\mathbf K\\mathbf v_m=\\omega_m^2\\mathbf C\\mathbf v_m.\n$$ {#eq-normal-mode}\n\nSubstituting the harmonic form into @eq-circuit-motion gives the generalized eigenproblem @eq-normal-mode. Its eigenvalues give candidate angular frequencies and relative island patterns; frequency alone does not determine the local electric field.\n\n:::\n\n::: {.notes}\nState the operating point and coordinate convention before interpreting a mode. The model here is lossless and small-signal; it does not predict a device lifetime.\n:::\n\n## Read the mode with the right model {#field-and-energy .askr-section}\n\n### Keep frequency and local field distinct\n\n| Stage | Result | Still needed |\n|:--|:--|:--|\n| Circuit model | Candidate frequency and mode shape | Electrostatic field solution |\n| Field reconstruction | Spatial field from terminal responses | Declared material regions |\n| Regional energy | Participation in a chosen region | Loss parameters for a lifetime estimate |\nUse .columns when a figure and its explanation belong together, .askr-row-guides for a compact comparison, and .askr-derivation when equations need a tighter grouped presentation. Keep each slide focused on one step of the argument.",
     "crumbs": [
       "Slides",
-      "Author articles and slides"
+      "Tutorial",
+      "Quarto"
     ]
   },
   {
-    "objectID": "slides/authoring.html#pair-english-and-traditional-chinese-decks",
-    "href": "slides/authoring.html#pair-english-and-traditional-chinese-decks",
-    "title": "Author articles and slides",
-    "section": "Pair English and Traditional Chinese decks",
-    "text": "Pair English and Traditional Chinese decks\nTo add a language switch, include a same-site HTML alternate link under askr-revealjs. Point each deck at the other language. Use the same explicit slide IDs in both files so the link can open the corresponding slide with the current palette and appearance.\nformat:\n  askr-revealjs:\n    include-in-header:\n      - text: |\n          &lt;link rel=\"alternate\" hreflang=\"zh-TW\" href=\"../zh-TW/slides.html\"&gt;",
+    "objectID": "slides/authoring-quarto.html#render-both-formats-from-the-same-source",
+    "href": "slides/authoring-quarto.html#render-both-formats-from-the-same-source",
+    "title": "Quarto project",
+    "section": "3. Render both formats from the same source",
+    "text": "3. Render both formats from the same source\nquarto render lesson/index.qmd --to all\nQuarto writes the two HTML files beside each other under the project’s configured output directory. In a typical website project with output-dir: _site, they are _site/lesson/index.html and _site/lesson/slides.html. The presentation toolbar’s Return to article action opens the neighboring index.html. Deploy the entire output directory (often _site/), not just lesson/: generated lesson assets and shared libraries such as site_libs/ may be stored in different parts of the site.",
     "crumbs": [
       "Slides",
-      "Author articles and slides"
+      "Tutorial",
+      "Quarto"
     ]
   },
   {
-    "objectID": "slides/authoring.html#check-appearance-and-print",
-    "href": "slides/authoring.html#check-appearance-and-print",
-    "title": "Author articles and slides",
-    "section": "Check appearance and print",
-    "text": "Check appearance and print\nChoose the palette and light or dark mode with the presentation controls. To share the current view, copy the URL after switching. For example, slides.html?theme=spring-glass&mode=dark opens Spring Glass in dark mode.\nLive charts can use the Askr chart palette in both outputs. Read data-askr-theme on the document root and listen for askr:theme-change to redraw when the appearance changes. Verify the chart’s own background, text, and interaction at presentation size.\nUse Reveal’s Print to PDF command, then wait for the formulas and images to finish loading before printing. Check the printed pages for clipped text and chart labels. A live chart may need a separate print graphic when its output is not ready at print time. Reveal PDF export",
+    "objectID": "slides/authoring-quarto.html#preview-and-check-the-result",
+    "href": "slides/authoring-quarto.html#preview-and-check-the-result",
+    "title": "Quarto project",
+    "section": "4. Preview and check the result",
+    "text": "4. Preview and check the result\nRun quarto preview . from the project directory and open the lesson’s article and slides. Check the deck at presentation size. In the presentation toolbar, try all four palettes—Spring Glass, Tech Slate, Nordic Calm, and Coffee Terminal—in both light and dark mode. Check the cover, section dividers, figure and table alignment, both equation numbers and links, the notes in Speaker View, the return-to-article action, and the deck on a narrow screen. Make edits in index.qmd, render again, and repeat the checks.",
     "crumbs": [
       "Slides",
-      "Author articles and slides"
+      "Tutorial",
+      "Quarto"
+    ]
+  },
+  {
+    "objectID": "slides/authoring-quarto.html#choose-and-adapt-a-layout",
+    "href": "slides/authoring-quarto.html#choose-and-adapt-a-layout",
+    "title": "Quarto project",
+    "section": "5. Choose and adapt a layout",
+    "text": "5. Choose and adapt a layout\n\n\n\n\n\n\n\nSlide content\nAskr pattern\n\n\n\n\nCover\nSet title, subtitle, author, and date in YAML. Keep author and date concise.\n\n\nSection divider\nAdd .askr-section to a level-two heading (##).\n\n\nFigure with explanation\nPut .columns around .column blocks; set explicit widths and keep the caption with the figure.\n\n\nComparison\nWrap a Markdown table in .askr-row-guides or .askr-soft-bands.\n\n\nEquation derivation\nWrap related equations and assumptions in .askr-derivation; give numbered equations stable IDs.\n\n\nSpeaker prompts\nPut private-to-the-audience cues and prompts in ::: {.notes}.\n\n\n\nThe section divider title becomes the chapter label on following slides. footer and slide-number are Reveal options under askr-revealjs. Choose a palette and appearance with the toolbar; the selected theme is shareable in the URL, for example slides.html?theme=spring-glass&mode=dark.",
+    "crumbs": [
+      "Slides",
+      "Tutorial",
+      "Quarto"
+    ]
+  },
+  {
+    "objectID": "slides/authoring-quarto.html#try-the-offline-2q1c-example",
+    "href": "slides/authoring-quarto.html#try-the-offline-2q1c-example",
+    "title": "Quarto project",
+    "section": "Try the offline 2Q1C example",
+    "text": "Try the offline 2Q1C example\nOpen either language of the 2Q1C slide example, press S for Presenter View, then choose Presenter files → Export HTML. Save the .html file and open it directly in a browser. Playback needs no Quarto installation or web server. Slides and their packaged assets work offline. Links to external references need an internet connection. Keep editing the .qmd source and export Presenter memos separately as JSON.\nPackage your own Quarto deck for offline playback.",
+    "crumbs": [
+      "Slides",
+      "Tutorial",
+      "Quarto"
+    ]
+  },
+  {
+    "objectID": "slides/authoring-quarto.html#agent-assisted-authoring",
+    "href": "slides/authoring-quarto.html#agent-assisted-authoring",
+    "title": "Quarto project",
+    "section": "Agent-assisted authoring",
+    "text": "Agent-assisted authoring\nWhen an agent edits a Quarto lesson, ask it to follow the repository’s AGENTS.md and use this short handoff:\n\nCheck the project’s Quarto and Askr versions, source .qmd, and local assets. Keep edits in the shared source; preserve slide/equation IDs, notes, and links.\nRender both formats with quarto render lesson/index.qmd --to all. Do not patch generated HTML or resource files.\nInspect the article and deck in light and dark mode, including formulas, figure sizing, footer clearance, Speaker View notes, and the return link. Report the source changes, render command, checks, and any issue needing human review.\n\n\n\n\n\n\n\nNoteRelated authoring references\n\n\n\n\n\n\nComplete floating 2Q1C lesson develops the model further with Plotly, field reconstruction, participation ratios, and sources.\nTwo-display controls and keyboard shortcuts covers the audience and presenter windows.\nQuarto conditional content, Reveal speaker notes, and Quarto equation references cover the syntax used in this lesson. Keep shared equation order consistent across outputs and recheck links after moving equations.",
+    "crumbs": [
+      "Slides",
+      "Tutorial",
+      "Quarto"
+    ]
+  },
+  {
+    "objectID": "slides/controls.html",
+    "href": "slides/controls.html",
+    "title": "Presentation controls",
+    "section": "",
+    "text": "Open the floating 2Q1C deck to try the controls. The ? button opens this deck’s shortcut reference without leaving the current slide. On a narrow window, the toolbar uses icons so the slide controls stay within reach.",
+    "crumbs": [
+      "Slides",
+      "Presentation controls"
+    ]
+  },
+  {
+    "objectID": "slides/controls.html#portable-html",
+    "href": "slides/controls.html#portable-html",
+    "title": "Presentation controls",
+    "section": "Export one HTML file",
+    "text": "Export one HTML file\nWhen a deck provides a portable file, open Presenter View with S, then choose Presenter files → Export HTML in the presenter toolbar. The action appears only when the deck author has linked a packaged file. Save the .html file and open it directly in a browser; playback needs neither Quarto nor a web server. The package contains the slide runtime and its required assets, so it works offline. Links from the slides to external websites still need an internet connection.\nThe exported deck is a snapshot of the rendered source. Source-authored speaker notes remain read-only. Editable Presenter memos are separate drafts: use Presenter files → Export JSON to keep them, then Import JSON to continue editing them in Presenter View.",
+    "crumbs": [
+      "Slides",
+      "Presentation controls"
+    ]
+  },
+  {
+    "objectID": "slides/controls.html#single-window",
+    "href": "slides/controls.html#single-window",
+    "title": "Presentation controls",
+    "section": "Single-window presentation",
+    "text": "Single-window presentation\nUse the toolbar and shortcuts in the main presentation.\n\n\n\n\n\n\n\nKey\nAction\n\n\n\n\nF / Esc\nEnter or exit fullscreen. Esc also closes the open panel.\n\n\n← / →, Space\nMove through the deck in reading order. Space advances one slide.\n\n\nHome / End\nFirst or last slide.\n\n\nM\nOpen or close the table of contents.\n\n\nO\nToggle the thumbnail overview. You can also open it from Contents.\n\n\nT\nSwitch between light and dark for the current palette.\n\n\nL\nToggle the laser pointer.\n\n\nS\nOpen Presenter view.\n\n\n?\nOpen the shortcut reference.\n\n\n\nThe palette selector changes the deck’s color family. If the author linked a translation, the language selector opens the matching slide with your selected palette and appearance.",
+    "crumbs": [
+      "Slides",
+      "Presentation controls"
+    ]
+  },
+  {
+    "objectID": "slides/controls.html#presenter-view",
+    "href": "slides/controls.html#presenter-view",
+    "title": "Presentation controls",
+    "section": "Presentation with Presenter View",
+    "text": "Presentation with Presenter View\nFor two displays, extend the desktop and open Presenter View. Keep the presenter window on your display and move the main presentation to the audience display. If the presenter window fails to open, allow pop-ups for the site and try again. Once it connects, the toolbar moves to the presenter window.\n\nMain presentation (audience display)\n\nTo enter fullscreen, click a blank area on the main slide, then press F. Press Esc in the same window to exit.\nThe left and right arrow keys change the slide in both windows.\nPlotly dragging and zooming apply in the window where you use them. To show these interactions to the audience, use the chart controls in the main presentation.\n\n\n\nPresenter window\n\nChange slides with the toolbar or arrow keys. Use M for Contents, O for the thumbnail overview, T for light or dark mode, and ? for the shortcut reference.\nIn the floating 2Q1C deck, adjust the mixing angle slider in either the main presentation or the current-slide preview. The chart updates in both windows.\nHover over a bar in the floating 2Q1C deck’s current-slide preview to show its tooltip on the main presentation. The tooltip follows the same bar even if the two charts are different sizes. Move off the bar to clear it.\nTo use the laser pointer, press L and move the pointer over the current slide preview. Both windows show the fading trail.\nThe presenter window shows the current and upcoming slides, the timer, and the author’s read-only speaker notes from the source .qmd. If the deck has a translation, switch languages in the toolbar to load the matching slides and notes and keep the timer running.\nUse Presenter memo to type plain text for the current slide. Matching slides in the two languages share the same memo. You can edit it from either version. Before closing the presenter window, open Presenter files in the toolbar and choose Export JSON. The file includes all nonempty memos for the slides in the current deck. To continue editing, open the same deck in the language you exported from and choose Presenter files → Import JSON. The imported memos are also available on matching slides in the other language. While the session has memos, supported browsers can ask before closing or reloading either window. Export again after editing and confirm the JSON has finished downloading before leaving, since closing the presenter window clears the drafts.\nIf this browser has older memos for this deck and language, choose Presenter files → Recover previous memos, then export them to keep a copy. Import and recovery add memos to slides without one. If there is a conflict, the current draft stays in place.\nPresenter files → Print / Save as PDF opens the complete deck in the current language in a new print-view tab. In the browser’s Print dialog, choose Save as PDF. The PDF contains only the slides. The 2Q1C chart uses its initial slider value in this view.\n\nClosing the presenter window returns the toolbar to the main presentation. Open Presenter View from the presentation to pair the two windows.",
+    "crumbs": [
+      "Slides",
+      "Presentation controls"
     ]
   },
   {
@@ -2367,62 +2649,42 @@
     "href": "slides/floating-2q1c/index.html",
     "title": "From a floating circuit to local surface participation",
     "section": "",
-    "text": "A floating two-qubit, one-coupler (2Q1C) circuit is a useful case study in why a normal-mode frequency is not a complete description of a device. The circuit gives candidate mode voltages; electrostatic terminal responses turn those voltages into spatial fields; only then can an interface-specific electric-energy fraction be evaluated. Each step has its own assumptions and checks.\nOpen the slide version",
-    "crumbs": [
-      "Slides",
-      "Floating 2Q1C"
-    ]
+    "text": "A floating two-qubit, one-coupler (2Q1C) circuit is a useful case study in why a normal-mode frequency is not a complete description of a device. The circuit gives candidate mode voltages; electrostatic terminal responses turn those voltages into spatial fields; only then can an interface-specific electric-energy fraction be evaluated. Each step has its own assumptions and checks.\nOpen the slide version"
   },
   {
     "objectID": "slides/floating-2q1c/index.html#from-topology",
     "href": "slides/floating-2q1c/index.html#from-topology",
     "title": "From a floating circuit to local surface participation",
     "section": "From topology to modes",
-    "text": "From topology to modes\n\nTreat every floating island as a node before reducing the circuit.\n\n\nEight islands, three floating subsystems\n\n\n\n\n\nConceptual topology of the eight islands.\n\n\n\n\n\n\n\n\n\n\n\nPart\nModel\n\n\n\n\n\\(Q_1\\), \\(C\\), \\(Q_2\\)\nThree junction branches and their shunt capacitance\n\n\n\\(P_1\\), \\(P_2\\)\nEach pad couples capacitively to its adjacent qubit and both coupler terminals\n\n\nEvery island\nCapacitance to reference \\(G\\)\n\n\n\n\nThe full capacitance matrix also includes the parasitic terms.\n\n\nFloating islands have no direct conducting path to the reference. Their coupling to it enters the capacitance matrix. Solve for each island’s voltage with the full network and its charge constraints before reducing to the three dynamical coordinates. The sketch adapts the conceptual floating-node topology discussed in the author’s Floating 2Q1C research talk; device geometry and material parameters belong to the model inputs.\n\n\nLinearization yields a generalized eigenproblem\n\nFor small flux deviations \\(\\boldsymbol\\Phi\\) about a stable operating point, the lossless linearized circuit obeys\n\n\\[\n\\mathbf C\\ddot{\\boldsymbol\\Phi}+\\mathbf K\\boldsymbol\\Phi=0.\n\\tag{1}\\]\n\nHere \\(\\mathbf C\\) is the capacitance matrix and \\(\\mathbf K\\) is the potential-energy Hessian with respect to flux. Substituting \\(\\boldsymbol\\Phi(t)=\\mathbf v_m e^{i\\omega_m t}\\) gives\n\n\\[\n\\mathbf K\\mathbf v_m=\\omega_m^2\\mathbf C\\mathbf v_m.\n\\tag{2}\\]\n\nThe generalized eigenproblem gives candidate angular frequencies \\(\\omega_m\\) and mode shapes \\(\\mathbf v_m\\). Node voltage is \\(\\dot{\\boldsymbol\\Phi}\\), so voltage and flux modes share the same relative island pattern.\nThe mode pattern drives the electrostatic field reconstruction. Normalization must be declared because it changes amplitudes, while a consistent participation ratio is invariant to an overall scale. The corresponding spatial reconstruction is described in Equation 3.\n\n\n\n\n\n\n\n\n\n\nStage\nWhat it supplies\nWhat it does not establish\n\n\n\n\nCircuit model\nCandidate frequencies and node-voltage patterns\nLocal interface fields\n\n\nElectrostatic basis\nSpatial response to declared terminal excitations\nThe mode by itself\n\n\nRegional energy\nFraction stored in a chosen material region\nA lifetime without loss parameters\n\n\n\n\n\nFor a conservative linear circuit, C is positive definite on the chosen independent coordinates and K is symmetric for reciprocal branches. This is a small-signal model; nonlinear junction dynamics and drive-dependent effects require additional analysis.",
-    "crumbs": [
-      "Slides",
-      "Floating 2Q1C"
-    ]
+    "text": "From topology to modes\n\nTreat every floating island as a node before reducing the circuit.\n\n\nEight islands, three floating subsystems\n\n\n\n\n\nConceptual topology of the eight islands.\n\n\n\n\n\n\n\n\n\n\n\nPart\nModel\n\n\n\n\n\\(Q_1\\), \\(C\\), \\(Q_2\\)\nThree junction branches and their shunt capacitance\n\n\n\\(P_1\\), \\(P_2\\)\nEach pad couples capacitively to its adjacent qubit and both coupler terminals\n\n\nEvery island\nCapacitance to reference \\(G\\)\n\n\n\n\nThe full capacitance matrix also includes the parasitic terms.\n\n\nFloating islands have no direct conducting path to the reference. Their coupling to it enters the capacitance matrix. Solve for each island’s voltage with the full network and its charge constraints before reducing to the three dynamical coordinates. The sketch adapts the conceptual floating-node topology discussed in the author’s Floating 2Q1C research talk; device geometry and material parameters belong to the model inputs.\n\n\nLinearization yields a generalized eigenproblem\n\nFor small flux deviations \\(\\boldsymbol\\Phi\\) about a stable operating point, the lossless linearized circuit obeys\n\n\\[\n\\mathbf C\\ddot{\\boldsymbol\\Phi}+\\mathbf K\\boldsymbol\\Phi=0.\n\\tag{1}\\]\n\nHere \\(\\mathbf C\\) is the capacitance matrix and \\(\\mathbf K\\) is the potential-energy Hessian with respect to flux. Substituting \\(\\boldsymbol\\Phi(t)=\\mathbf v_m e^{i\\omega_m t}\\) gives\n\n\\[\n\\mathbf K\\mathbf v_m=\\omega_m^2\\mathbf C\\mathbf v_m.\n\\tag{2}\\]\n\nThe generalized eigenproblem gives candidate angular frequencies \\(\\omega_m\\) and mode shapes \\(\\mathbf v_m\\). Node voltage is \\(\\dot{\\boldsymbol\\Phi}\\), so voltage and flux modes share the same relative island pattern.\nThe mode pattern drives the electrostatic field reconstruction. Normalization must be declared because it changes amplitudes, while a consistent participation ratio is invariant to an overall scale. The corresponding spatial reconstruction is described in Equation 3.\n\n\n\n\n\n\n\n\n\n\nStage\nWhat it supplies\nWhat it does not establish\n\n\n\n\nCircuit model\nCandidate frequencies and node-voltage patterns\nLocal interface fields\n\n\nElectrostatic basis\nSpatial response to declared terminal excitations\nThe mode by itself\n\n\nRegional energy\nFraction stored in a chosen material region\nA lifetime without loss parameters\n\n\n\n\n\nFor a conservative linear circuit, C is positive definite on the chosen independent coordinates and K is symmetric for reciprocal branches. This is a small-signal model; nonlinear junction dynamics and drive-dependent effects require additional analysis."
   },
   {
     "objectID": "slides/floating-2q1c/index.html#frequency-not-field-map",
     "href": "slides/floating-2q1c/index.html#frequency-not-field-map",
     "title": "From a floating circuit to local surface participation",
     "section": "Frequency is not a field map",
-    "text": "Frequency is not a field map\n\nAn eigenvalue does not uniquely specify how its eigenvector is distributed.\n\n\nRotate a two-coordinate basis while keeping the spectrum fixed\nRotate the eigenvectors while keeping \\(\\omega_1=1\\) and \\(\\omega_2=2\\) fixed.\nLet \\(\\mathbf C=\\mathbf I\\), \\(\\mathbf K_0=\\mathrm{diag}(1,4)\\), and \\(\\mathbf K(\\theta)=\\mathbf R(\\theta)\\mathbf K_0\\mathbf R(\\theta)^\\mathsf T\\). Rotation changes coordinate weights while the dimensionless angular eigenfrequencies \\(\\omega_1=1\\) and \\(\\omega_2=2\\) remain fixed. With projector \\(\\mathbf P_1=\\mathrm{diag}(1,0)\\) onto coordinate 1, \\(p_{1,1}=\\cos^2\\theta\\) and \\(p_{2,1}=\\sin^2\\theta\\). The source example uses this isospectral construction to show that mode frequency alone does not determine local distribution.\n\nEigenvector mixing angle θ:\n\n45°\n\n \n\n\n\n\n\nAdjust θ, hover for weights, or drag to zoom. Dimensionless example adapted from the author’s Floating 2Q1C research talk.\n\n\nAt theta = 0 degrees, each mode occupies one coordinate; at 45 degrees, each has equal squared coordinate amplitude on both; at 90 degrees, the coordinate weights exchange. This is an exactly isospectral family because K is orthogonally similar to the same diagonal matrix. It is a mathematical demonstration, not evidence about this device’s participation ratios. The source talk then applies this distinction to local surface participation; the lesson derives the field and energy steps separately below.",
-    "crumbs": [
-      "Slides",
-      "Floating 2Q1C"
-    ]
+    "text": "Frequency is not a field map\n\nAn eigenvalue does not uniquely specify how its eigenvector is distributed.\n\n\nRotate a two-coordinate basis while keeping the spectrum fixed\nRotate the eigenvectors while keeping \\(\\omega_1=1\\) and \\(\\omega_2=2\\) fixed.\nLet \\(\\mathbf C=\\mathbf I\\), \\(\\mathbf K_0=\\mathrm{diag}(1,4)\\), and \\(\\mathbf K(\\theta)=\\mathbf R(\\theta)\\mathbf K_0\\mathbf R(\\theta)^\\mathsf T\\). Rotation changes coordinate weights while the dimensionless angular eigenfrequencies \\(\\omega_1=1\\) and \\(\\omega_2=2\\) remain fixed. With projector \\(\\mathbf P_1=\\mathrm{diag}(1,0)\\) onto coordinate 1, \\(p_{1,1}=\\cos^2\\theta\\) and \\(p_{2,1}=\\sin^2\\theta\\). The source example uses this isospectral construction to show that mode frequency alone does not determine local distribution.\n\nEigenvector mixing angle θ:\n\n45°\n\n \n\n\n\n\n\nAdjust θ, hover for weights, or drag to zoom. Dimensionless example adapted from the author’s Floating 2Q1C research talk.\n\n\nAt theta = 0 degrees, each mode occupies one coordinate; at 45 degrees, each has equal squared coordinate amplitude on both; at 90 degrees, the coordinate weights exchange. This is an exactly isospectral family because K is orthogonally similar to the same diagonal matrix. It is a mathematical demonstration, not evidence about this device’s participation ratios. The source talk then applies this distinction to local surface participation; the lesson derives the field and energy steps separately below."
   },
   {
     "objectID": "slides/floating-2q1c/index.html#node-to-interface-energy",
     "href": "slides/floating-2q1c/index.html#node-to-interface-energy",
     "title": "From a floating circuit to local surface participation",
     "section": "From node voltages to interface energy",
-    "text": "From node voltages to interface energy\n\nSolve spatial basis fields once, then combine them with each mode vector.\n\n\nTerminal basis responses reconstruct the mode field\nFor each independent terminal or island excitation, solve an electrostatic basis field \\(\\mathbf b_i(\\mathbf r)\\) under a stated reference convention. For a linear electrostatic problem, the mode field follows by superposition:\n\n\\[\n\\mathbf E_m(\\mathbf r)=\\sum_i v_{m,i}\\,\\mathbf b_i(\\mathbf r).\n\\tag{3}\\]\n\nThe field in Equation 3 is linear in mode voltages. Its energy is quadratic, so relative signs and cross terms matter. A basis solution is not itself the device mode, and scalar participation values from separate basis runs cannot generally be added to obtain a modal result.\n\n\nA regional participation is an energy ratio\nFor a declared dielectric region \\(R\\) with real, linear, nondispersive permittivity \\(\\epsilon(\\mathbf r)\\), the electric energy fraction is\n\n\\[\np_{m,R}=\\frac{\\int_R \\epsilon(\\mathbf r)|\\mathbf E_m(\\mathbf r)|^2\\,\\mathrm dV}\n{\\int_{\\mathrm{device}} \\epsilon(\\mathbf r)|\\mathbf E_m(\\mathbf r)|^2\\,\\mathrm dV}.\n\\tag{4}\\]\n\nExpanding \\(|\\sum_i v_i\\mathbf b_i|^2\\) in Equation 3 produces products \\(v_i^*v_j\\,\\mathbf b_i^*\\!\\cdot\\mathbf b_j\\). These cross terms explain why the full modal field must be combined before regional energies are integrated. Different interface regions also need not exhaust the denominator in Equation 4 if the regions cover only selected materials.\n\n\n\\[\nU_R\\propto \\mathbf v_m^{\\dagger}\\mathbf C_R\\mathbf v_m,\n\\qquad \\mathbf C_R=\\left[\\int_R\\epsilon\\,\\mathbf b_i^*\\!\\cdot\\mathbf b_j\\,\\mathrm dV\\right]_{ij}.\n\\tag{5}\\]\n\n\n\nThis derivation assumes a linear electrostatic field problem and a consistent energy convention. For lossy dispersive materials, finite-thickness interface approximations, or superconducting kinetic inductance, the model must include the appropriate constitutive and energy terms. Do not quietly reinterpret this electrostatic ratio as a complete T1 prediction.",
-    "crumbs": [
-      "Slides",
-      "Floating 2Q1C"
-    ]
+    "text": "From node voltages to interface energy\n\nSolve spatial basis fields once, then combine them with each mode vector.\n\n\nTerminal basis responses reconstruct the mode field\nFor each independent terminal or island excitation, solve an electrostatic basis field \\(\\mathbf b_i(\\mathbf r)\\) under a stated reference convention. For a linear electrostatic problem, the mode field follows by superposition:\n\n\\[\n\\mathbf E_m(\\mathbf r)=\\sum_i v_{m,i}\\,\\mathbf b_i(\\mathbf r).\n\\tag{3}\\]\n\nThe field in Equation 3 is linear in mode voltages. Its energy is quadratic, so relative signs and cross terms matter. A basis solution is not itself the device mode, and scalar participation values from separate basis runs cannot generally be added to obtain a modal result.\n\n\nA regional participation is an energy ratio\nFor a declared dielectric region \\(R\\) with real, linear, nondispersive permittivity \\(\\epsilon(\\mathbf r)\\), the electric energy fraction is\n\n\\[\np_{m,R}=\\frac{\\int_R \\epsilon(\\mathbf r)|\\mathbf E_m(\\mathbf r)|^2\\,\\mathrm dV}\n{\\int_{\\mathrm{device}} \\epsilon(\\mathbf r)|\\mathbf E_m(\\mathbf r)|^2\\,\\mathrm dV}.\n\\tag{4}\\]\n\nExpanding \\(|\\sum_i v_i\\mathbf b_i|^2\\) in Equation 3 produces products \\(v_i^*v_j\\,\\mathbf b_i^*\\!\\cdot\\mathbf b_j\\). These cross terms explain why the full modal field must be combined before regional energies are integrated. Different interface regions also need not exhaust the denominator in Equation 4 if the regions cover only selected materials.\n\n\n\\[\nU_R\\propto \\mathbf v_m^{\\dagger}\\mathbf C_R\\mathbf v_m,\n\\qquad \\mathbf C_R=\\left[\\int_R\\epsilon\\,\\mathbf b_i^*\\!\\cdot\\mathbf b_j\\,\\mathrm dV\\right]_{ij}.\n\\tag{5}\\]\n\n\n\nThis derivation assumes a linear electrostatic field problem and a consistent energy convention. For lossy dispersive materials, finite-thickness interface approximations, or superconducting kinetic inductance, the model must include the appropriate constitutive and energy terms. Do not quietly reinterpret this electrostatic ratio as a complete T1 prediction."
   },
   {
     "objectID": "slides/floating-2q1c/index.html#validate-target-quantity",
     "href": "slides/floating-2q1c/index.html#validate-target-quantity",
     "title": "From a floating circuit to local surface participation",
     "section": "Validate the quantity you intend to use",
-    "text": "Validate the quantity you intend to use\n\nAgreement in frequency is necessary for some comparisons, but it is not validation of local energy.\n\n\nCompare the same mode, geometry, and region definition\n\n\n\n\n\n\n\n\nCheck\nCompare\nWhy\n\n\n\n\nModal identity\nAngular frequency and island-voltage pattern\nAvoid comparing different modes near a crossing\n\n\nSpatial solution\nTerminal basis fields and reconstructed fields\nLocal energy is sensitive to field concentration\n\n\nRegional quantity\nSame interface, thickness, permittivity, and denominator\nParticipation depends on the region definition\n\n\nNumerical stability\nMesh, edge treatment, and integration convergence\nSharp metal edges challenge local field estimates\n\n\n\nAt a fixed angular frequency, two models can still disagree in a small high-field region. Conversely, a regional participation does not predict \\(T_1\\) by itself: the material loss tangent, other loss channels, and the validity of the interface model also matter.\nFor a dielectric-loss estimate, a commonly used weak-loss relation is \\(Q^{-1}\\approx\\sum_R p_R\\tan\\delta_R\\), with additional channels added consistently. Turning \\(Q\\) into \\(T_1\\) also requires the mode frequency and a defensible set of loss parameters. These quantities are not supplied by the toy chart.\n\n\nTest the prediction and diagnose the basis\n\n\n\n\n\n\n\n\n\nPath\nInputs\nOutput\n\n\n\n\nFull wave (FW)\nGeometry, materials, and junction inductances\nNumerical reference for frequency, field, and participation\n\n\nES-circuit\nElectrostatic basis and independent circuit modes\nPredicted field and participation for each mode\n\n\nES-fit\nFull-wave field and the electrostatic basis\nProjection residual showing how much of the field the basis can represent\n\n\n\n\nWith a small projection residual and a large prediction error, check the circuit weights, mode pairing, and voltage reconstruction, following the comparison workflow discussed in the author’s Floating 2Q1C research talk.\nCompare both methods on shared geometry, material regions, and energy normalization. Align the phase of each full-wave mode before comparing field residuals. A large residual calls for checking mesh and field transfer before judging the electrostatic basis. To evaluate reuse across an inductance sweep, compare the initial mesh and basis costs plus the per-point work for each method at comparable output accuracy.\n\n\nScope and evidence boundary\nThis lesson defines a reusable reasoning chain, not a result for a particular chip. No device-specific dimensions, simulated fields, measured frequencies, participation values, or coherence times are included. The toy Plotly chart is generated from its stated two-coordinate matrix model; the circuit drawing is conceptual. A research claim would need traceable geometry, solver settings, convergence evidence, material assumptions, and comparison data.\n\nThis separation is useful when designing a hybrid workflow: circuit analysis can select candidate modes and sweeps; electrostatics can estimate local electric-energy distribution; a full-wave solver or measurement may be needed to assess missing physics. No runtime or accuracy improvement is asserted here.\n\n\n\nReading trail\n\nAuthor’s Floating 2Q1C research talk. Conceptual source for the topology, two-mode isospectral coordinate-weight illustration and field-reconstruction discussion.\nZ. Wang et al., “SesQ: A Surface Electrostatic Simulator for Precise Energy Participation Ratio Simulation in Superconducting Qubits”, arXiv:2603.28524 (2026). A recent method paper on surface electrostatic field and energy-participation calculations.\nJ. M. Martinis, “Surface loss calculations and design of a superconducting transmon qubit with tapered wiring”, npj Quantum Information 8, 26 (2022). Background on participation-based surface-loss design.\nA. Blais et al., “Circuit quantum electrodynamics”, Reviews of Modern Physics 93, 025005 (2021). Review of circuit QED and mode-based circuit descriptions.",
-    "crumbs": [
-      "Slides",
-      "Floating 2Q1C"
-    ]
+    "text": "Validate the quantity you intend to use\n\nAgreement in frequency is necessary for some comparisons, but it is not validation of local energy.\n\n\nCompare the same mode, geometry, and region definition\n\n\n\n\n\n\n\n\nCheck\nCompare\nWhy\n\n\n\n\nModal identity\nAngular frequency and island-voltage pattern\nAvoid comparing different modes near a crossing\n\n\nSpatial solution\nTerminal basis fields and reconstructed fields\nLocal energy is sensitive to field concentration\n\n\nRegional quantity\nSame interface, thickness, permittivity, and denominator\nParticipation depends on the region definition\n\n\nNumerical stability\nMesh, edge treatment, and integration convergence\nSharp metal edges challenge local field estimates\n\n\n\nAt a fixed angular frequency, two models can still disagree in a small high-field region. Conversely, a regional participation does not predict \\(T_1\\) by itself: the material loss tangent, other loss channels, and the validity of the interface model also matter.\nFor a dielectric-loss estimate, a commonly used weak-loss relation is \\(Q^{-1}\\approx\\sum_R p_R\\tan\\delta_R\\), with additional channels added consistently. Turning \\(Q\\) into \\(T_1\\) also requires the mode frequency and a defensible set of loss parameters. These quantities are not supplied by the toy chart.\n\n\nTest the prediction and diagnose the basis\n\n\n\n\n\n\n\n\n\nPath\nInputs\nOutput\n\n\n\n\nFull wave (FW)\nGeometry, materials, and junction inductances\nNumerical reference for frequency, field, and participation\n\n\nES-circuit\nElectrostatic basis and independent circuit modes\nPredicted field and participation for each mode\n\n\nES-fit\nFull-wave field and the electrostatic basis\nProjection residual showing how much of the field the basis can represent\n\n\n\n\nWith a small projection residual and a large prediction error, check the circuit weights, mode pairing, and voltage reconstruction, following the comparison workflow discussed in the author’s Floating 2Q1C research talk.\nCompare both methods on shared geometry, material regions, and energy normalization. Align the phase of each full-wave mode before comparing field residuals. A large residual calls for checking mesh and field transfer before judging the electrostatic basis. To evaluate reuse across an inductance sweep, compare the initial mesh and basis costs plus the per-point work for each method at comparable output accuracy.\n\n\nScope and evidence boundary\nThis lesson defines a reusable reasoning chain, not a result for a particular chip. No device-specific dimensions, simulated fields, measured frequencies, participation values, or coherence times are included. The toy Plotly chart is generated from its stated two-coordinate matrix model; the circuit drawing is conceptual. A research claim would need traceable geometry, solver settings, convergence evidence, material assumptions, and comparison data.\n\nThis separation is useful when designing a hybrid workflow: circuit analysis can select candidate modes and sweeps; electrostatics can estimate local electric-energy distribution; a full-wave solver or measurement may be needed to assess missing physics. No runtime or accuracy improvement is asserted here.\n\n\n\nReading trail\n\nAuthor’s Floating 2Q1C research talk. Conceptual source for the topology, two-mode isospectral coordinate-weight illustration and field-reconstruction discussion.\nZ. Wang et al., “SesQ: A Surface Electrostatic Simulator for Precise Energy Participation Ratio Simulation in Superconducting Qubits”, arXiv:2603.28524 (2026). A recent method paper on surface electrostatic field and energy-participation calculations.\nJ. M. Martinis, “Surface loss calculations and design of a superconducting transmon qubit with tapered wiring”, npj Quantum Information 8, 26 (2022). Background on participation-based surface-loss design.\nA. Blais et al., “Circuit quantum electrodynamics”, Reviews of Modern Physics 93, 025005 (2021). Review of circuit QED and mode-based circuit descriptions."
   },
   {
     "objectID": "usage/add-askr.html",
     "href": "usage/add-askr.html",
     "title": "Add Askr",
     "section": "",
-    "text": "0.17.1 is the current release. Use askr-html for documents and askr-revealjs for presentations.\nThe installed copy lives at _extensions/arfiligol/askr. Askr does not fetch fonts, icons, or styles from a CDN.\nTo move to a newer tag, install that tag and render the project again. Commit the updated _extensions copy. Reinstall a reviewed tag instead of editing files inside _extensions/arfiligol/askr.",
+    "text": "0.18.0 is the current release. Use askr-html for documents and askr-revealjs for presentations.\nThe installed copy lives at _extensions/arfiligol/askr. Askr does not fetch fonts, icons, or styles from a CDN.\nTo move to a newer tag, install that tag and render the project again. Commit the updated _extensions copy. Reinstall a reviewed tag instead of editing files inside _extensions/arfiligol/askr.",
     "crumbs": [
       "Usage",
       "Add Askr"
@@ -2433,7 +2695,7 @@
     "href": "usage/add-askr.html#quarto-compatibility",
     "title": "Add Askr",
     "section": "Quarto compatibility",
-    "text": "Quarto compatibility\nAskr 0.17.1 supports stable Quarto releases in &gt;=1.9.38 &lt;1.12. The Gallery and its publishing workflow use Quarto 1.11.9.\nTo upgrade an existing project, install Quarto 1.11.9 and check it with quarto --version. Quarto 1.11 requires macOS 12 or later on Mac. Run the Askr install command above and use quarto preview to check your site. You can also upgrade Askr with the supported Quarto version you already use.\nSet respect-user-color-scheme: true to follow the reader’s system preference. Set smooth-scroll: false for consumers using the RequireJS compatibility setup. These remain consumer-selected options; Askr’s format defaults are unchanged.\nThe optional Logout and image viewer retain their existing configuration. See Protected docs and logout and Image viewer for configuration and ownership boundaries.",
+    "text": "Quarto compatibility\nAskr 0.18.0 supports stable Quarto releases in &gt;=1.9.38 &lt;1.12. The Gallery and its publishing workflow use Quarto 1.11.9.\nTo upgrade an existing project, install Quarto 1.11.9 and check it with quarto --version. Quarto 1.11 requires macOS 12 or later on Mac. Run the Askr install command above and use quarto preview to check your site. You can also upgrade Askr with the supported Quarto version you already use.\nSet respect-user-color-scheme: true to follow the reader’s system preference. Set smooth-scroll: false for consumers using the RequireJS compatibility setup. These remain consumer-selected options; Askr’s format defaults are unchanged.\nThe optional Logout and image viewer retain their existing configuration. See Protected docs and logout and Image viewer for configuration and ownership boundaries.",
     "crumbs": [
       "Usage",
       "Add Askr"

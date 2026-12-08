@@ -49,9 +49,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-235be74f11d152e066c30ad4f5d8a79b.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-e5eb17b59edff9ed1a9b50df1bbaab3c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-47b78a29ad073a164d722a2fe02b5b76.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-e5eb17b59edff9ed1a9b50df1bbaab3c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-c208b5305fa1cea6cb88c92a60b9f486.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-9c644ffbc686882bc1ace0486fa016fb.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-c208b5305fa1cea6cb88c92a60b9f486.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script src="../site_libs/quarto-contrib/askr-image-viewer-1/image-viewer.js"></script>
 <link href="../site_libs/quarto-contrib/askr-image-viewer-1/image-viewer.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/askr-reading-0.9.0/reading.js"></script>
@@ -1654,25 +1654,48 @@ ul.task-list li input[type="checkbox"] {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../slides/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">範本</span></a>
+ <span class="menu-text">總覽</span></a>
   </div>
 </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../slides/authoring.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">教學</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true" aria-label="切換區段: 教學">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../slides/authoring-quarto.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Quarto</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../slides/authoring-html.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">獨立 HTML 與 Reveal.js</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../slides/authoring-advanced.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">進階整合</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../slides/floating-2q1c/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">浮動式 2Q1C</span></a>
+  <a href="../slides/examples.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">範例</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../slides/controls.html" class="sidebar-item-text sidebar-link active">
  <span class="menu-text">操作說明</span></a>
-  </div>
-</li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../slides/authoring.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">編寫文章與簡報</span></a>
   </div>
 </li>
     </ul>
@@ -1685,7 +1708,8 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">當頁章節</h2>
    
   <ul>
-  <li><a href="#single-window" id="toc-single-window" class="nav-link active" data-scroll-target="#single-window">單視窗放映</a></li>
+  <li><a href="#portable-html" id="toc-portable-html" class="nav-link active" data-scroll-target="#portable-html">匯出單一 HTML 檔案</a></li>
+  <li><a href="#single-window" id="toc-single-window" class="nav-link" data-scroll-target="#single-window">單視窗放映</a></li>
   <li><a href="#presenter-view" id="toc-presenter-view" class="nav-link" data-scroll-target="#presenter-view">雙視窗放映（使用講者檢視）</a>
   <ul class="collapse">
   <li><a href="#主簡報觀眾畫面" id="toc-主簡報觀眾畫面" class="nav-link" data-scroll-target="#主簡報觀眾畫面">主簡報（觀眾畫面）</a></li>
@@ -1723,6 +1747,11 @@ ul.task-list li input[type="checkbox"] {
 
 
 <p>開啟<a href="floating-2q1c/slides.html">浮動式 2Q1C 簡報</a>即可試用。按工具列上的 <strong>?</strong>，會在目前投影片上開啟快捷鍵說明。當視窗較窄時，工具列會縮成圖示，保留操作空間。</p>
+<section id="portable-html" class="level2">
+<h2 class="anchored" data-anchor-id="portable-html">匯出單一 HTML 檔案</h2>
+<p>若簡報提供可攜式檔案，請按 <kbd>S</kbd> 開啟講者檢視，再從講者工具列選擇<strong>講者檔案</strong> → <strong>匯出 HTML</strong>。只有作者已連結打包檔案時，才會出現這個選項。將 <code>.html</code> 檔存下後可直接用瀏覽器開啟；播放時不需要 Quarto 或網站伺服器。簡報所需的播放程式與資源都包在檔案內，因此可離線播放。投影片連往外部網站的連結仍需網路。</p>
+<p>匯出的簡報是來源檔建置後的靜態版本。來源中撰寫的講者備註仍是唯讀；可編輯的講者備忘錄是另一份草稿，請用<strong>講者檔案</strong> → <strong>匯出 JSON</strong>保存，再於講者檢視中用<strong>匯入 JSON</strong>繼續編輯。</p>
+</section>
 <section id="single-window" class="level2">
 <h2 class="anchored" data-anchor-id="single-window">單視窗放映</h2>
 <p>工具列與快捷鍵都在主簡報操作。</p>
@@ -1797,7 +1826,7 @@ ul.task-list li input[type="checkbox"] {
 <li>將游標停在浮動式 2Q1C 簡報<strong>目前投影片預覽</strong>中的長條上，主簡報也會顯示該長條的提示。即使兩邊圖表的尺寸不同，提示仍會對應同一根長條。移開游標即可清除提示。</li>
 <li>按 <kbd>L</kbd> 開啟<strong>雷射筆</strong>，再在<strong>目前這張投影片</strong>的預覽上移動游標。兩個視窗都會顯示逐漸消失的軌跡。</li>
 <li>講者視窗會顯示<strong>目前與下一張投影片</strong>、計時，以及來源 <code>.qmd</code> 中作者撰寫的唯讀<a href="../slides/authoring.html">講者備註</a>。若有對應譯本，可在工具列切換語言，兩個視窗會載入對應投影片，備註會隨之切換，計時則會繼續。</li>
-<li>在<strong>講者備忘錄</strong>輸入目前這張投影片的純文字備忘。關閉講者視窗前，請從工具列開啟<strong>講者檔案</strong>，再選擇<strong>匯出 JSON</strong>。檔案包含目前簡報與語言版本中所有有內容的備忘錄，可存放在任意資料夾。要繼續編輯時，請開啟同一份簡報的同一語言版本，再選擇<strong>講者檔案</strong> → <strong>匯入 JSON</strong>。草稿會在講者視窗關閉時清除。每次修改後請重新匯出 JSON。</li>
+<li>在<strong>講者備忘錄</strong>輸入目前這張投影片的純文字備忘。中英文的對應投影片共用同一則備忘，切換後可以接著編輯。關閉講者視窗前，請從工具列開啟<strong>講者檔案</strong>，再選擇<strong>匯出 JSON</strong>。檔案包含目前簡報中所有有內容的投影片備忘錄。要繼續編輯時，請用匯出時的語言開啟同一份簡報，再選擇<strong>講者檔案</strong> → <strong>匯入 JSON</strong>。匯入後，另一個語言的對應投影片也會顯示這些備忘錄。只要當次講者檢視仍有備忘錄，支援的瀏覽器可在關閉或重新整理任一視窗時顯示離開確認。講者視窗關閉後會清除草稿，每次修改後請重新匯出，離開前確認 JSON 已下載完成。</li>
 <li>如果這個瀏覽器曾存下這份簡報同語言版本的備忘錄，可選擇<strong>講者檔案</strong> → <strong>取回舊版備忘錄</strong>，再匯出留存。匯入和取回都只會把備忘錄填入沒有備忘錄的投影片，若有衝突會保留目前的草稿。</li>
 <li>選擇<strong>講者檔案</strong> → <strong>列印／另存 PDF</strong>，會在新分頁開啟目前語言版本的整份簡報列印畫面。從瀏覽器的<strong>列印</strong>對話框選擇<strong>另存為 PDF</strong>。PDF 只包含投影片，2Q1C 圖表在列印畫面會使用滑桿的初始值。</li>
 </ul>
@@ -2738,7 +2767,7 @@ document.addEventListener('DOMContentLoaded', function () {
     </div>
   </div>
 </footer>
-<template id="askr-footer-credit"><span class="askr-footer-credit">Powered by <a href="https://arfiligol.github.io/askr/">Askr</a><span aria-hidden="true">·</span><a href="https://github.com/arfiligol/askr/releases/tag/v0.17.1" aria-label="Askr version 0.17.1">0.17.1</a></span></template>
+<template id="askr-footer-credit"><span class="askr-footer-credit">Powered by <a href="https://arfiligol.github.io/askr/">Askr</a><span aria-hidden="true">·</span><a href="https://github.com/arfiligol/askr/releases/tag/v0.18.0" aria-label="Askr version 0.18.0">0.18.0</a></span></template>
 <template id="askr-viewer-config" data-loop="true"></template>
 <template id="askr-language-config"><div class="askr-language-selector dropdown"><button class="askr-language-toggle dropdown-toggle" type="button" id="askr-language-toggle" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Language: 繁體中文" title="Language: 繁體中文"><svg aria-hidden="true" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg></button><ul class="dropdown-menu dropdown-menu-end askr-language-menu" aria-labelledby="askr-language-toggle" aria-label="Available languages"><li><a class="dropdown-item" data-askr-language-pair="same-path" href="/askr/" lang="en" hreflang="en"><span class="askr-language-label">English</span><span class="askr-language-marker"></span></a></li><li><a class="dropdown-item active" aria-current="true" data-askr-language-pair="same-path" href="/askr/zh-TW/" lang="zh-TW" hreflang="zh-TW"><span class="askr-language-label">繁體中文</span><span class="askr-language-marker"><span class="askr-language-check" aria-hidden="true">✓</span><span class="visually-hidden">Current</span></span></a></li></ul></div></template>
 <template id="askr-version-config" data-up="0"></template>
@@ -2747,9 +2776,13 @@ document.addEventListener('DOMContentLoaded', function () {
   "longTitle": "Interferometric Purcell Filter",
   "versions": [
     {
-      "label": "0.17.1",
+      "label": "0.18.0",
       "root": "./",
       "latest": true
+    },
+    {
+      "label": "0.17.1",
+      "root": "../v0.17.1/zh-TW/"
     },
     {
       "label": "0.17.0",

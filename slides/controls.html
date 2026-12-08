@@ -49,9 +49,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-235be74f11d152e066c30ad4f5d8a79b.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-e5eb17b59edff9ed1a9b50df1bbaab3c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-47b78a29ad073a164d722a2fe02b5b76.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-e5eb17b59edff9ed1a9b50df1bbaab3c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-c208b5305fa1cea6cb88c92a60b9f486.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-9c644ffbc686882bc1ace0486fa016fb.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-c208b5305fa1cea6cb88c92a60b9f486.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script src="../site_libs/quarto-contrib/askr-image-viewer-1/image-viewer.js"></script>
 <link href="../site_libs/quarto-contrib/askr-image-viewer-1/image-viewer.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/askr-reading-0.9.0/reading.js"></script>
@@ -1659,25 +1659,48 @@ ul.task-list li input[type="checkbox"] {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../slides/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Templates</span></a>
+ <span class="menu-text">Overview</span></a>
   </div>
 </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../slides/authoring.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Tutorial</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true" aria-label="Toggle section: Tutorial">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../slides/authoring-quarto.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Quarto</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../slides/authoring-html.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Standalone HTML + Reveal.js</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../slides/authoring-advanced.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Advanced integrations</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../slides/floating-2q1c/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Floating 2Q1C</span></a>
+  <a href="../slides/examples.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Examples</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../slides/controls.html" class="sidebar-item-text sidebar-link active">
  <span class="menu-text">Presentation controls</span></a>
-  </div>
-</li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../slides/authoring.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Author articles and slides</span></a>
   </div>
 </li>
     </ul>
@@ -1690,7 +1713,8 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">Sections</h2>
    
   <ul>
-  <li><a href="#single-window" id="toc-single-window" class="nav-link active" data-scroll-target="#single-window">Single-window presentation</a></li>
+  <li><a href="#portable-html" id="toc-portable-html" class="nav-link active" data-scroll-target="#portable-html">Export one HTML file</a></li>
+  <li><a href="#single-window" id="toc-single-window" class="nav-link" data-scroll-target="#single-window">Single-window presentation</a></li>
   <li><a href="#presenter-view" id="toc-presenter-view" class="nav-link" data-scroll-target="#presenter-view">Presentation with Presenter View</a>
   <ul class="collapse">
   <li><a href="#main-presentation-audience-display" id="toc-main-presentation-audience-display" class="nav-link" data-scroll-target="#main-presentation-audience-display">Main presentation (audience display)</a></li>
@@ -1728,6 +1752,11 @@ ul.task-list li input[type="checkbox"] {
 
 
 <p>Open the <a href="floating-2q1c/slides.html">floating 2Q1C deck</a> to try the controls. The <strong>?</strong> button opens this deck’s shortcut reference without leaving the current slide. On a narrow window, the toolbar uses icons so the slide controls stay within reach.</p>
+<section id="portable-html" class="level2">
+<h2 class="anchored" data-anchor-id="portable-html">Export one HTML file</h2>
+<p>When a deck provides a portable file, open <strong>Presenter View</strong> with <kbd>S</kbd>, then choose <strong>Presenter files</strong> → <strong>Export HTML</strong> in the presenter toolbar. The action appears only when the deck author has linked a packaged file. Save the <code>.html</code> file and open it directly in a browser; playback needs neither Quarto nor a web server. The package contains the slide runtime and its required assets, so it works offline. Links from the slides to external websites still need an internet connection.</p>
+<p>The exported deck is a snapshot of the rendered source. Source-authored speaker notes remain read-only. Editable Presenter memos are separate drafts: use <strong>Presenter files</strong> → <strong>Export JSON</strong> to keep them, then <strong>Import JSON</strong> to continue editing them in Presenter View.</p>
+</section>
 <section id="single-window" class="level2">
 <h2 class="anchored" data-anchor-id="single-window">Single-window presentation</h2>
 <p>Use the toolbar and shortcuts in the main presentation.</p>
@@ -1802,7 +1831,7 @@ ul.task-list li input[type="checkbox"] {
 <li>Hover over a bar in the floating 2Q1C deck’s <strong>current-slide preview</strong> to show its tooltip on the main presentation. The tooltip follows the same bar even if the two charts are different sizes. Move off the bar to clear it.</li>
 <li>To use the <strong>laser pointer</strong>, press <kbd>L</kbd> and move the pointer over the <strong>current</strong> slide preview. Both windows show the fading trail.</li>
 <li>The presenter window shows the <strong>current and upcoming slides</strong>, the timer, and the author’s read-only <a href="../slides/authoring.html">speaker notes</a> from the source <code>.qmd</code>. If the deck has a translation, switch languages in the toolbar to load the matching slides and notes and keep the timer running.</li>
-<li>Use <strong>Presenter memo</strong> to type plain text for the current slide. Before closing the presenter window, open <strong>Presenter files</strong> in the toolbar and choose <strong>Export JSON</strong>. The file includes all nonempty memos for the current deck and language. You can keep it in any folder. To continue editing, open the same deck and language and choose <strong>Presenter files</strong> → <strong>Import JSON</strong>. Closing the presenter window clears the draft. Export JSON again after each change.</li>
+<li>Use <strong>Presenter memo</strong> to type plain text for the current slide. Matching slides in the two languages share the same memo. You can edit it from either version. Before closing the presenter window, open <strong>Presenter files</strong> in the toolbar and choose <strong>Export JSON</strong>. The file includes all nonempty memos for the slides in the current deck. To continue editing, open the same deck in the language you exported from and choose <strong>Presenter files</strong> → <strong>Import JSON</strong>. The imported memos are also available on matching slides in the other language. While the session has memos, supported browsers can ask before closing or reloading either window. Export again after editing and confirm the JSON has finished downloading before leaving, since closing the presenter window clears the drafts.</li>
 <li>If this browser has older memos for this deck and language, choose <strong>Presenter files</strong> → <strong>Recover previous memos</strong>, then export them to keep a copy. Import and recovery add memos to slides without one. If there is a conflict, the current draft stays in place.</li>
 <li><strong>Presenter files</strong> → <strong>Print / Save as PDF</strong> opens the complete deck in the current language in a new print-view tab. In the browser’s <strong>Print</strong> dialog, choose <strong>Save as PDF</strong>. The PDF contains only the slides. The 2Q1C chart uses its initial slider value in this view.</li>
 </ul>
@@ -2748,7 +2777,7 @@ document.addEventListener('DOMContentLoaded', function () {
     </div>
   </div>
 </footer>
-<template id="askr-footer-credit"><span class="askr-footer-credit">Powered by <a href="https://arfiligol.github.io/askr/">Askr</a><span aria-hidden="true">·</span><a href="https://github.com/arfiligol/askr/releases/tag/v0.17.1" aria-label="Askr version 0.17.1">0.17.1</a></span></template>
+<template id="askr-footer-credit"><span class="askr-footer-credit">Powered by <a href="https://arfiligol.github.io/askr/">Askr</a><span aria-hidden="true">·</span><a href="https://github.com/arfiligol/askr/releases/tag/v0.18.0" aria-label="Askr version 0.18.0">0.18.0</a></span></template>
 <template id="askr-viewer-config" data-loop="true"></template>
 <template id="askr-language-config"><div class="askr-language-selector dropdown"><button class="askr-language-toggle dropdown-toggle" type="button" id="askr-language-toggle" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Language: English" title="Language: English"><svg aria-hidden="true" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg></button><ul class="dropdown-menu dropdown-menu-end askr-language-menu" aria-labelledby="askr-language-toggle" aria-label="Available languages"><li><a class="dropdown-item active" aria-current="true" data-askr-language-pair="same-path" href="/askr/" lang="en" hreflang="en"><span class="askr-language-label">English</span><span class="askr-language-marker"><span class="askr-language-check" aria-hidden="true">✓</span><span class="visually-hidden">Current</span></span></a></li><li><a class="dropdown-item" data-askr-language-pair="same-path" href="/askr/zh-TW/" lang="zh-TW" hreflang="zh-TW"><span class="askr-language-label">繁體中文</span><span class="askr-language-marker"></span></a></li></ul></div></template>
 <template id="askr-version-config" data-up="0"></template>
@@ -2757,9 +2786,13 @@ document.addEventListener('DOMContentLoaded', function () {
   "longTitle": "Interferometric Purcell Filter",
   "versions": [
     {
-      "label": "0.17.1",
+      "label": "0.18.0",
       "root": "/",
       "latest": true
+    },
+    {
+      "label": "0.17.1",
+      "root": "/v0.17.1/"
     },
     {
       "label": "0.17.0",

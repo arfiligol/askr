@@ -6,9 +6,9 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="description" content="Build two views of one lesson and choose a layout for each slide.">
+<meta name="description" content="Choose a source format for Askr slides and share the finished presentation.">
 
-<title>Author articles and slides – Askr</title>
+<title>Tutorial – Askr</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -26,41 +26,6 @@ ul.task-list li input[type="checkbox"] {
   width: 0.8em;
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
-}
-/* CSS for syntax highlighting */
-html { -webkit-text-size-adjust: 100%; }
-pre > code.sourceCode { white-space: pre; position: relative; }
-pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
-pre > code.sourceCode > span:empty { height: 1.2em; }
-.sourceCode { overflow: visible; }
-code.sourceCode > span { color: inherit; text-decoration: inherit; }
-div.sourceCode { margin: 1em 0; }
-pre.sourceCode { margin: 0; }
-@media screen {
-div.sourceCode { overflow: auto; }
-}
-@media print {
-pre > code.sourceCode { white-space: pre-wrap; }
-pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
-}
-pre.numberSource code
-  { counter-reset: source-line 0; }
-pre.numberSource code > span
-  { position: relative; left: -4em; counter-increment: source-line; }
-pre.numberSource code > span > a:first-child::before
-  { content: counter(source-line);
-    position: relative; left: -1em; text-align: right; vertical-align: baseline;
-    border: none; display: inline-block;
-    -webkit-touch-callout: none; -webkit-user-select: none;
-    -khtml-user-select: none; -moz-user-select: none;
-    -ms-user-select: none; user-select: none;
-    padding: 0 4px; width: 4em;
-  }
-pre.numberSource { margin-left: 3em;  padding-left: 4px; }
-div.sourceCode
-  {   }
-@media screen {
-pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
 </style>
 
@@ -84,9 +49,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-235be74f11d152e066c30ad4f5d8a79b.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-e5eb17b59edff9ed1a9b50df1bbaab3c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-47b78a29ad073a164d722a2fe02b5b76.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-e5eb17b59edff9ed1a9b50df1bbaab3c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-c208b5305fa1cea6cb88c92a60b9f486.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-9c644ffbc686882bc1ace0486fa016fb.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-c208b5305fa1cea6cb88c92a60b9f486.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script src="../site_libs/quarto-contrib/askr-image-viewer-1/image-viewer.js"></script>
 <link href="../site_libs/quarto-contrib/askr-image-viewer-1/image-viewer.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/askr-reading-0.9.0/reading.js"></script>
@@ -1679,7 +1644,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../slides/authoring.html">Author articles and slides</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../slides/authoring.html">Tutorial</a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
@@ -1694,25 +1659,48 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../slides/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Templates</span></a>
+ <span class="menu-text">Overview</span></a>
   </div>
 </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../slides/authoring.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Tutorial</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true" aria-label="Toggle section: Tutorial">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../slides/authoring-quarto.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Quarto</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../slides/authoring-html.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Standalone HTML + Reveal.js</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../slides/authoring-advanced.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Advanced integrations</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../slides/floating-2q1c/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Floating 2Q1C</span></a>
+  <a href="../slides/examples.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Examples</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../slides/controls.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Presentation controls</span></a>
-  </div>
-</li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../slides/authoring.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">Author articles and slides</span></a>
   </div>
 </li>
     </ul>
@@ -1725,14 +1713,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">Sections</h2>
    
   <ul>
-  <li><a href="#build-both-outputs" id="toc-build-both-outputs" class="nav-link active" data-scroll-target="#build-both-outputs">Build both outputs</a></li>
-  <li><a href="#choose-a-layout" id="toc-choose-a-layout" class="nav-link" data-scroll-target="#choose-a-layout">Choose a layout</a>
-  <ul class="collapse">
-  <li><a href="#set-the-density-for-each-output" id="toc-set-the-density-for-each-output" class="nav-link" data-scroll-target="#set-the-density-for-each-output">Set the density for each output</a></li>
-  </ul></li>
-  <li><a href="#present-with-two-displays" id="toc-present-with-two-displays" class="nav-link" data-scroll-target="#present-with-two-displays">Present with two displays</a></li>
-  <li><a href="#pair-english-and-traditional-chinese-decks" id="toc-pair-english-and-traditional-chinese-decks" class="nav-link" data-scroll-target="#pair-english-and-traditional-chinese-decks">Pair English and Traditional Chinese decks</a></li>
-  <li><a href="#check-appearance-and-print" id="toc-check-appearance-and-print" class="nav-link" data-scroll-target="#check-appearance-and-print">Check appearance and print</a></li>
+  <li><a href="#quarto-workflow" id="toc-quarto-workflow" class="nav-link active" data-scroll-target="#quarto-workflow">Quarto project</a></li>
+  <li><a href="#html-workflow" id="toc-html-workflow" class="nav-link" data-scroll-target="#html-workflow">Standalone HTML</a></li>
+  <li><a href="#advanced-integration" id="toc-advanced-integration" class="nav-link" data-scroll-target="#advanced-integration">Advanced integration</a></li>
   </ul>
 </nav>
     </div>
@@ -1742,12 +1725,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Author articles and slides</h1>
+<h1 class="title">Tutorial</h1>
 </div>
 
 <div>
   <div class="description">
-    Build two views of one lesson and choose a layout for each slide.
+    Choose a source format for Askr slides and share the finished presentation.
   </div>
 </div>
 
@@ -1764,91 +1747,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<section id="build-both-outputs" class="level2">
-<h2 class="anchored" data-anchor-id="build-both-outputs">Build both outputs</h2>
-<p>Install Askr v0.17.0 or later to use <code>askr-revealjs</code>. Create <code>lesson/index.qmd</code> and declare both formats in its front matter. <code>askr-revealjs</code> includes the slide layouts, the appearance controls, and the build-time MathJax 4 filter. Set the article to the same MathJax 4 version when it shares equations with the deck.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">title</span><span class="kw">:</span><span class="at"> </span><span class="st">"Floating 2Q1C"</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">format</span><span class="kw">:</span></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">askr-html</span><span class="kw">:</span></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">format-links</span><span class="kw">:</span><span class="at"> </span><span class="ch">false</span></span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">html-math-method</span><span class="kw">:</span></span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">method</span><span class="kw">:</span><span class="at"> mathjax</span></span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">url</span><span class="kw">:</span><span class="at"> https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js</span></span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">askr-revealjs</span><span class="kw">:</span></span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">output-file</span><span class="kw">:</span><span class="at"> slides.html</span></span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">footer</span><span class="kw">:</span><span class="at"> </span><span class="st">"Floating 2Q1C · Sources and speaker notes"</span></span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">slide-number</span><span class="kw">:</span><span class="at"> c</span></span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Run <code>quarto render lesson/index.qmd --to all</code>. Quarto creates the article at <code>lesson/index.html</code> and the presentation at <code>lesson/slides.html</code>. The toolbar’s return link always points to <code>index.html</code> in the same directory as the presentation. Publish both files together with their resource directories to use that link.</p>
-<p>Add a play link to the article using Quarto’s conditional content.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>::: {.content-hidden when-format="revealjs"}</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">Open the slides</span><span class="co">](slides.html)</span>{.btn .btn-outline-secondary}</span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Choose how you want to edit your slides. Both routes can produce a single HTML file that your audience can open offline in a browser.</p>
+<section id="quarto-workflow" class="level2">
+<h2 class="anchored" data-anchor-id="quarto-workflow">Quarto project</h2>
+<p>Use Quarto when you want one <code>.qmd</code> file to produce an article and a slide deck. The tutorial starts with a complete lesson and builds both formats together. <a href="../slides/authoring-quarto.html">Follow the Quarto tutorial</a>.</p>
 </section>
-<section id="choose-a-layout" class="level2">
-<h2 class="anchored" data-anchor-id="choose-a-layout">Choose a layout</h2>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Content</th>
-<th>Authoring pattern</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Cover</td>
-<td>Set <code>title</code>, <code>subtitle</code>, <code>author</code>, and <code>date</code> in YAML. Keep author and date brief so they fit in the lower-right corner.</td>
-</tr>
-<tr class="even">
-<td>Section break</td>
-<td>Add <code>.askr-section</code> to a second-level heading.</td>
-</tr>
-<tr class="odd">
-<td>Figure and explanation</td>
-<td>Use Quarto’s <code>.columns</code> and <code>.column</code> with explicit widths. Keep the caption with its figure.</td>
-</tr>
-<tr class="even">
-<td>Comparison table</td>
-<td>Wrap a Markdown table in <code>.askr-row-guides</code> for thin row lines, or <code>.askr-soft-bands</code> for alternating fills.</td>
-</tr>
-<tr class="odd">
-<td>Derivation</td>
-<td>Use <code>.askr-derivation</code> to group the equations and the assumptions that justify each step.</td>
-</tr>
-</tbody>
-</table>
-<p>Askr uses the section divider’s title for the chapter label on its content slides. Set Reveal’s <code>footer</code> and <code>slide-number</code> in the format options to show a footer and sequential page number within the slide. The cover and section dividers keep their own layout.</p>
-<p>The deck uses a 16:9 canvas. On phones, landscape playback gives the slide more room. In the article, readers can use the normal page layout at their preferred width. See the <a href="../slides/floating-2q1c/index.html">floating 2Q1C example</a> for circuit figures, a worked derivation, and an interactive Plotly chart.</p>
-<section id="set-the-density-for-each-output" class="level3">
-<h3 class="anchored" data-anchor-id="set-the-density-for-each-output">Set the density for each output</h3>
-<p>Use <code>.content-hidden</code> with <code>when-format="revealjs"</code> for extended explanations in the article. Use <code>.content-visible</code> with the same condition for a sentence or graphic intended for playback. Put cues, discussion prompts, and details for the presenter inside <code>::: {.notes}</code>. <a href="https://quarto.org/docs/authoring/conditional.html">Quarto conditional content</a> · <a href="https://quarto.org/docs/presentations/revealjs/#speaker-notes">Speaker notes</a></p>
-<p>Keep equations that are referenced from both outputs in the shared content and in the same order. An equation numbered only in the article shifts the numbers of later equations in that output. Test equation links in the generated deck after moving a derivation to a different slide. <a href="https://quarto.org/docs/authoring/cross-references.html#equations">Quarto equation references</a></p>
+<section id="html-workflow" class="level2">
+<h2 class="anchored" data-anchor-id="html-workflow">Standalone HTML</h2>
+<p>Use the HTML starter when you want to edit Reveal.js slides directly. Preview the editable files over local HTTP, then package a single playback file when you are ready to share. <a href="../slides/authoring-html.html">Follow the standalone HTML tutorial</a>.</p>
 </section>
-</section>
-<section id="present-with-two-displays" class="level2">
-<h2 class="anchored" data-anchor-id="present-with-two-displays">Present with two displays</h2>
-<p>Write the notes in <code>::: {.notes}</code> and test a two-display run with the <a href="../slides/controls.html">presentation controls</a>. Use the <strong>?</strong> button during playback to bring up the keyboard shortcuts. <a href="https://quarto.org/docs/presentations/revealjs/presenting.html#speaker-view">Quarto Speaker View</a></p>
-<p>To mirror Plotly hover labels from the current-slide preview, add <code>data-askr-presenter-hover</code> and a stable <code>id</code> to the element passed to <code>Plotly.newPlot</code>. Use the same trace and point order in both windows. This works with Cartesian bar and scatter charts in <code>closest</code> hover mode.</p>
-</section>
-<section id="pair-english-and-traditional-chinese-decks" class="level2">
-<h2 class="anchored" data-anchor-id="pair-english-and-traditional-chinese-decks">Pair English and Traditional Chinese decks</h2>
-<p>To add a language switch, include a same-site HTML alternate link under <code>askr-revealjs</code>. Point each deck at the other language. Use the same explicit slide IDs in both files so the link can open the corresponding slide with the current palette and appearance.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">format</span><span class="kw">:</span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">askr-revealjs</span><span class="kw">:</span></span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">include-in-header</span><span class="kw">:</span></span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="kw">      - </span><span class="fu">text</span><span class="kw">:</span><span class="at"> </span><span class="ch">|</span></span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>          &lt;link rel="alternate" hreflang="zh-TW" href="../zh-TW/slides.html"&gt;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</section>
-<section id="check-appearance-and-print" class="level2">
-<h2 class="anchored" data-anchor-id="check-appearance-and-print">Check appearance and print</h2>
-<p>Choose the palette and light or dark mode with the presentation controls. To share the current view, copy the URL after switching. For example, <code>slides.html?theme=spring-glass&amp;mode=dark</code> opens Spring Glass in dark mode.</p>
-<p>Live charts can use the <a href="../usage/tokens.html">Askr chart palette</a> in both outputs. Read <code>data-askr-theme</code> on the document root and listen for <code>askr:theme-change</code> to redraw when the appearance changes. Verify the chart’s own background, text, and interaction at presentation size.</p>
-<p>Use Reveal’s Print to PDF command, then wait for the formulas and images to finish loading before printing. Check the printed pages for clipped text and chart labels. A live chart may need a separate print graphic when its output is not ready at print time. <a href="https://quarto.org/docs/presentations/revealjs/presenting.html#print-to-pdf">Reveal PDF export</a></p>
+<section id="advanced-integration" class="level2">
+<h2 class="anchored" data-anchor-id="advanced-integration">Advanced integration</h2>
+<p>Pair language editions, synchronize charts, or enable offline HTML export for your own Quarto deck. <a href="../slides/authoring-advanced.html">See advanced integration</a>.</p>
 
 
 </section>
@@ -2789,7 +2699,7 @@ document.addEventListener('DOMContentLoaded', function () {
     </div>
   </div>
 </footer>
-<template id="askr-footer-credit"><span class="askr-footer-credit">Powered by <a href="https://arfiligol.github.io/askr/">Askr</a><span aria-hidden="true">·</span><a href="https://github.com/arfiligol/askr/releases/tag/v0.17.1" aria-label="Askr version 0.17.1">0.17.1</a></span></template>
+<template id="askr-footer-credit"><span class="askr-footer-credit">Powered by <a href="https://arfiligol.github.io/askr/">Askr</a><span aria-hidden="true">·</span><a href="https://github.com/arfiligol/askr/releases/tag/v0.18.0" aria-label="Askr version 0.18.0">0.18.0</a></span></template>
 <template id="askr-viewer-config" data-loop="true"></template>
 <template id="askr-language-config"><div class="askr-language-selector dropdown"><button class="askr-language-toggle dropdown-toggle" type="button" id="askr-language-toggle" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Language: English" title="Language: English"><svg aria-hidden="true" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg></button><ul class="dropdown-menu dropdown-menu-end askr-language-menu" aria-labelledby="askr-language-toggle" aria-label="Available languages"><li><a class="dropdown-item active" aria-current="true" data-askr-language-pair="same-path" href="/askr/" lang="en" hreflang="en"><span class="askr-language-label">English</span><span class="askr-language-marker"><span class="askr-language-check" aria-hidden="true">✓</span><span class="visually-hidden">Current</span></span></a></li><li><a class="dropdown-item" data-askr-language-pair="same-path" href="/askr/zh-TW/" lang="zh-TW" hreflang="zh-TW"><span class="askr-language-label">繁體中文</span><span class="askr-language-marker"></span></a></li></ul></div></template>
 <template id="askr-version-config" data-up="0"></template>
@@ -2798,9 +2708,13 @@ document.addEventListener('DOMContentLoaded', function () {
   "longTitle": "Interferometric Purcell Filter",
   "versions": [
     {
-      "label": "0.17.1",
+      "label": "0.18.0",
       "root": "/",
       "latest": true
+    },
+    {
+      "label": "0.17.1",
+      "root": "/v0.17.1/"
     },
     {
       "label": "0.17.0",

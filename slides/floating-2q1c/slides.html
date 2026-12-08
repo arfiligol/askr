@@ -136,12 +136,20 @@
     const query = new URLSearchParams(window.location.search);
     const familyParam = query.get("theme");
     const modeParam = query.get("mode");
-    const family = families.has(familyParam) ? familyParam : "spring-glass";
-    const mode = modeParam === "dark" || modeParam === "light" ? modeParam : "light";
     const root = document.documentElement;
+    const portable = window.askrSlidesBootstrap?.kind === "standalone" ? window.askrSlidesBootstrap : null;
+    const family = portable && families.has(portable.palette)
+      ? portable.palette
+      : families.has(familyParam) ? familyParam : "spring-glass";
+    const mode = portable && ["dark", "light"].includes(portable.mode)
+      ? portable.mode
+      : modeParam === "dark" || modeParam === "light" ? modeParam : "light";
     root.dataset.askrPalette = family;
     root.dataset.askrTheme = mode;
-    if (query.has("receiver")) {
+    if (portable) {
+      if (["current", "upcoming"].includes(portable.role)) root.dataset.askrSlidesReceiver = "true";
+      else root.dataset.askrSlidesToolbar = "true";
+    } else if (query.has("receiver")) {
       root.dataset.askrSlidesReceiver = "true";
     } else {
       root.dataset.askrSlidesToolbar = "true";
@@ -151,6 +159,7 @@
   <script defer="" src="assets/plotly-basic-3.1.0.min.js"></script>
   <link rel="alternate" hreflang="zh-TW" href="../../zh-TW/slides/floating-2q1c/slides.html">
   <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js"></script>
+  <link rel="askr-portable-html" href="../assets/floating-2q1c-portable-preview.html">
 </head>
 <body class="quarto-light">
   <div class="reveal">
@@ -814,12 +823,35 @@ U_R\propto \mathbf v_m^{\dagger}\mathbf C_R\mathbf v_m,
 
       const currentLanguage = locale === "zh" ? "zh-TW" : "en";
       const alternateLanguage = locale === "zh" ? "en" : "zh-TW";
+      const bootstrap = window.askrSlidesBootstrap;
+      const portable = bootstrap?.kind === "standalone" ? bootstrap : null;
       const alternate = document.querySelector(`link[rel~="alternate"][hreflang="${alternateLanguage}" i][href]`);
       let alternateUrl;
       if (alternate) {
         try { alternateUrl = new URL(alternate.href); } catch { /* Ignore malformed alternate links. */ }
       }
-      if (alternateUrl?.origin === location.origin) {
+      const currentSlideHash = () => {
+        const reveal = window.Reveal;
+        const slide = reveal?.getCurrentSlide?.();
+        const stableId = slide?.id || slide?.getAttribute("data-id");
+        if (!stableId) return location.hash;
+
+        if (slide.id === stableId && typeof reveal?.getSlidePath === "function") {
+          const path = reveal.getSlidePath(slide);
+          if (typeof path === "string" && path.startsWith("/")) return `#${path}`;
+        }
+
+        const indices = reveal?.getIndices?.(slide);
+        const fragmentInURL = reveal?.getConfig?.()?.fragmentInURL;
+        const fragment = fragmentInURL && Number.isInteger(indices?.f) && indices.f >= 0
+          ? `/${indices.f}`
+          : "";
+        return `#/${encodeURIComponent(stableId)}${fragment}`;
+      };
+      const canSwitchLanguage = portable
+        ? portable.locales.includes(alternateLanguage)
+        : alternateUrl?.origin === location.origin;
+      if (canSwitchLanguage) {
         language.value = currentLanguage;
         language.title = labels.language;
         document.getElementById("askr-slides-language-label").textContent = labels.language;
@@ -828,7 +860,11 @@ U_R\propto \mathbf v_m^{\dagger}\mathbf C_R\mathbf v_m,
         language.addEventListener("change", () => {
           if (language.value !== alternateLanguage) return;
           language.value = currentLanguage;
-          alternateUrl.hash = location.hash;
+          if (portable) {
+            portable.switchLocale(alternateLanguage);
+            return;
+          }
+          alternateUrl.hash = currentSlideHash();
           alternateUrl.searchParams.set("theme", root.dataset.askrPalette);
           alternateUrl.searchParams.set("mode", root.dataset.askrTheme);
           document.dispatchEvent(new CustomEvent("askr:presenter-language-change", { detail: alternateUrl.href }));
@@ -848,7 +884,7 @@ U_R\propto \mathbf v_m^{\dagger}\mathbf C_R\mathbf v_m,
         modeButton.title = modeAction;
         modeButton.setAttribute("aria-pressed", String(mode === "dark"));
 
-        if (updateUrl) {
+        if (updateUrl && !portable) {
           const url = new URL(window.location.href);
           url.searchParams.set("theme", family);
           url.searchParams.set("mode", mode);
@@ -883,7 +919,7 @@ U_R\propto \mathbf v_m^{\dagger}\mathbf C_R\mathbf v_m,
         if (!reveal) return;
         const initializeRevealControls = () => {
           const notesPlugin = reveal.getPlugin("notes");
-          if (!notesPlugin || typeof notesPlugin.open !== "function") speakerButton.hidden = true;
+          if (!portable && typeof notesPlugin?.open !== "function") speakerButton.hidden = true;
           fullscreenButton.hidden = !document.fullscreenEnabled || typeof document.documentElement.requestFullscreen !== "function";
           updateSlideInfo();
           setFullscreenState();
@@ -916,9 +952,23 @@ U_R\propto \mathbf v_m^{\dagger}\mathbf C_R\mathbf v_m,
       previousButton.addEventListener("click", () => window.Reveal && window.Reveal.prev());
       nextButton.addEventListener("click", () => window.Reveal && window.Reveal.next());
       speakerButton.addEventListener("click", () => {
+        if (portable) {
+          portable.requestPresenter();
+          return;
+        }
         const notes = window.Reveal && window.Reveal.getPlugin("notes");
         if (notes && typeof notes.open === "function") notes.open();
       });
+      if (portable) {
+        // Reveal's Notes shortcut otherwise opens URL-based receiver frames.
+        document.addEventListener("keydown", (event) => {
+          if (event.defaultPrevented || event.repeat || event.ctrlKey || event.metaKey || event.altKey ||
+              event.key.toLowerCase() !== "s" || event.target?.closest?.("input, textarea, select, [contenteditable]")) return;
+          event.preventDefault();
+          event.stopImmediatePropagation();
+          portable.requestPresenter();
+        }, true);
+      }
       returnLink.addEventListener("click", (event) => {
         if (returnLink.ownerDocument === document || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
         event.preventDefault();
@@ -1851,7 +1901,8 @@ U_R\propto \mathbf v_m^{\dagger}\mathbf C_R\mathbf v_m,
         try { return JSON.parse(value); } catch { return null; }
       };
       const sourceStyleLinks = () => Array.from(document.querySelectorAll('link[rel~="stylesheet"][href]'))
-        .filter((link) => link.href.includes("/dist/theme/") || /\/assets\/slides\.css(?:[?#]|$)/i.test(link.href));
+        .filter((link) => link.href.includes("/dist/theme/") || /\/assets\/slides\.css(?:[?#]|$)/i.test(link.href) ||
+          (root.hasAttribute("data-askr-slides-standalone") && link.hasAttribute("data-askr-slides-theme")));
       const notesScript = Array.from(document.scripts).find((script) => /\/plugin\/notes\/notes(?:\.esm)?\.js(?:[?#]|$)/.test(script.src));
       const speakerPage = notesScript && new URL("speaker-view.html", notesScript.src);
       const isSpeakerPage = (popup) => popup.location.pathname.endsWith("/plugin/notes/speaker-view.html");
@@ -1865,6 +1916,65 @@ U_R\propto \mathbf v_m^{\dagger}\mathbf C_R\mathbf v_m,
       };
 
       const presenterMemoSessions = new WeakMap();
+      const memoSessionKey = (legacyDeckPath) => {
+        if (root.hasAttribute("data-askr-slides-standalone")) {
+          const deckId = root.dataset.askrSlidesDeckId;
+          return JSON.stringify(deckId ? ["portable", deckId] : ["portable-path", legacyDeckPath]);
+        }
+
+        const normalizePath = (path) => path.replace(/\/index\.html$/, "/");
+        const path = normalizePath(location.pathname);
+        const paths = [path];
+        const alternateLanguage = /^zh(?:-|$)/i.test(root.lang) ? "en" : "zh-TW";
+        const alternates = document.querySelectorAll(`link[rel~="alternate"][hreflang="${alternateLanguage}" i][href]`);
+        if (/^https?:$/.test(location.protocol) && alternates.length === 1) {
+          try {
+            const alternate = new URL(alternates[0].href);
+            const alternatePath = normalizePath(alternate.pathname);
+            if (alternate.origin === location.origin && alternatePath !== path) paths.push(alternatePath);
+          } catch { /* Without a valid alternate, keep drafts scoped to this deck. */ }
+        }
+        return JSON.stringify(["hosted", location.origin, ...paths.sort()]);
+      };
+
+      const guardPresenterMemos = (popup, sessionMemos) => {
+        const hasMemos = () => Array.from(sessionMemos.values()).some(notes => notes.size > 0);
+        const bootstrap = window.askrSlidesBootstrap;
+        if (bootstrap?.kind === "standalone") {
+          const update = () => bootstrap.setMemoWarning(popup, hasMemos());
+          update();
+          return update;
+        }
+        popup.askrPresenterMemoGuard?.dispose();
+
+        let armed = false;
+        const confirmLeave = (event) => {
+          event.preventDefault();
+          event.returnValue = true;
+        };
+        const confirmAudienceLeave = (event) => {
+          if (!carryingPresenter) confirmLeave(event);
+        };
+        const update = () => {
+          const needsWarning = hasMemos();
+          if (needsWarning === armed) return;
+          armed = needsWarning;
+          const method = armed ? "addEventListener" : "removeEventListener";
+          popup[method]("beforeunload", confirmLeave);
+          window[method]("beforeunload", confirmAudienceLeave);
+        };
+        const dispose = () => {
+          window.removeEventListener("beforeunload", confirmAudienceLeave);
+          popup.removeEventListener("beforeunload", confirmLeave);
+          popup.removeEventListener("pagehide", dispose);
+          if (popup.askrPresenterMemoGuard?.dispose === dispose) delete popup.askrPresenterMemoGuard;
+        };
+        popup.askrPresenterMemoGuard = { dispose };
+        popup.addEventListener("pagehide", dispose, { once: true });
+        update();
+        return update;
+      };
+
       const mountPresenterMemo = (popup, reveal) => {
         const doc = popup.document;
         const controls = doc.querySelector("#speaker-controls");
@@ -1918,24 +2028,33 @@ U_R\propto \mathbf v_m^{\dagger}\mathbf C_R\mathbf v_m,
         status.setAttribute("role", "status");
         panel.append(summary, input, fileInput, status);
         let statusFrame;
-        const showStatus = (message) => {
+        let statusDismissTimer;
+        const showStatus = (message, { dismissAfter } = {}) => {
           panel.open = true;
           if (statusFrame !== undefined) popup.cancelAnimationFrame(statusFrame);
+          popup.clearTimeout(statusDismissTimer);
           statusFrame = popup.requestAnimationFrame(() => {
             statusFrame = undefined;
             status.textContent = message;
             status.scrollIntoView({ block: "nearest", inline: "nearest" });
+            if (dismissAfter !== undefined) {
+              statusDismissTimer = popup.setTimeout(() => { status.textContent = ""; }, dismissAfter);
+            }
           });
         };
 
-        const deckPath = location.pathname;
+        const legacyDeckPath = root.hasAttribute("data-askr-slides-standalone")
+          ? `${root.dataset.askrSlidesDeckId || location.pathname}:${root.lang || ""}`
+          : location.pathname;
+        const sessionKey = memoSessionKey(legacyDeckPath);
         const deck = document.querySelector(".reveal #title-slide h1")?.textContent.trim() || document.title;
         const language = root.lang;
         // The popup survives deck language changes and the opener survives popup reloads.
         const sessionMemos = popup.askrPresenterMemoSession ??= presenterMemoSessions.get(popup) ?? new Map();
         presenterMemoSessions.set(popup, sessionMemos);
-        if (!sessionMemos.has(deckPath)) sessionMemos.set(deckPath, new Map());
-        const drafts = sessionMemos.get(deckPath);
+        if (!sessionMemos.has(sessionKey)) sessionMemos.set(sessionKey, new Map());
+        const drafts = sessionMemos.get(sessionKey);
+        const updateMemoGuard = guardPresenterMemos(popup, sessionMemos);
 
         const slideIdentity = (slide) => {
           if (slide.id) return ["id", slide.id];
@@ -1946,9 +2065,11 @@ U_R\propto \mathbf v_m^{\dagger}\mathbf C_R\mathbf v_m,
           const identity = slideIdentity(slide);
           return [identity.join(":"), identity];
         }));
+        // Positions remain usable in old backups, but only a stable ID pairs two slides.
+        const memoKey = (slideKey) => slideKey.startsWith("id:") ? slideKey : JSON.stringify([language, slideKey]);
         let key;
         const showCurrentMemo = () => {
-          const nextKey = slideIdentity(reveal.getCurrentSlide()).join(":");
+          const nextKey = memoKey(slideIdentity(reveal.getCurrentSlide()).join(":"));
           if (key === nextKey) return;
           key = nextKey;
           input.value = drafts.get(key) ?? "";
@@ -1956,24 +2077,28 @@ U_R\propto \mathbf v_m^{\dagger}\mathbf C_R\mathbf v_m,
         const saveDraft = () => {
           if (input.value.trim()) drafts.set(key, input.value);
           else drafts.delete(key);
+          updateMemoGuard();
         };
         const mergeNotes = (notes) => {
           let added = 0;
           let conflicts = 0;
           for (const { slide, text } of notes) {
-            if (!text.trim() || drafts.get(slide) === text) continue;
-            if (drafts.has(slide)) {
+            const draftKey = memoKey(slide);
+            if (!text.trim() || drafts.get(draftKey) === text) continue;
+            if (drafts.has(draftKey)) {
               conflicts++;
               continue;
             }
-            drafts.set(slide, text);
+            drafts.set(draftKey, text);
             added++;
           }
+          updateMemoGuard();
           const currentText = drafts.get(key) ?? "";
           if (input.value !== currentText) input.value = currentText;
-          showStatus(chinese
+          const message = chinese
             ? `已加入 ${added} 則備忘錄，略過 ${conflicts} 則與目前草稿不同的備忘錄。`
-            : `Added ${added} ${added === 1 ? "memo" : "memos"}. Kept ${conflicts} conflicting ${conflicts === 1 ? "draft" : "drafts"}.`);
+            : `Added ${added} ${added === 1 ? "memo" : "memos"}. Kept ${conflicts} conflicting ${conflicts === 1 ? "draft" : "drafts"}.`;
+          showStatus(message, { dismissAfter: 5000 });
         };
 
         const openFilePicker = () => fileInput.click();
@@ -2006,9 +2131,8 @@ U_R\propto \mathbf v_m^{\dagger}\mathbf C_R\mathbf v_m,
           mergeNotes(backup.notes);
         };
         const exportMemos = () => {
-          const notes = Array.from(knownSlides.keys())
-            .filter((slide) => drafts.has(slide))
-            .map((slide) => ({ slide, text: drafts.get(slide) }));
+          const notes = Array.from(knownSlides.keys(), slide => ({ slide, text: drafts.get(memoKey(slide)) }))
+            .filter(({ text }) => text !== undefined);
           const json = JSON.stringify({ version: 1, deck, language, notes }, null, 2) + "\n";
           const url = popup.URL.createObjectURL(new popup.Blob([json], { type: "application/json" }));
           const download = doc.createElement("a");
@@ -2026,7 +2150,7 @@ U_R\propto \mathbf v_m^{\dagger}\mathbf C_R\mathbf v_m,
         try {
           const storage = popup.localStorage;
           for (const [slide, identity] of knownSlides) {
-            const text = storage.getItem("askr-presenter-memo:" + JSON.stringify([deckPath, identity]));
+            const text = storage.getItem("askr-presenter-memo:" + JSON.stringify([legacyDeckPath, identity]));
             if (text?.trim()) previousMemos.push({ slide, text });
           }
         } catch { /* Previous memos can only be recovered when browser storage is readable. */ }
@@ -2037,15 +2161,32 @@ U_R\propto \mathbf v_m^{\dagger}\mathbf C_R\mathbf v_m,
         printLink.target = "_blank";
         printLink.rel = "noopener";
         actions.append(printLink);
+        const portableLinks = document.head.querySelectorAll('link[rel~="askr-portable-html"]');
+        const portableHref = portableLinks.length === 1 ? portableLinks[0].getAttribute("href")?.trim() : null;
+        if (portableHref && /^https?:$/.test(location.protocol) && !/^(?:[a-z][a-z0-9+.-]*:|\/\/)|[\\\u0000-\u001f\u007f]/i.test(portableHref)) {
+          const portableUrl = new URL(portableHref, location.href);
+          if (portableUrl.origin === location.origin && /\.html$/i.test(portableUrl.pathname) && !portableUrl.search && !portableUrl.hash) {
+            const exportLink = doc.createElement("a");
+            exportLink.className = "askr-presenter-files-html";
+            exportLink.textContent = chinese ? "匯出 HTML" : "Export HTML";
+            exportLink.href = portableUrl.href;
+            exportLink.download = "";
+            actions.append(exportLink);
+          }
+        }
         const recoverMemos = () => mergeNotes(previousMemos);
         const keepKeysLocal = (event) => event.stopPropagation();
         const setFilesOpen = (open) => {
           if (open) {
-            const printUrl = new URL(location.href);
-            printUrl.searchParams.set("print-pdf", "");
-            printUrl.searchParams.set("showNotes", "false");
-            printUrl.hash = "";
-            printLink.href = printUrl.href;
+            if (root.hasAttribute("data-askr-slides-standalone") && typeof window.parent.askrPortablePrintUrl === "function") {
+              printLink.href = window.parent.askrPortablePrintUrl(root.lang, root.dataset.askrPalette, root.dataset.askrTheme).href;
+            } else {
+              const printUrl = new URL(location.href);
+              printUrl.searchParams.set("print-pdf", "");
+              printUrl.searchParams.set("showNotes", "false");
+              printUrl.hash = "";
+              printLink.href = printUrl.href;
+            }
           }
           actions.hidden = !open;
           toggle.setAttribute("aria-expanded", String(open));
@@ -2088,7 +2229,10 @@ U_R\propto \mathbf v_m^{\dagger}\mathbf C_R\mathbf v_m,
         panel.askrUnmount = () => {
           if (!panel.askrUnmount) return;
           delete panel.askrUnmount;
-          if (statusFrame !== undefined && !popup.closed) popup.cancelAnimationFrame(statusFrame);
+          if (!popup.closed) {
+            if (statusFrame !== undefined) popup.cancelAnimationFrame(statusFrame);
+            popup.clearTimeout(statusDismissTimer);
+          }
           reveal.off("slidechanged", showCurrentMemo);
           recoverButton?.removeEventListener("click", recoverMemos);
           exportButton.removeEventListener("click", exportMemos);
@@ -2695,6 +2839,67 @@ U_R\propto \mathbf v_m^{\dagger}\mathbf C_R\mathbf v_m,
       let reloadPoll = null;
       let carryingPresenter = false;
 
+      const clearActiveSession = (session) => {
+        if (activeSession === session) activeSession = null;
+        session.observer?.disconnect();
+        session.close();
+      };
+      const activatePresenter = (popup) => {
+        if (activeSession?.popup === popup) return activeSession;
+        if (activeSession) clearActiveSession(activeSession);
+        const session = connectPresenter(popup);
+        if (!session) return null;
+        activeSession = session;
+        try {
+          const currentSlide = popup.document.querySelector("#current-slide");
+          if (!currentSlide) throw new Error("Current slide preview is missing.");
+          session.observer.observe(currentSlide, { childList: true, subtree: true });
+        } catch {
+          clearActiveSession(session);
+          return null;
+        }
+        if (closePoll === null) {
+          closePoll = window.setInterval(() => {
+            const current = activeSession;
+            if (!current?.popup.closed) return;
+            clearActiveSession(current);
+            window.clearInterval(closePoll);
+            closePoll = null;
+          }, 300);
+        }
+        return session;
+      };
+
+      if (root.hasAttribute("data-askr-slides-standalone") && window.askrSlidesBootstrap?.kind === "standalone") {
+      window.askrSlidesPresenterBridge = Object.freeze({
+        attachPortable(popup, registry) {
+          const bootstrap = window.askrSlidesBootstrap;
+          if (!root.hasAttribute("data-askr-slides-standalone") || bootstrap?.kind !== "standalone" ||
+              bootstrap.contextKey !== registry?.key || registry?.audience !== window.frameElement ||
+              registry?.popup !== popup || !registry.current || !registry.upcoming) return null;
+          try {
+            const popupDocument = popup.document;
+            if (popup.closed || popup.opener !== window.parent ||
+                registry.current.ownerDocument !== popupDocument || registry.upcoming.ownerDocument !== popupDocument ||
+                popupDocument.querySelector("#current-slide iframe") !== registry.current ||
+                popupDocument.querySelector("#upcoming-slide iframe") !== registry.upcoming) return null;
+          } catch { return null; }
+          return activatePresenter(popup);
+        },
+        detachPortable(popup, registry) {
+          const bootstrap = window.askrSlidesBootstrap;
+          if (!root.hasAttribute("data-askr-slides-standalone") || bootstrap?.kind !== "standalone" ||
+              bootstrap.contextKey !== registry?.key || registry?.audience !== window.frameElement ||
+              registry?.popup !== popup || activeSession?.popup !== popup) return false;
+          const current = activeSession;
+          activeSession = null;
+          current.observer?.disconnect();
+          current.close();
+          return true;
+        }
+      });
+      }
+
       const stopReloadPoll = () => {
         if (reloadPoll !== null) window.clearInterval(reloadPoll);
         reloadPoll = null;
@@ -2770,35 +2975,9 @@ U_R\propto \mathbf v_m^{\dagger}\mathbf C_R\mathbf v_m,
           if (handoff.path !== location.pathname || preview?.location.pathname !== location.pathname || !preview.Reveal?.isReady()) return;
           delete popup.askrPendingLanguage;
         }
-        if (activeSession) {
-          if (!activeSession.popup.closed) return;
-          activeSession.observer?.disconnect();
-          activeSession.close();
-          activeSession = null;
-        }
-        activeSession = connectPresenter(popup);
-        if (activeSession) {
-          stopReloadPoll();
-          try {
-            const currentSlide = activeSession.popup.document.querySelector("#current-slide");
-            if (currentSlide) activeSession.observer.observe(currentSlide, { childList: true, subtree: true });
-          } catch {
-            activeSession.observer.disconnect();
-            activeSession.close();
-            activeSession = null;
-            return;
-          }
-          if (closePoll === null) {
-            closePoll = window.setInterval(() => {
-              if (activeSession && activeSession.popup.closed) {
-                activeSession.observer?.disconnect();
-                const closedSession = activeSession;
-                activeSession = null;
-                closedSession.close();
-              }
-            }, 300);
-          }
-        }
+        if (activeSession && !activeSession.popup.closed) return;
+        const activated = activatePresenter(popup);
+        if (activated) stopReloadPoll();
       });
       window.addEventListener("pagehide", () => {
         stopReloadPoll();
@@ -2807,7 +2986,10 @@ U_R\propto \mathbf v_m^{\dagger}\mathbf C_R\mathbf v_m,
         session.observer?.disconnect();
         session.close();
         try {
-          if (!carryingPresenter && !session.popup.closed) session.popup.close();
+          if (!carryingPresenter && window.askrSlidesBootstrap?.kind !== "standalone" && !session.popup.closed) {
+            session.popup.askrPresenterMemoGuard?.dispose();
+            session.popup.close();
+          }
         } catch { /* The browser may already be destroying both windows. */ }
       }, { once: true });
     })();

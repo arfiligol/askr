@@ -3,10 +3,15 @@
   "longTitle": "Interferometric Purcell Filter",
   "versions": [
     {
-      "label": "0.17.1",
+      "label": "0.18.0",
       "root": "/askr/",
       "latest": true,
       "href": "/askr/"
+    },
+    {
+      "label": "0.17.1",
+      "root": "/askr/v0.17.1/",
+      "href": "/askr/v0.17.1/"
     },
     {
       "label": "0.17.0",

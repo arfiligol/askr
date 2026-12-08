@@ -6,9 +6,9 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="description" content="從一份 Quarto 原始檔產生可閱讀的文章與可播放的簡報。">
+<meta name="description" content="使用 Quarto 或 HTML 編寫 Askr 簡報，也可以帶到另一台電腦播放。">
 
-<title>簡報 – Askr</title>
+<title>簡報總覽 – Askr</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -49,9 +49,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-235be74f11d152e066c30ad4f5d8a79b.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-e5eb17b59edff9ed1a9b50df1bbaab3c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-47b78a29ad073a164d722a2fe02b5b76.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-e5eb17b59edff9ed1a9b50df1bbaab3c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-c208b5305fa1cea6cb88c92a60b9f486.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-9c644ffbc686882bc1ace0486fa016fb.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-c208b5305fa1cea6cb88c92a60b9f486.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script src="../site_libs/quarto-contrib/askr-image-viewer-1/image-viewer.js"></script>
 <link href="../site_libs/quarto-contrib/askr-image-viewer-1/image-viewer.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/askr-reading-0.9.0/reading.js"></script>
@@ -1639,7 +1639,7 @@ ul.task-list li input[type="checkbox"] {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="切換側邊欄導航" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="路徑"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../slides/index.html">範本</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="路徑"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../slides/index.html">總覽</a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
@@ -1654,25 +1654,48 @@ ul.task-list li input[type="checkbox"] {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../slides/index.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">範本</span></a>
+ <span class="menu-text">總覽</span></a>
   </div>
 </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../slides/authoring.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">教學</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true" aria-label="切換區段: 教學">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../slides/authoring-quarto.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Quarto</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../slides/authoring-html.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">獨立 HTML 與 Reveal.js</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../slides/authoring-advanced.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">進階整合</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../slides/floating-2q1c/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">浮動式 2Q1C</span></a>
+  <a href="../slides/examples.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">範例</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../slides/controls.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">操作說明</span></a>
-  </div>
-</li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../slides/authoring.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">編寫文章與簡報</span></a>
   </div>
 </li>
     </ul>
@@ -1685,8 +1708,7 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">當頁章節</h2>
    
   <ul>
-  <li><a href="#浮動式-2q1c" id="toc-浮動式-2q1c" class="nav-link active" data-scroll-target="#浮動式-2q1c">浮動式 2Q1C</a></li>
-  <li><a href="#比較範本" id="toc-比較範本" class="nav-link" data-scroll-target="#比較範本">比較範本</a></li>
+  <li><a href="#範例與操作說明" id="toc-範例與操作說明" class="nav-link active" data-scroll-target="#範例與操作說明">範例與操作說明</a></li>
   </ul>
 </nav>
     </div>
@@ -1696,12 +1718,12 @@ ul.task-list li input[type="checkbox"] {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">簡報</h1>
+<h1 class="title">簡報總覽</h1>
 </div>
 
 <div>
   <div class="description">
-    從一份 Quarto 原始檔產生可閱讀的文章與可播放的簡報。
+    使用 Quarto 或 HTML 編寫 Askr 簡報，也可以帶到另一台電腦播放。
   </div>
 </div>
 
@@ -1718,48 +1740,28 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<section id="浮動式-2q1c" class="level2">
-<h2 class="anchored" data-anchor-id="浮動式-2q1c">浮動式 2Q1C</h2>
-<p>只知道電路頻率，能推知多少局部電場資訊？本範例從兩個超導量子位元與一個可調耦合器的電路模型出發，介紹如何比較場分布。文章與簡報共用圖、公式與 Plotly 互動示範。</p>
-<div class="askr-slides-actions" role="group" aria-label="浮動式 2Q1C 簡報操作">
-<p><a href="../slides/floating-2q1c/index.html" class="btn askr-slides-action">閱讀文章</a> <a href="floating-2q1c/slides.html" class="btn askr-slides-action askr-slides-action-primary">開啟簡報</a> <a href="floating-2q1c/slides.html#/regional-participation" class="btn askr-slides-action">試用 Plotly 投影片</a></p>
-</div>
+<p>請依網站的建置方式選擇簡報流程。</p>
+<div class="askr-grid">
+<div class="askr-card">
+<section id="quarto-單一來源" class="level3 askr-card-title unlisted askr-card-body">
+<h3 class="askr-card-title unlisted anchored" data-anchor-id="quarto-單一來源"><a href="../slides/authoring-quarto.html">Quarto 單一來源</a></h3>
+<p>以一份 <code>.qmd</code> 同時產生 Askr 文章與 Reveal.js 簡報。共用說明、圖片與公式，再為投影片安排專屬版面與資訊密度。</p>
 </section>
-<section id="比較範本" class="level2">
-<h2 class="anchored" data-anchor-id="比較範本">比較範本</h2>
-<p>每個連結都開啟同一份簡報。播放時可用控制項切換主題與亮暗模式，留在同一張投影片比較效果。</p>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th>主題</th>
-<th>淺色</th>
-<th>深色</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Spring Glass</td>
-<td><a href="floating-2q1c/slides.html?theme=spring-glass&amp;mode=light" aria-label="Spring Glass 淺色">淺色</a></td>
-<td><a href="floating-2q1c/slides.html?theme=spring-glass&amp;mode=dark" aria-label="Spring Glass 深色">深色</a></td>
-</tr>
-<tr class="even">
-<td>Tech Slate</td>
-<td><a href="floating-2q1c/slides.html?theme=tech-slate&amp;mode=light" aria-label="Tech Slate 淺色">淺色</a></td>
-<td><a href="floating-2q1c/slides.html?theme=tech-slate&amp;mode=dark" aria-label="Tech Slate 深色">深色</a></td>
-</tr>
-<tr class="odd">
-<td>Nordic Calm</td>
-<td><a href="floating-2q1c/slides.html?theme=nordic-calm&amp;mode=light" aria-label="Nordic Calm 淺色">淺色</a></td>
-<td><a href="floating-2q1c/slides.html?theme=nordic-calm&amp;mode=dark" aria-label="Nordic Calm 深色">深色</a></td>
-</tr>
-<tr class="even">
-<td>Coffee Terminal</td>
-<td><a href="floating-2q1c/slides.html?theme=coffee-terminal&amp;mode=light" aria-label="Coffee Terminal 淺色">淺色</a></td>
-<td><a href="floating-2q1c/slides.html?theme=coffee-terminal&amp;mode=dark" aria-label="Coffee Terminal 深色">深色</a></td>
-</tr>
-</tbody>
-</table>
-<p>在<a href="../slides/controls.html">操作說明</a>查閱快捷鍵與雙螢幕設定，在<a href="../slides/authoring.html">編寫指南</a>查看兩種輸出與投影片版面的用法。</p>
+</div>
+<div class="askr-card">
+<section id="獨立-html-與-reveal.js" class="level3 askr-card-title unlisted askr-card-body">
+<h3 class="askr-card-title unlisted anchored" data-anchor-id="獨立-html-與-reveal.js"><a href="../slides/authoring-html.html">獨立 HTML 與 Reveal.js</a></h3>
+<p>直接編輯 Askr 的 Reveal.js HTML 範本。靜態網站也能使用相同的主題、版型與講者工具。</p>
+</section>
+</div>
+</div>
+<p>要把簡報帶到另一台電腦播放，可參考<a href="../slides/controls.html#portable-html">可攜 HTML 操作說明</a>。</p>
+<section id="範例與操作說明" class="level2">
+<h2 class="anchored" data-anchor-id="範例與操作說明">範例與操作說明</h2>
+<ul>
+<li><a href="../slides/examples.html">範例</a>包含 2Q1C 科學文章與簡報，以及簡報配色比較。</li>
+<li><a href="../slides/controls.html">操作說明</a>介紹播放導覽與講者工具。</li>
+</ul>
 
 
 </section>
@@ -2695,7 +2697,7 @@ document.addEventListener('DOMContentLoaded', function () {
     </div>
   </div>
 </footer>
-<template id="askr-footer-credit"><span class="askr-footer-credit">Powered by <a href="https://arfiligol.github.io/askr/">Askr</a><span aria-hidden="true">·</span><a href="https://github.com/arfiligol/askr/releases/tag/v0.17.1" aria-label="Askr version 0.17.1">0.17.1</a></span></template>
+<template id="askr-footer-credit"><span class="askr-footer-credit">Powered by <a href="https://arfiligol.github.io/askr/">Askr</a><span aria-hidden="true">·</span><a href="https://github.com/arfiligol/askr/releases/tag/v0.18.0" aria-label="Askr version 0.18.0">0.18.0</a></span></template>
 <template id="askr-viewer-config" data-loop="true"></template>
 <template id="askr-language-config"><div class="askr-language-selector dropdown"><button class="askr-language-toggle dropdown-toggle" type="button" id="askr-language-toggle" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Language: 繁體中文" title="Language: 繁體中文"><svg aria-hidden="true" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg></button><ul class="dropdown-menu dropdown-menu-end askr-language-menu" aria-labelledby="askr-language-toggle" aria-label="Available languages"><li><a class="dropdown-item" data-askr-language-pair="same-path" href="/askr/" lang="en" hreflang="en"><span class="askr-language-label">English</span><span class="askr-language-marker"></span></a></li><li><a class="dropdown-item active" aria-current="true" data-askr-language-pair="same-path" href="/askr/zh-TW/" lang="zh-TW" hreflang="zh-TW"><span class="askr-language-label">繁體中文</span><span class="askr-language-marker"><span class="askr-language-check" aria-hidden="true">✓</span><span class="visually-hidden">Current</span></span></a></li></ul></div></template>
 <template id="askr-version-config" data-up="0"></template>
@@ -2704,9 +2706,13 @@ document.addEventListener('DOMContentLoaded', function () {
   "longTitle": "Interferometric Purcell Filter",
   "versions": [
     {
-      "label": "0.17.1",
+      "label": "0.18.0",
       "root": "./",
       "latest": true
+    },
+    {
+      "label": "0.17.1",
+      "root": "../v0.17.1/zh-TW/"
     },
     {
       "label": "0.17.0",
