@@ -47,9 +47,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-c7e68cbf4fd09285039b7e9a23f813c3.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-f0264ce85a924d9cadd09c30377376fe.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-27fe5591dc393a18cb88b00dc414fe13.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-f0264ce85a924d9cadd09c30377376fe.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-eedb75b96f5d038e31e7b3e2636d20d6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-b951c5bc45cd424452f892be089a7248.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-eedb75b96f5d038e31e7b3e2636d20d6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script src="site_libs/quarto-contrib/askr-image-viewer-1/image-viewer.js"></script>
 <link href="site_libs/quarto-contrib/askr-image-viewer-1/image-viewer.css" rel="stylesheet">
 <script src="site_libs/quarto-contrib/askr-reading-0.9.0/reading.js"></script>
@@ -102,6 +102,11 @@ ul.task-list li input[type="checkbox"] {
   var onLayoutFontError;
   var onLayoutPagehide;
   var onLayoutPageshow;
+  var calloutNavigationGeneration = 0;
+  var calloutNavigationBound = false;
+  var calloutHashchangeTimer = 0;
+  var pendingCalloutKeyboardHash = null;
+  var pendingLayoutCallback = null;
   if (layoutGateActive) {
     document.documentElement.classList.add("askr-layout-pending");
     window.setTimeout(showLayoutStatus, 180);
@@ -253,6 +258,9 @@ ul.task-list li input[type="checkbox"] {
     document.documentElement.dataset.askrLayoutReadyReason = reason;
     if (layoutStatus) layoutStatus.remove();
     layoutStatus = null;
+    var afterLayoutReady = pendingLayoutCallback;
+    pendingLayoutCallback = null;
+    if (afterLayoutReady) afterLayoutReady();
   }
   window.addEventListener("click", coordinateDrawerClick, true);
   function coordinateDrawerClick(event) {
@@ -717,6 +725,137 @@ ul.task-list li input[type="checkbox"] {
         header.click();
       });
     });
+    if (calloutNavigationBound) return;
+    calloutNavigationBound = true;
+
+    function targetForHash(hash) {
+      if (!hash || hash === "#") return null;
+      var id;
+      try { id = decodeURIComponent(hash.slice(1)); } catch (error) { return null; }
+      return document.getElementById(id) || document.getElementsByName(id)[0] || null;
+    }
+
+    function collapsedCalloutAncestors(target) {
+      var ancestors = [];
+      for (var element = target.parentElement; element; element = element.parentElement) {
+        if (element.matches && element.matches(".callout-collapse.collapse, .callout-collapse.collapsing") && !element.classList.contains("show")) {
+          ancestors.push(element);
+        }
+      }
+      return ancestors.reverse();
+    }
+
+    function waitForCollapse(element, eventName) {
+      return new Promise(function (resolve) {
+        var timer = window.setTimeout(finish, 1200);
+        function finish(event) {
+          if (event && event.target !== element) return;
+          window.clearTimeout(timer);
+          element.removeEventListener(eventName, finish);
+          resolve();
+        }
+        element.addEventListener(eventName, finish);
+      });
+    }
+
+    function focusHashTarget(target) {
+      var temporaryTabindex = !target.hasAttribute("tabindex");
+      if (temporaryTabindex) {
+        target.setAttribute("tabindex", "-1");
+      }
+      target.focus({preventScroll: true});
+      if (temporaryTabindex) {
+        if (document.activeElement !== target) {
+          target.removeAttribute("tabindex");
+          return;
+        }
+        target.addEventListener("blur", function removeTemporaryTabindex() {
+          if (target.getAttribute("tabindex") === "-1") target.removeAttribute("tabindex");
+        }, {once: true});
+      }
+    }
+
+    function scrollToHashTarget(target, generation, focusTarget) {
+      function scrollAfterLayout() {
+        requestAnimationFrame(function () {
+          if (generation !== calloutNavigationGeneration || targetForHash(location.hash) !== target) return;
+          var style = getComputedStyle(target);
+          var scrollMargin = parseFloat(style.scrollMarginBlockStart || style.scrollMarginTop) || 0;
+          var header = document.querySelector("header.fixed-top");
+          var headerOffset = header ? Math.max(header.getBoundingClientRect().bottom, header.clientHeight) : 0;
+          var offset = Math.max(scrollMargin, headerOffset);
+          var targetTop = target.getBoundingClientRect().top + window.pageYOffset - offset;
+          window.scrollTo({top: Math.max(0, targetTop), behavior: "auto"});
+          if (focusTarget) focusHashTarget(target);
+        });
+      }
+      if (layoutGateActive && !layoutGateReleased) pendingLayoutCallback = scrollAfterLayout;
+      else scrollAfterLayout();
+    }
+
+    async function revealHashTarget(hash, generation, focusTarget) {
+      var target = targetForHash(hash);
+      if (!target) return;
+      var ancestors = collapsedCalloutAncestors(target);
+      if (!ancestors.length) return;
+      for (var index = 0; index < ancestors.length; index += 1) {
+        if (generation !== calloutNavigationGeneration) return;
+        var collapse = ancestors[index];
+        var header = collapse.closest(".callout") && collapse.closest(".callout").querySelector(".callout-header[data-bs-toggle=\"collapse\"]");
+        var instance = window.bootstrap && window.bootstrap.Collapse.getOrCreateInstance(collapse, {toggle: false});
+        if (!instance) return;
+        if (collapse.classList.contains("collapsing")) {
+          var opening = header && header.getAttribute("aria-expanded") === "true";
+          await waitForCollapse(collapse, opening ? "shown.bs.collapse" : "hidden.bs.collapse");
+          if (generation !== calloutNavigationGeneration) return;
+          if (opening) continue;
+        }
+        if (!collapse.classList.contains("show")) {
+          var shown = waitForCollapse(collapse, "shown.bs.collapse");
+          instance.show();
+          await shown;
+          if (generation !== calloutNavigationGeneration) return;
+        }
+      }
+      if (generation === calloutNavigationGeneration) scrollToHashTarget(target, generation, focusTarget);
+    }
+
+    function navigateToCurrentHash(focusTarget) {
+      var generation = ++calloutNavigationGeneration;
+      revealHashTarget(location.hash, generation, focusTarget);
+    }
+
+    function scheduleHashNavigation() {
+      window.clearTimeout(calloutHashchangeTimer);
+      calloutHashchangeTimer = window.setTimeout(function () {
+        calloutHashchangeTimer = 0;
+        var focusTarget = pendingCalloutKeyboardHash === location.hash;
+        pendingCalloutKeyboardHash = null;
+        navigateToCurrentHash(focusTarget);
+      }, 0);
+    }
+
+    document.addEventListener("click", function (event) {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      var link = event.target.closest && event.target.closest("a[href]");
+      if (!link || link.target && link.target !== "_self" || link.hasAttribute("download")) return;
+      var destination;
+      try { destination = new URL(link.href, location.href); } catch (error) { return; }
+      if (destination.origin !== location.origin || destination.pathname !== location.pathname || destination.search !== location.search || !destination.hash) return;
+      var target = targetForHash(destination.hash);
+      if (!target || !collapsedCalloutAncestors(target).length) return;
+      if (destination.hash === location.hash) {
+        event.preventDefault();
+        window.clearTimeout(calloutHashchangeTimer);
+        calloutHashchangeTimer = 0;
+        pendingCalloutKeyboardHash = null;
+        navigateToCurrentHash(event.detail === 0);
+        return;
+      }
+      pendingCalloutKeyboardHash = event.detail === 0 ? destination.hash : null;
+    }, true);
+    window.addEventListener("hashchange", scheduleHashNavigation);
+    navigateToCurrentHash();
   }
   function versions() {
     var brand = document.querySelector("#quarto-header .navbar-brand");
@@ -2343,7 +2482,7 @@ document.addEventListener('DOMContentLoaded', function () {
     </div>
   </div>
 </footer>
-<template id="askr-footer-credit"><span class="askr-footer-credit">Powered by <a href="https://arfiligol.github.io/askr/">Askr</a><span aria-hidden="true">·</span><a href="https://github.com/arfiligol/askr/releases/tag/v0.16.1" aria-label="Askr version 0.16.1">0.16.1</a></span></template>
+<template id="askr-footer-credit"><span class="askr-footer-credit">Powered by <a href="https://arfiligol.github.io/askr/">Askr</a><span aria-hidden="true">·</span><a href="https://github.com/arfiligol/askr/releases/tag/v0.16.2" aria-label="Askr version 0.16.2">0.16.2</a></span></template>
 <template id="askr-viewer-config" data-loop="true"></template>
 <template id="askr-language-config"><div class="askr-language-selector dropdown"><button class="askr-language-toggle dropdown-toggle" type="button" id="askr-language-toggle" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Language: 繁體中文" title="Language: 繁體中文"><svg aria-hidden="true" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg></button><ul class="dropdown-menu dropdown-menu-end askr-language-menu" aria-labelledby="askr-language-toggle" aria-label="Available languages"><li><a class="dropdown-item" data-askr-language-pair="same-path" href="/askr/" lang="en" hreflang="en"><span class="askr-language-label">English</span><span class="askr-language-marker"></span></a></li><li><a class="dropdown-item active" aria-current="true" data-askr-language-pair="same-path" href="/askr/zh-TW/" lang="zh-TW" hreflang="zh-TW"><span class="askr-language-label">繁體中文</span><span class="askr-language-marker"><span class="askr-language-check" aria-hidden="true">✓</span><span class="visually-hidden">Current</span></span></a></li></ul></div></template>
 <template id="askr-version-config" data-up="0"></template>
@@ -2352,9 +2491,13 @@ document.addEventListener('DOMContentLoaded', function () {
   "longTitle": "Interferometric Purcell Filter",
   "versions": [
     {
-      "label": "0.16.1",
+      "label": "0.16.2",
       "root": "./",
       "latest": true
+    },
+    {
+      "label": "0.16.1",
+      "root": "../v0.16.1/zh-TW/"
     },
     {
       "label": "0.16.0",
