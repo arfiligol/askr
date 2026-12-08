@@ -3,6 +3,20 @@ $askr-slide-body-font: "Helvetica Neue", Arial, "PingFang TC", "Noto Sans TC", "
 $askr-slide-heading-font: "Helvetica Neue", Arial, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif !default;
 
 /*-- scss:rules --*/
+// Section index (search for "// ----" to jump to a section):
+//   - Slide palette tokens
+//   - Dark palette and dialog backdrop
+//   - Viewport and Reveal base
+//   - Reveal canvas, headings and prose
+//   - Cover slide
+//   - Content slide and slide number
+//   - Section divider and print
+//   - Columns, figures, equations, tables
+//   - Presentation controls toolbar
+//   - Controls: responsive and motion rules
+//   - Slide footer label
+
+// ---- Slide palette tokens ----
 :root {
   --askr-slides-dock-height: 56px;
   --askr-slide-dialog-backdrop: color-mix(in srgb, var(--askr-slide-text) 22%, transparent);
@@ -114,6 +128,7 @@ $askr-slide-heading-font: "Helvetica Neue", Arial, "PingFang TC", "Noto Sans TC"
   --r-link-color-hover: var(--askr-slide-accent);
 }
 
+// ---- Dark palette and dialog backdrop ----
 :root[data-askr-theme="dark"] {
   --askr-slide-dialog-backdrop: color-mix(in srgb, var(--askr-slide-bg) 62%, transparent);
 }
@@ -123,6 +138,7 @@ $askr-slide-heading-font: "Helvetica Neue", Arial, "PingFang TC", "Noto Sans TC"
   backdrop-filter: blur(5px);
 }
 
+// ---- Viewport and Reveal base ----
 .reveal-viewport { background: var(--askr-slide-bg); color-scheme: inherit; transition: background-color .18s ease; }
 html[data-askr-slides-toolbar="true"] body.reveal-viewport { height: calc(100vh - var(--askr-slides-dock-height)); }
 html[data-askr-slides-receiver="true"] body.reveal-viewport,
@@ -132,6 +148,7 @@ html.print-pdf body.reveal-viewport { height: 100vh; }
   html[data-askr-slides-receiver="true"] body.reveal-viewport,
   html.print-pdf body.reveal-viewport { height: 100dvh; }
 }
+// ---- Reveal canvas, headings and prose ----
 .reveal {
   background: var(--askr-slide-bg);
   color: var(--askr-slide-text);
@@ -177,6 +194,7 @@ html.print-pdf body.reveal-viewport { height: 100vh; }
 .reveal a:hover { color: var(--askr-slide-accent); }
 .reveal hr { border: 0; border-top: 1px solid var(--askr-slide-line); margin: .6em 0; }
 
+// ---- Cover slide ----
 /* Cover follows the shared 16:9 master anchors without inserting a raster master. */
 .reveal .slides section#title-slide {
   --askr-slide-master-padding: 245px 3.7% 0;
@@ -215,6 +233,7 @@ html.print-pdf body.reveal-viewport { height: 100vh; }
 }
 .reveal #title-slide .date { bottom: 5%; color: var(--askr-slide-muted); }
 
+// ---- Content slide and slide number ----
 /* The PPTX content master uses a 48px band and a 48px inset on a 1280 × 720 canvas. */
 .reveal .slides section.slide:not(.askr-section):not(#title-slide) {
   --askr-slide-content-inset: 3.75%;
@@ -253,6 +272,7 @@ html.print-pdf body.reveal-viewport { height: 100vh; }
 .reveal:has(.slides section.askr-section.present) .slide-number { display: none; }
 .reveal .progress { color: var(--askr-slide-accent); }
 
+// ---- Section divider and print ----
 /* Section divider: plain palette canvas, centered kicker/title and a fine rule. */
 .reveal .slides section.slide.askr-section {
   --askr-slide-master-padding: 0 8%;
@@ -305,6 +325,7 @@ html.reveal-print .reveal .slides section:is(#title-slide, .askr-section) {
 }
 .reveal .askr-section .askr-slide-kicker p { color: inherit; margin: 0; }
 
+// ---- Columns, figures, equations, tables ----
 .reveal .columns { align-items: center; column-gap: 1.1em; display: flex; }
 .reveal .column { min-width: 0; }
 .reveal .column > :first-child { margin-top: 0; }
@@ -347,6 +368,7 @@ html.reveal-print .reveal .slides section:is(#title-slide, .askr-section) {
 .reveal .askr-soft-bands table { --bs-table-striped-bg: var(--askr-slide-surface); }
 .reveal .askr-soft-bands tbody tr:nth-child(odd) { background-color: var(--askr-slide-surface); }
 
+// ---- Presentation controls toolbar ----
 .askr-slides-controls {
   align-items: center;
   background: var(--askr-slide-bg);
@@ -473,6 +495,7 @@ html[data-askr-slides-receiver="true"] .askr-slides-controls { display: none !im
 html.print-pdf .askr-slides-controls,
 body.print-pdf .askr-slides-controls { display: none !important; }
 @media print { .askr-slides-controls { display: none !important; } }
+// ---- Controls: responsive and motion rules ----
 @media (max-width: 1100px) {
   .askr-slides-controls { grid-template-columns: minmax(0, 1fr) auto auto; }
 }
@@ -540,6 +563,7 @@ body.print-pdf .askr-slides-controls { display: none !important; }
   .askr-slides-controls :is(select, button, a) { transition: none; }
 }
 
+// ---- Slide footer label ----
 /* The PPTX label starts at 27px and its short rule sits along the foot of the band. */
 .reveal .slides section.slide:not(.askr-section):not(#title-slide) > .askr-slide-chapter {
   color: var(--askr-slide-accent);
