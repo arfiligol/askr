@@ -1,4 +1,4 @@
-/* Chart-only author styles. Slide masters and type remain owned by the Askr theme. */
+/* Size the starter content within Askr’s fixed slide canvas. */
 .reveal .slides section.askr-html-slide > :is(p, ul, ol) { font-size: 20px; line-height: 1.3; }
 .reveal .slides section.askr-html-slide > :is(p, ul, ol):not(:last-child) { margin-bottom: 14px; }
 .reveal .slides section.askr-html-slide > p.askr-figure-note { font-size: 16px; line-height: 1.2; }
@@ -8,5 +8,5 @@
 .askr-toy-chart label { display: block; font-size: .82em; font-weight: 600; }
 .askr-toy-chart input[type="range"] { accent-color: var(--askr-slide-accent-ink); display: block; margin: .2rem 0 0; width: min(100%, 520px); }
 .askr-toy-chart input[type="range"]:focus-visible { outline: 3px solid var(--askr-slide-accent-ink); outline-offset: 3px; }
-#regional-participation-plot { height: 220px; min-width: 0; }
+#regional-participation-plot { height: 255px; min-width: 0; }
 .askr-figure-note { color: var(--askr-slide-muted); font-size: .82em; margin-block: .3rem 0; }

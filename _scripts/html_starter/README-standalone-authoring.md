@@ -58,13 +58,13 @@ HTML 原始碼沿用 Quarto 產生的 Reveal.js 投影片 class 與標題層級�
 </section>
 ```
 
-`askr-html-slide` is a starter-only class that sizes body text and equations for this example's 16:9 content area. When writing a different deck, retain the Quarto contract (`slide level3` and direct `h2`) and adjust body sizing to fit its content.
+`askr-html-slide` is a starter-only class that sizes body text and equations for this example's 16:9 content area. When writing a different deck, retain the Quarto contract (`slide level3` and direct `h3`) and adjust body sizing to fit its content.
 
-`askr-html-slide` 是此範例專用的 class，用來調整本文與公式大小，使內容適合 16:9 投影片。編寫其他簡報時，請保留 Quarto 標記契約（`slide level3` 與直屬 `h2`），再依內容調整本文大小。
+`askr-html-slide` 是此範例專用的 class，用來調整本文與公式大小，使內容適合 16:9 投影片。編寫其他簡報時，請保留 Quarto 標記契約（`slide level3` 與直屬 `h3`），再依內容調整本文大小。
 
-封面使用 `#title-slide`、`h1.title`、`.subtitle`、`.quarto-title-authors` 與 `.date`。分節頁使用 `title-slide slide level2 askr-section center`，並將 `.askr-slide-kicker` 與 `h2` 直接放在 section 內。內容頁使用 `slide level3`，標題為直屬 `h2`。所有投影片 section 都需要穩定且唯一的 `id`；同一張投影片在英文與繁體中文頁面要使用相同 `id`。
+封面使用 `#title-slide`、`h1.title`、`.subtitle` 與 `.quarto-title-authors`，有日期時放進 `.date`。分節頁使用 `title-slide slide level2 askr-section center`，先放直屬 `h2`，再放含有段落的 `.askr-slide-kicker` div。內容頁使用 `slide level3`，標題為直屬 `h3`。所有投影片 section 都需要穩定且唯一的 `id`；同一張投影片在英文與繁體中文頁面要使用相同 `id`。
 
-The cover uses `#title-slide`, `h1.title`, `.subtitle`, `.quarto-title-authors`, and `.date`. A divider uses `title-slide slide level2 askr-section center`, with a direct `h2` followed by a `.askr-slide-kicker` div containing a paragraph. A content slide uses `slide level3` and a direct `h3` for its title. Every slide section needs a stable, unique `id`; use the same `id` for the corresponding slide in both language pages.
+The cover uses `#title-slide`, `h1.title`, `.subtitle`, and `.quarto-title-authors`. Use `.date` when the cover includes a date. A divider uses `title-slide slide level2 askr-section center`, with a direct `h2` followed by a `.askr-slide-kicker` div containing a paragraph. A content slide uses `slide level3` and a direct `h3` for its title. Every slide section needs a stable, unique `id`; use the same `id` for the corresponding slide in both language pages.
 
 目前八張投影片依序為：封面、拓撲章節頁、電路拓撲、正規模態、等譜區域權重與互動 Plotly 圖表、場基底、區域參與率、驗證。
 

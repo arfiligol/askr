@@ -23,7 +23,7 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 編輯 `en/index.html` 與 `zh-TW/index.html`。`.reveal .slides` 裡的每個直接子層 `<section>` 就是一張投影片。對應的中英文 `<section>` 請使用相同且固定的 `id`，切換語言時便能留在同一張投影片，並看到同一則講者備忘錄。講者備註放在 `<aside class="notes">`。每個語言頁面都要保留既有工具列、語言連結和講者檢視橋接程式。
 
-投影片結構請比照 Quarto 產生的 Reveal.js 頁面，保留相同的 class 與標題層級，讓 Askr 母片正確套用封面、分節頁與內容頁版型。封面使用 `#title-slide`，包含 `h1.title`、`.subtitle`、`.quarto-title-authors` 與 `.date`。分節頁使用 `class="title-slide slide level2 askr-section center"`，先放直屬 `h2`，再放含有段落的 `.askr-slide-kicker` div。每張內容頁使用 `class="slide level3"`，並以直屬 `h3` 作為標題。主題會為標準頁面加入章節標籤、底部頁尾與頁碼；不要另寫自訂頁尾選擇器。
+投影片結構請比照 Quarto 產生的 Reveal.js 頁面，保留相同的 class 與標題層級，讓 Askr 母片正確套用封面、分節頁與內容頁版型。封面使用 `#title-slide`，包含 `h1.title`、`.subtitle`、與 `.quarto-title-authors`，有日期時放進 `.date`。分節頁使用 `class="title-slide slide level2 askr-section center"`，先放直屬 `h2`，再放含有段落的 `.askr-slide-kicker` div。每張內容頁使用 `class="slide level3"`，並以直屬 `h3` 作為標題。主題會為標準頁面加入章節標籤、底部頁尾與頁碼；不要另寫自訂頁尾選擇器。
 
 ```html
 <section id="title-slide" class="quarto-title-block center">
