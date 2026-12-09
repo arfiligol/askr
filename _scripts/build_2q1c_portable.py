@@ -199,9 +199,33 @@ def verify_starter(starter: Path) -> None:
                 f"Editable HTML starter is missing its {locale} page: {page}"
             )
         source = page.read_text(encoding="utf-8")
-        identifiers = section_ids(parse_tags(source))
+        tags = parse_tags(source)
+        identifiers = section_ids(tags)
         if len(identifiers) != 8 or len(identifiers) != len(set(identifiers)):
             raise SystemExit(f"Expected eight unique section ids in {page}")
+        for index, tag in enumerate(tags):
+            slide_id = tag.attributes.get("id")
+            if tag.name != "section" or not slide_id:
+                continue
+            if slide_id == "title-slide":
+                required = {"quarto-title-block", "center"}
+                heading_name = "h1"
+            elif slide_id == "chapter-topology":
+                required = {"slide", "level2", "askr-section"}
+                heading_name = "h2"
+            else:
+                required = {"slide", "level3"}
+                heading_name = "h3"
+            classes = set((tag.attributes.get("class") or "").split())
+            heading = tags[index + 1] if index + 1 < len(tags) else None
+            if (
+                not required.issubset(classes)
+                or not heading
+                or heading.name != heading_name
+            ):
+                raise SystemExit(
+                    f"Starter slide {slide_id} does not match its Quarto master: {page}"
+                )
         if "https://fonts.googleapis.com" in source or re.search(
             r'<script\b[^>]*\bsrc=["\']https?://', source, re.I
         ):
