@@ -9,4 +9,6 @@
 .askr-toy-chart input[type="range"] { accent-color: var(--askr-slide-accent-ink); display: block; margin: .2rem 0 0; width: min(100%, 520px); }
 .askr-toy-chart input[type="range"]:focus-visible { outline: 3px solid var(--askr-slide-accent-ink); outline-offset: 3px; }
 #regional-participation-plot { height: 255px; min-width: 0; }
+/* Ignore Plotly's initial overflow while Reveal measures the PDF pages. */
+html.reveal-print #regional-participation-plot { overflow: clip; }
 .askr-figure-note { color: var(--askr-slide-muted); font-size: .82em; margin-block: .3rem 0; }
