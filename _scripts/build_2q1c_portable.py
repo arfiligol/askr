@@ -199,9 +199,60 @@ def verify_starter(starter: Path) -> None:
                 f"Editable HTML starter is missing its {locale} page: {page}"
             )
         source = page.read_text(encoding="utf-8")
-        identifiers = section_ids(parse_tags(source))
+        tags = parse_tags(source)
+        identifiers = section_ids(tags)
         if len(identifiers) != 8 or len(identifiers) != len(set(identifiers)):
             raise SystemExit(f"Expected eight unique section ids in {page}")
+        slides = [
+            tag for tag in tags if tag.name == "section" and tag.attributes.get("id")
+        ]
+        for index, slide in enumerate(slides):
+            classes = set((slide.attributes.get("class") or "").split())
+            end = source.find("</section>", slide.end)
+            if end < 0:
+                raise SystemExit(f"Unclosed slide section in {page}: {slide.raw}")
+            slide_tags = [tag for tag in tags if slide.end <= tag.start < end]
+            is_section = "askr-section" in classes
+            heading = "h1" if index == 0 else "h2" if is_section else "h3"
+            headings = [tag for tag in slide_tags if tag.name == heading]
+            if index == 0:
+                heading_classes = (
+                    set((headings[0].attributes.get("class") or "").split())
+                    if headings
+                    else set()
+                )
+                has_subtitle = any(
+                    tag.name == "p"
+                    and "subtitle" in set((tag.attributes.get("class") or "").split())
+                    for tag in slide_tags
+                )
+                if (
+                    slide.attributes.get("id") != "title-slide"
+                    or not {"quarto-title-block", "center"}.issubset(classes)
+                    or "title" not in heading_classes
+                    or not has_subtitle
+                ):
+                    raise SystemExit(
+                        f"Starter cover does not follow the Quarto contract: {page}"
+                    )
+            elif is_section:
+                has_kicker = any(
+                    "askr-slide-kicker"
+                    in set((tag.attributes.get("class") or "").split())
+                    for tag in slide_tags
+                )
+                if (
+                    not {"slide", "level2", "center"}.issubset(classes)
+                    or not headings
+                    or not has_kicker
+                ):
+                    raise SystemExit(
+                        f"Starter section divider does not follow the Quarto contract: {page}"
+                    )
+            elif not {"slide", "level3"}.issubset(classes) or not headings:
+                raise SystemExit(
+                    f"Starter content slide does not follow the Quarto contract: {page}"
+                )
         if "https://fonts.googleapis.com" in source or re.search(
             r'<script\b[^>]*\bsrc=["\']https?://', source, re.I
         ):

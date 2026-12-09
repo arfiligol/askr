@@ -23,6 +23,27 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 編輯 `en/index.html` 與 `zh-TW/index.html`。`.reveal .slides` 裡的每個直接子層 `<section>` 就是一張投影片。對應的中英文 `<section>` 請使用相同且固定的 `id`，切換語言時便能留在同一張投影片，並看到同一則講者備忘錄。講者備註放在 `<aside class="notes">`。每個語言頁面都要保留既有工具列、語言連結和講者檢視橋接程式。
 
+投影片結構請比照 Quarto 產生的 Reveal.js 頁面，保留相同的 class 與標題層級，讓 Askr 母片正確套用封面、分節頁與內容頁版型。封面使用 `#title-slide`，包含 `h1.title`、`.subtitle`、`.quarto-title-authors` 與 `.date`。分節頁使用 `class="title-slide slide level2 askr-section center"`，先放直屬 `h2`，再放含有段落的 `.askr-slide-kicker` div。每張內容頁使用 `class="slide level3"`，並以直屬 `h3` 作為標題。主題會為標準頁面加入章節標籤、底部頁尾與頁碼；不要另寫自訂頁尾選擇器。
+
+```html
+<section id="title-slide" class="quarto-title-block center">
+  <h1 class="title">簡報標題</h1>
+  <p class="subtitle">簡報副標題</p>
+  <div class="quarto-title-authors">作者姓名</div>
+  <p class="date">2026-12-08</p>
+</section>
+<section id="section-id" class="title-slide slide level2 askr-section center">
+  <h2>章節標題</h2>
+  <div class="askr-slide-kicker"><p>章節提示</p></div>
+</section>
+<section id="content-id" class="slide level3 askr-html-slide">
+  <h3>內容頁標題</h3>
+  <!-- 投影片內容 -->
+</section>
+```
+
+`askr-html-slide` 是範例專用的 class，用來調整本文與公式大小，使內容適合 16:9 投影片。製作其他簡報時，請保留 Quarto 契約（`slide level3` 與直屬 `h3`），並依投影片內容調整字級。
+
 範例電路圖使用本機的 `assets/floating-topology.svg`。新增圖片時也放入 `assets/` 並維持相對路徑。不要移除或搬動 `site_libs/`、`mathjax/` 或 `mathjax-fonts/`：主題、Reveal 執行環境、公式及字體都從這些資料夾載入。
 
 ## 3. 使用 Askr 四套配色與亮暗模式
