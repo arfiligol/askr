@@ -23,6 +23,27 @@ Open `http://127.0.0.1:8000/en/index.html` or `http://127.0.0.1:8000/zh-TW/index
 
 Edit `en/index.html` and `zh-TW/index.html`. Each direct child `<section>` inside `.reveal .slides` is one slide. Give corresponding `<section>` elements the same stable `id` in both files. This keeps the current slide and its presenter memo when switching languages. Put presenter notes inside `<aside class="notes">` and keep the existing controls, language link, and presenter bridge in each page.
 
+Use the same slide classes and heading levels as Quarto's generated Reveal.js pages so the Askr slide masters recognize the cover, divider, and content layouts. Keep the cover as `#title-slide` with `h1.title`, `.subtitle`, and `.quarto-title-authors`. Use `.date` when the cover includes a date. A section divider uses `class="title-slide slide level2 askr-section center"`, a direct `h2`, and a following `.askr-slide-kicker` div containing a paragraph. Every content slide uses `class="slide level3"` and a direct `h3`. The theme adds the section label and bottom footer/page number to those canonical slides; do not replace those with custom footer selectors.
+
+```html
+<section id="title-slide" class="quarto-title-block center">
+  <h1 class="title">Presentation title</h1>
+  <p class="subtitle">Presentation subtitle</p>
+  <div class="quarto-title-authors">Author name</div>
+  <p class="date">2026-12-08</p>
+</section>
+<section id="section-id" class="title-slide slide level2 askr-section center">
+  <h2>Section title</h2>
+  <div class="askr-slide-kicker"><p>Section context</p></div>
+</section>
+<section id="content-id" class="slide level3 askr-html-slide">
+  <h3>Content slide title</h3>
+  <!-- slide content -->
+</section>
+```
+
+`askr-html-slide` is a starter-only class for keeping this example's body text and equations within its 16:9 content area. The Quarto master contract is the `slide level3` class and direct `h3`; keep those when applying your own content sizing.
+
 The starter's local `assets/floating-topology.svg` is the figure used by the circuit slide. Add your figures under `assets/` and preserve the relative paths. Do not remove or relocate `site_libs/`, `mathjax/`, or `mathjax-fonts/`: the theme, Reveal runtime, equations, and fonts load from those folders.
 
 ## 3. Use the four Askr palettes and light/dark modes
