@@ -5,6 +5,15 @@ derive from these entries; an Unreleased entry is not a published release.
 
 ## Unreleased
 
+## 0.18.4 — 2026-12-09
+
+### Fixed
+
+- Align the standalone HTML starter's cover, section dividers, and content
+  slides with the Quarto slide masters in both languages. Content footers
+  stay at the bottom with the label on the left and the page number on the
+  right. (#88)
+
 ## 0.18.3 — 2026-12-09
 
 ### Changed
