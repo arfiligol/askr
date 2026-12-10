@@ -5,6 +5,20 @@ derive from these entries; an Unreleased entry is not a published release.
 
 ## Unreleased
 
+## 0.19.0 — 2026-12-10
+
+### Added
+
+- Author a one- to three-level slide header path and an independent footer
+  label. Contents groups slides by the first header level, including decks
+  without section dividers. The bilingual academic example is available as
+  an editable starter and a single-file HTML presentation. (#108)
+
+### Fixed
+
+- Restore continuous dragging and audience synchronization for range
+  controls in the portable presenter preview after a language switch. (#109)
+
 ## 0.18.4 — 2026-12-09
 
 ### Fixed

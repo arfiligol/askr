@@ -10,7 +10,7 @@ description: 以同一份 Quarto 教材建置 Askr 文章與簡報。
 在 Quarto 專案目錄安裝正式版擴充套件，並建立教材與本機圖片資料夾。
 
 ```bash
-quarto add arfiligol/askr@v0.18.4 --no-prompt
+quarto add arfiligol/askr@v0.19.0 --no-prompt
 mkdir -p lesson/assets
 ```
 
@@ -132,6 +132,33 @@ Quarto 會在專案設定的輸出目錄中，將兩份 HTML 放在同一個位�
 | 講者提示 | 將給講者的提示與提問放入 `::: {.notes}`。 |
 
 章節頁標題會成為後續投影片的頁首標籤。可在 `askr-revealjs` 格式設定中加入 Reveal 的 `footer` 與 `slide-number`。主題與亮暗模式由工具列選擇，網址也會記錄目前選項，例如 `slides.html?theme=spring-glass&mode=dark`。
+
+## 分別設定投影片頁首與頁尾
+
+在投影片標題加入 `data-askr-header`，用 JSON 陣列依序填寫階層。大多數投影片用一到兩級短標籤即可。目錄會以第一級標籤歸納連續投影片，再列出各頁標題供跳轉。頁首也可以沿用前一張章節頁的標題。
+
+```markdown
+### 參考激發與場的縮放 {#field-scaling data-askr-header='["理論基礎","靜電場"]'}
+
+端點電壓決定對應的參考激發場如何縮放。
+
+:::: {.content-visible when-format="revealjs"}
+::: {.footer}
+端點電壓如何決定場強？
+:::
+::::
+```
+
+單頁的 `.footer` 優先使用，沒有設定時沿用全份簡報的 `footer` 選項。頁碼仍由 Askr 顯示。[獨立 HTML 範例](authoring-html.qmd)展示如何用這套方式組織沒有分隔頁的雙語簡報。
+
+要讓 Quarto 產生的封面加入目錄分類，可在 Reveal 格式的 `title-slide-attributes` 設定第一級標籤。以行內 HTML 和 HTML 實體保留 JSON 的引號。
+
+```yaml
+format:
+  askr-revealjs:
+    title-slide-attributes:
+      data-askr-header: '`[&quot;導論&quot;]`{=html}'
+```
 
 ## 試用可離線播放的 2Q1C 範例
 

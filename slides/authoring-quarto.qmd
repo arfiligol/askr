@@ -10,7 +10,7 @@ Create one lesson in `.qmd` and render it as both an article and a presentation.
 From your Quarto project directory, install the released extension and create a folder for the lesson and its local figure.
 
 ```bash
-quarto add arfiligol/askr@v0.18.4 --no-prompt
+quarto add arfiligol/askr@v0.19.0 --no-prompt
 mkdir -p lesson/assets
 ```
 
@@ -132,6 +132,33 @@ Run `quarto preview .` from the project directory and open the lesson’s articl
 | Speaker prompts | Put private-to-the-audience cues and prompts in `::: {.notes}`. |
 
 The section divider title becomes the chapter label on following slides. `footer` and `slide-number` are Reveal options under `askr-revealjs`. Choose a palette and appearance with the toolbar; the selected theme is shareable in the URL, for example `slides.html?theme=spring-glass&mode=dark`.
+
+## Give slides independent headers and footers
+
+Add `data-askr-header` to a slide heading. The JSON array gives the levels in order. Use one or two short levels for most slides. Contents groups consecutive slides by the first level and links to each slide title. The header can also inherit the preceding section divider title.
+
+```markdown
+### Reference excitation and field scaling {#field-scaling data-askr-header='["Theory","Electrostatics"]'}
+
+A terminal voltage scales its reference excitation field.
+
+:::: {.content-visible when-format="revealjs"}
+::: {.footer}
+How does terminal voltage determine the field?
+:::
+::::
+```
+
+The slide's `.footer` overrides the deck-wide `footer` option and keeps the native page number. See the [standalone HTML example](authoring-html.qmd) for a bilingual deck organized this way without section divider slides.
+
+To group the generated cover, set its first heading level under `title-slide-attributes` in the Reveal format settings. The raw HTML inline and entities keep Quarto from typographically changing the JSON quotation marks.
+
+```yaml
+format:
+  askr-revealjs:
+    title-slide-attributes:
+      data-askr-header: '`[&quot;Introduction&quot;]`{=html}'
+```
 
 ## Try the offline 2Q1C example
 

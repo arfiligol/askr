@@ -13,6 +13,15 @@ How much can a circuit's frequencies tell us about its local electric fields? Th
 [Try the Plotly slide](floating-2q1c/slides.html#/regional-participation){.btn .askr-slides-action}
 :::
 
+## Academic talk with a hierarchical header {#academic-talk}
+
+This eight-slide bilingual example uses short header paths to group slides in Contents. A separate footer gives the research question or context for each slide.
+
+::: {.askr-slides-actions role="group" aria-label="Academic talk actions"}
+[Open the single-file example](assets/askr-slides-html-example.html){.btn .askr-slides-action .askr-slides-action-primary}
+[View the authoring guide](authoring-html.qmd){.btn .askr-slides-action}
+:::
+
 ## Compare the templates
 
 Each link opens the same presentation. Change the theme or appearance from the presentation controls to compare the current slide in place.

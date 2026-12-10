@@ -1,0 +1,27 @@
+{
+  "mode": "inline",
+  "longTitle": "Interferometric Purcell Filter",
+  "versions": [
+    {
+      "label": "0.18.4",
+      "root": "./",
+      "latest": true
+    },
+    {
+      "label": "0.17.1",
+      "root": "../v0.17.1/zh-TW/"
+    },
+    {
+      "label": "0.16.2",
+      "root": "../v0.16.2/zh-TW/"
+    },
+    {
+      "label": "0.15.4",
+      "root": "../v0.15.4/zh-TW/"
+    },
+    {
+      "label": "0.14.0",
+      "root": "../v0.14.0/zh-TW/"
+    }
+  ]
+}

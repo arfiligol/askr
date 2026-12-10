@@ -13,6 +13,15 @@ description: 瀏覽科學教材並比較 Reveal.js 配色。
 [試用 Plotly 投影片](floating-2q1c/slides.html#/regional-participation){.btn .askr-slides-action}
 :::
 
+## 帶有階層式頁首的學術簡報 {#academic-talk}
+
+八張雙語投影片以簡短的頁首路徑在目錄中分組。每頁另有獨立頁尾，顯示研究問題或當頁脈絡。
+
+::: {.askr-slides-actions role="group" aria-label="學術簡報範例操作"}
+[開啟單檔範例](assets/askr-slides-html-example.html){.btn .askr-slides-action .askr-slides-action-primary}
+[閱讀編寫指南](authoring-html.qmd){.btn .askr-slides-action}
+:::
+
 ## 比較範本
 
 每個連結都開啟同一份簡報。播放時可用控制項切換主題與亮暗模式，留在同一張投影片比較效果。

@@ -288,11 +288,10 @@
     session.currentFrame = currentFrame.frame;
     session.upcomingFrame = upcomingFrame.frame;
     const generation = session.generation;
-    const [currentWritten, upcomingWritten] = await Promise.all([
-      writeAfterFrameNavigation(currentFrame.frame, currentFrame.html, () => session.currentFrame === currentFrame.frame && session.generation === generation),
-      writeAfterFrameNavigation(upcomingFrame.frame, upcomingFrame.html, () => session.upcomingFrame === upcomingFrame.frame && session.generation === generation)
-    ]);
-    if (!currentWritten || !upcomingWritten) return;
+    // Initialize both blank previews in the task that attached them. Deferring
+    // the write can break native range dragging in a retained presenter window.
+    writeIntoBlankFrame(currentFrame.frame, currentFrame.html);
+    writeIntoBlankFrame(upcomingFrame.frame, upcomingFrame.html);
     const [currentReady, upcomingReady] = await Promise.all([
       waitForReveal(currentFrame.frame),
       waitForReveal(upcomingFrame.frame)

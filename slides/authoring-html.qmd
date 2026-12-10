@@ -5,7 +5,7 @@ description: Edit an Askr Reveal.js starter and package it for offline playback.
 
 Edit the Reveal.js slides directly in HTML. The editable project runs over local HTTP. The finished single-file export opens directly in a browser.
 
-The [standalone starter ZIP](assets/askr-slides-html-starter.zip) contains an eight-slide 2Q1C lesson in English and Traditional Chinese, Askr's controls and theme, local Reveal.js and MathJax 4 resources, and `README-standalone-authoring.md`.
+The starter contains an eight-slide lesson on a floating two-qubit, one-coupler circuit (2Q1C) in English and Traditional Chinese. It includes Askr's controls and theme, local Reveal.js and MathJax 4 resources, and `README-standalone-authoring.md`. [Download the editable starter ZIP](assets/askr-slides-html-starter.zip) or [open the same lesson as a single-file example](assets/askr-slides-html-example.html).
 
 ## 1. Unpack the starter and preview it over HTTP
 
@@ -21,28 +21,50 @@ Open `http://127.0.0.1:8000/en/index.html` or `http://127.0.0.1:8000/zh-TW/index
 
 ## 2. Edit the language pages and keep slide IDs aligned
 
-Edit `en/index.html` and `zh-TW/index.html`. Each direct child `<section>` inside `.reveal .slides` is one slide. Give corresponding `<section>` elements the same stable `id` in both files. This keeps the current slide and its presenter memo when switching languages. Put presenter notes inside `<aside class="notes">` and keep the existing controls, language link, and presenter bridge in each page.
+Edit `en/index.html` and `zh-TW/index.html`. Each direct child `<section>` inside `.reveal .slides` is one slide. Give corresponding slides the same stable `id` and matching category structure in both files. The ID keeps the current slide and its presenter memo when switching languages. Keep the existing controls, language link, and presenter bridge in each page.
 
-Use the same slide classes and heading levels as Quarto's generated Reveal.js pages so the Askr slide masters recognize the cover, divider, and content layouts. Keep the cover as `#title-slide` with `h1.title`, `.subtitle`, and `.quarto-title-authors`. Use `.date` when the cover includes a date. A section divider uses `class="title-slide slide level2 askr-section center"`, a direct `h2`, and a following `.askr-slide-kicker` div containing a paragraph. Every content slide uses `class="slide level3"` and a direct `h3`. The theme adds the section label and bottom footer/page number to those canonical slides; do not replace those with custom footer selectors.
+Use Quarto's slide master markup so Askr recognizes the cover and content layouts. Use `#title-slide` with `h1.title`, `.subtitle`, and `.quarto-title-authors` for the cover and add `.date` if needed. Use `class="slide level3"` and a direct `h3` for content slides. The starter's extra `askr-html-slide` class sizes its body text and equations for the 16:9 canvas. For Markdown authoring, see [the Quarto guide](authoring-quarto.qmd).
+
+### Add a header path, slide title, and footer
+
+Set `data-askr-header` on the slide's `<section>` to a JSON array of one to three non-empty strings. Each string is one level. Start with one or two levels and add a third when it helps place the topic. Punctuation within a string stays part of that label. Askr joins levels with ` · ` in English and `．` in Traditional Chinese.
 
 ```html
-<section id="title-slide" class="quarto-title-block center">
+<section id="title-slide" class="quarto-title-block center" data-askr-header='["Introduction"]'>
   <h1 class="title">Presentation title</h1>
   <p class="subtitle">Presentation subtitle</p>
   <div class="quarto-title-authors">Author name</div>
-  <p class="date">2026-12-08</p>
 </section>
-<section id="section-id" class="title-slide slide level2 askr-section center">
-  <h2>Section title</h2>
-  <div class="askr-slide-kicker"><p>Section context</p></div>
-</section>
-<section id="content-id" class="slide level3 askr-html-slide">
-  <h3>Content slide title</h3>
-  <!-- slide content -->
+<section id="field-basis" class="slide level3" data-askr-header='["Method","Electrostatics","Superposition"]'>
+  <h3>Mode-Field Reconstruction from Terminal Excitations</h3>
+  <p>Weight each electrostatic basis field by its terminal's mode voltage.</p>
+  <div class="footer">How do terminal voltages determine the mode field?</div>
+  <aside class="notes">Use the same reference convention for every basis field.</aside>
 </section>
 ```
 
-`askr-html-slide` is a starter-only class for keeping this example's body text and equations within its 16:9 content area. The Quarto master contract is the `slide level3` class and direct `h3`; keep those when applying your own content sizing.
+The header locates the slide within the talk. The title names the concept and appears as the link in Contents. The footer gives a short question or local context, with the page number on the opposite side. Askr reads the direct child `.footer` before falling back to the deck footer (`.reveal > .footer`). Set `data-footer="false"` on a slide to hide its footer label while keeping the page number.
+
+Contents groups consecutive slides by their first-level label and shows the page range on each category card. The cover can join the introductory category through its path, while keeping its cover layout. With optional divider pages, use `class="title-slide slide level2 askr-section center"`, a direct `h2`, and a following `.askr-slide-kicker` div containing a paragraph. A slide without an explicit path uses the most recent divider's path or, when the divider omits a path, its heading. In a deck with no dividers, assign a path to every slide you want grouped.
+
+In the starter, **Introduction** spans the cover and model scope (slides 1–2). Three adjacent two-level paths fall under **Theory** (slides 3–5). **Method** (slides 6–7) combines a three-level page, **Method · Electrostatics · Superposition**, with a two-level **Method · Regional Energy** page. The third level identifies the superposition step within electrostatics before the lesson moves on to energy integration.
+
+### Header paths for different talks
+
+The first entry in each path is the label shown in Contents. Choose the remaining entries to suit the material.
+
+| Use case | Levels | English header | Traditional Chinese header |
+|---|---:|---|---|
+| Short research proposal | 1 | Motivation | 研究動機 |
+| Literature review | 2 | Prior Work · Surface Loss | 文獻回顧．表面損耗 |
+| Method presentation | 2 | Method · Field Reconstruction | 研究方法．場重建 |
+| Research results | 2 | Results · Validation | 研究成果．驗證 |
+| Teaching | 2 | Electrostatics · Boundary Conditions | 靜電學．邊界條件 |
+| Technical report | 2 | Performance · Parameter Sweeps | 效能評估．參數掃描 |
+| Progress report | 2 | Progress · Toolchain | 目前進展．工具鏈 |
+| Longer theoretical treatment | 3 | Theory · Electrostatics · Superposition | 理論基礎．靜電場．線性疊加 |
+| Detailed course material | 3 | Numerical Methods · Finite Elements · Error Estimation | 數值方法．有限元素法．誤差估計 |
+| Detailed validation report | 3 | Validation · Mesh Convergence · Local Energy | 模擬驗證．網格收斂．局部電能 |
 
 The starter's local `assets/floating-topology.svg` is the figure used by the circuit slide. Add your figures under `assets/` and preserve the relative paths. Do not remove or relocate `site_libs/`, `mathjax/`, or `mathjax-fonts/`: the theme, Reveal runtime, equations, and fonts load from those folders.
 
@@ -52,13 +74,13 @@ The toolbar already provides Spring Glass, Tech Slate, Nordic Calm, and Coffee T
 
 ## 4. Add equations, notes, and an interactive Plotly chart
 
-Use `\(...\)` for inline TeX and `\[...\]` for displayed equations. The starter already configures its local MathJax 4 bundle and font path. Keep the setup in `<head>` and the local script references intact. Reveal notes use `<aside class="notes">`; in Speaker View, Askr shows the current slide, next-slide preview, notes, timer, and presenter tools.
+Use `\(...\)` for inline TeX and `\[...\]` for displayed equations. The starter already configures its local MathJax 4 bundle and font path. Keep the setup in `<head>` and the local script references intact. Write and translate speaker notes in `<aside class="notes">` for prerequisites and explanations. Speaker View shows the current slide's prewritten notes and provides a separate, editable presenter memo.
 
 The starter includes a working Plotly chart and its local `assets/plotly-slide.js` module. Keep the Plotly.js and chart assets in place when editing either language page. The included `README-standalone-authoring.md` documents the chart markup and local asset paths.
 
 ## 5. Validate both pages before sharing
 
-With the local server running, visit both language pages. Check all eight slides, same-ID language switching, each palette in light and dark mode, MathJax equations, speaker notes, figures, and the Plotly chart. Try the slider and hover interactions in the presentation and Speaker View. Publish the complete extracted folder to a static host to preserve local runtimes and fonts.
+With the local server running, visit both language pages. Open Contents and try a category or slide link. Follow the highlight as you move by keyboard and check that the current slide stays selected when you switch languages. Inspect the header, title, footer, and page number in light and dark modes. Check the MathJax equations, notes, figures, and Plotly chart, including the slider and hover interactions in the presentation and Speaker View. Publish the complete extracted folder to a static host to preserve local runtimes and fonts.
 
 ## 6. Package a single HTML file for playback
 

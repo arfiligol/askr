@@ -5,7 +5,7 @@ description: 編輯 Askr Reveal.js 入門範本，並封裝成離線播放檔。
 
 直接在 HTML 編輯 Reveal.js 投影片。編輯期間透過本機 HTTP 預覽；完成的單一 HTML 檔可直接用瀏覽器開啟。
 
-[獨立簡報入門 ZIP](../../slides/assets/askr-slides-html-starter.zip)包含一份八張投影片的中英文 2Q1C 教材、Askr 工具列與主題、本機 Reveal.js 和 MathJax 4 資源，以及 `README-standalone-authoring.md`。
+入門範例以雙量子位元與單一耦合器的浮接電路（2Q1C）為主題，提供八張英文及繁體中文投影片。檔案包含 Askr 工具列與主題、本機 Reveal.js 和 MathJax 4 資源，以及 `README-standalone-authoring.md`。[下載可編輯的 ZIP](../../slides/assets/askr-slides-html-starter.zip)，或[開啟同一份教材的單一 HTML 範例](assets/askr-slides-html-example.html)。
 
 ## 1. 解壓縮範例並透過 HTTP 預覽
 
@@ -21,28 +21,50 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 ## 2. 編輯語言頁面並維持投影片 ID 一致
 
-編輯 `en/index.html` 與 `zh-TW/index.html`。`.reveal .slides` 裡的每個直接子層 `<section>` 就是一張投影片。對應的中英文 `<section>` 請使用相同且固定的 `id`，切換語言時便能留在同一張投影片，並看到同一則講者備忘錄。講者備註放在 `<aside class="notes">`。每個語言頁面都要保留既有工具列、語言連結和講者檢視橋接程式。
+編輯 `en/index.html` 與 `zh-TW/index.html`。`.reveal .slides` 裡的每個直屬 `<section>` 就是一張投影片。中英文的對應投影片請使用相同且固定的 `id`，並維持對應的分類層級。切換語言時，Askr 依 `id` 保留目前的投影片及其講者備忘錄。請在兩個語言頁面保留既有工具列、語言連結和講者檢視橋接程式。
 
-投影片結構請比照 Quarto 產生的 Reveal.js 頁面，保留相同的 class 與標題層級，讓 Askr 母片正確套用封面、分節頁與內容頁版型。封面使用 `#title-slide`，包含 `h1.title`、`.subtitle`、與 `.quarto-title-authors`，有日期時放進 `.date`。分節頁使用 `class="title-slide slide level2 askr-section center"`，先放直屬 `h2`，再放含有段落的 `.askr-slide-kicker` div。每張內容頁使用 `class="slide level3"`，並以直屬 `h3` 作為標題。主題會為標準頁面加入章節標籤、底部頁尾與頁碼；不要另寫自訂頁尾選擇器。
+沿用 Quarto 的投影片母片標記，讓 Askr 識別封面與內容頁。封面使用 `#title-slide`，包含 `h1.title`、`.subtitle` 和 `.quarto-title-authors`，有日期時再加 `.date`。內容頁使用 `class="slide level3"`，標題放在直屬 `h3`。範例另用 `askr-html-slide` 調整內文與公式字級，使內容適合 16:9 版面。使用 Markdown 撰寫投影片時，請參考 [Quarto 編寫指南](authoring-quarto.qmd)。
+
+### 設定頁首路徑、投影片標題與頁尾
+
+在投影片的 `<section>` 加上 `data-askr-header`，值為包含一到三個非空字串的 JSON 陣列。每個字串各代表一層。一般使用一到兩層即可，第三層能幫助定位主題時再加上。字串內的標點仍屬於該層標籤。Askr 在繁體中文以 `．` 連接各層，英文則使用 ` · `。
 
 ```html
-<section id="title-slide" class="quarto-title-block center">
+<section id="title-slide" class="quarto-title-block center" data-askr-header='["導論"]'>
   <h1 class="title">簡報標題</h1>
   <p class="subtitle">簡報副標題</p>
   <div class="quarto-title-authors">作者姓名</div>
-  <p class="date">2026-12-08</p>
 </section>
-<section id="section-id" class="title-slide slide level2 askr-section center">
-  <h2>章節標題</h2>
-  <div class="askr-slide-kicker"><p>章節提示</p></div>
-</section>
-<section id="content-id" class="slide level3 askr-html-slide">
-  <h3>內容頁標題</h3>
-  <!-- 投影片內容 -->
+<section id="field-basis" class="slide level3" data-askr-header='["研究方法","靜電場","線性疊加"]'>
+  <h3>端點激發與模態電場重建</h3>
+  <p>以各端點的模態電壓加權疊加靜電基底電場。</p>
+  <div class="footer">端點電壓如何決定模態電場？</div>
+  <aside class="notes">各基底電場都要使用一致的參考電位定義。</aside>
 </section>
 ```
 
-`askr-html-slide` 是範例專用的 class，用來調整本文與公式大小，使內容適合 16:9 投影片。製作其他簡報時，請保留 Quarto 契約（`slide level3` 與直屬 `h3`），並依投影片內容調整字級。
+頁首標籤指出目前在簡報中的位置。投影片標題點出這一頁的概念，也會成為目錄的連結文字。頁尾標籤可放簡短的引導問題或背景說明，頁碼放在另一側。Askr 優先讀取投影片的直屬 `.footer`，其次使用整份簡報的頁尾（`.reveal > .footer`）。若要隱藏該頁的頁尾標籤並保留頁碼，可在投影片設為 `data-footer="false"`。
+
+目錄會將第一層標籤相同且相鄰的投影片歸為一類，並在各分類卡片顯示頁碼範圍。封面可透過路徑加入導論，仍沿用封面版型。若使用分節頁，請設定 `class="title-slide slide level2 askr-section center"`，先放直屬 `h2`，再放含有段落的 `.askr-slide-kicker` div。未指定路徑的投影片會沿用前一張分節頁的路徑。若該分節頁也未設定路徑，則沿用分節頁標題。沒有分節頁的簡報，可在每張要納入分類的投影片上設定路徑。
+
+入門範例把封面和模型適用範圍放在**導論**（第 1–2 頁）。接著三張相鄰投影片各用兩層路徑，同屬**理論基礎**（第 3–5 頁）。**研究方法**（第 6–7 頁）同時使用三層的**研究方法．靜電場．線性疊加**和兩層的**研究方法．區域電能**。第三層在此指出靜電場計算中的線性疊加步驟，下一頁再進入電能積分。
+
+### 不同簡報的頁首路徑範例
+
+每列路徑的第一層就是目錄分類標籤，其餘層級依內容選擇。
+
+| 使用情境 | 層數 | 繁體中文頁首 | 英文頁首 |
+|---|---:|---|---|
+| 短篇研究提案 | 1 | 研究動機 | Motivation |
+| 文獻回顧 | 2 | 文獻回顧．表面損耗 | Prior Work · Surface Loss |
+| 研究方法簡報 | 2 | 研究方法．場重建 | Method · Field Reconstruction |
+| 研究成果 | 2 | 研究成果．驗證 | Results · Validation |
+| 課堂教學 | 2 | 靜電學．邊界條件 | Electrostatics · Boundary Conditions |
+| 技術報告 | 2 | 效能評估．參數掃描 | Performance · Parameter Sweeps |
+| 進度報告 | 2 | 目前進展．工具鏈 | Progress · Toolchain |
+| 較長的理論說明 | 3 | 理論基礎．靜電場．線性疊加 | Theory · Electrostatics · Superposition |
+| 詳細課程教材 | 3 | 數值方法．有限元素法．誤差估計 | Numerical Methods · Finite Elements · Error Estimation |
+| 詳細驗證報告 | 3 | 模擬驗證．網格收斂．局部電能 | Validation · Mesh Convergence · Local Energy |
 
 範例電路圖使用本機的 `assets/floating-topology.svg`。新增圖片時也放入 `assets/` 並維持相對路徑。不要移除或搬動 `site_libs/`、`mathjax/` 或 `mathjax-fonts/`：主題、Reveal 執行環境、公式及字體都從這些資料夾載入。
 
@@ -52,13 +74,13 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 ## 4. 加入公式、講者備註與互動式 Plotly 圖
 
-行內 TeX 使用 `\(...\)`，獨立公式使用 `\[...\]`。範例已設定本機 MathJax 4 與字體路徑，請保留 `<head>` 內的設定及本機腳本連結。Reveal 講者備註使用 `<aside class="notes">`；Askr 講者檢視頁會顯示目前投影片、下一張預覽、備註、計時器與講者工具。
+行內 TeX 使用 `\(...\)`，獨立公式使用 `\[...\]`。範例已設定本機 MathJax 4 與字體路徑，請保留 `<head>` 內的設定及本機腳本連結。使用 `<aside class="notes">` 撰寫各語言的講者備註，補充先備知識與說明。Askr 講者檢視會顯示目前投影片上預先寫好的講者備註，並提供獨立的可編輯講者備忘錄。
 
 範例已包含可操作的 Plotly 圖表與本機 `assets/plotly-slide.js` 模組。編輯任一語言頁時，請保留 Plotly.js 與圖表資源。圖表標記與本機資源路徑見 ZIP 內的 `README-standalone-authoring.md`。
 
 ## 5. 分享前檢查兩份頁面
 
-保持本機伺服器運作，分別檢查兩個語言頁面：八張投影片、中英文同 ID 切換、四套主題的亮暗模式、MathJax 公式、講者備註、圖片與 Plotly 圖表。也請在簡報和講者檢視中試用滑桿與 Hover。部署到靜態網站時，請發布整個解壓縮資料夾，讓本機執行環境與字體都能載入。
+保持本機伺服器運作，分別檢查兩個語言頁面。開啟目錄並點選分類或投影片連結，確認用鍵盤翻頁時目前頁面的醒目提示會跟著更新，切換語言也會留在對應投影片。在亮暗模式下查看頁首、標題、頁尾和頁碼。檢查 MathJax 公式、講者備註、圖片與 Plotly 圖表，並在簡報和講者檢視中試用滑桿及懸停提示。部署到靜態網站時，請發布整個解壓縮資料夾，讓本機執行環境與字體都能載入。
 
 ## 6. 封裝成單一 HTML 檔供播放
 
