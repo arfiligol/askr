@@ -10,7 +10,8 @@ version and archive retention.
 
 | Site | Path | Status |
 | --- | --- | --- |
-| 0.18.4 | `/` | Current site |
+| 0.19.0 | `/` | Current site |
+| 0.18.4 | `/v0.18.4/` | Archived site |
 | 0.17.1 | `/v0.17.1/` | Snapshot of the published 0.17.1 site |
 | 0.16.2 | `/v0.16.2/` | Snapshot of the published 0.16.2 site |
 | 0.15.4 | `/v0.15.4/` | Snapshot of the published 0.15.4 site |
@@ -33,7 +34,8 @@ menu begins at v0.14.0; older Chinese snapshots keep their frozen manifests.
   "mode": "inline",
   "longTitle": "Interferometric Purcell Filter",
   "versions": [
-    {"label": "0.18.4", "root": "/", "latest": true},
+    {"label": "0.19.0", "root": "/", "latest": true},
+    {"label": "0.18.4", "root": "/v0.18.4/"},
     {"label": "0.17.1", "root": "/v0.17.1/"},
     {"label": "0.16.2", "root": "/v0.16.2/"},
     {"label": "0.15.4", "root": "/v0.15.4/"},

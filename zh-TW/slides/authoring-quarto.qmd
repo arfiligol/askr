@@ -10,7 +10,7 @@ description: 以同一份 Quarto 教材建置 Askr 文章與簡報。
 在 Quarto 專案目錄安裝正式版擴充套件，並建立教材與本機圖片資料夾。
 
 ```bash
-quarto add arfiligol/askr@v0.18.4 --no-prompt
+quarto add arfiligol/askr@v0.19.0 --no-prompt
 mkdir -p lesson/assets
 ```
 
