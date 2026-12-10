@@ -586,6 +586,17 @@ body.print-pdf .askr-slides-controls { display: none !important; }
   overflow: hidden;
   text-overflow: ellipsis;
 }
+/* One or two lines fit in the existing band at the same font size. */
+.reveal .slides section.slide[data-askr-contents-group]:not(.askr-section):not(#title-slide) > .askr-slide-chapter > span {
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  bottom: 5px;
+  display: -webkit-box;
+  overflow-wrap: anywhere;
+  position: absolute;
+  text-transform: none;
+  white-space: normal;
+}
 .reveal .slides section.slide:not(.askr-section):not(#title-slide) > .askr-slide-chapter::after {
   background: var(--askr-slide-accent);
   bottom: .5px;
@@ -620,6 +631,7 @@ body.print-pdf .askr-slides-controls { display: none !important; }
 .reveal .askr-slide-footer-label :is(p, a) { color: inherit; margin: 0; }
 .reveal .askr-slide-page-number { flex: none; margin-left: auto; }
 .reveal .askr-slide-footer-label a { pointer-events: auto; }
+.reveal[data-askr-slide-chrome-applied="true"] .slides section.slide:not(.askr-section):not(#title-slide) > .footer,
 .reveal[data-askr-slide-footer-copied="true"] > .footer,
 .reveal[data-askr-slide-numbers-copied="true"] > .slide-number { display: none !important; }
 @media (max-width: 700px) {
