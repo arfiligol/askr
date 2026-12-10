@@ -1,27 +1,33 @@
-<section id="title-slide" data-id="title-slide" class="quarto-title-block center">
+<section id="title-slide" data-id="title-slide" class="quarto-title-block center" data-askr-header='["Introduction"]'>
   <h1 class="title">From floating topology to local interface participation</h1>
   <p class="subtitle">SUPERCONDUCTING CIRCUITS · MODEL TO FIELD<br>A two-qubit, one-coupler example follows the model from circuit coordinates to regional electric energy.</p>
   <div class="quarto-title-authors">Askr · Scientific documentation</div>
+  <aside class="notes">2Q1C means two qubits and one coupler. The lesson assumes familiarity with capacitance, small-signal eigenmodes, and electric-field energy. Use the circuit model to explain relative island voltages, then introduce the field calculation needed to estimate interface participation.</aside>
 </section>
-<section id="chapter-topology" data-id="topology-to-modes" class="title-slide slide level2 askr-section center">
-  <h2>Start with the floating islands</h2>
-  <div class="askr-slide-kicker"><p>FROM TOPOLOGY TO MODES<br>The circuit model supplies candidate modes. It does not yet describe the spatial fields at an interface.</p></div>
+<section id="chapter-topology" data-id="topology-to-modes" class="slide level3 askr-html-slide" data-askr-header='["Introduction"]'>
+  <h3>Scope of the Lumped Circuit Model</h3>
+  <p>A floating circuit model gives candidate mode frequencies and relative island voltages. Estimating the electric energy at an interface also requires a spatial field.</p>
+  <p>The calculation starts from the circuit topology, uses the mode voltages to weight terminal basis fields, and integrates the reconstructed field energy over a specified region.</p>
+  <div class="footer">What can a circuit model tell us about an interface?</div>
+  <aside class="notes">Introduce a floating island as a conductor with no direct conducting path to the reference, even though it couples capacitively. The circuit and field models must agree on how terminal excitations and voltage reference are defined.</aside>
 </section>
-<section id="circuit-model" data-id="circuit-model" class="slide level3 askr-html-slide">
-  <h3>Eight islands form three floating subsystems</h3>
+<section id="circuit-model" data-id="circuit-model" class="slide level3 askr-html-slide" data-askr-header='["Theory","Circuit Topology"]'>
+  <h3>Eight Islands and Three Floating Subsystems</h3>
   <img src="../assets/floating-topology.svg" alt="Conceptual topology of eight floating islands. Three pairs have junction branches and shunt capacitance; both passive pads couple to the two coupler terminals, and every island has capacitance to reference G." class="topology">
   <p>Each qubit and the coupler has a junction branch. The two passive pads couple capacitively to neighboring islands and both coupler terminals. Every island couples to reference G through capacitance, not a conducting connection.</p>
+  <div class="footer">How do floating islands couple to the reference?</div>
   <aside class="notes">This is a conceptual topology, not device geometry or a parameterized netlist. The full capacitance matrix includes mutual and parasitic terms; floating charge constraints must be handled before reducing to independent coordinates.</aside>
 </section>
-<section id="normal-modes" data-id="normal-modes" class="slide level3 askr-html-slide">
-  <h3>Linearization gives a generalized eigenproblem</h3>
+<section id="normal-modes" data-id="normal-modes" class="slide level3 askr-html-slide" data-askr-header='["Theory","Linearized Circuit"]'>
+  <h3>Generalized Eigenproblem for Normal Modes</h3>
   <p>Near a stable operating point, the small-signal lumped circuit is described by a capacitance matrix <em>C</em> and stiffness matrix <em>K</em>.</p>
   <div class="equation">\[\mathbf K\mathbf v_m=\omega_m^2\mathbf C\mathbf v_m\]</div>
   <p>The eigenvalue gives a candidate angular frequency. The eigenvector gives relative island voltages. Its normalization must be stated before amplitudes are compared.</p>
+  <div class="footer">How are mode frequencies and relative voltages determined?</div>
   <aside class="notes">For a conservative reciprocal circuit, C is positive definite on the chosen independent coordinates and K is symmetric. This is a linearized model; nonlinear junction dynamics and drive-dependent effects require more analysis.</aside>
 </section>
-<section id="frequency-is-not-field" data-id="frequency-is-not-field" class="slide level3 askr-html-slide">
-  <h3>The same spectrum can have different coordinate weights</h3>
+<section id="frequency-is-not-field" data-id="frequency-is-not-field" class="slide level3 askr-html-slide" data-askr-header='["Theory","Spectral Ambiguity"]'>
+  <h3>Regional Weights at Fixed Spectrum</h3>
   <p>Consider the dimensionless example \(\mathbf C=\mathbf I\), \(\mathbf K(\theta)=\mathbf R(\theta)\operatorname{diag}(1,4)\mathbf R(\theta)^\mathsf T\), and region projector \(\mathbf P_1=\operatorname{diag}(1,0)\).</p>
   <div class="equation">\[\omega_1=1,\quad \omega_2=2,\quad p_{1,1}=\cos^2\theta\]</div>
   <p>Rotating the eigenvectors changes the weight in region 1 while the two eigenfrequencies stay fixed. This toy model shows why frequency agreement alone cannot establish local participation.</p>
@@ -33,23 +39,26 @@
   <div id="regional-participation-plot" role="img" aria-label="Interactive Plotly chart of normalized coordinate weights in two regions for two modes. The mixing angle changes the weights while the toy eigenfrequencies remain fixed." aria-describedby="mixing-model-note" data-askr-presenter-hover></div>
 </div>
 <p id="mixing-model-note" class="askr-figure-note">Adjust θ, hover for weights, or drag to zoom. Dimensionless model, not device data.</p>
+  <div class="footer">Does frequency agreement determine regional weights?</div>
 </section>
-<section id="field-basis" data-id="field-basis" class="slide level3 askr-html-slide">
-  <h3>Reconstruct the mode field before integrating energy</h3>
+<section id="field-basis" data-id="field-basis" class="slide level3 askr-html-slide" data-askr-header='["Method","Electrostatics","Superposition"]'>
+  <h3>Mode-Field Reconstruction from Terminal Excitations</h3>
   <p>For each independent terminal excitation, solve an electrostatic basis field \(\mathbf b_i(\mathbf r)\) under a declared reference convention.</p>
   <div class="equation">\[\mathbf E_m(\mathbf r)=\sum_i v_{m,i}\,\mathbf b_i(\mathbf r)\]</div>
   <p>Linearity gives the field superposition. Energy is quadratic, so relative signs and cross terms matter. Separate scalar participations from basis runs cannot generally be added to obtain the modal result.</p>
+  <div class="footer">How do terminal voltages determine the mode field?</div>
   <aside class="notes">Basis fields must use a consistent geometry, material model, terminal convention, and normalization. A basis response is not itself the device mode.</aside>
 </section>
-<section id="surface-participation" data-id="surface-participation" class="slide level3 askr-html-slide">
-  <h3>A regional participation is an electric-energy ratio</h3>
+<section id="surface-participation" data-id="surface-participation" class="slide level3 askr-html-slide" data-askr-header='["Method","Regional Energy"]'>
+  <h3>Regional Electric-Energy Participation</h3>
   <p>For a declared region R with real, linear, nondispersive permittivity \(\epsilon(\mathbf r)\), define</p>
   <div class="equation">\[p_{m,R}=\frac{\int_R\epsilon(\mathbf r)|\mathbf E_m(\mathbf r)|^2\,\mathrm dV}{\int_{\mathrm{device}}\epsilon(\mathbf r)|\mathbf E_m(\mathbf r)|^2\,\mathrm dV}\]</div>
   <p>This ratio is not a lifetime prediction by itself. Loss tangents, other loss channels, and the validity of the interface model are separate inputs.</p>
+  <div class="footer">Which energy belongs in the denominator?</div>
   <aside class="notes">If R covers only selected materials, the denominator still represents the declared device domain. For lossy dispersive media or kinetic inductance, use the appropriate constitutive and energy terms.</aside>
 </section>
-<section id="validation" data-id="validation" class="slide level3 askr-html-slide">
-  <h3>Validate the quantity you intend to use</h3>
+<section id="validation" data-id="validation" class="slide level3 askr-html-slide" data-askr-header='["Validation"]'>
+  <h3>Validation of Modal Participation</h3>
   <ul>
     <li>Pair the same mode, checking both frequency and island-voltage pattern.</li>
     <li>Compare terminal basis fields and reconstructed spatial fields.</li>
@@ -57,5 +66,6 @@
     <li>Check mesh, edge treatment, and integration convergence.</li>
   </ul>
   <p>A dielectric-loss estimate needs defensible regional participations and loss parameters; converting quality factor to lifetime also needs the mode frequency and other relevant channels.</p>
+  <div class="footer">Which comparisons support a dielectric-loss estimate?</div>
   <aside class="notes">A small field projection residual supports the basis representation but does not validate material assumptions. A large residual should trigger mesh, transfer, and phase-alignment checks before interpreting participation differences.</aside>
 </section>

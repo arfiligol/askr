@@ -1,8 +1,8 @@
 # Authoring standalone Askr slides / 編寫獨立 Askr 簡報
 
-This bilingual starter is an editable, multi-file Reveal.js presentation. It demonstrates eight slides, Askr's local presentation controls, MathJax 4, and a working Plotly chart. It does not require Quarto to play or edit the HTML pages.
+This editable Reveal.js starter follows a floating two-qubit, one-coupler circuit (2Q1C) across eight slides. It groups slides in Contents by their header paths, with local Askr controls, MathJax 4, and an interactive Plotly chart. Edit and play the two HTML pages directly.
 
-這份雙語範例是可編輯的多檔案 Reveal.js 簡報，包含八張投影片、Askr 簡報控制項、MathJax 4 與可操作的 Plotly 圖表。播放或編輯 HTML 頁面不需要 Quarto。
+這份可編輯的 Reveal.js 入門範例以雙量子位元與單一耦合器的浮接電路（2Q1C）為主題。八張投影片依頁首路徑在目錄中分類，附有本機 Askr 簡報控制項、MathJax 4 與互動式 Plotly 圖表。可直接編輯及播放兩個語言的 HTML 頁面。
 
 ## Files / 檔案
 
@@ -24,57 +24,55 @@ Edit the `<section>` elements in both `en/index.html` and `zh-TW/index.html`. Gi
 
 請直接編輯 `en/index.html` 與 `zh-TW/index.html` 的 `<section>`。每張投影片使用唯一的 HTML `id`，兩個語言檔的對應投影片共用相同的 `id`。Askr 會以 HTML `id` 在切換語言時保留目前頁面與講者備忘錄，也用來配對離線版的投影片。
 
-The current eight-slide sequence is:
+| Pages / 頁碼 | Contents category / 目錄分類 | Slide IDs / 投影片 ID |
+|---:|---|---|
+| 1–2 | Introduction / 導論 | `title-slide`, `chapter-topology` |
+| 3–5 | Theory / 理論基礎 | `circuit-model`, `normal-modes`, `frequency-is-not-field` |
+| 6–7 | Method / 研究方法 | `field-basis`, `surface-participation` |
+| 8 | Validation / 模擬驗證 | `validation` |
 
-1. Title — `title-slide`
-2. Topology divider — `topology-to-modes`
-3. Circuit topology — `circuit-model`
-4. Normal modes — `normal-modes`
-5. Isospectral regional weights and interactive Plotly — `frequency-is-not-field`
-6. Field basis — `field-basis`
-7. Regional participation — `surface-participation`
-8. Validation — `validation`
+## Header, title, and footer / 頁首、標題與頁尾
 
-## Keep the Quarto slide-master contract / 沿用 Quarto 投影片母片的標記契約
+Keep Quarto's master markup so Askr recognizes the cover and content layouts. Use `#title-slide` with `h1.title`, `.subtitle`, and `.quarto-title-authors` for the cover and add `.date` if needed. Use `class="slide level3"` and a direct `h3` for each content slide. The starter's extra `askr-html-slide` class sizes its body text and equations for the 16:9 canvas.
 
-The HTML source uses the same section classes and heading levels as Quarto-generated Reveal.js slides. Keep these structural markers so the compiled Askr theme applies its existing cover, divider, content, chapter-label, footer, and page-number rules. Do not add a second set of author selectors for these masters.
+沿用 Quarto 的母片標記，讓 Askr 識別封面與內容頁。封面使用 `#title-slide`，包含 `h1.title`、`.subtitle` 和 `.quarto-title-authors`，有日期時再加 `.date`。內容頁使用 `class="slide level3"`，標題放在直屬 `h3`。範例另用 `askr-html-slide` 調整內文與公式字級，使內容適合 16:9 版面。
 
-HTML 原始碼沿用 Quarto 產生的 Reveal.js 投影片 class 與標題層級。請保留以下結構標記，讓編譯後的 Askr 主題套用既有封面、分節頁、內容頁、章節標籤、頁尾與頁碼樣式。不要另外建立一組作者選擇器來重做這些母片。
+Set `data-askr-header` to a JSON array of one to three non-empty strings, one per level. Use one or two levels unless a third helps locate the topic. Askr joins levels with ` · ` in English and `．` in Traditional Chinese. Punctuation within a string stays part of that label.
+
+將 `data-askr-header` 設成包含一到三個非空字串的 JSON 陣列，每個字串各代表一層。一般用一到兩層，第三層能幫助定位主題時再加上。Askr 在英文以 ` · ` 連接各層，繁體中文則用 `．`。字串內的標點仍屬於該層標籤。
 
 ```html
-<section id="title-slide" class="quarto-title-block center">
-  <h1 class="title">Presentation title</h1>
-  <p class="subtitle">Presentation subtitle</p>
-  <div class="quarto-title-authors">Author name</div>
-  <p class="date">2026-12-08</p>
-</section>
-<section id="section-id" class="title-slide slide level2 askr-section center">
-  <h2>Section title</h2>
-  <div class="askr-slide-kicker"><p>Section context</p></div>
-</section>
-<section id="content-id" class="slide level3 askr-html-slide">
-  <h3>Content slide title</h3>
-  <!-- slide content -->
+<section id="field-basis" class="slide level3" data-askr-header='["Method","Electrostatics","Superposition"]'>
+  <h3>Mode-Field Reconstruction from Terminal Excitations</h3>
+  <p>Weight each electrostatic basis field by its terminal's mode voltage.</p>
+  <div class="footer">How do terminal voltages determine the mode field?</div>
+  <aside class="notes">Use the same reference convention for every basis field.</aside>
 </section>
 ```
 
-`askr-html-slide` is a starter-only class that sizes body text and equations for this example's 16:9 content area. When writing a different deck, retain the Quarto contract (`slide level3` and direct `h3`) and adjust body sizing to fit its content.
+The header shows where the slide fits in the talk. Contents groups consecutive slides by their first-level label, shows the page ranges, and uses the slide titles as links. Give the cover a path such as `["Introduction"]` to include it in the corresponding category.
 
-`askr-html-slide` 是此範例專用的 class，用來調整本文與公式大小，使內容適合 16:9 投影片。編寫其他簡報時，請保留 Quarto 標記契約（`slide level3` 與直屬 `h3`），再依內容調整本文大小。
+頁首指出這張投影片在簡報中的位置。目錄依第一層標籤將相鄰的投影片歸類，顯示頁碼範圍，並以各投影片標題作為連結文字。為封面設定路徑，例如 `["導論"]`，即可讓封面加入對應分類。
 
-封面使用 `#title-slide`、`h1.title`、`.subtitle` 與 `.quarto-title-authors`，有日期時放進 `.date`。分節頁使用 `title-slide slide level2 askr-section center`，先放直屬 `h2`，再放含有段落的 `.askr-slide-kicker` div。內容頁使用 `slide level3`，標題為直屬 `h3`。所有投影片 section 都需要穩定且唯一的 `id`；同一張投影片在英文與繁體中文頁面要使用相同 `id`。
+For a continuous deck like the starter, set the path on each slide that belongs to a category. If you use dividers, add `title-slide slide level2 askr-section center` to each divider, with a direct `h2` followed by a `.askr-slide-kicker` div containing a paragraph. Slides without their own paths inherit the most recent divider's path or its heading.
 
-The cover uses `#title-slide`, `h1.title`, `.subtitle`, and `.quarto-title-authors`. Use `.date` when the cover includes a date. A divider uses `title-slide slide level2 askr-section center`, with a direct `h2` followed by a `.askr-slide-kicker` div containing a paragraph. A content slide uses `slide level3` and a direct `h3` for its title. Every slide section needs a stable, unique `id`; use the same `id` for the corresponding slide in both language pages.
+若製作像入門範例一樣的連續簡報，請為每張要納入分類的投影片設定路徑。若使用分節頁，請加入 `title-slide slide level2 askr-section center`，先放直屬 `h2`，再放含有段落的 `.askr-slide-kicker` div。沒有設定路徑的投影片會沿用前一張分節頁的路徑或標題。
 
-目前八張投影片依序為：封面、拓撲章節頁、電路拓撲、正規模態、等譜區域權重與互動 Plotly 圖表、場基底、區域參與率、驗證。
+Use the footer for a short guiding question or local context. Askr uses the slide's direct child `.footer` when provided, then the deck footer (`.reveal > .footer`) as the default. Set `data-footer="false"` to hide that slide's footer label. The page number stays on the opposite side.
+
+頁尾適合放簡短的引導問題或背景。Askr 優先使用投影片直屬的 `.footer`，其次使用整份簡報的頁尾（`.reveal > .footer`）。設定 `data-footer="false"` 可隱藏該頁的頁尾標籤，頁碼仍會顯示在另一側。
+
+For bilingual examples from research, teaching, and technical reports, see [Standalone HTML](https://arfiligol.github.io/askr/slides/authoring-html.html) / [獨立 HTML](https://arfiligol.github.io/askr/zh-TW/slides/authoring-html.html).
+
+## Notes and chart / 講者備註與圖表
+
+Write and translate author notes in `<aside class="notes">` for prerequisites and explanations. Speaker View displays the current slide's prewritten notes. Use the separate editable presenter memo to record drafts during playback.
+
+使用 `<aside class="notes">` 撰寫各語言的講者備註，記下先備知識和補充說明。講者檢視會顯示目前投影片上預先寫好的講者備註。播放時可用獨立的講者備忘錄記下臨時筆記。
 
 Slide 5 is a real, local Plotly chart. Its slider changes an exactly isospectral, dimensionless two-coordinate model; it is an explanatory example, not measured device data. Edit the interaction in `assets/plotly-slide.js` and the chart's text and accessible labels in both language pages. Keep the model description and displayed quantities consistent.
 
 第 5 張使用本機 Plotly 圖表。滑桿會改變一個精確等譜、無因次的二座標模型；它是用來解釋概念的範例，不是元件量測資料。請在 `assets/plotly-slide.js` 修改互動，在兩個語言頁面修改說明與無障礙標籤，並保持模型描述與圖表數值一致。
-
-Use `<aside class="notes">...</aside>` for speaker notes. The native Reveal Notes view and Askr Presenter controls read those notes. Theme controls use the existing palette tokens; set `data-askr-palette` and `data-askr-theme` on `<html>` to choose a palette and `light` or `dark` mode.
-
-講者備註使用 `<aside class="notes">...</aside>`。Reveal Notes 與 Askr Presenter 會讀取這些備註。主題控制項沿用既有色彩 token；在 `<html>` 設定 `data-askr-palette` 與 `data-askr-theme`，選擇色盤及 `light` 或 `dark` 模式。
 
 ## Preview locally / 本機預覽
 
@@ -90,6 +88,10 @@ python3 -m http.server 8000 --bind 127.0.0.1
 Open `http://127.0.0.1:8000/en/` or `http://127.0.0.1:8000/zh-TW/`.
 
 開啟 `http://127.0.0.1:8000/en/` 或 `http://127.0.0.1:8000/zh-TW/`。
+
+Try Contents, keyboard navigation and language switching in either page. Use the toolbar to view the header, title, footer, and page number in light and dark modes, or set `data-askr-palette` and `data-askr-theme` on `<html>` to set the initial palette and mode.
+
+在任一語言頁面試用目錄、鍵盤翻頁與語言切換。使用工具列，在亮暗模式下檢查頁首、標題、頁尾與頁碼。也可在 `<html>` 設定 `data-askr-palette` 與 `data-askr-theme`，選擇初始色盤及亮暗模式。
 
 ## Build a single-file export / 打包成單一 HTML
 

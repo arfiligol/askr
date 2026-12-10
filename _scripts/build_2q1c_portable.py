@@ -27,6 +27,7 @@ from package_slides import parse_tags, section_ids
 DECK_ID = "floating-2q1c"
 PREVIEW_FILENAME = "floating-2q1c-portable-preview.html"
 STARTER_ZIP_FILENAME = "askr-slides-html-starter.zip"
+STARTER_EXAMPLE_FILENAME = "askr-slides-html-example.html"
 SOURCE_PATHS = {
     "en": Path("slides/floating-2q1c/index.qmd"),
     "zh-TW": Path("zh-TW/slides/floating-2q1c/index.qmd"),
@@ -203,6 +204,7 @@ def verify_starter(starter: Path) -> None:
         identifiers = section_ids(tags)
         if len(identifiers) != 8 or len(identifiers) != len(set(identifiers)):
             raise SystemExit(f"Expected eight unique section ids in {page}")
+        header_depths = set()
         for index, tag in enumerate(tags):
             slide_id = tag.attributes.get("id")
             if tag.name != "section" or not slide_id:
@@ -210,9 +212,6 @@ def verify_starter(starter: Path) -> None:
             if slide_id == "title-slide":
                 required = {"quarto-title-block", "center"}
                 heading_name = "h1"
-            elif slide_id == "chapter-topology":
-                required = {"slide", "level2", "askr-section"}
-                heading_name = "h2"
             else:
                 required = {"slide", "level3"}
                 heading_name = "h3"
@@ -226,6 +225,13 @@ def verify_starter(starter: Path) -> None:
                 raise SystemExit(
                     f"Starter slide {slide_id} does not match its Quarto master: {page}"
                 )
+            header_depths.add(
+                starter_header_depth(
+                    tag.attributes.get("data-askr-header"), slide_id, page
+                )
+            )
+        if header_depths != {1, 2, 3}:
+            raise SystemExit(f"Expected one-, two-, and three-level headers in {page}")
         if "https://fonts.googleapis.com" in source or re.search(
             r'<script\b[^>]*\bsrc=["\']https?://', source, re.I
         ):
@@ -248,6 +254,20 @@ def verify_starter(starter: Path) -> None:
             )
 
 
+def starter_header_depth(value: str | None, slide_id: str, page: Path) -> int:
+    try:
+        levels = json.loads(value or "null")
+    except json.JSONDecodeError as error:
+        raise SystemExit(
+            f"Invalid header path on starter slide {slide_id}: {page}"
+        ) from error
+    if not isinstance(levels, list) or not all(
+        isinstance(level, str) and level.strip() for level in levels
+    ):
+        raise SystemExit(f"Expected a header path on starter slide {slide_id}: {page}")
+    return len(levels)
+
+
 def write_starter_zip(root: Path, starter: Path) -> Path:
     archive = root / "_site/slides/assets" / STARTER_ZIP_FILENAME
     archive.parent.mkdir(parents=True, exist_ok=True)
@@ -264,6 +284,41 @@ def write_starter_zip(root: Path, starter: Path) -> Path:
             if f"{expected_prefix}{locale}/index.html" not in names:
                 raise SystemExit(f"Starter ZIP is missing {locale}/index.html")
     return archive
+
+
+def package_starter_example(
+    root: Path,
+    starter: Path,
+    assets: Path,
+    licenses: Path,
+    output: Path,
+    locale: str,
+) -> None:
+    run(
+        [
+            "python3",
+            str(root / "_scripts/package_html_slides.py"),
+            "--asset-root",
+            str(starter),
+            "--en-html",
+            str(starter / "en/index.html"),
+            "--zh-tw-html",
+            str(starter / "zh-TW/index.html"),
+            "--speaker-shell",
+            str(starter / "site_libs/revealjs/plugin/notes/speaker-view.html"),
+            "--assets-dir",
+            str(assets),
+            "--licenses-dir",
+            str(licenses),
+            "--deck-id",
+            "floating-2q1c-html",
+            "--starting-locale",
+            locale,
+            "--output",
+            str(output),
+        ],
+        cwd=root,
+    )
 
 
 def package_locale(
@@ -381,6 +436,12 @@ def build(root: Path, quarto: str, npm_cache: Path | None) -> list[dict[str, obj
         }
 
         starter = build_html_starter(root, work, npm_cache)
+        starter_examples = {}
+        for locale in LOCALES:
+            example = work / f"{locale}-{STARTER_EXAMPLE_FILENAME}"
+            package_starter_example(root, starter, assets, licenses, example, locale)
+            starter_examples[locale] = example
+
         starter_zip = write_starter_zip(root, starter)
         published_reports = []
         for locale in LOCALES:
@@ -402,6 +463,19 @@ def build(root: Path, quarto: str, npm_cache: Path | None) -> list[dict[str, obj
                         "starting_locale"
                     ],
                     "slide_count": reports[LOCALES.index(locale)]["slides"],
+                }
+            )
+        for locale, example in starter_examples.items():
+            target = (root / "_site" / PREVIEW_PATHS[locale]).with_name(
+                STARTER_EXAMPLE_FILENAME
+            )
+            copy_required(example, target)
+            published_reports.append(
+                {
+                    "asset": str(target),
+                    "bytes": target.stat().st_size,
+                    "sha256": file_sha256(target),
+                    "starting_locale": locale,
                 }
             )
         published_reports.append(
