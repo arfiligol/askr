@@ -84,9 +84,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-235be74f11d152e066c30ad4f5d8a79b.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-d8965c1eb5701818a3de9d390a798c71.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-b335c46bc70d95ed1db97c8d5c2c5b4e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-d8965c1eb5701818a3de9d390a798c71.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-fd29124282bb4c77115a93ceafb97143.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-86c336d5298a86115ad07b4f026a3771.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-fd29124282bb4c77115a93ceafb97143.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script src="../site_libs/quarto-contrib/askr-image-viewer-1/image-viewer.js"></script>
 <link href="../site_libs/quarto-contrib/askr-image-viewer-1/image-viewer.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/askr-reading-0.9.0/reading.js"></script>
@@ -1748,6 +1748,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#從同一份來源建置兩種格式" id="toc-從同一份來源建置兩種格式" class="nav-link" data-scroll-target="#從同一份來源建置兩種格式">3. 從同一份來源建置兩種格式</a></li>
   <li><a href="#預覽並檢查結果" id="toc-預覽並檢查結果" class="nav-link" data-scroll-target="#預覽並檢查結果">4. 預覽並檢查結果</a></li>
   <li><a href="#選擇並調整版型" id="toc-選擇並調整版型" class="nav-link" data-scroll-target="#選擇並調整版型">5. 選擇並調整版型</a></li>
+  <li><a href="#分別設定投影片頁首與頁尾" id="toc-分別設定投影片頁首與頁尾" class="nav-link" data-scroll-target="#分別設定投影片頁首與頁尾">分別設定投影片頁首與頁尾</a></li>
   <li><a href="#試用可離線播放的-2q1c-範例" id="toc-試用可離線播放的-2q1c-範例" class="nav-link" data-scroll-target="#試用可離線播放的-2q1c-範例">試用可離線播放的 2Q1C 範例</a></li>
   <li><a href="#agent-協作" id="toc-agent-協作" class="nav-link" data-scroll-target="#agent-協作">Agent 協作</a></li>
   </ul>
@@ -1785,7 +1786,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="安裝-askr-並準備教材資料夾" class="level2">
 <h2 class="anchored" data-anchor-id="安裝-askr-並準備教材資料夾">1. 安裝 Askr 並準備教材資料夾</h2>
 <p>在 Quarto 專案目錄安裝正式版擴充套件，並建立教材與本機圖片資料夾。</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> add arfiligol/askr@v0.18.4 <span class="at">--no-prompt</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> add arfiligol/askr@v0.19.0 <span class="at">--no-prompt</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> lesson/assets</span></code></pre></div><button title="複製到剪貼簿" class="code-copy-button"><i class="bi"></i></button></div>
 <p>下載<a href="../../slides/floating-2q1c/assets/floating-topology.svg">浮接電路 SVG</a> 到 <code>lesson/assets/</code>，並命名為 <code>circuit.svg</code>。圖片與教材放在一起，發布文章、簡報及其資源資料夾時就能一併攜帶。</p>
 </section>
@@ -1926,6 +1927,25 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tbody>
 </table>
 <p>章節頁標題會成為後續投影片的頁首標籤。可在 <code>askr-revealjs</code> 格式設定中加入 Reveal 的 <code>footer</code> 與 <code>slide-number</code>。主題與亮暗模式由工具列選擇，網址也會記錄目前選項，例如 <code>slides.html?theme=spring-glass&amp;mode=dark</code>。</p>
+</section>
+<section id="分別設定投影片頁首與頁尾" class="level2">
+<h2 class="anchored" data-anchor-id="分別設定投影片頁首與頁尾">分別設定投影片頁首與頁尾</h2>
+<p>在投影片標題加入 <code>data-askr-header</code>，用 JSON 陣列依序填寫階層。大多數投影片用一到兩級短標籤即可。目錄會以第一級標籤歸納連續投影片，再列出各頁標題供跳轉。頁首也可以沿用前一張章節頁的標題。</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">### 參考激發與場的縮放 {#field-scaling data-askr-header='["理論基礎","靜電場"]'}</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>端點電壓決定對應的參考激發場如何縮放。</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>:::: {.content-visible when-format="revealjs"}</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>::: {.footer}</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>端點電壓如何決定場強？</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>::::</span></code></pre></div><button title="複製到剪貼簿" class="code-copy-button"><i class="bi"></i></button></div>
+<p>單頁的 <code>.footer</code> 優先使用，沒有設定時沿用全份簡報的 <code>footer</code> 選項。頁碼仍由 Askr 顯示。<a href="../slides/authoring-html.html">獨立 HTML 範例</a>展示如何用這套方式組織沒有分隔頁的雙語簡報。</p>
+<p>要讓 Quarto 產生的封面加入目錄分類，可在 Reveal 格式的 <code>title-slide-attributes</code> 設定第一級標籤。以行內 HTML 和 HTML 實體保留 JSON 的引號。</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">format</span><span class="kw">:</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">askr-revealjs</span><span class="kw">:</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">title-slide-attributes</span><span class="kw">:</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">data-askr-header</span><span class="kw">:</span><span class="at"> </span><span class="st">'`[&amp;quot;導論&amp;quot;]`{=html}'</span></span></code></pre></div><button title="複製到剪貼簿" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="試用可離線播放的-2q1c-範例" class="level2">
 <h2 class="anchored" data-anchor-id="試用可離線播放的-2q1c-範例">試用可離線播放的 2Q1C 範例</h2>
@@ -2895,7 +2915,7 @@ document.addEventListener('DOMContentLoaded', function () {
     </div>
   </div>
 </footer>
-<template id="askr-footer-credit"><span class="askr-footer-credit">Powered by <a href="https://arfiligol.github.io/askr/">Askr</a><span aria-hidden="true">·</span><a href="https://github.com/arfiligol/askr/releases/tag/v0.18.4" aria-label="Askr version 0.18.4">0.18.4</a></span></template>
+<template id="askr-footer-credit"><span class="askr-footer-credit">Powered by <a href="https://arfiligol.github.io/askr/">Askr</a><span aria-hidden="true">·</span><a href="https://github.com/arfiligol/askr/releases/tag/v0.19.0" aria-label="Askr version 0.19.0">0.19.0</a></span></template>
 <template id="askr-viewer-config" data-loop="true"></template>
 <template id="askr-language-config"><div class="askr-language-selector dropdown"><button class="askr-language-toggle dropdown-toggle" type="button" id="askr-language-toggle" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Language: 繁體中文" title="Language: 繁體中文"><svg aria-hidden="true" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg></button><ul class="dropdown-menu dropdown-menu-end askr-language-menu" aria-labelledby="askr-language-toggle" aria-label="Available languages"><li><a class="dropdown-item" data-askr-language-pair="same-path" href="/askr/" lang="en" hreflang="en"><span class="askr-language-label">English</span><span class="askr-language-marker"></span></a></li><li><a class="dropdown-item active" aria-current="true" data-askr-language-pair="same-path" href="/askr/zh-TW/" lang="zh-TW" hreflang="zh-TW"><span class="askr-language-label">繁體中文</span><span class="askr-language-marker"><span class="askr-language-check" aria-hidden="true">✓</span><span class="visually-hidden">Current</span></span></a></li></ul></div></template>
 <template id="askr-version-config" data-up="0"></template>
@@ -2904,9 +2924,13 @@ document.addEventListener('DOMContentLoaded', function () {
   "longTitle": "Interferometric Purcell Filter",
   "versions": [
     {
-      "label": "0.18.4",
+      "label": "0.19.0",
       "root": "./",
       "latest": true
+    },
+    {
+      "label": "0.18.4",
+      "root": "../v0.18.4/zh-TW/"
     },
     {
       "label": "0.17.1",

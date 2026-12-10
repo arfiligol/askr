@@ -84,9 +84,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-235be74f11d152e066c30ad4f5d8a79b.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-d8965c1eb5701818a3de9d390a798c71.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-b335c46bc70d95ed1db97c8d5c2c5b4e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-d8965c1eb5701818a3de9d390a798c71.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-fd29124282bb4c77115a93ceafb97143.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-86c336d5298a86115ad07b4f026a3771.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-fd29124282bb4c77115a93ceafb97143.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script src="../site_libs/quarto-contrib/askr-image-viewer-1/image-viewer.js"></script>
 <link href="../site_libs/quarto-contrib/askr-image-viewer-1/image-viewer.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/askr-reading-0.9.0/reading.js"></script>
@@ -1753,6 +1753,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#render-both-formats-from-the-same-source" id="toc-render-both-formats-from-the-same-source" class="nav-link" data-scroll-target="#render-both-formats-from-the-same-source">3. Render both formats from the same source</a></li>
   <li><a href="#preview-and-check-the-result" id="toc-preview-and-check-the-result" class="nav-link" data-scroll-target="#preview-and-check-the-result">4. Preview and check the result</a></li>
   <li><a href="#choose-and-adapt-a-layout" id="toc-choose-and-adapt-a-layout" class="nav-link" data-scroll-target="#choose-and-adapt-a-layout">5. Choose and adapt a layout</a></li>
+  <li><a href="#give-slides-independent-headers-and-footers" id="toc-give-slides-independent-headers-and-footers" class="nav-link" data-scroll-target="#give-slides-independent-headers-and-footers">Give slides independent headers and footers</a></li>
   <li><a href="#try-the-offline-2q1c-example" id="toc-try-the-offline-2q1c-example" class="nav-link" data-scroll-target="#try-the-offline-2q1c-example">Try the offline 2Q1C example</a></li>
   <li><a href="#agent-assisted-authoring" id="toc-agent-assisted-authoring" class="nav-link" data-scroll-target="#agent-assisted-authoring">Agent-assisted authoring</a></li>
   </ul>
@@ -1790,7 +1791,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="install-askr-and-prepare-the-lesson-folder" class="level2">
 <h2 class="anchored" data-anchor-id="install-askr-and-prepare-the-lesson-folder">1. Install Askr and prepare the lesson folder</h2>
 <p>From your Quarto project directory, install the released extension and create a folder for the lesson and its local figure.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> add arfiligol/askr@v0.18.4 <span class="at">--no-prompt</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> add arfiligol/askr@v0.19.0 <span class="at">--no-prompt</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> lesson/assets</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Download the <a href="floating-2q1c/assets/floating-topology.svg">floating-circuit SVG</a> into <code>lesson/assets/</code> and name it <code>circuit.svg</code>. Keeping the figure beside the lesson makes the rendered article and deck portable with their resource folders.</p>
 </section>
@@ -1931,6 +1932,25 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tbody>
 </table>
 <p>The section divider title becomes the chapter label on following slides. <code>footer</code> and <code>slide-number</code> are Reveal options under <code>askr-revealjs</code>. Choose a palette and appearance with the toolbar; the selected theme is shareable in the URL, for example <code>slides.html?theme=spring-glass&amp;mode=dark</code>.</p>
+</section>
+<section id="give-slides-independent-headers-and-footers" class="level2">
+<h2 class="anchored" data-anchor-id="give-slides-independent-headers-and-footers">Give slides independent headers and footers</h2>
+<p>Add <code>data-askr-header</code> to a slide heading. The JSON array gives the levels in order. Use one or two short levels for most slides. Contents groups consecutive slides by the first level and links to each slide title. The header can also inherit the preceding section divider title.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">### Reference excitation and field scaling {#field-scaling data-askr-header='["Theory","Electrostatics"]'}</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>A terminal voltage scales its reference excitation field.</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>:::: {.content-visible when-format="revealjs"}</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>::: {.footer}</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>How does terminal voltage determine the field?</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>::::</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The slide’s <code>.footer</code> overrides the deck-wide <code>footer</code> option and keeps the native page number. See the <a href="../slides/authoring-html.html">standalone HTML example</a> for a bilingual deck organized this way without section divider slides.</p>
+<p>To group the generated cover, set its first heading level under <code>title-slide-attributes</code> in the Reveal format settings. The raw HTML inline and entities keep Quarto from typographically changing the JSON quotation marks.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">format</span><span class="kw">:</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">askr-revealjs</span><span class="kw">:</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">title-slide-attributes</span><span class="kw">:</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">data-askr-header</span><span class="kw">:</span><span class="at"> </span><span class="st">'`[&amp;quot;Introduction&amp;quot;]`{=html}'</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="try-the-offline-2q1c-example" class="level2">
 <h2 class="anchored" data-anchor-id="try-the-offline-2q1c-example">Try the offline 2Q1C example</h2>
@@ -2905,7 +2925,7 @@ document.addEventListener('DOMContentLoaded', function () {
     </div>
   </div>
 </footer>
-<template id="askr-footer-credit"><span class="askr-footer-credit">Powered by <a href="https://arfiligol.github.io/askr/">Askr</a><span aria-hidden="true">·</span><a href="https://github.com/arfiligol/askr/releases/tag/v0.18.4" aria-label="Askr version 0.18.4">0.18.4</a></span></template>
+<template id="askr-footer-credit"><span class="askr-footer-credit">Powered by <a href="https://arfiligol.github.io/askr/">Askr</a><span aria-hidden="true">·</span><a href="https://github.com/arfiligol/askr/releases/tag/v0.19.0" aria-label="Askr version 0.19.0">0.19.0</a></span></template>
 <template id="askr-viewer-config" data-loop="true"></template>
 <template id="askr-language-config"><div class="askr-language-selector dropdown"><button class="askr-language-toggle dropdown-toggle" type="button" id="askr-language-toggle" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Language: English" title="Language: English"><svg aria-hidden="true" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg></button><ul class="dropdown-menu dropdown-menu-end askr-language-menu" aria-labelledby="askr-language-toggle" aria-label="Available languages"><li><a class="dropdown-item active" aria-current="true" data-askr-language-pair="same-path" href="/askr/" lang="en" hreflang="en"><span class="askr-language-label">English</span><span class="askr-language-marker"><span class="askr-language-check" aria-hidden="true">✓</span><span class="visually-hidden">Current</span></span></a></li><li><a class="dropdown-item" data-askr-language-pair="same-path" href="/askr/zh-TW/" lang="zh-TW" hreflang="zh-TW"><span class="askr-language-label">繁體中文</span><span class="askr-language-marker"></span></a></li></ul></div></template>
 <template id="askr-version-config" data-up="0"></template>
@@ -2914,9 +2934,13 @@ document.addEventListener('DOMContentLoaded', function () {
   "longTitle": "Interferometric Purcell Filter",
   "versions": [
     {
-      "label": "0.18.4",
+      "label": "0.19.0",
       "root": "/",
       "latest": true
+    },
+    {
+      "label": "0.18.4",
+      "root": "/v0.18.4/"
     },
     {
       "label": "0.17.1",

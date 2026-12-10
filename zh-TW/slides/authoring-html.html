@@ -84,9 +84,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-235be74f11d152e066c30ad4f5d8a79b.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-d8965c1eb5701818a3de9d390a798c71.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-b335c46bc70d95ed1db97c8d5c2c5b4e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-d8965c1eb5701818a3de9d390a798c71.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-fd29124282bb4c77115a93ceafb97143.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-86c336d5298a86115ad07b4f026a3771.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-fd29124282bb4c77115a93ceafb97143.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script src="../site_libs/quarto-contrib/askr-image-viewer-1/image-viewer.js"></script>
 <link href="../site_libs/quarto-contrib/askr-image-viewer-1/image-viewer.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/askr-reading-0.9.0/reading.js"></script>
@@ -1744,7 +1744,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
    
   <ul>
   <li><a href="#解壓縮範例並透過-http-預覽" id="toc-解壓縮範例並透過-http-預覽" class="nav-link active" data-scroll-target="#解壓縮範例並透過-http-預覽">1. 解壓縮範例並透過 HTTP 預覽</a></li>
-  <li><a href="#編輯語言頁面並維持投影片-id-一致" id="toc-編輯語言頁面並維持投影片-id-一致" class="nav-link" data-scroll-target="#編輯語言頁面並維持投影片-id-一致">2. 編輯語言頁面並維持投影片 ID 一致</a></li>
+  <li><a href="#編輯語言頁面並維持投影片-id-一致" id="toc-編輯語言頁面並維持投影片-id-一致" class="nav-link" data-scroll-target="#編輯語言頁面並維持投影片-id-一致">2. 編輯語言頁面並維持投影片 ID 一致</a>
+  <ul class="collapse">
+  <li><a href="#設定頁首路徑投影片標題與頁尾" id="toc-設定頁首路徑投影片標題與頁尾" class="nav-link" data-scroll-target="#設定頁首路徑投影片標題與頁尾">設定頁首路徑、投影片標題與頁尾</a></li>
+  <li><a href="#不同簡報的頁首路徑範例" id="toc-不同簡報的頁首路徑範例" class="nav-link" data-scroll-target="#不同簡報的頁首路徑範例">不同簡報的頁首路徑範例</a></li>
+  </ul></li>
   <li><a href="#使用-askr-四套配色與亮暗模式" id="toc-使用-askr-四套配色與亮暗模式" class="nav-link" data-scroll-target="#使用-askr-四套配色與亮暗模式">3. 使用 Askr 四套配色與亮暗模式</a></li>
   <li><a href="#加入公式講者備註與互動式-plotly-圖" id="toc-加入公式講者備註與互動式-plotly-圖" class="nav-link" data-scroll-target="#加入公式講者備註與互動式-plotly-圖">4. 加入公式、講者備註與互動式 Plotly 圖</a></li>
   <li><a href="#分享前檢查兩份頁面" id="toc-分享前檢查兩份頁面" class="nav-link" data-scroll-target="#分享前檢查兩份頁面">5. 分享前檢查兩份頁面</a></li>
@@ -1782,7 +1786,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <p>直接在 HTML 編輯 Reveal.js 投影片。編輯期間透過本機 HTTP 預覽；完成的單一 HTML 檔可直接用瀏覽器開啟。</p>
-<p><a href="../../slides/assets/askr-slides-html-starter.zip">獨立簡報入門 ZIP</a>包含一份八張投影片的中英文 2Q1C 教材、Askr 工具列與主題、本機 Reveal.js 和 MathJax 4 資源，以及 <code>README-standalone-authoring.md</code>。</p>
+<p>入門範例以雙量子位元與單一耦合器的浮接電路（2Q1C）為主題，提供八張英文及繁體中文投影片。檔案包含 Askr 工具列與主題、本機 Reveal.js 和 MathJax 4 資源，以及 <code>README-standalone-authoring.md</code>。<a href="../../slides/assets/askr-slides-html-starter.zip">下載可編輯的 ZIP</a>，或<a href="assets/askr-slides-html-example.html">開啟同一份教材的單一 HTML 範例</a>。</p>
 <section id="解壓縮範例並透過-http-預覽" class="level2">
 <h2 class="anchored" data-anchor-id="解壓縮範例並透過-http-預覽">1. 解壓縮範例並透過 HTTP 預覽</h2>
 <p>解壓縮 ZIP，保留資料夾結構，並透過本機 HTTP 提供頁面，讓 MathJax 4 能載入語音輔助程式。</p>
@@ -1793,24 +1797,109 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="編輯語言頁面並維持投影片-id-一致" class="level2">
 <h2 class="anchored" data-anchor-id="編輯語言頁面並維持投影片-id-一致">2. 編輯語言頁面並維持投影片 ID 一致</h2>
-<p>編輯 <code>en/index.html</code> 與 <code>zh-TW/index.html</code>。<code>.reveal .slides</code> 裡的每個直接子層 <code>&lt;section&gt;</code> 就是一張投影片。對應的中英文 <code>&lt;section&gt;</code> 請使用相同且固定的 <code>id</code>，切換語言時便能留在同一張投影片，並看到同一則講者備忘錄。講者備註放在 <code>&lt;aside class="notes"&gt;</code>。每個語言頁面都要保留既有工具列、語言連結和講者檢視橋接程式。</p>
-<p>投影片結構請比照 Quarto 產生的 Reveal.js 頁面，保留相同的 class 與標題層級，讓 Askr 母片正確套用封面、分節頁與內容頁版型。封面使用 <code>#title-slide</code>，包含 <code>h1.title</code>、<code>.subtitle</code>、與 <code>.quarto-title-authors</code>，有日期時放進 <code>.date</code>。分節頁使用 <code>class="title-slide slide level2 askr-section center"</code>，先放直屬 <code>h2</code>，再放含有段落的 <code>.askr-slide-kicker</code> div。每張內容頁使用 <code>class="slide level3"</code>，並以直屬 <code>h3</code> 作為標題。主題會為標準頁面加入章節標籤、底部頁尾與頁碼；不要另寫自訂頁尾選擇器。</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode html code-with-copy"><code class="sourceCode html"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">section</span><span class="ot"> id</span><span class="op">=</span><span class="st">"title-slide"</span><span class="ot"> class</span><span class="op">=</span><span class="st">"quarto-title-block center"</span><span class="dt">&gt;</span></span>
+<p>編輯 <code>en/index.html</code> 與 <code>zh-TW/index.html</code>。<code>.reveal .slides</code> 裡的每個直屬 <code>&lt;section&gt;</code> 就是一張投影片。中英文的對應投影片請使用相同且固定的 <code>id</code>，並維持對應的分類層級。切換語言時，Askr 依 <code>id</code> 保留目前的投影片及其講者備忘錄。請在兩個語言頁面保留既有工具列、語言連結和講者檢視橋接程式。</p>
+<p>沿用 Quarto 的投影片母片標記，讓 Askr 識別封面與內容頁。封面使用 <code>#title-slide</code>，包含 <code>h1.title</code>、<code>.subtitle</code> 和 <code>.quarto-title-authors</code>，有日期時再加 <code>.date</code>。內容頁使用 <code>class="slide level3"</code>，標題放在直屬 <code>h3</code>。範例另用 <code>askr-html-slide</code> 調整內文與公式字級，使內容適合 16:9 版面。使用 Markdown 撰寫投影片時，請參考 <a href="../slides/authoring-quarto.html">Quarto 編寫指南</a>。</p>
+<section id="設定頁首路徑投影片標題與頁尾" class="level3">
+<h3 class="anchored" data-anchor-id="設定頁首路徑投影片標題與頁尾">設定頁首路徑、投影片標題與頁尾</h3>
+<p>在投影片的 <code>&lt;section&gt;</code> 加上 <code>data-askr-header</code>，值為包含一到三個非空字串的 JSON 陣列。每個字串各代表一層。一般使用一到兩層即可，第三層能幫助定位主題時再加上。字串內的標點仍屬於該層標籤。Askr 在繁體中文以 <code>．</code> 連接各層，英文則使用 <code>·</code>。</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode html code-with-copy"><code class="sourceCode html"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">section</span><span class="ot"> id</span><span class="op">=</span><span class="st">"title-slide"</span><span class="ot"> class</span><span class="op">=</span><span class="st">"quarto-title-block center"</span><span class="ot"> data-askr-header</span><span class="op">=</span><span class="st">'["導論"]'</span><span class="dt">&gt;</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&lt;</span><span class="kw">h1</span><span class="ot"> class</span><span class="op">=</span><span class="st">"title"</span><span class="dt">&gt;</span>簡報標題<span class="dt">&lt;/</span><span class="kw">h1</span><span class="dt">&gt;</span></span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&lt;</span><span class="kw">p</span><span class="ot"> class</span><span class="op">=</span><span class="st">"subtitle"</span><span class="dt">&gt;</span>簡報副標題<span class="dt">&lt;/</span><span class="kw">p</span><span class="dt">&gt;</span></span>
 <span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&lt;</span><span class="kw">div</span><span class="ot"> class</span><span class="op">=</span><span class="st">"quarto-title-authors"</span><span class="dt">&gt;</span>作者姓名<span class="dt">&lt;/</span><span class="kw">div</span><span class="dt">&gt;</span></span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&lt;</span><span class="kw">p</span><span class="ot"> class</span><span class="op">=</span><span class="st">"date"</span><span class="dt">&gt;</span>2026-12-08<span class="dt">&lt;/</span><span class="kw">p</span><span class="dt">&gt;</span></span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;/</span><span class="kw">section</span><span class="dt">&gt;</span></span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">section</span><span class="ot"> id</span><span class="op">=</span><span class="st">"section-id"</span><span class="ot"> class</span><span class="op">=</span><span class="st">"title-slide slide level2 askr-section center"</span><span class="dt">&gt;</span></span>
-<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&lt;</span><span class="kw">h2</span><span class="dt">&gt;</span>章節標題<span class="dt">&lt;/</span><span class="kw">h2</span><span class="dt">&gt;</span></span>
-<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&lt;</span><span class="kw">div</span><span class="ot"> class</span><span class="op">=</span><span class="st">"askr-slide-kicker"</span><span class="dt">&gt;&lt;</span><span class="kw">p</span><span class="dt">&gt;</span>章節提示<span class="dt">&lt;/</span><span class="kw">p</span><span class="dt">&gt;&lt;/</span><span class="kw">div</span><span class="dt">&gt;</span></span>
-<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;/</span><span class="kw">section</span><span class="dt">&gt;</span></span>
-<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">section</span><span class="ot"> id</span><span class="op">=</span><span class="st">"content-id"</span><span class="ot"> class</span><span class="op">=</span><span class="st">"slide level3 askr-html-slide"</span><span class="dt">&gt;</span></span>
-<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&lt;</span><span class="kw">h3</span><span class="dt">&gt;</span>內容頁標題<span class="dt">&lt;/</span><span class="kw">h3</span><span class="dt">&gt;</span></span>
-<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>  <span class="co">&lt;!-- 投影片內容 --&gt;</span></span>
-<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;/</span><span class="kw">section</span><span class="dt">&gt;</span></span></code></pre></div><button title="複製到剪貼簿" class="code-copy-button"><i class="bi"></i></button></div>
-<p><code>askr-html-slide</code> 是範例專用的 class，用來調整本文與公式大小，使內容適合 16:9 投影片。製作其他簡報時，請保留 Quarto 契約（<code>slide level3</code> 與直屬 <code>h3</code>），並依投影片內容調整字級。</p>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;/</span><span class="kw">section</span><span class="dt">&gt;</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">section</span><span class="ot"> id</span><span class="op">=</span><span class="st">"field-basis"</span><span class="ot"> class</span><span class="op">=</span><span class="st">"slide level3"</span><span class="ot"> data-askr-header</span><span class="op">=</span><span class="st">'["研究方法","靜電場","線性疊加"]'</span><span class="dt">&gt;</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&lt;</span><span class="kw">h3</span><span class="dt">&gt;</span>端點激發與模態電場重建<span class="dt">&lt;/</span><span class="kw">h3</span><span class="dt">&gt;</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&lt;</span><span class="kw">p</span><span class="dt">&gt;</span>以各端點的模態電壓加權疊加靜電基底電場。<span class="dt">&lt;/</span><span class="kw">p</span><span class="dt">&gt;</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&lt;</span><span class="kw">div</span><span class="ot"> class</span><span class="op">=</span><span class="st">"footer"</span><span class="dt">&gt;</span>端點電壓如何決定模態電場？<span class="dt">&lt;/</span><span class="kw">div</span><span class="dt">&gt;</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&lt;</span><span class="kw">aside</span><span class="ot"> class</span><span class="op">=</span><span class="st">"notes"</span><span class="dt">&gt;</span>各基底電場都要使用一致的參考電位定義。<span class="dt">&lt;/</span><span class="kw">aside</span><span class="dt">&gt;</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;/</span><span class="kw">section</span><span class="dt">&gt;</span></span></code></pre></div><button title="複製到剪貼簿" class="code-copy-button"><i class="bi"></i></button></div>
+<p>頁首標籤指出目前在簡報中的位置。投影片標題點出這一頁的概念，也會成為目錄的連結文字。頁尾標籤可放簡短的引導問題或背景說明，頁碼放在另一側。Askr 優先讀取投影片的直屬 <code>.footer</code>，其次使用整份簡報的頁尾（<code>.reveal &gt; .footer</code>）。若要隱藏該頁的頁尾標籤並保留頁碼，可在投影片設為 <code>data-footer="false"</code>。</p>
+<p>目錄會將第一層標籤相同且相鄰的投影片歸為一類，並在各分類卡片顯示頁碼範圍。封面可透過路徑加入導論，仍沿用封面版型。若使用分節頁，請設定 <code>class="title-slide slide level2 askr-section center"</code>，先放直屬 <code>h2</code>，再放含有段落的 <code>.askr-slide-kicker</code> div。未指定路徑的投影片會沿用前一張分節頁的路徑。若該分節頁也未設定路徑，則沿用分節頁標題。沒有分節頁的簡報，可在每張要納入分類的投影片上設定路徑。</p>
+<p>入門範例把封面和模型適用範圍放在<strong>導論</strong>（第 1–2 頁）。接著三張相鄰投影片各用兩層路徑，同屬<strong>理論基礎</strong>（第 3–5 頁）。<strong>研究方法</strong>（第 6–7 頁）同時使用三層的<strong>研究方法．靜電場．線性疊加</strong>和兩層的<strong>研究方法．區域電能</strong>。第三層在此指出靜電場計算中的線性疊加步驟，下一頁再進入電能積分。</p>
+</section>
+<section id="不同簡報的頁首路徑範例" class="level3">
+<h3 class="anchored" data-anchor-id="不同簡報的頁首路徑範例">不同簡報的頁首路徑範例</h3>
+<p>每列路徑的第一層就是目錄分類標籤，其餘層級依內容選擇。</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 23%">
+<col style="width: 30%">
+<col style="width: 23%">
+<col style="width: 23%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>使用情境</th>
+<th style="text-align: right;">層數</th>
+<th>繁體中文頁首</th>
+<th>英文頁首</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>短篇研究提案</td>
+<td style="text-align: right;">1</td>
+<td>研究動機</td>
+<td>Motivation</td>
+</tr>
+<tr class="even">
+<td>文獻回顧</td>
+<td style="text-align: right;">2</td>
+<td>文獻回顧．表面損耗</td>
+<td>Prior Work · Surface Loss</td>
+</tr>
+<tr class="odd">
+<td>研究方法簡報</td>
+<td style="text-align: right;">2</td>
+<td>研究方法．場重建</td>
+<td>Method · Field Reconstruction</td>
+</tr>
+<tr class="even">
+<td>研究成果</td>
+<td style="text-align: right;">2</td>
+<td>研究成果．驗證</td>
+<td>Results · Validation</td>
+</tr>
+<tr class="odd">
+<td>課堂教學</td>
+<td style="text-align: right;">2</td>
+<td>靜電學．邊界條件</td>
+<td>Electrostatics · Boundary Conditions</td>
+</tr>
+<tr class="even">
+<td>技術報告</td>
+<td style="text-align: right;">2</td>
+<td>效能評估．參數掃描</td>
+<td>Performance · Parameter Sweeps</td>
+</tr>
+<tr class="odd">
+<td>進度報告</td>
+<td style="text-align: right;">2</td>
+<td>目前進展．工具鏈</td>
+<td>Progress · Toolchain</td>
+</tr>
+<tr class="even">
+<td>較長的理論說明</td>
+<td style="text-align: right;">3</td>
+<td>理論基礎．靜電場．線性疊加</td>
+<td>Theory · Electrostatics · Superposition</td>
+</tr>
+<tr class="odd">
+<td>詳細課程教材</td>
+<td style="text-align: right;">3</td>
+<td>數值方法．有限元素法．誤差估計</td>
+<td>Numerical Methods · Finite Elements · Error Estimation</td>
+</tr>
+<tr class="even">
+<td>詳細驗證報告</td>
+<td style="text-align: right;">3</td>
+<td>模擬驗證．網格收斂．局部電能</td>
+<td>Validation · Mesh Convergence · Local Energy</td>
+</tr>
+</tbody>
+</table>
 <p>範例電路圖使用本機的 <code>assets/floating-topology.svg</code>。新增圖片時也放入 <code>assets/</code> 並維持相對路徑。不要移除或搬動 <code>site_libs/</code>、<code>mathjax/</code> 或 <code>mathjax-fonts/</code>：主題、Reveal 執行環境、公式及字體都從這些資料夾載入。</p>
+</section>
 </section>
 <section id="使用-askr-四套配色與亮暗模式" class="level2">
 <h2 class="anchored" data-anchor-id="使用-askr-四套配色與亮暗模式">3. 使用 Askr 四套配色與亮暗模式</h2>
@@ -1818,12 +1907,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="加入公式講者備註與互動式-plotly-圖" class="level2">
 <h2 class="anchored" data-anchor-id="加入公式講者備註與互動式-plotly-圖">4. 加入公式、講者備註與互動式 Plotly 圖</h2>
-<p>行內 TeX 使用 <code>\(...\)</code>，獨立公式使用 <code>\[...\]</code>。範例已設定本機 MathJax 4 與字體路徑，請保留 <code>&lt;head&gt;</code> 內的設定及本機腳本連結。Reveal 講者備註使用 <code>&lt;aside class="notes"&gt;</code>；Askr 講者檢視頁會顯示目前投影片、下一張預覽、備註、計時器與講者工具。</p>
+<p>行內 TeX 使用 <code>\(...\)</code>，獨立公式使用 <code>\[...\]</code>。範例已設定本機 MathJax 4 與字體路徑，請保留 <code>&lt;head&gt;</code> 內的設定及本機腳本連結。使用 <code>&lt;aside class="notes"&gt;</code> 撰寫各語言的講者備註，補充先備知識與說明。Askr 講者檢視會顯示目前投影片上預先寫好的講者備註，並提供獨立的可編輯講者備忘錄。</p>
 <p>範例已包含可操作的 Plotly 圖表與本機 <code>assets/plotly-slide.js</code> 模組。編輯任一語言頁時，請保留 Plotly.js 與圖表資源。圖表標記與本機資源路徑見 ZIP 內的 <code>README-standalone-authoring.md</code>。</p>
 </section>
 <section id="分享前檢查兩份頁面" class="level2">
 <h2 class="anchored" data-anchor-id="分享前檢查兩份頁面">5. 分享前檢查兩份頁面</h2>
-<p>保持本機伺服器運作，分別檢查兩個語言頁面：八張投影片、中英文同 ID 切換、四套主題的亮暗模式、MathJax 公式、講者備註、圖片與 Plotly 圖表。也請在簡報和講者檢視中試用滑桿與 Hover。部署到靜態網站時，請發布整個解壓縮資料夾，讓本機執行環境與字體都能載入。</p>
+<p>保持本機伺服器運作，分別檢查兩個語言頁面。開啟目錄並點選分類或投影片連結，確認用鍵盤翻頁時目前頁面的醒目提示會跟著更新，切換語言也會留在對應投影片。在亮暗模式下查看頁首、標題、頁尾和頁碼。檢查 MathJax 公式、講者備註、圖片與 Plotly 圖表，並在簡報和講者檢視中試用滑桿及懸停提示。部署到靜態網站時，請發布整個解壓縮資料夾，讓本機執行環境與字體都能載入。</p>
 </section>
 <section id="封裝成單一-html-檔供播放" class="level2">
 <h2 class="anchored" data-anchor-id="封裝成單一-html-檔供播放">6. 封裝成單一 HTML 檔供播放</h2>
@@ -2781,7 +2870,7 @@ document.addEventListener('DOMContentLoaded', function () {
     </div>
   </div>
 </footer>
-<template id="askr-footer-credit"><span class="askr-footer-credit">Powered by <a href="https://arfiligol.github.io/askr/">Askr</a><span aria-hidden="true">·</span><a href="https://github.com/arfiligol/askr/releases/tag/v0.18.4" aria-label="Askr version 0.18.4">0.18.4</a></span></template>
+<template id="askr-footer-credit"><span class="askr-footer-credit">Powered by <a href="https://arfiligol.github.io/askr/">Askr</a><span aria-hidden="true">·</span><a href="https://github.com/arfiligol/askr/releases/tag/v0.19.0" aria-label="Askr version 0.19.0">0.19.0</a></span></template>
 <template id="askr-viewer-config" data-loop="true"></template>
 <template id="askr-language-config"><div class="askr-language-selector dropdown"><button class="askr-language-toggle dropdown-toggle" type="button" id="askr-language-toggle" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Language: 繁體中文" title="Language: 繁體中文"><svg aria-hidden="true" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg></button><ul class="dropdown-menu dropdown-menu-end askr-language-menu" aria-labelledby="askr-language-toggle" aria-label="Available languages"><li><a class="dropdown-item" data-askr-language-pair="same-path" href="/askr/" lang="en" hreflang="en"><span class="askr-language-label">English</span><span class="askr-language-marker"></span></a></li><li><a class="dropdown-item active" aria-current="true" data-askr-language-pair="same-path" href="/askr/zh-TW/" lang="zh-TW" hreflang="zh-TW"><span class="askr-language-label">繁體中文</span><span class="askr-language-marker"><span class="askr-language-check" aria-hidden="true">✓</span><span class="visually-hidden">Current</span></span></a></li></ul></div></template>
 <template id="askr-version-config" data-up="0"></template>
@@ -2790,9 +2879,13 @@ document.addEventListener('DOMContentLoaded', function () {
   "longTitle": "Interferometric Purcell Filter",
   "versions": [
     {
-      "label": "0.18.4",
+      "label": "0.19.0",
       "root": "./",
       "latest": true
+    },
+    {
+      "label": "0.18.4",
+      "root": "../v0.18.4/zh-TW/"
     },
     {
       "label": "0.17.1",

@@ -37,7 +37,7 @@
     }
     .display.math{display: block; text-align: center; margin: 0.5rem auto;}
   </style>
-  <link rel="stylesheet" href="../../site_libs/revealjs/dist/theme/quarto-47e78639c1147817601dd9b155ac6297.css">
+  <link rel="stylesheet" href="../../site_libs/revealjs/dist/theme/quarto-8dc64f24a4687e06c5265c659844be86.css">
   <link rel="stylesheet" href="assets/lesson.css">
   <link href="../../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="../../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
@@ -980,6 +980,21 @@ U_R\propto \mathbf v_m^{\dagger}\mathbf C_R\mathbf v_m,
     </script>
     <script>
     (() => {
+      const readHeaderPath = (slide) => {
+        const value = slide.getAttribute("data-askr-header");
+        if (!value) return null;
+        try {
+          const path = JSON.parse(value);
+          if (Array.isArray(path) && path.length >= 1 && path.length <= 3 &&
+              path.every(level => typeof level === "string" && level.trim())) {
+            return path.map(level => level.trim());
+          }
+        } catch {
+          // Unusable metadata falls back to the existing divider or opening master.
+        }
+        return null;
+      };
+
       const applySlideChrome = (reveal) => {
         const revealElement = document.querySelector(".reveal");
         if (!revealElement || revealElement.dataset.askrSlideChromeApplied === "true") return;
@@ -996,15 +1011,22 @@ U_R\propto \mathbf v_m^{\dagger}\mathbf C_R\mathbf v_m,
           (displayMode === "print" && printView) ||
           (displayMode === "speaker" && typeof reveal.isSpeakerNotes === "function" && reveal.isSpeakerNotes())
         );
-        let chapterTitle = "";
+        const separator = document.documentElement.lang.toLowerCase().startsWith("zh") ? "．" : " · ";
+        let sectionPath = null;
+        let sectionTitle = "";
 
         slides.forEach((slide, index) => {
-          if (slide.classList.contains("askr-section")) {
-            chapterTitle = slide.querySelector(":scope > h1, :scope > h2, :scope > h3")?.textContent.trim() || "";
-            return;
+          const path = readHeaderPath(slide);
+          const isSection = slide.classList.contains("askr-section");
+          if (isSection) {
+            sectionPath = path;
+            sectionTitle = slide.querySelector(":scope > h1, :scope > h2, :scope > h3")?.textContent.trim() || "";
           }
-          if (slide.id === "title-slide") return;
+          const headerPath = path || sectionPath;
+          if (headerPath) slide.dataset.askrContentsGroup = headerPath[0];
+          if (isSection || slide.id === "title-slide") return;
 
+          const chapterTitle = headerPath ? headerPath.join(separator) : sectionTitle;
           if (chapterTitle) {
             let header = slide.querySelector(":scope > .askr-slide-chapter");
             if (!header) {
@@ -1014,12 +1036,15 @@ U_R\propto \mathbf v_m^{\dagger}\mathbf C_R\mathbf v_m,
               header.append(document.createElement("span"));
               slide.prepend(header);
             }
-            header.querySelector("span").textContent = chapterTitle;
+            const label = header.querySelector("span");
+            label.textContent = chapterTitle;
+            if (headerPath) label.title = chapterTitle;
           }
 
           const footerDisabled = slide.getAttribute("data-footer") === "false" || slide.getAttribute("footer") === "false";
           const slideFooter = slide.querySelector(":scope > .footer");
           const contentSource = footerDisabled ? null : (slideFooter || footerSource);
+          if (footerSource) revealElement.dataset.askrSlideFooterCopied = "true";
           const number = showNumber ? String(index + 1) : "";
           if (!contentSource && !number) return;
           const footer = document.createElement("div");
@@ -1030,7 +1055,6 @@ U_R\propto \mathbf v_m^{\dagger}\mathbf C_R\mathbf v_m,
             for (const child of contentSource.childNodes) content.append(child.cloneNode(true));
             content.querySelectorAll("[id]").forEach((element) => element.removeAttribute("id"));
             footer.append(content);
-            if (footerSource) revealElement.dataset.askrSlideFooterCopied = "true";
           }
           if (number) {
             const page = document.createElement("span");
@@ -1330,13 +1354,18 @@ U_R\propto \mathbf v_m^{\dagger}\mathbf C_R\mathbf v_m,
         const reveal = window.Reveal;
         if (!reveal?.isReady()) return [];
         const groups = [];
+        let defaultGroup = text.slides;
         reveal.getSlides().forEach((slide, index) => {
           const { h, v = 0 } = reveal.getIndices(slide);
           const record = { h, v, title: getHeading(slide), number: index + 1 };
           const isCover = slide.id === "title-slide";
           const isChapter = slide.classList.contains("askr-section");
-          if (isCover || isChapter || groups.length === 0) {
-            groups.push({ title: isCover ? text.opening : isChapter ? record.title : text.slides, records: [] });
+          if (isCover) defaultGroup = text.opening;
+          if (isChapter) defaultGroup = record.title;
+          const category = slide.dataset.askrContentsGroup;
+          const title = category || defaultGroup;
+          if (groups.at(-1)?.title !== title || (!category && (isCover || isChapter))) {
+            groups.push({ title, records: [] });
           }
           groups.at(-1).records.push(record);
         });

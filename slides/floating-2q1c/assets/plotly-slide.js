@@ -64,7 +64,8 @@
     }];
     const layout = {
       autosize: true,
-      height: 360,
+      // The starter uses a shorter chart than the Quarto lesson.
+      height: Number.parseFloat(getComputedStyle(host).height) || 360,
       margin: { l: 50, r: 20, t: 40, b: 64 },
       paper_bgcolor: initial.paper,
       plot_bgcolor: initial.plot,

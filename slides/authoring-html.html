@@ -84,9 +84,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-235be74f11d152e066c30ad4f5d8a79b.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-d8965c1eb5701818a3de9d390a798c71.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-b335c46bc70d95ed1db97c8d5c2c5b4e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-d8965c1eb5701818a3de9d390a798c71.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-fd29124282bb4c77115a93ceafb97143.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-86c336d5298a86115ad07b4f026a3771.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-fd29124282bb4c77115a93ceafb97143.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script src="../site_libs/quarto-contrib/askr-image-viewer-1/image-viewer.js"></script>
 <link href="../site_libs/quarto-contrib/askr-image-viewer-1/image-viewer.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/askr-reading-0.9.0/reading.js"></script>
@@ -1749,7 +1749,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
    
   <ul>
   <li><a href="#unpack-the-starter-and-preview-it-over-http" id="toc-unpack-the-starter-and-preview-it-over-http" class="nav-link active" data-scroll-target="#unpack-the-starter-and-preview-it-over-http">1. Unpack the starter and preview it over HTTP</a></li>
-  <li><a href="#edit-the-language-pages-and-keep-slide-ids-aligned" id="toc-edit-the-language-pages-and-keep-slide-ids-aligned" class="nav-link" data-scroll-target="#edit-the-language-pages-and-keep-slide-ids-aligned">2. Edit the language pages and keep slide IDs aligned</a></li>
+  <li><a href="#edit-the-language-pages-and-keep-slide-ids-aligned" id="toc-edit-the-language-pages-and-keep-slide-ids-aligned" class="nav-link" data-scroll-target="#edit-the-language-pages-and-keep-slide-ids-aligned">2. Edit the language pages and keep slide IDs aligned</a>
+  <ul class="collapse">
+  <li><a href="#add-a-header-path-slide-title-and-footer" id="toc-add-a-header-path-slide-title-and-footer" class="nav-link" data-scroll-target="#add-a-header-path-slide-title-and-footer">Add a header path, slide title, and footer</a></li>
+  <li><a href="#header-paths-for-different-talks" id="toc-header-paths-for-different-talks" class="nav-link" data-scroll-target="#header-paths-for-different-talks">Header paths for different talks</a></li>
+  </ul></li>
   <li><a href="#use-the-four-askr-palettes-and-lightdark-modes" id="toc-use-the-four-askr-palettes-and-lightdark-modes" class="nav-link" data-scroll-target="#use-the-four-askr-palettes-and-lightdark-modes">3. Use the four Askr palettes and light/dark modes</a></li>
   <li><a href="#add-equations-notes-and-an-interactive-plotly-chart" id="toc-add-equations-notes-and-an-interactive-plotly-chart" class="nav-link" data-scroll-target="#add-equations-notes-and-an-interactive-plotly-chart">4. Add equations, notes, and an interactive Plotly chart</a></li>
   <li><a href="#validate-both-pages-before-sharing" id="toc-validate-both-pages-before-sharing" class="nav-link" data-scroll-target="#validate-both-pages-before-sharing">5. Validate both pages before sharing</a></li>
@@ -1787,7 +1791,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <p>Edit the Reveal.js slides directly in HTML. The editable project runs over local HTTP. The finished single-file export opens directly in a browser.</p>
-<p>The <a href="assets/askr-slides-html-starter.zip">standalone starter ZIP</a> contains an eight-slide 2Q1C lesson in English and Traditional Chinese, Askr’s controls and theme, local Reveal.js and MathJax 4 resources, and <code>README-standalone-authoring.md</code>.</p>
+<p>The starter contains an eight-slide lesson on a floating two-qubit, one-coupler circuit (2Q1C) in English and Traditional Chinese. It includes Askr’s controls and theme, local Reveal.js and MathJax 4 resources, and <code>README-standalone-authoring.md</code>. <a href="assets/askr-slides-html-starter.zip">Download the editable starter ZIP</a> or <a href="assets/askr-slides-html-example.html">open the same lesson as a single-file example</a>.</p>
 <section id="unpack-the-starter-and-preview-it-over-http" class="level2">
 <h2 class="anchored" data-anchor-id="unpack-the-starter-and-preview-it-over-http">1. Unpack the starter and preview it over HTTP</h2>
 <p>Keep the extracted folder structure and serve the project over HTTP so MathJax 4 can load its local speech worker.</p>
@@ -1798,24 +1802,109 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="edit-the-language-pages-and-keep-slide-ids-aligned" class="level2">
 <h2 class="anchored" data-anchor-id="edit-the-language-pages-and-keep-slide-ids-aligned">2. Edit the language pages and keep slide IDs aligned</h2>
-<p>Edit <code>en/index.html</code> and <code>zh-TW/index.html</code>. Each direct child <code>&lt;section&gt;</code> inside <code>.reveal .slides</code> is one slide. Give corresponding <code>&lt;section&gt;</code> elements the same stable <code>id</code> in both files. This keeps the current slide and its presenter memo when switching languages. Put presenter notes inside <code>&lt;aside class="notes"&gt;</code> and keep the existing controls, language link, and presenter bridge in each page.</p>
-<p>Use the same slide classes and heading levels as Quarto’s generated Reveal.js pages so the Askr slide masters recognize the cover, divider, and content layouts. Keep the cover as <code>#title-slide</code> with <code>h1.title</code>, <code>.subtitle</code>, and <code>.quarto-title-authors</code>. Use <code>.date</code> when the cover includes a date. A section divider uses <code>class="title-slide slide level2 askr-section center"</code>, a direct <code>h2</code>, and a following <code>.askr-slide-kicker</code> div containing a paragraph. Every content slide uses <code>class="slide level3"</code> and a direct <code>h3</code>. The theme adds the section label and bottom footer/page number to those canonical slides; do not replace those with custom footer selectors.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode html code-with-copy"><code class="sourceCode html"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">section</span><span class="ot"> id</span><span class="op">=</span><span class="st">"title-slide"</span><span class="ot"> class</span><span class="op">=</span><span class="st">"quarto-title-block center"</span><span class="dt">&gt;</span></span>
+<p>Edit <code>en/index.html</code> and <code>zh-TW/index.html</code>. Each direct child <code>&lt;section&gt;</code> inside <code>.reveal .slides</code> is one slide. Give corresponding slides the same stable <code>id</code> and matching category structure in both files. The ID keeps the current slide and its presenter memo when switching languages. Keep the existing controls, language link, and presenter bridge in each page.</p>
+<p>Use Quarto’s slide master markup so Askr recognizes the cover and content layouts. Use <code>#title-slide</code> with <code>h1.title</code>, <code>.subtitle</code>, and <code>.quarto-title-authors</code> for the cover and add <code>.date</code> if needed. Use <code>class="slide level3"</code> and a direct <code>h3</code> for content slides. The starter’s extra <code>askr-html-slide</code> class sizes its body text and equations for the 16:9 canvas. For Markdown authoring, see <a href="../slides/authoring-quarto.html">the Quarto guide</a>.</p>
+<section id="add-a-header-path-slide-title-and-footer" class="level3">
+<h3 class="anchored" data-anchor-id="add-a-header-path-slide-title-and-footer">Add a header path, slide title, and footer</h3>
+<p>Set <code>data-askr-header</code> on the slide’s <code>&lt;section&gt;</code> to a JSON array of one to three non-empty strings. Each string is one level. Start with one or two levels and add a third when it helps place the topic. Punctuation within a string stays part of that label. Askr joins levels with <code>·</code> in English and <code>．</code> in Traditional Chinese.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode html code-with-copy"><code class="sourceCode html"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">section</span><span class="ot"> id</span><span class="op">=</span><span class="st">"title-slide"</span><span class="ot"> class</span><span class="op">=</span><span class="st">"quarto-title-block center"</span><span class="ot"> data-askr-header</span><span class="op">=</span><span class="st">'["Introduction"]'</span><span class="dt">&gt;</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&lt;</span><span class="kw">h1</span><span class="ot"> class</span><span class="op">=</span><span class="st">"title"</span><span class="dt">&gt;</span>Presentation title<span class="dt">&lt;/</span><span class="kw">h1</span><span class="dt">&gt;</span></span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&lt;</span><span class="kw">p</span><span class="ot"> class</span><span class="op">=</span><span class="st">"subtitle"</span><span class="dt">&gt;</span>Presentation subtitle<span class="dt">&lt;/</span><span class="kw">p</span><span class="dt">&gt;</span></span>
 <span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&lt;</span><span class="kw">div</span><span class="ot"> class</span><span class="op">=</span><span class="st">"quarto-title-authors"</span><span class="dt">&gt;</span>Author name<span class="dt">&lt;/</span><span class="kw">div</span><span class="dt">&gt;</span></span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&lt;</span><span class="kw">p</span><span class="ot"> class</span><span class="op">=</span><span class="st">"date"</span><span class="dt">&gt;</span>2026-12-08<span class="dt">&lt;/</span><span class="kw">p</span><span class="dt">&gt;</span></span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;/</span><span class="kw">section</span><span class="dt">&gt;</span></span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">section</span><span class="ot"> id</span><span class="op">=</span><span class="st">"section-id"</span><span class="ot"> class</span><span class="op">=</span><span class="st">"title-slide slide level2 askr-section center"</span><span class="dt">&gt;</span></span>
-<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&lt;</span><span class="kw">h2</span><span class="dt">&gt;</span>Section title<span class="dt">&lt;/</span><span class="kw">h2</span><span class="dt">&gt;</span></span>
-<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&lt;</span><span class="kw">div</span><span class="ot"> class</span><span class="op">=</span><span class="st">"askr-slide-kicker"</span><span class="dt">&gt;&lt;</span><span class="kw">p</span><span class="dt">&gt;</span>Section context<span class="dt">&lt;/</span><span class="kw">p</span><span class="dt">&gt;&lt;/</span><span class="kw">div</span><span class="dt">&gt;</span></span>
-<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;/</span><span class="kw">section</span><span class="dt">&gt;</span></span>
-<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">section</span><span class="ot"> id</span><span class="op">=</span><span class="st">"content-id"</span><span class="ot"> class</span><span class="op">=</span><span class="st">"slide level3 askr-html-slide"</span><span class="dt">&gt;</span></span>
-<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&lt;</span><span class="kw">h3</span><span class="dt">&gt;</span>Content slide title<span class="dt">&lt;/</span><span class="kw">h3</span><span class="dt">&gt;</span></span>
-<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>  <span class="co">&lt;!-- slide content --&gt;</span></span>
-<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;/</span><span class="kw">section</span><span class="dt">&gt;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p><code>askr-html-slide</code> is a starter-only class for keeping this example’s body text and equations within its 16:9 content area. The Quarto master contract is the <code>slide level3</code> class and direct <code>h3</code>; keep those when applying your own content sizing.</p>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;/</span><span class="kw">section</span><span class="dt">&gt;</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">section</span><span class="ot"> id</span><span class="op">=</span><span class="st">"field-basis"</span><span class="ot"> class</span><span class="op">=</span><span class="st">"slide level3"</span><span class="ot"> data-askr-header</span><span class="op">=</span><span class="st">'["Method","Electrostatics","Superposition"]'</span><span class="dt">&gt;</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&lt;</span><span class="kw">h3</span><span class="dt">&gt;</span>Mode-Field Reconstruction from Terminal Excitations<span class="dt">&lt;/</span><span class="kw">h3</span><span class="dt">&gt;</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&lt;</span><span class="kw">p</span><span class="dt">&gt;</span>Weight each electrostatic basis field by its terminal's mode voltage.<span class="dt">&lt;/</span><span class="kw">p</span><span class="dt">&gt;</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&lt;</span><span class="kw">div</span><span class="ot"> class</span><span class="op">=</span><span class="st">"footer"</span><span class="dt">&gt;</span>How do terminal voltages determine the mode field?<span class="dt">&lt;/</span><span class="kw">div</span><span class="dt">&gt;</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&lt;</span><span class="kw">aside</span><span class="ot"> class</span><span class="op">=</span><span class="st">"notes"</span><span class="dt">&gt;</span>Use the same reference convention for every basis field.<span class="dt">&lt;/</span><span class="kw">aside</span><span class="dt">&gt;</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;/</span><span class="kw">section</span><span class="dt">&gt;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The header locates the slide within the talk. The title names the concept and appears as the link in Contents. The footer gives a short question or local context, with the page number on the opposite side. Askr reads the direct child <code>.footer</code> before falling back to the deck footer (<code>.reveal &gt; .footer</code>). Set <code>data-footer="false"</code> on a slide to hide its footer label while keeping the page number.</p>
+<p>Contents groups consecutive slides by their first-level label and shows the page range on each category card. The cover can join the introductory category through its path, while keeping its cover layout. With optional divider pages, use <code>class="title-slide slide level2 askr-section center"</code>, a direct <code>h2</code>, and a following <code>.askr-slide-kicker</code> div containing a paragraph. A slide without an explicit path uses the most recent divider’s path or, when the divider omits a path, its heading. In a deck with no dividers, assign a path to every slide you want grouped.</p>
+<p>In the starter, <strong>Introduction</strong> spans the cover and model scope (slides 1–2). Three adjacent two-level paths fall under <strong>Theory</strong> (slides 3–5). <strong>Method</strong> (slides 6–7) combines a three-level page, <strong>Method · Electrostatics · Superposition</strong>, with a two-level <strong>Method · Regional Energy</strong> page. The third level identifies the superposition step within electrostatics before the lesson moves on to energy integration.</p>
+</section>
+<section id="header-paths-for-different-talks" class="level3">
+<h3 class="anchored" data-anchor-id="header-paths-for-different-talks">Header paths for different talks</h3>
+<p>The first entry in each path is the label shown in Contents. Choose the remaining entries to suit the material.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 23%">
+<col style="width: 30%">
+<col style="width: 23%">
+<col style="width: 23%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Use case</th>
+<th style="text-align: right;">Levels</th>
+<th>English header</th>
+<th>Traditional Chinese header</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Short research proposal</td>
+<td style="text-align: right;">1</td>
+<td>Motivation</td>
+<td>研究動機</td>
+</tr>
+<tr class="even">
+<td>Literature review</td>
+<td style="text-align: right;">2</td>
+<td>Prior Work · Surface Loss</td>
+<td>文獻回顧．表面損耗</td>
+</tr>
+<tr class="odd">
+<td>Method presentation</td>
+<td style="text-align: right;">2</td>
+<td>Method · Field Reconstruction</td>
+<td>研究方法．場重建</td>
+</tr>
+<tr class="even">
+<td>Research results</td>
+<td style="text-align: right;">2</td>
+<td>Results · Validation</td>
+<td>研究成果．驗證</td>
+</tr>
+<tr class="odd">
+<td>Teaching</td>
+<td style="text-align: right;">2</td>
+<td>Electrostatics · Boundary Conditions</td>
+<td>靜電學．邊界條件</td>
+</tr>
+<tr class="even">
+<td>Technical report</td>
+<td style="text-align: right;">2</td>
+<td>Performance · Parameter Sweeps</td>
+<td>效能評估．參數掃描</td>
+</tr>
+<tr class="odd">
+<td>Progress report</td>
+<td style="text-align: right;">2</td>
+<td>Progress · Toolchain</td>
+<td>目前進展．工具鏈</td>
+</tr>
+<tr class="even">
+<td>Longer theoretical treatment</td>
+<td style="text-align: right;">3</td>
+<td>Theory · Electrostatics · Superposition</td>
+<td>理論基礎．靜電場．線性疊加</td>
+</tr>
+<tr class="odd">
+<td>Detailed course material</td>
+<td style="text-align: right;">3</td>
+<td>Numerical Methods · Finite Elements · Error Estimation</td>
+<td>數值方法．有限元素法．誤差估計</td>
+</tr>
+<tr class="even">
+<td>Detailed validation report</td>
+<td style="text-align: right;">3</td>
+<td>Validation · Mesh Convergence · Local Energy</td>
+<td>模擬驗證．網格收斂．局部電能</td>
+</tr>
+</tbody>
+</table>
 <p>The starter’s local <code>assets/floating-topology.svg</code> is the figure used by the circuit slide. Add your figures under <code>assets/</code> and preserve the relative paths. Do not remove or relocate <code>site_libs/</code>, <code>mathjax/</code>, or <code>mathjax-fonts/</code>: the theme, Reveal runtime, equations, and fonts load from those folders.</p>
+</section>
 </section>
 <section id="use-the-four-askr-palettes-and-lightdark-modes" class="level2">
 <h2 class="anchored" data-anchor-id="use-the-four-askr-palettes-and-lightdark-modes">3. Use the four Askr palettes and light/dark modes</h2>
@@ -1823,12 +1912,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="add-equations-notes-and-an-interactive-plotly-chart" class="level2">
 <h2 class="anchored" data-anchor-id="add-equations-notes-and-an-interactive-plotly-chart">4. Add equations, notes, and an interactive Plotly chart</h2>
-<p>Use <code>\(...\)</code> for inline TeX and <code>\[...\]</code> for displayed equations. The starter already configures its local MathJax 4 bundle and font path. Keep the setup in <code>&lt;head&gt;</code> and the local script references intact. Reveal notes use <code>&lt;aside class="notes"&gt;</code>; in Speaker View, Askr shows the current slide, next-slide preview, notes, timer, and presenter tools.</p>
+<p>Use <code>\(...\)</code> for inline TeX and <code>\[...\]</code> for displayed equations. The starter already configures its local MathJax 4 bundle and font path. Keep the setup in <code>&lt;head&gt;</code> and the local script references intact. Write and translate speaker notes in <code>&lt;aside class="notes"&gt;</code> for prerequisites and explanations. Speaker View shows the current slide’s prewritten notes and provides a separate, editable presenter memo.</p>
 <p>The starter includes a working Plotly chart and its local <code>assets/plotly-slide.js</code> module. Keep the Plotly.js and chart assets in place when editing either language page. The included <code>README-standalone-authoring.md</code> documents the chart markup and local asset paths.</p>
 </section>
 <section id="validate-both-pages-before-sharing" class="level2">
 <h2 class="anchored" data-anchor-id="validate-both-pages-before-sharing">5. Validate both pages before sharing</h2>
-<p>With the local server running, visit both language pages. Check all eight slides, same-ID language switching, each palette in light and dark mode, MathJax equations, speaker notes, figures, and the Plotly chart. Try the slider and hover interactions in the presentation and Speaker View. Publish the complete extracted folder to a static host to preserve local runtimes and fonts.</p>
+<p>With the local server running, visit both language pages. Open Contents and try a category or slide link. Follow the highlight as you move by keyboard and check that the current slide stays selected when you switch languages. Inspect the header, title, footer, and page number in light and dark modes. Check the MathJax equations, notes, figures, and Plotly chart, including the slider and hover interactions in the presentation and Speaker View. Publish the complete extracted folder to a static host to preserve local runtimes and fonts.</p>
 </section>
 <section id="package-a-single-html-file-for-playback" class="level2">
 <h2 class="anchored" data-anchor-id="package-a-single-html-file-for-playback">6. Package a single HTML file for playback</h2>
@@ -2790,7 +2879,7 @@ document.addEventListener('DOMContentLoaded', function () {
     </div>
   </div>
 </footer>
-<template id="askr-footer-credit"><span class="askr-footer-credit">Powered by <a href="https://arfiligol.github.io/askr/">Askr</a><span aria-hidden="true">·</span><a href="https://github.com/arfiligol/askr/releases/tag/v0.18.4" aria-label="Askr version 0.18.4">0.18.4</a></span></template>
+<template id="askr-footer-credit"><span class="askr-footer-credit">Powered by <a href="https://arfiligol.github.io/askr/">Askr</a><span aria-hidden="true">·</span><a href="https://github.com/arfiligol/askr/releases/tag/v0.19.0" aria-label="Askr version 0.19.0">0.19.0</a></span></template>
 <template id="askr-viewer-config" data-loop="true"></template>
 <template id="askr-language-config"><div class="askr-language-selector dropdown"><button class="askr-language-toggle dropdown-toggle" type="button" id="askr-language-toggle" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Language: English" title="Language: English"><svg aria-hidden="true" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg></button><ul class="dropdown-menu dropdown-menu-end askr-language-menu" aria-labelledby="askr-language-toggle" aria-label="Available languages"><li><a class="dropdown-item active" aria-current="true" data-askr-language-pair="same-path" href="/askr/" lang="en" hreflang="en"><span class="askr-language-label">English</span><span class="askr-language-marker"><span class="askr-language-check" aria-hidden="true">✓</span><span class="visually-hidden">Current</span></span></a></li><li><a class="dropdown-item" data-askr-language-pair="same-path" href="/askr/zh-TW/" lang="zh-TW" hreflang="zh-TW"><span class="askr-language-label">繁體中文</span><span class="askr-language-marker"></span></a></li></ul></div></template>
 <template id="askr-version-config" data-up="0"></template>
@@ -2799,9 +2888,13 @@ document.addEventListener('DOMContentLoaded', function () {
   "longTitle": "Interferometric Purcell Filter",
   "versions": [
     {
-      "label": "0.18.4",
+      "label": "0.19.0",
       "root": "/",
       "latest": true
+    },
+    {
+      "label": "0.18.4",
+      "root": "/v0.18.4/"
     },
     {
       "label": "0.17.1",
