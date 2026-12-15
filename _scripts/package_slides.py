@@ -163,14 +163,21 @@ class TitleCollector(HTMLParser):
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
         self.in_title = False
+        self.svg_depth = 0  # <title> inside <svg> names a figure, not the document
         self.parts: list[str] = []
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
-        if tag.lower() == "title":
+        name = tag.lower()
+        if name == "svg":
+            self.svg_depth += 1
+        elif name == "title" and self.svg_depth == 0:
             self.in_title = True
 
     def handle_endtag(self, tag: str) -> None:
-        if tag.lower() == "title":
+        name = tag.lower()
+        if name == "svg":
+            self.svg_depth = max(0, self.svg_depth - 1)
+        elif name == "title":
             self.in_title = False
 
     def handle_data(self, data: str) -> None:

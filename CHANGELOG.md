@@ -5,6 +5,11 @@ derive from these entries; an Unreleased entry is not a published release.
 
 ## Unreleased
 
+### Fixed
+
+- Use only the HTML document title for the portable HTML title; `<title>`
+  elements inside inline SVG no longer leak into it. (#119)
+
 ## 0.19.0 — 2026-12-10
 
 ### Added
