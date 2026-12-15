@@ -112,7 +112,7 @@ format:
 | `ctx.locale` | `"en"` 或 `"zh-TW"`，依 `<html lang>` 判斷。 |
 | `ctx.color(name)` | 投影片顏色目前的值：`accent`、`text`、`muted`、`surface`、`line`、`bg` 或 `hl-1` 到 `hl-4`。畫 canvas 時用它；SVG 與 HTML 可以直接用 class。 |
 
-需要拖曳的控制項，例如滑桿或拖曳快轉的區域，要在它本身或外層容器加上 `data-prevent-swipe`。否則在觸控螢幕上拖曳超過約 40 px 時，Reveal 的觸控換頁也會跟著換到別張投影片。時間軸已經在自己身上加了這個屬性。
+Askr 會自動處理滑桿：簡報載入時，它會在每個 `input[type=range]` 與每個帶 `data-askr-presenter-sync` 的控制項加上 `data-prevent-swipe`，所以觸控拖曳它們時不會順便換頁。自訂的拖曳控制項，例如拖曳快轉的區域，仍要在它本身或外層容器自己加 `data-prevent-swipe`；否則在觸控螢幕上拖曳超過約 40 px 時，Reveal 的觸控換頁會跟著換到別張投影片。時間軸已經在自己身上加了這個屬性。
 
 Reveal 有時會複製投影片：
 

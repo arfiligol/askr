@@ -106,7 +106,7 @@ The `ctx` object gives a figure what it needs from the runtime:
 | `ctx.locale` | `"en"` or `"zh-TW"`, read from `<html lang>`. |
 | `ctx.color(name)` | The current value of a slide colour: `accent`, `text`, `muted`, `surface`, `line`, `bg` or `hl-1` to `hl-4`. Use it for canvas drawing; SVG and HTML can use the classes instead. |
 
-A control that takes a drag, such as a slider or a scrub area, needs `data-prevent-swipe` on itself or on a container. Without it, Reveal's touch navigation also changes the slide when the drag passes about 40 px. The timeline sets it on itself.
+Askr handles sliders for you: it adds `data-prevent-swipe` to every `input[type=range]` and every control with `data-askr-presenter-sync` when the deck loads, so a touch drag on them does not also change the slide. A custom drag control, such as a scrub area, still needs `data-prevent-swipe` on itself or on a container; without it, Reveal's touch navigation changes the slide when the drag passes about 40 px. The timeline sets it on itself.
 
 Reveal sometimes copies a slide:
 

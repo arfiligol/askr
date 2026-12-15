@@ -57,6 +57,10 @@ derive from these entries; an Unreleased entry is not a published release.
 - Lay out an auto-stretched slide image again once it loads. A jump through
   Contents, a link or the URL to a slide whose image had not loaded yet left
   the image 0 px high until the next slide change. (#117)
+- Keep a touch drag on a slider from also changing the slide. `askr-revealjs`
+  now adds `data-prevent-swipe` to every `input[type=range]` and every control
+  with `data-askr-presenter-sync` when the deck loads, so existing decks need
+  no edit; custom drag controls still set it themselves. (#133)
 
 ## 0.19.0 — 2026-12-10
 
