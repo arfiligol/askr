@@ -13,7 +13,9 @@
   <script>
     window.MathJax = {
       output: { fontURL: "../mathjax-fonts/chtml/woff2", dynamicPrefix: "../mathjax-fonts/chtml/dynamic" },
-      tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["\\[", "\\]"]] }
+      tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["\\[", "\\]"]] },
+      // Reveal rewrites its .aria-status copy of the slide mid-typeset and aborts MathJax's first pass.
+      options: { ignoreHtmlClass: "tex2jax_ignore|aria-status" }
     };
   </script>
   <script defer src="../mathjax/tex-chtml.js"></script>

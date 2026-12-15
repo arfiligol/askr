@@ -50,8 +50,8 @@ derive from these entries; an Unreleased entry is not a published release.
 - Show typeset math in the presenter previews when the presenter view opens
   on any slide but the first. MathJax also typeset Reveal's `aria-status`
   text copy of the slide, Reveal rewrote it mid-typeset, and the first pass
-  aborted, leaving raw TeX in the previews. `askr-revealjs` now has MathJax
-  skip that region. (#132)
+  aborted, leaving raw TeX in the previews. `askr-revealjs` and the standalone
+  starter now have MathJax skip that region. (#132)
 - Use only the HTML document title for the portable HTML title; `<title>`
   elements inside inline SVG no longer leak into it. (#119)
 - Lay out an auto-stretched slide image again once it loads. A jump through
