@@ -9,6 +9,9 @@ derive from these entries; an Unreleased entry is not a published release.
 
 - Use only the HTML document title for the portable HTML title; `<title>`
   elements inside inline SVG no longer leak into it. (#119)
+- Lay out an auto-stretched slide image again once it loads. A jump through
+  Contents, a link or the URL to a slide whose image had not loaded yet left
+  the image 0 px high until the next slide change. (#117)
 
 ## 0.19.0 — 2026-12-10
 
