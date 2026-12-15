@@ -50,8 +50,11 @@
     for (const fragment of slide?.querySelectorAll(selector) ?? []) steps.add(fragment.dataset.fragmentIndex ?? fragment);
     return steps.size;
   };
-  // Reveal marks the fragments of each printed page visible, so print counts them too.
-  const stepOf = (slide) => countSteps(slide, ".fragment.visible");
+  // Live and one printed page per fragment: the fragments Reveal shows (it marks
+  // them .visible on each page). A single printed page per slide marks only
+  // .fragment:not(.fade-out) visible, so that page is at the last step: all of them.
+  const allFragmentsShown = () => printView() && window.Reveal?.getConfig?.().pdfSeparateFragments === false;
+  const stepOf = (slide) => countSteps(slide, allFragmentsShown() ? ".fragment" : ".fragment.visible");
 
   const setStage = (stage) => {
     const step = stepOf(slideOf(stage));

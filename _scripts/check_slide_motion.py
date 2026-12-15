@@ -555,6 +555,47 @@ def check_print_pages(browser: Browser, base: str) -> Check:
     )
 
 
+def check_print_fade_out_step(browser: Browser, base: str) -> Check:
+    """A fade-out fragment counts as a step in print, with and without one page per fragment."""
+    scratch = """
+    const slides = document.querySelector('.reveal .slides');
+    slides.insertAdjacentHTML('beforeend', `<section id="fade-stage">
+      <div data-askr-steps="">
+        <p id="part-1" data-askr-from="1">one</p>
+        <p id="part-2" data-askr-from="2">two</p>
+      </div>
+      <div class="fragment fade-out"></div>
+      <div class="fragment askr-cue"></div>
+    </section>`);
+    """
+    pages = """() => [...document.querySelectorAll('.pdf-page')]
+      .filter(page => page.querySelector('section')?.id === 'fade-stage')
+      .map(page => {
+        const stage = page.querySelector('[data-askr-steps]');
+        return stage.dataset.askrStep + ':' + [...stage.querySelectorAll('[data-askr-from]')]
+          .map(part => part.hasAttribute('data-askr-reached') ? 'on' : 'off').join('/');
+      })"""
+    seen = {}
+    for separate in (False, True):
+        init = reconfigure({"pdfSeparateFragments": separate}).replace(
+            "return initialize(", f"{scratch}\n    return initialize(", 1
+        )
+        with deck(browser, f"{base}/{DECK}?print-pdf", init=init) as (page, errors):
+            page.wait_for_timeout(3000)
+            seen[f"separate={separate}"] = page.evaluate(pages) + [
+                f"errors {len(errors)}"
+            ]
+    expected = {
+        "separate=False": ["2:on/on", "errors 0"],
+        "separate=True": ["0:off/off", "1:on/off", "2:on/on", "errors 0"],
+    }
+    return Check(
+        "print: a fade-out fragment counts, so the page is at the last step",
+        seen == expected,
+        seen,
+    )
+
+
 def check_overview(browser: Browser, base: str) -> Check:
     """Overview gives other slides still frames; leaving it stops them; a revisit runs."""
     with deck(browser, f"{base}/{DECK}#/step-stage") as (page, errors):
@@ -822,6 +863,7 @@ SCENARIOS: list[Callable[[Browser, str], Check]] = [
     check_milestone_list_scroll,
     check_touch_scrub,
     check_print_pages,
+    check_print_fade_out_step,
     check_overview,
     check_scroll_view,
     check_presenter_previews,
