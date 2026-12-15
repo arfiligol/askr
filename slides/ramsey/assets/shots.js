@@ -36,7 +36,7 @@
     estimate: { en: "estimate *k*/*N*", "zh-TW": "估計值 *k*/*N*" },
     truth: { en: "*p* = 0.30", "zh-TW": "*p* = 0.30" },
     band: { en: "± √(*p*(1 − *p*)/*N*)", "zh-TW": "± √(*p*(1 − *p*)/*N*)" },
-    each: { en: "each shot: 0 or 1", "zh-TW": "每一次：0 或 1" }
+    each: { en: "each shot: 0 or 1", "zh-TW": "每次量測只得到 0 或 1" }
   };
 
   window.AskrMotion.define("shots", (host, ctx) => {

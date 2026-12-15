@@ -87,14 +87,14 @@ Give the answer before any theory. The curve is the probability $P_1$ of reading
 
 Then read the three goals aloud; each one is a slide later in the talk.
 
-Transition: "This is not a new trick. People have used this curve for seventy-five years."
+Transition: "This is not a new trick. The same two-pulse idea runs from 1950 to today."
 
 Common misconception: the period is not set by the pulse length or the Rabi rate. With ideal pulses it depends only on $\Delta_{qd}$.
 
 Derivation (shown on the slide "Phase becomes population"): $P_1=\tfrac12(1+\cos\Delta_{qd}\tau)$ for ideal pulses and no noise. Here an exponential envelope and a contrast $A<1$ are assumed for illustration; the true envelope shape depends on the noise.
 :::
 
-### Fifty years of the same trick {#prior-work data-askr-header='["Motivation"]'}
+### Sixty years of the same trick {#prior-work data-askr-header='["Motivation"]'}
 
 ::: rf-claim
 Two pulses with a free wait in between, then echoes, then pulse trains: the circuit community borrowed a tool from beams and spins.
@@ -183,7 +183,7 @@ Who solved this before us?
 :::
 
 ::: notes
-Walk the line left to right, one click per point.
+Walk the line left to right, one click per point. The line runs from 1950 to 2011, sixty-one years; the gap marks the 49 years between Meiboom–Gill and the transmon.
 
 - **Ramsey (1950)** built a molecular-beam method with two separated oscillating fields. The molecules fly freely between them, so the resonance is as narrow as the flight is long. Atomic clocks still use it.
 - **Hahn (1950)** found the spin echo: spins in a non-uniform field fan out, and a second pulse makes them fan back in.

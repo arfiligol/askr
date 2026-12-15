@@ -1,0 +1,973 @@
+---
+title: "從 LC 能階到 Ramsey 條紋"
+subtitle: "相位如何變成可以計數的布居"
+author: "I-LI CHIU"
+date: 2026-12-15
+date-format: iso
+lang: zh-TW
+format:
+  askr-revealjs:
+    slide-level: 3
+    slide-number: c
+    title-slide-attributes:
+      data-askr-header: '`[&quot;實驗室會議&quot;]`{=html}'
+    css: assets/ramsey-deck.css
+    include-in-header:
+      - text: |
+          <link rel="alternate" hreflang="en" href="../../../slides/ramsey/index.html">
+    include-after-body:
+      - text: |
+          <aside class="notes" data-rf-notes-for="title-slide">
+          <p>從副標題的問題開始：量測看不到 qubit 的相位，但我們報告的每一個同調時間都來自它。這場報告跟著一個實驗——Ramsey 條紋——從做出 qubit 的電路一路走到螢幕上的曲線。</p>
+          <p>標題後方淡淡的曲線就是這條條紋。先不要解釋，下一頁會先給答案。</p>
+          <p>轉場：「這就是我們要學會讀的曲線。」</p>
+          <p>常見誤解：常有人說 Ramsey 實驗是「量 T2」。它其實同時量到失諧、衰減與對比，而且只有衰減的形狀才說得出是哪一種雜訊。</p>
+          </aside>
+          <script src="assets/figure-kit.js"></script>
+          <script src="assets/cover.js"></script>
+          <script src="assets/answer.js"></script>
+          <script src="assets/lc-energy.js"></script>
+          <script src="assets/ladder.js"></script>
+          <script src="assets/qubit-picture.js"></script>
+          <script src="assets/rotating-frame.js"></script>
+          <script src="assets/pulses.js"></script>
+          <script src="assets/shots.js"></script>
+          <script src="assets/ramsey.js"></script>
+          <script src="assets/predict.js"></script>
+          <script src="assets/fringe-map.js"></script>
+          <script src="assets/dephasing.js"></script>
+          <script src="assets/glyphs.js"></script>
+          <script src="assets/cpmg.js"></script>
+---
+
+### 一條曲線，三種讀法 {#answer-first data-askr-header='["動機"]'}
+
+::: rf-claim
+Ramsey 條紋是一條曲線，它的三個特徵各自量到不同的東西。
+:::
+
+:::: {.rf-stage .rf-split .rf-answer data-askr-steps=""}
+
+::: {.rf-figure data-askr-motion="answer-fringe"}
+:::
+
+::: rf-goals
+[聽完之後你能夠]{.rf-kicker}
+
+1. 說明第二個 $\pi/2$ 脈衝怎麼把相位變成布居。
+2. 從一條條紋讀出失諧、去相位與對比。
+3. 說出回波能消掉哪一種去相位、消不掉哪一種。
+:::
+
+::::
+
+::: rf-source
+[示意]{.rf-tag} $P_1=\tfrac12+\tfrac{A}{2}\,e^{-\tau/T_2^*}\cos(\class{askr-hl-1}{\Delta_{qd}}\tau)$，其中 $\class{askr-hl-1}{\Delta_{qd}}/2\pi=2$ MHz、$T_2^*=1.2\ \mu$s、$A=0.84$；假設包絡為指數形式。
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+Ramsey 條紋量到什麼？
+:::
+
+::: notes
+先給答案，再講理論。這條曲線是讀到 $|1\rangle$ 的機率 $P_1$，橫軸是兩個 $\pi/2$ 脈衝之間的等待時間 $\tau$。按三下，標出三種讀法：
+
+1. **週期**是 $2\pi/|\Delta_{qd}|$，其中 $\Delta_{qd}=\omega_q-\omega_d$ 是 qubit 頻率減去驅動頻率。這條條紋是一把頻率尺。
+2. **包絡**說明 qubit 能把相位記住多久。這裡的時間常數寫成 $T_2^*$；星號表示包含了慢雜訊（見「條紋為什麼會衰減」）。
+3. **對比** $A$，也就是 $\tau\to0$ 時的擺幅，取決於脈衝轉得準不準、讀出分不分得清 0 與 1。
+
+接著念出三個學習目標，每一個都對應後面的一頁。
+
+轉場：「這不是新招。同樣的兩個脈衝，從 1950 年用到今天。」
+
+常見誤解：週期不是由脈衝長度或 Rabi rate 決定。在理想脈衝下，它只取決於 $\Delta_{qd}$。
+
+推導（在「相位變成布居」那一頁）：理想脈衝、沒有雜訊時 $P_1=\tfrac12(1+\cos\Delta_{qd}\tau)$。這裡為了示意，假設了指數形式的包絡與小於 1 的對比 $A$；真正的包絡形狀取決於雜訊。
+:::
+
+### 同一招，用了六十年 {#prior-work data-askr-header='["動機"]'}
+
+::: rf-claim
+兩個脈衝中間留一段自由等待，接著是回波，再來是脈衝串：超導電路從原子束與自旋借來了這套工具。
+:::
+
+:::: {.rf-history data-askr-steps=""}
+
+::: rf-history-axis
+:::
+
+::: rf-history-progress
+:::
+
+[相隔 49 年]{.rf-history-break}
+
+```{=html}
+<ol class="rf-history-points">
+  <li data-askr-from="0">
+    <span class="rf-history-year">1950</span><span class="rf-history-dot"></span>
+    <div class="rf-history-card">
+      <h4>Ramsey</h4>
+      <p>兩段短的振盪場，中間隔著一段長的自由飛行：條紋寬度由飛行時間決定，而不是脈衝。</p>
+      <p class="rf-history-ref"><a href="https://doi.org/10.1103/PhysRev.78.695">Phys. Rev. 78, 695</a></p>
+      <p class="rf-history-here">→ 相位變成布居</p>
+    </div>
+  </li>
+  <li data-askr-from="1">
+    <span class="rf-history-year">1950</span><span class="rf-history-dot"></span>
+    <div class="rf-history-card">
+      <h4>Hahn</h4>
+      <p>自旋回波：第二個脈衝把靜態磁場造成的散開倒轉回來，訊號重新出現。</p>
+      <p class="rf-history-ref"><a href="https://doi.org/10.1103/PhysRev.80.580">Phys. Rev. 80, 580</a></p>
+      <p class="rf-history-here">→ 回波</p>
+    </div>
+  </li>
+  <li data-askr-from="2">
+    <span class="rf-history-year">1954 · 1958</span><span class="rf-history-dot"></span>
+    <div class="rf-history-card">
+      <h4>Carr–Purcell、Meiboom–Gill</h4>
+      <p>一串 π 脈衝持續重新聚焦；把相位移 90° 後，脈衝誤差不再累積（CPMG）。</p>
+      <p class="rf-history-ref"><a href="https://doi.org/10.1103/PhysRev.94.630">Phys. Rev. 94, 630</a> · <a href="https://doi.org/10.1063/1.1716296">Rev. Sci. Instrum. 29, 688</a></p>
+      <p class="rf-history-here">→ 備用：CPMG</p>
+    </div>
+  </li>
+  <li data-askr-from="3">
+    <span class="rf-history-year">2007</span><span class="rf-history-dot"></span>
+    <div class="rf-history-card">
+      <h4>Koch 等人</h4>
+      <p>Transmon：夠大的 <i>E</i><sub>J</sub>/<i>E</i><sub>C</sub> 讓 qubit 對電荷不敏感，又保留足夠的非諧性。</p>
+      <p class="rf-history-ref"><a href="https://doi.org/10.1103/PhysRevA.76.042319">Phys. Rev. A 76, 042319</a></p>
+      <p class="rf-history-here">→ 不等距的階梯</p>
+    </div>
+  </li>
+  <li data-askr-from="4">
+    <span class="rf-history-year">2011</span><span class="rf-history-dot"></span>
+    <div class="rf-history-card">
+      <h4>Bylander 等人</h4>
+      <p>在超導 qubit 上把 CPMG 當成濾波器：衰減描出雜訊的頻譜。</p>
+      <p class="rf-history-ref"><a href="https://doi.org/10.1038/nphys1994">Nat. Phys. 7, 565</a> · <a href="https://arxiv.org/abs/1101.4707">arXiv:1101.4707</a></p>
+      <p class="rf-history-here">→ 備用：CPMG</p>
+    </div>
+  </li>
+</ol>
+```
+
+::::
+
+::: rf-source
+每張卡片標出本場用到這個想法的那一頁。時間軸不依比例；中間的缺口是 1958 到 2007 年。
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+前人怎麼解這個問題？
+:::
+
+::: notes
+從左到右，每按一下出現一個點。時間軸從 1950 年到 2011 年，共 61 年；缺口是 Meiboom–Gill 到 transmon 之間的 49 年。
+
+- **Ramsey（1950）**做出有兩段分開振盪場的分子束方法。分子在兩段場之間自由飛行，飛得越久，共振越窄。原子鐘到今天還在用。
+- **Hahn（1950）**發現自旋回波：在不均勻磁場裡散開的自旋，第二個脈衝能讓它們重新聚攏。
+- **Carr 與 Purcell（1954）**重複這個重新聚焦的脈衝；**Meiboom 與 Gill（1958）**把它的相位移 90°，讓小的脈衝誤差互相抵消而不是累加。合起來就是 CPMG。
+- **Koch 等人（2007）**提出 transmon，也就是我們今天用的電路。
+- **Bylander 等人（2011）**在超導 flux qubit 上用 CPMG 量出雜訊的頻譜。
+
+轉場：「要看懂這招為什麼在電路上也行得通，先從最簡單的振盪電路開始。」
+
+常見誤解：回波不是為 qubit 發明的。它來自核磁共振，超導電路社群把它借了過來。
+
+這一頁沒有推導；每個想法後面都會帶著自己的推導再出現。
+:::
+
+### 能量來回晃 {#energy-sloshing data-askr-header='["理論","LC 振盪器"]'}
+
+::: rf-claim
+能量在 $C$ 與 $L$ 之間來回移動，總量保持不變。
+:::
+
+:::: {.rf-stage data-askr-steps=""}
+
+::: rf-equation
+$$H=\class{askr-hl-1}{Q^2/2C}+\class{askr-hl-2}{\Phi^2/2L}\qquad\omega_0=1/\sqrt{LC}$$
+:::
+
+::: {.rf-figure data-askr-motion="lc-energy"}
+:::
+
+::: {.rf-takeaway data-askr-from="3"}
+一個等能量的圓：量子化之後，它變成間距相等的階梯。
+:::
+
+::::
+
+::: rf-source
+SCQ Design 文件站 · parallel-lc-resonator。$\class{askr-hl-1}{Q}$ 是上板的電荷，$\class{askr-hl-2}{\Phi}$ 是節點磁通，$\omega_0$ 是共振頻率。畫面上一個週期 4 秒。
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+LC 電路的能量去哪了？
+:::
+
+::: notes
+先只看電路。電荷從電容流過線圈再流回來。電容板上的正負號表示電荷，圓點是電流，場線的濃淡跟著各元件存的能量變化。
+
+第一下：能量長條。這是代表總能量 $E$ 的一根長條，分成電容的部分 $Q^2/2C$ 與線圈的部分 $\Phi^2/2L$。分界線會動，頂端永遠不動。
+
+第二下：相空間。點 $(\Phi/\sqrt{2L},\,Q/\sqrt{2C})$ 在半徑 $\sqrt E$ 的圓上順時針轉。它在兩個軸上的投影就是兩種能量。
+
+第三下：帶出下一頁的結論。
+
+轉場：「這個圓的能量是固定的。在量子力學裡它會變成什麼？」
+
+常見誤解：電容放完電時，能量並沒有消失，而是全部存在線圈的磁場裡。
+
+推導（SCQ Design，parallel-lc-resonator）：Kirchhoff 電流定律給出 $C\ddot\Phi+\Phi/L=0$，所以 $\Phi$ 以 $\omega_0=1/\sqrt{LC}$ 振盪。令 $A=\Phi/\sqrt{2L}+iQ/\sqrt{2C}$，可得 $\dot A=-i\omega_0A$，即 $A(t)=A(0)e^{-i\omega_0t}$：點在 $(\Phi, Q)$ 平面上順時針轉，而 $E=|A|^2$ 不變。這裡不把兩個部分叫做 $E_C$ 與 $E_L$，因為「不等距的階梯」那一頁的 $E_C$ 指的是充電能。
+:::
+
+### 等距的階梯 {#equal-steps data-askr-header='["理論","量子化"]'}
+
+::: rf-claim
+量子化之後，LC 電路是一座間距相等的階梯，所以同一個驅動會把每一階都爬上去。
+:::
+
+:::: {.rf-stage .rf-split data-askr-steps="" style="--rf-figure-width: 760px"}
+
+::: {.rf-figure data-askr-motion="ladder" data-well="harmonic"}
+:::
+
+::: rf-steps
+$$\hat H=\hbar\omega_0\left(\hat a^\dagger\hat a+\tfrac12\right)$$
+
+[**等距。** $E_n=\hbar\omega_0(n+\tfrac12)$，每一階都是 $\hbar\omega_0$。]{.rf-step data-askr-from="0"}
+
+[**零點能。** 最低的能階比井底高 $\hbar\omega_0/2$：$\Phi$ 與 $Q$ 不能同時為零。]{.rf-step data-askr-from="1"}
+
+[**一個驅動，每一階。** 頻率 $\omega_0$ 的驅動和每一階都共振，會把電路推上整座階梯，沒辦法只挑出兩個能階。]{.rf-step data-askr-from="2"}
+:::
+
+::::
+
+::: rf-source
+SCQ Design 文件站 · parallel-lc-resonator、zero-point-fluctuation。$\hat a^\dagger\hat a$ 計算量子數 $n$。位能井是 $\class{askr-hl-2}{\Phi^2/2L}$。
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+為什麼 LC 電路不能當 qubit？
+:::
+
+::: notes
+上一頁的圓變成一座階梯。$Q$ 與 $\Phi$ 成為滿足 $[\hat\Phi,\hat Q]=i\hbar$ 的算符，Hamiltonian 變成 $\hbar\omega_0(\hat a^\dagger\hat a+\tfrac12)$。
+
+第一下：基態不在井底，而是高出 $\hbar\omega_0/2$，這就是零點能。
+
+第二下：頻率 $\omega_0$ 的驅動。因為每一階一樣大，驅動同時和每一階共振，像推鞦韆一樣把電路一路推上去。沒辦法停在第 1 階。
+
+轉場：「要做出 qubit，每一階必須不一樣大。把線圈換成 Josephson 接面。」
+
+常見誤解：$\hbar\omega_0(n+\tfrac12)$ 裡的 $\tfrac12$ 不是 $Q^2/2C$ 裡的 $\tfrac12$。古典的 $\tfrac12$ 來自幾何；量子的 $\tfrac12$ 是零點能，古典振盪器沒有它。
+
+推導：令 $\hat\Phi=\Phi_{\mathrm{zpf}}(\hat a+\hat a^\dagger)$、$\hat Q=-iQ_{\mathrm{zpf}}(\hat a-\hat a^\dagger)$，其中 $\Phi_{\mathrm{zpf}}=\sqrt{\hbar Z/2}$、$Q_{\mathrm{zpf}}=\sqrt{\hbar/2Z}$、$Z=\sqrt{L/C}$，$H$ 的兩項相加就是 $\hbar\omega_0(\hat a^\dagger\hat a+\tfrac12)$（SCQ Design，zero-point-fluctuation）。
+:::
+
+### 不等距的階梯 {#unequal-steps data-askr-header='["理論","非諧性"]'}
+
+::: rf-claim
+Josephson 接面把位能井彎曲，階梯越往上越窄，於是一個頻率只對應一階。
+:::
+
+:::: {.rf-stage .rf-split data-askr-steps="" style="--rf-figure-width: 760px"}
+
+::: {.rf-figure data-askr-motion="ladder" data-well="josephson"}
+:::
+
+::: rf-steps
+$$\hat H=\class{askr-hl-1}{4E_C(\hat n-n_g)^2}\class{askr-hl-2}{-E_J\cos\hat\varphi}$$
+
+[**同一座階梯。** 從上一頁出發：接面的二次位能井，間距相等。]{.rf-step data-askr-from="0"}
+
+[**cos 位能井。** 位能井越往上越平，階梯越往上越窄。]{.rf-step data-askr-from="1"}
+
+[**非諧性。** $\omega_{12}=\omega_{01}+\class{askr-hl-3}{\alpha}$，其中 $\hbar\omega_{01}\approx\sqrt{8E_JE_C}-E_C$、$\class{askr-hl-3}{\alpha}\approx-E_C/\hbar$。]{.rf-step data-askr-from="2"}
+
+[**Qubit。** 頻率 $\omega_{01}$ 的驅動只會移動 $|0\rangle\leftrightarrow|1\rangle$；下一階差了 $\class{askr-hl-3}{\alpha}$。]{.rf-step data-askr-from="3"}
+:::
+
+::::
+
+::: rf-source
+SCQ Design 文件站 · transmon、josephson-anharmonicity。$\class{askr-hl-1}{E_C}=e^2/2C_\Sigma$，$\hat n$ 是 Cooper pair 數，$n_g$ 是偏移電荷，$\hat\varphi$ 是接面相位。[示意]{.rf-tag} $E_J/E_C=50$、$n_g=0$。
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+為什麼微波只送得了 $|0\rangle\to|1\rangle$？
+:::
+
+::: notes
+圖從上一頁的最後一格開始。Transmon 是把線圈換成 Josephson 接面的 LC 電路，能量是 $4E_C(n-n_g)^2-E_J\cos\varphi$：第一項是電容（充電能 $E_C=e^2/2C_\Sigma$、$n$ 個 Cooper pair、偏移電荷 $n_g$），第二項是接面（$E_J$、接面相位 $\varphi$）。
+
+第一下：位能井從二次近似變形成 cos。虛線保留原本等距的能階做比較，越上面的能階移得越多。
+
+第二下：非諧性。把 $\omega_{01}$ 的階距疊在第 1 階上，會超過第 2 階 $|\alpha|$。放大圖顯示這個差；在 $E_J/E_C=50$ 時，它只有 $\omega_{01}$ 的大約 6%。
+
+第三下：qubit 是最低的兩階。頻率 $\omega_{01}$ 的驅動和 $1\to2$ 相差 $\alpha$，不共振。
+
+轉場：「只剩兩個能階之後，qubit 的狀態就是球面上的一個點。」
+
+常見誤解：非諧性其實很小。它夠用，是因為脈衝比 $1/|\alpha|$ 長得多時，頻寬遠小於 $|\alpha|$。又短又強的脈衝會漏到 $|2\rangle$（SCQ Design，microwave-qubit-drive）。
+
+推導（Koch et al. 2007；SCQ Design，josephson-anharmonicity）：$E_J\gg E_C$ 時把 $-E_J\cos\varphi$ 展開成 $-E_J+E_J\varphi^2/2-E_J\varphi^4/24$。二次項是 $\hbar\omega_p=\sqrt{8E_JE_C}$ 的諧振子；四次項在一階微擾下把第 $n$ 階降低 $\tfrac{E_C}{12}(6n^2+6n+3)$。所以 $\hbar\omega_{01}\approx\sqrt{8E_JE_C}-E_C$、$\hbar\alpha\approx-E_C$。圖中的能階是在 $E_J/E_C=50$、$n_g=0$ 下，於電荷基底對角化 $\hat H$ 得到的精確值：$\hbar\omega_{01}=18.94\,E_C$、$\hbar\alpha=-1.15\,E_C$。
+:::
+
+### 高度是布居，經度是相位 {#qubit-picture data-askr-header='["理論","Qubit 圖像"]'}
+
+::: rf-claim
+量測讀的是狀態在球面上的高度；經度，也就是相位，量測看不到。
+:::
+
+:::: {.rf-stage .rf-split data-askr-steps="" style="--rf-figure-width: 640px"}
+
+::: {.rf-figure data-askr-motion="qubit-picture"}
+:::
+
+::: rf-steps
+$$P_1=\frac{1-z}{2}$$
+
+[**兩極。** $|0\rangle$ 在北極，$|1\rangle$ 在南極。]{.rf-step data-askr-from="0"}
+
+[**高度。** 高度為 $z$ 的狀態，讀到 1 的機率是 $P_1=(1-z)/2$。]{.rf-step data-askr-from="1"}
+
+[**經度。** 沿著緯度圈移動，改變的是 $|0\rangle$ 與 $|1\rangle$ 之間的相位，$P_1$ 不動。]{.rf-step data-askr-from="2"}
+
+::: {.rf-takeaway data-askr-from="2"}
+直接量測看不到相位。
+:::
+:::
+
+::::
+
+::: rf-source
+SCQ Design 文件站 · microwave-qubit-drive（$|0\rangle$ 在北極）。$z$ 是 Bloch 向量的高度，從 $-1$ 到 $1$。
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+量測看得到什麼？
+:::
+
+::: notes
+最低兩個能階的任何狀態，都是單位球面上的一點。和 SCQ Design 文件站一樣，我們把 $|0\rangle$ 放在北極。
+
+第一下：一個在半山腰的狀態。量測只會回傳 0 或 1；讀到 1 的機率 $P_1=(1-z)/2$ 只看高度。球旁邊的長條就是它。
+
+第二下：讓狀態沿著緯度圈繞。$|0\rangle$ 與 $|1\rangle$ 之間的相對相位改變了，長條卻不動。這正是整場報告要解決的問題：相位是真實的物理，我們的偵測器卻看不到。
+
+轉場：「在把相位變成高度之前，要先描述狀態怎麼動。一個 5 GHz 的 qubit 動得太快，看不清楚，除非我們跟著它一起轉。」
+
+常見誤解：「qubit 處在疊加態，所以一半是 0、一半是 1。」很多狀態的 $P_1$ 都是 $\tfrac12$，它們差在相位，而這種量測分不出來。
+
+推導：把狀態寫成 $\cos(\vartheta/2)|0\rangle+e^{i\chi}\sin(\vartheta/2)|1\rangle$。則 $z=\cos\vartheta$、$P_1=\sin^2(\vartheta/2)=(1-z)/2$，和決定經度的相位 $\chi$ 無關。（$\varphi$ 保留給接面相位。）
+:::
+
+### 跟著驅動一起轉 {#rotating-frame data-askr-header='["控制","旋轉座標系"]'}
+
+::: rf-claim
+在跟著驅動轉的座標系裡，GHz 的自旋慢到只剩失諧，脈衝變成一根固定的轉軸。
+:::
+
+:::: {.rf-stage .rf-split data-askr-steps="" style="--rf-figure-width: 560px"}
+
+::: {.rf-figure data-askr-motion="rotating-frame"}
+:::
+
+::: rf-steps
+$$\hat H_{\mathrm{rot}}=-\frac{\hbar}{2}\Bigl[\class{askr-hl-1}{\Delta_{qd}\hat\sigma_z}+\class{askr-hl-2}{\Omega\,(\cos\phi_d\,\hat\sigma_x+\sin\phi_d\,\hat\sigma_y)}\Bigr]$$
+
+[**實驗室座標。** 自由的 qubit 以 $\omega_q$ 轉動，大約 $2\pi\times5$ GHz：看起來是一團模糊。]{.rf-step data-askr-from="0"}
+
+[**旋轉座標系。** 讓座標軸以驅動頻率 $\omega_d$ 轉。只剩下差值 $\class{askr-hl-1}{\Delta_{qd}}=\omega_q-\omega_d$，一個緩慢的漂移。]{.rf-step data-askr-from="1"}
+
+[**開啟驅動。** 驅動沿 $x$ 加上 $\class{askr-hl-2}{\Omega}$。狀態繞 $-\boldsymbol\Omega$ 轉，$\phi_d=0$ 時 $\boldsymbol\Omega=(\class{askr-hl-2}{\Omega},0,\class{askr-hl-1}{\Delta_{qd}})$。]{.rf-step data-askr-from="2"}
+:::
+
+::::
+
+::: rf-source
+SCQ Design 文件站 · rotating-frame、rotating-wave-approximation、microwave-qubit-drive。$\Omega$ 是 Rabi rate，$\phi_d$ 是驅動相位。[示意]{.rf-tag} 畫面上的速度不依比例。
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+為什麼 GHz 的 qubit 看起來很慢？
+:::
+
+::: notes
+不施加驅動時，qubit 的狀態以 qubit 頻率繞 $z$ 軸進動，每秒大約五十億圈。畫面上只是一團模糊。
+
+第一下：換到以驅動頻率 $\omega_d$ 轉動的座標軸。從這裡看，只剩下差值：狀態以 $\Delta_{qd}=\omega_q-\omega_d$ 漂移，是 MHz 而不是 GHz。從北極上方看，$\Delta_{qd}>0$ 時是順時針漂移。
+
+第二下：驅動。在這個座標系裡，微波是一個固定的場：沿 $x$ 的分量 $\Omega$（驅動相位 $\phi_d=0$），加上沿 $z$ 的失諧。狀態以 $|\boldsymbol\Omega|=\sqrt{\Omega^2+\Delta_{qd}^2}$ 的速率繞 $-\boldsymbol\Omega$ 轉。
+
+轉場：「在這個座標系裡，脈衝就是轉過一個已知角度的轉動。來打開它。」
+
+常見誤解：旋轉座標系不是近似，只是換座標。近似的是 rotating-wave approximation，它丟掉以 $2\omega_d$ 振盪的項。
+
+推導（SCQ Design，rotating-frame 與 microwave-qubit-drive）：實驗室座標裡 $\hat H=-\tfrac{\hbar\omega_q}{2}\hat\sigma_z$ 加上驅動。用 $\hat U=e^{i\omega_dt|1\rangle\langle1|}$ 轉換、丟掉 $2\omega_d$ 的項，就得到上面的 $\hat H_{\mathrm{rot}}$。因為 $\hat H_{\mathrm{rot}}=-(\hbar/2)\,\boldsymbol\Omega\cdot\hat{\boldsymbol\sigma}$，演化 $e^{-i\hat H_{\mathrm{rot}}t/\hbar}$ 讓 Bloch 向量繞 $-\boldsymbol\Omega$ 轉過 $|\boldsymbol\Omega|t$。這個負號就是從上方看漂移為順時針的原因。
+:::
+
+### 脈衝就是轉動 {#pulses-rotate data-askr-header='["控制","Rabi 轉動"]'}
+
+::: rf-claim
+脈衝的面積就是它轉動狀態的角度；失諧讓轉軸傾斜。
+:::
+
+:::: {.rf-stage data-askr-steps=""}
+
+::: rf-equation
+$$\class{askr-hl-2}{\Theta}=\int\class{askr-hl-2}{\Omega}\,dt\qquad P_1=\sin^2\frac{\class{askr-hl-2}{\Theta}}{2}$$
+
+::: {data-askr-from="2"}
+$$P_1=\frac{\class{askr-hl-2}{\Omega}^2}{\class{askr-hl-2}{\Omega}^2+\class{askr-hl-1}{\Delta_{qd}}^2}\sin^2\!\frac{\sqrt{\class{askr-hl-2}{\Omega}^2+\class{askr-hl-1}{\Delta_{qd}}^2}\,t}{2}$$
+:::
+:::
+
+::: {.rf-figure data-askr-motion="pulses"}
+:::
+
+::::
+
+::: rf-source
+SCQ Design 文件站 · microwave-qubit-drive。$\class{askr-hl-2}{\Theta}$ 是轉動角，$t$ 是脈衝長度。$\phi_d=0$ 的共振脈衝繞 $-x$ 轉。[示意]{.rf-tag} 方形脈衝；失諧的例子用 $\class{askr-hl-1}{\Delta_{qd}}=\class{askr-hl-2}{\Omega}$。
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+微波脈衝怎麼移動狀態？
+:::
+
+::: notes
+左邊是脈衝在短時間軸上的包絡 $\Omega(t)$，陰影面積是 $\Theta=\int\Omega\,dt$。中間是繞 $-x$ 轉的狀態。右邊是 $P_1=\sin^2(\Theta/2)$，標記停在目前的角度。三者同步移動。
+
+一開始是 $\pi/2$ 脈衝：面積到 $\pi/2$，狀態從北極轉到赤道上的 $+y$，$P_1=\tfrac12$。
+
+第一下，$\pi$ 脈衝：面積加倍，狀態到南極，$P_1=1$。
+
+第二下，失諧的驅動，$\Delta_{qd}=\Omega$：轉軸往 $z$ 傾斜，狀態沿一個圓錐繞，永遠到不了南極。最多只到 $\Omega^2/(\Omega^2+\Delta_{qd}^2)=\tfrac12$。
+
+轉場：「現在我們能把狀態移到想要的地方。但『量 $P_1$』到底是什麼意思？」
+
+常見誤解：$\Omega$ 是角速率。標示為 $\Omega/2\pi=25$ MHz 的 Rabi 頻率，$\pi$ 脈衝長 $20$ ns，而不是 $1/(25\ \mathrm{MHz})$（SCQ Design，microwave-qubit-drive，自我測驗 2）。
+
+推導：$\Delta_{qd}=0$、$\phi_d=0$ 時，$\hat H_{\mathrm{rot}}=-(\hbar\Omega/2)\hat\sigma_x$ 在不同時間彼此對易，所以狀態繞 $-x$ 轉過 $\Theta=\int\Omega\,dt$。從北極出發，$z=\cos\Theta$、$P_1=\sin^2(\Theta/2)$。有失諧時，$e^{-i\hat H_{\mathrm{rot}}t/\hbar}=\cos\tfrac{\Omega_{\mathrm{tot}}t}{2}+i\sin\tfrac{\Omega_{\mathrm{tot}}t}{2}\,\tfrac{\boldsymbol\Omega\cdot\hat{\boldsymbol\sigma}}{\Omega_{\mathrm{tot}}}$，其中 $\Omega_{\mathrm{tot}}=\sqrt{\Omega^2+\Delta_{qd}^2}$，由此得到失諧的 Rabi 公式（SCQ Design，自我測驗 3）。
+:::
+
+### 一次量測，一個位元 {#one-shot data-askr-header='["量測","單次量測"]'}
+
+::: rf-claim
+每次讀出只得到 0 或 1。$P_1$ 是得到 1 的頻率，誤差以 $1/\sqrt{N}$ 縮小。
+:::
+
+:::: {.rf-stage data-askr-steps=""}
+
+::: {.rf-figure data-askr-motion="shots"}
+:::
+
+::::
+
+::: rf-source
+SCQ Design 文件站 · iq-readout-signal（一次讀出就是一次 shot）。誤差帶 $\pm\sqrt{p(1-p)/N}$ 是二項分布的標準誤，屬於一般統計，不是文件站的結果。[示意]{.rf-tag} 模擬的單次量測，$p=0.30$。
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+「量 $P_1$」到底是什麼意思？
+:::
+
+::: notes
+同一個狀態準備一次、讀出一次，一再重複。一次讀出叫一次 shot，每次 shot 不是落在 0 就是落在 1。單一次 shot 裡沒有「0.3」。
+
+一開始：前幾次 shot 一顆一顆落進兩個格子。第一下：加速到一千次；累計估計值 $\hat p=k/N$ 先晃動，再穩定下來。第二下：一個標準誤的誤差帶 $\sqrt{p(1-p)/N}$，以 $1/\sqrt N$ 縮小。
+
+這場報告裡每一條條紋的每一個點，都是這樣的估計值。在 $p=\tfrac12$ 附近要把 $P_1$ 量到 $\pm0.01$，大約需要 2500 次 shot。
+
+轉場：「所以我們能數出 $P_1$。現在是核心問題：shot 看不到的相位，怎麼改變我們數到的東西？」
+
+常見誤解：一次 shot 之後，qubit 並不是「30% 激發」。很多次 shot 的平均是機率，不是任何一次 shot 會處在的狀態（SCQ Design，iq-readout-signal）。
+
+推導：$N$ 次 shot 裡 1 的次數 $k$ 服從二項分布，平均 $Np$、變異數 $Np(1-p)$，所以 $\hat p=k/N$ 的標準誤是 $\sqrt{p(1-p)/N}$。這是一般統計，不是 SCQ Design 文件站的結果。畫面上的 shot 來自固定種子的亂數產生器，$p=0.30$。
+:::
+
+### 相位變成布居 {#phase-becomes-population data-askr-header='["量測","Ramsey"]'}
+
+::: rf-claim
+第二個 $\pi/2$ 脈衝把等待時累積的相位，變成可以計數的布居。
+:::
+
+:::: {.rf-stage data-askr-steps=""}
+
+::: rf-ramsey-head
+
+::: rf-equation
+$$P_1=\tfrac12\bigl(1+\cos\class{askr-hl-1}{\Delta_{qd}}\tau\bigr)$$
+:::
+
+```{=html}
+<div class="rf-controls">
+  <label for="ramsey-detuning"><span class="askr-hl-1"><i>Δ</i><sub>qd</sub>/2π</span>
+    <input id="ramsey-detuning" type="range" min="0.5" max="2.5" step="0.1" value="1.0" data-askr-presenter-sync aria-describedby="ramsey-convention">
+    <output id="ramsey-detuning-value" for="ramsey-detuning">1.0 MHz</output>
+  </label>
+  <button type="button" class="rf-button" data-rf-play aria-pressed="false">暫停</button>
+</div>
+```
+
+:::
+
+::: {.rf-figure data-askr-motion="ramsey"}
+:::
+
+::::
+
+::: {#ramsey-convention .rf-source}
+SCQ Design 文件站 · microwave-qubit-drive、rotating-frame。兩個 $\class{askr-hl-2}{\pi/2}$ 脈衝（$\phi_d=0$）都繞 $-x$ 轉；等待 $\tau$ 時繞 $-z$ 轉。[示意]{.rf-tag} $\class{askr-hl-1}{\Delta_{qd}}$；沒有衰減。
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+相位怎麼變成可以數的東西？
+:::
+
+::: notes
+三個面板同步移動：有播放頭的脈衝序列、旁邊有 $P_1$ 長條的 Bloch 球，以及 $P_1$ 對等待時間 $\tau$ 的圖。
+
+一開始，單一序列：第一個 $\pi/2$ 脈衝把狀態從北極轉到 $+y$。等待時，它（從上方看）順時針漂移一個角度 $\Delta_{qd}\tau$。第二個 $\pi/2$ 脈衝把它轉出赤道，往上或往下的多少由這個角度決定。長條讀出高度。
+
+第一下，掃描：用越來越長的等待時間重複。每一個序列加上一個點，點連成條紋。拉動失諧的滑桿：條紋變快，週期是 $2\pi/\Delta_{qd}$。
+
+轉場：「掃描之前，你能自己預測一個點嗎？」
+
+常見誤解：條紋的週期量的是失諧，不是 Rabi rate。脈衝只要是 $\pi/2$ 就好，它的快慢不會出現在結果裡。
+
+推導，從 $\hat H_{\mathrm{rot}}=-\tfrac{\hbar}{2}[\Delta_{qd}\hat\sigma_z+\Omega(\cos\phi_d\hat\sigma_x+\sin\phi_d\hat\sigma_y)]$（SCQ Design）出發，取 $\phi_d=0$。演化讓 Bloch 向量繞 $-\boldsymbol\Omega$ 轉過 $|\boldsymbol\Omega|t$。
+
+1. 第一個 $\pi/2$ 脈衝，繞 $-x$：$(0,0,1)\to(0,1,0)$。
+2. 等待 $\tau$，繞 $-z$ 轉 $\Delta_{qd}\tau$：$(0,1,0)\to(\sin\Delta_{qd}\tau,\ \cos\Delta_{qd}\tau,\ 0)$，$\Delta_{qd}>0$ 時從上方看是順時針。
+3. 第二個 $\pi/2$ 脈衝，繞 $-x$，把 $(x,y,z)$ 變成 $(x,\,z,\,-y)$：得到 $(\sin\Delta_{qd}\tau,\ 0,\ -\cos\Delta_{qd}\tau)$。
+4. $P_1=(1-z)/2=\tfrac12(1+\cos\Delta_{qd}\tau)$；$\tau=0$ 時 $P_1=1$：兩個 $\pi/2$ 脈衝合成一個 $\pi$ 脈衝。
+
+掃描時球轉得比較快，讓條紋在預設失諧下大約 25 秒畫完；它仍然轉過完整的角度 $\Delta_{qd}\tau$。
+:::
+
+### 先預測，再揭曉 {#predict-then-reveal data-askr-header='["量測","Ramsey"]'}
+
+::: rf-claim
+設定失諧與等待時間，先喊出 $P_1$，再到條紋上揭曉。
+:::
+
+:::: {.rf-stage .rf-split .rf-predict data-askr-steps=""}
+
+::: rf-predict-panel
+
+$$P_1=\tfrac12\bigl(1+\cos\class{askr-hl-1}{\Delta_{qd}}\tau\bigr)$$
+
+```{=html}
+<div class="rf-controls rf-predict-controls">
+  <label for="predict-detuning"><span class="askr-hl-1"><i>Δ</i><sub>qd</sub>/2π</span>
+    <input id="predict-detuning" type="range" min="0.5" max="2" step="0.25" value="1" data-askr-presenter-sync>
+    <output id="predict-detuning-value" for="predict-detuning">1.00 MHz</output>
+  </label>
+  <label for="predict-wait"><span><i>τ</i></span>
+    <input id="predict-wait" type="range" min="0" max="2" step="0.125" value="0.375" data-askr-presenter-sync>
+    <output id="predict-wait-value" for="predict-wait">0.375 µs</output>
+  </label>
+</div>
+<p class="rf-predict-phase" id="predict-phase"></p>
+```
+
+[整數圈時 $P_1=1$；半圈時 $P_1=0$。]{.rf-predict-rule}
+
+:::
+
+::: {.rf-figure data-askr-motion="predict"}
+:::
+
+::::
+
+::: rf-source
+約定和上一頁相同。先預測：圖上給出以圈數表示的相位 $\class{askr-hl-1}{\Delta_{qd}}\tau$，$P_1$ 要到揭曉時才出現。[示意]{.rf-tag} 沒有衰減。
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+量之前能預測 $P_1$ 嗎？
+:::
+
+::: notes
+觀眾練習。用滑桿設定失諧與等待時間，畫面會以圈數顯示相位 $\Delta_{qd}\tau$。按下去之前，先請台下說出 $P_1$。滑桿在講者檢視中同步，可以從講者那邊設定。
+
+適合試的設定：
+
+- $\Delta_{qd}/2\pi=1$ MHz、$\tau=0.25\ \mu$s：四分之一圈，$P_1=\tfrac12$。
+- $\tau=0.5\ \mu$s：半圈，$P_1=0$。
+- $\Delta_{qd}/2\pi=2$ MHz、$\tau=0.5\ \mu$s：一整圈，$P_1$ 又回到 1。
+
+按一下：顯示數值與條紋，標記在所選的 $\tau$。揭曉之後再動滑桿，標記會跟著移動。
+
+轉場：「接下來同時掃失諧與等待時間，讀整張圖。」
+
+常見誤解：$P_1$ 不會隨等待時間一路變大。它會振盪，等得越久，$P_1$ 也可能越小。
+
+推導：$P_1=\tfrac12(1+\cos2\pi n)$，其中 $n=\Delta_{qd}\tau/2\pi$ 是圈數：$\Delta_{qd}/2\pi$ 以 MHz、$\tau$ 以 µs 為單位時，$n$ 就是兩者相乘。
+:::
+
+### 讀懂條紋圖 {#reading-the-map data-askr-header='["量測","Ramsey"]'}
+
+::: rf-claim
+圖的每一列都是一條條紋；一條條紋只告訴我們失諧的大小，不告訴我們正負號。
+:::
+
+:::: {.rf-stage data-askr-steps=""}
+
+::: {.rf-figure data-askr-motion="fringe-map"}
+:::
+
+::::
+
+::: rf-source
+由 SCQ Design 文件站 · microwave-qubit-drive 推得：$P_1=\tfrac12(1+\cos\class{askr-hl-1}{\Delta_{qd}}\tau)$ 對 $\class{askr-hl-1}{\Delta_{qd}}$ 是偶函數。[示意]{.rf-tag} 沒有衰減。
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+條紋告訴我們驅動的什麼？
+:::
+
+::: notes
+這張圖是 $P_1$ 對等待時間 $\tau$（橫軸）與失諧 $\Delta_{qd}$（縱軸）。它像實驗一樣一列一列掃出來：每一列都是某個驅動頻率下的一條條紋。
+
+第一下：切在 $\Delta_{qd}/2\pi=+1.5$ MHz。右邊就是那一列，是我們熟悉的條紋。
+
+第二下：對稱的那一列，$-1.5$ MHz，給出完全相同的條紋。cos 對 $\Delta_{qd}$ 是偶函數，所以一條條紋只告訴我們 $|\Delta_{qd}|$，不告訴我們 qubit 在驅動頻率的上方還是下方。解法：把驅動頻率移動一個已知的 $\delta$ 再量一次。qubit 在上方時，條紋變慢成 $|\Delta_{qd}|-\delta$；在下方時，變快成 $|\Delta_{qd}|+\delta$。
+
+轉場：「到目前為止，每一條條紋都保持完整的高度。真實的條紋會衰減。為什麼？」
+
+常見誤解：條紋比較快，不代表 qubit 在驅動頻率上方。快慢只告訴我們失諧的大小。
+
+推導：$\cos(-\Delta_{qd}\tau)=\cos(\Delta_{qd}\tau)$。把驅動頻率提高 $\delta$，$\Delta_{qd}=\omega_q-\omega_d$ 變成 $\Delta_{qd}-\delta$，所以只有在 $\Delta_{qd}>0$ 時 $|\Delta_{qd}-\delta|$ 才比 $|\Delta_{qd}|$ 小（$\delta<2|\Delta_{qd}|$）。
+:::
+
+### 條紋為什麼會衰減 {#why-it-fades data-askr-header='["雜訊","去相位"]'}
+
+::: rf-claim
+每一次重複看到的失諧都略有不同；相位散開，平均值縮短。
+:::
+
+:::: {.rf-stage data-askr-steps=""}
+
+::: {.rf-figure data-askr-motion="dephasing"}
+:::
+
+::::
+
+::: rf-source
+SCQ Design 文件站 · lindblad-master-equation：對快速、無記憶的雜訊，$\class{askr-hl-4}{\Gamma_2}=\Gamma_1/2+\Gamma_\phi=1/\class{askr-hl-4}{T_2}$；$1/f$ 雜訊沒有單一的 $T_2$。[示意]{.rf-tag} 形狀取決於雜訊；這裡假設指數形式。
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+條紋為什麼會衰減？
+:::
+
+::: notes
+從上方往下看赤道。每一根淡色箭頭是實驗的一次重複。慢雜訊讓 qubit 頻率在重複之間稍微改變，所以每一根箭頭以略為不同的失諧漂移。
+
+一開始：箭頭從 $+y$ 一起出發，隨著等待時間散開。粗箭頭是它們的平均，也就是很多次 shot 唯一看得到的東西。它變短了。
+
+第一下：下方的條紋長出包絡。條紋是 $\tfrac12$ 加上平均值投影的一半，所以擺幅跟著粗箭頭的長度變化。
+
+第二下：一條 $1/e$ 時間相同的高斯包絡，用來比較。兩種形狀來自不同的雜訊；分辨它們是第三個討論題。提示列寫的是快速、無記憶雜訊下的 Lindblad 結果：$\Gamma_2=\Gamma_1/2+\Gamma_\phi=1/T_2$，也就是一半的能量衰減加上純去相位，包絡是指數形式。慢雜訊再加上這裡畫出來的散開；這時 Ramsey 的衰減時間寫成 $T_2^*$。
+
+轉場：「如果散開來自慢雜訊，每一根箭頭都保持自己的速度。能不能把影片倒著播？」
+
+常見誤解：條紋衰減不是因為每個 qubit 都失去能量。這裡的衰減大多是重複之間的相位散開；每一次 shot 仍然落在 0 或 1。
+
+推導：失諧的分布 $p(\delta)$ 讓平均變成 $\int p(\delta)\,e^{-i\delta\tau}d\delta$。圖中用半寬 $1/T_2^*$ 的 Lorentzian 分布，它的平均正好是 $e^{-\tau/T_2^*}$：指數形式。高斯分布給出高斯包絡，$1/f$ 雜訊兩者都不是（SCQ Design，lindblad-master-equation，「不成立的時候」）。淡色箭頭（以及它們在圓周上的點）是這個 Lorentzian 的 48 個分位數；粗箭頭是精確的平均。
+:::
+
+### 回波：把影片倒著播 {#echo data-askr-header='["雜訊","回波"]'}
+
+::: rf-claim
+在一半時打一個 $\pi$ 脈衝把扇形鏡射，靜態的散開會重新聚焦；快速雜訊與能量衰減不會。
+:::
+
+:::: {.rf-stage data-askr-steps=""}
+
+::: {.rf-figure data-askr-motion="echo"}
+:::
+
+::::
+
+::: rf-source
+Hahn，[Phys. Rev. 80, 580 (1950)](https://doi.org/10.1103/PhysRev.80.580)；SCQ Design 文件站沒有收錄。座標系跟著 qubit 的平均頻率轉。[示意]{.rf-tag} 第二次加上快速的失諧雜訊與 $T_1=4\ \mu$s。
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+回波能抵消哪些誤差？
+:::
+
+::: notes
+和上一頁一樣的扇形。等待到一半時，一個繞 $-x$ 的 $\pi$ 脈衝把每一根箭頭翻到赤道的對面。每一根箭頭保持自己的速度，所以原本落後的快箭頭，剛好在結束時追上：這就是回波。粗的平均箭頭長回完整的長度。
+
+右邊的曲線是平均箭頭的長度對時間：先下降，脈衝之後在 $\tau$ 回到完整的長度。
+
+第一下：第二次，加上兩件回波消不掉的事。快速雜訊在等待期間改變每一根箭頭的速度，後半段不再是前半段的鏡像。能量衰減（$T_1$）讓每一根箭頭縮短。重新聚焦後的平均比較短。
+
+轉場：「這樣就剩下三個問題可以討論。」
+
+常見誤解：回波不會「消除去相位」。它消掉的是在一次重複之內不變的那一部分去相位。剩下的是更嚴格的指標，通常寫成 $T_{2E}$（echo）。
+
+粗箭頭與曲線是系綜平均：靜態分布的部分是精確值，第二次的雜訊部分是 400 個固定種子雜訊實現的平均；淡色箭頭是其中 24 個成員。座標系跟著 qubit 的平均頻率轉，所以沒有雜訊時扇形對稱地在 $+y$ 兩側展開。
+
+推導：前半段結束時，失諧為 $\delta$ 的箭頭離 $+y$ 的角度是 $\delta\tau/2$。繞 $-x$ 的 $\pi$ 脈衝在赤道上把 $(x,y)$ 變成 $(x,-y)$，所以它變成在另一側、離 $-y$ 的角度 $\delta\tau/2$；同樣的漂移再過 $\tau/2$，對每一個 $\delta$ 都把它帶到 $-y$（Hahn 1950）。$\delta(t)$ 隨時間改變時，兩半段不再相同，重新聚焦就不完整。
+:::
+
+### 三個問題 {#discussion data-askr-header='["討論"]'}
+
+:::: {.rf-stage data-askr-steps=""}
+
+::: {.rf-questions}
+
+1. [回波能抵消哪些誤差？哪些不能？]{.rf-question}
+
+   [**提示。** 看誤差在一次重複之內怎麼變化。靜態或緩慢的：會抵消。比等待時間還快的，或能量衰減：不會。]{.rf-hint data-askr-from="1"}
+
+1. [你設定 $\class{askr-hl-1}{\Delta_{qd}}/2\pi=1$ MHz，卻看到 1.2 MHz 的條紋。哪裡不對？]{.rf-question}
+
+   [**提示。** 是 qubit 頻率，不是驅動：它高了 0.2 MHz，或低了 2.2 MHz。把驅動頻率移動一個已知的量，就能分辨是哪一個。]{.rf-hint data-askr-from="2"}
+
+1. [怎麼分辨指數衰減與高斯衰減？]{.rf-question}
+
+   [**提示。** 把包絡取對數，分別對 $\tau$ 與 $\tau^2$ 作圖；其中一張是直線。形狀分得出快雜訊與慢雜訊。]{.rf-hint data-askr-from="3"}
+
+:::
+
+::::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: notes
+每一題先讓台下回答，再顯示提示。
+
+1. 回波：靜態與緩慢的失諧誤差會抵消，因為後半段是前半段的鏡像。比等待時間還快的雜訊，以及 $T_1$ 衰減，不會抵消。所以回波時間比 $T_2^*$ 長，但不超過 $2T_1$。
+2. 條紋頻率是 $|\Delta_{qd}|/2\pi=1.2$ MHz，而你設的是 1 MHz。要嘛 $\Delta_{qd}=+1.2$ MHz，qubit 比你以為的高 0.2 MHz；要嘛 $\Delta_{qd}=-1.2$ MHz，qubit 低了 2.2 MHz。把驅動頻率移動一個已知的量再量一次（「讀懂條紋圖」那一頁）。
+3. 指數包絡在 $\ln(\text{包絡})$ 對 $\tau$ 的圖上是直線；高斯包絡則是對 $\tau^2$ 才是直線。指數指向快速、無記憶的雜訊或 Lorentzian 分布；高斯指向緩慢、準靜態的雜訊。$1/f$ 雜訊兩者都不完全符合。
+
+轉場：「最後整理一下要記住的事。」
+
+常見誤解：報告「$T_2$」卻不說用哪一種序列、衰減是什麼形狀。同一個 qubit，Ramsey、回波與 CPMG 量到的時間都不一樣。
+
+這一頁沒有新的推導；每一個提示都指回前面的某一頁。
+:::
+
+### 要記住的事 {#takeaways data-askr-header='["總結"]'}
+
+```{=html}
+<ol class="rf-takeaways">
+  <li><div class="rf-glyph" data-askr-motion="glyph" data-glyph="latitude"></div>
+    <p>高度是布居，經度是相位。量測只看得到高度。<small>高度是布居，經度是相位</small></p></li>
+  <li><div class="rf-glyph" data-askr-motion="glyph" data-glyph="ramsey"></div>
+    <p>第二個 π/2 脈衝把相位變成布居：<i>P</i><sub>1</sub> = ½(1 + cos <span class="askr-hl-1"><i>Δ</i><sub>qd</sub></span><i>τ</i>)。<small>相位變成布居</small></p></li>
+  <li><div class="rf-glyph" data-askr-motion="glyph" data-glyph="fan"></div>
+    <p>失諧的散開讓條紋衰減；衰減的形狀說明是哪一種雜訊。<small>條紋為什麼會衰減</small></p></li>
+  <li><div class="rf-glyph" data-askr-motion="glyph" data-glyph="echo"></div>
+    <p>回波消得掉靜態的散開，消不掉快速雜訊與能量衰減。<small>回波：把影片倒著播</small></p></li>
+</ol>
+```
+
+::: notes
+四句話，一個想法一句。每個圖示是它來源那一頁的終點畫面，頁名寫在句子下方。
+
+1. 量測只讀得到高度。
+2. Ramsey 的第二個脈衝把相位 $\Delta_{qd}\tau$ 變成高度：$P_1=\tfrac12(1+\cos\Delta_{qd}\tau)$。
+3. 失諧不同的重複會散開；平均變短，衰減的形狀指出是哪一種雜訊。
+4. 回波把扇形鏡射，讓一次重複之內不變的部分重新聚焦。
+
+轉場：「接下來是每一頁的資料來源；備用投影片說明多次回波怎麼變成雜訊濾波器。」
+
+常見誤解：「條紋給出 qubit 頻率。」它給的是 $|\omega_q-\omega_d|$；正負號需要第二個失諧。
+
+這一頁沒有推導。
+:::
+
+### 資料來源 {#references data-askr-header='["參考資料"]'}
+
+::: rf-sources
+
+::: rf-source-kb
+[SCQ Design 文件站]{.rf-kicker}
+
+- parallel-lc-resonator：$H$、$\omega_0$、順時針的相空間
+- zero-point-fluctuation：$\hbar\omega_0(n+\tfrac12)$
+- transmon、josephson-anharmonicity：$E_C$、$E_J$、$\alpha\approx-E_C/\hbar$
+- rotating-frame、rotating-wave-approximation
+- microwave-qubit-drive：$\hat H_{\mathrm{rot}}$、$\Theta$、失諧的 Rabi 公式
+- lindblad-master-equation：$\Gamma_2=\Gamma_1/2+\Gamma_\phi$
+- iq-readout-signal：單次量測與平均
+
+[`OrcaLovePenguin/SCQ-Design` 在 `d7c233e` 的 `docs/knowledge/` 頁面。Ramsey 的 $P_1$ 在講者備忘錄中由這些頁面推導。]{.rf-muted-note}
+:::
+
+::: rf-source-papers
+[原始文獻]{.rf-kicker}
+
+- N. F. Ramsey, [Phys. Rev. 78, 695 (1950)](https://doi.org/10.1103/PhysRev.78.695)
+- E. L. Hahn, [Phys. Rev. 80, 580 (1950)](https://doi.org/10.1103/PhysRev.80.580)
+- H. Y. Carr and E. M. Purcell, [Phys. Rev. 94, 630 (1954)](https://doi.org/10.1103/PhysRev.94.630)
+- S. Meiboom and D. Gill, [Rev. Sci. Instrum. 29, 688 (1958)](https://doi.org/10.1063/1.1716296)
+- J. Koch et al., [Phys. Rev. A 76, 042319 (2007)](https://doi.org/10.1103/PhysRevA.76.042319)
+- J. Bylander et al., [Nat. Phys. 7, 565 (2011)](https://doi.org/10.1038/nphys1994), [arXiv:1101.4707](https://arxiv.org/abs/1101.4707)
+
+[文件站沒有收錄回波、CPMG 與 $T_2^*$；那幾頁引用這些文獻。]{.rf-muted-note}
+:::
+
+:::
+
+::: notes
+報告裡每一個物理敘述都能追到其中一個來源。SCQ Design 的頁面固定了約定：$|0\rangle$ 在北極、$\Delta_{qd}=\omega_q-\omega_d$、$\Theta=\int\Omega\,dt$、LC 相空間順時針、$\alpha\approx-E_C/\hbar$。Ramsey 公式本身不在這些頁面上；「相位變成布居」的講者備忘錄從它們的旋轉座標系 Hamiltonian 推導出來。
+
+轉場：「開放提問；如果問到 CPMG，可以翻到備用投影片。」
+
+常見誤解：直接搬用其他文獻的正負號，卻沒有先對齊約定。驅動相位與 $\hat\sigma_z$ 的正負號在不同論文之間並不一致（SCQ Design，microwave-qubit-drive）。
+
+這一頁沒有推導。
+:::
+
+### 多次回波就是濾波器 {#cpmg data-askr-header='["備用","CPMG"]'}
+
+::: rf-claim
+在同一段時間裡放更多 $\pi$ 脈衝，會移動 qubit 感受到的雜訊頻率窗口。
+:::
+
+:::: {.rf-stage data-askr-steps=""}
+
+::: {.rf-figure data-askr-motion="cpmg"}
+:::
+
+::::
+
+::: rf-source
+Carr–Purcell 1954、Meiboom–Gill 1958；濾波的想法如 Bylander 等人，[Nat. Phys. 7, 565 (2011)](https://doi.org/10.1038/nphys1994)。SCQ Design 文件站沒有收錄。[示意]{.rf-tag} 濾波函數由脈衝時間計算；任意單位。
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+CPMG 多了什麼？
+:::
+
+::: notes
+備用投影片，被問到 CPMG 時使用。
+
+上方：總長 $T$ 的序列，裡面有 $N$ 個等間距的 $\pi$ 脈衝（$N=1$ 就是 Hahn 回波）。每一個 $\pi$ 脈衝都翻轉之後相位累積的正負號。下方：濾波函數，也就是頻率 $f$ 的雜訊讓 qubit 去相位的權重，由這些脈衝時間算出來。
+
+每按一下 $N$ 加倍：1、2、4、8。通帶移到更高的頻率，大約在 $f\approx N/2T$，也變得更窄。在固定的 $T$ 下改變 $N$，就是在不同頻率取樣雜訊頻譜；Bylander 等人就是這樣量的。
+
+轉場：回到提問。
+
+常見誤解：脈衝越多不一定「保護得越好」。它移動的是窗口；如果新頻率上的雜訊很強，同調反而可能更差。
+
+推導：用在每個脈衝翻轉的符號函數 $s(t)=\pm1$，累積的相位是 $\int_0^T s(t)\,\delta\omega(t)\,dt$。它的變異數是 $\int S(\omega)\,|\tilde s(\omega)|^2\,d\omega/2\pi$，其中 $\tilde s$ 是 $s$ 的 Fourier 轉換；圖上畫的是歸一化後的 $|\tilde s(2\pi f)|^2$，脈衝位於 $t_k=(k-\tfrac12)T/N$。
+:::

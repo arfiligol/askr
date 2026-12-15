@@ -26,12 +26,11 @@
       "zh-TW": "Bloch 球。在實驗室座標裡狀態繞垂直軸快得看不清；在跟著驅動轉的座標系裡只剩緩慢漂移；開啟驅動後繞一根傾斜的軸轉。"
     },
     lab: { en: "lab frame", "zh-TW": "實驗室座標" },
-    labRate: { en: "turns at *ω*_{*q*}, ≈ 2π × 5 GHz", "zh-TW": "以 *ω*_{*q*} 轉，約 2π × 5 GHz" },
+    labRate: { en: "turns at *ω*_{*q*} ≈ 2π × 5 GHz; slowed down on screen", "zh-TW": "以 *ω*_{*q*} ≈ 2π × 5 GHz 轉動，畫面已放慢" },
     rotating: { en: "frame turning at *ω*_{*d*}", "zh-TW": "以 *ω*_{*d*} 轉的座標系" },
     drift: { en: "drift at *Δ*_{*qd*}", "zh-TW": "以 *Δ*_{*qd*} 漂移" },
     drive: { en: "drive on, *φ*_{*d*} = 0", "zh-TW": "開啟驅動，*φ*_{*d*} = 0" },
-    axis: { en: "turns about −~Ω~", "zh-TW": "繞 −~Ω~ 轉" },
-    slowed: { en: "slowed down on screen", "zh-TW": "畫面已放慢" }
+    axis: { en: "turns about −~Ω~", "zh-TW": "繞 −~Ω~ 轉動" },
   };
 
   window.AskrMotion.define("rotating-frame", (host, ctx) => {
@@ -83,7 +82,7 @@
       const t = Number.isFinite(seconds) ? seconds : 0;
       if (step === 0) {
         kit.write(title, say("lab"));
-        kit.write(detail, `${say("labRate")}; ${say("slowed")}`);
+        kit.write(detail, say("labRate"));
         const longitude = Number.isFinite(seconds) ? 1.2 - kit.TURN * LAB_TURNS * t : 1.2;
         arrow.to(onLatitude(longitude));
         // The blur covers most of a turn: the eye sees a ring, not an arrow.

@@ -32,7 +32,7 @@
       en: "Three panels move together: a square pulse whose shaded area is the rotation angle, a Bloch sphere where the state turns about the minus x axis, and the probability of reading 1 against the angle. A detuned pulse tilts the axis and never reaches the south pole.",
       "zh-TW": "三個面板同步：方形脈衝的陰影面積是轉動角、Bloch 球上狀態繞 −x 軸轉、讀到 1 的機率對轉動角。失諧的脈衝讓轉軸傾斜，到不了南極。"
     },
-    pulse: { en: "pulse", "zh-TW": "脈衝" },
+    detunedPulse: { en: "pulse, *Δ*_{*qd*} = *Ω*", "zh-TW": "失諧脈衝，*Δ*_{*qd*} = *Ω*" },
     halfPi: { en: "*π*/2 pulse", "zh-TW": "*π*/2 脈衝" },
     pi: { en: "*π* pulse", "zh-TW": "*π* 脈衝" },
     time: { en: "time *t*", "zh-TW": "時間 *t*" },
@@ -107,7 +107,7 @@
       const angleText = step === 0 ? "*π*/2" : step === 1 ? "*π*" : "";
       kit.write(areaLabel, angleText ? `*Θ* = ${angleText}` : "");
       kit.set(areaLabel, { x: (PULSE.left + pulseX(end)) / 2 + (step === 0 ? 30 : 0), opacity: theta >= end - 1e-6 ? 1 : 0.35 });
-      kit.write(tag, step === 0 ? say("halfPi") : step === 1 ? say("pi") : `${say("pulse")}, ${say("detuned")}`);
+      kit.write(tag, step === 0 ? say("halfPi") : step === 1 ? say("pi") : say("detunedPulse"));
 
       const axisVector = kit.unit([1, 0, detuning]);
       const [ax0, ay0] = view.project(kit.scale(axisVector, 1.18));

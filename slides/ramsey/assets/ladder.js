@@ -85,8 +85,8 @@
     flux: { en: "flux *Φ*", "zh-TW": "磁通 *Φ*" },
     phase: { en: "phase *φ*", "zh-TW": "相位 *φ*" },
     zeroPoint: { en: "zero-point ħ*ω*_0/2", "zh-TW": "零點能 ħ*ω*_0/2" },
-    drive: { en: "drive at *ω*_0", "zh-TW": "驅動頻率 *ω*_0" },
-    driveQubit: { en: "drive at *ω*_{01}", "zh-TW": "驅動頻率 *ω*_{01}" },
+    drive: { en: "drive at *ω*_0", "zh-TW": "以 *ω*_0 驅動" },
+    driveQubit: { en: "drive at *ω*_{01}", "zh-TW": "以 *ω*_{01} 驅動" },
     zoom: { en: `×${ZOOM} near |2⟩`, "zh-TW": `|2⟩ 附近放大 ${ZOOM} 倍` },
     offBy: { en: "off by *α*", "zh-TW": "差了 *α*" },
     qubit: { en: "qubit", "zh-TW": "qubit" }

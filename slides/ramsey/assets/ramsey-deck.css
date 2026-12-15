@@ -147,9 +147,9 @@
 /* Still views (print, reduced motion, presenter previews) hide Play/Pause. */
 .reveal .rf-button[hidden] { display: none; }
 
-/* ---- Cover: a fringe that draws itself behind the title ---- */
+/* ---- Cover: a fringe that draws itself once under the title, from the title's left edge ---- */
 .reveal #title-slide .rf-cover-fringe {
-  inset: 190px 0 170px 50%;
+  inset: 346px 3.7% 140px 7.3%;
   pointer-events: none;
   position: absolute;
   z-index: 0;

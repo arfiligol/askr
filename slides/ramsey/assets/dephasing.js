@@ -99,7 +99,7 @@
     envelope: { en: "exponential, *T*_2^* = 0.8 µs", "zh-TW": "指數，*T*_2^* = 0.8 µs" },
     gaussian: { en: "Gaussian, same 1/*e* time", "zh-TW": "高斯，1/*e* 時間相同" },
     average: { en: "average", "zh-TW": "平均" },
-    one: { en: "one repetition", "zh-TW": "單次重複" }
+    one: { en: "one repetition", "zh-TW": "一次重複" }
   };
 
   window.AskrMotion.define("dephasing", (host, ctx) => {
