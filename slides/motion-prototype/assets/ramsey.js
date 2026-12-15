@@ -133,8 +133,7 @@
       kit.text(group, px(tau), PLOT.bottom + 28, String(tau), { class: "mf-label mf-small mf-muted", "text-anchor": "middle" });
     }
     kit.text(group, PLOT.left - 12, PLOT.top - 20, "*P*_1", { class: "mf-label mf-text", "text-anchor": "end" });
-    const axisTitle = kit.text(group, PLOT.right, PLOT.bottom + 52, "*τ* (µs)", { class: "mf-label askr-hl-2", "text-anchor": "end" });
-    axisTitle.setAttribute("font-size", "19px");
+    kit.text(group, PLOT.right, PLOT.bottom + 52, "*τ* (µs)", { class: "mf-label askr-hl-2", "text-anchor": "end" });
     const marker = kit.svg("line", { y1: PLOT.top - 6, y2: PLOT.bottom, class: "mf-stroke askr-hl-2", "stroke-width": 1.5, "stroke-dasharray": "3 5" }, group);
     const decay = kit.svg("g", { class: "askr-hl-3", "data-askr-from": 2 }, group);
     const upper = kit.svg("path", { class: "mf-stroke", "stroke-width": 1.8, "stroke-dasharray": "7 6" }, decay);
@@ -163,7 +162,6 @@
     let last = null;
     let playing = true;
     let decayShown = 0;
-    let decayStart = 0;
     const detuning = () => TURN * Number(slider?.value ?? 1); // rad/µs from Δ/2π in MHz
 
     // The sweep's schedule: display start time of each sequence.
@@ -291,7 +289,7 @@
       if (playing) clock += dt;
       if (step === 2 && decayShown < 1) {
         const length = kit.duration("--askr-motion-base") || 0.0001;
-        decayShown = kit.easeOut((clock - decayStart) / length);
+        decayShown = kit.easeOut(clock / length);
       }
       render();
     };
@@ -328,7 +326,6 @@
       step(next) {
         if (next !== step) {
           clock = 0;
-          decayStart = 0;
           decayShown = next === 2 && ctx.still ? 1 : 0;
         }
         step = next;
