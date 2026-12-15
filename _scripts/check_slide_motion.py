@@ -196,7 +196,8 @@ def deck(
     )
     page.on("pageerror", lambda error: errors.append(str(error)[:200]))
     page.goto(url)
-    page.wait_for_function("window.Reveal && Reveal.isReady()")
+    # A busy machine loads a deck slowly; wait longer than Playwright's 30 s default.
+    page.wait_for_function("window.Reveal && Reveal.isReady()", timeout=120_000)
     page.wait_for_timeout(800)
     try:
         yield page, errors
@@ -598,12 +599,14 @@ def check_slider_swipe(browser: Browser, base: str) -> Check:
 
 
 def check_slider_swipe_portable(browser: Browser, site: Path) -> Check:
-    """The same holds in the exported single file, opened from file://."""
+    """The same holds in the 2Q1C single file, rebuilt from current sources and opened from file://."""
+    # The 2Q1C file needs the Plotly and starter staging that only its own build does.
+    subprocess.run(
+        [sys.executable, str(ROOT / "_scripts/build_2q1c_portable.py")],
+        check=True,
+        capture_output=True,
+    )
     portable = site / SLIDER_PORTABLE
-    if not portable.is_file():
-        raise SystemExit(
-            f"Missing {portable}. Run `python3 _scripts/build_2q1c_portable.py` first."
-        )
     context = browser.new_context(viewport=VIEWPORT, has_touch=True)
     page = context.new_page()
     page.goto(portable.as_uri())
