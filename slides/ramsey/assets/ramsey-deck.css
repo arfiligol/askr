@@ -1,0 +1,325 @@
+/* Ramsey deck: layout and figure styles. Figure colours are classes that set
+   `color`; SVG shapes paint with currentColor, so palettes and modes apply live.
+   Deck classes use the rf- prefix; Askr's own classes keep the askr- prefix. */
+
+/* ---- Claim under the title ---- */
+.reveal .slides section .rf-claim {
+  color: var(--askr-slide-text);
+  font-size: 23px;
+  line-height: 1.3;
+  margin: -30px 0 8px;
+}
+.reveal .slides section .rf-claim p { margin: 0; }
+
+/* ---- Figure basics ---- */
+.reveal .rf-stage { position: relative; }
+.reveal .rf-figure { position: relative; }
+.reveal .rf-canvas {
+  display: block;
+  font-family: inherit;
+  font-variant-numeric: tabular-nums;
+  height: auto;
+  overflow: visible;
+  width: 100%;
+}
+/* Labels carry a halo in the slide background, so a line behind them never cuts the text. */
+.reveal .rf-label { fill: currentColor; font-size: 19px; paint-order: stroke; stroke: var(--askr-slide-bg); stroke-linejoin: round; stroke-width: 5px; }
+.reveal .rf-label.rf-plain { stroke: none; }
+.reveal .rf-label.rf-small { font-size: 18px; }
+.reveal .rf-label.rf-big { font-size: 24px; }
+.reveal .rf-label.rf-title { font-size: 18px; font-weight: 650; letter-spacing: .02em; }
+.reveal .rf-stroke { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
+.reveal .rf-fill { fill: currentColor; stroke: none; }
+.reveal .rf-text { color: var(--askr-slide-text); }
+.reveal .rf-muted { color: var(--askr-slide-muted); }
+.reveal .rf-line { color: var(--askr-slide-line); }
+.reveal .rf-accent { color: var(--askr-slide-accent); }
+.reveal .rf-surface { color: var(--askr-slide-surface); }
+.reveal .rf-bg { color: var(--askr-slide-bg); }
+.reveal .rf-strong { font-weight: 650; }
+
+/* SVG groups that a step reveals fade like Askr's step parts. */
+.reveal svg [data-askr-from] { transition: opacity var(--askr-motion-base) var(--askr-motion-ease); }
+
+/* The hint line under a figure: the source page and what is illustrative. */
+.reveal .rf-source {
+  bottom: 54px;
+  color: var(--askr-slide-muted);
+  font-size: 16px;
+  left: var(--askr-slide-content-inset);
+  line-height: 1.3;
+  margin: 0;
+  position: absolute;
+  right: var(--askr-slide-content-inset);
+}
+.reveal .rf-source p { margin: 0; }
+.reveal .rf-source a { color: inherit; }
+.reveal .rf-tag {
+  border: 1px solid currentColor;
+  border-radius: 3px;
+  font-size: 13px;
+  font-weight: 650;
+  letter-spacing: .06em;
+  margin-right: 8px;
+  padding: 0 6px;
+  text-transform: uppercase;
+  vertical-align: 1px;
+}
+
+/* ---- Equations ---- */
+.reveal .rf-equation {
+  align-items: baseline;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 44px;
+  justify-content: center;
+  margin: 0;
+}
+.reveal .rf-equation p { margin: 0; }
+.reveal .rf-equation mjx-container[display="true"] { margin: 0 !important; }
+.reveal .rf-where { color: var(--askr-slide-muted); font-size: 18px; line-height: 1.35; margin: 2px 0 0; text-align: center; }
+.reveal .rf-where p { margin: 0; }
+
+/* A one-line takeaway that a step reveals. */
+.reveal .rf-takeaway {
+  border-left: 3px solid var(--askr-slide-accent);
+  color: var(--askr-slide-text);
+  font-size: 21px;
+  line-height: 1.35;
+  margin: 6px 0 0;
+  padding: 2px 0 2px 14px;
+}
+.reveal .rf-takeaway p { margin: 0; }
+
+/* ---- Figure beside step captions ---- */
+.reveal .rf-split {
+  align-items: start;
+  display: grid;
+  gap: 28px;
+  grid-template-columns: var(--rf-figure-width, 700px) minmax(0, 1fr);
+}
+.reveal .rf-steps { padding-top: 8px; }
+.reveal .rf-steps > p, .reveal .rf-steps .rf-step { font-size: 20px; line-height: 1.38; margin: 0 0 14px; }
+.reveal .rf-step {
+  border-left: 3px solid transparent;
+  color: var(--askr-slide-muted);
+  display: block;
+  padding-left: 12px;
+}
+.reveal .rf-step strong { color: inherit; }
+.reveal .rf-step p { margin: 0; }
+/* The caption of the current step carries the accent rule. */
+.reveal [data-askr-step="0"] .rf-step[data-askr-from="0"],
+.reveal [data-askr-step="1"] .rf-step[data-askr-from="1"],
+.reveal [data-askr-step="2"] .rf-step[data-askr-from="2"],
+.reveal [data-askr-step="3"] .rf-step[data-askr-from="3"],
+.reveal [data-askr-step="4"] .rf-step[data-askr-from="4"] {
+  border-left-color: var(--askr-slide-accent);
+  color: var(--askr-slide-text);
+}
+
+/* ---- Controls ---- */
+.reveal .rf-controls {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  font-size: 18px;
+  gap: 10px 22px;
+}
+.reveal .rf-controls label { align-items: center; color: var(--askr-slide-text); display: inline-flex; gap: 10px; }
+.reveal .rf-controls output { font-variant-numeric: tabular-nums; min-width: 4.8em; }
+.reveal .rf-controls input[type="range"] { accent-color: var(--askr-slide-accent-ink); width: 180px; }
+.reveal .rf-button {
+  align-items: center;
+  background: var(--askr-slide-surface);
+  border: 1px solid var(--askr-slide-line);
+  border-radius: 4px;
+  color: var(--askr-slide-text);
+  cursor: pointer;
+  display: inline-flex;
+  font: 500 16px/1 inherit;
+  height: 34px;
+  padding: 0 12px;
+}
+.reveal .rf-button:hover { border-color: var(--askr-slide-accent); }
+.reveal .rf-button:focus-visible,
+.reveal .rf-controls input:focus-visible { outline: 3px solid var(--askr-slide-accent-ink); outline-offset: 2px; }
+/* Still views (print, reduced motion, presenter previews) hide Play/Pause. */
+.reveal .rf-button[hidden] { display: none; }
+
+/* ---- Cover: a fringe that draws itself behind the title ---- */
+.reveal #title-slide .rf-cover-fringe {
+  inset: 190px 0 170px 50%;
+  pointer-events: none;
+  position: absolute;
+  z-index: 0;
+}
+.reveal #title-slide .rf-cover-fringe svg { height: 100%; width: 100%; }
+.reveal #title-slide > :not(.rf-cover-fringe) { position: relative; z-index: 1; }
+.reveal #title-slide > :is(.quarto-title-authors, .date) { position: absolute; }
+
+/* ---- Answer first ---- */
+.reveal .rf-answer { --rf-figure-width: 760px; }
+.reveal .rf-goals {
+  background: color-mix(in srgb, var(--askr-slide-surface) 70%, transparent);
+  border: 1px solid var(--askr-slide-line);
+  border-radius: 4px;
+  padding: 16px 20px 6px;
+}
+.reveal .rf-kicker {
+  display: block;
+  color: var(--askr-slide-accent-ink);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  margin: 0 0 10px;
+  text-transform: uppercase;
+}
+.reveal .rf-goals ol { font-size: 19px; line-height: 1.35; margin: 0 0 0 1.1em; padding: 0; }
+.reveal .rf-goals li { margin: 0 0 12px; }
+
+/* ---- History line ---- */
+.reveal .rf-history { margin-top: 26px; position: relative; }
+.reveal .rf-history-axis {
+  background: var(--askr-slide-line);
+  height: 3px;
+  left: 0;
+  position: absolute;
+  right: 0;
+  top: 44px;
+}
+.reveal .rf-history-progress {
+  background: var(--askr-slide-accent);
+  height: 3px;
+  left: 0;
+  position: absolute;
+  top: 44px;
+  transition: width var(--askr-motion-slow) var(--askr-motion-ease);
+  width: 10%;
+}
+.reveal .rf-history[data-askr-step="1"] .rf-history-progress { width: 30%; }
+.reveal .rf-history[data-askr-step="2"] .rf-history-progress { width: 50%; }
+.reveal .rf-history[data-askr-step="3"] .rf-history-progress { width: 70%; }
+.reveal .rf-history[data-askr-step="4"] .rf-history-progress { width: 100%; }
+.reveal .rf-history-break {
+  background: var(--askr-slide-bg);
+  color: var(--askr-slide-muted);
+  font-size: 18px;
+  left: 60%;
+  padding: 0 6px;
+  position: absolute;
+  top: 31px;
+  transform: translateX(-50%);
+  z-index: 1;
+}
+.reveal .rf-history-points {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.reveal .rf-history-points > li { margin: 0; padding-top: 0; position: relative; }
+.reveal .rf-history-year {
+  color: var(--askr-slide-accent-ink);
+  display: block;
+  font-size: 22px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  height: 30px;
+  text-align: center;
+}
+.reveal .rf-history-dot {
+  background: var(--askr-slide-accent);
+  border: 3px solid var(--askr-slide-bg);
+  border-radius: 50%;
+  display: block;
+  height: 20px;
+  margin: 3px auto 16px;
+  position: relative;
+  width: 20px;
+  z-index: 2;
+}
+.reveal .rf-history-card {
+  background: color-mix(in srgb, var(--askr-slide-surface) 70%, transparent);
+  border: 1px solid var(--askr-slide-line);
+  border-radius: 4px;
+  min-height: 268px;
+  padding: 12px 14px;
+}
+.reveal .rf-history-card h4 { font-size: 20px; line-height: 1.25; margin: 0 0 6px; }
+.reveal .rf-history-card p { font-size: 18px; line-height: 1.35; margin: 0 0 8px; }
+.reveal .rf-history-card .rf-history-ref { color: var(--askr-slide-muted); font-size: 16px; }
+.reveal .rf-history-card .rf-history-here { color: var(--askr-slide-accent-ink); font-size: 16px; font-weight: 650; }
+
+/* ---- Hero: phase becomes population ---- */
+.reveal .rf-ramsey-head {
+  align-items: center;
+  display: flex;
+  gap: 24px;
+  justify-content: space-between;
+  margin-bottom: 2px;
+}
+.reveal .rf-ramsey-head .rf-equation { justify-content: flex-start; }
+
+/* ---- Predict, then reveal ---- */
+.reveal .rf-predict { --rf-figure-width: 520px; }
+.reveal .rf-predict-controls { display: grid; gap: 14px; margin-top: 6px; }
+.reveal .rf-predict-controls input[type="range"] { width: 230px; }
+.reveal .rf-predict-phase { color: var(--askr-slide-text); font-size: 20px; margin: 8px 0 0; }
+.reveal .rf-predict-rule { border-left: 3px solid var(--askr-slide-line); color: var(--askr-slide-muted); display: block; font-size: 19px; margin-top: 18px; padding-left: 12px; }
+
+/* ---- Discussion ---- */
+.reveal .rf-questions > ol { counter-reset: rf-q; display: grid; gap: 30px; list-style: none; margin: 18px 0 0; padding: 0; }
+.reveal .rf-questions > ol > li {
+  border-left: 3px solid var(--askr-slide-line);
+  counter-increment: rf-q;
+  margin: 0;
+  min-height: 92px;
+  padding: 2px 0 2px 64px;
+  position: relative;
+}
+.reveal .rf-questions > ol > li::before {
+  color: var(--askr-slide-accent-ink);
+  content: counter(rf-q);
+  font-size: 36px;
+  font-weight: 700;
+  left: 20px;
+  line-height: 1;
+  position: absolute;
+  top: 2px;
+}
+.reveal .rf-questions p { margin: 0; }
+.reveal .rf-question { display: block; font-size: 27px; line-height: 1.3; }
+.reveal .rf-hint { color: var(--askr-slide-muted); display: block; font-size: 21px; line-height: 1.4; margin-top: 8px; }
+.reveal .rf-hint strong { color: var(--askr-slide-text); }
+
+/* ---- Takeaways ---- */
+.reveal .rf-takeaways { display: grid; gap: 22px; list-style: none; margin: 8px 0 0; padding: 0; }
+.reveal .rf-takeaways > li {
+  align-items: center;
+  display: grid;
+  gap: 24px;
+  grid-template-columns: 132px minmax(0, 1fr);
+  margin: 0;
+}
+.reveal .rf-takeaways .rf-glyph { height: 108px; width: 132px; }
+.reveal .rf-takeaways p { font-size: 26px; line-height: 1.32; margin: 0; }
+.reveal .rf-takeaways small { color: var(--askr-slide-muted); display: block; font-size: 18px; margin-top: 2px; }
+
+/* ---- Sources ---- */
+.reveal .rf-sources { display: grid; gap: 30px; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); }
+.reveal .rf-sources .rf-kicker {
+  display: block;
+  color: var(--askr-slide-accent-ink);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  margin: 0 0 8px;
+  text-transform: uppercase;
+}
+.reveal .rf-sources ul { font-size: 17px; line-height: 1.34; list-style: none; margin: 0; padding: 0; }
+.reveal .rf-sources li { margin: 0 0 9px; }
+.reveal .rf-sources .rf-muted-note { color: var(--askr-slide-muted); font-size: 16px; margin-top: 10px; }
+.reveal .rf-label.rf-charge { font-size: 20px; font-weight: 650; }
