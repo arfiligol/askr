@@ -4,7 +4,8 @@
 //
 // Step stages. Every [data-askr-steps] element gets data-askr-step="k", where k
 // is the number of fragment steps shown on its slide (fragments that share a
-// data-fragment-index count once; the last step under ?print-pdf).
+// data-fragment-index count once; under ?print-pdf, the step of the printed
+// page, which is the last step unless Reveal prints one page per fragment).
 // Descendants with data-askr-from="n" also get data-askr-reached once k >= n.
 // An empty `.fragment.askr-cue` advances a step without showing anything.
 //
@@ -16,7 +17,8 @@
 // figure's frame loops, so the next visit starts again from the top. Under
 // ?print-pdf, with prefers-reduced-motion and in presenter previews no loop
 // runs: the runtime calls step(k) then still(), which draws the resting frame
-// of that step. askr:theme-change calls redraw() on every live instance, and
+// of that step. Overview and scroll view also show other slides: their figures
+// get still frames too. askr:theme-change calls redraw() on every live instance, and
 // on any other instance when its slide shows again, before start(). An error
 // stops only the figure that raised it and is logged once.
 (() => {
@@ -26,6 +28,7 @@
   const colorTokens = new Set(["accent", "text", "muted", "surface", "line", "bg", "hl-1", "hl-2", "hl-3", "hl-4"]);
   const factories = new Map();
   const figures = new Map();
+  let printReady = false;
 
   const printView = () => query.has("print-pdf") || root.classList.contains("print-pdf");
   const presenterPreview = () => root.dataset.askrSlidesReceiver === "true";
@@ -38,7 +41,8 @@
     for (const fragment of slide?.querySelectorAll(selector) ?? []) steps.add(fragment.dataset.fragmentIndex ?? fragment);
     return steps.size;
   };
-  const stepOf = (slide) => countSteps(slide, printView() ? ".fragment" : ".fragment.visible");
+  // Reveal marks the fragments of each printed page visible, so print counts them too.
+  const stepOf = (slide) => countSteps(slide, ".fragment.visible");
 
   const setStage = (stage) => {
     const step = stepOf(slideOf(stage));
@@ -94,23 +98,25 @@
     get locale() { return root.lang.toLowerCase().startsWith("zh") ? "zh-TW" : "en"; }
   });
 
-  const instance = (element) => {
+  const instance = (element, still) => {
     if (figures.has(element)) return figures.get(element);
     const factory = factories.get(element.dataset.askrMotion);
-    if (!factory) return null;
+    // A marked element without an instance is a copy of a drawn figure: never build over it.
+    if (!factory || element.hasAttribute("data-askr-motion-ready")) return null;
     // still is known before the factory runs, so ctx.still is right during construction.
-    const figure = { name: element.dataset.askrMotion, element, api: null, loops: new Set(), active: false, still: stillView(), stale: false, failed: false };
+    const figure = { name: element.dataset.askrMotion, element, api: null, loops: new Set(), active: false, still, stale: false, failed: false };
     figures.set(element, figure);
+    element.setAttribute("data-askr-motion-ready", "");
     guard(figure, () => { figure.api = factory(element, context(figure)) || {}; });
     return figure;
   };
 
-  const show = (figure, step) => {
+  const show = (figure, step, still) => {
     if (figure.failed) return;
-    const entering = !figure.active;
-    if (entering) {
+    if (figure.active && figure.still !== still) hide(figure);
+    if (!figure.active) {
       figure.active = true;
-      figure.still = stillView();
+      figure.still = still;
       if (figure.stale) {
         figure.stale = false;
         call(figure, "redraw");
@@ -134,16 +140,21 @@
     const reveal = window.Reveal;
     if (!reveal?.isReady?.()) return;
     const printing = printView();
+    // Reveal's print view copies a page once per fragment step before pdf-ready;
+    // drawing waits for it, so each printed copy is drawn once, at its own step.
+    if (printing && !printReady) return;
+    const showsAll = printing || reveal.isOverview?.() || reveal.isScrollView?.();
     const current = reveal.getCurrentSlide();
+    const stillFor = (element) => stillView() || slideOf(element) !== current;
     for (const figure of figures.values()) {
-      if (!printing && slideOf(figure.element) !== current) hide(figure);
+      if (!showsAll && slideOf(figure.element) !== current) hide(figure);
     }
     // Create figures before marking stages, so data-askr-from inside a
     // figure's own drawing is reached on the first visit too.
-    const scope = printing ? document : current;
-    const live = [...(scope?.querySelectorAll("[data-askr-motion]") ?? [])].map(instance).filter(Boolean);
+    const scope = showsAll ? document : current;
+    const live = [...(scope?.querySelectorAll("[data-askr-motion]") ?? [])].map((element) => instance(element, stillFor(element))).filter(Boolean);
     for (const stage of document.querySelectorAll("[data-askr-steps]")) setStage(stage);
-    for (const figure of live) show(figure, stepOf(slideOf(figure.element)));
+    for (const figure of live) show(figure, stepOf(slideOf(figure.element)), stillFor(figure.element));
   };
 
   const restart = () => {
@@ -177,7 +188,11 @@
   const connect = () => {
     const reveal = window.Reveal;
     if (!reveal?.on) return;
-    for (const name of ["ready", "slidechanged", "fragmentshown", "fragmenthidden", "pdf-ready"]) reveal.on(name, sync);
+    for (const name of ["ready", "slidechanged", "fragmentshown", "fragmenthidden", "overviewshown", "overviewhidden", "resize"]) reveal.on(name, sync);
+    reveal.on("pdf-ready", () => {
+      printReady = true;
+      sync();
+    });
     sync();
   };
   if (window.Reveal) connect();

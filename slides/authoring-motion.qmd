@@ -108,6 +108,8 @@ The `ctx` object gives a figure what it needs from the runtime:
 
 A control that takes a drag, such as a slider or a scrub area, needs `data-prevent-swipe` on itself or on a container. Without it, Reveal's touch navigation also changes the slide when the drag passes about 40 px. The timeline sets it on itself.
 
+When a deck prints one page per fragment (`pdf-separate-fragments`, on by default in plain Reveal.js), Reveal copies the slide for each step, and each copy gets its own instance. Look things up inside `element`, and do not rely on element ids.
+
 An error stops only the figure that raised it. The runtime logs the error once and sets `data-askr-motion-state="error"` on the element. The states are `running`, `still`, `stopped` and `error`.
 
 ## Highlight and motion tokens {#tokens}
@@ -247,9 +249,10 @@ In these views no frame loop runs, and each figure draws its resting frame:
 
 | View | Steps | Figures |
 |---|---|---|
-| `?print-pdf` | The last step of each slide | `still()` of the last step; the timeline shows its end state |
+| `?print-pdf` | The step of each printed page: the last step, unless the deck prints one page per fragment | `still()` of that step; the timeline shows its end state |
 | `prefers-reduced-motion: reduce` | Fragments still advance; every fade takes `0ms` | `still()` of the current step |
 | Presenter previews | Follow the audience deck | `still()`; only the audience deck moves |
+| Overview and scroll view | Each slide's own step | `still()` for figures off the current slide; the current slide still moves |
 
 To check a deck, read `data-askr-step` on each stage and `data-askr-motion-state` on each figure.
 
