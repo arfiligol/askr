@@ -34,6 +34,7 @@ from playwright.sync_api import Browser, Page, sync_playwright
 
 DECK = "slides/motion-examples/index.html"
 DECK_ZH = "zh-TW/slides/motion-examples/index.html"
+DECK_MATH = "slides/floating-2q1c/slides.html"
 VIEWPORT = {"width": 1280, "height": 776}
 
 # Counts requestAnimationFrame calls, so a check can tell a running loop (about
@@ -136,7 +137,7 @@ def parse_arguments() -> argparse.Namespace:
 
 
 def require_rendered(site: Path) -> None:
-    for page in (DECK, DECK_ZH):
+    for page in (DECK, DECK_ZH, DECK_MATH):
         if not (site / page).is_file():
             raise SystemExit(f"Missing {site / page}. Run `quarto render` first.")
 
@@ -695,6 +696,55 @@ def check_presenter_previews(browser: Browser, base: str) -> Check:
     )
 
 
+# Counts the math in the current slide that MathJax has not typeset.
+UNTYPESET_MATH = """() => {
+  const slide = Reveal.getCurrentSlide();
+  const math = [...slide.querySelectorAll(".math")];
+  return { slide: slide.id, math: math.length,
+           raw: math.filter((m) => !m.querySelector("mjx-container")).length };
+}"""
+
+
+def check_presenter_math(browser: Browser, base: str) -> Check:
+    """Presenter previews typeset math when opened from a slide other than the first.
+
+    Reveal rewrites its `.aria-status` text copy of the slide while MathJax is
+    typesetting; a slow page makes that race show, so both windows run on a
+    throttled CPU.
+    """
+    slow = {"rate": 6}
+    with deck(browser, f"{base}/{DECK_MATH}#/field-basis") as (page, errors):
+        page.context.new_cdp_session(page).send("Emulation.setCPUThrottlingRate", slow)
+        with page.expect_popup() as popup:
+            page.click("#askr-slides-speaker")
+        window = popup.value
+        window.context.new_cdp_session(window).send(
+            "Emulation.setCPUThrottlingRate", slow
+        )
+        window.on("pageerror", lambda error: errors.append(str(error)[:200]))
+        window.wait_for_timeout(15000)
+        previews = [frame.evaluate(UNTYPESET_MATH) for frame in window.frames[1:]]
+        audience = page.evaluate(UNTYPESET_MATH)
+        status = page.evaluate("document.querySelector('.aria-status').textContent")
+    passed = (
+        len(previews) == 2
+        and all(p["math"] > 0 and p["raw"] == 0 for p in previews)
+        and audience["raw"] == 0
+        and "Terminal basis" in status
+        and not errors
+    )
+    return Check(
+        "presenter previews typeset math from a later slide",
+        passed,
+        {
+            "previews": previews,
+            "audience": audience,
+            "status": status[:60],
+            "errors": errors,
+        },
+    )
+
+
 def check_language_switch(browser: Browser, base: str) -> Check:
     """Switching language loads the other deck at the same slide, with its own labels, running."""
     with deck(browser, f"{base}/{DECK}#/timeline") as (page, errors):
@@ -867,6 +917,7 @@ SCENARIOS: list[Callable[[Browser, str], Check]] = [
     check_overview,
     check_scroll_view,
     check_presenter_previews,
+    check_presenter_math,
     check_language_switch,
 ]
 
