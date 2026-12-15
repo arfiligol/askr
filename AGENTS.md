@@ -32,7 +32,7 @@ files below; files not named in `_extension.yml` are loaded by a Lua filter
 | --- | --- |
 | Theme SCSS | `slides.scss` (slide palette, Reveal canvas, controls toolbar) on top of Reveal's `simple` |
 | `include-in-header` | `slides-theme-init.html` (reads `?theme=` and `?mode=`, sets the palette) |
-| `include-after-body` | `slides-controls.html` (toolbar), `slides-chrome.html` (footer label and slide chrome), `slides-contents.html` (contents dialog), `slides-help.html` (help dialog), `slides-laser.html` (laser pointer), `slides-presenter.html` (presenter and receiver windows) |
+| `include-after-body` | `slides-controls.html` (toolbar), `slides-chrome.html` (footer label, slide chrome, and a Reveal re-layout when stretched media loads), `slides-contents.html` (contents dialog), `slides-help.html` (help dialog), `slides-laser.html` (laser pointer), `slides-presenter.html` (presenter and receiver windows) |
 | Filter | `slides-mathjax.lua` (post-quarto; MathJax 4) |
 
 **Viewer JS and CSS** (loaded by the filters above, never by `_extension.yml`): `image-viewer.js` and `image-viewer.css` (one camera for inline and modal images), `chart-viewer.js` and `chart-viewer.css` (chart frame), `reading.js` (focusable regions for scrolling content).

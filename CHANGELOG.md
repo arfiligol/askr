@@ -7,6 +7,11 @@ derive from these entries; an Unreleased entry is not a published release.
 
 ### Added
 
+- Choose the palette and light or dark mode a portable single-file deck opens
+  with, using `--starting-palette` and `--starting-mode` on `package_slides.py`
+  and `package_html_slides.py`. The default stays Spring Glass Light, and later
+  viewer choices are kept. (#118)
+
 - Style `<mark>` (Quarto `[text]{.mark}`) on slides from the active palette and
   mode, in the Quarto theme and the standalone starter, so a table can mark the
   cells that differ from a baseline. Text on the mark reaches 4.5:1 contrast in
@@ -18,6 +23,9 @@ derive from these entries; an Unreleased entry is not a published release.
 
 - Use only the HTML document title for the portable HTML title; `<title>`
   elements inside inline SVG no longer leak into it. (#119)
+- Lay out an auto-stretched slide image again once it loads. A jump through
+  Contents, a link or the URL to a slide whose image had not loaded yet left
+  the image 0 px high until the next slide change. (#117)
 
 ## 0.19.0 — 2026-12-10
 

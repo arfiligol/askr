@@ -49,6 +49,15 @@ python3 _scripts/package_slides.py \
   --output <可攜式簡報.html>
 ```
 
+若要讓檔案以不同外觀開啟，加入 `--starting-palette`（`spring-glass`、`tech-slate`、`nordic-calm` 或 `coffee-terminal`）與 `--starting-mode`（`light` 或 `dark`）。預設為 `spring-glass` 與 `light`；其他值會使建置失敗並顯示錯誤。`package_html_slides.py` 接受相同的兩個選項。
+
+```bash
+  --starting-palette nordic-calm \
+  --starting-mode dark \
+```
+
+這組設定只決定檔案開啟時的第一個狀態。觀看者切換配色、亮暗模式或語言，或開啟講者檢視後，系統會保留觀看者目前的選擇。
+
 將輸出檔放到發布網站，再於兩種語言來源檔的 `askr-revealjs` 設定下，以相對路徑加入 `include-in-header`。請提供一條指向同站已部署 `.html` 封裝檔的連結，讓講者檔案選單可顯示**匯出 HTML**。
 
 ```yaml

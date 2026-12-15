@@ -22,12 +22,18 @@
   const host = document.getElementById("askr-slides-audience");
   const deckId = document.documentElement.dataset.askrSlidesDeckId;
   const locales = Object.keys(payload);
+  // The packager writes the author's first-open look on the root element. It
+  // only seeds the session; later choices are read back from the audience.
+  const startingValue = (name, allowed, fallback) => {
+    const value = document.documentElement.dataset[name];
+    return allowed.includes(value) ? value : fallback;
+  };
 
   const session = {
     deckId,
     locale: locales.includes(document.documentElement.lang) ? document.documentElement.lang : locales[0],
-    palette: "spring-glass",
-    mode: "light",
+    palette: startingValue("askrStartingPalette", ["spring-glass", "tech-slate", "nordic-calm", "coffee-terminal"], "spring-glass"),
+    mode: startingValue("askrStartingMode", ["light", "dark"], "light"),
     audience: null,
     presenter: null,
     currentFrame: null,
@@ -50,7 +56,18 @@
     return url;
   };
 
+  // The audience document holds the viewer's current choice. Read it before
+  // building any deck so a later reload never falls back to the author default.
+  const adoptAudienceTheme = () => {
+    try {
+      const root = session.audience?.contentDocument?.documentElement;
+      if (root?.dataset.askrPalette) session.palette = root.dataset.askrPalette;
+      if (root?.dataset.askrTheme) session.mode = root.dataset.askrTheme;
+    } catch { /* A closed or navigating frame keeps the last known choice. */ }
+  };
+
   const parseDeck = (locale, role, slideId = "") => {
+    adoptAudienceTheme();
     const doc = new DOMParser().parseFromString(payload[locale], "text/html");
     const root = doc.documentElement;
     root.dataset.askrSlidesStandalone = "true";

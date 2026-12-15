@@ -89,6 +89,25 @@
     revealElement.dataset.askrSlideChromeApplied = "true";
   };
 
+  // Reveal sizes stretched media from its natural size when a slide is shown. Quarto loads
+  // slide images lazily, so a jump to a slide whose media has not arrived measures 0 × 0 and
+  // leaves it 0 px high until the next layout. Lay out again, once per frame, when it loads.
+  let stretchLayoutFrame = 0;
+  const relayoutStretchedMedia = (event) => {
+    const media = event.target;
+    if (!(media instanceof Element) || !media.matches("img, video, iframe")) return;
+    if (!media.closest(".reveal .slides :is(.r-stretch, .stretch)")) return;
+    const reveal = window.Reveal;
+    if (stretchLayoutFrame || !reveal?.isReady?.() || reveal.isPrintView?.()) return;
+    stretchLayoutFrame = window.requestAnimationFrame(() => {
+      stretchLayoutFrame = 0;
+      reveal.layout();
+    });
+  };
+  // Load events do not bubble; a video reports its size with loadedmetadata, not load.
+  document.addEventListener("load", relayoutStretchedMedia, true);
+  document.addEventListener("loadedmetadata", relayoutStretchedMedia, true);
+
   const initialize = () => {
     const reveal = window.Reveal;
     if (!reveal) return;
