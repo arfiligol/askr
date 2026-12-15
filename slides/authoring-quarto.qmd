@@ -18,7 +18,7 @@ Download the [floating-circuit SVG](floating-2q1c/assets/floating-topology.svg) 
 
 ## 2. Create `lesson/index.qmd`
 
-Copy this example into that file. The YAML declares two output formats; the body uses section headings, a two-column figure and table, a short derivation, speaker notes, and a table layout.
+Copy this example into that file. The YAML declares two output formats and a cover classification. The body gives every slide its own header path and footer label, and uses a figure with its caption beside a table, a short derivation, speaker notes, and a comparison table. The longer [floating 2Q1C lesson](floating-2q1c/index.qmd) uses the same pattern and adds an interactive chart.
 
 ```markdown
 ---
@@ -36,17 +36,18 @@ format:
   askr-revealjs:
     output-file: slides.html
     slide-level: 3
-    footer: "Circuit notes · Sources and speaker notes"
     slide-number: c
+    title-slide-attributes:
+      data-askr-header: '`[&quot;Introduction&quot;]`{=html}'
 ---
 
 ::: {.content-hidden when-format="revealjs"}
 [Open the slides](slides.html){.btn .btn-outline-secondary}
 :::
 
-## Circuit model {.askr-section}
+## Circuit model {.askr-section data-askr-header='["Theory"]'}
 
-### Treat each island as a node
+### Treat each island as a node {#circuit-model data-askr-header='["Theory","Circuit topology"]'}
 
 :::: {.columns}
 
@@ -70,7 +71,13 @@ Before reducing the circuit, retain every floating island and its capacitance to
 
 ::::
 
-### Linearize around a stable operating point
+:::: {.content-visible when-format="revealjs"}
+::: {.footer}
+Why keep every floating island?
+:::
+::::
+
+### Linearize around a stable operating point {#linearization data-askr-header='["Theory","Linearized circuit"]'}
 
 For small flux deviations $\boldsymbol\Phi$, the lossless linearized circuit obeys
 
@@ -94,9 +101,15 @@ Substituting the harmonic form into @eq-circuit-motion gives the generalized eig
 State the operating point and coordinate convention before interpreting a mode. The model here is lossless and small-signal; it does not predict a device lifetime.
 :::
 
-## Read the mode with the right model {#field-and-energy .askr-section}
+:::: {.content-visible when-format="revealjs"}
+::: {.footer}
+How do mode frequencies follow from the model?
+:::
+::::
 
-### Keep frequency and local field distinct
+## Read the mode with the right model {#field-and-energy .askr-section data-askr-header='["Validation"]'}
+
+### Keep frequency and local field distinct {#frequency-vs-field data-askr-header='["Validation","Frequency and field"]'}
 
 | Stage | Result | Still needed |
 |:--|:--|:--|
@@ -104,9 +117,14 @@ State the operating point and coordinate convention before interpreting a mode. 
 | Field reconstruction | Spatial field from terminal responses | Declared material regions |
 | Regional energy | Participation in a chosen region | Loss parameters for a lifetime estimate |
 
+:::: {.content-visible when-format="revealjs"}
+::: {.footer}
+What does a frequency not tell us?
+:::
+::::
 ```
 
-Use `.columns` when a figure and its explanation belong together, `.askr-row-guides` for a compact comparison, and `.askr-derivation` when equations need a tighter grouped presentation. Keep each slide focused on one step of the argument.
+Every heading that becomes a slide has a stable `id` (`{#circuit-model}`). A translated copy of the deck reuses the same ids, which is how [paired languages](authoring-advanced.qmd#paired-languages) keep the current slide and share presenter memos. Use `.columns` when a figure and its explanation belong together, `.askr-row-guides` for a compact comparison, and `.askr-derivation` when equations need a tighter grouped presentation. Keep each slide focused on one step of the argument.
 
 ## 3. Render both formats from the same source
 
@@ -118,40 +136,35 @@ Quarto writes the two HTML files beside each other under the project's configure
 
 ## 4. Preview and check the result
 
-Run `quarto preview .` from the project directory and open the lesson’s article and slides. Check the deck at presentation size. In the presentation toolbar, try all four palettes—Spring Glass, Tech Slate, Nordic Calm, and Coffee Terminal—in both light and dark mode. Check the cover, section dividers, figure and table alignment, both equation numbers and links, the notes in Speaker View, the return-to-article action, and the deck on a narrow screen. Make edits in `index.qmd`, render again, and repeat the checks.
+Run `quarto preview .` from the project directory and open the lesson’s article and slides. Check the deck at presentation size. In the presentation toolbar, try all four palettes—Spring Glass, Tech Slate, Nordic Calm, and Coffee Terminal—in both light and dark mode. Check the cover classification, each slide's header path and footer label with the page number, the Contents groups, section dividers, figure and table alignment, both equation numbers and links, the notes in Speaker View, the return-to-article action, and the deck on a narrow screen. Make edits in `index.qmd`, render again, and repeat the checks.
 
 ## 5. Choose and adapt a layout
 
 | Slide content | Askr pattern |
 |---|---|
-| Cover | Set `title`, `subtitle`, `author`, and `date` in YAML. Keep author and date concise. |
-| Section divider | Add `.askr-section` to a level-two heading (`##`). |
+| Cover | Set `title`, `subtitle`, `author`, and `date` in YAML; add `title-slide-attributes` for its classification. Keep author and date concise. |
+| Section divider | Add `.askr-section` to a level-two heading (`##`). Optional when each slide carries its own header path. |
+| Header and footer | Add `data-askr-header` to the slide heading and a `.footer` block to the slide. |
 | Figure with explanation | Put `.columns` around `.column` blocks; set explicit widths and keep the caption with the figure. |
 | Comparison | Wrap a Markdown table in `.askr-row-guides` or `.askr-soft-bands`. |
 | Equation derivation | Wrap related equations and assumptions in `.askr-derivation`; give numbered equations stable IDs. |
 | Speaker prompts | Put private-to-the-audience cues and prompts in `::: {.notes}`. |
 
-The section divider title becomes the chapter label on following slides. `footer` and `slide-number` are Reveal options under `askr-revealjs`. Choose a palette and appearance with the toolbar; the selected theme is shareable in the URL, for example `slides.html?theme=spring-glass&mode=dark`.
+The section divider title becomes the chapter label on following slides. A deck-wide `footer` and `slide-number` are Reveal options under `askr-revealjs`. Choose a palette and appearance with the toolbar; the selected theme is shareable in the URL, for example `slides.html?theme=spring-glass&mode=dark`.
 
-## Give slides independent headers and footers
+## Headers, footers, and what Askr provides {#headers-footers}
 
-Add `data-askr-header` to a slide heading. The JSON array gives the levels in order. Use one or two short levels for most slides. Contents groups consecutive slides by the first level and links to each slide title. The header can also inherit the preceding section divider title.
+The copyable example above already uses the per-slide pattern; the [floating 2Q1C lesson](floating-2q1c/index.qmd) applies it to a full deck. The pieces have three different statuses.
 
-```markdown
-### Reference excitation and field scaling {#field-scaling data-askr-header='["Theory","Electrostatics"]'}
+| Status | What | Where |
+|---|---|---|
+| Askr contract | `data-askr-header` on a slide heading (a JSON array of one to three strings); a `.footer` block that is a direct child of the slide, which replaces the deck-wide `footer`; `slide-number: c` for the native page number; `title-slide-attributes` for the cover's header path | This page |
+| Optional convention | One or two header levels (use a third only when a slide needs it); a question as each footer label; `.askr-section` dividers; a deck-wide `footer` alone; static figures; conceptual slide titles | Your choice per deck. None is required; the example shows one consistent combination |
+| Needs extra integration | Interactive Plotly charts; offline delivery; a translated deck | [Advanced integration](authoring-advanced.qmd) |
 
-A terminal voltage scales its reference excitation field.
+Contents groups consecutive slides by the first header level and links to each slide title. A slide without `data-askr-header` inherits the path of the preceding `.askr-section` divider that has one, otherwise that divider's title. A slide without a `.footer` shows the deck-wide `footer` if one is set, and the page number appears either way. The [standalone HTML example](authoring-html.qmd) organizes a bilingual deck this way without divider slides.
 
-:::: {.content-visible when-format="revealjs"}
-::: {.footer}
-How does terminal voltage determine the field?
-:::
-::::
-```
-
-The slide's `.footer` overrides the deck-wide `footer` option and keeps the native page number. See the [standalone HTML example](authoring-html.qmd) for a bilingual deck organized this way without section divider slides.
-
-To group the generated cover, set its first heading level under `title-slide-attributes` in the Reveal format settings. The raw HTML inline and entities keep Quarto from typographically changing the JSON quotation marks.
+The cover is generated by Quarto, so its header path goes in YAML. The raw HTML inline and entities keep Quarto from typographically changing the JSON quotation marks.
 
 ```yaml
 format:
@@ -160,11 +173,22 @@ format:
       data-askr-header: '`[&quot;Introduction&quot;]`{=html}'
 ```
 
-## Try the offline 2Q1C example
+## Offline delivery {#offline-delivery}
 
-Open either language of the [2Q1C slide example](examples.qmd#floating-2q1c), press <kbd>S</kbd> for **Presenter View**, then choose **Presenter files** → **Export HTML**. Save the `.html` file and open it directly in a browser. Playback needs no Quarto installation or web server. Slides and their packaged assets work offline. Links to external references need an internet connection. Keep editing the `.qmd` source and export Presenter memos separately as JSON.
+Open either language of the [2Q1C slide example](examples.qmd#floating-2q1c), press <kbd>S</kbd> for **Presenter View**, then choose **Presenter files** → **Export HTML**. The browser downloads a file that was packaged ahead of time; Presenter View does not package the deck while you click. Open that `.html` file directly in a browser: playback needs no Quarto installation or web server. Slides and their packaged assets work offline; links to external references need an internet connection. Keep editing the `.qmd` source and export Presenter memos separately as JSON.
 
-[Package your own Quarto deck for offline playback](authoring-advanced.qmd#quarto-portable).
+The packaged file comes from a fixed chain of steps. [Advanced integration](authoring-advanced.qmd#quarto-portable) gives the commands.
+
+1. Render each language with `embed-resources` and `self-contained-math`.
+2. Prepare the pinned offline assets.
+3. Run the portable packager on the two renders.
+4. Publish the packaged file with the site.
+5. Link it from each deck with `rel="askr-portable-html"`; **Export HTML** downloads that linked file.
+
+Two limits apply today:
+
+- `quarto add arfiligol/askr@v0.19.0` installs the extension (the two formats and their runtime). The prepare and package scripts live in an Askr source checkout, which is also where the Gallery builds its downloads; installing the extension does not give you them.
+- The packager needs a bilingual pair: both `--en-html` and `--zh-tw-html`, each linking the other as an alternate, with matching slide ids. A single-language deck can be rendered and shared as an ordinary page, but it does not go through this chain. Request single-language packaging as a new feature rather than copying a placeholder translation.
 
 ## Agent-assisted authoring
 

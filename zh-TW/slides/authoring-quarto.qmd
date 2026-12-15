@@ -18,7 +18,7 @@ mkdir -p lesson/assets
 
 ## 2. 建立 `lesson/index.qmd`
 
-將以下範例複製到該檔案。YAML 宣告兩種輸出格式；內文使用章節標題、圖文雙欄、短推導、講者備註與表格版型。
+將以下範例複製到該檔案。YAML 宣告兩種輸出格式與封面分類；內文為每張投影片設定各自的頁首路徑與頁尾標籤，並使用圖與圖說搭配表格、短推導、講者備註與比較表。較完整的[浮接式 2Q1C 教材](floating-2q1c/index.qmd)採用相同寫法，並加入互動圖表。
 
 ```markdown
 ---
@@ -36,17 +36,18 @@ format:
   askr-revealjs:
     output-file: slides.html
     slide-level: 3
-    footer: "電路筆記 · 來源與講稿見備註"
     slide-number: c
+    title-slide-attributes:
+      data-askr-header: '`[&quot;導論&quot;]`{=html}'
 ---
 
 ::: {.content-hidden when-format="revealjs"}
 [開啟簡報](slides.html){.btn .btn-outline-secondary}
 :::
 
-## 電路模型 {.askr-section}
+## 電路模型 {.askr-section data-askr-header='["理論基礎"]'}
 
-### 將每個島視為節點
+### 將每個島視為節點 {#circuit-model data-askr-header='["理論基礎","電路拓樸"]'}
 
 :::: {.columns}
 
@@ -70,7 +71,13 @@ format:
 
 ::::
 
-### 在穩定工作點附近線性化
+:::: {.content-visible when-format="revealjs"}
+::: {.footer}
+為什麼要保留每個浮接島？
+:::
+::::
+
+### 在穩定工作點附近線性化 {#linearization data-askr-header='["理論基礎","線性化電路"]'}
 
 對小訊號磁通偏差 $\boldsymbol\Phi$，無損線性化電路滿足
 
@@ -94,9 +101,15 @@ $$ {#eq-normal-mode}
 解讀模態前，先說明工作點與座標慣例。這裡採用無損小訊號模型，不用來預測器件壽命。
 :::
 
-## 用適當的模型解讀模態 {#field-and-energy .askr-section}
+:::: {.content-visible when-format="revealjs"}
+::: {.footer}
+模態頻率如何由模型得出？
+:::
+::::
 
-### 區分頻率與局部電場
+## 用適當的模型解讀模態 {#field-and-energy .askr-section data-askr-header='["驗證"]'}
+
+### 區分頻率與局部電場 {#frequency-vs-field data-askr-header='["驗證","頻率與電場"]'}
 
 | 階段 | 結果 | 還需要什麼 |
 |:--|:--|:--|
@@ -104,9 +117,14 @@ $$ {#eq-normal-mode}
 | 場重建 | 由端點響應組合出的空間電場 | 明確定義的材料區域 |
 | 區域電能 | 指定區域內的參與率 | 用於估算壽命的損耗參數 |
 
+:::: {.content-visible when-format="revealjs"}
+::: {.footer}
+頻率無法告訴我們什麼？
+:::
+::::
 ```
 
-圖片與說明適合用 `.columns` 並排；精簡比較可用 `.askr-row-guides`；公式需要緊湊排版時，可用 `.askr-derivation` 群組呈現。每張投影片聚焦在論述的一個步驟。
+每個成為投影片的標題都有固定的 `id`（如 `{#circuit-model}`）。翻譯版本沿用相同的 ID，[雙語配對](authoring-advanced.qmd#paired-languages)才能保留目前投影片並共用講者備忘錄。圖片與說明適合用 `.columns` 並排；精簡比較可用 `.askr-row-guides`；公式需要緊湊排版時，可用 `.askr-derivation` 群組呈現。每張投影片聚焦在論述的一個步驟。
 
 ## 3. 從同一份來源建置兩種格式
 
@@ -118,40 +136,35 @@ Quarto 會在專案設定的輸出目錄中，將兩份 HTML 放在同一個位�
 
 ## 4. 預覽並檢查結果
 
-在專案根目錄執行 `quarto preview .`，開啟教材文章和簡報，再以實際播放尺寸檢查投影片。使用工具列逐一查看 Spring Glass、Tech Slate、Nordic Calm、Coffee Terminal 四套主題的亮暗模式。確認封面、章節頁、圖片與表格位置、兩個公式編號及連結、講者檢視頁備註、返回文章連結，以及窄螢幕上的版面。修改 `index.qmd` 後重新建置並複查。
+在專案根目錄執行 `quarto preview .`，開啟教材文章和簡報，再以實際播放尺寸檢查投影片。使用工具列逐一查看 Spring Glass、Tech Slate、Nordic Calm、Coffee Terminal 四套主題的亮暗模式。確認封面分類、每頁的頁首路徑與頁尾標籤和頁碼、目錄分組、章節頁、圖片與表格位置、兩個公式編號及連結、講者檢視頁備註、返回文章連結，以及窄螢幕上的版面。修改 `index.qmd` 後重新建置並複查。
 
 ## 5. 選擇並調整版型
 
 | 投影片內容 | Askr 寫法 |
 |---|---|
-| 封面 | 在 YAML 設定 `title`、`subtitle`、`author` 和 `date`。作者與日期請簡短呈現。 |
-| 章節頁 | 在二級標題（`##`）加上 `.askr-section`。 |
+| 封面 | 在 YAML 設定 `title`、`subtitle`、`author` 和 `date`；以 `title-slide-attributes` 加上封面分類。作者與日期請簡短呈現。 |
+| 章節頁 | 在二級標題（`##`）加上 `.askr-section`。若每張投影片都有自己的頁首路徑，則可省略。 |
+| 頁首與頁尾 | 在投影片標題加上 `data-askr-header`，並在投影片加入 `.footer` 區塊。 |
 | 圖文並排 | 用 `.columns` 包住 `.column` 區塊並明確設定欄寬；圖說與圖片放在一起。 |
 | 比較內容 | 將 Markdown 表格包在 `.askr-row-guides` 或 `.askr-soft-bands` 中。 |
 | 公式推導 | 用 `.askr-derivation` 群組相關公式與假設，並為編號公式設定固定 ID。 |
 | 講者提示 | 將給講者的提示與提問放入 `::: {.notes}`。 |
 
-章節頁標題會成為後續投影片的頁首標籤。可在 `askr-revealjs` 格式設定中加入 Reveal 的 `footer` 與 `slide-number`。主題與亮暗模式由工具列選擇，網址也會記錄目前選項，例如 `slides.html?theme=spring-glass&mode=dark`。
+章節頁標題會成為後續投影片的頁首標籤。可在 `askr-revealjs` 格式設定中加入 Reveal 的全份簡報 `footer` 與 `slide-number`。主題與亮暗模式由工具列選擇，網址也會記錄目前選項，例如 `slides.html?theme=spring-glass&mode=dark`。
 
-## 分別設定投影片頁首與頁尾
+## 頁首、頁尾，以及 Askr 提供什麼 {#headers-footers}
 
-在投影片標題加入 `data-askr-header`，用 JSON 陣列依序填寫階層。大多數投影片用一到兩級短標籤即可。目錄會以第一級標籤歸納連續投影片，再列出各頁標題供跳轉。頁首也可以沿用前一張章節頁的標題。
+上面可複製的範例已使用逐頁寫法；[浮接式 2Q1C 教材](floating-2q1c/index.qmd)則把它用在完整簡報。各部分的性質不同。
 
-```markdown
-### 參考激發與場的縮放 {#field-scaling data-askr-header='["理論基礎","靜電場"]'}
+| 性質 | 內容 | 說明位置 |
+|---|---|---|
+| Askr 契約 | 投影片標題上的 `data-askr-header`（一到三個字串的 JSON 陣列）；作為投影片直接子元素的 `.footer` 區塊，會取代全份簡報的 `footer`；以 `slide-number: c` 顯示原生頁碼；以 `title-slide-attributes` 設定封面的頁首路徑 | 本頁 |
+| 可選的呈現慣例 | 一到兩級頁首（需要時才用第三級）；以問句作為頁尾標籤；`.askr-section` 章節頁；只用全份簡報的 `footer`；靜態圖片；概念式標題 | 每份簡報自行選擇，皆非必要；範例只展示其中一種一致的組合 |
+| 需額外整合 | 互動式 Plotly 圖表；離線交付；翻譯版本 | [進階整合](authoring-advanced.qmd) |
 
-端點電壓決定對應的參考激發場如何縮放。
+目錄會以第一級標籤歸納連續投影片，再列出各頁標題供跳轉。沒有 `data-askr-header` 的投影片，沿用前一張有設定路徑的 `.askr-section` 章節頁路徑；章節頁沒有設定時，則沿用該章節頁標題。沒有 `.footer` 的投影片會顯示全份簡報的 `footer`（若有設定），頁碼則兩種情況都會顯示。[獨立 HTML 範例](authoring-html.qmd)展示如何用這套方式組織沒有分隔頁的雙語簡報。
 
-:::: {.content-visible when-format="revealjs"}
-::: {.footer}
-端點電壓如何決定場強？
-:::
-::::
-```
-
-單頁的 `.footer` 優先使用，沒有設定時沿用全份簡報的 `footer` 選項。頁碼仍由 Askr 顯示。[獨立 HTML 範例](authoring-html.qmd)展示如何用這套方式組織沒有分隔頁的雙語簡報。
-
-要讓 Quarto 產生的封面加入目錄分類，可在 Reveal 格式的 `title-slide-attributes` 設定第一級標籤。以行內 HTML 和 HTML 實體保留 JSON 的引號。
+封面由 Quarto 產生，因此頁首路徑要寫在 YAML。以行內 HTML 和 HTML 實體保留 JSON 的引號，避免 Quarto 做排版取代。
 
 ```yaml
 format:
@@ -160,11 +173,22 @@ format:
       data-askr-header: '`[&quot;導論&quot;]`{=html}'
 ```
 
-## 試用可離線播放的 2Q1C 範例
+## 離線交付 {#offline-delivery}
 
-從[浮接式 2Q1C 投影片範例](examples.qmd#floating-2q1c)開啟英文或繁中簡報，按 <kbd>S</kbd> 開啟講者檢視，再選擇**講者檔案** → **匯出 HTML**。存下 `.html` 檔後，可以直接用瀏覽器開啟，無需安裝 Quarto 或啟動網站伺服器。投影片和內嵌資源可離線播放，外部參考資料的連結需要網路。請在 `.qmd` 來源檔繼續編輯，並以獨立 JSON 檔匯出講者備忘錄。
+從[浮接式 2Q1C 投影片範例](examples.qmd#floating-2q1c)開啟英文或繁中簡報，按 <kbd>S</kbd> 開啟講者檢視，再選擇**講者檔案** → **匯出 HTML**。瀏覽器下載的是事先打包好的檔案；講者檢視不會在你點擊當下即時打包。直接用瀏覽器開啟該 `.html` 檔即可播放，無需安裝 Quarto 或啟動網站伺服器。投影片和內嵌資源可離線播放，外部參考資料的連結需要網路。請在 `.qmd` 來源檔繼續編輯，並以獨立 JSON 檔匯出講者備忘錄。
 
-[封裝自己的 Quarto 簡報供離線播放](authoring-advanced.qmd#quarto-portable)。
+打包成品來自固定的步驟，指令見[進階整合](authoring-advanced.qmd#quarto-portable)。
+
+1. 以 `embed-resources` 與 `self-contained-math` 建置每種語言。
+2. 準備固定版本的離線資源。
+3. 對兩份建置結果執行 portable 封裝器。
+4. 將封裝成品隨網站發布。
+5. 在每份簡報以 `rel="askr-portable-html"` 連結它；**匯出 HTML** 下載的就是這個連結的檔案。
+
+目前有兩項限制：
+
+- `quarto add arfiligol/askr@v0.19.0` 安裝的是 extension（兩種格式及其執行環境）。準備與封裝腳本在 Askr 原始碼庫，文件站也是用它們建置下載檔；安裝 extension 並不會取得這些腳本。
+- 封裝器需要雙語成對輸入：`--en-html` 與 `--zh-tw-html` 都要提供，彼此以 alternate 連結，且投影片 ID 相符。單語簡報可以建置並作為一般頁面分享，但不能走這條流程。需要單語封裝請另提功能需求，不要複製假翻譯來湊成對。
 
 ## Agent 協作
 

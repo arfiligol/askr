@@ -5,6 +5,13 @@ derive from these entries; an Unreleased entry is not a published release.
 
 ## Unreleased
 
+### Changed
+
+- The Quarto 2Q1C example and the Quarto project guide start from per-slide
+  header paths, footer labels, the native page number and a classified cover,
+  and state exactly how offline delivery and its bilingual-pair requirement
+  work. (#115)
+
 ## 0.19.0 — 2026-12-10
 
 ### Added
