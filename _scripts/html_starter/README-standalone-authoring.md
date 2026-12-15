@@ -80,6 +80,12 @@ Wrap the text of a table cell that differs from the baseline in `<mark>`, for ex
 
 將與基準不同的表格儲存格文字包在 `<mark>` 中，例如 `<td><mark>16 µm ▲ 已變更</mark></td>`。離線主題會依目前配色與亮暗模式上色，在 `.askr-row-guides` 與 `.askr-soft-bands` 表格中也一樣，不需要額外 CSS。每個標記都要搭配文字或符號，因為只靠顏色並非所有觀眾都看得出來。標記只表示「與基準不同」，不代表較好、較差或顯著。
 
+## Motion and time-lapse / 動畫與縮時回放
+
+The pages already load Askr's motion runtime and timeline. To build a step stage, put `data-askr-steps=""` on a container in a slide, mark parts with `data-askr-from="1"`, `data-askr-from="2"`, and add one empty `<div class="fragment askr-cue"></div>` per step. For a scripted figure, put `<div data-askr-motion="my-figure"></div>` in a slide and load your script with `<script src="../assets/my-figure.js"></script>` just before `</body>`, after Askr's scripts and without `defer`. For a timeline, put the `askr-timeline/1` record in `<script type="application/json">` inside `<div data-askr-motion="askr-timeline">`; never load it with `fetch`, so the page still plays from a file and after packaging. The Gallery page "Motion and time-lapse" (`slides/authoring-motion.html`) documents the API and every timeline field.
+
+頁面已載入 Askr 的動畫 runtime 與時間軸。要做步驟舞台，在投影片中的容器加上 `data-askr-steps=""`，用 `data-askr-from="1"`、`data-askr-from="2"` 標出各步出現的部分，每一步加一個空的 `<div class="fragment askr-cue"></div>`。要做腳本圖形，在投影片放 `<div data-askr-motion="my-figure"></div>`，並在 `</body>` 前、Askr 的 script 之後以 `<script src="../assets/my-figure.js"></script>` 載入你的程式，不要加 `defer`。要做時間軸，把 `askr-timeline/1` 紀錄放進 `<div data-askr-motion="askr-timeline">` 裡的 `<script type="application/json">`；不要用 `fetch` 讀取，這樣直接開檔與打包後都能播放。Gallery 的「動畫與縮時回放」頁（`slides/authoring-motion.html`）說明 API 與時間軸的每個欄位。
+
 ## Preview locally / 本機預覽
 
 Serve the folder over HTTP; do not open the pages with `file://`. The MathJax 4 speech worker uses a local worker script that browsers block when imported from a `file://` URL.

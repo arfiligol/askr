@@ -1,20 +1,23 @@
 <script>
-// Askr motion runtime (prototype, #121). Two contracts, both driven by Reveal:
+// Askr slide motion runtime. Two contracts, both driven by Reveal; the
+// author's guide is slides/authoring-motion.qmd.
 //
 // Step stages. Every [data-askr-steps] element gets data-askr-step="k", where k
-// is the number of fragment steps shown on its slide (0 before any; the final
-// step under ?print-pdf). Descendants with data-askr-from="n" also get
-// data-askr-reached once k >= n. Authors style the steps in CSS. An empty
-// `.fragment.askr-cue` advances a step without showing anything.
+// is the number of fragment steps shown on its slide (fragments that share a
+// data-fragment-index count once; the last step under ?print-pdf).
+// Descendants with data-askr-from="n" also get data-askr-reached once k >= n.
+// An empty `.fragment.askr-cue` advances a step without showing anything.
 //
 // Scripted figures. window.AskrMotion.define(name, factory) gives every
 // [data-askr-motion="name"] element one instance, created the first time its
-// slide shows. factory(element, ctx) may return start, stop, step(k), redraw
-// and still. Entering a slide calls start() then step(k); fragments call
-// step(k); leaving calls stop(), and the next visit starts again from the top.
-// Under ?print-pdf, prefers-reduced-motion and in presenter previews no loop
+// slide shows; a name is defined once. factory(element, ctx) may return start,
+// stop, step(k), redraw and still. Entering a slide calls start() then
+// step(k); fragments call step(k); leaving calls stop() and cancels the
+// figure's frame loops, so the next visit starts again from the top. Under
+// ?print-pdf, with prefers-reduced-motion and in presenter previews no loop
 // runs: the runtime calls step(k) then still(), which draws the resting frame
-// of that step. askr:theme-change calls redraw() on every live instance.
+// of that step. askr:theme-change calls redraw() on every live instance. An
+// error stops only the figure that raised it and is logged once.
 (() => {
   const root = document.documentElement;
   const query = new URLSearchParams(location.search);
@@ -44,7 +47,6 @@
     }
   };
 
-  // One figure's error stops that figure only, and is logged once.
   const fail = (figure, error) => {
     figure.failed = true;
     for (const cancel of [...figure.loops]) cancel();
@@ -61,6 +63,8 @@
   };
   const call = (figure, method, ...args) => guard(figure, () => figure.api?.[method]?.(...args));
 
+  // A frame loop passes the seconds since it started. It runs only while the
+  // figure's slide is current and the view is not still.
   const frameLoop = (figure, callback) => {
     if (!figure.active || figure.still || figure.failed) return () => {};
     let handle = 0;
@@ -79,7 +83,7 @@
     return cancel;
   };
 
-  const context = (figure) => ({
+  const context = (figure) => Object.freeze({
     color: (name) => colorTokens.has(name)
       ? getComputedStyle(root).getPropertyValue(`--askr-slide-${name}`).trim()
       : "",
@@ -143,9 +147,10 @@
 
   window.AskrMotion = Object.freeze({
     define(name, factory) {
-      if (typeof name !== "string" || typeof factory !== "function") {
+      if (typeof name !== "string" || !name || typeof factory !== "function") {
         throw new TypeError("AskrMotion.define(name, factory) needs a name and a factory function.");
       }
+      if (factories.has(name)) throw new Error(`AskrMotion: a figure named "${name}" is already defined.`);
       factories.set(name, factory);
       sync();
     }

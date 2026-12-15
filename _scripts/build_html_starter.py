@@ -27,6 +27,8 @@ SOURCE = ROOT / "_scripts/html_starter"
 FRAGMENTS = (
     "slides-controls.html",
     "slides-chrome.html",
+    "slides-motion.html",
+    "slides-timeline.html",
     "slides-contents.html",
     "slides-help.html",
     "slides-laser.html",

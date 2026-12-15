@@ -132,6 +132,8 @@ website:
               href: slides/authoring-html.qmd
             - text: "Advanced integrations"
               href: slides/authoring-advanced.qmd
+            - text: "Motion and time-lapse"
+              href: slides/authoring-motion.qmd
         - text: "Examples"
           href: slides/examples.qmd
         - text: "Presentation controls"

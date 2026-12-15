@@ -32,7 +32,7 @@ files below; files not named in `_extension.yml` are loaded by a Lua filter
 | --- | --- |
 | Theme SCSS | `slides.scss` (slide palette, Reveal canvas, controls toolbar) on top of Reveal's `simple` |
 | `include-in-header` | `slides-theme-init.html` (reads `?theme=` and `?mode=`, sets the palette) |
-| `include-after-body` | `slides-controls.html` (toolbar), `slides-chrome.html` (footer label, slide chrome, and a Reveal re-layout when stretched media loads), `slides-contents.html` (contents dialog), `slides-help.html` (help dialog), `slides-laser.html` (laser pointer), `slides-presenter.html` (presenter and receiver windows) |
+| `include-after-body` | `slides-controls.html` (toolbar), `slides-chrome.html` (footer label, slide chrome, and a Reveal re-layout when stretched media loads), `slides-motion.html` (step stages and the `AskrMotion` scripted-figure runtime), `slides-timeline.html` (the `askr-timeline` figure that replays an `askr-timeline/1` record), `slides-contents.html` (contents dialog), `slides-help.html` (help dialog), `slides-laser.html` (laser pointer), `slides-presenter.html` (presenter and receiver windows) |
 | Filter | `slides-mathjax.lua` (post-quarto; MathJax 4) |
 
 **Viewer JS and CSS** (loaded by the filters above, never by `_extension.yml`): `image-viewer.js` and `image-viewer.css` (one camera for inline and modal images), `chart-viewer.js` and `chart-viewer.css` (chart frame), `reading.js` (focusable regions for scrolling content).
@@ -70,7 +70,7 @@ files below; files not named in `_extension.yml` are loaded by a Lua filter
 | `index.qmd`, `components.qmd`, `credits.qmd`, `license.qmd`, `notebook-output.qmd`, `404.qmd` | Top-level pages |
 | `usage/` | How consumers adopt Askr, one feature per page |
 | `components/` | One page per Askr component (headings, callouts, code, tables, viewers, ...), with `images/` and `references.bib` |
-| `slides/` | Slides area: authoring guides, controls, examples; `floating-2q1c/` is the bilingual 2Q1C lesson deck and its assets |
+| `slides/` | Slides area: authoring guides, controls, examples; `floating-2q1c/` is the bilingual 2Q1C lesson deck and its assets; `motion-examples/` is the bilingual deck that runs the examples of `authoring-motion.qmd` |
 | `gallery/` | Layout, rhythm and callout demonstration pages and the long-list page |
 | `notebooks/`, `_includes/` | Saved notebook output example and the shared cells pages include |
 | `examples/` | Consumer override example (`consumer-override.yml`, `styles.scss`) |

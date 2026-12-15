@@ -28,6 +28,10 @@ palettes, layouts, and presenter controls on a static site.
 
 To present away from your site, follow the [portable HTML instructions](controls.qmd#portable-html).
 
+To make a slide move, follow [Motion and time-lapse](authoring-motion.qmd).
+It covers step stages, scripted figures, highlight colours and a timeline that
+replays a record of work.
+
 ## Browse examples and controls
 
 - [Examples](examples.qmd) includes the 2Q1C scientific article and deck, plus
