@@ -78,6 +78,7 @@
 
   const readRecord = (data) => {
     if (data?.schema !== SCHEMA) fail(`expected "schema": "${SCHEMA}", got ${JSON.stringify(data?.schema)}.`);
+    if (typeof data.timezone !== "string" || !data.timezone) fail('"timezone" is required: an IANA time zone such as "Asia/Taipei".');
     try {
       new Intl.DateTimeFormat("en", { timeZone: data.timezone });
     } catch {

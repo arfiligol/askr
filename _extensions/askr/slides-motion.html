@@ -97,7 +97,8 @@
     if (figures.has(element)) return figures.get(element);
     const factory = factories.get(element.dataset.askrMotion);
     if (!factory) return null;
-    const figure = { name: element.dataset.askrMotion, element, api: null, loops: new Set(), active: false, still: false, failed: false };
+    // still is known before the factory runs, so ctx.still is right during construction.
+    const figure = { name: element.dataset.askrMotion, element, api: null, loops: new Set(), active: false, still: stillView(), failed: false };
     figures.set(element, figure);
     guard(figure, () => { figure.api = factory(element, context(figure)) || {}; });
     return figure;
