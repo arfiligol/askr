@@ -101,7 +101,7 @@ python3 "$askr_repo/_scripts/package_html_slides.py" \
   --output portable-deck.html
 ```
 
-`askr_repo` 請設為含有封裝腳本的 Askr 原始碼庫路徑。若要預設先開英文投影片，將 `--starting-locale` 改為 `en`。加入新的數學擴充、圖片或互動功能後，請斷網測試匯出檔，確認相關資源都有包含在內。
+加入 `--starting-palette` 與 `--starting-mode` 可指定開場外觀，例如 `nordic-calm` 與 `dark`；預設為 `spring-glass` 與 `light`，觀看者之後仍可自行切換。`askr_repo` 請設為含有封裝腳本的 Askr 原始碼庫路徑。若要預設先開英文投影片，將 `--starting-locale` 改為 `en`。加入新的數學擴充、圖片或互動功能後，請斷網測試匯出檔，確認相關資源都有包含在內。
 
 ## Agent 協作
 

@@ -109,6 +109,14 @@ class HtmlTag:
     raw: str
 
 
+# The palette ids and modes the slide theme accepts; the portable runtime
+# applies the chosen pair only when the file first opens.
+PALETTES = ("spring-glass", "tech-slate", "nordic-calm", "coffee-terminal")
+MODES = ("light", "dark")
+DEFAULT_PALETTE = "spring-glass"
+DEFAULT_MODE = "light"
+
+
 @dataclass(frozen=True)
 class PackageInputs:
     english_html: Path
@@ -120,6 +128,8 @@ class PackageInputs:
     output: Path
     deck_id: str
     starting_locale: str
+    starting_palette: str = DEFAULT_PALETTE
+    starting_mode: str = DEFAULT_MODE
 
 
 class TagCollector(HTMLParser):
@@ -510,6 +520,8 @@ def build_outer_document(
     notices: list[dict[str, str]],
     deck_id: str,
     starting_locale: str,
+    starting_palette: str,
+    starting_mode: str,
     title: str,
 ) -> str:
     payload = safe_json_script({"en": english, "zh-TW": chinese})
@@ -519,7 +531,7 @@ def build_outer_document(
     safe_deck_id = html.escape(deck_id, quote=True)
     safe_title = html.escape(title, quote=True)
     return f'''<!doctype html>
-<html lang="{starting_locale}" data-askr-slides-standalone="true" data-askr-slides-deck-id="{safe_deck_id}">
+<html lang="{starting_locale}" data-askr-slides-standalone="true" data-askr-slides-deck-id="{safe_deck_id}" data-askr-starting-palette="{starting_palette}" data-askr-starting-mode="{starting_mode}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -599,6 +611,18 @@ def parse_arguments(argv: Sequence[str] | None = None) -> PackageInputs:
         help="Locale initially shown when the file opens",
     )
     parser.add_argument(
+        "--starting-palette",
+        choices=PALETTES,
+        default=DEFAULT_PALETTE,
+        help="Palette initially shown when the file opens (default: %(default)s)",
+    )
+    parser.add_argument(
+        "--starting-mode",
+        choices=MODES,
+        default=DEFAULT_MODE,
+        help="Light or dark mode initially shown when the file opens (default: %(default)s)",
+    )
+    parser.add_argument(
         "--output", type=Path, required=True, help="Destination single-file HTML path"
     )
     parsed = parser.parse_args(argv)
@@ -612,6 +636,8 @@ def parse_arguments(argv: Sequence[str] | None = None) -> PackageInputs:
         output=parsed.output,
         deck_id=parsed.deck_id,
         starting_locale=parsed.starting_locale,
+        starting_palette=parsed.starting_palette,
+        starting_mode=parsed.starting_mode,
     )
 
 
@@ -638,7 +664,16 @@ def validate_inputs(inputs: PackageInputs) -> None:
                 f"speaker shell is missing required selector: #{selector}"
             )
     wrapper = read_text(inputs.wrapper_script, "Askr standalone wrapper script")
+    if inputs.starting_palette not in PALETTES:
+        raise PackageError(
+            f"starting palette must be one of {', '.join(PALETTES)}; got {inputs.starting_palette!r}"
+        )
+    if inputs.starting_mode not in MODES:
+        raise PackageError(
+            f"starting mode must be one of {', '.join(MODES)}; got {inputs.starting_mode!r}"
+        )
     for contract in (
+        "askrStartingPalette",
         "askr-slides-locale-documents",
         "askr-slides-speaker-shell",
         "askr-slides-audience",
@@ -687,6 +722,8 @@ def make_package(inputs: PackageInputs) -> dict[str, object]:
         license_notices(inputs.licenses_dir),
         inputs.deck_id,
         inputs.starting_locale,
+        inputs.starting_palette,
+        inputs.starting_mode,
         document_title(english_source) or inputs.deck_id,
     )
     inputs.output.parent.mkdir(parents=True, exist_ok=True)
@@ -697,6 +734,8 @@ def make_package(inputs: PackageInputs) -> dict[str, object]:
         "deck_id": inputs.deck_id,
         "languages": ["en", "zh-TW"],
         "starting_locale": inputs.starting_locale,
+        "starting_palette": inputs.starting_palette,
+        "starting_mode": inputs.starting_mode,
         "slides": len(english_sections),
         "pinned_assets": len(PINNED_ASSETS),
         "license_notices": len(LICENSE_INPUTS),

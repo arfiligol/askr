@@ -18,7 +18,15 @@ from typing import Sequence
 from urllib.parse import quote, unquote, urlsplit
 
 from askr_build import NEWCM_VERSION, ROOT, data_uri, file_sha256
-from package_slides import parse_tags, render_tag, replace_spans
+from package_slides import (
+    DEFAULT_MODE,
+    DEFAULT_PALETTE,
+    MODES,
+    PALETTES,
+    parse_tags,
+    render_tag,
+    replace_spans,
+)
 
 
 NEWCM_DYNAMIC_SHA256 = (
@@ -273,6 +281,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     )
     parser.add_argument("--deck-id", default="floating-2q1c")
     parser.add_argument("--starting-locale", choices=("en", "zh-TW"), default="en")
+    parser.add_argument("--starting-palette", choices=PALETTES, default=DEFAULT_PALETTE)
+    parser.add_argument("--starting-mode", choices=MODES, default=DEFAULT_MODE)
     args = parser.parse_args(argv)
 
     output = args.output.resolve()
@@ -309,6 +319,10 @@ def main(argv: Sequence[str] | None = None) -> int:
             args.deck_id,
             "--starting-locale",
             args.starting_locale,
+            "--starting-palette",
+            args.starting_palette,
+            "--starting-mode",
+            args.starting_mode,
             "--output",
             str(output),
         ]

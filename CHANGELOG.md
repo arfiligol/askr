@@ -5,6 +5,13 @@ derive from these entries; an Unreleased entry is not a published release.
 
 ## Unreleased
 
+### Added
+
+- Choose the palette and light or dark mode a portable single-file deck opens
+  with, using `--starting-palette` and `--starting-mode` on `package_slides.py`
+  and `package_html_slides.py`. The default stays Spring Glass Light, and later
+  viewer choices are kept. (#118)
+
 ## 0.19.0 — 2026-12-10
 
 ### Added
