@@ -52,6 +52,7 @@ contributes:
       include-after-body:
         - slides-controls.html
         - slides-chrome.html
+        - slides-motion.html
         - slides-contents.html
         - slides-help.html
         - slides-laser.html

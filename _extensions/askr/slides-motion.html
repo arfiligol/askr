@@ -1,0 +1,172 @@
+<script>
+// Askr motion runtime (prototype, #121). Two contracts, both driven by Reveal:
+//
+// Step stages. Every [data-askr-steps] element gets data-askr-step="k", where k
+// is the number of fragment steps shown on its slide (0 before any; the final
+// step under ?print-pdf). Descendants with data-askr-from="n" also get
+// data-askr-reached once k >= n. Authors style the steps in CSS. An empty
+// `.fragment.askr-cue` advances a step without showing anything.
+//
+// Scripted figures. window.AskrMotion.define(name, factory) gives every
+// [data-askr-motion="name"] element one instance, created the first time its
+// slide shows. factory(element, ctx) may return start, stop, step(k), redraw
+// and still. Entering a slide calls start() then step(k); fragments call
+// step(k); leaving calls stop(), and the next visit starts again from the top.
+// Under ?print-pdf, prefers-reduced-motion and in presenter previews no loop
+// runs: the runtime calls step(k) then still(), which draws the resting frame
+// of that step. askr:theme-change calls redraw() on every live instance.
+(() => {
+  const root = document.documentElement;
+  const query = new URLSearchParams(location.search);
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const colorTokens = new Set(["accent", "text", "muted", "surface", "line", "bg", "hl-1", "hl-2", "hl-3", "hl-4"]);
+  const factories = new Map();
+  const figures = new Map();
+
+  const printView = () => query.has("print-pdf") || root.classList.contains("print-pdf");
+  const presenterPreview = () => root.dataset.askrSlidesReceiver === "true";
+  const stillView = () => printView() || reducedMotion.matches || presenterPreview();
+  const slideOf = (element) => element.closest("section");
+
+  // Fragments that share a data-fragment-index form one step.
+  const countSteps = (slide, selector) => {
+    const steps = new Set();
+    for (const fragment of slide?.querySelectorAll(selector) ?? []) steps.add(fragment.dataset.fragmentIndex ?? fragment);
+    return steps.size;
+  };
+  const stepOf = (slide) => countSteps(slide, printView() ? ".fragment" : ".fragment.visible");
+
+  const setStage = (stage) => {
+    const step = stepOf(slideOf(stage));
+    if (stage.dataset.askrStep !== String(step)) stage.dataset.askrStep = String(step);
+    for (const item of stage.querySelectorAll("[data-askr-from]")) {
+      item.toggleAttribute("data-askr-reached", step >= Number(item.dataset.askrFrom));
+    }
+  };
+
+  // One figure's error stops that figure only, and is logged once.
+  const fail = (figure, error) => {
+    figure.failed = true;
+    for (const cancel of [...figure.loops]) cancel();
+    figure.element.dataset.askrMotionState = "error";
+    console.error(`Askr motion figure "${figure.name}" stopped after an error.`, error);
+  };
+  const guard = (figure, action) => {
+    if (figure.failed) return;
+    try {
+      action();
+    } catch (error) {
+      fail(figure, error);
+    }
+  };
+  const call = (figure, method, ...args) => guard(figure, () => figure.api?.[method]?.(...args));
+
+  const frameLoop = (figure, callback) => {
+    if (!figure.active || figure.still || figure.failed) return () => {};
+    let handle = 0;
+    let origin = null;
+    const tick = (now) => {
+      origin ??= now;
+      handle = requestAnimationFrame(tick);
+      guard(figure, () => callback((now - origin) / 1000));
+    };
+    const cancel = () => {
+      cancelAnimationFrame(handle);
+      figure.loops.delete(cancel);
+    };
+    handle = requestAnimationFrame(tick);
+    figure.loops.add(cancel);
+    return cancel;
+  };
+
+  const context = (figure) => ({
+    color: (name) => colorTokens.has(name)
+      ? getComputedStyle(root).getPropertyValue(`--askr-slide-${name}`).trim()
+      : "",
+    frame: (callback) => frameLoop(figure, callback),
+    get reduced() { return reducedMotion.matches; },
+    get still() { return figure.still; },
+    get locale() { return root.lang.toLowerCase().startsWith("zh") ? "zh-TW" : "en"; }
+  });
+
+  const instance = (element) => {
+    if (figures.has(element)) return figures.get(element);
+    const factory = factories.get(element.dataset.askrMotion);
+    if (!factory) return null;
+    const figure = { name: element.dataset.askrMotion, element, api: null, loops: new Set(), active: false, still: false, failed: false };
+    figures.set(element, figure);
+    guard(figure, () => { figure.api = factory(element, context(figure)) || {}; });
+    return figure;
+  };
+
+  const show = (figure, step) => {
+    if (figure.failed) return;
+    const entering = !figure.active;
+    if (entering) {
+      figure.active = true;
+      figure.still = stillView();
+      if (!figure.still) call(figure, "start");
+    }
+    call(figure, "step", step);
+    if (figure.still) call(figure, "still");
+    if (!figure.failed) figure.element.dataset.askrMotionState = figure.still ? "still" : "running";
+  };
+
+  const hide = (figure) => {
+    if (!figure.active) return;
+    for (const cancel of [...figure.loops]) cancel();
+    if (!figure.still) call(figure, "stop");
+    figure.active = false;
+    if (!figure.failed) figure.element.dataset.askrMotionState = "stopped";
+  };
+
+  const sync = () => {
+    const reveal = window.Reveal;
+    if (!reveal?.isReady?.()) return;
+    const printing = printView();
+    const current = reveal.getCurrentSlide();
+    for (const figure of figures.values()) {
+      if (!printing && slideOf(figure.element) !== current) hide(figure);
+    }
+    // Create figures before marking stages, so data-askr-from inside a
+    // figure's own drawing is reached on the first visit too.
+    const scope = printing ? document : current;
+    const live = [...(scope?.querySelectorAll("[data-askr-motion]") ?? [])].map(instance).filter(Boolean);
+    for (const stage of document.querySelectorAll("[data-askr-steps]")) setStage(stage);
+    for (const figure of live) show(figure, stepOf(slideOf(figure.element)));
+  };
+
+  const restart = () => {
+    for (const figure of figures.values()) hide(figure);
+    sync();
+  };
+
+  window.AskrMotion = Object.freeze({
+    define(name, factory) {
+      if (typeof name !== "string" || typeof factory !== "function") {
+        throw new TypeError("AskrMotion.define(name, factory) needs a name and a factory function.");
+      }
+      factories.set(name, factory);
+      sync();
+    }
+  });
+
+  document.addEventListener("askr:theme-change", () => {
+    for (const figure of figures.values()) {
+      if (!figure.active) continue;
+      call(figure, "redraw");
+      if (figure.still) call(figure, "still");
+    }
+  });
+  reducedMotion.addEventListener?.("change", restart);
+
+  const connect = () => {
+    const reveal = window.Reveal;
+    if (!reveal?.on) return;
+    for (const name of ["ready", "slidechanged", "fragmentshown", "fragmenthidden", "pdf-ready"]) reveal.on(name, sync);
+    sync();
+  };
+  if (window.Reveal) connect();
+  else window.addEventListener("load", connect, { once: true });
+})();
+</script>

@@ -1,0 +1,1366 @@
+{
+ "schema": "askr-timeline/0",
+ "title": {
+  "en": "Codebase Architecture, round 1",
+  "zh-TW": "Codebase Architecture 第一輪"
+ },
+ "source": {
+  "repository": "arfiligol/askr",
+  "topic": "https://github.com/arfiligol/askr/issues/94",
+  "generator": "slides/motion-prototype/build_timeline.py"
+ },
+ "interval": {
+  "start": "2026-12-08T17:48:33Z",
+  "end": "2026-12-08T18:44:31Z"
+ },
+ "lanes": [
+  {
+   "id": "lead",
+   "label": {
+    "en": "Lead",
+    "zh-TW": "Lead"
+   }
+  },
+  {
+   "id": "implementers",
+   "label": {
+    "en": "Implementers",
+    "zh-TW": "實作"
+   }
+  },
+  {
+   "id": "ci",
+   "label": {
+    "en": "CI",
+    "zh-TW": "CI"
+   }
+  },
+  {
+   "id": "review",
+   "label": {
+    "en": "Review",
+    "zh-TW": "審查"
+   }
+  },
+  {
+   "id": "release",
+   "label": {
+    "en": "Release",
+    "zh-TW": "發布"
+   }
+  }
+ ],
+ "events": [
+  {
+   "id": "issue-94-opened",
+   "lane": "lead",
+   "kind": "milestone",
+   "type": "issue-opened",
+   "start": "2026-12-08T17:48:33Z",
+   "label": {
+    "en": "Opened Topic #94",
+    "zh-TW": "開立 #94 [Topic] Codebase Architecture"
+   },
+   "url": "https://github.com/arfiligol/askr/issues/94",
+   "actor": "arfiligol",
+   "note": {
+    "en": "Posted from I-LI's account; the Issue says the Lead drafted it.",
+    "zh-TW": "由 I-LI 的帳號貼出；Issue 本文寫明由 Lead 代為起草。"
+   }
+  },
+  {
+   "id": "issue-95-opened",
+   "lane": "lead",
+   "kind": "milestone",
+   "type": "issue-opened",
+   "start": "2026-12-08T17:49:28Z",
+   "label": {
+    "en": "Opened CA-1 #95",
+    "zh-TW": "開立 #95 [CA-1] Repo 地圖與讀者入口"
+   },
+   "url": "https://github.com/arfiligol/askr/issues/95",
+   "actor": "ili-claude[bot]"
+  },
+  {
+   "id": "issue-96-opened",
+   "lane": "lead",
+   "kind": "milestone",
+   "type": "issue-opened",
+   "start": "2026-12-08T17:49:31Z",
+   "label": {
+    "en": "Opened CA-2 #96",
+    "zh-TW": "開立 #96 [CA-2] _scripts 共用邏輯與授權文字單一來源"
+   },
+   "url": "https://github.com/arfiligol/askr/issues/96",
+   "actor": "ili-claude[bot]"
+  },
+  {
+   "id": "issue-97-opened",
+   "lane": "lead",
+   "kind": "milestone",
+   "type": "issue-opened",
+   "start": "2026-12-08T17:49:33Z",
+   "label": {
+    "en": "Opened CA-3 #97",
+    "zh-TW": "開立 #97 [CA-3] Verification CI：lint、語法與一致性檢查"
+   },
+   "url": "https://github.com/arfiligol/askr/issues/97",
+   "actor": "ili-claude[bot]"
+  },
+  {
+   "id": "issue-98-opened",
+   "lane": "lead",
+   "kind": "milestone",
+   "type": "issue-opened",
+   "start": "2026-12-08T17:49:34Z",
+   "label": {
+    "en": "Opened CA-4 #98",
+    "zh-TW": "開立 #98 [CA-4] 發布 Askr v0.18.3"
+   },
+   "url": "https://github.com/arfiligol/askr/issues/98",
+   "actor": "ili-claude[bot]"
+  },
+  {
+   "id": "comment-7525846802",
+   "lane": "lead",
+   "kind": "milestone",
+   "type": "panel",
+   "start": "2026-12-08T17:50:10Z",
+   "label": {
+    "en": "Status panel on Topic #94",
+    "zh-TW": "#94 現況面板"
+   },
+   "url": "https://github.com/arfiligol/askr/issues/94#issuecomment-7525846802",
+   "actor": "ili-claude[bot]"
+  },
+  {
+   "id": "comment-7525847434",
+   "lane": "lead",
+   "kind": "milestone",
+   "type": "panel",
+   "start": "2026-12-08T17:50:11Z",
+   "label": {
+    "en": "Status panel on CA-1 #95",
+    "zh-TW": "#95 現況面板"
+   },
+   "url": "https://github.com/arfiligol/askr/issues/95#issuecomment-7525847434",
+   "actor": "ili-claude[bot]"
+  },
+  {
+   "id": "comment-7525848037",
+   "lane": "lead",
+   "kind": "milestone",
+   "type": "history",
+   "start": "2026-12-08T17:50:13Z",
+   "label": {
+    "en": "History note on CA-1 #95",
+    "zh-TW": "#95 歷程：標上 ready"
+   },
+   "url": "https://github.com/arfiligol/askr/issues/95#issuecomment-7525848037",
+   "actor": "ili-claude[bot]"
+  },
+  {
+   "id": "comment-7525848644",
+   "lane": "lead",
+   "kind": "milestone",
+   "type": "panel",
+   "start": "2026-12-08T17:50:14Z",
+   "label": {
+    "en": "Status panel on CA-2 #96",
+    "zh-TW": "#96 現況面板"
+   },
+   "url": "https://github.com/arfiligol/askr/issues/96#issuecomment-7525848644",
+   "actor": "ili-claude[bot]"
+  },
+  {
+   "id": "comment-7525849234",
+   "lane": "lead",
+   "kind": "milestone",
+   "type": "history",
+   "start": "2026-12-08T17:50:15Z",
+   "label": {
+    "en": "History note on CA-2 #96",
+    "zh-TW": "#96 歷程：標上 ready"
+   },
+   "url": "https://github.com/arfiligol/askr/issues/96#issuecomment-7525849234",
+   "actor": "ili-claude[bot]"
+  },
+  {
+   "id": "comment-7525849821",
+   "lane": "lead",
+   "kind": "milestone",
+   "type": "panel",
+   "start": "2026-12-08T17:50:17Z",
+   "label": {
+    "en": "Status panel on CA-3 #97",
+    "zh-TW": "#97 現況面板"
+   },
+   "url": "https://github.com/arfiligol/askr/issues/97#issuecomment-7525849821",
+   "actor": "ili-claude[bot]"
+  },
+  {
+   "id": "comment-7525850313",
+   "lane": "lead",
+   "kind": "milestone",
+   "type": "history",
+   "start": "2026-12-08T17:50:18Z",
+   "label": {
+    "en": "History note on CA-3 #97",
+    "zh-TW": "#97 歷程：標上 ready"
+   },
+   "url": "https://github.com/arfiligol/askr/issues/97#issuecomment-7525850313",
+   "actor": "ili-claude[bot]"
+  },
+  {
+   "id": "comment-7525850914",
+   "lane": "lead",
+   "kind": "milestone",
+   "type": "panel",
+   "start": "2026-12-08T17:50:19Z",
+   "label": {
+    "en": "Status panel on CA-4 #98",
+    "zh-TW": "#98 現況面板"
+   },
+   "url": "https://github.com/arfiligol/askr/issues/98#issuecomment-7525850914",
+   "actor": "ili-claude[bot]"
+  },
+  {
+   "id": "comment-7525851597",
+   "lane": "lead",
+   "kind": "milestone",
+   "type": "history",
+   "start": "2026-12-08T17:50:21Z",
+   "label": {
+    "en": "History note on CA-4 #98",
+    "zh-TW": "#98 歷程：標上 ready"
+   },
+   "url": "https://github.com/arfiligol/askr/issues/98#issuecomment-7525851597",
+   "actor": "ili-claude[bot]"
+  },
+  {
+   "id": "comment-7525917994",
+   "lane": "lead",
+   "kind": "milestone",
+   "type": "history",
+   "start": "2026-12-08T17:52:53Z",
+   "label": {
+    "en": "History note on CA-1 #95",
+    "zh-TW": "#95 歷程：不刪 PLAN.md 與 VALIDATION.md"
+   },
+   "url": "https://github.com/arfiligol/askr/issues/95#issuecomment-7525917994",
+   "actor": "ili-claude[bot]"
+  },
+  {
+   "id": "pr-99-work",
+   "lane": "implementers",
+   "kind": "span",
+   "type": "pr-work",
+   "start": "2026-12-08T17:53:42Z",
+   "end": "2026-12-08T17:59:04Z",
+   "label": {
+    "en": "docs: add AGENTS.md repository map, PR template and SCSS indexes",
+    "zh-TW": "docs: add AGENTS.md repository map, PR template and SCSS indexes"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/99",
+   "group": "#99",
+   "actor": "ili-claude[bot]",
+   "base": "develop"
+  },
+  {
+   "id": "comment-7525968292",
+   "lane": "lead",
+   "kind": "milestone",
+   "type": "history",
+   "start": "2026-12-08T17:54:43Z",
+   "label": {
+    "en": "History note on Topic #94",
+    "zh-TW": "#94 歷程：CA-1 不刪 PLAN.md 與 VALIDATION.md；CA-3 改為與 CA-2 平行"
+   },
+   "url": "https://github.com/arfiligol/askr/issues/94#issuecomment-7525968292",
+   "actor": "ili-claude[bot]"
+  },
+  {
+   "id": "pr-99-opened",
+   "lane": "implementers",
+   "kind": "milestone",
+   "type": "pr-opened",
+   "start": "2026-12-08T17:55:27Z",
+   "label": {
+    "en": "Opened PR #99",
+    "zh-TW": "開立 PR #99"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/99",
+   "group": "#99",
+   "actor": "ili-claude[bot]"
+  },
+  {
+   "id": "check-147682188009",
+   "lane": "ci",
+   "kind": "span",
+   "type": "check",
+   "start": "2026-12-08T17:55:35Z",
+   "end": "2026-12-08T17:58:30Z",
+   "label": {
+    "en": "Check gallery · gallery",
+    "zh-TW": "Check gallery · gallery"
+   },
+   "url": "https://github.com/arfiligol/askr/actions/runs/48124064980/job/147682188009",
+   "group": "#99",
+   "outcome": "success",
+   "head": "2d96722"
+  },
+  {
+   "id": "review-99-1",
+   "lane": "review",
+   "kind": "span",
+   "type": "review",
+   "start": "2026-12-08T17:55:37Z",
+   "end": "2026-12-08T17:56:26Z",
+   "label": {
+    "en": "Codex review of 2d96722 (PR opened)",
+    "zh-TW": "Codex 審查 2d96722（PR opened）"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/99#issuecomment-7525993256",
+   "group": "#99",
+   "outcome": "no-new-findings",
+   "actor": "chatgpt-codex-connector[bot]",
+   "head": "2d96722"
+  },
+  {
+   "id": "pr-99-merged",
+   "lane": "implementers",
+   "kind": "milestone",
+   "type": "pr-merged",
+   "start": "2026-12-08T17:59:04Z",
+   "label": {
+    "en": "Merged PR #99 into develop",
+    "zh-TW": "PR #99 合併進 develop"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/99",
+   "group": "#99",
+   "actor": "ili-claude[bot]"
+  },
+  {
+   "id": "issue-95-closed",
+   "lane": "lead",
+   "kind": "milestone",
+   "type": "issue-closed",
+   "start": "2026-12-08T17:59:05Z",
+   "label": {
+    "en": "Closed CA-1 #95",
+    "zh-TW": "關閉 #95"
+   },
+   "url": "https://github.com/arfiligol/askr/issues/95",
+   "actor": "ili-claude[bot]"
+  },
+  {
+   "id": "pr-100-work",
+   "lane": "implementers",
+   "kind": "span",
+   "type": "pr-work",
+   "start": "2026-12-08T18:01:24Z",
+   "end": "2026-12-08T18:05:30Z",
+   "label": {
+    "en": "refactor(scripts): share build helpers, pinned versions and license sources",
+    "zh-TW": "refactor(scripts): share build helpers, pinned versions and license sources"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/100",
+   "group": "#100",
+   "actor": "ili-claude[bot]",
+   "base": "develop"
+  },
+  {
+   "id": "pr-101-work",
+   "lane": "implementers",
+   "kind": "span",
+   "type": "pr-work",
+   "start": "2026-12-08T18:01:56Z",
+   "end": "2026-12-08T18:22:52Z",
+   "label": {
+    "en": "ci: add Verify workflow (lint, syntax, consistency) and issue-structure check",
+    "zh-TW": "ci: add Verify workflow (lint, syntax, consistency) and issue-structure check"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/101",
+   "group": "#101",
+   "actor": "ili-claude[bot]",
+   "base": "develop"
+  },
+  {
+   "id": "pr-100-opened",
+   "lane": "implementers",
+   "kind": "milestone",
+   "type": "pr-opened",
+   "start": "2026-12-08T18:02:07Z",
+   "label": {
+    "en": "Opened PR #100",
+    "zh-TW": "開立 PR #100"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/100",
+   "group": "#100",
+   "actor": "ili-claude[bot]"
+  },
+  {
+   "id": "check-147686819225",
+   "lane": "ci",
+   "kind": "span",
+   "type": "check",
+   "start": "2026-12-08T18:02:14Z",
+   "end": "2026-12-08T18:05:10Z",
+   "label": {
+    "en": "Check gallery · gallery",
+    "zh-TW": "Check gallery · gallery"
+   },
+   "url": "https://github.com/arfiligol/askr/actions/runs/48125376138/job/147686819225",
+   "group": "#100",
+   "outcome": "success",
+   "head": "4a27fc5"
+  },
+  {
+   "id": "review-100-1",
+   "lane": "review",
+   "kind": "span",
+   "type": "review",
+   "start": "2026-12-08T18:02:17Z",
+   "end": "2026-12-08T18:03:16Z",
+   "label": {
+    "en": "Codex review of 4a27fc5 (PR opened)",
+    "zh-TW": "Codex 審查 4a27fc5（PR opened）"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/100#issuecomment-7526168123",
+   "group": "#100",
+   "outcome": "no-new-findings",
+   "actor": "chatgpt-codex-connector[bot]",
+   "head": "4a27fc5"
+  },
+  {
+   "id": "pr-101-opened",
+   "lane": "implementers",
+   "kind": "milestone",
+   "type": "pr-opened",
+   "start": "2026-12-08T18:03:08Z",
+   "label": {
+    "en": "Opened PR #101",
+    "zh-TW": "開立 PR #101"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/101",
+   "group": "#101",
+   "actor": "ili-claude[bot]"
+  },
+  {
+   "id": "check-147687528060",
+   "lane": "ci",
+   "kind": "span",
+   "type": "check",
+   "start": "2026-12-08T18:03:15Z",
+   "end": "2026-12-08T18:06:15Z",
+   "label": {
+    "en": "Check gallery · gallery",
+    "zh-TW": "Check gallery · gallery"
+   },
+   "url": "https://github.com/arfiligol/askr/actions/runs/48125575579/job/147687528060",
+   "group": "#101",
+   "outcome": "success",
+   "head": "7a2f0ac"
+  },
+  {
+   "id": "check-147687529156",
+   "lane": "ci",
+   "kind": "span",
+   "type": "check",
+   "start": "2026-12-08T18:03:15Z",
+   "end": "2026-12-08T18:03:20Z",
+   "label": {
+    "en": "Issue structure · issue-structure",
+    "zh-TW": "Issue structure · issue-structure"
+   },
+   "url": "https://github.com/arfiligol/askr/actions/runs/48125575775/job/147687529156",
+   "group": "#101",
+   "outcome": "success",
+   "head": "7a2f0ac"
+  },
+  {
+   "id": "check-147687529273",
+   "lane": "ci",
+   "kind": "span",
+   "type": "check",
+   "start": "2026-12-08T18:03:15Z",
+   "end": "2026-12-08T18:03:32Z",
+   "label": {
+    "en": "Verify · verify",
+    "zh-TW": "Verify · verify"
+   },
+   "url": "https://github.com/arfiligol/askr/actions/runs/48125575770/job/147687529273",
+   "group": "#101",
+   "outcome": "success",
+   "head": "7a2f0ac"
+  },
+  {
+   "id": "review-101-1",
+   "lane": "review",
+   "kind": "span",
+   "type": "review",
+   "start": "2026-12-08T18:03:17Z",
+   "end": "2026-12-08T18:05:09Z",
+   "label": {
+    "en": "Codex review of 7a2f0ac (PR opened)",
+    "zh-TW": "Codex 審查 7a2f0ac（PR opened）"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/101#issuecomment-7526194348",
+   "group": "#101",
+   "outcome": "findings",
+   "findings_url": "https://github.com/arfiligol/askr/pull/101#pullrequestreview-6246503961",
+   "actor": "chatgpt-codex-connector[bot]",
+   "head": "7a2f0ac"
+  },
+  {
+   "id": "pr-100-merged",
+   "lane": "implementers",
+   "kind": "milestone",
+   "type": "pr-merged",
+   "start": "2026-12-08T18:05:30Z",
+   "label": {
+    "en": "Merged PR #100 into develop",
+    "zh-TW": "PR #100 合併進 develop"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/100",
+   "group": "#100",
+   "actor": "ili-claude[bot]"
+  },
+  {
+   "id": "issue-96-closed",
+   "lane": "lead",
+   "kind": "milestone",
+   "type": "issue-closed",
+   "start": "2026-12-08T18:05:31Z",
+   "label": {
+    "en": "Closed CA-2 #96",
+    "zh-TW": "關閉 #96"
+   },
+   "url": "https://github.com/arfiligol/askr/issues/96",
+   "actor": "ili-claude[bot]"
+  },
+  {
+   "id": "pr-102-work",
+   "lane": "implementers",
+   "kind": "span",
+   "type": "pr-work",
+   "start": "2026-12-08T18:06:10Z",
+   "end": "2026-12-08T18:27:22Z",
+   "label": {
+    "en": "Release Askr v0.18.3",
+    "zh-TW": "Release Askr v0.18.3"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/102",
+   "group": "#102",
+   "actor": "ili-claude[bot]",
+   "base": "develop"
+  },
+  {
+   "id": "check-147690957437",
+   "lane": "ci",
+   "kind": "span",
+   "type": "check",
+   "start": "2026-12-08T18:08:06Z",
+   "end": "2026-12-08T18:08:20Z",
+   "label": {
+    "en": "Verify · verify",
+    "zh-TW": "Verify · verify"
+   },
+   "url": "https://github.com/arfiligol/askr/actions/runs/48126541832/job/147690957437",
+   "group": "#101",
+   "outcome": "success",
+   "head": "679c68c"
+  },
+  {
+   "id": "check-147690958532",
+   "lane": "ci",
+   "kind": "span",
+   "type": "check",
+   "start": "2026-12-08T18:08:06Z",
+   "end": "2026-12-08T18:10:21Z",
+   "label": {
+    "en": "Check gallery · gallery",
+    "zh-TW": "Check gallery · gallery"
+   },
+   "url": "https://github.com/arfiligol/askr/actions/runs/48126542179/job/147690958532",
+   "group": "#101",
+   "outcome": "success",
+   "head": "679c68c"
+  },
+  {
+   "id": "check-147690965051",
+   "lane": "ci",
+   "kind": "span",
+   "type": "check",
+   "start": "2026-12-08T18:08:07Z",
+   "end": "2026-12-08T18:08:15Z",
+   "label": {
+    "en": "Issue structure · issue-structure",
+    "zh-TW": "Issue structure · issue-structure"
+   },
+   "url": "https://github.com/arfiligol/askr/actions/runs/48126542005/job/147690965051",
+   "group": "#101",
+   "outcome": "success",
+   "head": "679c68c"
+  },
+  {
+   "id": "check-147691596114",
+   "lane": "ci",
+   "kind": "span",
+   "type": "check",
+   "start": "2026-12-08T18:09:00Z",
+   "end": "2026-12-08T18:09:06Z",
+   "label": {
+    "en": "Issue structure · issue-structure",
+    "zh-TW": "Issue structure · issue-structure"
+   },
+   "url": "https://github.com/arfiligol/askr/actions/runs/48126719167/job/147691596114",
+   "group": "#101",
+   "outcome": "success",
+   "head": "679c68c"
+  },
+  {
+   "id": "check-147693438722",
+   "lane": "ci",
+   "kind": "span",
+   "type": "check",
+   "start": "2026-12-08T18:11:36Z",
+   "end": "2026-12-08T18:11:39Z",
+   "label": {
+    "en": "Issue structure · issue-structure",
+    "zh-TW": "Issue structure · issue-structure"
+   },
+   "url": "https://github.com/arfiligol/askr/actions/runs/48127232907/job/147693438722",
+   "group": "#101",
+   "outcome": "success",
+   "head": "679c68c"
+  },
+  {
+   "id": "check-147694108332",
+   "lane": "ci",
+   "kind": "span",
+   "type": "check",
+   "start": "2026-12-08T18:12:33Z",
+   "end": "2026-12-08T18:15:32Z",
+   "label": {
+    "en": "Check gallery · gallery",
+    "zh-TW": "Check gallery · gallery"
+   },
+   "url": "https://github.com/arfiligol/askr/actions/runs/48127421363/job/147694108332",
+   "group": "#101",
+   "outcome": "success",
+   "head": "9a7a9a7"
+  },
+  {
+   "id": "check-147694111456",
+   "lane": "ci",
+   "kind": "span",
+   "type": "check",
+   "start": "2026-12-08T18:12:33Z",
+   "end": "2026-12-08T18:12:49Z",
+   "label": {
+    "en": "Verify · verify",
+    "zh-TW": "Verify · verify"
+   },
+   "url": "https://github.com/arfiligol/askr/actions/runs/48127421120/job/147694111456",
+   "group": "#101",
+   "outcome": "success",
+   "head": "9a7a9a7"
+  },
+  {
+   "id": "check-147694108225",
+   "lane": "ci",
+   "kind": "span",
+   "type": "check",
+   "start": "2026-12-08T18:12:34Z",
+   "end": "2026-12-08T18:12:43Z",
+   "label": {
+    "en": "Issue structure · issue-structure",
+    "zh-TW": "Issue structure · issue-structure"
+   },
+   "url": "https://github.com/arfiligol/askr/actions/runs/48127421189/job/147694108225",
+   "group": "#101",
+   "outcome": "success",
+   "head": "9a7a9a7"
+  },
+  {
+   "id": "check-147697083752",
+   "lane": "ci",
+   "kind": "span",
+   "type": "check",
+   "start": "2026-12-08T18:16:43Z",
+   "end": "2026-12-08T18:16:43Z",
+   "label": {
+    "en": "Issue structure · issue-structure",
+    "zh-TW": "Issue structure · issue-structure"
+   },
+   "url": "https://github.com/arfiligol/askr/actions/runs/48128256518/job/147697083752",
+   "group": "#101",
+   "outcome": "cancelled",
+   "head": "9a7a9a7"
+  },
+  {
+   "id": "check-147697099052",
+   "lane": "ci",
+   "kind": "span",
+   "type": "check",
+   "start": "2026-12-08T18:16:46Z",
+   "end": "2026-12-08T18:16:51Z",
+   "label": {
+    "en": "Issue structure · issue-structure",
+    "zh-TW": "Issue structure · issue-structure"
+   },
+   "url": "https://github.com/arfiligol/askr/actions/runs/48128257772/job/147697099052",
+   "group": "#101",
+   "outcome": "success",
+   "head": "9a7a9a7"
+  },
+  {
+   "id": "review-101-2",
+   "lane": "review",
+   "kind": "span",
+   "type": "review",
+   "start": "2026-12-08T18:16:50Z",
+   "end": "2026-12-08T18:18:02Z",
+   "label": {
+    "en": "Codex review of 9a7a9a7 (Draft marked ready)",
+    "zh-TW": "Codex 審查 9a7a9a7（Draft marked ready）"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/101#issuecomment-7526194348",
+   "group": "#101",
+   "outcome": "no-new-findings",
+   "actor": "chatgpt-codex-connector[bot]",
+   "head": "9a7a9a7"
+  },
+  {
+   "id": "check-147698639552",
+   "lane": "ci",
+   "kind": "span",
+   "type": "check",
+   "start": "2026-12-08T18:18:56Z",
+   "end": "2026-12-08T18:18:58Z",
+   "label": {
+    "en": "Issue structure · issue-structure",
+    "zh-TW": "Issue structure · issue-structure"
+   },
+   "url": "https://github.com/arfiligol/askr/actions/runs/48128690845/job/147698639552",
+   "group": "#101",
+   "outcome": "success",
+   "head": "9a7a9a7"
+  },
+  {
+   "id": "check-147699253750",
+   "lane": "ci",
+   "kind": "span",
+   "type": "check",
+   "start": "2026-12-08T18:19:47Z",
+   "end": "2026-12-08T18:21:51Z",
+   "label": {
+    "en": "Check gallery · gallery",
+    "zh-TW": "Check gallery · gallery"
+   },
+   "url": "https://github.com/arfiligol/askr/actions/runs/48128863424/job/147699253750",
+   "group": "#101",
+   "outcome": "success",
+   "head": "13c55c1"
+  },
+  {
+   "id": "check-147699253468",
+   "lane": "ci",
+   "kind": "span",
+   "type": "check",
+   "start": "2026-12-08T18:19:48Z",
+   "end": "2026-12-08T18:19:52Z",
+   "label": {
+    "en": "Issue structure · issue-structure",
+    "zh-TW": "Issue structure · issue-structure"
+   },
+   "url": "https://github.com/arfiligol/askr/actions/runs/48128863384/job/147699253468",
+   "group": "#101",
+   "outcome": "success",
+   "head": "13c55c1"
+  },
+  {
+   "id": "check-147699254714",
+   "lane": "ci",
+   "kind": "span",
+   "type": "check",
+   "start": "2026-12-08T18:19:48Z",
+   "end": "2026-12-08T18:20:38Z",
+   "label": {
+    "en": "Verify · verify",
+    "zh-TW": "Verify · verify"
+   },
+   "url": "https://github.com/arfiligol/askr/actions/runs/48128863409/job/147699254714",
+   "group": "#101",
+   "outcome": "success",
+   "head": "13c55c1"
+  },
+  {
+   "id": "check-147700200423",
+   "lane": "ci",
+   "kind": "span",
+   "type": "check",
+   "start": "2026-12-08T18:21:05Z",
+   "end": "2026-12-08T18:21:06Z",
+   "label": {
+    "en": "Issue structure · issue-structure",
+    "zh-TW": "Issue structure · issue-structure"
+   },
+   "url": "https://github.com/arfiligol/askr/actions/runs/48129130708/job/147700200423",
+   "group": "#101",
+   "outcome": "cancelled",
+   "head": "13c55c1"
+  },
+  {
+   "id": "check-147700215867",
+   "lane": "ci",
+   "kind": "span",
+   "type": "check",
+   "start": "2026-12-08T18:21:08Z",
+   "end": "2026-12-08T18:21:12Z",
+   "label": {
+    "en": "Issue structure · issue-structure",
+    "zh-TW": "Issue structure · issue-structure"
+   },
+   "url": "https://github.com/arfiligol/askr/actions/runs/48129133010/job/147700215867",
+   "group": "#101",
+   "outcome": "success",
+   "head": "13c55c1"
+  },
+  {
+   "id": "review-101-3",
+   "lane": "review",
+   "kind": "span",
+   "type": "review",
+   "start": "2026-12-08T18:21:13Z",
+   "end": "2026-12-08T18:22:21Z",
+   "label": {
+    "en": "Codex review of 13c55c1 (Draft marked ready)",
+    "zh-TW": "Codex 審查 13c55c1（Draft marked ready）"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/101#issuecomment-7526194348",
+   "group": "#101",
+   "outcome": "no-new-findings",
+   "actor": "chatgpt-codex-connector[bot]",
+   "head": "13c55c1"
+  },
+  {
+   "id": "pr-101-merged",
+   "lane": "implementers",
+   "kind": "milestone",
+   "type": "pr-merged",
+   "start": "2026-12-08T18:22:52Z",
+   "label": {
+    "en": "Merged PR #101 into develop",
+    "zh-TW": "PR #101 合併進 develop"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/101",
+   "group": "#101",
+   "actor": "ili-claude[bot]"
+  },
+  {
+   "id": "issue-97-closed",
+   "lane": "lead",
+   "kind": "milestone",
+   "type": "issue-closed",
+   "start": "2026-12-08T18:22:54Z",
+   "label": {
+    "en": "Closed CA-3 #97",
+    "zh-TW": "關閉 #97"
+   },
+   "url": "https://github.com/arfiligol/askr/issues/97",
+   "actor": "ili-claude[bot]"
+  },
+  {
+   "id": "pr-102-opened",
+   "lane": "implementers",
+   "kind": "milestone",
+   "type": "pr-opened",
+   "start": "2026-12-08T18:23:16Z",
+   "label": {
+    "en": "Opened PR #102",
+    "zh-TW": "開立 PR #102"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/102",
+   "group": "#102",
+   "actor": "ili-claude[bot]"
+  },
+  {
+   "id": "check-147701814512",
+   "lane": "ci",
+   "kind": "span",
+   "type": "check",
+   "start": "2026-12-08T18:23:21Z",
+   "end": "2026-12-08T18:23:45Z",
+   "label": {
+    "en": "Verify · verify",
+    "zh-TW": "Verify · verify"
+   },
+   "url": "https://github.com/arfiligol/askr/actions/runs/48129582232/job/147701814512",
+   "group": "#102",
+   "outcome": "success",
+   "head": "28abf5a"
+  },
+  {
+   "id": "check-147701814667",
+   "lane": "ci",
+   "kind": "span",
+   "type": "check",
+   "start": "2026-12-08T18:23:22Z",
+   "end": "2026-12-08T18:26:24Z",
+   "label": {
+    "en": "Check gallery · gallery",
+    "zh-TW": "Check gallery · gallery"
+   },
+   "url": "https://github.com/arfiligol/askr/actions/runs/48129581845/job/147701814667",
+   "group": "#102",
+   "outcome": "success",
+   "head": "28abf5a"
+  },
+  {
+   "id": "check-147701814730",
+   "lane": "ci",
+   "kind": "span",
+   "type": "check",
+   "start": "2026-12-08T18:23:22Z",
+   "end": "2026-12-08T18:23:27Z",
+   "label": {
+    "en": "Issue structure · issue-structure",
+    "zh-TW": "Issue structure · issue-structure"
+   },
+   "url": "https://github.com/arfiligol/askr/actions/runs/48129581876/job/147701814730",
+   "group": "#102",
+   "outcome": "success",
+   "head": "28abf5a"
+  },
+  {
+   "id": "review-102-1",
+   "lane": "review",
+   "kind": "span",
+   "type": "review",
+   "start": "2026-12-08T18:23:24Z",
+   "end": "2026-12-08T18:24:20Z",
+   "label": {
+    "en": "Codex review of 28abf5a (PR opened)",
+    "zh-TW": "Codex 審查 28abf5a（PR opened）"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/102#issuecomment-7526726008",
+   "group": "#102",
+   "outcome": "no-new-findings",
+   "actor": "chatgpt-codex-connector[bot]",
+   "head": "28abf5a"
+  },
+  {
+   "id": "pr-102-merged",
+   "lane": "implementers",
+   "kind": "milestone",
+   "type": "pr-merged",
+   "start": "2026-12-08T18:27:22Z",
+   "label": {
+    "en": "Merged PR #102 into develop",
+    "zh-TW": "PR #102 合併進 develop"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/102",
+   "group": "#102",
+   "actor": "ili-claude[bot]"
+  },
+  {
+   "id": "issue-98-closed",
+   "lane": "lead",
+   "kind": "milestone",
+   "type": "issue-closed",
+   "start": "2026-12-08T18:27:24Z",
+   "label": {
+    "en": "Closed CA-4 #98",
+    "zh-TW": "關閉 #98"
+   },
+   "url": "https://github.com/arfiligol/askr/issues/98",
+   "actor": "ili-claude[bot]"
+  },
+  {
+   "id": "pr-103-opened",
+   "lane": "implementers",
+   "kind": "milestone",
+   "type": "pr-opened",
+   "start": "2026-12-08T18:27:39Z",
+   "label": {
+    "en": "Opened PR #103",
+    "zh-TW": "開立 PR #103"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/103",
+   "group": "#103",
+   "actor": "ili-claude[bot]"
+  },
+  {
+   "id": "pr-103-work",
+   "lane": "implementers",
+   "kind": "span",
+   "type": "pr-work",
+   "start": "2026-12-08T18:27:39Z",
+   "end": "2026-12-08T18:39:25Z",
+   "label": {
+    "en": "Release Askr v0.18.3",
+    "zh-TW": "Release Askr v0.18.3"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/103",
+   "group": "#103",
+   "actor": "ili-claude[bot]",
+   "base": "main"
+  },
+  {
+   "id": "review-103-1",
+   "lane": "review",
+   "kind": "span",
+   "type": "review",
+   "start": "2026-12-08T18:27:50Z",
+   "end": "2026-12-08T18:31:01Z",
+   "label": {
+    "en": "Codex review of fb93772 (PR opened)",
+    "zh-TW": "Codex 審查 fb93772（PR opened）"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/103#issuecomment-7526840627",
+   "group": "#103",
+   "outcome": "no-new-findings",
+   "actor": "chatgpt-codex-connector[bot]",
+   "head": "fb93772"
+  },
+  {
+   "id": "pr-104-work",
+   "lane": "implementers",
+   "kind": "span",
+   "type": "pr-work",
+   "start": "2026-12-08T18:31:39Z",
+   "end": "2026-12-08T18:35:34Z",
+   "label": {
+    "en": "Record main's v0.18.2 release commit in develop",
+    "zh-TW": "Record main's v0.18.2 release commit in develop"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/104",
+   "group": "#104",
+   "actor": "ili-claude[bot]",
+   "base": "develop"
+  },
+  {
+   "id": "pr-104-opened",
+   "lane": "implementers",
+   "kind": "milestone",
+   "type": "pr-opened",
+   "start": "2026-12-08T18:31:58Z",
+   "label": {
+    "en": "Opened PR #104",
+    "zh-TW": "開立 PR #104"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/104",
+   "group": "#104",
+   "actor": "ili-claude[bot]"
+  },
+  {
+   "id": "check-147708010764",
+   "lane": "ci",
+   "kind": "span",
+   "type": "check",
+   "start": "2026-12-08T18:32:05Z",
+   "end": "2026-12-08T18:35:08Z",
+   "label": {
+    "en": "Check gallery · gallery",
+    "zh-TW": "Check gallery · gallery"
+   },
+   "url": "https://github.com/arfiligol/askr/actions/runs/48131338132/job/147708010764",
+   "group": "#104",
+   "outcome": "success",
+   "head": "41ec19b"
+  },
+  {
+   "id": "check-147708011345",
+   "lane": "ci",
+   "kind": "span",
+   "type": "check",
+   "start": "2026-12-08T18:32:05Z",
+   "end": "2026-12-08T18:32:09Z",
+   "label": {
+    "en": "Issue structure · issue-structure",
+    "zh-TW": "Issue structure · issue-structure"
+   },
+   "url": "https://github.com/arfiligol/askr/actions/runs/48131338137/job/147708011345",
+   "group": "#104",
+   "outcome": "success",
+   "head": "41ec19b"
+  },
+  {
+   "id": "check-147708011467",
+   "lane": "ci",
+   "kind": "span",
+   "type": "check",
+   "start": "2026-12-08T18:32:05Z",
+   "end": "2026-12-08T18:32:43Z",
+   "label": {
+    "en": "Verify · verify",
+    "zh-TW": "Verify · verify"
+   },
+   "url": "https://github.com/arfiligol/askr/actions/runs/48131338003/job/147708011467",
+   "group": "#104",
+   "outcome": "success",
+   "head": "41ec19b"
+  },
+  {
+   "id": "review-104-1",
+   "lane": "review",
+   "kind": "span",
+   "type": "review",
+   "start": "2026-12-08T18:32:10Z",
+   "end": "2026-12-08T18:32:45Z",
+   "label": {
+    "en": "Codex review of 41ec19b (PR opened)",
+    "zh-TW": "Codex 審查 41ec19b（PR opened）"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/104#issuecomment-7526966483",
+   "group": "#104",
+   "outcome": "no-new-findings",
+   "actor": "chatgpt-codex-connector[bot]",
+   "head": "41ec19b"
+  },
+  {
+   "id": "pr-104-merged",
+   "lane": "implementers",
+   "kind": "milestone",
+   "type": "pr-merged",
+   "start": "2026-12-08T18:35:34Z",
+   "label": {
+    "en": "Merged PR #104 into develop",
+    "zh-TW": "PR #104 合併進 develop"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/104",
+   "group": "#104",
+   "actor": "ili-claude[bot]"
+  },
+  {
+   "id": "check-147710593245",
+   "lane": "ci",
+   "kind": "span",
+   "type": "check",
+   "start": "2026-12-08T18:35:44Z",
+   "end": "2026-12-08T18:38:43Z",
+   "label": {
+    "en": "Check gallery · gallery",
+    "zh-TW": "Check gallery · gallery"
+   },
+   "url": "https://github.com/arfiligol/askr/actions/runs/48132070024/job/147710593245",
+   "group": "#103",
+   "outcome": "success",
+   "head": "82df89a"
+  },
+  {
+   "id": "check-147710592942",
+   "lane": "ci",
+   "kind": "span",
+   "type": "check",
+   "start": "2026-12-08T18:35:45Z",
+   "end": "2026-12-08T18:35:49Z",
+   "label": {
+    "en": "Issue structure · issue-structure",
+    "zh-TW": "Issue structure · issue-structure"
+   },
+   "url": "https://github.com/arfiligol/askr/actions/runs/48132069979/job/147710592942",
+   "group": "#103",
+   "outcome": "success",
+   "head": "82df89a"
+  },
+  {
+   "id": "check-147710600492",
+   "lane": "ci",
+   "kind": "span",
+   "type": "check",
+   "start": "2026-12-08T18:35:45Z",
+   "end": "2026-12-08T18:36:03Z",
+   "label": {
+    "en": "Verify · verify",
+    "zh-TW": "Verify · verify"
+   },
+   "url": "https://github.com/arfiligol/askr/actions/runs/48132072094/job/147710600492",
+   "group": "#103",
+   "outcome": "success",
+   "head": "82df89a"
+  },
+  {
+   "id": "check-147710683831",
+   "lane": "ci",
+   "kind": "span",
+   "type": "check",
+   "start": "2026-12-08T18:35:52Z",
+   "end": "2026-12-08T18:35:56Z",
+   "label": {
+    "en": "Issue structure · issue-structure",
+    "zh-TW": "Issue structure · issue-structure"
+   },
+   "url": "https://github.com/arfiligol/askr/actions/runs/48132093738/job/147710683831",
+   "group": "#103",
+   "outcome": "cancelled",
+   "head": "82df89a"
+  },
+  {
+   "id": "check-147710765042",
+   "lane": "ci",
+   "kind": "span",
+   "type": "check",
+   "start": "2026-12-08T18:35:59Z",
+   "end": "2026-12-08T18:36:02Z",
+   "label": {
+    "en": "Issue structure · issue-structure",
+    "zh-TW": "Issue structure · issue-structure"
+   },
+   "url": "https://github.com/arfiligol/askr/actions/runs/48132109004/job/147710765042",
+   "group": "#103",
+   "outcome": "success",
+   "head": "82df89a"
+  },
+  {
+   "id": "review-103-2",
+   "lane": "review",
+   "kind": "span",
+   "type": "review",
+   "start": "2026-12-08T18:36:03Z",
+   "end": "2026-12-08T18:37:04Z",
+   "label": {
+    "en": "Codex review of 82df89a (Draft marked ready)",
+    "zh-TW": "Codex 審查 82df89a（Draft marked ready）"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/103#issuecomment-7526840627",
+   "group": "#103",
+   "outcome": "no-new-findings",
+   "actor": "chatgpt-codex-connector[bot]",
+   "head": "82df89a"
+  },
+  {
+   "id": "pr-103-merged",
+   "lane": "implementers",
+   "kind": "milestone",
+   "type": "pr-merged",
+   "start": "2026-12-08T18:39:25Z",
+   "label": {
+    "en": "Merged PR #103 into main",
+    "zh-TW": "PR #103 合併進 main"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/103",
+   "group": "#103",
+   "actor": "ili-claude[bot]"
+  },
+  {
+   "id": "pages-deploy",
+   "lane": "release",
+   "kind": "span",
+   "type": "deploy",
+   "start": "2026-12-08T18:39:28Z",
+   "end": "2026-12-08T18:42:13Z",
+   "label": {
+    "en": "Publish gallery to GitHub Pages",
+    "zh-TW": "Publish gallery 部署到 GitHub Pages"
+   },
+   "url": "https://github.com/arfiligol/askr/actions/runs/48132819488",
+   "outcome": "success",
+   "head": "1c9b4ad"
+  },
+  {
+   "id": "release-published",
+   "lane": "release",
+   "kind": "milestone",
+   "type": "release",
+   "start": "2026-12-08T18:40:07Z",
+   "label": {
+    "en": "Published Askr v0.18.3",
+    "zh-TW": "發布 Askr v0.18.3"
+   },
+   "url": "https://github.com/arfiligol/askr/releases/tag/v0.18.3",
+   "actor": "ili-claude[bot]"
+  },
+  {
+   "id": "comment-7527317496",
+   "lane": "lead",
+   "kind": "milestone",
+   "type": "history",
+   "start": "2026-12-08T18:44:04Z",
+   "label": {
+    "en": "History note on CA-4 #98",
+    "zh-TW": "#98 歷程：v0.18.3 已發布"
+   },
+   "url": "https://github.com/arfiligol/askr/issues/98#issuecomment-7527317496",
+   "actor": "ili-claude[bot]"
+  },
+  {
+   "id": "comment-7527327272",
+   "lane": "lead",
+   "kind": "milestone",
+   "type": "history",
+   "start": "2026-12-08T18:44:26Z",
+   "label": {
+    "en": "History note on Topic #94",
+    "zh-TW": "#94 歷程：第一輪完成，發布 v0.18.3，關閉這一輪"
+   },
+   "url": "https://github.com/arfiligol/askr/issues/94#issuecomment-7527327272",
+   "actor": "ili-claude[bot]"
+  },
+  {
+   "id": "issue-94-closed",
+   "lane": "lead",
+   "kind": "milestone",
+   "type": "issue-closed",
+   "start": "2026-12-08T18:44:31Z",
+   "label": {
+    "en": "Closed Topic #94",
+    "zh-TW": "關閉 #94"
+   },
+   "url": "https://github.com/arfiligol/askr/issues/94",
+   "actor": "ili-claude[bot]"
+  }
+ ],
+ "usage": {
+  "source": "https://github.com/arfiligol/askr/issues/94#issuecomment-7527327272",
+  "as_written": {
+   "zh-TW": [
+    "盤點：1 個唯讀 subagent，約 81k token。",
+    "實作：CA-1 約 117k、CA-2 約 229k、CA-3 約 250k token（含兩輪修正）。Lead session 本身的用量沒有計量。",
+    "PR 6 張；Codex 審查共 8 輪（#101 與 #103 各 2 輪，其餘各 1 輪）；Codex 提出 1 個 P1（資產 hash 格式錯誤會被略過），已修正並加上故意改壞的驗證。"
+   ]
+  },
+  "unit": {
+   "en": "tokens",
+   "zh-TW": "token"
+  },
+  "tokens": [
+   {
+    "label": {
+     "en": "Inventory",
+     "zh-TW": "盤點"
+    },
+    "value": "≈81k"
+   },
+   {
+    "label": {
+     "en": "CA-1",
+     "zh-TW": "CA-1"
+    },
+    "value": "≈117k"
+   },
+   {
+    "label": {
+     "en": "CA-2",
+     "zh-TW": "CA-2"
+    },
+    "value": "≈229k"
+   },
+   {
+    "label": {
+     "en": "CA-3",
+     "zh-TW": "CA-3"
+    },
+    "value": "≈250k"
+   }
+  ],
+  "notes": [
+   {
+    "en": "The Lead session itself was not metered.",
+    "zh-TW": "Lead session 本身的用量沒有計量。"
+   }
+  ]
+ }
+}

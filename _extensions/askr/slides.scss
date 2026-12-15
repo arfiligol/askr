@@ -15,6 +15,8 @@ $askr-slide-heading-font: "Helvetica Neue", Arial, "PingFang TC", "Noto Sans TC"
 //   - Presentation controls toolbar
 //   - Controls: responsive and motion rules
 //   - Slide footer label
+//   - Motion and highlight tokens
+//   - Motion: fragments, step stages and reduced motion
 
 // ---- Slide palette tokens ----
 :root {
@@ -650,4 +652,94 @@ body.print-pdf .askr-slides-controls { display: none !important; }
 .reveal[data-askr-slide-numbers-copied="true"] > .slide-number { display: none !important; }
 @media (max-width: 700px) {
   .reveal .slides section.slide:not(.askr-section):not(#title-slide) > .askr-slide-footer { bottom: 10px; font-size: 12px; }
+}
+
+// ---- Motion and highlight tokens ----
+/* Motion tokens time step changes and figure transitions; reduced motion and print set them to 0. */
+/* Highlight tokens link a quantity across an equation and a figure. Each stays at least 4.5:1 against */
+/* --askr-slide-bg, and is chosen away from the palette accent. */
+:root {
+  --askr-motion-fast: 180ms;
+  --askr-motion-base: 450ms;
+  --askr-motion-slow: 900ms;
+  --askr-motion-ease: cubic-bezier(.2, .7, .2, 1);
+  --askr-slide-hl-1: #1F6CB0;
+  --askr-slide-hl-2: #945F0E;
+  --askr-slide-hl-3: #902559;
+  --askr-slide-hl-4: #5A3D96;
+}
+:root[data-askr-palette="spring-glass"][data-askr-theme="dark"] {
+  --askr-slide-hl-1: #72B8F2;
+  --askr-slide-hl-2: #F5C076;
+  --askr-slide-hl-3: #EB8A99;
+  --askr-slide-hl-4: #D9C6FE;
+}
+:root[data-askr-palette="tech-slate"][data-askr-theme="light"] {
+  --askr-slide-hl-1: #147874;
+  --askr-slide-hl-2: #9D580C;
+  --askr-slide-hl-3: #902559;
+  --askr-slide-hl-4: #65398F;
+}
+:root[data-askr-palette="tech-slate"][data-askr-theme="dark"] {
+  --askr-slide-hl-1: #4DC8BA;
+  --askr-slide-hl-2: #F9BE78;
+  --askr-slide-hl-3: #EC8A92;
+  --askr-slide-hl-4: #DDC4FC;
+}
+:root[data-askr-palette="nordic-calm"][data-askr-theme="light"] {
+  --askr-slide-hl-1: #0D70A4;
+  --askr-slide-hl-2: #985B0B;
+  --askr-slide-hl-3: #902559;
+  --askr-slide-hl-4: #5A3D96;
+}
+:root[data-askr-palette="nordic-calm"][data-askr-theme="dark"] {
+  --askr-slide-hl-1: #7CC58C;
+  --askr-slide-hl-2: #F9BE78;
+  --askr-slide-hl-3: #E68AAF;
+  --askr-slide-hl-4: #D9C6FE;
+}
+:root[data-askr-palette="coffee-terminal"][data-askr-theme="light"] {
+  --askr-slide-hl-1: #256EA4;
+  --askr-slide-hl-2: #4A7A3F;
+  --askr-slide-hl-3: #893059;
+  --askr-slide-hl-4: #5D4089;
+}
+:root[data-askr-palette="coffee-terminal"][data-askr-theme="dark"] {
+  --askr-slide-hl-1: #78B9E7;
+  --askr-slide-hl-2: #B0D99B;
+  --askr-slide-hl-3: #DE90AE;
+  --askr-slide-hl-4: #D7C8F8;
+}
+.reveal .askr-hl-1 { color: var(--askr-slide-hl-1); }
+.reveal .askr-hl-2 { color: var(--askr-slide-hl-2); }
+.reveal .askr-hl-3 { color: var(--askr-slide-hl-3); }
+.reveal .askr-hl-4 { color: var(--askr-slide-hl-4); }
+
+// ---- Motion: fragments, step stages and reduced motion ----
+/* Fragments fade on the motion tokens. Slide changes keep transition: none. */
+.reveal .slides section .fragment {
+  transition-duration: var(--askr-motion-base);
+  transition-timing-function: var(--askr-motion-ease);
+}
+/* A cue fragment only advances the step of the [data-askr-steps] stages on its slide. */
+.reveal .slides section .fragment.askr-cue { display: none; }
+.reveal [data-askr-steps] [data-askr-from] {
+  transition: opacity var(--askr-motion-base) var(--askr-motion-ease), visibility 0s linear;
+}
+.reveal [data-askr-steps] [data-askr-from]:not([data-askr-reached]) {
+  opacity: 0;
+  transition: opacity var(--askr-motion-base) var(--askr-motion-ease), visibility 0s linear var(--askr-motion-base);
+  visibility: hidden;
+}
+html:is(.print-pdf, .reveal-print) {
+  --askr-motion-fast: 0ms;
+  --askr-motion-base: 0ms;
+  --askr-motion-slow: 0ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --askr-motion-fast: 0ms;
+    --askr-motion-base: 0ms;
+    --askr-motion-slow: 0ms;
+  }
 }
