@@ -106,6 +106,8 @@ The `ctx` object gives a figure what it needs from the runtime:
 | `ctx.locale` | `"en"` or `"zh-TW"`, read from `<html lang>`. |
 | `ctx.color(name)` | The current value of a slide colour: `accent`, `text`, `muted`, `surface`, `line`, `bg` or `hl-1` to `hl-4`. Use it for canvas drawing; SVG and HTML can use the classes instead. |
 
+A control that takes a drag, such as a slider or a scrub area, needs `data-prevent-swipe` on itself or on a container. Without it, Reveal's touch navigation also changes the slide when the drag passes about 40 px. The timeline sets it on itself.
+
 An error stops only the figure that raised it. The runtime logs the error once and sets `data-askr-motion-state="error"` on the element. The states are `running`, `still`, `stopped` and `error`.
 
 ## Highlight and motion tokens {#tokens}

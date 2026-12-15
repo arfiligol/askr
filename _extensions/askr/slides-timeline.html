@@ -172,6 +172,8 @@
     const at = (t) => clock.time(record.start + t);
 
     host.classList.add("askr-timeline");
+    // Reveal's documented opt-out: a touch drag here scrubs instead of changing slides.
+    host.setAttribute("data-prevent-swipe", "");
     const layout = html("div", { class: "askr-timeline-layout" }, host);
     const main = html("div", { class: "askr-timeline-main" }, layout);
     const side = html("div", { class: "askr-timeline-side" }, layout);
