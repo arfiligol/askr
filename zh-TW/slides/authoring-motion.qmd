@@ -114,7 +114,12 @@ format:
 
 需要拖曳的控制項，例如滑桿或拖曳快轉的區域，要在它本身或外層容器加上 `data-prevent-swipe`。否則在觸控螢幕上拖曳超過約 40 px 時，Reveal 的觸控換頁也會跟著換到別張投影片。時間軸已經在自己身上加了這個屬性。
 
-簡報若每個 fragment 印成一頁（`pdf-separate-fragments`，純 Reveal.js 預設開啟），Reveal 會為每一步複製一份投影片，每份複製各有自己的實例。請在 `element` 之內查找元素，不要依賴元素的 id。
+Reveal 有時會複製投影片：
+
+- 每個 fragment 印成一頁時（`pdf-separate-fragments`，純 Reveal.js 預設開啟），每一步複製一份；
+- 離開捲動檢視時。
+
+每份複製都有自己的實例，從乾淨的元素重新建立。第一次建立前，runtime 會把元素的作者原始標記存進緊鄰它前方的惰性 `<template>`，複製出來的元素會先依這個 template 還原。請只在 `element` 之內建立內容與查找元素，不要依賴元素的 id。
 
 一個圖形出錯，只會停下那個圖形。runtime 只記錄一次錯誤，並在元素上設定 `data-askr-motion-state="error"`。狀態值有 `running`、`still`、`stopped` 與 `error`。
 

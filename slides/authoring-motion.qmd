@@ -108,7 +108,12 @@ The `ctx` object gives a figure what it needs from the runtime:
 
 A control that takes a drag, such as a slider or a scrub area, needs `data-prevent-swipe` on itself or on a container. Without it, Reveal's touch navigation also changes the slide when the drag passes about 40 px. The timeline sets it on itself.
 
-When a deck prints one page per fragment (`pdf-separate-fragments`, on by default in plain Reveal.js), Reveal copies the slide for each step, and each copy gets its own instance. Look things up inside `element`, and do not rely on element ids.
+Reveal sometimes copies a slide:
+
+- when it prints one page per fragment (`pdf-separate-fragments`, on by default in plain Reveal.js), once per step;
+- when it leaves scroll view.
+
+Each copy gets its own instance, built from a clean element. Before the first build, the runtime keeps the element's authored markup in an inert `<template>` just before it, and a copy is reset from that template. Build only inside `element`, look things up inside it, and do not rely on element ids.
 
 An error stops only the figure that raised it. The runtime logs the error once and sets `data-askr-motion-state="error"` on the element. The states are `running`, `still`, `stopped` and `error`.
 

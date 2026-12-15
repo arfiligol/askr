@@ -57,6 +57,7 @@ files below; files not named in `_extension.yml` are loaded by a Lua filter
 | `build_html_starter.py` | Builds two no-Quarto Reveal pages from `html_starter/` and the prepared assets | `build_2q1c_portable.py`, manual |
 | `build_chart_demo.py` | Rebuilds the public Plotly sine-curve demo from a hash-pinned npm tarball | manual (see `THIRD_PARTY.md`) |
 | `check_consistency.py` | Checks that the Askr version, Quarto build version and supported Quarto range agree across metadata, manifest, changelog, workflows, scripts and docs, and that `ASSET_MANIFEST.md` hashes match | CI (`verify.yml`), manual |
+| `check_slide_motion.py` | Opens the motion examples deck in headless Chromium and checks the lifecycle of `slides-motion.html` and `slides-timeline.html` (print pages, overview, scroll view, presenter previews, theme changes, touch, language switch, offline package) | manual, optional (not in CI) |
 | `check_js_syntax.py` | Runs `node --check` on Askr's `.js` files and the inline `<script>` bodies of `_extensions/askr/*.html` and `html_starter/` | CI (`verify.yml`), manual |
 | `add_slides_export.lua` | Pandoc filter that adds the portable-export link to the hosted slide page | `build_2q1c_portable.py` |
 | `html_starter/` | Source of the editable HTML starter: `page.html`, `deck.css`, `slides/`, `README-standalone-authoring.md` | `build_html_starter.py` |
@@ -113,6 +114,24 @@ python3 _scripts/build_2q1c_portable.py
 ```
 
 `quarto render` also runs `build_zh_tw.py` (post-render) and executes the notebook cells in the pages. A change to SCSS, filters or scripts is checked by rendering before and after and comparing the files in `_site`.
+
+A change to `slides-motion.html`, `slides-timeline.html` or the motion examples also needs a browser check, which CI does not run. After `quarto render`:
+
+```bash
+uv run --with playwright==1.57.0 playwright install chromium   # once
+uv run --with playwright==1.57.0 python _scripts/check_slide_motion.py --portable
+```
+
+The check opens `slides/motion-examples/` in headless Chromium. It checks each lifecycle promise of the runtime and the timeline:
+
+- print pages;
+- overview and scroll view;
+- presenter previews;
+- theme changes;
+- touch;
+- language switch.
+
+`--portable` also packages the deck and opens it from `file://`; this needs Quarto and npm.
 
 ## Branches and delivery
 
