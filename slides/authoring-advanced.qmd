@@ -51,6 +51,15 @@ python3 _scripts/package_slides.py \
   --output <portable-deck.html>
 ```
 
+To open the file with a different look, add `--starting-palette` (`spring-glass`, `tech-slate`, `nordic-calm` or `coffee-terminal`) and `--starting-mode` (`light` or `dark`). The defaults are `spring-glass` and `light`, and any other value stops the build with an error. `package_html_slides.py` takes the same two options.
+
+```bash
+  --starting-palette nordic-calm \
+  --starting-mode dark \
+```
+
+The pair only sets the first state when the file opens. Once a viewer changes the palette, mode or language, or opens Presenter View, the viewer's current choice is kept.
+
 Place the output in the published site, then add a relative link to it under `askr-revealjs` in each source's `include-in-header`. Provide one same-site `.html` link to the deployed package so Presenter files can offer **Export HTML**.
 
 ```yaml

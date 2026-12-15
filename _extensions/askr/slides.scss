@@ -126,11 +126,15 @@ $askr-slide-heading-font: "Helvetica Neue", Arial, "PingFang TC", "Noto Sans TC"
   --r-heading-color: var(--askr-slide-text);
   --r-link-color: var(--askr-slide-accent-ink);
   --r-link-color-hover: var(--askr-slide-accent);
+  /* <mark> tint: each palette's accent mixed into its own background; text keeps the palette text color. */
+  --askr-slide-mark: color-mix(in srgb, var(--askr-slide-accent) 55%, var(--askr-slide-bg));
+  --askr-slide-mark-text: var(--askr-slide-text);
 }
 
 // ---- Dark palette and dialog backdrop ----
 :root[data-askr-theme="dark"] {
   --askr-slide-dialog-backdrop: color-mix(in srgb, var(--askr-slide-bg) 62%, transparent);
+  --askr-slide-mark: color-mix(in srgb, var(--askr-slide-accent) 45%, var(--askr-slide-bg));
 }
 
 :is(#askr-slides-contents, #askr-slides-help-dialog)::backdrop {
@@ -190,6 +194,16 @@ html.print-pdf body.reveal-viewport { height: 100vh; }
 .reveal p, .reveal li { color: var(--askr-slide-text); line-height: 1.38; }
 .reveal p { margin: .35em 0 .5em; }
 .reveal strong { color: var(--askr-slide-text); }
+.reveal mark {
+  background: var(--askr-slide-mark);
+  border-radius: .14em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  box-shadow: inset 0 -.12em 0 var(--askr-slide-accent-ink);
+  color: var(--askr-slide-mark-text);
+  font-weight: 650;
+  padding: .02em .28em;
+}
 .reveal a { color: var(--askr-slide-accent-ink); text-decoration-thickness: .06em; text-underline-offset: .12em; }
 .reveal a:hover { color: var(--askr-slide-accent); }
 .reveal hr { border: 0; border-top: 1px solid var(--askr-slide-line); margin: .6em 0; }

@@ -147,10 +147,29 @@ Run `quarto preview .` from the project directory and open the lesson’s articl
 | Header and footer | Add `data-askr-header` to the slide heading and a `.footer` block to the slide. |
 | Figure with explanation | Put `.columns` around `.column` blocks; set explicit widths and keep the caption with the figure. |
 | Comparison | Wrap a Markdown table in `.askr-row-guides` or `.askr-soft-bands`. |
+| Difference from a baseline | Wrap the changed cell text in `[text]{.mark}`; see below. |
 | Equation derivation | Wrap related equations and assumptions in `.askr-derivation`; give numbered equations stable IDs. |
 | Speaker prompts | Put private-to-the-audience cues and prompts in `::: {.notes}`. |
 
 The section divider title becomes the chapter label on following slides. A deck-wide `footer` and `slide-number` are Reveal options under `askr-revealjs`. Choose a palette and appearance with the toolbar; the selected theme is shareable in the URL, for example `slides.html?theme=spring-glass&mode=dark`.
+
+### Mark a difference in a table
+
+When a table compares settings, mark the cells that differ from the baseline so the audience sees what each column changed. Wrap the text in `[text]{.mark}`, which Pandoc writes as a native `<mark>`. Askr colors it from the active palette and mode, with readable text (at least 4.5:1 contrast) in all four palettes in light and dark, inside `.askr-row-guides` and `.askr-soft-bands` tables too. No class or CSS is needed.
+
+```markdown
+::: {.askr-row-guides}
+
+| Parameter | Baseline | Comparison |
+|:--|:--|:--|
+| Coupler width | 12 µm | [16 µm ▲ changed]{.mark} |
+| Gap | 6 µm | 6 µm |
+| Frequency | 5.00 GHz | [5.12 GHz ▲ changed]{.mark} |
+
+:::
+```
+
+Pair every mark with words or a symbol, as the table does with "▲ changed", or say in the caption or a note what the mark means. Color alone does not reach every viewer or a grayscale printout. A mark says only "different from the baseline"; it does not mean better, worse or significant, so state any such judgment in words.
 
 ## Headers, footers, and what Askr provides {#headers-footers}
 
