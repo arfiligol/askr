@@ -34,6 +34,9 @@ from playwright.sync_api import Browser, Page, sync_playwright
 
 DECK = "slides/motion-examples/index.html"
 DECK_ZH = "zh-TW/slides/motion-examples/index.html"
+SLIDER_DECK = "slides/floating-2q1c/slides.html"
+SLIDER_PORTABLE = "slides/assets/floating-2q1c-portable-preview.html"
+SLIDER = "#regional-mixing-angle"
 VIEWPORT = {"width": 1280, "height": 776}
 
 # Counts requestAnimationFrame calls, so a check can tell a running loop (about
@@ -113,6 +116,7 @@ def main() -> None:
         checks = [run(browser, base) for run in SCENARIOS]
         if args.portable:
             checks.append(check_portable_offline(browser, site))
+            checks.append(check_slider_swipe_portable(browser, site))
         browser.close()
     report(checks)
 
@@ -136,7 +140,7 @@ def parse_arguments() -> argparse.Namespace:
 
 
 def require_rendered(site: Path) -> None:
-    for page in (DECK, DECK_ZH):
+    for page in (DECK, DECK_ZH, SLIDER_DECK):
         if not (site / page).is_file():
             raise SystemExit(f"Missing {site / page}. Run `quarto render` first.")
 
@@ -464,31 +468,29 @@ def check_milestone_list_scroll(browser: Browser, base: str) -> Check:
     )
 
 
+def touch_drag(page: Page, x: float, y: float, dx: float) -> None:
+    """Drag one finger from page point (x, y) by dx, through Reveal's own touch controller."""
+    session = page.context.new_cdp_session(page)
+    session.send(
+        "Input.dispatchTouchEvent",
+        {"type": "touchStart", "touchPoints": [{"x": x, "y": y}]},
+    )
+    for i in range(1, 11):
+        session.send(
+            "Input.dispatchTouchEvent",
+            {"type": "touchMove", "touchPoints": [{"x": x + dx * i / 10, "y": y}]},
+        )
+    session.send("Input.dispatchTouchEvent", {"type": "touchEnd", "touchPoints": []})
+    page.wait_for_timeout(600)
+
+
 def check_touch_scrub(browser: Browser, base: str) -> Check:
     """A touch drag on the timeline scrubs and keeps the slide; a swipe elsewhere navigates."""
 
     def drag(page: Page, selector: str, start: float, end: float) -> None:
         box = page.locator(selector).bounding_box()
         y = box["y"] + box["height"] * 0.8
-        session = page.context.new_cdp_session(page)
-        session.send(
-            "Input.dispatchTouchEvent",
-            {"type": "touchStart", "touchPoints": [{"x": box["x"] + start, "y": y}]},
-        )
-        for i in range(1, 11):
-            session.send(
-                "Input.dispatchTouchEvent",
-                {
-                    "type": "touchMove",
-                    "touchPoints": [
-                        {"x": box["x"] + start + (end - start) * i / 10, "y": y}
-                    ],
-                },
-            )
-        session.send(
-            "Input.dispatchTouchEvent", {"type": "touchEnd", "touchPoints": []}
-        )
-        page.wait_for_timeout(600)
+        touch_drag(page, box["x"] + start, y, end - start)
 
     seen = {}
     with deck(browser, f"{base}/{DECK}#/timeline", touch=True) as (page, _):
@@ -507,6 +509,117 @@ def check_touch_scrub(browser: Browser, base: str) -> Check:
         and seen["title swipe"] == "scripted-figure"
     )
     return Check("touch scrub keeps the slide; swipes elsewhere navigate", passed, seen)
+
+
+SLIDER_STATE = """() => {
+  const slider = document.querySelector('#regional-mixing-angle');
+  return {
+    slide: Reveal.getCurrentSlide().id,
+    value: slider.value,
+    marked: slider.hasAttribute('data-prevent-swipe'),
+  };
+}"""
+
+
+def slider_swipe(page: Page, frame) -> dict:
+    """Drag the 2Q1C slider, then swipe on the slide heading, with the deck in `frame`."""
+    frame.evaluate(
+        f"""(() => {{
+          const slide = document.querySelector('{SLIDER}').closest('section');
+          const {{ h, v }} = Reveal.getIndices(slide);
+          Reveal.slide(h, v, -1);
+        }})()"""
+    )
+    page.wait_for_timeout(1000)
+    offset = frame.frame_element().bounding_box() if frame != page.main_frame else None
+    shift = (offset["x"], offset["y"]) if offset else (0, 0)
+    seen = {"before": frame.evaluate(SLIDER_STATE)}
+    box = frame.locator(SLIDER).bounding_box()
+    touch_drag(
+        page,
+        shift[0] + box["x"] + box["width"] * 0.2,
+        shift[1] + box["y"] + box["height"] / 2,
+        box["width"] * 0.5,
+    )
+    seen["after slider drag"] = frame.evaluate(SLIDER_STATE)
+    heading = frame.locator(".reveal .present h2").first.bounding_box()
+    touch_drag(
+        page,
+        shift[0] + heading["x"] + 10,
+        shift[1] + heading["y"] + heading["height"] / 2,
+        -300,
+    )
+    seen["after swipe elsewhere"] = frame.evaluate("Reveal.getCurrentSlide().id")
+    return seen
+
+
+def slider_holds(seen: dict) -> bool:
+    before, dragged = seen["before"], seen["after slider drag"]
+    return (
+        before["marked"]
+        and dragged["slide"] == before["slide"]
+        and dragged["value"] != before["value"]
+        and seen["after swipe elsewhere"] != before["slide"]
+    )
+
+
+def check_slider_swipe(browser: Browser, base: str) -> Check:
+    """A touch drag on a slider moves it and keeps the slide; the preview sliders are marked too."""
+    with deck(browser, f"{base}/{SLIDER_DECK}", touch=True) as (page, errors):
+        seen = slider_swipe(page, page.main_frame)
+        page.evaluate(
+            f"""(() => {{
+              const slide = document.getElementById('{seen["before"]["slide"]}');
+              const {{ h, v }} = Reveal.getIndices(slide);
+              Reveal.slide(h, v, -1);
+            }})()"""
+        )
+        page.wait_for_timeout(500)
+        with page.expect_popup() as popup:
+            page.click("#askr-slides-speaker")
+        popup.value.wait_for_timeout(4000)
+        seen["preview sliders marked"] = [
+            frame.evaluate(
+                f"document.querySelector('{SLIDER}')?.hasAttribute('data-prevent-swipe') ?? null"
+            )
+            for frame in popup.value.frames[1:]
+        ]
+    passed = (
+        slider_holds(seen)
+        and True in seen["preview sliders marked"]
+        and False not in seen["preview sliders marked"]
+        and not errors
+    )
+    return Check(
+        "slider touch drag keeps the slide; swipes elsewhere navigate",
+        passed,
+        seen | {"errors": errors},
+    )
+
+
+def check_slider_swipe_portable(browser: Browser, site: Path) -> Check:
+    """The same holds in the exported single file, opened from file://."""
+    portable = site / SLIDER_PORTABLE
+    if not portable.is_file():
+        raise SystemExit(
+            f"Missing {portable}. Run `python3 _scripts/build_2q1c_portable.py` first."
+        )
+    context = browser.new_context(viewport=VIEWPORT, has_touch=True)
+    page = context.new_page()
+    page.goto(portable.as_uri())
+    page.wait_for_timeout(3500)
+    frame = next(
+        f
+        for f in page.frames
+        if f.evaluate("!!(window.Reveal && Reveal.isReady && Reveal.isReady())")
+    )
+    seen = slider_swipe(page, frame)
+    context.close()
+    return Check(
+        "portable file: slider touch drag keeps the slide; swipes elsewhere navigate",
+        slider_holds(seen),
+        seen,
+    )
 
 
 def check_print_pages(browser: Browser, base: str) -> Check:
@@ -862,6 +975,7 @@ SCENARIOS: list[Callable[[Browser, str], Check]] = [
     check_timeline_controls,
     check_milestone_list_scroll,
     check_touch_scrub,
+    check_slider_swipe,
     check_print_pages,
     check_print_fade_out_step,
     check_overview,

@@ -108,9 +108,20 @@
   document.addEventListener("load", relayoutStretchedMedia, true);
   document.addEventListener("loadedmetadata", relayoutStretchedMedia, true);
 
+  // Reveal's touch navigation treats a horizontal drag over about 40 px as a slide change
+  // unless the touch starts inside [data-prevent-swipe]. Reveal does not exempt range inputs,
+  // so every slider, and every control synced to the presenter, opts out here once.
+  const protectDragControls = () => {
+    document.querySelectorAll('.reveal input[type="range"], .reveal [data-askr-presenter-sync]')
+      .forEach((control) => {
+        if (!control.hasAttribute("data-prevent-swipe")) control.setAttribute("data-prevent-swipe", "");
+      });
+  };
+
   const initialize = () => {
     const reveal = window.Reveal;
     if (!reveal) return;
+    protectDragControls();
     if (reveal.isReady()) applySlideChrome(reveal);
     else reveal.on("ready", () => applySlideChrome(reveal));
   };
