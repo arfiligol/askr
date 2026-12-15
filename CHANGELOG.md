@@ -5,6 +5,15 @@ derive from these entries; an Unreleased entry is not a published release.
 
 ## Unreleased
 
+### Added
+
+- Style `<mark>` (Quarto `[text]{.mark}`) on slides from the active palette and
+  mode, in the Quarto theme and the standalone starter, so a table can mark the
+  cells that differ from a baseline. Text on the mark reaches 4.5:1 contrast in
+  all four palettes in light and dark. The authoring pages explain when to use
+  it and that a mark means "different", not better, worse or significant.
+  (#114, #116)
+
 ### Fixed
 
 - Use only the HTML document title for the portable HTML title; `<title>`

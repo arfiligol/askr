@@ -78,6 +78,25 @@ Use `\(...\)` for inline TeX and `\[...\]` for displayed equations. The starter 
 
 The starter includes a working Plotly chart and its local `assets/plotly-slide.js` module. Keep the Plotly.js and chart assets in place when editing either language page. The included `README-standalone-authoring.md` documents the chart markup and local asset paths.
 
+### Mark a difference in a table
+
+When a table compares settings, wrap each cell's text that differs from the baseline in a native `<mark>`. Askr's offline theme colors it from the active palette and mode, with text at least 4.5:1 against the mark in all four palettes in light and dark, inside `.askr-row-guides` and `.askr-soft-bands` tables too. No extra CSS is needed, and the Quarto format styles `[text]{.mark}` the same way.
+
+```html
+<div class="askr-row-guides">
+  <table>
+    <thead><tr><th>Parameter</th><th>Baseline</th><th>Comparison</th></tr></thead>
+    <tbody>
+      <tr><td>Coupler width</td><td>12 µm</td><td><mark>16 µm ▲ changed</mark></td></tr>
+      <tr><td>Gap</td><td>6 µm</td><td>6 µm</td></tr>
+      <tr><td>Frequency</td><td>5.00 GHz</td><td><mark>5.12 GHz ▲ changed</mark></td></tr>
+    </tbody>
+  </table>
+</div>
+```
+
+Pair every mark with words or a symbol, as the table does with "▲ changed", or say in a note what the mark means. Color alone does not reach every viewer or a grayscale printout. A mark says only "different from the baseline"; it does not mean better, worse or significant, so state any such judgment in words.
+
 ## 5. Validate both pages before sharing
 
 With the local server running, visit both language pages. Open Contents and try a category or slide link. Follow the highlight as you move by keyboard and check that the current slide stays selected when you switch languages. Inspect the header, title, footer, and page number in light and dark modes. Check the MathJax equations, notes, figures, and Plotly chart, including the slider and hover interactions in the presentation and Speaker View. Publish the complete extracted folder to a static host to preserve local runtimes and fonts.
