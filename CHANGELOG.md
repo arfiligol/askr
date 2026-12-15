@@ -19,6 +19,13 @@ derive from these entries; an Unreleased entry is not a published release.
   it and that a mark means "different", not better, worse or significant.
   (#114, #116)
 
+### Changed
+
+- The Quarto 2Q1C example and the Quarto project guide start from per-slide
+  header paths, footer labels, the native page number and a classified cover,
+  and state exactly how offline delivery and its bilingual-pair requirement
+  work. (#115)
+
 ### Fixed
 
 - Use only the HTML document title for the portable HTML title; `<title>`

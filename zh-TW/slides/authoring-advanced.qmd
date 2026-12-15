@@ -23,15 +23,17 @@ format:
 
 ## 讓 Plotly 圖表配合主題與講者檢視 {#plotly-integration}
 
+固定的科學圖像（例如電路示意圖或已量測的圖表）用靜態圖（SVG 或圖片）；需要讓觀眾停在圖上讀值、縮放或調整參數時才用 Plotly。[浮接式 2Q1C 教材](floating-2q1c/index.qmd)各用了一個。Askr 不內建 Plotly；請像該教材一樣，在自己的 `include-in-header` 載入固定版本。
+
 重繪互動式圖表時，可從文件根元素讀取 `data-askr-theme` 並監聽 `askr:theme-change`。圖表背景、文字和座標軸可使用 Askr 的配色變數。 [Askr 圖表配色變數](../usage/tokens.qmd)。
 
-若要從講者視窗的目前投影片預覽同步 Plotly 懸停提示，請為傳入 `Plotly.newPlot` 的元素設定固定 `id` 並加上 `data-askr-presenter-hover`。中英文頁應維持相同的資料序列與資料點順序。這項功能支援使用 `closest` 模式的直角座標長條圖與散佈圖。
+若要從講者視窗的目前投影片預覽同步 Plotly 懸停提示，請為傳入 `Plotly.newPlot` 的元素設定固定 `id` 並加上 `data-askr-presenter-hover`。中英文頁應維持相同的資料序列與資料點順序。這項功能僅支援使用 `closest` 模式的直角座標長條圖與散佈圖；其他圖表類型不會同步。
 
 ## 封裝自訂 Quarto 簡報供離線播放 {#quarto-portable}
 
 要建置文件站的 2Q1C 可攜範例，先執行 `quarto render`，再執行 `python3 _scripts/build_2q1c_portable.py`。中英文範例各有自己的下載入口。
 
-以下是維護者建置流程：將兩種語言簡報的資源與 MathJax 嵌入，準備固定版本資源，再與本機 Speaker View 外殼及 Askr wrapper 封裝。請在已建置一般網站、含 `_site` 的 Askr 原始碼庫執行 Python 腳本，並將每個 `<...>` 替換成專案路徑。資源準備與封裝目前需要在 Quarto 1.11.9 建置環境執行。
+流程依序為：以 `embed-resources` 與 `self-contained-math` 建置兩種語言的簡報，準備固定版本資源，與本機 Speaker View 外殼及 Askr wrapper 封裝，發布封裝成品，再以 `rel="askr-portable-html"` 連結。講者檢視的**匯出 HTML** 下載的是這份已發布的成品，點擊當下並不會執行封裝。這些腳本位於 Askr 原始碼庫，不在 `quarto add` 安裝的 extension 內。封裝器需要雙語成對輸入：`--en-html` 與 `--zh-tw-html` 必須互相以 alternate 連結，並具有相符的投影片 ID，因此單語簡報目前不能使用這條流程。只嵌入資源並不代表已驗證可攜式講者功能。請在已建置一般網站、含 `_site` 的 Askr 原始碼庫執行 Python 腳本，並將每個 `<...>` 替換成專案路徑。資源準備與封裝目前需要在 Quarto 1.11.9 建置環境執行。
 
 ```bash
 quarto render <英文來源.qmd> --to askr-revealjs -M embed-resources:true -M self-contained-math:true

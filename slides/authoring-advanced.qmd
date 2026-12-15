@@ -23,15 +23,17 @@ In the Traditional Chinese deck, set `hreflang="en"` and point back to the Engli
 
 ## Integrate Plotly with the palette and presenter {#plotly-integration}
 
+Use a static figure (SVG or an image) for a fixed scientific picture such as a circuit sketch or a measured plot. Use Plotly when the audience should hover for values, zoom, or change a parameter. The [floating 2Q1C lesson](floating-2q1c/index.qmd) uses one of each. Askr does not bundle Plotly; load a pinned copy in your own `include-in-header`, as that lesson does.
+
 Read `data-askr-theme` on the document root and listen for `askr:theme-change` when redrawing a custom chart. Use Askr's chart tokens for the chart background, text, and axes. [Askr chart color tokens](../usage/tokens.qmd).
 
-To mirror a Plotly hover label from the current-slide preview, put a stable `id` and `data-askr-presenter-hover` on the element passed to `Plotly.newPlot`. Keep the trace and point order the same between the two language editions. Hover mirroring supports Cartesian bar and scatter charts with `closest` hover mode.
+To mirror a Plotly hover label from the current-slide preview, put a stable `id` and `data-askr-presenter-hover` on the element passed to `Plotly.newPlot`. Keep the trace and point order the same between the two language editions. Hover mirroring supports Cartesian bar and scatter charts with `closest` hover mode only; other chart types are not mirrored.
 
 ## Package a custom Quarto deck for offline playback {#quarto-portable}
 
 To build the Gallery's portable 2Q1C example, render the site with `quarto render` and run `python3 _scripts/build_2q1c_portable.py`. This adds a download to each language version of the example.
 
-This maintainer workflow embeds resources and MathJax in both language decks, prepares pinned assets, and packages them with the local Speaker View shell and Askr wrapper. Run the Python scripts from an Askr source checkout with a normally rendered `_site`; replace each `<...>` placeholder with paths for your project. Asset preparation and packaging currently require Quarto 1.11.9 on the build machine.
+The chain is: render both decks with `embed-resources` and `self-contained-math`, prepare the pinned assets, package the two renders with the local Speaker View shell and Askr wrapper, publish the packaged file, then link it with `rel="askr-portable-html"`. **Export HTML** in Presenter View downloads that published file; it does not package anything at that moment. These scripts are in an Askr source checkout, not in the extension that `quarto add` installs. The packager requires a bilingual pair: `--en-html` and `--zh-tw-html` must link each other as alternates and carry matching slide ids, so a single-language deck cannot use this chain yet. Embedding resources alone does not make a deck a verified portable presenter. Run the Python scripts from an Askr source checkout with a normally rendered `_site`; replace each `<...>` placeholder with paths for your project. Asset preparation and packaging currently require Quarto 1.11.9 on the build machine.
 
 ```bash
 quarto render <english-source.qmd> --to askr-revealjs -M embed-resources:true -M self-contained-math:true
