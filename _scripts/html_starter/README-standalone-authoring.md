@@ -74,6 +74,12 @@ Slide 5 is a real, local Plotly chart. Its slider changes an exactly isospectral
 
 第 5 張使用本機 Plotly 圖表。滑桿會改變一個精確等譜、無因次的二座標模型；它是用來解釋概念的範例，不是元件量測資料。請在 `assets/plotly-slide.js` 修改互動，在兩個語言頁面修改說明與無障礙標籤，並保持模型描述與圖表數值一致。
 
+## Mark a difference / 標出差異
+
+Wrap the text of a table cell that differs from the baseline in `<mark>`, for example `<td><mark>16 µm ▲ changed</mark></td>`. The offline theme colors it from the active palette and mode, also inside `.askr-row-guides` and `.askr-soft-bands` tables; no extra CSS is needed. Pair each mark with words or a symbol, because color alone does not reach every viewer. A mark means only "different from the baseline", not better, worse or significant.
+
+將與基準不同的表格儲存格文字包在 `<mark>` 中，例如 `<td><mark>16 µm ▲ 已變更</mark></td>`。離線主題會依目前配色與亮暗模式上色，在 `.askr-row-guides` 與 `.askr-soft-bands` 表格中也一樣，不需要額外 CSS。每個標記都要搭配文字或符號，因為只靠顏色並非所有觀眾都看得出來。標記只表示「與基準不同」，不代表較好、較差或顯著。
+
 ## Preview locally / 本機預覽
 
 Serve the folder over HTTP; do not open the pages with `file://`. The MathJax 4 speech worker uses a local worker script that browsers block when imported from a `file://` URL.
