@@ -83,6 +83,7 @@ LICENSE_INPUTS = {
 }
 ASSET_SOURCES = {
     "mathjax/boldsymbol.js": f"https://cdn.jsdelivr.net/npm/mathjax@{MATHJAX_VERSION}/input/tex/extensions/boldsymbol.js",
+    "mathjax/html.js": f"https://cdn.jsdelivr.net/npm/mathjax@{MATHJAX_VERSION}/input/tex/extensions/html.js",
     "mathjax/speech-worker.js": f"https://cdn.jsdelivr.net/npm/mathjax@{MATHJAX_VERSION}/sre/speech-worker.js",
     "mathjax/mathmaps/base.json": f"https://cdn.jsdelivr.net/npm/mathjax@{MATHJAX_VERSION}/sre/mathmaps/base.json",
     "mathjax/mathmaps/en.json": f"https://cdn.jsdelivr.net/npm/mathjax@{MATHJAX_VERSION}/sre/mathmaps/en.json",
@@ -398,17 +399,23 @@ def prepare_locale(
     prepared_tags = parse_tags(prepared)
     # Reject a page without <head> (StopIteration) before editing it.
     next(tag for tag in prepared_tags if tag.name == "head")
-    # Tell MathJax's documented loader to serve the pinned extension as data.
-    # The priority-1 path filter stops the default URL prefix/suffix processing.
-    extension_path = "mathjax/boldsymbol.js"
-    extension = data_uri(require_asset(assets_dir, extension_path), "text/javascript")
+    # Tell MathJax's documented loader to serve the pinned extensions as data:
+    # boldsymbol, and html for `\class{askr-hl-n}{...}`. The priority-1 path
+    # filter stops the default URL prefix/suffix processing.
+    extension_sources = {
+        f"[tex]/{name}": data_uri(
+            require_asset(assets_dir, f"mathjax/{name}.js"), "text/javascript"
+        )
+        + f"#{name}.js"
+        for name in ("boldsymbol", "html")
+    }
     loader_config = (
         "<script>window.MathJax=window.MathJax||{};"
         "const __askrLoader=window.MathJax.loader||{};"
         "window.MathJax.loader=Object.assign({},__askrLoader,{"
-        'source:Object.assign({},__askrLoader.source,{"[tex]/boldsymbol":'
-        + json.dumps(extension + "#boldsymbol.js")
-        + "}),pathFilters:[[resource=>!resource.name.startsWith('data:'),1],"
+        "source:Object.assign({},__askrLoader.source,"
+        + json.dumps(extension_sources)
+        + "),pathFilters:[[resource=>!resource.name.startsWith('data:'),1],"
         "...(__askrLoader.pathFilters||[])]});</script>\n"
     )
 
@@ -565,7 +572,7 @@ def parse_arguments(argv: Sequence[str] | None = None) -> PackageInputs:
         ),
         epilog=(
             f"Assets are pinned by SHA-256 to MathJax {MATHJAX_VERSION} and its NewCM font "
-            "package. The assets directory must contain mathjax/{boldsymbol.js, "
+            "package. The assets directory must contain mathjax/{boldsymbol.js, html.js, "
             "speech-worker.js, mathmaps/*.json} and newcm/*.woff2 from the "
             "pinned npm packages. License directory filenames: "
             + ", ".join(filename for filename, _, _ in LICENSE_INPUTS.values())

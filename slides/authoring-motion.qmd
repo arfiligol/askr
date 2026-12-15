@@ -1,0 +1,266 @@
+---
+title: Motion and time-lapse
+description: Add step stages, scripted figures and a time-lapse timeline to Askr slides, with still frames for print, reduced motion and presenter previews.
+---
+
+The `askr-revealjs` format and the standalone HTML starter include a small motion runtime. It gives you three tools: step stages that change with fragments, scripted figures with a lifecycle, and a time-lapse timeline that replays a record of work. The examples on this page run in the deck `slides/motion-examples/`. Click inside an example and use the arrow keys to step through it.
+
+## Rules {#rules}
+
+- **Move to explain a change.** Each motion should show one cause and its effect, such as energy moving between two terms or work waiting on a review. If a still frame says the same thing, keep the slide still.
+- **Give every figure a resting frame.** Print, reduced motion and presenter previews show only this frame, so it must carry the message alone.
+- **Use one colour for one quantity.** A highlight token links the same quantity across the equation, the figure and the text. Do not reuse it for anything else on the slide.
+- **Let fragments drive the steps.** The step number comes from the slide's fragments. Leaving a slide stops its motion, and returning replays it from the start.
+
+## Step stage {#step-stage}
+
+```{=html}
+<iframe class="askr-motion-example" src="motion-examples/index.html#/step-stage" title="Step stage example" loading="lazy" style="aspect-ratio: 16 / 9; border: 1px solid var(--qdk-border); border-radius: 6px; width: 100%;"></iframe>
+```
+
+[Open this example full size](motion-examples/index.html#/step-stage)
+
+A step stage changes in place. Each fragment step adds a part, without a new slide:
+
+```markdown
+::: {data-askr-steps=""}
+$$H=\class{askr-hl-1}{\frac{Q^2}{2C}}+\class{askr-hl-2}{\frac{\Phi^2}{2L}}$$
+
+[The first term is the energy in the capacitor.]{.askr-hl-1 data-askr-from="1"}
+
+[The second term is the energy in the inductor.]{.askr-hl-2 data-askr-from="2"}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+```
+
+The attributes work like this:
+
+- `data-askr-steps` marks the container.
+  - The runtime sets `data-askr-step` on it to the number of fragment steps shown on the slide, starting at `0`.
+  - Fragments that share a `data-fragment-index` count as one step.
+- `data-askr-from="n"` marks a part inside the container.
+  - The part is hidden until step `n` and keeps its space while hidden.
+  - At step `n` it fades in over `--askr-motion-base`, and the runtime sets `data-askr-reached` on it.
+- An empty `.fragment.askr-cue` adds a step and shows nothing itself.
+
+For other changes, write CSS for a selector such as `[data-askr-step="2"] .term`. The same markup works in standalone HTML: use `<div class="fragment askr-cue"></div>` for each cue.
+
+## Scripted figure {#scripted-figure}
+
+```{=html}
+<iframe class="askr-motion-example" src="motion-examples/index.html#/scripted-figure" title="Scripted figure example" loading="lazy" style="aspect-ratio: 16 / 9; border: 1px solid var(--qdk-border); border-radius: 6px; width: 100%;"></iframe>
+```
+
+[Open this example full size](motion-examples/index.html#/scripted-figure)
+
+A scripted figure is an element with `data-askr-motion="name"`, plus a script that defines that name. To let the figure take part in steps, put it inside a step stage:
+
+```markdown
+::: {data-askr-steps=""}
+::: {data-askr-motion="phasor"}
+:::
+:::
+
+::: {.fragment .askr-cue}
+:::
+```
+
+Load the script after Askr's own scripts. In a Quarto deck, the document's `include-after-body` runs after them:
+
+```yaml
+format:
+  askr-revealjs:
+    include-after-body:
+      - text: |
+          <script src="assets/phasor.js"></script>
+```
+
+This is the whole figure from the example:
+
+```js
+{{< include motion-examples/assets/phasor.js >}}
+```
+
+`AskrMotion.define(name, factory)` registers a name once; defining the same name again throws an error. For each matching element, the runtime calls `factory(element, ctx)` the first time the element's slide shows. The factory may return the methods below; each one is optional.
+
+| Method | When the runtime calls it |
+|---|---|
+| `start()` | Each time the slide is entered, when the view can move. |
+| `step(k)` | After `start()`, and on each fragment change. `k` is the slide's step. |
+| `stop()` | When you leave the slide. The runtime has already cancelled the figure's frame loops. |
+| `still()` | After `step(k)` in a still view. It draws the resting frame of step `k`. |
+| `redraw()` | When the palette or mode changes; for a figure on another slide, when its slide shows again, before `start()`. Figures that paint with `currentColor` and the `askr-hl-*` classes recolour without it. |
+
+The `ctx` object gives a figure what it needs from the runtime:
+
+| Member | Meaning |
+|---|---|
+| `ctx.frame(callback)` | Starts a frame loop. `callback(seconds)` receives the seconds since the loop started. The loop runs only while the slide is current and the view is not still. It returns a function that cancels it. |
+| `ctx.still` | `true` in print, with reduced motion, and in presenter previews. |
+| `ctx.reduced` | `true` when the viewer asked for reduced motion. |
+| `ctx.locale` | `"en"` or `"zh-TW"`, read from `<html lang>`. |
+| `ctx.color(name)` | The current value of a slide colour: `accent`, `text`, `muted`, `surface`, `line`, `bg` or `hl-1` to `hl-4`. Use it for canvas drawing; SVG and HTML can use the classes instead. |
+
+A control that takes a drag, such as a slider or a scrub area, needs `data-prevent-swipe` on itself or on a container. Without it, Reveal's touch navigation also changes the slide when the drag passes about 40 px. The timeline sets it on itself.
+
+Reveal sometimes copies a slide:
+
+- when it prints one page per fragment (`pdf-separate-fragments`, on by default in plain Reveal.js), once per step;
+- when it leaves scroll view.
+
+Each copy gets its own instance, built from a clean element. Before the first build, the runtime keeps the element's authored markup in an inert `<template>` just before it, and a copy is reset from that template. Build only inside `element`, look things up inside it, and do not rely on element ids.
+
+An error stops only the figure that raised it. The runtime logs the error once and sets `data-askr-motion-state="error"` on the element. The states are `running`, `still`, `stopped` and `error`.
+
+## Highlight and motion tokens {#tokens}
+
+Four highlight colours link a quantity across an equation, a figure and the text. Each one reaches at least 4.5:1 contrast against the slide background in every palette and mode, and stays apart from the palette's accent.
+
+| Where | How to colour it with `hl-1` |
+|---|---|
+| MathJax | `\class{askr-hl-1}{\frac{Q^2}{2C}}` |
+| Markdown text | `[capacitor]{.askr-hl-1}` |
+| HTML or SVG | `class="askr-hl-1"`, with `fill="currentColor"` or `stroke="currentColor"` on SVG shapes |
+| CSS or canvas | `var(--askr-slide-hl-1)`, or `ctx.color("hl-1")` |
+
+The motion tokens set the timing. Print and reduced motion set all three durations to `0ms`.
+
+| Token | Value | Used for |
+|---|---|---|
+| `--askr-motion-fast` | `200ms` | Fragment fades; this is Reveal's own timing. |
+| `--askr-motion-base` | `450ms` | Parts of a step stage. |
+| `--askr-motion-slow` | `900ms` | Longer changes in a figure. |
+| `--askr-motion-ease` | `cubic-bezier(.2, .7, .2, 1)` | Easing for step stages and figures. |
+
+The [design tokens page](../usage/tokens.qmd#slide-highlight-motion) lists the colour of each highlight token in every palette.
+
+## Time-lapse timeline {#timeline}
+
+```{=html}
+<iframe class="askr-motion-example" src="motion-examples/index.html#/timeline" title="Time-lapse timeline example" loading="lazy" style="aspect-ratio: 16 / 9; border: 1px solid var(--qdk-border); border-radius: 6px; width: 100%;"></iframe>
+```
+
+[Open this example full size](motion-examples/index.html#/timeline)
+
+The built-in figure `askr-timeline` replays a record of work. The record is JSON inside the slide. A deck never fetches it, so the timeline also plays from a local file and in a portable HTML file. The JSON can live in its own file, which Quarto copies in when it renders:
+
+````markdown
+::: {data-askr-motion="askr-timeline"}
+```{=html}
+<script type="application/json">
+{{{< include assets/timeline.json >}}}
+</script>
+```
+:::
+````
+
+The timeline has one row per problem, labelled with what the work solves. An optional thin coordination row sits above the problems, and an optional release row sits below them. Inside a problem row, everything shares one time axis:
+
+- work, and waiting on checks or review;
+- check results;
+- reviews and their findings;
+- when the pull request opened and merged.
+
+The controls work like this:
+
+- Play and Pause run or hold the playback.
+- Drag across the plot to scrub.
+- Pick a milestone in the list to jump to it.
+
+The list marks the milestones already passed and highlights the latest. The still frame is the end state.
+
+### Write labels for people {#timeline-labels}
+
+Every problem and every event needs a short `label`, written for the audience. It states the problem solved or the outcome, in plain words, ideally six words or fewer. Examples: "Repo map for new readers", "One shared build module", "Checks on every PR", "Release v0.18.3".
+
+A label is never the ticket number ("#101") or the action ("Merged PR #101"). Put numbers in `refs` and links in `url`: the slide shows numbers small and muted, and in the hover text. An author, or the Lead for an agent round, writes the labels as data; the timeline never derives them from GitHub titles. Give both languages as `{"en": …, "zh-TW": …}`; the timeline picks one by `<html lang>`.
+
+### Fields of `askr-timeline/1` {#timeline-fields}
+
+| Field | Required | Meaning |
+|---|---|---|
+| `schema` | yes | Always `"askr-timeline/1"`. |
+| `title` | no | Accessible name of the figure (a label). |
+| `timezone` | yes | IANA time zone for every time shown, for example `"Asia/Taipei"`. |
+| `interval.start`, `interval.end` | yes | The replayed period, as ISO 8601 times with `Z` or an offset. |
+| `playback` | no | Seconds the whole interval takes to play. The default is `24`. |
+| `coordination.label` | no | Adds the thin top row for planning and decisions. |
+| `problems[]` | yes | One row per problem, in display order. |
+| `problems[].id` | yes | A unique id. `coordination` and `release` are reserved. |
+| `problems[].label` | yes | What the work solves, in six words or fewer (a label). |
+| `problems[].refs[]` | no | Secondary references: `kind` (`issue` or `pr`), `number` and `url`. |
+| `release.label` | no | Adds the bottom row for releases and deploys. |
+| `events[].problem` | yes | The row of the event: a problem `id`, `coordination` or `release`. |
+| `events[].type` | yes | What happened; see the next table. |
+| `events[].start`, `events[].end` | yes; `end` only for spans | ISO 8601 times with `Z` or an offset. |
+| `events[].label` | yes | The outcome in plain words (a label). It appears in the hover text and the milestone list. |
+| `events[].outcome` | no | For `check`: `success`, `failure` or `cancelled`. For `review`: `findings` or `clean`. |
+| `events[].url` | no | The record the event comes from; the mark links to it. |
+| `events[].milestone` | no | `true` lists the event in the milestone list. On the coordination and release rows, the label also shows above the mark. |
+| `counters[]` | no | Counts of finished events beside the plot: `label`, then any of `type`, `outcome` and `problem` to match. `total: true` shows `done/all`. |
+| `caption.text`, `caption.url` | no | One line under the plot, usually the source of the record. |
+
+A label is either a string or an object `{"en": …, "zh-TW": …}`.
+
+| Type | Kind | Drawn as |
+|---|---|---|
+| `work` | span | Solid accent bar. |
+| `wait` | span | Light accent bar, for time spent waiting on checks or review. |
+| `check` | span | A short tick above the bar when the result arrives. Success uses `hl-1`, failure `hl-3`, and a cancelled check is an outline. |
+| `review` | span | A thin `hl-2` bar below the bar. `findings` ends in an `hl-3` diamond. |
+| `deploy` | span | An `hl-4` bar. |
+| `open` | point | A ring, for example a pull request opened. |
+| `merge` | point | A filled dot. |
+| `release` | point | An accent diamond. |
+| `note` | point | A short tick, for example a decision on the coordination row. |
+
+This minimal record comes from the same GitHub records as the example above. It holds one problem, one check and the merge:
+
+```json
+{
+  "schema": "askr-timeline/1",
+  "timezone": "Asia/Taipei",
+  "interval": { "start": "2026-12-08T18:00:00Z", "end": "2026-12-08T18:06:00Z" },
+  "problems": [
+    {
+      "id": "build-module",
+      "label": { "en": "One shared build module", "zh-TW": "共用的建置模組" },
+      "refs": [{ "kind": "pr", "number": 100, "url": "https://github.com/arfiligol/askr/pull/100" }]
+    }
+  ],
+  "events": [
+    { "problem": "build-module", "type": "work", "start": "2026-12-08T18:01:24Z", "end": "2026-12-08T18:05:30Z",
+      "label": { "en": "Working", "zh-TW": "進行中" } },
+    { "problem": "build-module", "type": "check", "start": "2026-12-08T18:02:14Z", "end": "2026-12-08T18:05:10Z",
+      "outcome": "success", "label": "gallery passed",
+      "url": "https://github.com/arfiligol/askr/actions/runs/48125376138/job/147686819225" },
+    { "problem": "build-module", "type": "merge", "start": "2026-12-08T18:05:30Z",
+      "label": { "en": "merged", "zh-TW": "已合併" }, "milestone": true,
+      "url": "https://github.com/arfiligol/askr/pull/100" }
+  ]
+}
+```
+
+A record that breaks these rules stops the figure. The runtime logs the error, naming the field, for example `askr-timeline: events[3] needs a label`. The JSON must not contain the text `</script>`.
+
+## Still frames {#still-frames}
+
+In these views no frame loop runs, and each figure draws its resting frame:
+
+| View | Steps | Figures |
+|---|---|---|
+| `?print-pdf` | The step of each printed page: the last step, unless the deck prints one page per fragment | `still()` of that step; the timeline shows its end state |
+| `prefers-reduced-motion: reduce` | Fragments still advance; every fade takes `0ms` | `still()` of the current step |
+| Presenter previews | Follow the audience deck | `still()`; only the audience deck moves |
+| Overview and scroll view | Each slide's own step | `still()` for figures off the current slide; the current slide still moves |
+
+To check a deck, read `data-askr-step` on each stage and `data-askr-motion-state` on each figure.
+
+## Standalone HTML and portable files {#standalone}
+
+The [HTML starter](authoring-html.qmd) loads the same runtime and timeline. Put a figure's `<script>` just before `</body>`, after Askr's scripts, and do not use `defer`. [Portable packaging](authoring-advanced.qmd#quarto-portable) keeps inline scripts and JSON as they are. Because nothing is fetched, a packaged deck plays offline from `file://`.

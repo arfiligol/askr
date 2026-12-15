@@ -194,6 +194,11 @@ def main() -> None:
         manifest["files_sha256"]["mathjax/tex-chtml.js"] = copy_exact(
             mathjax_archive, "tex-chtml.js", mathjax_dir / "tex-chtml.js"
         )
+        # The TeX html extension gives slides `\class{askr-hl-n}{...}` offline.
+        html_extension = "input/tex/extensions/html.js"
+        manifest["files_sha256"][f"mathjax/{html_extension}"] = copy_exact(
+            mathjax_archive, html_extension, mathjax_dir / html_extension
+        )
         manifest["files_sha256"]["mathjax/LICENSE.txt"] = copy_exact(
             mathjax_archive, "LICENSE", mathjax_dir / "LICENSE.txt"
         )

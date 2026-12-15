@@ -1,0 +1,655 @@
+{
+ "schema": "askr-timeline/1",
+ "title": {
+  "en": "Two problems from one Codebase Architecture round",
+  "zh-TW": "一輪架構整理中的兩個問題"
+ },
+ "timezone": "Asia/Taipei",
+ "interval": {
+  "start": "2026-12-08T18:00:00Z",
+  "end": "2026-12-08T18:24:00Z"
+ },
+ "playback": 16,
+ "coordination": {
+  "label": {
+   "en": "Lead",
+   "zh-TW": "Lead"
+  }
+ },
+ "problems": [
+  {
+   "id": "build-module",
+   "label": {
+    "en": "One shared build module",
+    "zh-TW": "共用的建置模組"
+   },
+   "refs": [
+    {
+     "kind": "issue",
+     "number": 96,
+     "url": "https://github.com/arfiligol/askr/issues/96"
+    },
+    {
+     "kind": "pr",
+     "number": 100,
+     "url": "https://github.com/arfiligol/askr/pull/100"
+    }
+   ]
+  },
+  {
+   "id": "checks",
+   "label": {
+    "en": "Checks on every PR",
+    "zh-TW": "每個 PR 都有檢查"
+   },
+   "refs": [
+    {
+     "kind": "issue",
+     "number": 97,
+     "url": "https://github.com/arfiligol/askr/issues/97"
+    },
+    {
+     "kind": "pr",
+     "number": 101,
+     "url": "https://github.com/arfiligol/askr/pull/101"
+    }
+   ]
+  }
+ ],
+ "events": [
+  {
+   "problem": "build-module",
+   "type": "work",
+   "start": "2026-12-08T18:01:24Z",
+   "end": "2026-12-08T18:02:14Z",
+   "label": {
+    "en": "Working",
+    "zh-TW": "進行中"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/100"
+  },
+  {
+   "problem": "checks",
+   "type": "work",
+   "start": "2026-12-08T18:01:56Z",
+   "end": "2026-12-08T18:03:15Z",
+   "label": {
+    "en": "Working",
+    "zh-TW": "進行中"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/101"
+  },
+  {
+   "problem": "build-module",
+   "type": "open",
+   "start": "2026-12-08T18:02:07Z",
+   "label": {
+    "en": "Pull request opened",
+    "zh-TW": "開出 PR"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/100"
+  },
+  {
+   "problem": "build-module",
+   "type": "check",
+   "start": "2026-12-08T18:02:14Z",
+   "end": "2026-12-08T18:05:10Z",
+   "outcome": "success",
+   "label": {
+    "en": "gallery passed",
+    "zh-TW": "gallery 通過"
+   },
+   "url": "https://github.com/arfiligol/askr/actions/runs/48125376138/job/147686819225"
+  },
+  {
+   "problem": "build-module",
+   "type": "wait",
+   "start": "2026-12-08T18:02:14Z",
+   "end": "2026-12-08T18:05:10Z",
+   "label": {
+    "en": "Waiting on checks or review",
+    "zh-TW": "等待檢查或審查"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/100"
+  },
+  {
+   "problem": "build-module",
+   "type": "review",
+   "start": "2026-12-08T18:02:17Z",
+   "end": "2026-12-08T18:03:16Z",
+   "outcome": "clean",
+   "label": {
+    "en": "review clean",
+    "zh-TW": "審查無新問題"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/100#issuecomment-7526168123"
+  },
+  {
+   "problem": "checks",
+   "type": "open",
+   "start": "2026-12-08T18:03:08Z",
+   "label": {
+    "en": "Pull request opened",
+    "zh-TW": "開出 PR"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/101"
+  },
+  {
+   "problem": "checks",
+   "type": "check",
+   "start": "2026-12-08T18:03:15Z",
+   "end": "2026-12-08T18:06:15Z",
+   "outcome": "success",
+   "label": {
+    "en": "gallery passed",
+    "zh-TW": "gallery 通過"
+   },
+   "url": "https://github.com/arfiligol/askr/actions/runs/48125575579/job/147687528060"
+  },
+  {
+   "problem": "checks",
+   "type": "check",
+   "start": "2026-12-08T18:03:15Z",
+   "end": "2026-12-08T18:03:20Z",
+   "outcome": "success",
+   "label": {
+    "en": "issue-structure passed",
+    "zh-TW": "issue-structure 通過"
+   },
+   "url": "https://github.com/arfiligol/askr/actions/runs/48125575775/job/147687529156"
+  },
+  {
+   "problem": "checks",
+   "type": "check",
+   "start": "2026-12-08T18:03:15Z",
+   "end": "2026-12-08T18:03:32Z",
+   "outcome": "success",
+   "label": {
+    "en": "verify passed",
+    "zh-TW": "verify 通過"
+   },
+   "url": "https://github.com/arfiligol/askr/actions/runs/48125575770/job/147687529273"
+  },
+  {
+   "problem": "checks",
+   "type": "wait",
+   "start": "2026-12-08T18:03:15Z",
+   "end": "2026-12-08T18:06:15Z",
+   "label": {
+    "en": "Waiting on checks or review",
+    "zh-TW": "等待檢查或審查"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/101"
+  },
+  {
+   "problem": "checks",
+   "type": "review",
+   "start": "2026-12-08T18:03:17Z",
+   "end": "2026-12-08T18:05:09Z",
+   "outcome": "findings",
+   "label": {
+    "en": "review found a P1",
+    "zh-TW": "審查找到 P1"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/101#pullrequestreview-6246503961",
+   "milestone": true
+  },
+  {
+   "problem": "build-module",
+   "type": "work",
+   "start": "2026-12-08T18:05:10Z",
+   "end": "2026-12-08T18:05:30Z",
+   "label": {
+    "en": "Working",
+    "zh-TW": "進行中"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/100"
+  },
+  {
+   "problem": "build-module",
+   "type": "merge",
+   "start": "2026-12-08T18:05:30Z",
+   "label": {
+    "en": "merged",
+    "zh-TW": "已合併"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/100",
+   "milestone": true
+  },
+  {
+   "problem": "coordination",
+   "type": "note",
+   "start": "2026-12-08T18:05:31Z",
+   "label": {
+    "en": "Build module accepted",
+    "zh-TW": "建置模組驗收"
+   },
+   "url": "https://github.com/arfiligol/askr/issues/96",
+   "milestone": true
+  },
+  {
+   "problem": "checks",
+   "type": "work",
+   "start": "2026-12-08T18:06:15Z",
+   "end": "2026-12-08T18:08:06Z",
+   "label": {
+    "en": "Working",
+    "zh-TW": "進行中"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/101"
+  },
+  {
+   "problem": "checks",
+   "type": "check",
+   "start": "2026-12-08T18:08:06Z",
+   "end": "2026-12-08T18:08:20Z",
+   "outcome": "success",
+   "label": {
+    "en": "verify passed",
+    "zh-TW": "verify 通過"
+   },
+   "url": "https://github.com/arfiligol/askr/actions/runs/48126541832/job/147690957437"
+  },
+  {
+   "problem": "checks",
+   "type": "check",
+   "start": "2026-12-08T18:08:06Z",
+   "end": "2026-12-08T18:10:21Z",
+   "outcome": "success",
+   "label": {
+    "en": "gallery passed",
+    "zh-TW": "gallery 通過"
+   },
+   "url": "https://github.com/arfiligol/askr/actions/runs/48126542179/job/147690958532"
+  },
+  {
+   "problem": "checks",
+   "type": "wait",
+   "start": "2026-12-08T18:08:06Z",
+   "end": "2026-12-08T18:10:21Z",
+   "label": {
+    "en": "Waiting on checks or review",
+    "zh-TW": "等待檢查或審查"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/101"
+  },
+  {
+   "problem": "checks",
+   "type": "check",
+   "start": "2026-12-08T18:08:07Z",
+   "end": "2026-12-08T18:08:15Z",
+   "outcome": "success",
+   "label": {
+    "en": "issue-structure passed",
+    "zh-TW": "issue-structure 通過"
+   },
+   "url": "https://github.com/arfiligol/askr/actions/runs/48126542005/job/147690965051"
+  },
+  {
+   "problem": "checks",
+   "type": "check",
+   "start": "2026-12-08T18:09:00Z",
+   "end": "2026-12-08T18:09:06Z",
+   "outcome": "success",
+   "label": {
+    "en": "issue-structure passed",
+    "zh-TW": "issue-structure 通過"
+   },
+   "url": "https://github.com/arfiligol/askr/actions/runs/48126719167/job/147691596114"
+  },
+  {
+   "problem": "checks",
+   "type": "work",
+   "start": "2026-12-08T18:10:21Z",
+   "end": "2026-12-08T18:11:36Z",
+   "label": {
+    "en": "Working",
+    "zh-TW": "進行中"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/101"
+  },
+  {
+   "problem": "checks",
+   "type": "check",
+   "start": "2026-12-08T18:11:36Z",
+   "end": "2026-12-08T18:11:39Z",
+   "outcome": "success",
+   "label": {
+    "en": "issue-structure passed",
+    "zh-TW": "issue-structure 通過"
+   },
+   "url": "https://github.com/arfiligol/askr/actions/runs/48127232907/job/147693438722"
+  },
+  {
+   "problem": "checks",
+   "type": "wait",
+   "start": "2026-12-08T18:11:36Z",
+   "end": "2026-12-08T18:11:39Z",
+   "label": {
+    "en": "Waiting on checks or review",
+    "zh-TW": "等待檢查或審查"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/101"
+  },
+  {
+   "problem": "checks",
+   "type": "work",
+   "start": "2026-12-08T18:11:39Z",
+   "end": "2026-12-08T18:12:33Z",
+   "label": {
+    "en": "Working",
+    "zh-TW": "進行中"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/101"
+  },
+  {
+   "problem": "checks",
+   "type": "check",
+   "start": "2026-12-08T18:12:33Z",
+   "end": "2026-12-08T18:15:32Z",
+   "outcome": "success",
+   "label": {
+    "en": "gallery passed",
+    "zh-TW": "gallery 通過"
+   },
+   "url": "https://github.com/arfiligol/askr/actions/runs/48127421363/job/147694108332"
+  },
+  {
+   "problem": "checks",
+   "type": "check",
+   "start": "2026-12-08T18:12:33Z",
+   "end": "2026-12-08T18:12:49Z",
+   "outcome": "success",
+   "label": {
+    "en": "verify passed",
+    "zh-TW": "verify 通過"
+   },
+   "url": "https://github.com/arfiligol/askr/actions/runs/48127421120/job/147694111456"
+  },
+  {
+   "problem": "checks",
+   "type": "wait",
+   "start": "2026-12-08T18:12:33Z",
+   "end": "2026-12-08T18:15:32Z",
+   "label": {
+    "en": "Waiting on checks or review",
+    "zh-TW": "等待檢查或審查"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/101"
+  },
+  {
+   "problem": "checks",
+   "type": "check",
+   "start": "2026-12-08T18:12:34Z",
+   "end": "2026-12-08T18:12:43Z",
+   "outcome": "success",
+   "label": {
+    "en": "issue-structure passed",
+    "zh-TW": "issue-structure 通過"
+   },
+   "url": "https://github.com/arfiligol/askr/actions/runs/48127421189/job/147694108225"
+  },
+  {
+   "problem": "checks",
+   "type": "work",
+   "start": "2026-12-08T18:15:32Z",
+   "end": "2026-12-08T18:16:43Z",
+   "label": {
+    "en": "Working",
+    "zh-TW": "進行中"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/101"
+  },
+  {
+   "problem": "checks",
+   "type": "check",
+   "start": "2026-12-08T18:16:43Z",
+   "end": "2026-12-08T18:16:43Z",
+   "outcome": "cancelled",
+   "label": {
+    "en": "issue-structure cancelled",
+    "zh-TW": "issue-structure 取消"
+   },
+   "url": "https://github.com/arfiligol/askr/actions/runs/48128256518/job/147697083752"
+  },
+  {
+   "problem": "checks",
+   "type": "work",
+   "start": "2026-12-08T18:16:43Z",
+   "end": "2026-12-08T18:16:46Z",
+   "label": {
+    "en": "Working",
+    "zh-TW": "進行中"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/101"
+  },
+  {
+   "problem": "checks",
+   "type": "check",
+   "start": "2026-12-08T18:16:46Z",
+   "end": "2026-12-08T18:16:51Z",
+   "outcome": "success",
+   "label": {
+    "en": "issue-structure passed",
+    "zh-TW": "issue-structure 通過"
+   },
+   "url": "https://github.com/arfiligol/askr/actions/runs/48128257772/job/147697099052"
+  },
+  {
+   "problem": "checks",
+   "type": "wait",
+   "start": "2026-12-08T18:16:46Z",
+   "end": "2026-12-08T18:18:02Z",
+   "label": {
+    "en": "Waiting on checks or review",
+    "zh-TW": "等待檢查或審查"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/101"
+  },
+  {
+   "problem": "checks",
+   "type": "review",
+   "start": "2026-12-08T18:16:50Z",
+   "end": "2026-12-08T18:18:02Z",
+   "outcome": "clean",
+   "label": {
+    "en": "review clean",
+    "zh-TW": "審查無新問題"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/101#issuecomment-7526194348"
+  },
+  {
+   "problem": "checks",
+   "type": "work",
+   "start": "2026-12-08T18:18:02Z",
+   "end": "2026-12-08T18:18:56Z",
+   "label": {
+    "en": "Working",
+    "zh-TW": "進行中"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/101"
+  },
+  {
+   "problem": "checks",
+   "type": "check",
+   "start": "2026-12-08T18:18:56Z",
+   "end": "2026-12-08T18:18:58Z",
+   "outcome": "success",
+   "label": {
+    "en": "issue-structure passed",
+    "zh-TW": "issue-structure 通過"
+   },
+   "url": "https://github.com/arfiligol/askr/actions/runs/48128690845/job/147698639552"
+  },
+  {
+   "problem": "checks",
+   "type": "wait",
+   "start": "2026-12-08T18:18:56Z",
+   "end": "2026-12-08T18:18:58Z",
+   "label": {
+    "en": "Waiting on checks or review",
+    "zh-TW": "等待檢查或審查"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/101"
+  },
+  {
+   "problem": "checks",
+   "type": "work",
+   "start": "2026-12-08T18:18:58Z",
+   "end": "2026-12-08T18:19:47Z",
+   "label": {
+    "en": "Working",
+    "zh-TW": "進行中"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/101"
+  },
+  {
+   "problem": "checks",
+   "type": "check",
+   "start": "2026-12-08T18:19:47Z",
+   "end": "2026-12-08T18:21:51Z",
+   "outcome": "success",
+   "label": {
+    "en": "gallery passed",
+    "zh-TW": "gallery 通過"
+   },
+   "url": "https://github.com/arfiligol/askr/actions/runs/48128863424/job/147699253750"
+  },
+  {
+   "problem": "checks",
+   "type": "wait",
+   "start": "2026-12-08T18:19:47Z",
+   "end": "2026-12-08T18:22:21Z",
+   "label": {
+    "en": "Waiting on checks or review",
+    "zh-TW": "等待檢查或審查"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/101"
+  },
+  {
+   "problem": "checks",
+   "type": "check",
+   "start": "2026-12-08T18:19:48Z",
+   "end": "2026-12-08T18:19:52Z",
+   "outcome": "success",
+   "label": {
+    "en": "issue-structure passed",
+    "zh-TW": "issue-structure 通過"
+   },
+   "url": "https://github.com/arfiligol/askr/actions/runs/48128863384/job/147699253468"
+  },
+  {
+   "problem": "checks",
+   "type": "check",
+   "start": "2026-12-08T18:19:48Z",
+   "end": "2026-12-08T18:20:38Z",
+   "outcome": "success",
+   "label": {
+    "en": "verify passed",
+    "zh-TW": "verify 通過"
+   },
+   "url": "https://github.com/arfiligol/askr/actions/runs/48128863409/job/147699254714"
+  },
+  {
+   "problem": "checks",
+   "type": "check",
+   "start": "2026-12-08T18:21:05Z",
+   "end": "2026-12-08T18:21:06Z",
+   "outcome": "cancelled",
+   "label": {
+    "en": "issue-structure cancelled",
+    "zh-TW": "issue-structure 取消"
+   },
+   "url": "https://github.com/arfiligol/askr/actions/runs/48129130708/job/147700200423"
+  },
+  {
+   "problem": "checks",
+   "type": "check",
+   "start": "2026-12-08T18:21:08Z",
+   "end": "2026-12-08T18:21:12Z",
+   "outcome": "success",
+   "label": {
+    "en": "issue-structure passed",
+    "zh-TW": "issue-structure 通過"
+   },
+   "url": "https://github.com/arfiligol/askr/actions/runs/48129133010/job/147700215867"
+  },
+  {
+   "problem": "checks",
+   "type": "review",
+   "start": "2026-12-08T18:21:13Z",
+   "end": "2026-12-08T18:22:21Z",
+   "outcome": "clean",
+   "label": {
+    "en": "review clean",
+    "zh-TW": "審查無新問題"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/101#issuecomment-7526194348"
+  },
+  {
+   "problem": "checks",
+   "type": "work",
+   "start": "2026-12-08T18:22:21Z",
+   "end": "2026-12-08T18:22:52Z",
+   "label": {
+    "en": "Working",
+    "zh-TW": "進行中"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/101"
+  },
+  {
+   "problem": "checks",
+   "type": "merge",
+   "start": "2026-12-08T18:22:52Z",
+   "label": {
+    "en": "merged",
+    "zh-TW": "已合併"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/101",
+   "milestone": true
+  },
+  {
+   "problem": "coordination",
+   "type": "note",
+   "start": "2026-12-08T18:22:54Z",
+   "label": {
+    "en": "Checks accepted",
+    "zh-TW": "檢查驗收"
+   },
+   "url": "https://github.com/arfiligol/askr/issues/97",
+   "milestone": true
+  }
+ ],
+ "counters": [
+  {
+   "label": {
+    "en": "merged",
+    "zh-TW": "已合併"
+   },
+   "type": "merge",
+   "total": true
+  },
+  {
+   "label": {
+    "en": "checks passed",
+    "zh-TW": "檢查通過"
+   },
+   "type": "check",
+   "outcome": "success"
+  },
+  {
+   "label": {
+    "en": "review rounds",
+    "zh-TW": "審查輪次"
+   },
+   "type": "review"
+  }
+ ],
+ "caption": {
+  "text": {
+   "en": "From the GitHub records of the Codebase Architecture round in Topic #94.",
+   "zh-TW": "取自 Topic #94 架構整理那一輪的 GitHub 紀錄。"
+  },
+  "url": "https://github.com/arfiligol/askr/issues/94"
+ }
+}

@@ -7,6 +7,25 @@ derive from these entries; an Unreleased entry is not a published release.
 
 ### Added
 
+- Make slides move when motion explains a change. `askr-revealjs` and the
+  standalone starter gain step stages (`data-askr-steps`, `data-askr-from` and
+  empty `.askr-cue` fragments), scripted figures through
+  `AskrMotion.define(name, factory)`, highlight tokens `--askr-slide-hl-1` to
+  `-4` (also as `\class{askr-hl-n}{…}` in MathJax) and motion tokens.
+  - Leaving a slide stops its motion, and returning replays it.
+  - Print, reduced motion and presenter previews show a still resting frame.
+  - Fragments keep Reveal's 0.2 s fade, now through `--askr-motion-fast`,
+    which drops to 0 ms in print and with reduced motion.
+- Replay a record of work with the built-in `askr-timeline` figure.
+  - It reads inline `askr-timeline/1` JSON, so a deck still plays from a
+    local file and as portable HTML.
+  - It shows one row per problem, labelled with what the work solves, and
+    gives times in the record's own time zone.
+  - Play, pause, scrub, jump to milestones, live counters, and a milestone
+    list that marks what has happened.
+- The new page "Motion and time-lapse" has live examples, documents every
+  timeline field, and shows how to write labels. (#128)
+
 - Choose the palette and light or dark mode a portable single-file deck opens
   with, using `--starting-palette` and `--starting-mode` on `package_slides.py`
   and `package_html_slides.py`. The default stays Spring Glass Light, and later

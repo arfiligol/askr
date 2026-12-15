@@ -25,6 +25,8 @@ description: 使用 Quarto 或 HTML 編寫 Askr 簡報，也可以帶到另一�
 
 要把簡報帶到另一台電腦播放，可參考[可攜 HTML 操作說明](controls.qmd#portable-html)。
 
+要讓投影片動起來，請看[動畫與縮時回放](authoring-motion.qmd)。內容包含步驟舞台、腳本圖形、強調色，以及回放工作紀錄的時間軸。
+
 ## 範例與操作說明
 
 - [範例](examples.qmd)包含 2Q1C 科學文章與簡報，以及簡報配色比較。

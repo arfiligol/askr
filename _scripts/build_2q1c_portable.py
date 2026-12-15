@@ -247,6 +247,7 @@ def verify_starter(starter: Path) -> None:
         f"assets/{PLOTLY_BASIC_SCRIPT}",
         "site_libs/revealjs/plugin/notes/notes.js",
         "mathjax/tex-chtml.js",
+        "mathjax/input/tex/extensions/html.js",
     ):
         if not (starter / relative).is_file():
             raise SystemExit(

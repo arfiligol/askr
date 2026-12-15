@@ -163,8 +163,11 @@ def main() -> None:
     copy_required(
         ROOT / "components" / "references.bib", child / "components" / "references.bib"
     )
-    slide_assets = Path("slides/floating-2q1c/assets")
-    copy_required(ROOT / slide_assets, child / slide_assets)
+    for slide_assets in (
+        Path("slides/floating-2q1c/assets"),
+        Path("slides/motion-examples/assets"),
+    ):
+        copy_required(ROOT / slide_assets, child / slide_assets)
     subprocess.run(["quarto", "render", str(child)], cwd=ROOT, check=True)
 
 

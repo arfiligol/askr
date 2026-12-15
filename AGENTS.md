@@ -32,7 +32,7 @@ files below; files not named in `_extension.yml` are loaded by a Lua filter
 | --- | --- |
 | Theme SCSS | `slides.scss` (slide palette, Reveal canvas, controls toolbar) on top of Reveal's `simple` |
 | `include-in-header` | `slides-theme-init.html` (reads `?theme=` and `?mode=`, sets the palette) |
-| `include-after-body` | `slides-controls.html` (toolbar), `slides-chrome.html` (footer label, slide chrome, and a Reveal re-layout when stretched media loads), `slides-contents.html` (contents dialog), `slides-help.html` (help dialog), `slides-laser.html` (laser pointer), `slides-presenter.html` (presenter and receiver windows) |
+| `include-after-body` | `slides-controls.html` (toolbar), `slides-chrome.html` (footer label, slide chrome, and a Reveal re-layout when stretched media loads), `slides-motion.html` (step stages and the `AskrMotion` scripted-figure runtime), `slides-timeline.html` (the `askr-timeline` figure that replays an `askr-timeline/1` record), `slides-contents.html` (contents dialog), `slides-help.html` (help dialog), `slides-laser.html` (laser pointer), `slides-presenter.html` (presenter and receiver windows) |
 | Filter | `slides-mathjax.lua` (post-quarto; MathJax 4) |
 
 **Viewer JS and CSS** (loaded by the filters above, never by `_extension.yml`): `image-viewer.js` and `image-viewer.css` (one camera for inline and modal images), `chart-viewer.js` and `chart-viewer.css` (chart frame), `reading.js` (focusable regions for scrolling content).
@@ -57,6 +57,7 @@ files below; files not named in `_extension.yml` are loaded by a Lua filter
 | `build_html_starter.py` | Builds two no-Quarto Reveal pages from `html_starter/` and the prepared assets | `build_2q1c_portable.py`, manual |
 | `build_chart_demo.py` | Rebuilds the public Plotly sine-curve demo from a hash-pinned npm tarball | manual (see `THIRD_PARTY.md`) |
 | `check_consistency.py` | Checks that the Askr version, Quarto build version and supported Quarto range agree across metadata, manifest, changelog, workflows, scripts and docs, and that `ASSET_MANIFEST.md` hashes match | CI (`verify.yml`), manual |
+| `check_slide_motion.py` | Opens the motion examples deck in headless Chromium and checks the lifecycle of `slides-motion.html` and `slides-timeline.html` (print pages, overview, scroll view, presenter previews, theme changes, touch, language switch, offline package) | manual, optional (not in CI) |
 | `check_js_syntax.py` | Runs `node --check` on Askr's `.js` files and the inline `<script>` bodies of `_extensions/askr/*.html` and `html_starter/` | CI (`verify.yml`), manual |
 | `add_slides_export.lua` | Pandoc filter that adds the portable-export link to the hosted slide page | `build_2q1c_portable.py` |
 | `html_starter/` | Source of the editable HTML starter: `page.html`, `deck.css`, `slides/`, `README-standalone-authoring.md` | `build_html_starter.py` |
@@ -70,7 +71,7 @@ files below; files not named in `_extension.yml` are loaded by a Lua filter
 | `index.qmd`, `components.qmd`, `credits.qmd`, `license.qmd`, `notebook-output.qmd`, `404.qmd` | Top-level pages |
 | `usage/` | How consumers adopt Askr, one feature per page |
 | `components/` | One page per Askr component (headings, callouts, code, tables, viewers, ...), with `images/` and `references.bib` |
-| `slides/` | Slides area: authoring guides, controls, examples; `floating-2q1c/` is the bilingual 2Q1C lesson deck and its assets |
+| `slides/` | Slides area: authoring guides, controls, examples; `floating-2q1c/` is the bilingual 2Q1C lesson deck and its assets; `motion-examples/` is the bilingual deck that runs the examples of `authoring-motion.qmd` |
 | `gallery/` | Layout, rhythm and callout demonstration pages and the long-list page |
 | `notebooks/`, `_includes/` | Saved notebook output example and the shared cells pages include |
 | `examples/` | Consumer override example (`consumer-override.yml`, `styles.scss`) |
@@ -113,6 +114,24 @@ python3 _scripts/build_2q1c_portable.py
 ```
 
 `quarto render` also runs `build_zh_tw.py` (post-render) and executes the notebook cells in the pages. A change to SCSS, filters or scripts is checked by rendering before and after and comparing the files in `_site`.
+
+A change to `slides-motion.html`, `slides-timeline.html` or the motion examples also needs a browser check, which CI does not run. After `quarto render`:
+
+```bash
+uv run --with playwright==1.57.0 playwright install chromium   # once
+uv run --with playwright==1.57.0 python _scripts/check_slide_motion.py --portable
+```
+
+The check opens `slides/motion-examples/` in headless Chromium. It checks each lifecycle promise of the runtime and the timeline:
+
+- print pages;
+- overview and scroll view;
+- presenter previews;
+- theme changes;
+- touch;
+- language switch.
+
+`--portable` also packages the deck and opens it from `file://`; this needs Quarto and npm.
 
 ## Branches and delivery
 

@@ -1,0 +1,64 @@
+---
+title: "動畫範例"
+subtitle: "步驟舞台、腳本圖形與縮時回放"
+lang: zh-TW
+format:
+  askr-revealjs:
+    slide-level: 3
+    slide-number: c
+    css: assets/examples.css
+    include-in-header:
+      - text: |
+          <link rel="alternate" hreflang="en" href="../../../slides/motion-examples/index.html">
+    include-after-body:
+      - text: |
+          <script src="assets/phasor.js"></script>
+---
+
+### 能量在兩項之間移動 {#step-stage}
+
+::: {data-askr-steps=""}
+$$H=\class{askr-hl-1}{\frac{Q^2}{2C}}+\class{askr-hl-2}{\frac{\Phi^2}{2L}}$$
+
+[第一項是電容裡的能量。]{.askr-hl-1 data-askr-from="1"}
+
+[第二項是電感裡的能量。]{.askr-hl-2 data-askr-from="2"}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+步驟舞台：`data-askr-steps`、`data-askr-from` 與兩個 cue fragment。
+:::
+
+### 相量與它的投影 {#scripted-figure}
+
+::: {data-askr-steps=""}
+::: {data-askr-motion="phasor"}
+:::
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+腳本圖形：`AskrMotion.define("phasor", …)`；下一步加上投影。
+:::
+
+### 一輪工作中的兩個問題 {#timeline}
+
+::: {data-askr-motion="askr-timeline"}
+```{=html}
+<script type="application/json">
+{{< include assets/timeline-excerpt.json >}}
+</script>
+```
+:::
+
+::: footer
+時間軸：放在投影片裡的 `askr-timeline/1` 紀錄。
+:::

@@ -97,6 +97,12 @@ PINNED_ASSETS = {
         "input/tex/extensions/boldsymbol.js",
         "f7f3415069429d1d70a371961213bd20b78d928b097cdaa2df84848fa6467110",
     ),
+    # `\class{askr-hl-n}{...}` on slides needs the TeX html extension.
+    "mathjax/html.js": PinnedAsset(
+        "mathjax",
+        "input/tex/extensions/html.js",
+        "7b44445208c13e31b0bff2782ee2ab8d266e83f71a4510ec6c42051ee6265439",
+    ),
     "mathjax/speech-worker.js": PinnedAsset(
         "mathjax",
         "sre/speech-worker.js",

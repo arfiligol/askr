@@ -296,6 +296,38 @@ Callout horizontal/header padding uses ×.8 below 992px.
 Tab labels stay `.9rem` with `.35rem` vertical padding by default, scaling
 with the root type rather than being replaced by another tab size.
 
+## Slide highlight and motion tokens {#slide-highlight-motion}
+
+These tokens apply to `askr-revealjs` slides and the standalone HTML starter.
+[Motion and time-lapse](../slides/authoring-motion.qmd) explains how to use them.
+
+`--askr-slide-hl-1` to `--askr-slide-hl-4` colour one quantity the same way in
+an equation, a figure and the text. The classes `askr-hl-1` to `askr-hl-4` set
+`color` from them, and they also work inside MathJax as
+`\class{askr-hl-1}{…}`. Each value reaches at least 4.5:1 contrast against the
+slide background (`--askr-slide-bg`) of its palette and mode.
+
+| Palette | Mode | `hl-1` | `hl-2` | `hl-3` | `hl-4` |
+| --- | --- | --- | --- | --- | --- |
+| Spring Glass | light | `#1F6CB0` | `#945F0E` | `#902559` | `#5A3D96` |
+| Spring Glass | dark | `#72B8F2` | `#F5C076` | `#EB8A99` | `#D9C6FE` |
+| Tech Slate | light | `#147874` | `#9D580C` | `#902559` | `#65398F` |
+| Tech Slate | dark | `#4DC8BA` | `#F9BE78` | `#EC8A92` | `#DDC4FC` |
+| Nordic Calm | light | `#0D70A4` | `#985B0B` | `#902559` | `#5A3D96` |
+| Nordic Calm | dark | `#7CC58C` | `#F9BE78` | `#E68AAF` | `#D9C6FE` |
+| Coffee Terminal | light | `#256EA4` | `#4A7A3F` | `#893059` | `#5D4089` |
+| Coffee Terminal | dark | `#78B9E7` | `#B0D99B` | `#DE90AE` | `#D7C8F8` |
+
+| CSS property | Value | Used for |
+| --- | --- | --- |
+| `--askr-motion-fast` | `200ms` | Fragment fades; this is Reveal's own timing |
+| `--askr-motion-base` | `450ms` | Parts of a step stage |
+| `--askr-motion-slow` | `900ms` | Longer changes in a scripted figure |
+| `--askr-motion-ease` | `cubic-bezier(.2, .7, .2, 1)` | Easing for step stages and figures |
+
+Print (`?print-pdf`) and `prefers-reduced-motion: reduce` set the three
+durations to `0ms`.
+
 ## Rendered component specimen
 
 These native elements consume the same token rules as the gallery.

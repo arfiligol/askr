@@ -229,6 +229,32 @@ if (currentTheme) applyAskrChartTheme(currentTheme);
 
 低於 992px 時，提示框水平內距與標題內距會使用 ×.8。分頁標籤預設維持 `.9rem` 字級與 `.35rem` 垂直內距，隨根字級縮放，不會被另一組分頁尺寸取代。
 
+## 投影片強調色與動態 token {#slide-highlight-motion}
+
+這些 token 用於 `askr-revealjs` 投影片與獨立 HTML 入門範例，用法見[動畫與縮時回放](../slides/authoring-motion.qmd)。
+
+`--askr-slide-hl-1` 到 `--askr-slide-hl-4` 讓同一個量在公式、圖形與文字中使用同一個顏色。`askr-hl-1` 到 `askr-hl-4` 這幾個 class 依它們設定 `color`，在 MathJax 中也可以寫成 `\class{askr-hl-1}{…}`。每個色值對所屬配色與亮暗模式的投影片背景（`--askr-slide-bg`）至少有 4.5:1 的對比。
+
+| 配色 | 模式 | `hl-1` | `hl-2` | `hl-3` | `hl-4` |
+| --- | --- | --- | --- | --- | --- |
+| Spring Glass | 亮 | `#1F6CB0` | `#945F0E` | `#902559` | `#5A3D96` |
+| Spring Glass | 暗 | `#72B8F2` | `#F5C076` | `#EB8A99` | `#D9C6FE` |
+| Tech Slate | 亮 | `#147874` | `#9D580C` | `#902559` | `#65398F` |
+| Tech Slate | 暗 | `#4DC8BA` | `#F9BE78` | `#EC8A92` | `#DDC4FC` |
+| Nordic Calm | 亮 | `#0D70A4` | `#985B0B` | `#902559` | `#5A3D96` |
+| Nordic Calm | 暗 | `#7CC58C` | `#F9BE78` | `#E68AAF` | `#D9C6FE` |
+| Coffee Terminal | 亮 | `#256EA4` | `#4A7A3F` | `#893059` | `#5D4089` |
+| Coffee Terminal | 暗 | `#78B9E7` | `#B0D99B` | `#DE90AE` | `#D7C8F8` |
+
+| CSS 屬性 | 值 | 用途 |
+| --- | --- | --- |
+| `--askr-motion-fast` | `200ms` | fragment 淡入，和 Reveal 原本的時間相同 |
+| `--askr-motion-base` | `450ms` | 步驟舞台中各部分的出現 |
+| `--askr-motion-slow` | `900ms` | 腳本圖形中較長的變化 |
+| `--askr-motion-ease` | `cubic-bezier(.2, .7, .2, 1)` | 步驟舞台與圖形的緩動曲線 |
+
+列印（`?print-pdf`）與 `prefers-reduced-motion: reduce` 會把三個時長都設為 `0ms`。
+
 ## 建置後的元件範例
 
 下列原生元件會使用與圖集相同的樣式變數規則。
