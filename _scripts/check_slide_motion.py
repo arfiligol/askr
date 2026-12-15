@@ -116,7 +116,13 @@ def main() -> None:
         checks = [run(browser, base) for run in SCENARIOS]
         if args.portable:
             checks.append(check_portable_offline(browser, site))
-            checks.append(check_slider_swipe_portable(browser, site))
+            if site.name == "_site":
+                checks.append(check_slider_swipe_portable(browser, site))
+            else:
+                print(
+                    f"SKIP  portable slider check: {site} is not a checkout's _site, "
+                    "so the 2Q1C file cannot be rebuilt next to it"
+                )
         browser.close()
     report(checks)
 
@@ -600,9 +606,15 @@ def check_slider_swipe(browser: Browser, base: str) -> Check:
 
 def check_slider_swipe_portable(browser: Browser, site: Path) -> Check:
     """The same holds in the 2Q1C single file, rebuilt from current sources and opened from file://."""
-    # The 2Q1C file needs the Plotly and starter staging that only its own build does.
+    # The 2Q1C file needs the Plotly and starter staging that only its own build does;
+    # it writes into the `_site` of the checkout it is given, which is the one opened below.
     subprocess.run(
-        [sys.executable, str(ROOT / "_scripts/build_2q1c_portable.py")],
+        [
+            sys.executable,
+            str(ROOT / "_scripts/build_2q1c_portable.py"),
+            "--root",
+            str(site.parent),
+        ],
         check=True,
         capture_output=True,
     )
