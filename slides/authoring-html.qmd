@@ -119,7 +119,7 @@ python3 "$askr_repo/_scripts/package_html_slides.py" \
   --output portable-deck.html
 ```
 
-The `askr_repo` value points to an Askr checkout containing the packaging scripts. Set `--starting-locale zh-TW` to open the Traditional Chinese slides first. After adding math extensions, figures, or interactive effects, test the exported file offline to make sure their resources are included.
+Add `--starting-palette` and `--starting-mode` to choose the first look, for example `nordic-calm` and `dark`; the defaults are `spring-glass` and `light`, and viewers can still switch afterwards. The `askr_repo` value points to an Askr checkout containing the packaging scripts. Set `--starting-locale zh-TW` to open the Traditional Chinese slides first. After adding math extensions, figures, or interactive effects, test the exported file offline to make sure their resources are included.
 
 ## Agent-assisted authoring
 
