@@ -94,7 +94,7 @@ This is the whole figure from the example:
 | `step(k)` | After `start()`, and on each fragment change. `k` is the slide's step. |
 | `stop()` | When you leave the slide. The runtime has already cancelled the figure's frame loops. |
 | `still()` | After `step(k)` in a still view. It draws the resting frame of step `k`. |
-| `redraw()` | When the palette or mode changes. Figures that paint with `currentColor` and the `askr-hl-*` classes recolour without it. |
+| `redraw()` | When the palette or mode changes; for a figure on another slide, when its slide shows again, before `start()`. Figures that paint with `currentColor` and the `askr-hl-*` classes recolour without it. |
 
 The `ctx` object gives a figure what it needs from the runtime:
 

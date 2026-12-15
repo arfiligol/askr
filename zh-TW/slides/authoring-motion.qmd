@@ -100,7 +100,7 @@ format:
 | `step(k)` | 在 `start()` 之後，以及每次 fragment 改變時。`k` 是投影片目前的步驟。 |
 | `stop()` | 離開投影片時。runtime 已經先取消這個圖形的 frame 迴圈。 |
 | `still()` | 靜止畫面中，在 `step(k)` 之後呼叫，畫出第 `k` 步的靜止畫面。 |
-| `redraw()` | 配色或亮暗改變時。用 `currentColor` 與 `askr-hl-*` class 上色的圖形，不需要這個方法也會換色。 |
+| `redraw()` | 配色或亮暗改變時；圖形若在別張投影片上，則在它的投影片再次出現時、`start()` 之前呼叫。用 `currentColor` 與 `askr-hl-*` class 上色的圖形，不需要這個方法也會換色。 |
 
 圖形透過 `ctx` 取得 runtime 提供的東西：
 

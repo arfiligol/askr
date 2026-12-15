@@ -16,8 +16,9 @@
 // figure's frame loops, so the next visit starts again from the top. Under
 // ?print-pdf, with prefers-reduced-motion and in presenter previews no loop
 // runs: the runtime calls step(k) then still(), which draws the resting frame
-// of that step. askr:theme-change calls redraw() on every live instance. An
-// error stops only the figure that raised it and is logged once.
+// of that step. askr:theme-change calls redraw() on every live instance, and
+// on any other instance when its slide shows again, before start(). An error
+// stops only the figure that raised it and is logged once.
 (() => {
   const root = document.documentElement;
   const query = new URLSearchParams(location.search);
@@ -98,7 +99,7 @@
     const factory = factories.get(element.dataset.askrMotion);
     if (!factory) return null;
     // still is known before the factory runs, so ctx.still is right during construction.
-    const figure = { name: element.dataset.askrMotion, element, api: null, loops: new Set(), active: false, still: stillView(), failed: false };
+    const figure = { name: element.dataset.askrMotion, element, api: null, loops: new Set(), active: false, still: stillView(), stale: false, failed: false };
     figures.set(element, figure);
     guard(figure, () => { figure.api = factory(element, context(figure)) || {}; });
     return figure;
@@ -110,6 +111,10 @@
     if (entering) {
       figure.active = true;
       figure.still = stillView();
+      if (figure.stale) {
+        figure.stale = false;
+        call(figure, "redraw");
+      }
       if (!figure.still) call(figure, "start");
     }
     call(figure, "step", step);
@@ -159,7 +164,10 @@
 
   document.addEventListener("askr:theme-change", () => {
     for (const figure of figures.values()) {
-      if (!figure.active) continue;
+      if (!figure.active) {
+        figure.stale = true; // redrawn when its slide shows again
+        continue;
+      }
       call(figure, "redraw");
       if (figure.still) call(figure, "still");
     }

@@ -332,6 +332,7 @@
     });
 
     let time = 0;
+    let followed = null;
     let playing = false;
     let last = null;
     const setPlaying = (value) => {
@@ -348,8 +349,12 @@
       clockCell.textContent = elapsed(time);
       const current = milestones.findLast((entry) => entry.t <= time);
       for (const entry of milestones) entry.item.dataset.state = entry === current ? "current" : entry.t <= time ? "past" : "future";
-      if (current && (current.item.offsetTop < list.scrollTop || current.item.offsetTop + current.item.offsetHeight > list.scrollTop + list.clientHeight)) {
-        list.scrollTop = current.item.offsetTop - list.clientHeight / 2;
+      // Follow the list only when the current milestone changes, so a viewer can scroll it meanwhile.
+      if (current !== followed) {
+        followed = current;
+        if (current && (current.item.offsetTop < list.scrollTop || current.item.offsetTop + current.item.offsetHeight > list.scrollTop + list.clientHeight)) {
+          list.scrollTop = current.item.offsetTop - list.clientHeight / 2;
+        }
       }
       host.dataset.playhead = time.toFixed(1);
     };
@@ -388,10 +393,10 @@
         ctx.frame((seconds) => {
           const dt = last === null ? 0 : seconds - last;
           last = seconds;
-          if (playing) {
-            time = Math.min(record.length, time + dt * rate);
-            if (time >= record.length) setPlaying(false);
-          }
+          // Paused or finished: nothing changes until a control acts, and controls render.
+          if (!playing) return;
+          time = Math.min(record.length, time + dt * rate);
+          if (time >= record.length) setPlaying(false);
           render();
         });
       },
