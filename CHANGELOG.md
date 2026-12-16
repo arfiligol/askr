@@ -65,6 +65,8 @@ derive from these entries; an Unreleased entry is not a published release.
 
 ### Fixed
 
+- Typeset math in footer labels of portable files; they showed raw TeX
+  before.
 - Open the portable single-file presentation inside sandboxed viewers such as
   Claude's artifact gallery as well as standalone. The packager writes each
   stylesheet as an inline `<style>`, runs the MathJax extensions inline (no
