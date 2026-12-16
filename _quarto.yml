@@ -73,7 +73,7 @@ website:
     - id: gallery
       title: "Pages"
       style: docked
-      collapse-level: 2
+      collapse-level: 1
       contents:
         - text: "Overview"
           href: index.qmd
@@ -121,7 +121,7 @@ website:
     - id: slides
       title: "Pages"
       style: docked
-      collapse-level: 2
+      collapse-level: 1
       contents:
         - text: "Overview"
           href: slides/index.qmd
@@ -154,7 +154,7 @@ website:
     - id: usage
       title: "Pages"
       style: docked
-      collapse-level: 2
+      collapse-level: 1
       contents:
         - text: "Add Askr"
           href: usage/add-askr.qmd
@@ -394,7 +394,7 @@ website:
     - id: credits
       title: "Pages"
       style: docked
-      collapse-level: 2
+      collapse-level: 1
       contents:
         - text: "Attribution"
           href: credits.qmd
