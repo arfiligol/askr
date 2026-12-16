@@ -65,6 +65,19 @@ derive from these entries; an Unreleased entry is not a published release.
 
 ### Fixed
 
+- Typeset math in footer labels of portable files; they showed raw TeX
+  before.
+- Open the portable single-file presentation inside sandboxed viewers such as
+  Claude's artifact gallery as well as standalone. The packager writes each
+  stylesheet as an inline `<style>`, runs the MathJax extensions inline (no
+  fetch) and starts the speech worker from a `blob:` URL, so layout,
+  `\boldsymbol` and `\class` highlights work where `data:` stylesheets and
+  scripts are blocked. Without worker support, math is still typeset but has no
+  spoken description.
+  Where pop-ups are blocked, Presenter View shows a notice in both languages
+  and the deck stays usable. The packager fails if the output still loads a
+  `data:` or `blob:` stylesheet or a `data:` script, and warns when the file is
+  over 16 MiB, the viewer's per-file limit.
 - Show typeset math in the presenter previews when the presenter view opens
   on any slide but the first. MathJax also typeset Reveal's `aria-status`
   text copy of the slide, Reveal rewrote it mid-typeset, and the first pass

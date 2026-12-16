@@ -396,9 +396,12 @@ def package_locale(
         str(output),
     ]
     print("+", " ".join(command), flush=True)
-    result = subprocess.run(
-        command, cwd=root, check=True, capture_output=True, text=True
-    )
+    result = subprocess.run(command, cwd=root, capture_output=True, text=True)
+    if result.returncode:
+        # The packager says why it refused on stderr; do not hide it.
+        raise SystemExit(
+            result.stderr.strip() or f"packager exited {result.returncode}"
+        )
     print(result.stdout, end="", flush=True)
     return json.loads(result.stdout)
 
