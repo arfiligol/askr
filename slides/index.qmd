@@ -50,6 +50,6 @@ replays a record of work. For paired languages and interactive charts, see
 
 ## Browse examples and controls
 
-- [Examples](examples.qmd) shows each example deck as a card: the Ramsey, agent-round, Purcell filter, S₂₁ linewidth and four-wave mixing motion decks, the 2Q1C article and deck, the academic talk and the motion examples. Each deck has its own page with a preview and links in every palette.
+- [Examples](examples.qmd) shows each example deck as a card: the Ramsey, agent-round, Purcell filter, S₂₁ linewidth, four-wave mixing and fields-to-a-circuit motion decks, the 2Q1C article and deck, the academic talk and the motion examples. Each deck has its own page with a preview and links in every palette.
 - [Presentation controls](controls.qmd) explains navigation and presenter
   tools.

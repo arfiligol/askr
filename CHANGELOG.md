@@ -51,6 +51,26 @@ derive from these entries; an Unreleased entry is not a published release.
   has its card on the Slides examples page and its own example page in the
   Examples group of the Page List, in both languages, with thumbnails of its
   cover and of "Same pump, two endings". (#165)
+- Add the Gallery's sixth flagship motion deck "From fields to a circuit",
+  in English and Traditional Chinese (`slides/maxwell-circuit/`). Its 18
+  slides and one backup follow a chip layout from Maxwell's equations to
+  circuit parameters: why εA/d misses almost all of a coplanar pad's
+  capacitance, how fringing fields and the substrate add to it, how one solve
+  per conductor fills the Maxwell capacitance matrix and how to read its
+  branch capacitors, how floating metal is eliminated, how a finite-element
+  mesh converges and where it must be fine, and which of the electrostatic,
+  eigenmode and driven solvers answers which design question. The fields and
+  capacitances on its slides are solved in the page by the deck's own small 2D
+  finite-element solver (`assets/field-solver.js`), with adaptive refinement;
+  `node slides/maxwell-circuit/check_solver.mjs` checks it against εA/d for
+  wide plates, the (ε_r+1)/2 substrate factor, a coplanar-waveguide formula
+  from the SCQ Design knowledge base and mesh convergence. Four slides ask the
+  room before they answer, three of them with sliders, and every slide has
+  speaker notes. The hosted deck links its single-file bilingual download,
+  which plays offline. The deck has its card on the Slides examples page and
+  its own example page in the Examples group of the Page List, in both
+  languages, with thumbnails of its cover and of "A dielectric pulls the field
+  in". (#163)
 
 ### Changed
 

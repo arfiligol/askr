@@ -138,6 +138,8 @@ website:
               href: slides/examples/s21-linewidth.qmd
             - text: "Borrowing from the pump"
               href: slides/examples/four-wave-mixing.qmd
+            - text: "From fields to a circuit"
+              href: slides/examples/maxwell-circuit.qmd
             - text: "Floating 2Q1C"
               href: slides/examples/floating-2q1c.qmd
             - text: "Academic talk"

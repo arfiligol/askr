@@ -1,0 +1,131 @@
+/* Maxwell deck: the styles only this deck uses. The shared layout and figure
+   classes (rf-) are in ../../deck-kit/deck.css, which the deck loads first;
+   this deck's own classes use the mx- prefix.
+
+   The colour of each quantity is fixed for the whole deck:
+     askr-hl-1  potential and voltage: the conductor at 1 V, φ, V, its charge Q
+     askr-hl-2  capacitance to ground: C₁, C₂, the row sums
+     askr-hl-3  the dielectric: ε, ε_r, the substrate and its energy share
+     askr-hl-4  the mesh: triangles, unknowns and the error indicator
+     rf-accent  capacitance between conductors: C, C₁₂, the coupling
+     rf-muted   ground and everything held at 0 V */
+
+/* ---- Cover: computed field lines that gather into a capacitor symbol ---- */
+.reveal #title-slide .mx-cover {
+  inset: 300px 3.7% 110px 46%;
+  pointer-events: none;
+  position: absolute;
+  z-index: 0;
+}
+.reveal #title-slide .mx-cover svg { height: 100%; width: 100%; }
+.reveal #title-slide > :not(.mx-cover) { position: relative; z-index: 1; }
+.reveal #title-slide > :is(.quarto-title-authors, .date) { position: absolute; }
+
+/* ---- Field figures: a canvas raster under the SVG ---- */
+.reveal .mx-frame { position: relative; }
+.reveal .mx-frame > svg { position: relative; }
+.reveal .mx-raster { display: block; pointer-events: none; position: absolute; }
+
+/* ---- Predict, then reveal ---- */
+.reveal .mx-ask {
+  border-left: 3px solid var(--askr-slide-accent);
+  color: var(--askr-slide-text);
+  font-size: 21px;
+  line-height: 1.35;
+  margin: 0 0 12px;
+  padding: 2px 0 2px 14px;
+}
+.reveal .mx-ask p { margin: 0; }
+.reveal .mx-answer {
+  border-left: 3px solid var(--askr-slide-line);
+  color: var(--askr-slide-text);
+  display: block;
+  font-size: 19px;
+  line-height: 1.38;
+  margin-top: 12px;
+  padding-left: 12px;
+}
+.reveal .mx-answer p { margin: 0 0 6px; }
+/* Each control is one row of a fixed grid (name, slider, value) that never grows
+   past its column, so the value cannot run into the figure beside it. */
+.reveal .mx-controls { display: grid; gap: 12px; margin-top: 4px; }
+.reveal .mx-controls label {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: 6.6em minmax(0, 1fr) 4.6em;
+  width: 100%;
+}
+.reveal .mx-controls label > span:first-child { white-space: nowrap; }
+.reveal .mx-controls input[type="range"] { min-width: 0; width: 100%; }
+.reveal .mx-controls output { min-width: 0; white-space: nowrap; }
+/* The question and its controls in a first column of 380 px, the figure beside it. */
+.reveal .mx-ask-split { --rf-figure-width: 380px; }
+.reveal .mx-ask-split.rf-split { grid-template-columns: var(--rf-figure-width) minmax(0, 1fr); }
+.reveal .mx-ask-panel { min-width: 0; }
+.reveal .mx-ask-panel mjx-container[display="true"] { margin: 6px 0 !important; }
+.reveal .mx-readouts { display: flex; flex-wrap: wrap; font-size: 19px; gap: 4px 22px; margin: 10px 0 0; }
+.reveal .mx-readouts b { font-variant-numeric: tabular-nums; }
+
+/* ---- Pick a solver: one four-stop slider per question ---- */
+.reveal .mx-picks { display: grid; gap: 14px; margin-top: 6px; }
+.reveal .mx-picks label { display: grid; gap: 4px; }
+.reveal .mx-pick-question { color: var(--askr-slide-text); font-size: 18px; line-height: 1.3; }
+.reveal .mx-picks input[type="range"] { accent-color: var(--askr-slide-accent-ink); width: 260px; }
+.reveal .mx-picks input[type="range"]:focus-visible { outline: 3px solid var(--askr-slide-accent-ink); outline-offset: 2px; }
+.reveal .mx-pick-scale {
+  color: var(--askr-slide-muted);
+  display: flex;
+  font-size: 15px;
+  justify-content: space-between;
+  width: 260px;
+}
+
+/* ---- Three questions, three solvers: cards that turn over ---- */
+.reveal .mx-cards {
+  display: grid;
+  gap: 26px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  list-style: none;
+  margin: 26px 0 0;
+  padding: 0;
+  perspective: 1400px;
+}
+.reveal .mx-card { height: 264px; margin: 0; position: relative; }
+.reveal .mx-card-face {
+  backface-visibility: hidden;
+  background: color-mix(in srgb, var(--askr-slide-surface) 70%, transparent);
+  border: 1px solid var(--askr-slide-line);
+  border-radius: 6px;
+  box-sizing: border-box;
+  inset: 0;
+  padding: 18px 20px;
+  position: absolute;
+  transition: transform var(--askr-motion-slow) var(--askr-motion-ease);
+}
+.reveal .mx-card-front { transform: rotateY(0deg); }
+.reveal .mx-card-back { border-color: var(--askr-slide-accent); transform: rotateY(180deg); }
+.reveal .mx-card-kind {
+  color: var(--askr-slide-accent-ink);
+  display: block;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  margin-bottom: 14px;
+  text-transform: uppercase;
+}
+.reveal .mx-card-front p { font-size: 27px; line-height: 1.3; margin: 0; }
+.reveal .mx-card-back p { font-size: 21px; line-height: 1.38; margin: 0 0 12px; }
+.reveal .mx-card-back b { font-weight: 650; }
+.reveal .mx-card-back .mx-card-file { color: var(--askr-slide-muted); font-family: var(--r-code-font, monospace); font-size: 16px; }
+.reveal [data-askr-step="1"] .mx-card[data-mx-card="1"] .mx-card-front,
+.reveal [data-askr-step="2"] .mx-card:is([data-mx-card="1"], [data-mx-card="2"]) .mx-card-front,
+.reveal [data-askr-step="3"] .mx-card .mx-card-front { transform: rotateY(-180deg); }
+.reveal [data-askr-step="1"] .mx-card[data-mx-card="1"] .mx-card-back,
+.reveal [data-askr-step="2"] .mx-card:is([data-mx-card="1"], [data-mx-card="2"]) .mx-card-back,
+.reveal [data-askr-step="3"] .mx-card .mx-card-back { transform: rotateY(0deg); }
+
+/* ---- Captions beside a figure ---- */
+.reveal .mx-maxwell .rf-step,
+.reveal .mx-reading .rf-step,
+.reveal .mx-energy .rf-step { font-size: 19px; margin-bottom: 12px; }
+.reveal :is(.mx-maxwell, .mx-reading, .mx-energy) mjx-container { font-size: 100% !important; }

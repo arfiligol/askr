@@ -106,6 +106,13 @@ VIEWER_DECKS = (
         "figure": ("two-endings", "fw-endings"),
     },
     {
+        "name": "Fields to a circuit",
+        "file": "slides/assets/maxwell-circuit-portable.html",
+        "math_slide": "back-to-maxwell",
+        "math_term": "mjx-container .askr-hl-3",
+        "figure": ("dielectric", "mx-dielectric"),
+    },
+    {
         "name": "Agent round",
         "file": "slides/assets/agent-round-portable.html",
         "math_slide": None,

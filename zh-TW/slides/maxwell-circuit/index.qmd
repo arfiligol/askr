@@ -1,0 +1,974 @@
+---
+title: "從場到電路"
+subtitle: "一張晶片佈局怎麼變成電容、頻率與 S 參數"
+author: "I-LI CHIU"
+date: 2026-12-17
+date-format: iso
+lang: zh-TW
+format:
+  askr-revealjs:
+    slide-level: 3
+    slide-number: c
+    title-slide-attributes:
+      data-askr-header: '`[&quot;實驗室會議&quot;]`{=html}'
+    css:
+      - ../deck-kit/deck.css
+      - assets/maxwell-deck.css
+    include-in-header:
+      - text: |
+          <link rel="alternate" hreflang="en" href="../../../slides/maxwell-circuit/index.html">
+    include-after-body:
+      - text: |
+          <aside class="notes" data-mx-notes-for="title-slide">
+          <p>從副標題的問題開始。佈局是一張畫在基板上的金屬圖；電路模型要的是數字：電容、頻率、S 參數。這場報告講的是兩者之間的那一步，以及哪個數字該問哪一種 solver。</p>
+          <p>標題後方淡淡的圖不是畫的，是算出來的：兩塊共平面 pad 的場，由整場報告都在用的小 solver 在這一頁上解出。電力線收攏成電容的符號：整場報告就是這一個動作。</p>
+          <p>轉場：「一張佈局會給出三種不同的答案。先把它們列出來。」</p>
+          <p>常見誤解：「電路模型是場的簡化」。在它描述的範圍內它是精確的：只要導體遠小於波長，電容矩陣就精確地存下場的電能。</p>
+          </aside>
+          <script src="../deck-kit/figure-kit.js"></script>
+          <script src="assets/field-solver.js"></script>
+          <script src="assets/maxwell-model.js"></script>
+          <script src="assets/maxwell-kit.js"></script>
+          <script src="assets/cover.js"></script>
+          <script src="assets/motivation.js"></script>
+          <script src="assets/intuition.js"></script>
+          <script src="assets/theory.js"></script>
+          <script src="assets/method.js"></script>
+          <script src="assets/solvers.js"></script>
+          <script src="assets/glyphs.js"></script>
+          <script src="assets/backup.js"></script>
+---
+
+### 一張佈局，三種答案 {#three-answers data-askr-header='["動機"]'}
+
+::: rf-claim
+同一張佈局回答三個不同的問題：它存了什麼、它在哪裡共振、它的 port 看到什麼。每個答案來自各自的一種 solver。
+:::
+
+:::: {.rf-stage data-askr-steps=""}
+
+::: {.rf-figure data-askr-motion="mx-three-answers"}
+:::
+
+::::
+
+::: rf-source
+solver 的分類依 Palace 使用手冊的 [Problem types](https://awslabs.github.io/palace/stable/guide/problem/)：electrostatic、eigenmode 與 driven。[示意]{.rf-tag} 佈局是示意圖，不是真的晶片。
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+一張佈局能給我們什麼？
+:::
+
+::: notes
+先給答案。左邊是從上往下看的佈局示意：兩塊金屬 pad 組成的 qubit、一個四分之一波長的讀出 resonator，以及兩端各有一個 port 的 feedline。這顆晶片的電路模型需要數字，而數字有三種。
+
+第 1 下：**電容矩陣。** 在每塊金屬上給定電位，問每塊帶多少電荷。這是靜電問題，它給出電路的電容。這場報告大部分都在走這條路。
+
+第 2 下：**模態。** 問這張佈局自己會在哪些頻率共振、每個共振衰減得多快、場長什麼樣子。這是 eigenmode 問題，它給出複數頻率與場的分布。
+
+第 3 下：**S 參數。** 從一個 port 一個頻率接一個頻率地驅動，問每個 port 出來什麼。這是 driven 問題。
+
+轉場：「在用任何 solver 之前：為什麼不能直接用大家都學過的 C = εA/d？」
+
+常見誤解：「full-wave solver 什麼都給，所以永遠用它」。它是什麼都給，但有代價，而且它對「耦合電容是多少」的回答埋在頻率響應裡。電路需要什麼，就問什麼。
+
+這頁沒有推導。這三類就是 Palace 自己的問題類型（AWS Labs，Palace 使用手冊，Problem types）；其他 solver 的叫法不同。
+:::
+
+### 為什麼不用 εA/d 算 Q = CV？ {#why-not-parallel-plate data-askr-header='["動機"]'}
+
+::: rf-claim
+兩塊並排的 pad，εA/d 只看到它們互相面對的邊。場繞過它們，走空氣也走基板：solver 算出的電容是估計值的一千倍以上。
+:::
+
+:::: {.rf-stage data-askr-steps=""}
+
+::: {.rf-figure data-askr-motion="mx-why-not"}
+:::
+
+::::
+
+::: rf-source
+由這份簡報自己的 2D 場 solver 在這一頁算出（見「有限元素」的備忘稿）。[示意]{.rf-tag} pad 寬 120 µm、間距 20 µm、厚 0.2 µm，放在 $\class{askr-hl-3}{\varepsilon_r}=11.7$ 的矽上；每 mm 長度。
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+平行板公式漏掉了什麼？
+:::
+
+::: notes
+兩塊薄金屬 pad 並排躺在晶片上，相距 20 µm。把它們當成平行板電容，板子就是它們互相面對的邊：面積 $A$ 是金屬厚度乘上長度，間距 $d$ 就是縫寬。電容 $C$ 是導體每伏特帶的電荷，$Q=CV$。
+
+第 0 步：0.2 µm 的金屬隔著 20 µm 的縫，$\varepsilon A/d$ 是 $\varepsilon_0\times0.2/20$，每 mm 長度約 0.09 fF。這根長條細到看不見。
+
+第 1 下：solver，pad 在真空中。電力線從每塊 pad 的整個上表面與下表面出發，拱到另一塊上。電容約 23 fF/mm，是估計值的 260 倍左右。幾乎全部來自公式看不到的場。
+
+第 2 下：在 pad 下面放矽。電容再乘上 6.35，約 147 fF/mm。平行板的估計值現在只有答案的 0.06 %。
+
+轉場：「那 εA/d 在哪裡成立？從它精確成立的地方開始。」
+
+常見誤解：「那這個公式只是粗略估計」。它是一個極限：兩板相對、而且比間距寬很多時才成立。共平面的 pad 正好是相反的情況。
+
+推導：以每單位長度、$\varepsilon_0$ 為單位，估計值是 $t/s=0.2/20=0.01$，所以是 $8.854\times0.01\approx0.089$ fF/mm。solver 把 0.2 µm 的金屬膜當成零厚度的薄片：互相面對的邊大約多出 $\varepsilon_0 t/s$，也就是估計值本身，遠小於 solver 的誤差。6.35 這個倍數在「介電質把場拉進去」那一頁推導。
+:::
+
+### 平行板 {#parallel-plate data-askr-header='["直覺","平行板"]'}
+
+::: rf-claim
+兩塊寬板之間，solver 找到均勻的場，C 跟著 εA/d 走：間距減半，C 幾乎加倍。
+:::
+
+:::: {.rf-stage .rf-split .mx-ask-split data-askr-steps=""}
+
+::: mx-ask-panel
+
+::: mx-ask
+先猜：把間距 $d$ 減半，$\class{rf-accent}{C}$ 會怎樣？
+:::
+
+$$\class{rf-accent}{C}\approx\frac{\class{askr-hl-3}{\varepsilon}A}{d}$$
+
+```{=html}
+<div class="rf-controls mx-controls">
+  <label for="plate-gap"><span>間距 <i>d</i></span>
+    <input id="plate-gap" type="range" min="20" max="60" step="5" value="50" data-askr-presenter-sync>
+    <output id="plate-gap-value" for="plate-gap">50 µm</output>
+  </label>
+</div>
+<p class="mx-readouts"><span><i>εA</i>/<i>d</i> <b id="plate-estimate">106 fF/mm</b></span> <span class="rf-accent">solver 的 <i>C</i> <b id="plate-solver">124 fF/mm</b></span></p>
+```
+
+::: {.mx-answer data-askr-from="1"}
+**$C\propto1/d$。** 從 50 µm 到 25 µm，$\varepsilon A/d$ 加倍，solver 的 $C$ 乘上 1.89：邊緣多貢獻一點，板子相對於間距越寬，這一點就越少。
+:::
+
+:::
+
+::: {.rf-figure data-askr-motion="mx-parallel-plate"}
+:::
+
+::::
+
+::: rf-source
+在這一頁即時求解：上板 1 V、下板 0 V、外牆開放。$\class{askr-hl-3}{\varepsilon}=\varepsilon_0$（真空）；$A$ = 板寬 × 1 mm 長。[示意]{.rf-tag} 板寬 600 µm。
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+最簡單的電容長什麼樣子？
+:::
+
+::: notes
+互動題。兩塊 600 µm 寬的板子，在第三個方向很長，一塊 1 V、一塊 0 V。底色是算出來的電位：靠近 1 V 的板子最深，往 0 V 淡成背景色。線是電力線，畫成每一對相鄰的線之間通量相同：線越密，場越強。
+
+動滑桿之前先問大家：間距減半，$C$ 會怎樣？這個滑桿在講者畫面裡同步。
+
+- 50 µm：$\varepsilon A/d\approx106$ fF/mm，solver 124 fF/mm。
+- 拉到 25 µm：$\varepsilon A/d\approx213$ fF/mm，solver 233 fF/mm，乘上 1.89。
+- 兩板之間的線是直的、等距，中間的間隔不隨 $d$ 改變；靠近邊緣的線向外彎。
+
+點一下：答案。滑桿若不在 25 µm，會自己移過去。
+
+轉場：「邊緣多出來的那一點，最大能到多大？」
+
+常見誤解：「間距小了，兩板之間的場變強，所以電荷不變」。電壓固定時，場 $V/d$ 加倍，表面電荷 $\varepsilon E$ 也加倍：所以 $C$ 加倍。
+
+推導：在寬板之間，$\phi$ 只和高度有關，所以 $\phi''=0$，$\phi$ 從 $V$ 線性降到 0：$E=V/d$。板面上的 Gauss 定律給出表面電荷 $\sigma=\varepsilon E$，$Q=\sigma A=(\varepsilon A/d)V$。每 mm 長度是 $\varepsilon_0\,w/d=8.854\times w/d$ fF/mm。
+:::
+
+### 場從邊緣漏出去 {#fringing data-askr-header='["直覺","邊緣場"]'}
+
+::: rf-claim
+板子比間距窄的時候，場會從邊緣鼓出去。每個邊緣多出幾乎固定的電荷，所以 $w/d$ 越小，它占的比例越大。
+:::
+
+:::: {.rf-stage data-askr-steps=""}
+
+::: {.rf-figure data-askr-motion="mx-fringing"}
+:::
+
+::::
+
+::: rf-source
+在這一頁求解，每一點一次：板寬 $w=160$ µm，間距 $d$ 從 10 µm 到 320 µm，外牆開放。$\class{rf-accent}{C}$ 是 solver 的電容，$\class{askr-hl-3}{\varepsilon}A/d$ 是平行板的估計值。[示意]{.rf-tag}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+邊緣有多重要？
+:::
+
+::: notes
+同樣的兩塊板子，現在寬 160 µm，間距從 10 µm 增加到 320 µm。右邊的圖是 solver 的 $C$ 與 $\varepsilon A/d$ 的比值，橫軸是寬度與間距的比 $w/d$，取對數。1 的虛線就是平行板公式。
+
+第 0 步：$w/d=16$。比值約 1.13：公式低估了 13 %。
+
+點一下：板子變窄，每一點一次求解。看電力線離開板子的外側、繞過邊緣。$w/d=1$ 時比值約 2.2：邊緣帶的比重疊部分還多。$w/d=0.5$ 時是 3.1。
+
+轉場：「晶片上 pad 周圍不是空的。基板又多了什麼？」
+
+常見誤解：「邊緣場只是小板子的修正」。它是每個邊緣的一份電荷，隨寬度變化得很慢；板子變寬時減少的是它占的比例。晶片上每個 pad 的邊緣都有它，而共平面的 pad 全身都是邊緣。
+
+推導（用 solver 驗證；數字在 check_solver.mjs）：多出來的 $(C/(\varepsilon A/d)-1)\cdot w/d$ 是兩個邊緣的邊緣電荷，以 $\varepsilon_0$ 為單位。在細的自適應網格上，$w/d=1$ 時是 1.1，到 $w/d=100$ 也只升到 2.4，$w/d$ 每加倍約多 0.2：很慢的對數成長。所以 $w/d\to\infty$ 時 $C/(\varepsilon A/d)\to1$：$w/d=100$ 時 solver 比公式高 2.4 %，$w/d=10$ 時高 17 %。這一頁的網格比較粗，好讓每一點在零點幾秒內解完，讀數偏高 2–4 %（$w/d=1$ 時是 2.19 而不是 2.11）；兩者都記在 check_solver.mjs。
+:::
+
+### 介電質把場拉進去 {#dielectric data-askr-header='["直覺","介電質"]'}
+
+::: rf-claim
+在 pad 下面放矽：通量擠進矽裡，C 乘上 $(\varepsilon_r+1)/2$，而場的能量幾乎全存在基板裡。
+:::
+
+:::: {.rf-stage .rf-split .mx-ask-split data-askr-steps=""}
+
+::: mx-ask-panel
+
+::: mx-ask
+先猜：矽的 $\class{askr-hl-3}{\varepsilon_r}=11.7$。$\class{rf-accent}{C}$ 會變成幾倍？
+:::
+
+```{=html}
+<div class="rf-controls mx-controls">
+  <label for="substrate-eps"><span class="askr-hl-3">基板 <i>ε</i><sub>r</sub></span>
+    <input id="substrate-eps" type="range" min="1" max="13" step="0.1" value="1" data-askr-presenter-sync>
+    <output id="substrate-eps-value" for="substrate-eps">1.0</output>
+  </label>
+</div>
+<p class="mx-readouts"><span class="rf-accent"><i>C</i> <b id="substrate-c">23.2 fF/mm</b></span> <span class="rf-accent">× <b id="substrate-factor">1.00</b></span></p>
+<p class="mx-readouts"><span class="askr-hl-3">基板裡的能量 <b id="substrate-share">0 %</b></span></p>
+```
+
+::: {.mx-answer data-askr-from="1"}
+**乘 6.35，不是乘 11.7。** 還有一半的空間是真空，所以 $C$ 乘上 $(\varepsilon_r+1)/2$。但基板存了 $\varepsilon_r/(\varepsilon_r+1)=92$ % 的能量。
+:::
+
+:::
+
+::: {.rf-figure data-askr-motion="mx-dielectric"}
+:::
+
+::::
+
+::: rf-source
+在這一頁即時求解。線是 $\mathbf D=\class{askr-hl-3}{\varepsilon}\mathbf E$ 的通量線，相鄰兩條之間通量相同。矽的 $\class{askr-hl-3}{\varepsilon_r}=11.7$，與 SCQ Design 文件站 · coplanar-waveguide 相同。[示意]{.rf-tag} 基板填滿方框的下半部。
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+基板改變了什麼？
+:::
+
+::: notes
+互動題。「為什麼不用 εA/d」那兩塊 pad，pad 1 接 1 V、pad 2 接 0 V，表面以下是基板，相對介電常數 $\varepsilon_r$ 由滑桿設定。線現在沿著電通量 $\mathbf D=\varepsilon\mathbf E$ 走：每一對相鄰的線之間是同樣多的通量。
+
+先問：換成矽，$\varepsilon_r=11.7$，$C$ 會大幾倍？多數人會說 11.7。然後拉滑桿，看讀數。滑桿在講者畫面裡同步。
+
+- $\varepsilon_r=1$：23.2 fF/mm，線在上下平分。
+- $\varepsilon_r=11.7$：147 fF/mm，乘 6.35；92 % 的通量，也就是畫出來的 28 條線中的 26 條，走在基板裡。
+
+點一下：答案；滑桿移到 11.7。
+
+轉場：「這些數字，solver 到底解了什麼才得到？」
+
+常見誤解：「基板把所有東西乘上 $\varepsilon_r$」。只乘它填滿的那一半空間。這也是為什麼矽上的共平面波導 $\varepsilon_{\mathrm{eff}}\approx(\varepsilon_r+1)/2$（SCQ Design，coplanar-waveguide）。
+
+推導：pad 很薄、躺在表面上，而方框對表面對稱。真空時電位因此鏡像對稱，所以在 pad 旁邊的表面上，電位的法向導數是零。不論 $\varepsilon_r$ 是多少，同一個電位也滿足那裡的介面條件 $\varepsilon_1\partial_n\phi=\varepsilon_2\partial_n\phi$：電位不變。每塊 pad 上的電荷，是穿過上表面的通量乘 $\varepsilon_0$，加上穿過下表面的通量乘 $\varepsilon_r\varepsilon_0$，而兩面的通量相等，所以 $Q$ 乘上 $(1+\varepsilon_r)/2$。能量密度 $\tfrac12\varepsilon|\nabla\phi|^2$ 在下方大 $\varepsilon_r$ 倍，所以基板存了 $\varepsilon_r/(1+\varepsilon_r)$。solver 兩者都重現到六位數（check_solver.mjs）。底下接地的薄基板會打破這個對稱，倍數會小一些。$\varepsilon_r=11.7$ 是文件站給矽的值；Göppl et al.（2008）用的是 11.6（SCQ Design，coplanar-waveguide，適用條件）。
+:::
+
+### 回到 Maxwell {#back-to-maxwell data-askr-header='["理論","場方程"]'}
+
+::: rf-claim
+solver 在導體之間的空間解一條方程，每個導體上的電位固定，外邊界上有一個條件。接著由 Gauss 定律讀出電荷。
+:::
+
+:::: {.rf-stage .rf-split .mx-maxwell data-askr-steps="" style="--rf-figure-width: 560px"}
+
+::: {.rf-figure data-askr-motion="mx-maxwell"}
+:::
+
+::: rf-steps
+
+[**導體之間。** 沒有自由電荷，晶片又遠小於波長，所以 $\mathbf E=-\nabla\phi$，$\nabla\cdot(\class{askr-hl-3}{\varepsilon}\nabla\phi)=0$。]{.rf-step data-askr-from="0"}
+
+[**導體上。** 每個導體是一個電位：導體 $m$ 上 $\phi=\class{askr-hl-1}{V_m}$，ground 上 $\phi=\class{rf-muted}{0}$。]{.rf-step data-askr-from="1"}
+
+[**外邊界。** 開放的外牆：沒有通量穿過，$\class{askr-hl-3}{\varepsilon}\,\partial\phi/\partial n=0$。]{.rf-step data-askr-from="2"}
+
+[**電荷。** 繞導體 $m$ 的 Gauss 定律：$Q_m=-\oint_{S_m}\class{askr-hl-3}{\varepsilon}\nabla\phi\cdot d\mathbf S$。]{.rf-step data-askr-from="3"}
+
+:::
+
+::::
+
+::: rf-source
+SCQ Design 文件站 · maxwell-capacitance-matrix，第 1 步與它的數學細節。邊界條件依 Palace 使用手冊的 [Boundary conditions](https://awslabs.github.io/palace/stable/guide/boundaries/)：Ground（$\phi=0$）與 ZeroCharge（$\partial\phi/\partial n=0$）。[示意]{.rf-tag} 接下來三頁用的晶片。
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+solver 到底在解什麼？
+:::
+
+::: notes
+接下來三頁用的晶片截面：矽上兩塊寬度不同的 pad，兩側各一片 ground，背面接地。右邊的每一句話會用同樣的顏色亮起它所屬的區域。
+
+第 0 步：導體之間的空間。那裡沒有自由電荷，Gauss 定律是 $\nabla\cdot\mathbf D=0$；晶片遠小於波長，場是靜態的，$\mathbf E=-\nabla\phi$。兩者合起來，加上 $\mathbf D=\varepsilon\mathbf E$：$\nabla\cdot(\varepsilon\nabla\phi)=0$。上面是真空、下面是矽：$\varepsilon$ 變了，方程沒變。
+
+第 1 下：每個導體都是一個等位面。這裡 pad 1 接 1 V；所有叫 ground 的都接 0 V。
+
+第 2 下：方框的外牆。我們的外牆是開放的：沒有通量穿過。另一種選擇是接地的外牆（$\phi=0$），那它就算是 ground。
+
+第 3 下：繞一個導體的 Gauss 定律由場給出它的電荷，就是 pad 1 周圍的虛線迴圈。
+
+轉場：「讓一個導體接 1 V、其他接 0 V，看一次求解給了什麼。」
+
+常見誤解：「外邊界只是細節」。外牆接地時，每個導體都有一部分場停在方框上，方框的那一份就算進對地電容。外牆要放得夠遠、或用開放邊界，或者把真正的 ground 導體標出來（SCQ Design，maxwell-capacitance-matrix，適用條件）。
+
+推導（SCQ Design，maxwell-capacitance-matrix，第 1 步，數學細節）：導體外沒有自由電荷，所以 $\phi$ 滿足 $\nabla\cdot(\varepsilon\nabla\phi)=0$，導體 $m$ 上 $\phi=V_m$，ground 上 $\phi=0$。這個問題是線性的，給定電位時只有一個解（Dirichlet 問題）。電荷是 $Q_m=-\oint_{S_m}\varepsilon\nabla\phi\cdot d\mathbf S$，法向量由導體指向外。Palace 把兩種外邊界條件叫做 Ground 與 ZeroCharge；後者是自然邊界條件，等於什麼都不指定（Palace 使用手冊，Boundary conditions）。
+:::
+
+### 一塊導體接 1 V {#one-conductor data-askr-header='["理論","電容矩陣"]'}
+
+::: rf-claim
+讓一個導體接 1 V、其他全部接 0 V，求解，讀出每個導體上的電荷：那就是電容矩陣的一行。每個導體解一次，矩陣就填滿了。
+:::
+
+:::: {.rf-stage data-askr-steps=""}
+
+::: {.rf-figure data-askr-motion="mx-one-conductor"}
+:::
+
+::::
+
+::: rf-source
+SCQ Design 文件站 · maxwell-capacitance-matrix，第 1 步：$\mathbf Q=\mathbf C_{\mathrm{Maxwell}}\mathbf V$，每次求解一行，和 Palace 的 electrostatic solver 一樣。在這一頁求解。[示意]{.rf-tag} 矽上寬 160 µm 與 120 µm 的 pad；每 mm 長度。
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+一次模擬給了什麼？
+:::
+
+::: notes
+兩塊 pad 和一個 ground。ground 包括兩片共平面的 ground 和背面，全部是同一個 0 V 的導體。
+
+第 0 步：空的矩陣。它的行與列是 pad 1 和 pad 2；ground 不占一列，因為它的電位固定是零。
+
+第 1 下：pad 1 接 1 V，pad 2 和 ground 接 0 V。solver 解出場，再算每個導體上的電荷：每 mm 長度，pad 1 帶 +205 fC，pad 2 帶 −38，ground 帶 −167。電荷加起來是零：離開 pad 1 的每一條線都停在另一個導體上。加的是 1 V，所以每伏特的電荷就是第一行：$C_{11}=205$、$C_{21}=-38$ fF/mm。
+
+第 2 下：pad 2 接 1 V。第二行：$C_{12}=-38$、$C_{22}=168$ fF/mm。兩個非對角元素雖然來自不同的求解，卻吻合到六位數。
+
+轉場：「現在把這四個數字讀成電路裡的電容。」
+
+常見誤解：「兩塊 pad 都接 1 V 的模擬就給出耦合」。兩塊都接 1 V 時，它們之間什麼都沒流；那次求解給的是矩陣一列的和，也就是對地電容。耦合要從各行讀。
+
+推導（SCQ Design，maxwell-capacitance-matrix，第 1 步）：由線性，任何 $\mathbf V$ 的電位都是 $\phi=\sum_nV_n\psi_n$，其中 $\psi_n$ 是導體 $n$ 接 1 V、其餘接 0 V 時的解。於是導體 $m$ 上的電荷是 $Q_m=\sum_n[\mathbf C_{\mathrm{Maxwell}}]_{mn}V_n$，$[\mathbf C_{\mathrm{Maxwell}}]_{mn}$ 就是在 $\psi_n$ 那次求解裡 $m$ 上的電荷。Palace 的 electrostatic solver 跑的正是這些求解，每個 terminal 一次，並把矩陣寫進 terminal-C.csv（Palace 使用手冊，Problem types）。我們的 solver 用 $\sum_{i\in m}(K\phi)_i$ 加總電荷，也就是有限元素形式的 Gauss 定律。
+:::
+
+### 讀懂矩陣 {#reading-matrix data-askr-header='["理論","電容矩陣"]'}
+
+::: rf-claim
+每個非對角元素取負號，就是兩個導體之間的電容；每一列的和，就是一個導體的對地電容。
+:::
+
+:::: {.rf-stage .rf-split .mx-reading data-askr-steps="" style="--rf-figure-width: 700px"}
+
+::: {.rf-figure data-askr-motion="mx-reading-matrix"}
+:::
+
+::: rf-steps
+
+[**矩陣。** $\mathbf Q=\mathbf C_{\mathrm{Maxwell}}\mathbf V$：對角元素為正，非對角元素為負或零。]{.rf-step data-askr-from="0"}
+
+[**兩個導體之間。** $\class{rf-accent}{C_{12}}=-[\mathbf C_{\mathrm{Maxwell}}]_{12}$。]{.rf-step data-askr-from="1"}
+
+[**對地。** $\class{askr-hl-2}{C_1}=\sum_n[\mathbf C_{\mathrm{Maxwell}}]_{1n}$，也就是列和。]{.rf-step data-askr-from="2"}
+
+:::
+
+::::
+
+::: rf-source
+SCQ Design 文件站 · maxwell-capacitance-matrix，式 (branches) 與式 (two-pads)。數字來自上一頁的求解。[示意]{.rf-tag} 每 mm 長度。
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+矩陣的每個元素是哪顆電容？
+:::
+
+::: notes
+上一頁的矩陣，旁邊是它代表的電路：兩塊 pad 是節點 1 和節點 2，各有一顆對地電容，兩者之間一顆電容。
+
+第 0 步：矩陣。對角元素為正：接 1 V 的導體帶正電荷。非對角元素為負：旁邊接 0 V 的導體會感應出負電荷。
+
+第 1 下：兩塊 pad 之間。非對角元素取負號：$C_{12}=38$ fF/mm。
+
+第 2 下：對地。把一列加起來：$C_1=205-38=167$ fF/mm，$C_2=168-38=130$ fF/mm。這個列和就是兩塊 pad 都接 1 V 時 pad 1 上的電荷。
+
+轉場：「到目前為止每塊金屬都是節點。如果有一塊什麼都沒接呢？」
+
+常見誤解：把對角元素當成對地電容。對角元素已經包含了耦合。在節點 1 放一顆 205 fF/mm 的對地電容、兩節點之間再放一顆 38 fF/mm，節點 1 就變成 243，耦合被算了兩次（SCQ Design，maxwell-capacitance-matrix，自我測驗 2）。Palace 的 terminal-Cm.csv 在對角線上列出 $C_m$、非對角列出正的 $C_{mn}$：它是這張表，不是能量的那個矩陣（文件站，「換句話說」）。
+
+推導（SCQ Design，maxwell-capacitance-matrix，第 3 步）：一組支路電容的能量是 $\tfrac12\sum_mC_mV_m^2+\tfrac12\sum_{m<n}C_{mn}(V_m-V_n)^2$。展開後與 $\tfrac12\mathbf V^\top\mathbf C_{\mathrm{Maxwell}}\mathbf V$ 比較係數，得到 $[\mathbf C]_{mn}=-C_{mn}$ 與 $[\mathbf C]_{mm}=C_m+\sum_{n\ne m}C_{mn}$，所以 $C_m$ 是列和。極值原理保證每顆支路電容都不為負：導體 $n$ 接 1 V 的那次求解裡，各處電位都在 0 與 1 之間，所以接 0 V 的導體位在最小值，帶負電荷。
+:::
+
+### 浮接的金屬 {#floating-metal data-askr-header='["理論","浮接金屬"]'}
+
+::: rf-claim
+什麼都沒接的一塊金屬，總電荷是零。用這個條件把它消去，矩陣少一階；直接刪掉它的行與列，則是把它接地了。
+:::
+
+:::: {.rf-stage data-askr-steps=""}
+
+::: {.rf-figure data-askr-motion="mx-floating"}
+:::
+
+::::
+
+::: rf-source
+SCQ Design 文件站 · maxwell-capacitance-matrix，式 (floating) 與適用條件；kron-reduction，Schur complement。在這一頁求解：三次求解，然後島浮在公式給出的電位上。[示意]{.rf-tag} 兩塊 pad 之間一個 50 µm 的島。
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+沒接任何東西的金屬怎麼辦？
+:::
+
+::: notes
+同一顆晶片，兩塊 pad 之間多了一小塊什麼都沒接的金屬島：可能是 ground plane 剩下的一塊、一個測試結構，或一片浮接的屏蔽。
+
+第 0 步：solver 把島當成多一個導體，所以三次求解給出 3×3 矩陣。圖上是 pad 1 接 1 V、島浮接的情形：島停在約 0.40 V，也就是它總電荷為零的電位。
+
+第 1 下：Kron reduction。島不是電路的節點，它的電荷固定為零。用 $\mathbf Q=\mathbf C\mathbf V$ 的那一列消去它的電位，剩下的就是兩塊 pad 的 2×2 矩陣：Schur complement。經由島，兩塊 pad 的耦合變強了：41 fF/mm，而直接的只有 16。
+
+第 2 下：錯的做法。刪掉島的行與列，等於把它的電位設成零：那是把它接地。耦合降到 16 fF/mm，島變成額外的對地電容。兩個不同的電路。
+
+轉場：「這些數字都來自 solver。電腦怎麼解一個連續的場？」
+
+常見誤解：「浮接的島沒有影響」。它被 pad 極化，把耦合在兩者之間傳過去，這裡讓耦合變成兩倍多。另一個誤解：經由 junction 連接的 qubit 島不算這種浮接；它的電荷會變，所以它仍是一個節點（文件站，適用條件）。
+
+推導（SCQ Design，maxwell-capacitance-matrix，第 3 步數學細節，以及 kron-reduction）：保留的節點 k 排前面，島 e 排最後。$\mathbf Q_e=\mathbf C_{ek}\mathbf V_k+\mathbf C_{ee}\mathbf V_e=0$ 給出 $\mathbf V_e=-\mathbf C_{ee}^{-1}\mathbf C_{ek}\mathbf V_k$；代回 $\mathbf Q_k$ 得到 $\mathbf C_{\mathrm{eff}}=\mathbf C_{kk}-\mathbf C_{ke}\mathbf C_{ee}^{-1}\mathbf C_{ek}$。它仍是一個 Maxwell 矩陣：對稱、非對角為負、列和為正（Dörfler and Bullo 2013，Lemma 2.1）。solver 驗證了這一點：把島設在 $V_e$ 疊加各次求解，島上的電荷為零，pad 上的電荷等於 $\mathbf C_{\mathrm{eff}}$（check_solver.mjs）。
+:::
+
+### 有限元素 {#finite-elements data-askr-header='["方法","有限元素"]'}
+
+::: rf-claim
+把空間切成三角形，讓電位在每個三角形裡是線性的，由三個角上的值決定。三角形切細，C 就收斂。
+:::
+
+:::: {.rf-stage data-askr-steps=""}
+
+::: {.rf-figure data-askr-motion="mx-finite-elements"}
+:::
+
+::::
+
+::: rf-source
+線性三角形元素：J.-M. Jin，[*The Finite Element Method in Electromagnetics*](https://www.wiley.com/en-us/The+Finite+Element+Method+in+Electromagnetics%2C+3rd+Edition-p-9781118571361)，第 3 版（Wiley-IEEE，2014）。在這一頁求解；每次加密把每條邊對半切。[示意]{.rf-tag} 「為什麼不用 εA/d」那兩塊 pad 放在矽上，外面是較小的開放方框，600 × 400 µm。
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+電腦怎麼解連續的場？
+:::
+
+::: notes
+到目前為止每張圖背後的 solver。左邊是兩塊 pad 周圍的方框，切成三角形；每個三角形的底色是它的平均電位。右邊是電容對未知數個數作圖，未知數就是 solver 要找的節點電位，橫軸取對數。
+
+第 0 步：起始網格，80 個三角形、49 個未知數。它的 $C$ 約 343 fF/mm，高太多了。（方框比「介電質把場拉進去」那頁小，外牆截掉了一部分遠處的場，所以收斂後的 $C$ 低於那頁的 147 fF/mm。）
+
+點一下：加密。每一步把每條邊對半切，未知數個數大約變成四倍。$C$ 往下降：201、155、140，到 17 145 個未知數時是 135 fF/mm。虛線是下一頁最細的自適應網格，131.6 fF/mm。均勻網格仍比它高 2.7 %。
+
+轉場：「這些三角形大部分都浪費了。誤差到底在哪裡？」
+
+常見誤解：「看起來收斂的數字就是對的數字」。這裡均勻加密的每一步仍讓 $C$ 動了好幾個百分點；收斂要靠加密來檢查，不是用眼睛看。
+
+推導（這份簡報的 solver 做了什麼；方法見 Jin 2014）。電位寫成 $\phi\approx\sum_i\phi_iN_i$，其中 $N_i$ 在節點 $i$ 為 1、在其他節點為 0、在每個三角形裡是線性的。要求方程對每個 $N_j$ 成立（Galerkin），就把 $\nabla\cdot(\varepsilon\nabla\phi)=0$ 變成自由節點上的 $K\boldsymbol\phi=0$，其中 $K_{ij}=\int\varepsilon\nabla N_i\cdot\nabla N_j\,dA$，只需要每個三角形的三個角。導體上的節點保持它們的電位。solver 用共軛梯度法加對角預條件解這個系統，再把每個導體節點上的 $(K\boldsymbol\phi)_i$ 加起來得到電荷。電位固定時，有限元素的場存的能量總是偏多，所以網格加密時 $C=2W_E/V^2$ 從上方降向答案。驗證（check_solver.mjs）：填滿方框的平板給出 $\varepsilon A/d$，到 15 位數；一條 CPW 和文件站的保角映射電容 $4\varepsilon_0K(k_0)/K(k_0')$ 相差 0.15 %（SCQ Design，coplanar-waveguide）。
+:::
+
+### 網格要密在哪裡 {#adaptive-mesh data-askr-header='["方法","自適應網格"]'}
+
+::: rf-claim
+誤差集中在 pad 的邊緣，那裡的場最強。只在那裡加密，C 用一小部分的未知數就收斂。
+:::
+
+:::: {.rf-stage .rf-split .mx-ask-split data-askr-steps=""}
+
+::: mx-ask-panel
+
+::: mx-ask
+先猜：粗網格在誤差最大的地方亮起來。solver 會把新的三角形放在哪裡？
+:::
+
+::: {.mx-answer data-askr-from="1"}
+**放在四個 pad 邊緣。** 薄導體邊緣旁邊的場會無限增大，線性三角形在那裡最貼不上。自適應加密用大約二十六分之一的未知數，就到達最細均勻網格的 $C$。
+:::
+
+:::
+
+::: {.rf-figure data-askr-motion="mx-adaptive"}
+:::
+
+::::
+
+::: rf-source
+誤差指標：每條邊上 $\class{askr-hl-3}{\varepsilon}\,\partial\phi/\partial n$ 的跳躍（R. Verfürth，[*A Posteriori Error Estimation Techniques for Finite Element Methods*](https://doi.org/10.1093/acprof:oso/9780199679423.001.0001)，2013）；加密占總量一半的三角形（W. Dörfler，[SIAM J. Numer. Anal. 33, 1106 (1996)](https://doi.org/10.1137/0733054)），沿最長邊對分（M.-C. Rivara，[Int. J. Numer. Meth. Eng. 20, 745 (1984)](https://doi.org/10.1002/nme.1620200412)）。在這一頁求解。
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+網格要在哪裡加密？
+:::
+
+::: notes
+同樣的 pad、同樣的方框、同樣的起點。每個三角形的底色現在是它的誤差指標，用 hl-4，取對數。
+
+先問：solver 會在哪裡加密？讓大家指出來。
+
+點一下：自適應加密，一輪接一輪。每一輪 solver 先求解，估計每個三角形的誤差，標出加起來占總量一半的最少三角形，沿最長邊切開，再切開為了讓網格保持完整而必須切的鄰居。三角形堆積在四個 pad 邊緣。右邊的自適應點（實線）用 664 個未知數就到達最細均勻網格的 135 fF/mm，而均勻網格用了 17 145 個；接著在約 5 600 個時到達 131.6 fF/mm。
+
+轉場：「這是一種 solver。還有另外兩種。」
+
+常見誤解：「場大的地方要加密」。要加密的是場表示得不好的地方：邊緣旁邊的場又大又彎，但像兩板之間那樣大而均勻的場完全不需要加密。
+
+推導：薄導體邊緣旁邊，電位像 $\sqrt r$，所以場像 $1/\sqrt r$，沒有線性三角形跟得上。P1 元素的誤差指標是 $\eta_T^2=\tfrac12\sum_{E\subset\partial T}|E|^2[\varepsilon\,\partial\phi/\partial n]_E^2$，也就是三角形各邊上法向通量跳躍的平方，對精確的場它是零（Verfürth 2013）。標記用 Dörfler 的 bulk criterion，$\theta=0.5$；切割用 Rivara 的最長邊對分，加上保持相容的補切。這裡均勻加密的收斂大約是未知數 $N$ 的 $N^{-1/2}$；自適應大約是 $N^{-1}$。Palace 之類真正的 solver 在 3D 裡用高階元素做同樣的事。
+:::
+
+### 三種問題，三種 solver {#three-solvers data-askr-header='["求解器","問題類型"]'}
+
+::: rf-claim
+electrostatic solver 給電容矩陣，eigenmode solver 給佈局的複數頻率與場，driven solver 給每個 port 看到什麼。
+:::
+
+:::: {.rf-stage data-askr-steps=""}
+
+```{=html}
+<ol class="mx-cards">
+  <li class="mx-card" data-mx-card="1">
+    <div class="mx-card-face mx-card-front"><span class="mx-card-kind">Electrostatic</span><p>每個導體帶多少電荷？</p></div>
+    <div class="mx-card-face mx-card-back"><span class="mx-card-kind">Electrostatic</span>
+      <p><b>輸入</b> 每個導體的電位：一個接 1 V，其餘接 0 V</p>
+      <p><b>答案</b> 電容矩陣 <span class="rf-accent"><b>C</b></span></p>
+      <p class="mx-card-file">terminal-C.csv</p></div>
+  </li>
+  <li class="mx-card" data-mx-card="2">
+    <div class="mx-card-face mx-card-front"><span class="mx-card-kind">Eigenmode</span><p>佈局自己會在哪些頻率共振？</p></div>
+    <div class="mx-card-face mx-card-back"><span class="mx-card-kind">Eigenmode</span>
+      <p><b>輸入</b> 幾何、材料與邊界；沒有源</p>
+      <p><b>答案</b> 複數頻率、每個 mode 的場與它的 <i>Q</i></p>
+      <p class="mx-card-file">eig.csv</p></div>
+  </li>
+  <li class="mx-card" data-mx-card="3">
+    <div class="mx-card-face mx-card-front"><span class="mx-card-kind">Driven</span><p>驅動一個 port 時，每個 port 出來什麼？</p></div>
+    <div class="mx-card-face mx-card-back"><span class="mx-card-kind">Driven</span>
+      <p><b>輸入</b> port，以及掃頻時每個頻率的驅動</p>
+      <p><b>答案</b> S、Y 或 Z 參數</p>
+      <p class="mx-card-file">port-S.csv</p></div>
+  </li>
+</ol>
+```
+
+::::
+
+::: rf-source
+Palace 使用手冊，[Problem types](https://awslabs.github.io/palace/stable/guide/problem/)：Electrostatic（terminal-C.csv）、Eigenmode（eig.csv，附每個 mode 的品質因子）與 Driven（port-S.csv）。S、Y、Z 見 SCQ Design 文件站 · network-parameter-views。
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+哪個問題要用哪種 solver？
+:::
+
+::: notes
+三張卡、三個問題；每點一下翻開一張，看你要給 solver 什麼、它還你什麼。檔名是 Palace 的。
+
+第 1 下：electrostatic。輸入：每個導體的電位，每個導體解一次。答案：電容矩陣，也就是我們到目前為止做的一切。哪裡都沒有出現頻率。
+
+第 2 下：eigenmode。輸入：幾何、材料與邊界，沒有任何東西驅動它們。答案：結構自己共振的頻率，以複數表示，實部是頻率、虛部是衰減率，另外還有每個 mode 的場分布與品質因子 $Q$。
+
+第 3 下：driven。輸入：port，以及一個頻率接一個頻率的驅動。答案：每個頻率的網路參數，S、Y 或 Z。
+
+轉場：「一個 mode 長什麼樣子？看一個四分之一波長 resonator。」
+
+常見誤解：「eigenmode solver 也給耦合電容」。它給頻率與場；電容只能在一個模型裡從它們推出來。電路需要電容，就問 electrostatic solver。
+
+推導（Palace 使用手冊，Problem types）：electrostatic 問題輪流讓每個 terminal 接單位電壓，其他 terminal 與 ground 接零，寫出 Maxwell 電容矩陣；eigenmode 問題在目標頻率以上搜尋本徵頻率，連同品質因子寫出；driven 問題激發一個 port，寫出 S 的那一行。Z、Y、S 描述同一個線性網路，彼此可以精確轉換；差別在於其他 port 是開路、短路還是匹配（SCQ Design，network-parameter-views）。
+:::
+
+### 電路自己的音 {#eigenmode data-askr-header='["求解器","Eigenmode"]'}
+
+::: rf-claim
+eigenmode solver 找出佈局自己會共振的頻率：一個複數，實部是頻率，虛部說明共振衰減得多快。
+:::
+
+:::: {.rf-stage data-askr-steps=""}
+
+::: rf-equation
+$$\tilde\omega=\omega_0-i\frac{\kappa}{2},\qquad Q=\frac{\omega_0}{\kappa},\qquad f_0=\frac{v_p}{4\ell}$$
+:::
+
+::: {.rf-figure data-askr-motion="mx-eigenmode"}
+:::
+
+::::
+
+::: rf-source
+SCQ Design 文件站 · quarter-wave-resonator，式 (quarter-wave)，以及 quality-factor：自由的 mode 在它的 pole $\tilde\omega_0=\omega_0-i\kappa/2$ 共振（$e^{-i\omega t}$）。[示意]{.rf-tag} mode 的示意，不是解場：文件站的例子 $\ell=5$ mm、$v_p=1.2\times10^8$ m/s；取 $Q=30$ 讓衰減看得見。
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+eigenmode solver 給什麼？
+:::
+
+::: notes
+一個四分之一波長 resonator：一段長 $\ell$ 的共平面波導，左端短路接地，右端開路，右端再經一顆小電容耦合到 feedline。這張圖是依文件站模型畫的示意，不是解場。
+
+第 0 步：mode。沿線的電壓是四分之一個正弦波：短路端是零，開路端最大。它在時間上以 $f_0=v_p/4\ell$ 振盪，文件站的例子是 6 GHz，線上每一點一起擺動。
+
+點一下：讓它衰減。右邊的曲線是開路端的電壓。能量漏出去，這裡主要經由耦合電容，所以振幅以 $e^{-\kappa t/2}$ 下降。solver 把這件事回報成一個複數頻率：實部是 $\omega_0$，虛部是 $-\kappa/2$，$Q=\omega_0/\kappa$。真正的讀出 resonator 的 $Q$ 是好幾千；這裡取 30，讓你看得到衰減。
+
+轉場：「eigenmode solver 讓佈局自己響。driven solver 則從 port 推它。」
+
+常見誤解：「eigenmode solver 只有加上 feedline 才給 loaded $Q$」。沒錯：mode 只會經由模型裡有的東西損失能量。把 port 拿掉，$Q$ 就只剩 internal $Q$（SCQ Design，quality-factor）。
+
+推導（SCQ Design，quarter-wave-resonator，第 2 步）：短路端要求 $z=0$ 處 $V=0$，開路端要求 $z=\ell$ 處 $I=0$；放得進去的最低駐波是 $V\propto\sin(\pi z/2\ell)$，四分之一波長，所以 $f_0=v_p/4\ell=1.2\times10^8/(4\times5\ \mathrm{mm})=6$ GHz。在 $f_0$ 附近，從開路端看進去像一個並聯 LC，$Z_0=50\ \Omega$ 時 $C_r=\pi/(4\omega_0Z_0)\approx0.42$ pF、$L_r\approx1.7$ nH。在文件站的 $e^{-i\omega t}$ 慣例下，自由而有損耗的 mode 以 $e^{-i\tilde\omega_0t}$ 振盪，$\tilde\omega_0=\omega_0-i\kappa/2$：振幅以 $\kappa/2$ 衰減，能量以 $\kappa$ 衰減（SCQ Design，quality-factor，第 1 步）。$Q=30$ 時 $\kappa/2\pi=200$ MHz，能量約在 0.8 ns 內衰減。
+:::
+
+### port 看到什麼 {#driven data-askr-header='["求解器","Driven"]'}
+
+::: rf-claim
+driven solver 經由 port 推動佈局，一次一個頻率，記錄出來的東西。掃過 resonator，S₂₁ 長出一個凹陷，寬度就是線寬。
+:::
+
+:::: {.rf-stage data-askr-steps=""}
+
+::: rf-equation
+$$S_{21}(\omega)=1-\frac{\kappa_{\mathrm{ext}}/2}{\kappa/2-i(\omega-\omega_0)},\qquad\kappa=\kappa_{\mathrm{int}}+\kappa_{\mathrm{ext}}$$
+:::
+
+::: {.rf-figure data-askr-motion="mx-driven"}
+:::
+
+::::
+
+::: rf-source
+SCQ Design 文件站 · transmission-zero（notch resonator）與 network-parameter-views。[示意]{.rf-tag} 文件站的 notch 模型，不是解場：$\omega_0/2\pi=6$ GHz、$\kappa_{\mathrm{int}}/2\pi=0.5$ MHz、$\kappa_{\mathrm{ext}}/2\pi=1.5$ MHz。更多見範例 [讀懂一個共振](../s21-linewidth/index.html)。
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+driven solver 給什麼？
+:::
+
+::: notes
+同一個 resonator，現在掛在 port 1 與 port 2 之間的 feedline 旁邊。driven solver 在一個頻率把波送進 port 1，解出場，記下從 port 2 出來的波：一個 $S_{21}$ 的值。然後換下一個頻率。
+
+第 0 步：設定，以及遠低於共振的前幾個頻率：$|S_{21}|\approx1$，波直接通過。
+
+點一下：掃頻。一點一點地，6 GHz 處出現凹陷。在凹陷底部，經過 resonator 的波抵消了大部分直接通過的波；剩下的部分，這裡是 $\kappa_{\mathrm{int}}/\kappa=0.25$，由內部損耗決定。凹陷的全寬是線寬 $\kappa$，2 MHz。
+
+轉場：「三種 solver。輪到你們選了。」
+
+常見誤解：「$S_{21}$ 的凹陷代表 resonator 吸收了功率」。沒有內部損耗時什麼都沒被吸收：功率被反射回 port 1（SCQ Design，transmission-zero）。
+
+推導（SCQ Design，transmission-zero，notch resonator）：從 port 1 到 port 2 的波有兩條路，沿著線直走，以及進入 resonator 再回來。後者是 $-(\kappa_{\mathrm{ext}}/2)/(\kappa/2-i(\omega-\omega_0))$；在 $\omega_0$ 是 $-\kappa_{\mathrm{ext}}/\kappa$，所以 $S_{21}(\omega_0)=\kappa_{\mathrm{int}}/\kappa$。從量到或模擬出的凹陷讀出 $\kappa_{\mathrm{int}}$ 與 $\kappa_{\mathrm{ext}}$，是範例「讀懂一個共振」的主題。場 solver 會由佈局給出同樣的曲線；這裡的曲線是文件站的模型，用來說明 driven 掃頻回傳的是什麼。
+:::
+
+### 選一個 solver {#pick-a-solver data-askr-header='["選擇"]'}
+
+::: rf-claim
+揭曉之前，為每個設計問題選一種 solver。
+:::
+
+:::: {.rf-stage .rf-split .mx-ask-split data-askr-steps=""}
+
+::: mx-ask-panel
+
+::: mx-ask
+投票：electrostatic、eigenmode 還是 driven？
+:::
+
+```{=html}
+<div class="mx-picks">
+  <label for="pick-coupling"><span class="mx-pick-question">1 · qubit 與 resonator 的耦合電容</span>
+    <input id="pick-coupling" type="range" min="0" max="3" step="1" value="0" data-askr-presenter-sync>
+    <span class="mx-pick-scale" aria-hidden="true"><span>?</span><span>靜電</span><span>模態</span><span>驅動</span></span>
+  </label>
+  <label for="pick-readout"><span class="mx-pick-question">2 · 讀出 resonator 的頻率與 <i>Q</i></span>
+    <input id="pick-readout" type="range" min="0" max="3" step="1" value="0" data-askr-presenter-sync>
+    <span class="mx-pick-scale" aria-hidden="true"><span>?</span><span>靜電</span><span>模態</span><span>驅動</span></span>
+  </label>
+  <label for="pick-isolation"><span class="mx-pick-question">3 · 兩個 port 之間的隔離度</span>
+    <input id="pick-isolation" type="range" min="0" max="3" step="1" value="0" data-askr-presenter-sync>
+    <span class="mx-pick-scale" aria-hidden="true"><span>?</span><span>靜電</span><span>模態</span><span>驅動</span></span>
+  </label>
+</div>
+```
+
+:::
+
+::: {.rf-figure data-askr-motion="mx-pick"}
+:::
+
+::::
+
+::: rf-source
+solver 的分類依 Palace 使用手冊的 [Problem types](https://awslabs.github.io/palace/stable/guide/problem/)；靜電圖像的適用條件取自 SCQ Design 文件站 · maxwell-capacitance-matrix。[示意]{.rf-tag} 「一張佈局，三種答案」的佈局。
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+你會選哪一個？
+:::
+
+::: notes
+互動題。關於「一張佈局，三種答案」那張佈局的三個設計問題，每個都標在圖上。每一題先投票，再把它的滑桿設成靜電、模態或驅動。滑桿在講者畫面裡同步。
+
+點一下：答案與理由。
+
+1. qubit 與讀出 resonator 之間的耦合電容：**electrostatic**。它是兩塊遠小於波長的金屬之間存的能量；每個導體解一次就有了。
+2. 讀出 resonator 的頻率與 $Q$：**eigenmode**。它的頻率是整個結構的一個 mode；四分之一波長的線和波長一樣長，靜態圖像不成立，而模型裡包含 feedline 時，mode 的虛部給出 loaded $Q$。
+3. 兩個 port 之間的隔離度：**driven**。隔離度是兩個 port 之間的 $|S_{21}|$，是對每個頻率驅動的響應。
+
+轉場：「帶三個問題回去。」
+
+常見誤解：「eigenmode 求解也給隔離度」。它給 mode；每個 mode 有多少到達 port，取決於驅動與匹配，只有 driven 求解包含這些。
+
+推導：沒有新的。經驗法則就是文件站的適用條件：靜電矩陣只描述遠小於波長的導體存的電能；損耗、線寬或 port 的散射，需要頻域問題（SCQ Design，maxwell-capacitance-matrix，適用條件）。
+:::
+
+### 三個問題 {#discussion data-askr-header='["討論"]'}
+
+:::: {.rf-stage data-askr-steps=""}
+
+::: {.rf-questions}
+
+1. [你的模擬方框外牆接地。電容矩陣裡哪些數字會因此改變？]{.rf-question}
+
+   [**提示。** 主要是列和：停在外牆上的場算成對地電容。把外牆移遠或改成開放，看 $C_m$ 怎麼變。]{.rf-hint data-askr-from="1"}
+
+1. [$C$ 已經在網格上收斂到 0.1 %。耦合現在也準到 0.1 % 了嗎？]{.rf-question}
+
+   [**提示。** 只有數值的部分。金屬厚度、基板的 $\varepsilon_r$ 與蝕刻後的縫寬也都會影響，而網格對它們什麼都說不了。]{.rf-hint data-askr-from="2"}
+
+1. [一條 5 mm 長的 feedline 傳 7 GHz。它能當電容矩陣的一個節點嗎？]{.rf-question}
+
+   [**提示。** 不能：在矽上 7 GHz 的波長約 1.7 cm，5 mm 將近它的三分之一，所以整條線不是同一個電位。要用每單位長度的電容與傳輸線。]{.rf-hint data-askr-from="3"}
+
+:::
+
+::::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: notes
+每一題先問，讓大家回答之後再給提示。
+
+1. ground 是所有接 0 V 的導體與邊界。停在接地外牆上的場會落進列和 $C_m$，即使真正的封裝在那裡可能沒有金屬。非對角的耦合變得比較少。讓 solver 列出一個有名字的 ground 導體，把每個列和分成對那個 ground 的電容與其餘部分（SCQ Design，maxwell-capacitance-matrix，適用條件）。
+2. 網格收斂控制的是其中一種誤差。模型的輸入，像是金屬的厚度與邊緣、低溫下基板的介電常數、蝕刻後的縫寬，每一項讓 $C$ 變動都超過 0.1 %。而耦合 $g$ 還和電路裡其他的電容有關。
+3. 矽上 CPW 的波長是 $v_p/f\approx1.2\times10^8/7\times10^9\approx17$ mm；5 mm 將近它的三分之一，所以沿線的電位不是一個值。要在傳輸線模型裡用每單位長度的電容 $\mathbf C'$，或把線切成很短的幾段（SCQ Design，maxwell-capacitance-matrix，自我測驗 5）。
+
+轉場：「這些是要帶走的。」
+
+常見誤解：「網格更細就什麼都解決了」。它只解決離散化誤差。
+
+沒有新的推導；每個提示都指回一頁。
+:::
+
+### 要記住的事 {#takeaways data-askr-header='["總結"]'}
+
+```{=html}
+<ol class="rf-takeaways">
+  <li><div class="rf-glyph" data-askr-motion="mx-glyph" data-glyph="column"></div>
+    <p>讓一個導體接 <span class="askr-hl-1">1 V</span>、其餘接 0 V：電荷就是電容矩陣的一行。<small>一塊導體接 1 V</small></p></li>
+  <li><div class="rf-glyph" data-askr-motion="mx-glyph" data-glyph="read"></div>
+    <p>非對角元素取負號，是兩個導體<span class="rf-accent">之間的電容</span>；一列加起來，是<span class="askr-hl-2">對地電容</span>。<small>讀懂矩陣 · 浮接的金屬</small></p></li>
+  <li><div class="rf-glyph" data-askr-motion="mx-glyph" data-glyph="fringe"></div>
+    <p>在晶片上，邊緣與<span class="askr-hl-3">基板</span>貢獻了大部分的電容；εA/d 幾乎看不到它們。<small>為什麼不用 εA/d · 場從邊緣漏出去 · 介電質把場拉進去</small></p></li>
+  <li><div class="rf-glyph" data-askr-motion="mx-glyph" data-glyph="mesh"></div>
+    <p>在誤差所在的邊緣加密<span class="askr-hl-4">網格</span>，並問 solver 電路要的那個問題。<small>網格要密在哪裡 · 三種問題，三種 solver</small></p></li>
+</ol>
+```
+
+::: notes
+四句話，一句一個想法。每個圖示是它出處那一頁的動作，頁名寫在句子下面。
+
+1. 每個導體解一次：它接 1 V、其餘接 0 V；每伏特的電荷是 Maxwell 電容矩陣的一行。
+2. 非對角元素取負號是導體之間的電容；列和是對地電容。浮接的金屬要用零電荷消去，絕不能直接刪掉。
+3. 共平面的金屬全身都是邊緣：電容來自邊緣場與基板，εA/d 幾乎全部漏掉。
+4. 把未知數放在誤差所在的地方，並依問題選 solver：存的能量、共振，還是 port。
+
+轉場：「接下來是每一頁的出處；備用頁說明矩陣為什麼對稱。」
+
+常見誤解：「solver 的矩陣可以直接貼進電路當支路電容」。先讀懂它：對角元素不是對地電容。
+
+這頁沒有推導。
+:::
+
+### 參考資料 {#references data-askr-header='["參考資料"]'}
+
+::: rf-sources
+
+::: rf-source-kb
+[SCQ Design 文件站]{.rf-kicker}
+
+- maxwell-capacitance-matrix：每次求解一行、支路電容、能量與對稱性、浮接金屬、適用條件、自我測驗
+- kron-reduction 與 node-flux-circuit：Schur complement、電路的電容矩陣
+- coplanar-waveguide：矽的 $\varepsilon_r=11.7$、$\varepsilon_{\mathrm{eff}}\approx(\varepsilon_r+1)/2$、CPW 驗證
+- quarter-wave-resonator、quality-factor、transmission-zero、network-parameter-views：mode、pole、notch，以及 S、Y、Z
+
+[`OrcaLovePenguin/SCQ-Design` 在 `d7c233e` 的 `docs/knowledge/` 頁面。不在這些頁面裡的：有限元素法與它的加密，取自右邊的書與論文。]{.rf-muted-note}
+:::
+
+::: rf-source-papers
+[solver、方法與論文]{.rf-kicker}
+
+- AWS Labs，Palace 使用手冊：[Problem types](https://awslabs.github.io/palace/stable/guide/problem/) 與 [Boundary conditions](https://awslabs.github.io/palace/stable/guide/boundaries/)
+- J.-M. Jin，*The Finite Element Method in Electromagnetics*，第 3 版（[Wiley-IEEE，2014](https://www.wiley.com/en-us/The+Finite+Element+Method+in+Electromagnetics%2C+3rd+Edition-p-9781118571361)）
+- R. Verfürth，*A Posteriori Error Estimation Techniques for Finite Element Methods*（[Oxford，2013](https://doi.org/10.1093/acprof:oso/9780199679423.001.0001)）
+- W. Dörfler，[SIAM J. Numer. Anal. 33, 1106 (1996)](https://doi.org/10.1137/0733054)
+- M.-C. Rivara，[Int. J. Numer. Meth. Eng. 20, 745 (1984)](https://doi.org/10.1002/nme.1620200412)
+- A. Reibiger，[Adv. Radio Sci. 1, 63 (2003)](https://doi.org/10.5194/ars-1-63-2003)
+- F. Dörfler and F. Bullo，[IEEE Trans. Circuits Syst. I 60, 150 (2013)](https://arxiv.org/abs/1102.2950)
+- M. Göppl et al.，[J. Appl. Phys. 104, 113904 (2008)](https://doi.org/10.1063/1.3010859)
+
+[報告裡的每個數字都是示意值。電容由這份簡報自己的 2D solver（slides/maxwell-circuit/assets/field-solver.js）在各頁算出，每 mm 長度；mode 與 S₂₁ 掃頻是文件站的模型，不是解場。]{.rf-muted-note}
+:::
+
+:::
+
+::: notes
+報告裡每一個物理敘述都追溯到這些出處之一。文件站定下慣例：Maxwell 電容矩陣，每個導體解一次得到一行；支路電容由取負號與列和讀出；mode 與 notch 用 $e^{-i\omega t}$。
+
+我們自己的部分：投影片上的 2D solver，線性三角形、共軛梯度、邊上跳躍的誤差指標、Dörfler 標記與 Rivara 對分，取自方法的出處；它的驗證在 slides/maxwell-circuit/check_solver.mjs。CPW 驗證把它和文件站的保角映射公式比較。
+
+轉場：「開放提問；如果有人問矩陣為什麼對稱，備用頁就在後面。」
+
+常見誤解：「2D 截面就給出晶片的電容」。它給的是長導體每單位長度的電容；有限大小的 pad 需要 3D 求解，那正是 Palace 的用途。
+
+這頁沒有推導。
+:::
+
+### 能量的觀點 {#energy-view data-askr-header='["備用","能量"]'}
+
+::: rf-claim
+場的能量是電位的二次式，裡面的矩陣就是電容矩陣。能量不在乎充電的順序：矩陣是對稱的。
+:::
+
+:::: {.rf-stage .rf-split .mx-energy data-askr-steps="" style="--rf-figure-width: 560px"}
+
+::: {.rf-figure data-askr-motion="mx-energy"}
+:::
+
+::: rf-steps
+
+[**能量。** 讓所有導體一起從零充電：$W_E=\tfrac12\mathbf V^\top\mathbf C_{\mathrm{Maxwell}}\mathbf V$。]{.rf-step data-askr-from="0"}
+
+[**對稱。** 先充 $m$ 再充 $n$，或先 $n$ 再 $m$：交叉項是 $C_{mn}V_mV_n$ 或 $C_{nm}V_nV_m$，而能量相同：$C_{mn}=C_{nm}$。]{.rf-step data-askr-from="1"}
+
+[**由能量算。** $W_E(1,1)=\tfrac12(C_{11}+2C_{12}+C_{22})$：兩次求解的能量給出 $C_{12}$。]{.rf-step data-askr-from="2"}
+
+:::
+
+::::
+
+::: rf-source
+SCQ Design 文件站 · maxwell-capacitance-matrix，第 2 步與它的數學細節；Palace 由場能量讀出非對角元素（Palace reference，Electrostatic simulations）。在這一頁求解：「一塊導體接 1 V」的晶片。
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+電容矩陣為什麼對稱？
+:::
+
+::: notes
+備用頁，給「矩陣為什麼對稱？」這個問題。
+
+第 0 步：讓所有電位一起升高，$\mathbf V(s)=s\mathbf V$，$s$ 從 0 到 1。做的功是 $\int\mathbf V^\top d\mathbf Q=\int_0^1s\,\mathbf V^\top\mathbf C\mathbf V\,ds=\tfrac12\mathbf V^\top\mathbf C\mathbf V$。圖上是 solver 為這顆晶片算出的三個能量：只有 pad 1 接 1 V、只有 pad 2、兩塊都接。
+
+第 1 下：先充導體 $m$：$\tfrac12C_{mm}V_m^2$。再把 $n$ 從 0 充到 $V_n$：$\tfrac12C_{nn}V_n^2$，加上 $m$ 的電荷改變時維持它在 $V_m$ 所做的功 $C_{mn}V_mV_n$。換個順序，交叉項是 $C_{nm}V_nV_m$。兩種順序最後是同一個場，而場的能量只取決於場，所以 $C_{mn}=C_{nm}$。
+
+第 2 下：兩塊 pad 都接 1 V：$W_E(1,1)=\tfrac12(C_{11}+2C_{12}+C_{22})$，所以以 1 V² 為單位，$C_{12}=W_E(1,1)-W_E(1,0)-W_E(0,1)$。圖上用 solver 的能量做這個減法，得到和電荷一樣的 $-38$ fF/mm。Palace 就是這樣算它的非對角元素。
+
+轉場：「回到提問。」
+
+常見誤解：「對稱需要對稱的佈局」。這裡兩塊 pad 寬度不同，矩陣照樣對稱，因為能量是對稱的。
+
+它也是正定的：只要任何 $V_m\neq0$，$W_E=\tfrac12\int\varepsilon|\nabla\phi|^2dV>0$（SCQ Design，maxwell-capacitance-matrix，第 2 步，數學細節；Reibiger 2003 用 Green 定理證明對稱性）。
+:::

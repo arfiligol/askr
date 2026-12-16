@@ -93,6 +93,12 @@ DECKS = (
         "index.html",
         "four-wave-mixing-portable.html",
     ),
+    PortableDeck(
+        "maxwell-circuit",
+        "maxwell-circuit",
+        "index.html",
+        "maxwell-circuit-portable.html",
+    ),
 )
 
 
