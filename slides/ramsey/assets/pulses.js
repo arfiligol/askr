@@ -128,6 +128,11 @@
       kit.set(marker, { cx: plotX(theta), cy: plotY(population(theta, detuning)) });
     }, { onStep: () => { replayed = 0; } });
 
+    // `timed` restarts its clock on start and stop, so the replay offset must restart with it.
+    const { start, stop } = figure;
+    figure.start = () => { replayed = 0; lastSeconds = 0; start(); };
+    figure.stop = () => { replayed = 0; lastSeconds = 0; stop(); };
+
     root.addEventListener("click", () => {
       if (ctx.still || !Number.isFinite(lastSeconds)) return;
       replayed = lastSeconds;

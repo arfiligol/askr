@@ -36,15 +36,17 @@
       };
     },
     fan(root) {
-      return fanIcon(root, (u, delta) => delta * 2.4 * u, (u) => Math.exp(-2.2 * u));
+      return fanIcon(root, (u, delta) => delta * 2.4 * u, (u) => Math.exp(-2.2 * u), () => 0);
     },
     echo(root) {
       // Opens for the first half, closes on the mirror side for the second.
-      return fanIcon(root, (u, delta) => (u < 0.5 ? delta * 2.4 * u : Math.PI - delta * 2.4 * (1 - u)), (u) => Math.exp(-2.2 * (u < 0.5 ? u : 1 - u)));
+      return fanIcon(root, (u, delta) => (u < 0.5 ? delta * 2.4 * u : Math.PI - delta * 2.4 * (1 - u)), (u) => Math.exp(-2.2 * (u < 0.5 ? u : 1 - u)), (u) => (u < 0.5 ? 0 : Math.PI));
     }
   };
 
-  const fanIcon = (root, angle, length) => {
+  // `centre(u)` is the direction of the mean arrow: it stays on the unflipped axis
+  // for a plain fan and mirrors to π after the refocusing pulse for the echo.
+  const fanIcon = (root, angle, length, centre) => {
     const cx = 56;
     const cy = 46;
     const r = 38;
@@ -58,9 +60,9 @@
         const theta = angle(u, delta);
         kit.set(faint[k], { x2: cx + r * Math.cos(theta), y2: cy + r * Math.sin(theta) });
       });
-      const centre = u < 0.5 ? 0 : Math.PI;
+      const direction = centre(u);
       const l = length(u);
-      kit.set(mean, { x2: cx + r * l * Math.cos(centre), y2: cy + r * l * Math.sin(centre) });
+      kit.set(mean, { x2: cx + r * l * Math.cos(direction), y2: cy + r * l * Math.sin(direction) });
     };
   };
 
