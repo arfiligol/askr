@@ -1,11 +1,11 @@
 ---
-title: Claude artifact build
+title: Claude Artifacts
 description: Write a slide deck directly for Claude's artifact gallery.
 ---
 
 ## When to use it {#when}
 
-Choose this output when an audience will view the slides in Claude's artifact gallery with network access. Confirm the [requested deliverables](authoring.qmd) before writing.
+Choose this output when an audience will view the slides in Claude's artifact gallery with network access. Confirm the [requested deliverables](authoring.qmd) before writing. Confirm access to Claude’s artifact tool. If unavailable, deliver the HTML and mark publication as pending.
 
 ## Write the artifact directly {#make}
 
@@ -15,26 +15,30 @@ Choose this output when an audience will view the slides in Claude's artifact ga
    curl -fsSL -o talk-claude.html https://cdn.jsdelivr.net/npm/askr-slides@0.20.0/dist/artifact-template.html
    ```
 
-2. Read the template. Update `<title>` and replace the four `<section>` elements inside `.reveal .slides` with your content, keeping stable IDs, header paths, footer questions and speaker notes. Follow the [standalone HTML tutorial](authoring-html.qmd) for slide markup and [Motion and time-lapse](authoring-motion.qmd) for animation. Uncomment the pinned Plotly script if needed.
-3. Keep Reveal.js, MathJax and Askr runtime references pinned to their CDN versions. Write the requested Quarto and offline sources separately using their respective tutorials. Package the offline source using the [offline workflow](authoring-html.qmd).
+2. Read the template. Set the page description and update `<title>`. Replace the four `<section>` elements inside `.reveal .slides` with your content, keeping stable IDs, header paths, footer questions and speaker notes. Follow the [standalone HTML tutorial](authoring-html.qmd) for slide markup and [Motion and time-lapse](authoring-motion.qmd) for animation. Uncomment the pinned Plotly script if needed.
+3. Keep Reveal.js, MathJax and Askr runtime references pinned to their CDN versions. Write the requested Quarto and offline sources separately using their respective tutorials. Package the offline source using the [offline workflow](delivery-portable.qmd#html-portable).
 4. Compare slide order, headings, equations, figures, notes and theme settings across the requested outputs. Test interactions in each supported viewer.
 
 ## Publish with Claude's artifact tool {#publish}
 
-1. Check the file size and CDN references. The template is about 7 KB. Verify the pinned package version exists on npm.
+1. Check the file size and CDN references. The template is about 7 KB. Verify the pinned package version exists on npm. Keep third-party libraries on the CDN and leave the authored HTML intact.
 2. Read the whole HTML file with the Read tool before publishing. The artifact tool requires agents to read every file they publish that they did not write.
-3. Call the artifact tool's `guide`, publish the HTML artifact and give the user its link. The artifact starts private.
-4. Open the artifact and verify layout, navigation, formulas, animation and timeline. Report any viewer limitations.
+3. Call the artifact tool's `guide` and follow its current publishing instructions. Supply `talk-claude.html` as the entry file with a title and short description. Publish privately, then return its link to the user. If publishing fails, report the tool error and retain the source file.
 
 ## Example agent request
 
 > Produce a Quarto article and deck, an offline HTML playback file and a Claude artifact for the same lesson. Write each source using the relevant Askr tutorial. Keep slide IDs, content, equations and visual roles consistent. Check every output in its intended viewer and report differences.
 
-A ChatGPT gallery version can be requested separately. Verify the available publishing tool and its current restrictions before choosing its template and claiming compatibility.
+For ChatGPT Sites, follow the [ChatGPT Sites publishing guide](delivery-sites.qmd).
 
 ## Limits {#limits}
 
 - The artifact needs network access to load pinned libraries from jsDelivr. An unpublished package version returns 404.
-- Presenter View is hidden because the artifact viewer blocks popups. Notes remain in the source. Use the [offline file](authoring-html.qmd) for Presenter View.
+- Presenter View is hidden because the artifact viewer blocks popups. Notes remain in the source. Use the [offline file](delivery-portable.qmd) for Presenter View.
 - MathJax speech and braille require worker requests that the viewer blocks. Formulas and `\class` highlighting remain available.
 - Publish each language separately. The artifact tool has a 16 MiB per-file limit.
+- For an important talk, also carry an offline single file as a backup; see [the backup advice](delivery.qmd#offline-backup).
+
+## Check the published artifact {#verify}
+
+Open the artifact and verify the cover, section headers, footers and page numbers. Check navigation, theme and light/dark switching, formula highlighting, animation and timeline playback. Use slide anchors for inspection when interaction is unavailable, and identify checks that require the user to click. Report viewer limitations.

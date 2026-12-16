@@ -125,22 +125,31 @@ website:
       contents:
         - text: "Overview"
           href: slides/index.qmd
-        - section: "Tutorial"
+        - text: "Examples"
+          href: slides/examples.qmd
+        - section: "Write"
           href: slides/authoring.qmd
           contents:
             - text: "Quarto"
               href: slides/authoring-quarto.qmd
             - text: "Standalone HTML + Reveal.js"
               href: slides/authoring-html.qmd
-            - text: "Advanced integrations"
-              href: slides/authoring-advanced.qmd
             - text: "Motion and time-lapse"
               href: slides/authoring-motion.qmd
-            - text: "Claude artifact build"
+            - text: "Bilingual decks and interactive charts"
+              href: slides/authoring-bilingual.qmd
+        - section: "Deliver"
+          href: slides/delivery.qmd
+          contents:
+            - text: "Offline single file (recommended)"
+              href: slides/delivery-portable.qmd
+            - text: "On a Quarto site"
+              href: slides/delivery-site.qmd
+            - text: Claude Artifacts
               href: slides/delivery-artifact.qmd
-        - text: "Examples"
-          href: slides/examples.qmd
-        - text: "Presentation controls"
+            - text: ChatGPT Sites
+              href: slides/delivery-sites.qmd
+        - text: "Present"
           href: slides/controls.qmd
     - id: usage
       title: "Pages"

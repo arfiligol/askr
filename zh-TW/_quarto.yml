@@ -112,22 +112,31 @@ website:
       contents:
         - text: 總覽
           href: slides/index.qmd
-        - section: 教學
+        - text: 範例
+          href: slides/examples.qmd
+        - section: 寫作
           href: slides/authoring.qmd
           contents:
             - text: Quarto
               href: slides/authoring-quarto.qmd
             - text: 獨立 HTML 與 Reveal.js
               href: slides/authoring-html.qmd
-            - text: 進階整合
-              href: slides/authoring-advanced.qmd
             - text: 動畫與縮時回放
               href: slides/authoring-motion.qmd
-            - text: Claude 成品版
+            - text: 雙語簡報與互動圖表
+              href: slides/authoring-bilingual.qmd
+        - section: 交付
+          href: slides/delivery.qmd
+          contents:
+            - text: 離線單檔（建議）
+              href: slides/delivery-portable.qmd
+            - text: 放在 Quarto 網站
+              href: slides/delivery-site.qmd
+            - text: Claude Artifacts
               href: slides/delivery-artifact.qmd
-        - text: 範例
-          href: slides/examples.qmd
-        - text: 操作說明
+            - text: ChatGPT Sites
+              href: slides/delivery-sites.qmd
+        - text: 呈現
           href: slides/controls.qmd
     - id: usage
       title: 頁面

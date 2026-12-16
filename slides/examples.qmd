@@ -53,4 +53,4 @@ Each link opens the same presentation. Change the theme or appearance from the p
 | Nordic Calm | [Light](floating-2q1c/slides.html?theme=nordic-calm&mode=light){aria-label="Nordic Calm Light"} | [Dark](floating-2q1c/slides.html?theme=nordic-calm&mode=dark){aria-label="Nordic Calm Dark"} |
 | Coffee Terminal | [Light](floating-2q1c/slides.html?theme=coffee-terminal&mode=light){aria-label="Coffee Terminal Light"} | [Dark](floating-2q1c/slides.html?theme=coffee-terminal&mode=dark){aria-label="Coffee Terminal Dark"} |
 
-See the [presentation controls](controls.qmd) for keyboard shortcuts and using two displays. The [authoring tutorial](authoring.qmd) covers both outputs and slide layouts.
+See the [presentation controls](controls.qmd) for keyboard shortcuts and using two displays. The [writing guide](authoring.qmd) covers both outputs and slide layouts; [delivery](delivery.qmd) covers sharing a deck.

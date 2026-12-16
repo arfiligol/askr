@@ -1,9 +1,22 @@
 ---
 title: Slides overview
-description: Author Askr slides with Quarto or HTML and bring a deck to another computer.
+description: What Askr slides are, how you write them, and how you deliver them.
 ---
 
-Start with the [list of deliverables](authoring.qmd). You can request a Quarto source, an offline HTML file and a [Claude artifact](delivery-artifact.qmd) together. Write each from the same slide plan using its own template.
+Askr slides are Reveal.js decks with Askr's four palettes in light and dark, a Contents panel, a presenter view with notes and memos, and optional motion. Two choices shape your work: **how you write** the deck and **how you deliver** it. They are independent, and the table shows which pairs Askr supports.
+
+Confirm the [requested outputs](authoring.qmd) first. [ChatGPT Sites](delivery-sites.qmd) can serve your offline HTML unchanged. For [Claude Artifacts](delivery-artifact.qmd), use the dedicated template.
+
+## Write × deliver {#matrix}
+
+| How you write | Offline file (recommended) | Quarto site | Claude Artifacts | ChatGPT Sites |
+|---|---|---|---|---|
+| [Quarto](authoring-quarto.qmd) | Package the deck | Article and slides | Write a separate HTML edition | Serve the packaged file |
+| [HTML](authoring-html.qmd) | Package the deck | Host the folder separately | Use the [artifact template](delivery-artifact.qmd) | Serve the packaged file |
+
+[Choose a delivery format](delivery.qmd) explains each column. The offline single file is the recommended default: it is the most stable and needs no network.
+
+## Write
 
 :::: {.askr-grid}
 ::::: {.askr-card}
@@ -26,15 +39,17 @@ palettes, layouts, and presenter controls on a static site.
 :::::
 ::::
 
-To present away from your site, follow the [portable HTML instructions](controls.qmd#portable-html).
-
 To make a slide move, follow [Motion and time-lapse](authoring-motion.qmd).
 It covers step stages, scripted figures, highlight colours and a timeline that
-replays a record of work.
+replays a record of work. For paired languages and interactive charts, see
+[Bilingual decks and interactive charts](authoring-bilingual.qmd).
+
+## Deliver
+
+[Choose a delivery format](delivery.qmd) compares the options. Each has its own page: the [offline single file](delivery-portable.qmd) (recommended), [on a Quarto site](delivery-site.qmd), [Claude Artifacts](delivery-artifact.qmd) and [ChatGPT Sites](delivery-sites.qmd).
 
 ## Browse examples and controls
 
-- [Examples](examples.qmd) includes the 2Q1C scientific article and deck, plus
-  presentation palette comparisons.
+- [Examples](examples.qmd) includes the Ramsey and agent-round motion decks and the 2Q1C scientific article and deck, plus presentation palette comparisons.
 - [Presentation controls](controls.qmd) explains navigation and presenter
   tools.

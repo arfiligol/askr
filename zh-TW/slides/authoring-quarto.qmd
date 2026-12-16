@@ -124,7 +124,7 @@ $$ {#eq-normal-mode}
 ::::
 ```
 
-每個成為投影片的標題都有固定的 `id`（如 `{#circuit-model}`）。翻譯版本沿用相同的 ID，[雙語配對](authoring-advanced.qmd#paired-languages)才能保留目前投影片並共用講者備忘錄。圖片與說明適合用 `.columns` 並排；精簡比較可用 `.askr-row-guides`；公式需要緊湊排版時，可用 `.askr-derivation` 群組呈現。每張投影片聚焦在論述的一個步驟。
+每個成為投影片的標題都有固定的 `id`（如 `{#circuit-model}`）。翻譯版本沿用相同的 ID，[雙語配對](authoring-bilingual.qmd#paired-languages)才能保留目前投影片並共用講者備忘錄。圖片與說明適合用 `.columns` 並排；精簡比較可用 `.askr-row-guides`；公式需要緊湊排版時，可用 `.askr-derivation` 群組呈現。每張投影片聚焦在論述的一個步驟。
 
 ## 3. 從同一份來源建置兩種格式
 
@@ -179,7 +179,7 @@ Quarto 會在專案設定的輸出目錄中，將兩份 HTML 放在同一個位�
 |---|---|---|
 | Askr 契約 | 投影片標題上的 `data-askr-header`（一到三個字串的 JSON 陣列）；作為投影片直接子元素的 `.footer` 區塊，會取代全份簡報的 `footer`；以 `slide-number: c` 顯示原生頁碼；以 `title-slide-attributes` 設定封面的頁首路徑 | 本頁 |
 | 可選的呈現慣例 | 一到兩級頁首（需要時才用第三級）；以問句作為頁尾標籤；`.askr-section` 章節頁；只用全份簡報的 `footer`；靜態圖片；概念式標題 | 每份簡報自行選擇，皆非必要；範例只展示其中一種一致的組合 |
-| 需額外整合 | 互動式 Plotly 圖表；離線交付；翻譯版本 | [進階整合](authoring-advanced.qmd) |
+| 需額外整合 | 互動式 Plotly 圖表；翻譯版本；離線交付 | [雙語簡報與互動圖表](authoring-bilingual.qmd)；[交付](delivery.qmd) |
 
 目錄會以第一級標籤歸納連續投影片，再列出各頁標題供跳轉。沒有 `data-askr-header` 的投影片，沿用前一張有設定路徑的 `.askr-section` 章節頁路徑；章節頁沒有設定時，則沿用該章節頁標題。沒有 `.footer` 的投影片會顯示全份簡報的 `footer`（若有設定），頁碼則兩種情況都會顯示。[獨立 HTML 範例](authoring-html.qmd)展示如何用這套方式組織沒有分隔頁的雙語簡報。
 
@@ -192,22 +192,9 @@ format:
       data-askr-header: '`[&quot;導論&quot;]`{=html}'
 ```
 
-## 離線交付 {#offline-delivery}
+## 交付簡報 {#offline-delivery}
 
-從[浮接式 2Q1C 投影片範例](examples.qmd#floating-2q1c)開啟英文或繁中簡報，按 <kbd>S</kbd> 開啟講者檢視，再選擇**講者檔案** → **匯出 HTML**。瀏覽器下載的是事先打包好的檔案；講者檢視不會在你點擊當下即時打包。直接用瀏覽器開啟該 `.html` 檔即可播放，無需安裝 Quarto 或啟動網站伺服器。投影片和內嵌資源可離線播放，外部參考資料的連結需要網路。請在 `.qmd` 來源檔繼續編輯，並以獨立 JSON 檔匯出講者備忘錄。
-
-打包成品來自固定的步驟，指令見[進階整合](authoring-advanced.qmd#quarto-portable)。
-
-1. 以 `embed-resources` 與 `self-contained-math` 建置每種語言。
-2. 準備固定版本的離線資源。
-3. 對兩份建置結果執行 portable 封裝器。
-4. 將封裝成品隨網站發布。
-5. 在每份簡報以 `rel="askr-portable-html"` 連結它；**匯出 HTML** 下載的就是這個連結的檔案。
-
-目前有兩項限制：
-
-- `quarto add arfiligol/askr@v0.20.0` 安裝的是 extension（兩種格式及其執行環境）。準備與封裝腳本在 Askr 原始碼庫，文件站也是用它們建置下載檔；安裝 extension 並不會取得這些腳本。
-- 封裝器需要雙語成對輸入：`--en-html` 與 `--zh-tw-html` 都要提供，彼此以 alternate 連結，且投影片 ID 相符。單語簡報可以建置並作為一般頁面分享，但不能走這條流程。需要單語封裝請另提功能需求，不要複製假翻譯來湊成對。
+同一份來源可以交付成 Quarto 網站的一個頁面，也可以交付成離線開啟的單一 HTML 檔。比較請看[選擇交付方式](delivery.qmd)。封裝單檔的指令與限制在[離線單檔](delivery-portable.qmd#quarto-portable)。
 
 ## Agent 協作
 

@@ -263,4 +263,4 @@ To check a deck, read `data-askr-step` on each stage and `data-askr-motion-state
 
 ## Standalone HTML and portable files {#standalone}
 
-The [HTML starter](authoring-html.qmd) loads the same runtime and timeline. Put a figure's `<script>` just before `</body>`, after Askr's scripts, and do not use `defer`. [Portable packaging](authoring-advanced.qmd#quarto-portable) keeps inline scripts and JSON as they are. Because nothing is fetched, a packaged deck plays offline from `file://`.
+The [HTML starter](authoring-html.qmd) loads the same runtime and timeline. Put a figure's `<script>` just before `</body>`, after Askr's scripts, and do not use `defer`. [Portable packaging](delivery-portable.qmd#quarto-portable) keeps inline scripts and JSON as they are. Because nothing is fetched, a packaged deck plays offline from `file://`.

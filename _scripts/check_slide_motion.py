@@ -1652,7 +1652,7 @@ def check_portable_offline(browser: Browser, site: Path) -> Check:
 
 
 def build_portable(site: Path, work: Path) -> Path:
-    """Package the examples deck with the commands in slides/authoring-advanced.qmd."""
+    """Package the examples deck with the commands in slides/delivery-portable.qmd."""
     rendered = {}
     for locale, source in (
         ("en", ROOT / "slides/motion-examples"),

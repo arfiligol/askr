@@ -53,4 +53,4 @@ description: 瀏覽旗艦動畫簡報與科學教材，並比較 Reveal.js 配�
 | Nordic Calm | [淺色](floating-2q1c/slides.html?theme=nordic-calm&mode=light){aria-label="Nordic Calm 淺色"} | [深色](floating-2q1c/slides.html?theme=nordic-calm&mode=dark){aria-label="Nordic Calm 深色"} |
 | Coffee Terminal | [淺色](floating-2q1c/slides.html?theme=coffee-terminal&mode=light){aria-label="Coffee Terminal 淺色"} | [深色](floating-2q1c/slides.html?theme=coffee-terminal&mode=dark){aria-label="Coffee Terminal 深色"} |
 
-請參閱[操作說明](controls.qmd)了解快捷鍵與雙螢幕播放；[編寫教學](authoring.qmd)介紹兩種輸出與投影片版面。
+請參閱[操作說明](controls.qmd)了解快捷鍵與雙螢幕播放；[寫作指南](authoring.qmd)介紹兩種輸出與投影片版面；[交付](delivery.qmd)說明如何分享簡報。

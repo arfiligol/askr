@@ -1,0 +1,36 @@
+---
+title: 放在 Quarto 網站
+description: 把 Askr 簡報發布成 Quarto 網站的一個頁面，並分享它的網址。
+---
+
+網站上的簡報就是一般網頁，是最輕量的交付方式：建置、發布、傳網址。
+
+## 什麼時候用
+
+- 觀眾能連到網站，而且你希望同一個網址永遠顯示最新版本。
+- 簡報要和它的文章放在一起，像[範例](examples.qmd)那樣。
+- 你用有網路的筆電報告。
+
+如果觀眾可能沒有網路，或你需要傳一個檔案，請用[離線單檔](delivery-portable.qmd)。
+
+## 怎麼做
+
+1. 用 `askr-revealjs` 格式在 [Quarto 專案](authoring-quarto.qmd)寫簡報，或用[獨立 HTML 入門範本](authoring-html.qmd)。
+2. 用 `quarto render` 建置專案。Quarto 來源用 `--to all` 會同時產生文章與簡報；簡報是文章旁邊的 `slides.html`。
+3. 把建置結果發布到任何靜態主機，例如 GitHub Pages。HTML 入門範本請發布完整解壓縮的資料夾，讓本機執行環境與字型留在原位。
+4. 從文章或導覽頁連到簡報並分享網址。像 `slides.html?theme=nordic-calm&mode=dark` 這樣的網址，會用該配色與模式開啟簡報。
+5. 想讓觀眾也能把簡報下載成單一檔案，請[封裝它](delivery-portable.qmd#quarto-portable)，並用 `rel="askr-portable-html"` 連結成品。
+
+## 限制
+
+- 每次瀏覽都從網站取得簡報，所以觀眾需要網路。Quarto 簡報也從 CDN 載入 MathJax，所以公式同樣需要網路，除非你[封裝它](delivery-portable.qmd)。
+- 講者檢視會開啟第二個視窗。請允許網站彈出視窗，否則視窗不會開啟。
+- 由經營網站的人發布簡報。觀眾沒有檔案，就無法把它發布到別處。
+- 重要的簡報請另外隨身備一個離線單檔當備案，見[備案建議](delivery.qmd#offline-backup)。
+
+## 怎麼確認做對了
+
+- 用無痕視窗開啟已發布的網址（不要用 `quarto preview`），並用鍵盤逐頁瀏覽。
+- 在工具列切換配色與模式；簡報有翻譯時也切換語言。
+- 按 <kbd>S</kbd>，確認講者檢視能開啟並顯示備註。
+- 確認公式與圖片都出現，頁面上每條連結（包括文章連向簡報的連結）都能到達簡報。

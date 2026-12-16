@@ -1,9 +1,9 @@
 ---
 title: Standalone HTML
-description: Edit an Askr Reveal.js starter and package it for offline playback.
+description: Edit an Askr Reveal.js starter, then deliver it as a folder or a single file.
 ---
 
-Edit the Reveal.js slides directly in HTML. The editable project runs over local HTTP. The finished single-file export opens directly in a browser.
+Edit the Reveal.js slides directly in HTML. The editable project runs over local HTTP. A packaged single-file export opens directly in a browser.
 
 The starter contains an eight-slide lesson on a floating two-qubit, one-coupler circuit (2Q1C) in English and Traditional Chinese. It includes Askr's controls and theme, local Reveal.js and MathJax 4 resources, and `README-standalone-authoring.md`. [Download the editable starter ZIP](assets/askr-slides-html-starter.zip) or [open the same lesson as a single-file example](assets/askr-slides-html-example.html).
 
@@ -101,28 +101,21 @@ Pair every mark with words or a symbol, as the table does with "▲ changed", or
 
 With the local server running, visit both language pages. Open Contents and try a category or slide link. Follow the highlight as you move by keyboard and check that the current slide stays selected when you switch languages. Inspect the header, title, footer, and page number in light and dark modes. Check the MathJax equations, notes, figures, and Plotly chart, including the slider and hover interactions in the presentation and Speaker View. Publish the complete extracted folder to a static host to preserve local runtimes and fonts.
 
-## 6. Package a single HTML file for playback
+## 6. Deliver the finished deck
 
-The extracted starter remains the editable multi-file project. To make one portable playback file, run the packager from the starter root. Python 3 and npm are needed to prepare the pinned assets; recipients can open the resulting HTML directly in a browser without Quarto, npm, or a server. External links still need an internet connection. Presenter memo drafts remain separate JSON files.
+The extracted starter remains the editable multi-file project. Publish the complete folder to a static host, or package one playback file for people who may be offline. [Choose a delivery format](delivery.qmd), or go straight to [packaging a standalone HTML deck](delivery-portable.qmd#html-portable). After editing the source, rebuild the one-file playback copy.
+
+## Rebuild the editable HTML starter {#rebuild-html-starter}
+
+After rendering the Gallery, run the following commands from the Askr checkout. Choose fresh output directories. The resulting HTML project can be edited with a text editor and previewed over local HTTP.
 
 ```bash
-askr_repo=/path/to/askr
-python3 "$askr_repo/_scripts/prepare_slides_assets.py" --reveal-dir site_libs/revealjs --out portable-assets
-python3 "$askr_repo/_scripts/package_html_slides.py" \
-  --asset-root . \
-  --en-html en/index.html \
-  --zh-tw-html zh-TW/index.html \
-  --speaker-shell site_libs/revealjs/plugin/notes/speaker-view.html \
-  --assets-dir portable-assets/assets \
-  --licenses-dir portable-assets/licenses \
-  --deck-id floating-2q1c-html \
-  --output portable-deck.html
+python3 _scripts/prepare_html_starter.py --quarto-site _site --out /tmp/askr-starter-assets
+python3 _scripts/build_html_starter.py --deps /tmp/askr-starter-assets --out /tmp/askr-standalone-html-minimal
 ```
-
-Add `--starting-palette` and `--starting-mode` to choose the first look, for example `nordic-calm` and `dark`; the defaults are `spring-glass` and `light`, and viewers can still switch afterwards. The `askr_repo` value points to an Askr checkout containing the packaging scripts. Set `--starting-locale zh-TW` to open the Traditional Chinese slides first. After adding math extensions, figures, or interactive effects, test the exported file offline to make sure their resources are included.
 
 ## Agent-assisted authoring
 
 Ask the agent to edit only the intended language HTML and local assets, preserve matching section IDs and dependency paths, and report the results of the browser checks. After editing the source, rebuild the one-file playback copy.
 
-For additional charts and language pairs, see [advanced integration](authoring-advanced.qmd). See [two-display controls and keyboard shortcuts](controls.qmd) for presenter operation.
+For additional charts and language pairs, see [bilingual decks and interactive charts](authoring-bilingual.qmd). See [two-display controls and keyboard shortcuts](controls.qmd) for presenter operation.

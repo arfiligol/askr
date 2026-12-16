@@ -1,0 +1,36 @@
+---
+title: 雙語簡報與互動圖表
+description: 配對中英文投影片，並讓互動式 Plotly 圖表配合主題與講者檢視。
+aliases:
+  - authoring-advanced.html
+---
+
+完成 [Quarto 專案](authoring-quarto.qmd)或[獨立 HTML](authoring-html.qmd)教學的預覽後，再依需要加入以下功能。要封裝或發布簡報，請看[交付](delivery.qmd)。
+
+## 配對不同語言的簡報 {#paired-languages}
+
+中英文兩份簡報的對應投影片請使用相同且唯一的 `id`，並在兩份簡報各放一條指向另一個語言版本的同站連結。切換語言時，會保留目前投影片、配色及亮暗模式。對應投影片也共用同一則講者備忘錄。
+
+使用 Quarto 時，請把語言連結加在 `askr-revealjs` 下。例如，放在 `zh-TW/` 的繁中簡報可以指向相鄰 `en/` 資料夾中的英文簡報。
+
+```yaml
+format:
+  askr-revealjs:
+    include-in-header:
+      - text: |
+          <link rel="alternate" hreflang="en" href="../en/slides.html">
+```
+
+在英文簡報設定 `hreflang="zh-TW"`，並連回繁中 `slides.html`。直接編輯 HTML 時，將同樣的連結放在兩份文件的 `<head>`，並使用實際檔名，例如 `index.html`。
+
+## 讓 Plotly 圖表配合主題與講者檢視 {#plotly-integration}
+
+固定的科學圖像（例如電路示意圖或已量測的圖表）用靜態圖（SVG 或圖片）；需要讓觀眾停在圖上讀值、縮放或調整參數時才用 Plotly。[浮接式 2Q1C 教材](floating-2q1c/index.qmd)各用了一個。Askr 不內建 Plotly；請像該教材一樣，在自己的 `include-in-header` 載入固定版本。
+
+重繪互動式圖表時，可從文件根元素讀取 `data-askr-theme` 並監聽 `askr:theme-change`。圖表背景、文字和座標軸可使用 Askr 的配色變數。 [Askr 圖表配色變數](../usage/tokens.qmd)。
+
+若要從講者視窗的目前投影片預覽同步 Plotly 懸停提示，請為傳入 `Plotly.newPlot` 的元素設定固定 `id` 並加上 `data-askr-presenter-hover`。中英文頁應維持相同的資料序列與資料點順序。這項功能僅支援使用 `closest` 模式的直角座標長條圖與散佈圖；其他圖表類型不會同步。
+
+## 封裝與離線播放 {#quarto-portable}
+
+封裝說明已搬到「交付」，這裡保留指標，讓舊錨點的連結仍能找到去處。請看[封裝自訂 Quarto 簡報](delivery-portable.qmd#quarto-portable)、[在沙箱檢視器中檢視](delivery-portable.qmd#sandboxed-viewers)<span id="sandboxed-viewers"></span>與[重建可編輯的 HTML 入門範本](authoring-html.qmd#rebuild-html-starter)<span id="rebuild-html-starter"></span>。
