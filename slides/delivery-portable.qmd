@@ -1,0 +1,121 @@
+---
+title: Offline single file
+description: Package an Askr deck as one HTML file that opens from disk, offline, with no Quarto and no server.
+---
+
+A deck delivered as one HTML file carries its slide runtime, styles, fonts and media inside itself. Send the file, save it, open it in a browser.
+
+## When to use it
+
+- The audience or the venue may have no network.
+- You present from another computer and want no install, no Quarto and no server.
+- You want to attach the deck to a message or a ticket.
+- A viewer shows only one file and sandboxes it, such as Claude's artifact gallery ([see the limits below](#sandboxed-viewers)).
+
+If your audience can reach a URL, [a site](delivery-site.qmd) is simpler to update. To compare the two, see [Choose a delivery format](delivery.qmd).
+
+## How to make it
+
+There are three ways to get the file. Start with the one that matches how your deck was written.
+
+### Download one that the author already built {#export-html}
+
+When a deck provides a portable file, open **Presenter View** with <kbd>S</kbd>, then choose **Presenter files** → **Export HTML** in the presenter toolbar. The action appears only when the deck author has linked a packaged file. Save the `.html` file and open it directly in a browser; playback needs neither Quarto nor a web server. The package contains the slide runtime and its required assets, so it works offline. Links from the slides to external websites still need an internet connection.
+
+The exported deck is a snapshot of the rendered source. Source-authored speaker notes remain read-only. Editable Presenter memos are separate drafts: use **Presenter files** → **Export JSON** to keep them, then **Import JSON** to continue editing them in Presenter View.
+
+Try it on either language of the [2Q1C slide example](examples.qmd#floating-2q1c). The browser downloads a file that was packaged ahead of time; Presenter View does not package the deck while you click. Keep editing the `.qmd` source and export Presenter memos separately as JSON.
+
+### Package a custom Quarto deck {#quarto-portable}
+
+To build the Gallery's portable examples (the 2Q1C lesson and the Ramsey deck), render the site with `quarto render` and run `python3 _scripts/build_2q1c_portable.py`. This adds a download to each language version of each example.
+
+The chain is: render both decks with `embed-resources` and `self-contained-math`, prepare the pinned assets, package the two renders with the local Speaker View shell and Askr wrapper, publish the packaged file, then link it with `rel="askr-portable-html"`. **Export HTML** in Presenter View downloads that published file; it does not package anything at that moment. These scripts are in an Askr source checkout, not in the extension that `quarto add` installs. The packager requires a bilingual pair: `--en-html` and `--zh-tw-html` must link each other as alternates and carry matching slide ids, so a single-language deck cannot use this chain yet. Embedding resources alone does not make a deck a verified portable presenter. Run the Python scripts from an Askr source checkout with a normally rendered `_site`; replace each `<...>` placeholder with paths for your project. Asset preparation and packaging currently require Quarto 1.11.9 on the build machine.
+
+The packaged file comes from a fixed chain of steps:
+
+1. Render each language with `embed-resources` and `self-contained-math`.
+2. Prepare the pinned offline assets.
+3. Run the portable packager on the two renders.
+4. Publish the packaged file with the site.
+5. Link it from each deck with `rel="askr-portable-html"`; **Export HTML** downloads that linked file.
+
+```bash
+quarto render <english-source.qmd> --to askr-revealjs -M embed-resources:true -M self-contained-math:true
+quarto render <traditional-chinese-source.qmd> --to askr-revealjs -M embed-resources:true -M self-contained-math:true
+python3 _scripts/prepare_slides_assets.py --quarto-site _site --out <new-assets-dir>
+python3 _scripts/package_slides.py \
+  --en-html <embedded-english-slides.html> \
+  --zh-tw-html <embedded-traditional-chinese-slides.html> \
+  --speaker-shell _site/site_libs/revealjs/plugin/notes/speaker-view.html \
+  --wrapper-js _extensions/askr/slides-portable.js \
+  --assets-dir <new-assets-dir>/assets \
+  --licenses-dir <new-assets-dir>/licenses \
+  --deck-id <stable-deck-id> \
+  --starting-locale en \
+  --output <portable-deck.html>
+```
+
+Place the output in the published site, then add a relative link to it under `askr-revealjs` in each source's `include-in-header`. Provide one same-site `.html` link to the deployed package so Presenter files can offer **Export HTML**.
+
+```yaml
+format:
+  askr-revealjs:
+    include-in-header:
+      - text: |
+          <link rel="askr-portable-html" href="../assets/portable-deck.html">
+```
+
+Use the path from each rendered deck to the same published package; the English and Traditional Chinese deck folders may need different relative paths.
+
+### Package a standalone HTML deck {#html-portable}
+
+The extracted starter remains the editable multi-file project. To make one portable playback file, run the packager from the starter root. Python 3 and npm are needed to prepare the pinned assets; recipients can open the resulting HTML directly in a browser without Quarto, npm, or a server. External links still need an internet connection. Presenter memo drafts remain separate JSON files.
+
+```bash
+askr_repo=/path/to/askr
+python3 "$askr_repo/_scripts/prepare_slides_assets.py" --reveal-dir site_libs/revealjs --out portable-assets
+python3 "$askr_repo/_scripts/package_html_slides.py" \
+  --asset-root . \
+  --en-html en/index.html \
+  --zh-tw-html zh-TW/index.html \
+  --speaker-shell site_libs/revealjs/plugin/notes/speaker-view.html \
+  --assets-dir portable-assets/assets \
+  --licenses-dir portable-assets/licenses \
+  --deck-id floating-2q1c-html \
+  --output portable-deck.html
+```
+
+The `askr_repo` value points to an Askr checkout containing the packaging scripts. Set `--starting-locale zh-TW` to open the Traditional Chinese slides first.
+
+### Choose the first look {#starting-look}
+
+To open the file with a different look, add `--starting-palette` (`spring-glass`, `tech-slate`, `nordic-calm` or `coffee-terminal`) and `--starting-mode` (`light` or `dark`). The defaults are `spring-glass` and `light`, and any other value stops the build with an error. `package_html_slides.py` takes the same two options.
+
+```bash
+  --starting-palette nordic-calm \
+  --starting-mode dark \
+```
+
+The pair only sets the first state when the file opens. Once a viewer changes the palette, mode or language, or opens Presenter View, the viewer's current choice is kept.
+
+## Limits
+
+- **A snapshot.** The file is the rendered source at packaging time. Edit the source and package again.
+- **Bilingual pair only.** The packager takes a bilingual pair, not a single-language deck (see the chain above). A single-language deck can be rendered and shared as an ordinary page, but it does not go through this chain. Request single-language packaging as a new feature rather than copying a placeholder translation.
+- **Scripts live in a source checkout.** `quarto add arfiligol/askr@v0.19.0` installs the extension (the two formats and their runtime). The prepare and package scripts live in an Askr source checkout, which is also where the Gallery builds its downloads; installing the extension does not give you them.
+- **Build machine.** Asset preparation and packaging currently require Quarto 1.11.9 on the build machine, plus Python 3 and npm.
+- **Network.** Links from the slides to external websites still need an internet connection.
+
+### Viewing in sandboxed viewers {#sandboxed-viewers}
+
+The same file also opens inside sandboxed viewers such as Claude's artifact gallery, which blocks stylesheets and scripts loaded from `data:` URLs, pop-up windows and requests to other sites. The packager therefore writes each stylesheet as an inline `<style>`, runs the MathJax `boldsymbol` and `html` extensions as inline scripts marked as already loaded (nothing is fetched), and starts the speech worker from a `blob:` URL made when the file opens. It stops with an error if the output still loads a stylesheet or script from a `data:` or `blob:` URL.
+
+In such a viewer, layout, math (including `\class` highlights), motion and the language and theme controls work. If the viewer also forbids workers, math is still typeset but has no spoken description. Presenter View needs a pop-up window, so there the button shows a notice; open the file directly in a browser to present with notes. The viewer also limits each file to 16 MiB: the packager warns when the output is larger. Heavier math fonts that MathJax fetches from the network when first used are not embedded, so a viewer without network access shows those formulas in fallback fonts.
+
+## How to check it worked
+
+- Open each language's deck in Presenter View and confirm the export downloads and opens before sharing it.
+- Open the downloaded file with the network off. Slides, figures and equations should all appear. After adding math extensions, figures, or interactive effects, test the exported file offline to make sure their resources are included.
+- Switch the palette, the mode and the language, and confirm the current slide is kept.
+- A packager that exits without an error has checked that no stylesheet or script loads from a `data:` or `blob:` URL; a warning about size means the file is over the 16 MiB a sandboxed viewer accepts.

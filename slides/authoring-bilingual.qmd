@@ -1,0 +1,36 @@
+---
+title: Bilingual decks and interactive charts
+description: Pair translated slides and integrate interactive Plotly charts with the palette and presenter.
+aliases:
+  - authoring-advanced.html
+---
+
+Use this page after you can preview a deck from the [Quarto project](authoring-quarto.qmd) or [standalone HTML](authoring-html.qmd) tutorial. To package or publish a deck, see [Delivery](delivery.qmd).
+
+## Pair language editions {#paired-languages}
+
+In both decks, give corresponding slides the same unique `id`. Declare a same-site alternate for the other language in each deck. This keeps the current slide, palette, and appearance when switching languages. A matching slide also shares one presenter memo between the two editions.
+
+For Quarto, add the alternate link under `askr-revealjs`. For example, the English deck in `en/` can point to the Traditional Chinese deck in the neighboring `zh-TW/` folder.
+
+```yaml
+format:
+  askr-revealjs:
+    include-in-header:
+      - text: |
+          <link rel="alternate" hreflang="zh-TW" href="../zh-TW/slides.html">
+```
+
+In the Traditional Chinese deck, set `hreflang="en"` and point back to the English `slides.html`. In a direct HTML deck, put the same kind of link in each document's `<head>` and use the actual HTML filename, such as `index.html`.
+
+## Integrate Plotly with the palette and presenter {#plotly-integration}
+
+Use a static figure (SVG or an image) for a fixed scientific picture such as a circuit sketch or a measured plot. Use Plotly when the audience should hover for values, zoom, or change a parameter. The [floating 2Q1C lesson](floating-2q1c/index.qmd) uses one of each. Askr does not bundle Plotly; load a pinned copy in your own `include-in-header`, as that lesson does.
+
+Read `data-askr-theme` on the document root and listen for `askr:theme-change` when redrawing a custom chart. Use Askr's chart tokens for the chart background, text, and axes. [Askr chart color tokens](../usage/tokens.qmd).
+
+To mirror a Plotly hover label from the current-slide preview, put a stable `id` and `data-askr-presenter-hover` on the element passed to `Plotly.newPlot`. Keep the trace and point order the same between the two language editions. Hover mirroring supports Cartesian bar and scatter charts with `closest` hover mode only; other chart types are not mirrored.
+
+## Packaging and offline playback {#quarto-portable}
+
+Packaging moved to Delivery, so that links to the old anchors on this page still find a pointer. See [Package a custom Quarto deck](delivery-portable.qmd#quarto-portable), [Viewing in sandboxed viewers](delivery-portable.qmd#sandboxed-viewers) <span id="sandboxed-viewers"></span>and [Rebuild the editable HTML starter](authoring-html.qmd#rebuild-html-starter) <span id="rebuild-html-starter"></span>.

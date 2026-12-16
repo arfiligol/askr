@@ -1,0 +1,35 @@
+---
+title: On a Quarto site
+description: Publish an Askr deck as a page of your Quarto site and share its URL.
+---
+
+A deck on a site is an ordinary web page. It is the lightest way to deliver: render, publish, send the URL.
+
+## When to use it
+
+- Your audience can reach the site, and you want one address that always shows the latest version.
+- The deck belongs next to its article, as in the [examples](examples.qmd).
+- You present from a laptop that is online.
+
+If the audience may be offline, or you need a file to send, use the [offline single file](delivery-portable.qmd).
+
+## How to make it
+
+1. Write the deck in a [Quarto project](authoring-quarto.qmd) with the `askr-revealjs` format, or in the [standalone HTML starter](authoring-html.qmd).
+2. Render the project with `quarto render`. For a Quarto source, `--to all` writes the article and the deck side by side; the deck is `slides.html` next to the article.
+3. Publish the rendered folder to any static host, such as GitHub Pages. For the HTML starter, publish the complete extracted folder so the local runtimes and fonts stay in place.
+4. Link the deck from the article or a navigation page, and share its URL. A URL such as `slides.html?theme=nordic-calm&mode=dark` opens the deck with that palette and mode.
+5. To let viewers also download the deck as one file, [package it](delivery-portable.qmd#quarto-portable) and link the result with `rel="askr-portable-html"`.
+
+## Limits
+
+- The deck is fetched from the site on each visit, so the audience needs a network. A Quarto deck also loads MathJax from a CDN, so its equations need network access too, unless you [package it](delivery-portable.qmd).
+- Presenter View opens a second window. Allow pop-ups for the site, or the window will not open.
+- Whoever runs the site publishes the deck. A viewer cannot publish it elsewhere without the file.
+
+## How to check it worked
+
+- Open the published URL in a private window, not through `quarto preview`, and move through the deck with the keyboard.
+- Switch the palette and the mode in the toolbar, and switch the language if the deck has a translation.
+- Press <kbd>S</kbd> and confirm Presenter View opens and shows the notes.
+- Check that equations and figures appear, and that every link on the page, including the link from the article, reaches the deck.

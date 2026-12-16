@@ -93,6 +93,18 @@ derive from these entries; an Unreleased entry is not a published release.
   with `data-askr-presenter-sync` when the deck loads, so existing decks need
   no edit; custom drag controls still set it themselves. (#133)
 
+### Documentation
+
+- Split the Slides documentation into how you write and how you deliver.
+  - New delivery section: "Choose a delivery format" compares the Quarto site
+    and the offline single file and states which other AI work areas have been
+    tested; "On a Quarto site" and "Offline single file" each follow when to
+    use it, how to make it, its limits and how to check it worked.
+  - The overview has a write-by-deliver matrix. "Advanced integration" is now
+    "Bilingual decks and interactive charts" and keeps its old URL through an
+    alias. All packaging and offline text moved to "Offline single file"; the
+    Quarto and HTML tutorials and the controls page link to it. (#142)
+
 ## 0.19.0 — 2026-12-10
 
 ### Added

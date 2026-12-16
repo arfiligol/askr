@@ -124,7 +124,7 @@ What does a frequency not tell us?
 ::::
 ```
 
-Every heading that becomes a slide has a stable `id` (`{#circuit-model}`). A translated copy of the deck reuses the same ids, which is how [paired languages](authoring-advanced.qmd#paired-languages) keep the current slide and share presenter memos. Use `.columns` when a figure and its explanation belong together, `.askr-row-guides` for a compact comparison, and `.askr-derivation` when equations need a tighter grouped presentation. Keep each slide focused on one step of the argument.
+Every heading that becomes a slide has a stable `id` (`{#circuit-model}`). A translated copy of the deck reuses the same ids, which is how [paired languages](authoring-bilingual.qmd#paired-languages) keep the current slide and share presenter memos. Use `.columns` when a figure and its explanation belong together, `.askr-row-guides` for a compact comparison, and `.askr-derivation` when equations need a tighter grouped presentation. Keep each slide focused on one step of the argument.
 
 ## 3. Render both formats from the same source
 
@@ -179,7 +179,7 @@ The copyable example above already uses the per-slide pattern; the [floating 2Q1
 |---|---|---|
 | Askr contract | `data-askr-header` on a slide heading (a JSON array of one to three strings); a `.footer` block that is a direct child of the slide, which replaces the deck-wide `footer`; `slide-number: c` for the native page number; `title-slide-attributes` for the cover's header path | This page |
 | Optional convention | One or two header levels (use a third only when a slide needs it); a question as each footer label; `.askr-section` dividers; a deck-wide `footer` alone; static figures; conceptual slide titles | Your choice per deck. None is required; the example shows one consistent combination |
-| Needs extra integration | Interactive Plotly charts; offline delivery; a translated deck | [Advanced integration](authoring-advanced.qmd) |
+| Needs extra integration | Interactive Plotly charts; a translated deck; offline delivery | [Bilingual decks and interactive charts](authoring-bilingual.qmd); [Delivery](delivery.qmd) |
 
 Contents groups consecutive slides by the first header level and links to each slide title. A slide without `data-askr-header` inherits the path of the preceding `.askr-section` divider that has one, otherwise that divider's title. A slide without a `.footer` shows the deck-wide `footer` if one is set, and the page number appears either way. The [standalone HTML example](authoring-html.qmd) organizes a bilingual deck this way without divider slides.
 
@@ -192,22 +192,9 @@ format:
       data-askr-header: '`[&quot;Introduction&quot;]`{=html}'
 ```
 
-## Offline delivery {#offline-delivery}
+## Deliver the deck {#offline-delivery}
 
-Open either language of the [2Q1C slide example](examples.qmd#floating-2q1c), press <kbd>S</kbd> for **Presenter View**, then choose **Presenter files** → **Export HTML**. The browser downloads a file that was packaged ahead of time; Presenter View does not package the deck while you click. Open that `.html` file directly in a browser: playback needs no Quarto installation or web server. Slides and their packaged assets work offline; links to external references need an internet connection. Keep editing the `.qmd` source and export Presenter memos separately as JSON.
-
-The packaged file comes from a fixed chain of steps. [Advanced integration](authoring-advanced.qmd#quarto-portable) gives the commands.
-
-1. Render each language with `embed-resources` and `self-contained-math`.
-2. Prepare the pinned offline assets.
-3. Run the portable packager on the two renders.
-4. Publish the packaged file with the site.
-5. Link it from each deck with `rel="askr-portable-html"`; **Export HTML** downloads that linked file.
-
-Two limits apply today:
-
-- `quarto add arfiligol/askr@v0.19.0` installs the extension (the two formats and their runtime). The prepare and package scripts live in an Askr source checkout, which is also where the Gallery builds its downloads; installing the extension does not give you them.
-- The packager needs a bilingual pair: both `--en-html` and `--zh-tw-html`, each linking the other as an alternate, with matching slide ids. A single-language deck can be rendered and shared as an ordinary page, but it does not go through this chain. Request single-language packaging as a new feature rather than copying a placeholder translation.
+The same source can reach the audience as a page of your Quarto site or as one HTML file that opens offline. [Choose a delivery format](delivery.qmd) to compare them. The commands that package the single file are on [Offline single file](delivery-portable.qmd#quarto-portable), together with its limits.
 
 ## Agent-assisted authoring
 

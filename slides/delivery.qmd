@@ -1,0 +1,37 @@
+---
+title: Choose a delivery format
+description: Compare where an Askr deck can be delivered, and pick the one that fits your audience.
+---
+
+Writing and delivering are two separate choices. Writing decides how you edit the deck ([Quarto](authoring-quarto.qmd) or [HTML](authoring-html.qmd)). Delivery decides where the audience sees it. Pick the delivery here; every route below works with both ways of writing, as the [overview](index.qmd#matrix) shows.
+
+## Compare the formats
+
+| | [Quarto site](delivery-site.qmd) | [Offline single file](delivery-portable.qmd) |
+|---|---|---|
+| Where it opens | In a browser, at the site's URL | In any modern browser, straight from disk (`file://`) |
+| Needs a network? | Yes: the page loads from the site, and a Quarto deck loads MathJax from a CDN | No for slides, figures and equations. Links to other websites still do |
+| Presenter View | Yes. Allow pop-ups | Yes, when opened directly in a browser. Not in sandboxed viewers, which block pop-ups |
+| Size | A site of separate files | One file; sandboxed viewers accept up to 16 MiB |
+| Who can publish | Whoever runs the site | Anyone with the file; it needs no host |
+| Best for | A living page you update, next to its article | A talk away from your site, a conference computer, an attachment |
+
+## Choose by the situation
+
+- The audience can open a URL and you keep editing: use the [site](delivery-site.qmd).
+- The venue may have no network, or you must send a file: use the [offline single file](delivery-portable.qmd).
+- You want both: publish the site and link a packaged file from it, so that **Export HTML** in Presenter View downloads it.
+
+Every delivery page has the same four parts: when to use it, how to make it, its limits, and how to check it worked.
+
+## Other AI work areas
+
+Some AI products let you publish a page and share it with others. Askr's offline single file is plain HTML, so it can be tried in such places. Today:
+
+| Work area | Status |
+|---|---|
+| Claude artifact gallery | Measured and supported. The single file opens there; the [sandboxed viewers note](delivery-portable.qmd#sandboxed-viewers) lists what works and what does not |
+| Codex | Not tested yet |
+| ChatGPT | Not tested yet |
+
+"Not tested yet" means nobody has measured it, not that it fails. If you try one, report what you saw as an Issue.

@@ -1,0 +1,122 @@
+---
+title: 離線單檔
+description: 把 Askr 簡報封裝成一個 HTML 檔，從硬碟離線開啟，不需要 Quarto 也不需要伺服器。
+---
+
+單一 HTML 檔交付的簡報，把播放程式、樣式、字型與媒體都包在檔案裡。傳送檔案、存下來、用瀏覽器開啟即可。
+
+## 什麼時候用
+
+- 觀眾或會場可能沒有網路。
+- 你要換一台電腦報告，又不想安裝任何東西、不用 Quarto、不架伺服器。
+- 你想把簡報附在訊息或工單上。
+- 檢視器只顯示單一檔案並加上沙箱，例如 Claude 成品集（[限制見下方](#sandboxed-viewers)）。
+
+如果觀眾能開網址，[網站](delivery-site.qmd)更容易更新。兩者比較請看[選擇交付方式](delivery.qmd)。
+
+## 怎麼做
+
+取得檔案有三種方式，請依簡報的寫法選擇。
+
+### 下載作者已打包好的檔案 {#export-html}
+
+若簡報提供可攜式檔案，請按 <kbd>S</kbd> 開啟講者檢視，再從講者工具列選擇**講者檔案** → **匯出 HTML**。只有作者已連結打包檔案時，才會出現這個選項。將 `.html` 檔存下後可直接用瀏覽器開啟；播放時不需要 Quarto 或網站伺服器。簡報所需的播放程式與資源都包在檔案內，因此可離線播放。投影片連往外部網站的連結仍需網路。
+
+匯出的簡報是來源檔建置後的靜態版本。來源中撰寫的講者備註仍是唯讀；可編輯的講者備忘錄是另一份草稿，請用**講者檔案** → **匯出 JSON**保存，再於講者檢視中用**匯入 JSON**繼續編輯。
+
+可以在[浮接式 2Q1C 投影片範例](examples.qmd#floating-2q1c)的英文或繁中簡報試試看。瀏覽器下載的是事先打包好的檔案；講者檢視不會在你點擊當下即時打包。請在 `.qmd` 來源檔繼續編輯，並以獨立 JSON 檔匯出講者備忘錄。
+
+### 封裝自訂 Quarto 簡報 {#quarto-portable}
+
+要建置文件站的可攜範例（2Q1C 教材與 Ramsey 簡報），先執行 `quarto render`，再執行 `python3 _scripts/build_2q1c_portable.py`。每份範例的中英文版各有自己的下載入口。
+
+流程依序為：以 `embed-resources` 與 `self-contained-math` 建置兩種語言的簡報，準備固定版本資源，與本機 Speaker View 外殼及 Askr wrapper 封裝，發布封裝成品，再以 `rel="askr-portable-html"` 連結。講者檢視的**匯出 HTML** 下載的是這份已發布的成品，點擊當下並不會執行封裝。這些腳本位於 Askr 原始碼庫，不在 `quarto add` 安裝的 extension 內。封裝器需要雙語成對輸入：`--en-html` 與 `--zh-tw-html` 必須互相以 alternate 連結，並具有相符的投影片 ID，因此單語簡報目前不能使用這條流程。只嵌入資源並不代表已驗證可攜式講者功能。請在已建置一般網站、含 `_site` 的 Askr 原始碼庫執行 Python 腳本，並將每個 `<...>` 替換成專案路徑。資源準備與封裝目前需要在 Quarto 1.11.9 建置環境執行。
+
+打包成品來自固定的步驟：
+
+1. 以 `embed-resources` 與 `self-contained-math` 建置每種語言。
+2. 準備固定版本的離線資源。
+3. 對兩份建置結果執行 portable 封裝器。
+4. 將封裝成品隨網站發布。
+5. 在每份簡報以 `rel="askr-portable-html"` 連結它；**匯出 HTML** 下載的就是這個連結的檔案。
+
+```bash
+quarto render <英文來源.qmd> --to askr-revealjs -M embed-resources:true -M self-contained-math:true
+quarto render <繁體中文來源.qmd> --to askr-revealjs -M embed-resources:true -M self-contained-math:true
+python3 _scripts/prepare_slides_assets.py --quarto-site _site --out <新的資源資料夾>
+python3 _scripts/package_slides.py \
+  --en-html <已嵌入資源的英文簡報.html> \
+  --zh-tw-html <已嵌入資源的繁中簡報.html> \
+  --speaker-shell _site/site_libs/revealjs/plugin/notes/speaker-view.html \
+  --wrapper-js _extensions/askr/slides-portable.js \
+  --assets-dir <新的資源資料夾>/assets \
+  --licenses-dir <新的資源資料夾>/licenses \
+  --deck-id <固定的簡報識別碼> \
+  --starting-locale zh-TW \
+  --output <可攜式簡報.html>
+```
+
+將輸出檔放到發布網站，再於兩種語言來源檔的 `askr-revealjs` 設定下，以相對路徑加入 `include-in-header`。請提供一條指向同站已部署 `.html` 封裝檔的連結，讓講者檔案選單可顯示**匯出 HTML**。
+
+```yaml
+format:
+  askr-revealjs:
+    include-in-header:
+      - text: |
+          <link rel="askr-portable-html" href="../assets/portable-deck.html">
+```
+
+從每份簡報輸出目錄到同一個網站封裝檔的相對路徑可能不同。分享前，請分別開啟兩種語言的簡報及講者檢視，確認選單能下載檔案，並實際開啟檢查。
+
+### 封裝獨立 HTML 簡報 {#html-portable}
+
+解壓縮後的入門範例仍是可編輯的多檔案專案。若要產生一個可攜式播放檔，請在入門範例根目錄執行封裝器。準備固定版本資源需要 Python 3 與 npm；接收者可直接用瀏覽器開啟輸出的 HTML，不需要 Quarto、npm 或伺服器。外部連結仍需要網路。講者備忘錄草稿仍以獨立 JSON 檔保存。
+
+```bash
+askr_repo=/path/to/askr
+python3 "$askr_repo/_scripts/prepare_slides_assets.py" --reveal-dir site_libs/revealjs --out portable-assets
+python3 "$askr_repo/_scripts/package_html_slides.py" \
+  --asset-root . \
+  --en-html en/index.html \
+  --zh-tw-html zh-TW/index.html \
+  --speaker-shell site_libs/revealjs/plugin/notes/speaker-view.html \
+  --assets-dir portable-assets/assets \
+  --licenses-dir portable-assets/licenses \
+  --deck-id floating-2q1c-html \
+  --starting-locale zh-TW \
+  --output portable-deck.html
+```
+
+`askr_repo` 請設為含有封裝腳本的 Askr 原始碼庫路徑。若要預設先開英文投影片，將 `--starting-locale` 改為 `en`。
+
+### 選擇開場外觀 {#starting-look}
+
+若要讓檔案以不同外觀開啟，加入 `--starting-palette`（`spring-glass`、`tech-slate`、`nordic-calm` 或 `coffee-terminal`）與 `--starting-mode`（`light` 或 `dark`）。預設為 `spring-glass` 與 `light`；其他值會使建置失敗並顯示錯誤。`package_html_slides.py` 接受相同的兩個選項。
+
+```bash
+  --starting-palette nordic-calm \
+  --starting-mode dark \
+```
+
+這組設定只決定檔案開啟時的第一個狀態。觀看者切換配色、亮暗模式或語言，或開啟講者檢視後，系統會保留觀看者目前的選擇。
+
+## 限制
+
+- **是快照。** 檔案是封裝當下的建置結果。要修改請改來源檔，再封裝一次。
+- **只接受雙語成對輸入。** 封裝器不接受單語簡報（見上方流程）。單語簡報可以建置並作為一般頁面分享，但不能走這條流程。需要單語封裝請另提功能需求，不要複製假翻譯來湊成對。
+- **腳本在原始碼庫。** `quarto add arfiligol/askr@v0.19.0` 安裝的是 extension（兩種格式及其執行環境）。準備與封裝腳本在 Askr 原始碼庫，文件站也是用它們建置下載檔；安裝 extension 並不會取得這些腳本。
+- **建置環境。** 資源準備與封裝目前需要 Quarto 1.11.9，以及 Python 3 與 npm。
+- **網路。** 投影片連往外部網站的連結仍需要網路。
+
+### 在沙箱檢視器中檢視 {#sandboxed-viewers}
+
+同一份檔案也能在沙箱檢視器（例如 Claude 成品集）中開啟。這類檢視器會擋下從 `data:` 網址載入的樣式表與 script、彈出視窗，以及連到其他網站的請求。因此封裝器把每份樣式表寫成 inline `<style>`，把 MathJax 的 `boldsymbol` 與 `html` 擴充以 inline script 執行並標示為已載入（不再下載任何東西），語音 Worker 則在檔案開啟時改由 `blob:` 網址啟動。若產出仍有從 `data:` 或 `blob:` 網址載入的樣式表或 script，封裝會失敗並說明原因。
+
+在這類檢視器中，版面、公式（含 `\class` 強調色）、動畫，以及語言與主題控制都能使用。若檢視器也禁止 Worker，公式仍會排版，只是沒有語音描述。講者檢視需要彈出視窗，所以按鈕只會顯示提示；要帶講者備註放映，請直接用瀏覽器開啟檔案。檢視器也限制單檔不得超過 16 MiB，輸出超過時封裝器會警告。MathJax 在第一次使用時才從網路載入的其餘字型沒有內嵌，沒有網路的檢視器會用備用字型顯示這些公式。
+
+## 怎麼確認做對了
+
+- 分享前，分別開啟兩種語言的簡報及講者檢視，確認選單能下載檔案，並實際開啟檢查。
+- 關閉網路，開啟下載的檔案。投影片、圖與公式都應該出現。加入新的數學擴充、圖片或互動功能後，請斷網測試匯出檔，確認相關資源都有包含在內。
+- 切換配色、亮暗模式與語言，確認目前的投影片會保留。
+- 封裝器沒有報錯，代表已檢查過沒有從 `data:` 或 `blob:` 網址載入的樣式表或 script；出現大小警告，表示檔案超過沙箱檢視器接受的 16 MiB。

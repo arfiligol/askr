@@ -51,7 +51,7 @@ files below; files not named in `_extension.yml` are loaded by a Lua filter
 | `build_zh_tw.py` | Copies archives into `_site`, generates version manifests, copies the extension and shared assets into `zh-TW/`, then renders `zh-TW/` | `_quarto.yml` `post-render`, on full renders only |
 | `build_2q1c_portable.py` | After `quarto render`: builds the bilingual offline slide file of each Gallery deck in `DECKS` (2Q1C, Ramsey, agent round) and the HTML starter zip, and adds the download links to the hosted slide pages | CI (`check-gallery.yml`, `publish-pages.yml`), manual |
 | `package_slides.py` | Packs the two Quarto Reveal outputs into one offline bilingual HTML file | `build_2q1c_portable.py`, `package_html_slides.py`, manual |
-| `package_html_slides.py` | Normalizes hand-written Reveal HTML pairs, then calls `package_slides.py` | manual (see `slides/authoring-html.qmd`) |
+| `package_html_slides.py` | Normalizes hand-written Reveal HTML pairs, then calls `package_slides.py` | manual (see `slides/delivery-portable.qmd`) |
 | `prepare_slides_assets.py` | Stages pinned offline slide assets (Reveal files, fonts, licenses) | `build_2q1c_portable.py`, `prepare_html_starter.py`, manual |
 | `prepare_html_starter.py` | Prepares the pinned local browser tree (MathJax, fonts) for the HTML starter | `build_2q1c_portable.py`, manual |
 | `build_html_starter.py` | Builds two no-Quarto Reveal pages from `html_starter/` and the prepared assets | `build_2q1c_portable.py`, manual |
@@ -71,7 +71,7 @@ files below; files not named in `_extension.yml` are loaded by a Lua filter
 | `index.qmd`, `components.qmd`, `credits.qmd`, `license.qmd`, `notebook-output.qmd`, `404.qmd` | Top-level pages |
 | `usage/` | How consumers adopt Askr, one feature per page |
 | `components/` | One page per Askr component (headings, callouts, code, tables, viewers, ...), with `images/` and `references.bib` |
-| `slides/` | Slides area: authoring guides, controls, examples; `floating-2q1c/` is the bilingual 2Q1C lesson deck and its assets; `motion-examples/` is the bilingual deck that runs the examples of `authoring-motion.qmd`; `ramsey/` is the bilingual flagship motion deck and its figure scripts; `agent-round/` is the bilingual flagship time-lapse deck of one agent round, with `build_timeline.py`, the by-hand generator of its JSON from GitHub records |
+| `slides/` | Slides area, in four parts: overview (`index.qmd`, with the write-by-deliver matrix) and examples; writing (`authoring.qmd`, `authoring-quarto.qmd`, `authoring-html.qmd`, `authoring-motion.qmd`, `authoring-bilingual.qmd`); delivery (`delivery.qmd` compares formats, `delivery-site.qmd`, `delivery-portable.qmd` holds all packaging and offline content; each follows when to use, how to make it, limits, how to check); presenting (`controls.qmd`). A renamed page keeps its old URL through `aliases`; `floating-2q1c/` is the bilingual 2Q1C lesson deck and its assets; `motion-examples/` is the bilingual deck that runs the examples of `authoring-motion.qmd`; `ramsey/` is the bilingual flagship motion deck and its figure scripts; `agent-round/` is the bilingual flagship time-lapse deck of one agent round, with `build_timeline.py`, the by-hand generator of its JSON from GitHub records |
 | `gallery/` | Layout, rhythm and callout demonstration pages and the long-list page |
 | `notebooks/`, `_includes/` | Saved notebook output example and the shared cells pages include |
 | `examples/` | Consumer override example (`consumer-override.yml`, `styles.scss`) |

@@ -1,9 +1,20 @@
 ---
 title: 簡報總覽
-description: 使用 Quarto 或 HTML 編寫 Askr 簡報，也可以帶到另一台電腦播放。
+description: Askr 簡報是什麼、怎麼寫，以及怎麼交付。
 ---
 
-請依網站的建置方式選擇簡報流程。
+Askr 簡報是 Reveal.js 簡報，內建四套配色（各有淺色與深色）、目錄面板、含備註與備忘錄的講者檢視，也可加入動畫。兩個選擇決定你的工作：**怎麼寫**簡報，以及**怎麼交付**。兩者互相獨立，下表列出 Askr 支援哪些組合。
+
+## 怎麼寫 × 怎麼交付 {#matrix}
+
+| 怎麼寫 | Quarto 網站 | 離線單檔 |
+|---|---|---|
+| [Quarto](authoring-quarto.qmd)：一份 `.qmd` 產生文章與簡報 | 支援 | 支援 |
+| [HTML](authoring-html.qmd)：直接編輯 Reveal.js 入門範本 | 不屬於 Quarto 網站；把資料夾發布到任何靜態主機 | 支援 |
+
+每一欄的說明請看[選擇交付方式](delivery.qmd)。先選寫作路線；之後想改交付方式，不需要重寫簡報。
+
+## 寫作
 
 :::: {.askr-grid}
 ::::: {.askr-card}
@@ -23,11 +34,13 @@ description: 使用 Quarto 或 HTML 編寫 Askr 簡報，也可以帶到另一�
 :::::
 ::::
 
-要把簡報帶到另一台電腦播放，可參考[可攜 HTML 操作說明](controls.qmd#portable-html)。
+要讓投影片動起來，請看[動畫與縮時回放](authoring-motion.qmd)。內容包含步驟舞台、腳本圖形、強調色，以及回放工作紀錄的時間軸。要配對語言與使用互動圖表，請看[雙語簡報與互動圖表](authoring-bilingual.qmd)。
 
-要讓投影片動起來，請看[動畫與縮時回放](authoring-motion.qmd)。內容包含步驟舞台、腳本圖形、強調色，以及回放工作紀錄的時間軸。
+## 交付
+
+[選擇交付方式](delivery.qmd)會比較各種選項。每種都有自己的頁面：[放在 Quarto 網站](delivery-site.qmd)與[離線單檔](delivery-portable.qmd)。
 
 ## 範例與操作說明
 
-- [範例](examples.qmd)包含 2Q1C 科學文章與簡報，以及簡報配色比較。
+- [範例](examples.qmd)包含 Ramsey 與 Agent 一輪工作的動畫簡報、2Q1C 科學文章與簡報，以及簡報配色比較。
 - [操作說明](controls.qmd)介紹播放導覽與講者工具。

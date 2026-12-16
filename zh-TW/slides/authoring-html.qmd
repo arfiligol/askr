@@ -1,9 +1,9 @@
 ---
 title: 獨立 HTML
-description: 編輯 Askr Reveal.js 入門範本，並封裝成離線播放檔。
+description: 編輯 Askr Reveal.js 入門範本，再交付成資料夾或單一檔案。
 ---
 
-直接在 HTML 編輯 Reveal.js 投影片。編輯期間透過本機 HTTP 預覽；完成的單一 HTML 檔可直接用瀏覽器開啟。
+直接在 HTML 編輯 Reveal.js 投影片。編輯期間透過本機 HTTP 預覽；封裝後的單一 HTML 檔可直接用瀏覽器開啟。
 
 入門範例以雙量子位元與單一耦合器的浮接電路（2Q1C）為主題，提供八張英文及繁體中文投影片。檔案包含 Askr 工具列與主題、本機 Reveal.js 和 MathJax 4 資源，以及 `README-standalone-authoring.md`。[下載可編輯的 ZIP](../../slides/assets/askr-slides-html-starter.zip)，或[開啟同一份教材的單一 HTML 範例](assets/askr-slides-html-example.html)。
 
@@ -101,29 +101,21 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 保持本機伺服器運作，分別檢查兩個語言頁面。開啟目錄並點選分類或投影片連結，確認用鍵盤翻頁時目前頁面的醒目提示會跟著更新，切換語言也會留在對應投影片。在亮暗模式下查看頁首、標題、頁尾和頁碼。檢查 MathJax 公式、講者備註、圖片與 Plotly 圖表，並在簡報和講者檢視中試用滑桿及懸停提示。部署到靜態網站時，請發布整個解壓縮資料夾，讓本機執行環境與字體都能載入。
 
-## 6. 封裝成單一 HTML 檔供播放
+## 6. 交付完成的簡報
 
-解壓縮後的入門範例仍是可編輯的多檔案專案。若要產生一個可攜式播放檔，請在入門範例根目錄執行封裝器。準備固定版本資源需要 Python 3 與 npm；接收者可直接用瀏覽器開啟輸出的 HTML，不需要 Quarto、npm 或伺服器。外部連結仍需要網路。講者備忘錄草稿仍以獨立 JSON 檔保存。
+解壓縮後的入門範例仍是可編輯的多檔案專案。你可以把完整資料夾發布到靜態主機，也可以為可能離線的觀眾封裝成單一播放檔。請[選擇交付方式](delivery.qmd)，或直接看[封裝獨立 HTML 簡報](delivery-portable.qmd#html-portable)。修改來源檔後，再重新封裝單一播放檔。
+
+## 重建可編輯的 HTML 入門範本 {#rebuild-html-starter}
+
+建置 Askr 文件站後，在 Askr 原始碼庫執行以下命令。請使用新的輸出目錄。產出的 HTML 專案可用文字編輯器修改，並透過本機 HTTP 預覽。
 
 ```bash
-askr_repo=/path/to/askr
-python3 "$askr_repo/_scripts/prepare_slides_assets.py" --reveal-dir site_libs/revealjs --out portable-assets
-python3 "$askr_repo/_scripts/package_html_slides.py" \
-  --asset-root . \
-  --en-html en/index.html \
-  --zh-tw-html zh-TW/index.html \
-  --speaker-shell site_libs/revealjs/plugin/notes/speaker-view.html \
-  --assets-dir portable-assets/assets \
-  --licenses-dir portable-assets/licenses \
-  --deck-id floating-2q1c-html \
-  --starting-locale zh-TW \
-  --output portable-deck.html
+python3 _scripts/prepare_html_starter.py --quarto-site _site --out /tmp/askr-starter-assets
+python3 _scripts/build_html_starter.py --deps /tmp/askr-starter-assets --out /tmp/askr-standalone-html-minimal
 ```
-
-加入 `--starting-palette` 與 `--starting-mode` 可指定開場外觀，例如 `nordic-calm` 與 `dark`；預設為 `spring-glass` 與 `light`，觀看者之後仍可自行切換。`askr_repo` 請設為含有封裝腳本的 Askr 原始碼庫路徑。若要預設先開英文投影片，將 `--starting-locale` 改為 `en`。加入新的數學擴充、圖片或互動功能後，請斷網測試匯出檔，確認相關資源都有包含在內。
 
 ## Agent 協作
 
 請 Agent 只修改指定語言的 HTML 與本機資源，保留對應投影片 ID 及依賴檔路徑，並回報瀏覽器檢查結果。修改來源檔後，再重新封裝單一播放檔。
 
-新增圖表或配對語言版本時，可參考[進階整合](authoring-advanced.qmd)。講者檢視的操作方式見[雙螢幕控制與快捷鍵](controls.qmd)。
+新增圖表或配對語言版本時，可參考[雙語簡報與互動圖表](authoring-bilingual.qmd)。講者檢視的操作方式見[雙螢幕控制與快捷鍵](controls.qmd)。

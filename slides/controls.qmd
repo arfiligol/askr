@@ -7,9 +7,7 @@ Open the [floating 2Q1C deck](floating-2q1c/slides.html) to try the controls. Th
 
 ## Export one HTML file {#portable-html}
 
-When a deck provides a portable file, open **Presenter View** with <kbd>S</kbd>, then choose **Presenter files** → **Export HTML** in the presenter toolbar. The action appears only when the deck author has linked a packaged file. Save the `.html` file and open it directly in a browser; playback needs neither Quarto nor a web server. The package contains the slide runtime and its required assets, so it works offline. Links from the slides to external websites still need an internet connection.
-
-The exported deck is a snapshot of the rendered source. Source-authored speaker notes remain read-only. Editable Presenter memos are separate drafts: use **Presenter files** → **Export JSON** to keep them, then **Import JSON** to continue editing them in Presenter View.
+When a deck provides a portable file, open **Presenter View** with <kbd>S</kbd>, then choose **Presenter files** → **Export HTML**. To build that file, its limits and how to check it, see [Offline single file](delivery-portable.qmd).
 
 ## Single-window presentation {#single-window}
 
@@ -52,3 +50,7 @@ For two displays, extend the desktop and open **Presenter View**. Keep the prese
 
 
 Closing the presenter window returns the toolbar to the main presentation. Open Presenter View from the presentation to pair the two windows.
+
+## Check print output
+
+Wait for equations and images to load, then check the PDF for clipped content. If a live chart is still missing in print, provide a static print figure. [Reveal PDF export](https://quarto.org/docs/presentations/revealjs/presenting.html#print-to-pdf).

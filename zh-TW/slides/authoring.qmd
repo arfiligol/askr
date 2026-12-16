@@ -1,9 +1,9 @@
 ---
-title: 教學
-description: 選擇 Askr 簡報的來源格式，並分享完成的簡報。
+title: 寫簡報
+description: 選擇怎麼寫 Askr 簡報（Quarto 或 HTML），再加入動畫、翻譯與圖表。
 ---
 
-從你想編輯的來源格式開始。兩條路線都能產生單一 HTML 檔，讓觀眾直接用瀏覽器離線開啟。
+寫作是兩個選擇之一。在這裡決定你怎麼編輯簡報；觀眾在哪裡看到它是另一個選擇，請看[交付](delivery.qmd)。
 
 ## Quarto 專案 {#quarto-workflow}
 
@@ -13,6 +13,14 @@ description: 選擇 Askr 簡報的來源格式，並分享完成的簡報。
 
 如果你想直接編輯 Reveal.js 投影片，從 HTML 入門範本開始。編輯期間透過本機 HTTP 預覽，分享前再封裝成單一播放檔。[前往獨立 HTML 教學](authoring-html.qmd)。
 
-## 進階整合
+## 動畫與縮時回放
 
-配對不同語言的簡報、同步互動圖表，或讓自己的 Quarto 簡報提供離線 HTML 下載。[查看進階整合](authoring-advanced.qmd)。
+用步驟舞台、腳本圖形，以及回放工作紀錄的時間軸，讓投影片動起來。[加入動畫](authoring-motion.qmd)。
+
+## 雙語簡報與互動圖表
+
+配對不同語言的簡報，並讓互動圖表配合主題與講者檢視。[查看雙語簡報與互動圖表](authoring-bilingual.qmd)。
+
+## 寫好之後交付
+
+簡報寫好後，[選擇交付方式](delivery.qmd)：Quarto 網站或離線單檔。

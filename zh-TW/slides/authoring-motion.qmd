@@ -269,4 +269,4 @@ Reveal 有時會複製投影片：
 
 ## 獨立 HTML 與 portable 檔案 {#standalone}
 
-[HTML 入門範例](authoring-html.qmd)載入同一套 runtime 與時間軸。圖形的 `<script>` 放在 `</body>` 之前、Askr 的 script 之後，不要加 `defer`。[Portable 打包](authoring-advanced.qmd#quarto-portable)會原樣保留內嵌的 script 與 JSON。因為不讀取任何外部資料，打包後的簡報可以從 `file://` 離線播放。
+[HTML 入門範例](authoring-html.qmd)載入同一套 runtime 與時間軸。圖形的 `<script>` 放在 `</body>` 之前、Askr 的 script 之後，不要加 `defer`。[Portable 打包](delivery-portable.qmd#quarto-portable)會原樣保留內嵌的 script 與 JSON。因為不讀取任何外部資料，打包後的簡報可以從 `file://` 離線播放。
