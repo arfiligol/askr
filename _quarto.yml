@@ -139,10 +139,10 @@ website:
         - section: "Deliver"
           href: slides/delivery.qmd
           contents:
+            - text: "Offline single file (recommended)"
+              href: slides/delivery-portable.qmd
             - text: "On a Quarto site"
               href: slides/delivery-site.qmd
-            - text: "Offline single file"
-              href: slides/delivery-portable.qmd
         - text: "Present"
           href: slides/controls.qmd
     - id: usage

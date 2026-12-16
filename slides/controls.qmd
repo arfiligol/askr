@@ -9,6 +9,12 @@ Open the [floating 2Q1C deck](floating-2q1c/slides.html) to try the controls. Th
 
 When a deck provides a portable file, open **Presenter View** with <kbd>S</kbd>, then choose **Presenter files** → **Export HTML**. To build that file, its limits and how to check it, see [Offline single file](delivery-portable.qmd).
 
+## Before an important talk {#before-talk}
+
+- Copy the [offline single file](delivery-portable.qmd) to the presenting computer and open it once with the network off.
+- Open Presenter View in that browser and confirm the notes and the second window work.
+- Choose the palette and mode you will present in.
+
 ## Single-window presentation {#single-window}
 
 Use the toolbar and shortcuts in the main presentation.

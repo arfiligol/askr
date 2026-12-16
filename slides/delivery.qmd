@@ -5,6 +5,12 @@ description: Compare where an Askr deck can be delivered, and pick the one that 
 
 Writing and delivering are two separate choices. Writing decides how you edit the deck ([Quarto](authoring-quarto.qmd) or [HTML](authoring-html.qmd)). Delivery decides where the audience sees it. Pick the delivery here; every route below works with both ways of writing, as the [overview](index.qmd#matrix) shows.
 
+::: {#offline-backup .callout-important}
+## For an important talk, carry an offline backup
+
+Whatever your main delivery is, always carry a fully offline single file as a backup. It needs no network, no CDN and no site, and it opens from a USB stick or the laptop itself. Slides, figures and math work offline; fallback fonts may appear for rare symbols.
+:::
+
 ## Compare the formats
 
 | | [Offline single file](delivery-portable.qmd) (recommended) | [Quarto site](delivery-site.qmd) |
@@ -18,7 +24,7 @@ Writing and delivering are two separate choices. Writing decides how you edit th
 
 ## Choose by the situation
 
-- **Default: the [offline single file](delivery-portable.qmd).** It is the most stable path. Everything is embedded, the bundled versions are pinned and verified by SHA-256, it opens with no network and no npm package or CDN, and it also displays in sandboxed viewers such as Claude's artifact gallery.
+- **Default: the [offline single file](delivery-portable.qmd).** It is the most stable path. The bundled versions are pinned and verified by SHA-256, it opens with no network and no npm package or CDN, slides, figures and math work offline (fallback fonts may appear for rare symbols), and it also displays in sandboxed viewers such as Claude's artifact gallery.
 - The deck lives next to an article and the audience can open a URL: use the [site](delivery-site.qmd).
 - You want both: publish the site and link a packaged file from it, so that **Export HTML** in Presenter View downloads it.
 

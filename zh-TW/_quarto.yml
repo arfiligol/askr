@@ -128,10 +128,10 @@ website:
         - section: 交付
           href: slides/delivery.qmd
           contents:
+            - text: 離線單檔（建議）
+              href: slides/delivery-portable.qmd
             - text: 放在 Quarto 網站
               href: slides/delivery-site.qmd
-            - text: 離線單檔
-              href: slides/delivery-portable.qmd
         - text: 呈現
           href: slides/controls.qmd
     - id: usage

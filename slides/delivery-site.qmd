@@ -26,6 +26,7 @@ If the audience may be offline, or you need a file to send, use the [offline sin
 - The deck is fetched from the site on each visit, so the audience needs a network. A Quarto deck also loads MathJax from a CDN, so its equations need network access too, unless you [package it](delivery-portable.qmd).
 - Presenter View opens a second window. Allow pop-ups for the site, or the window will not open.
 - Whoever runs the site publishes the deck. A viewer cannot publish it elsewhere without the file.
+- For an important talk, also carry an offline single file as a backup; see [the backup advice](delivery.qmd#offline-backup).
 
 ## How to check it worked
 
