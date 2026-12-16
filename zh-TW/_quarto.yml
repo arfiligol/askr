@@ -112,8 +112,19 @@ website:
       contents:
         - text: 總覽
           href: slides/index.qmd
-        - text: 範例
+        - section: 範例
           href: slides/examples.qmd
+          contents:
+            - text: 從 LC 能階到 Ramsey 條紋
+              href: slides/examples/ramsey.qmd
+            - text: 一輪 Agent 工作，縮時回放
+              href: slides/examples/agent-round.qmd
+            - text: 浮接式 2Q1C
+              href: slides/examples/floating-2q1c.qmd
+            - text: 學術簡報
+              href: slides/examples/academic-talk.qmd
+            - text: 動畫範例
+              href: slides/examples/motion-examples.qmd
         - section: 寫作
           href: slides/authoring.qmd
           contents:

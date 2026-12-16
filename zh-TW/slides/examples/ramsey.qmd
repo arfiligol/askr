@@ -1,0 +1,49 @@
+---
+title: 從 LC 能階到 Ramsey 條紋
+description: 只會讀出 0 或 1 的量測，怎麼告訴我們 qubit 的頻率，以及它能把相位記住多久？
+---
+
+一場實驗室會議的報告：18 張投影片加一張備用，有英文與繁中兩版，推導寫在講者備忘錄裡。
+
+::: {.askr-example-preview}
+[![](../assets/examples/ramsey-zh-TW-light.webp){.light-content alt=""}![](../assets/examples/ramsey-zh-TW-dark.webp){.dark-content alt=""}](../ramsey/index.html "播放預覽"){.askr-example-play}
+:::
+
+::: {.askr-slides-actions role="group" aria-label="Ramsey 簡報操作"}
+[開啟簡報](../ramsey/index.html){.btn .askr-slides-action .askr-slides-action-primary}
+[下載單檔](../assets/ramsey-portable.html){.btn .askr-slides-action download=""}
+[試用 Ramsey 投影片](../ramsey/index.html#/phase-becomes-population){.btn .askr-slides-action}
+:::
+
+## 故事線
+
+1. **動機**：一條曲線，三種讀法 · 同一招，用了六十年
+2. **理論**：LC 振盪器 · 量子化 · 非諧性 · Qubit 圖像
+3. **控制**：旋轉座標系 · Rabi 轉動
+4. **量測**：單次量測 · Ramsey
+5. **雜訊**：去相位 · 回波
+6. **討論**：三個問題
+7. **總結**：要記住的事
+8. **參考資料**：資料來源
+9. **備用**：CPMG
+
+## 用到的 Askr 能力
+
+- [步驟舞台](../authoring-motion.qmd#step-stage)：每個 fragment 把圖形推到下一個狀態。
+- [腳本圖形](../authoring-motion.qmd#scripted-figure)：計算出來的圖形隨投影片出現而開始，離開時停下，回來時重播。
+- [強調色](../authoring-motion.qmd#tokens)：公式裡的一項和圖上對應的物件，在每種配色下都用同一個顏色。
+- [靜止畫面](../authoring-motion.qmd#still-frames)：列印、PDF 與減少動態效果時，每張圖都停在終點畫面。
+- [頁首路徑與頁尾](../authoring-quarto.qmd#headers-footers)：頁首標出段落，頁尾放當頁回答的問題。
+- [雙語](../authoring-bilingual.qmd#paired-languages)：兩種語言共用投影片 ID，切換語言時停在同一頁。
+- [單檔](../delivery-portable.qmd#quarto-portable)：兩種語言放在一個檔案裡，離線也能播放。
+
+## 配色與亮暗
+
+每個連結都用該配色與亮暗開啟簡報。播放時也可以從簡報的工具列切換。
+
+| 配色 | 淺色 | 深色 |
+|---|---|---|
+| Spring Glass | [淺色](../ramsey/index.html?theme=spring-glass&mode=light){aria-label="Spring Glass 淺色"} | [深色](../ramsey/index.html?theme=spring-glass&mode=dark){aria-label="Spring Glass 深色"} |
+| Tech Slate | [淺色](../ramsey/index.html?theme=tech-slate&mode=light){aria-label="Tech Slate 淺色"} | [深色](../ramsey/index.html?theme=tech-slate&mode=dark){aria-label="Tech Slate 深色"} |
+| Nordic Calm | [淺色](../ramsey/index.html?theme=nordic-calm&mode=light){aria-label="Nordic Calm 淺色"} | [深色](../ramsey/index.html?theme=nordic-calm&mode=dark){aria-label="Nordic Calm 深色"} |
+| Coffee Terminal | [淺色](../ramsey/index.html?theme=coffee-terminal&mode=light){aria-label="Coffee Terminal 淺色"} | [深色](../ramsey/index.html?theme=coffee-terminal&mode=dark){aria-label="Coffee Terminal 深色"} |

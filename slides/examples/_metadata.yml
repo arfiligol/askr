@@ -1,0 +1,6 @@
+# Every example page shares the Gallery's example styles and the script that
+# loads a deck into the preview on click. Both live in slides/assets/.
+css: ../assets/examples.css
+include-after-body:
+  - text: |
+      <script src="../assets/examples.js"></script>

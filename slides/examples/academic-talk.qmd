@@ -1,0 +1,35 @@
+---
+title: Academic talk with a hierarchical header
+description: What can a circuit model tell us about an interface?
+---
+
+An eight-slide research talk written directly in HTML from the Askr starter, in English and Traditional Chinese, and shared as one offline file.
+
+::: {.askr-example-preview}
+[![](../assets/examples/academic-talk-en-light.webp){.light-content alt=""}![](../assets/examples/academic-talk-en-dark.webp){.dark-content alt=""}](../assets/askr-slides-html-example.html "Play the preview"){.askr-example-play}
+:::
+
+::: {.askr-slides-actions role="group" aria-label="Academic talk actions"}
+[Open the single file](../assets/askr-slides-html-example.html){.btn .askr-slides-action .askr-slides-action-primary}
+[Download the single file](../assets/askr-slides-html-example.html){.btn .askr-slides-action download=""}
+[Read the authoring guide](../authoring-html.qmd){.btn .askr-slides-action}
+:::
+
+## Story line
+
+1. **Introduction**: Scope of the Lumped Circuit Model
+2. **Theory**: Circuit Topology · Linearized Circuit · Spectral Ambiguity
+3. **Method**: Electrostatics › Superposition · Regional Energy
+4. **Validation**: Validation of Modal Participation
+
+## Askr features
+
+- [Standalone HTML](../authoring-html.qmd): each slide is a `<section>` in the starter's language pages; no Quarto is needed.
+- [Header paths](../authoring-html.qmd): `data-askr-header` groups the slides in Contents, and each slide's footer states its question.
+- [Plotly](../authoring-bilingual.qmd#plotly-integration): an interactive chart follows the palette and works in Presenter View.
+- [Bilingual](../authoring-bilingual.qmd#paired-languages): both languages share slide IDs, so switching keeps your place.
+- [Single file](../delivery-portable.qmd#html-portable): `package_html_slides.py` packs both languages into one file that plays offline.
+
+## Palettes and modes
+
+A single file has no address to carry a palette, so it opens in the look it was packaged with, Spring Glass Light. Choose another palette from its toolbar, or press <kbd>T</kbd> to switch between light and dark. To package it with another first look, see [Choose the first look](../delivery-portable.qmd#starting-look).

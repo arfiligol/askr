@@ -1,0 +1,41 @@
+---
+title: 動畫範例
+description: Askr 的三種動畫工具，放在真正的投影片上是什麼樣子？
+---
+
+封面加三張投影片，一種工具一張，有英文與繁中兩版；[動畫與縮時回放](../authoring-motion.qmd)指南把每一張和它的原始碼放在一起。
+
+::: {.askr-example-preview}
+[![](../assets/examples/motion-examples-zh-TW-light.webp){.light-content alt=""}![](../assets/examples/motion-examples-zh-TW-dark.webp){.dark-content alt=""}](../motion-examples/index.html "播放預覽"){.askr-example-play}
+:::
+
+::: {.askr-slides-actions role="group" aria-label="動畫範例操作"}
+[開啟簡報](../motion-examples/index.html){.btn .askr-slides-action .askr-slides-action-primary}
+[試用縮時回放](../motion-examples/index.html#/timeline){.btn .askr-slides-action}
+[閱讀動畫指南](../authoring-motion.qmd){.btn .askr-slides-action}
+:::
+
+## 故事線
+
+1. **步驟舞台**：能量在兩項之間移動
+2. **腳本圖形**：相量與它的投影
+3. **時間軸**：一輪工作中的兩個問題
+
+## 用到的 Askr 能力
+
+- [步驟舞台](../authoring-motion.qmd#step-stage)：兩個 cue fragment 依序揭開能量的兩項。
+- [強調色](../authoring-motion.qmd#tokens)：每一項和說明它的句子，在每種配色下都用同一個顏色。
+- [腳本圖形](../authoring-motion.qmd#scripted-figure)：一個旋轉的相量，下一步加上它的投影。
+- [縮時時間軸](../authoring-motion.qmd#timeline)：一份真實 `askr-timeline/1` 紀錄的節錄，放在投影片裡。
+- [雙語](../authoring-bilingual.qmd#paired-languages)：兩種語言共用投影片 ID，切換語言時停在同一頁。
+
+## 配色與亮暗
+
+每個連結都用該配色與亮暗開啟簡報。播放時也可以從簡報的工具列切換。
+
+| 配色 | 淺色 | 深色 |
+|---|---|---|
+| Spring Glass | [淺色](../motion-examples/index.html?theme=spring-glass&mode=light){aria-label="Spring Glass 淺色"} | [深色](../motion-examples/index.html?theme=spring-glass&mode=dark){aria-label="Spring Glass 深色"} |
+| Tech Slate | [淺色](../motion-examples/index.html?theme=tech-slate&mode=light){aria-label="Tech Slate 淺色"} | [深色](../motion-examples/index.html?theme=tech-slate&mode=dark){aria-label="Tech Slate 深色"} |
+| Nordic Calm | [淺色](../motion-examples/index.html?theme=nordic-calm&mode=light){aria-label="Nordic Calm 淺色"} | [深色](../motion-examples/index.html?theme=nordic-calm&mode=dark){aria-label="Nordic Calm 深色"} |
+| Coffee Terminal | [淺色](../motion-examples/index.html?theme=coffee-terminal&mode=light){aria-label="Coffee Terminal 淺色"} | [深色](../motion-examples/index.html?theme=coffee-terminal&mode=dark){aria-label="Coffee Terminal 深色"} |

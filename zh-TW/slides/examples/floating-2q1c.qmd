@@ -1,0 +1,43 @@
+---
+title: 浮接式 2Q1C
+description: 只知道電路頻率，能推知多少局部電場資訊？
+---
+
+一份研究教材，從同一份來源產生文章與 14 張投影片，有英文與繁中兩版。
+
+::: {.askr-example-preview}
+[![](../assets/examples/floating-2q1c-zh-TW-light.webp){.light-content alt=""}![](../assets/examples/floating-2q1c-zh-TW-dark.webp){.dark-content alt=""}](../floating-2q1c/slides.html "播放預覽"){.askr-example-play}
+:::
+
+::: {.askr-slides-actions role="group" aria-label="浮接式 2Q1C 簡報操作"}
+[開啟簡報](../floating-2q1c/slides.html){.btn .askr-slides-action .askr-slides-action-primary}
+[閱讀文章](../floating-2q1c/index.qmd){.btn .askr-slides-action}
+[下載單檔](../assets/floating-2q1c-portable-preview.html){.btn .askr-slides-action download=""}
+[試用 Plotly 投影片](../floating-2q1c/slides.html#/regional-participation){.btn .askr-slides-action}
+:::
+
+## 故事線
+
+1. **理論基礎**：電路拓樸 · 線性化電路 · 頻譜的多義性
+2. **方法**：靜電場 · 區域電能
+3. **驗證**：比較條件 · 驗證路徑 · 證據界線
+4. **參考來源**：延伸閱讀
+
+## 用到的 Askr 能力
+
+- [文章與簡報](../authoring-quarto.qmd)：一份 `.qmd` 同時產生 `askr-html` 文章與 `askr-revealjs` 簡報，共用圖與公式。
+- [Plotly](../authoring-bilingual.qmd#plotly-integration)：互動圖表跟著配色，在講者檢視裡也能操作。
+- [頁首路徑與頁尾](../authoring-quarto.qmd#headers-footers)：頁首標出段落，頁尾放當頁回答的問題。
+- [雙語](../authoring-bilingual.qmd#paired-languages)：兩種語言共用投影片 ID，切換語言時停在同一頁。
+- [單檔](../delivery-portable.qmd#quarto-portable)：兩種語言放在一個檔案裡，離線也能播放。
+
+## 配色與亮暗
+
+每個連結都用該配色與亮暗開啟簡報。播放時也可以從簡報的工具列切換。
+
+| 配色 | 淺色 | 深色 |
+|---|---|---|
+| Spring Glass | [淺色](../floating-2q1c/slides.html?theme=spring-glass&mode=light){aria-label="Spring Glass 淺色"} | [深色](../floating-2q1c/slides.html?theme=spring-glass&mode=dark){aria-label="Spring Glass 深色"} |
+| Tech Slate | [淺色](../floating-2q1c/slides.html?theme=tech-slate&mode=light){aria-label="Tech Slate 淺色"} | [深色](../floating-2q1c/slides.html?theme=tech-slate&mode=dark){aria-label="Tech Slate 深色"} |
+| Nordic Calm | [淺色](../floating-2q1c/slides.html?theme=nordic-calm&mode=light){aria-label="Nordic Calm 淺色"} | [深色](../floating-2q1c/slides.html?theme=nordic-calm&mode=dark){aria-label="Nordic Calm 深色"} |
+| Coffee Terminal | [淺色](../floating-2q1c/slides.html?theme=coffee-terminal&mode=light){aria-label="Coffee Terminal 淺色"} | [深色](../floating-2q1c/slides.html?theme=coffee-terminal&mode=dark){aria-label="Coffee Terminal 深色"} |

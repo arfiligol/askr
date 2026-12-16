@@ -1,56 +1,91 @@
 ---
 title: Slides examples
-description: Explore the flagship motion deck and the scientific lesson, and compare Reveal.js palettes.
+description: Each card is one deck, with the question it answers and the Askr features it uses. Open a card to page through the deck, read its story line and open it in any palette.
+css: assets/examples.css
 ---
 
-## From LC levels to Ramsey fringes {#ramsey}
+:::::: {.askr-grid .askr-example-wall}
 
-How can a measurement that only ever reads 0 or 1 tell us a qubit's frequency, and how long it keeps its phase? This flagship deck follows one Ramsey experiment from an LC circuit to the fringe on the screen. Every slide has a figure that moves only where the change is the point: energy sloshing between two elements, levels that bend, pulses that turn the state, single shots that settle into a probability, a fringe you can tune, and an echo that runs the film backwards. It uses Askr's step stages, scripted figures and highlight colours throughout. Speaker notes carry the derivations.
-
-::: {.askr-slides-actions role="group" aria-label="Ramsey deck actions"}
-[Open the slides](ramsey/index.html){.btn .askr-slides-action .askr-slides-action-primary}
-[Try the Ramsey slide](ramsey/index.html#/phase-becomes-population){.btn .askr-slides-action}
-[Download the single file](assets/ramsey-portable.html){.btn .askr-slides-action download=""}
+::::: {#ramsey .askr-card .askr-example-card}
+::: {.askr-example-thumb}
+![](assets/examples/ramsey-en-light.webp){.light-content alt=""}![](assets/examples/ramsey-en-dark.webp){.dark-content alt=""}
 :::
 
-## One agent round, replayed {#agent-round}
+:::: {.askr-card-body}
+### [From LC levels to Ramsey fringes](examples/ramsey.qmd) {.askr-card-title .unlisted}
 
-What did a round of agent work do, how long did it take, and did it work? This flagship deck replays the real record of one round of this repository's work as a time-lapse: Issues, pull requests, check runs and Codex reviews, one row per problem, with a playhead that sweeps eighteen hours in a minute. It then adds up where the time went, shows what the reviews caught, lists what is left, and shows how any agent can make a deck like it. It uses Askr's time-lapse timeline, step stages and scripted figures; every event links to its GitHub record, and speaker notes say how each number is estimated.
+How can a measurement that only ever reads 0 or 1 tell us a qubit's frequency, and how long it keeps its phase?
 
-::: {.askr-slides-actions role="group" aria-label="Agent round deck actions"}
-[Open the slides](agent-round/index.html){.btn .askr-slides-action .askr-slides-action-primary}
-[Try the replay](agent-round/index.html#/replay){.btn .askr-slides-action}
-[Download the single file](assets/agent-round-portable.html){.btn .askr-slides-action download=""}
+::: {.askr-example-features}
+[Step stages]{.askr-label .askr-label-teal} [Scripted figures]{.askr-label .askr-label-periwinkle} [Highlight colours]{.askr-label .askr-label-amber} [Bilingual]{.askr-label .askr-label-sage} [Single file]{.askr-label .askr-label-stone}
+:::
+::::
+:::::
+
+::::: {#agent-round .askr-card .askr-example-card}
+::: {.askr-example-thumb}
+![](assets/examples/agent-round-en-light.webp){.light-content alt=""}![](assets/examples/agent-round-en-dark.webp){.dark-content alt=""}
 :::
 
-## Floating 2Q1C {#floating-2q1c}
+:::: {.askr-card-body}
+### [One agent round, replayed](examples/agent-round.qmd) {.askr-card-title .unlisted}
 
-How much can a circuit's frequencies tell us about its local electric fields? This example follows two superconducting qubits and a tunable coupler from the circuit model to the quantities used to compare field distributions. The article and slides share figures, equations, and a Plotly demonstration.
+What did a round of agent work do, how long did it take, and did it work?
 
-::: {.askr-slides-actions role="group" aria-label="Floating 2Q1C actions"}
-[Read the article](floating-2q1c/index.qmd){.btn .askr-slides-action}
-[Open the slides](floating-2q1c/slides.html){.btn .askr-slides-action .askr-slides-action-primary}
-[Try the Plotly slide](floating-2q1c/slides.html#/regional-participation){.btn .askr-slides-action}
+::: {.askr-example-features}
+[Time-lapse timeline]{.askr-label .askr-label-terracotta} [Step stages]{.askr-label .askr-label-teal} [Scripted figures]{.askr-label .askr-label-periwinkle} [Bilingual]{.askr-label .askr-label-sage} [Single file]{.askr-label .askr-label-stone}
+:::
+::::
+:::::
+
+::::: {#floating-2q1c .askr-card .askr-example-card}
+::: {.askr-example-thumb}
+![](assets/examples/floating-2q1c-en-light.webp){.light-content alt=""}![](assets/examples/floating-2q1c-en-dark.webp){.dark-content alt=""}
 :::
 
-## Academic talk with a hierarchical header {#academic-talk}
+:::: {.askr-card-body}
+### [Floating 2Q1C](examples/floating-2q1c.qmd) {.askr-card-title .unlisted}
 
-This eight-slide bilingual example uses short header paths to group slides in Contents. A separate footer gives the research question or context for each slide.
+How much can a circuit's frequencies tell us about its local electric fields?
 
-::: {.askr-slides-actions role="group" aria-label="Academic talk actions"}
-[Open the single-file example](assets/askr-slides-html-example.html){.btn .askr-slides-action .askr-slides-action-primary}
-[View the authoring guide](authoring-html.qmd){.btn .askr-slides-action}
+::: {.askr-example-features}
+[Article and slides]{.askr-label .askr-label-plum} [Plotly]{.askr-label .askr-label-denim} [Header paths]{.askr-label .askr-label-slate} [Bilingual]{.askr-label .askr-label-sage} [Single file]{.askr-label .askr-label-stone}
+:::
+::::
+:::::
+
+::::: {#academic-talk .askr-card .askr-example-card}
+::: {.askr-example-thumb}
+![](assets/examples/academic-talk-en-light.webp){.light-content alt=""}![](assets/examples/academic-talk-en-dark.webp){.dark-content alt=""}
 :::
 
-## Compare the templates
+:::: {.askr-card-body}
+### [Academic talk with a hierarchical header](examples/academic-talk.qmd) {.askr-card-title .unlisted}
 
-Each link opens the same presentation. Change the theme or appearance from the presentation controls to compare the current slide in place.
+What can a circuit model tell us about an interface?
 
-| Theme | Light | Dark |
-|---|---|---|
-| Spring Glass | [Light](floating-2q1c/slides.html?theme=spring-glass&mode=light){aria-label="Spring Glass Light"} | [Dark](floating-2q1c/slides.html?theme=spring-glass&mode=dark){aria-label="Spring Glass Dark"} |
-| Tech Slate | [Light](floating-2q1c/slides.html?theme=tech-slate&mode=light){aria-label="Tech Slate Light"} | [Dark](floating-2q1c/slides.html?theme=tech-slate&mode=dark){aria-label="Tech Slate Dark"} |
-| Nordic Calm | [Light](floating-2q1c/slides.html?theme=nordic-calm&mode=light){aria-label="Nordic Calm Light"} | [Dark](floating-2q1c/slides.html?theme=nordic-calm&mode=dark){aria-label="Nordic Calm Dark"} |
-| Coffee Terminal | [Light](floating-2q1c/slides.html?theme=coffee-terminal&mode=light){aria-label="Coffee Terminal Light"} | [Dark](floating-2q1c/slides.html?theme=coffee-terminal&mode=dark){aria-label="Coffee Terminal Dark"} |
+::: {.askr-example-features}
+[Standalone HTML]{.askr-label .askr-label-plum} [Header paths]{.askr-label .askr-label-slate} [Plotly]{.askr-label .askr-label-denim} [Bilingual]{.askr-label .askr-label-sage} [Single file]{.askr-label .askr-label-stone}
+:::
+::::
+:::::
+
+::::: {#motion-examples .askr-card .askr-example-card}
+::: {.askr-example-thumb}
+![](assets/examples/motion-examples-en-light.webp){.light-content alt=""}![](assets/examples/motion-examples-en-dark.webp){.dark-content alt=""}
+:::
+
+:::: {.askr-card-body}
+### [Motion examples](examples/motion-examples.qmd) {.askr-card-title .unlisted}
+
+What does each of Askr's three motion tools look like on a real slide?
+
+::: {.askr-example-features}
+[Step stages]{.askr-label .askr-label-teal} [Scripted figures]{.askr-label .askr-label-periwinkle} [Time-lapse timeline]{.askr-label .askr-label-terracotta} [Bilingual]{.askr-label .askr-label-sage}
+:::
+::::
+:::::
+
+::::::
 
 See the [presentation controls](controls.qmd) for keyboard shortcuts and using two displays. The [writing guide](authoring.qmd) covers both outputs and slide layouts; [delivery](delivery.qmd) covers sharing a deck.

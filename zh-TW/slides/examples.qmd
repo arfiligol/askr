@@ -1,56 +1,91 @@
 ---
 title: 簡報範例
-description: 瀏覽旗艦動畫簡報與科學教材，並比較 Reveal.js 配色。
+description: 每張卡片是一份簡報，寫著它要回答的問題與用到的 Askr 能力。點開卡片可以直接翻頁預覽、看故事線，並用任一種配色開啟。
+css: assets/examples.css
 ---
 
-## 從 LC 能階到 Ramsey 條紋 {#ramsey}
+:::::: {.askr-grid .askr-example-wall}
 
-只會讀出 0 或 1 的量測，怎麼告訴我們 qubit 的頻率，以及它能把相位記住多久？這份旗艦範例跟著一次 Ramsey 實驗，從 LC 電路一路走到螢幕上的條紋。每一頁的圖只在「變化」本身是重點時才動：能量在兩個元件之間來回、能階彎曲、脈衝轉動狀態、單次量測收斂成機率、可以調整的條紋，以及把影片倒著播的回波。全份簡報都用上 Askr 的步驟舞台、腳本圖形與強調色；推導寫在講者備忘錄裡。
-
-::: {.askr-slides-actions role="group" aria-label="Ramsey 簡報操作"}
-[開啟簡報](ramsey/index.html){.btn .askr-slides-action .askr-slides-action-primary}
-[試用 Ramsey 投影片](ramsey/index.html#/phase-becomes-population){.btn .askr-slides-action}
-[下載單檔](assets/ramsey-portable.html){.btn .askr-slides-action download=""}
+::::: {#ramsey .askr-card .askr-example-card}
+::: {.askr-example-thumb}
+![](assets/examples/ramsey-zh-TW-light.webp){.light-content alt=""}![](assets/examples/ramsey-zh-TW-dark.webp){.dark-content alt=""}
 :::
 
-## 一輪 Agent 工作，縮時回放 {#agent-round}
+:::: {.askr-card-body}
+### [從 LC 能階到 Ramsey 條紋](examples/ramsey.qmd) {.askr-card-title .unlisted}
 
-一輪 Agent 工作做了什麼、花了多久、有沒有用？這份旗艦範例用這個 repo 一輪工作的真實紀錄做成縮時回放：Issue、PR、檢查與 Codex 審查，一個問題一行，播放頭一分鐘掃過十八小時。接著加總時間花在哪裡、看審查擋下了什麼、列出還剩什麼，並說明任何 Agent 都能怎麼做出這樣一份。它用上 Askr 的縮時時間軸、步驟舞台與腳本圖形；每個事件都連到它的 GitHub 紀錄，講者備忘錄說明每個數字怎麼估。
+只會讀出 0 或 1 的量測，怎麼告訴我們 qubit 的頻率，以及它能把相位記住多久？
 
-::: {.askr-slides-actions role="group" aria-label="Agent 一輪簡報操作"}
-[開啟簡報](agent-round/index.html){.btn .askr-slides-action .askr-slides-action-primary}
-[試用縮時回放](agent-round/index.html#/replay){.btn .askr-slides-action}
-[下載單檔](assets/agent-round-portable.html){.btn .askr-slides-action download=""}
+::: {.askr-example-features}
+[步驟舞台]{.askr-label .askr-label-teal} [腳本圖形]{.askr-label .askr-label-periwinkle} [強調色]{.askr-label .askr-label-amber} [雙語]{.askr-label .askr-label-sage} [單檔]{.askr-label .askr-label-stone}
+:::
+::::
+:::::
+
+::::: {#agent-round .askr-card .askr-example-card}
+::: {.askr-example-thumb}
+![](assets/examples/agent-round-zh-TW-light.webp){.light-content alt=""}![](assets/examples/agent-round-zh-TW-dark.webp){.dark-content alt=""}
 :::
 
-## 浮動式 2Q1C {#floating-2q1c}
+:::: {.askr-card-body}
+### [一輪 Agent 工作，縮時回放](examples/agent-round.qmd) {.askr-card-title .unlisted}
 
-只知道電路頻率，能推知多少局部電場資訊？本範例從兩個超導量子位元與一個可調耦合器的電路模型出發，介紹如何比較場分布。文章與簡報共用圖、公式與 Plotly 互動示範。
+一輪 Agent 工作做了什麼、花了多久、有沒有用？
 
-::: {.askr-slides-actions role="group" aria-label="浮動式 2Q1C 簡報操作"}
-[閱讀文章](floating-2q1c/index.qmd){.btn .askr-slides-action}
-[開啟簡報](floating-2q1c/slides.html){.btn .askr-slides-action .askr-slides-action-primary}
-[試用 Plotly 投影片](floating-2q1c/slides.html#/regional-participation){.btn .askr-slides-action}
+::: {.askr-example-features}
+[縮時時間軸]{.askr-label .askr-label-terracotta} [步驟舞台]{.askr-label .askr-label-teal} [腳本圖形]{.askr-label .askr-label-periwinkle} [雙語]{.askr-label .askr-label-sage} [單檔]{.askr-label .askr-label-stone}
+:::
+::::
+:::::
+
+::::: {#floating-2q1c .askr-card .askr-example-card}
+::: {.askr-example-thumb}
+![](assets/examples/floating-2q1c-zh-TW-light.webp){.light-content alt=""}![](assets/examples/floating-2q1c-zh-TW-dark.webp){.dark-content alt=""}
 :::
 
-## 帶有階層式頁首的學術簡報 {#academic-talk}
+:::: {.askr-card-body}
+### [浮接式 2Q1C](examples/floating-2q1c.qmd) {.askr-card-title .unlisted}
 
-八張雙語投影片以簡短的頁首路徑在目錄中分組。每頁另有獨立頁尾，顯示研究問題或當頁脈絡。
+只知道電路頻率，能推知多少局部電場資訊？
 
-::: {.askr-slides-actions role="group" aria-label="學術簡報範例操作"}
-[開啟單檔範例](assets/askr-slides-html-example.html){.btn .askr-slides-action .askr-slides-action-primary}
-[閱讀編寫指南](authoring-html.qmd){.btn .askr-slides-action}
+::: {.askr-example-features}
+[文章與簡報]{.askr-label .askr-label-plum} [Plotly]{.askr-label .askr-label-denim} [頁首路徑]{.askr-label .askr-label-slate} [雙語]{.askr-label .askr-label-sage} [單檔]{.askr-label .askr-label-stone}
+:::
+::::
+:::::
+
+::::: {#academic-talk .askr-card .askr-example-card}
+::: {.askr-example-thumb}
+![](assets/examples/academic-talk-zh-TW-light.webp){.light-content alt=""}![](assets/examples/academic-talk-zh-TW-dark.webp){.dark-content alt=""}
 :::
 
-## 比較範本
+:::: {.askr-card-body}
+### [帶有階層式頁首的學術簡報](examples/academic-talk.qmd) {.askr-card-title .unlisted}
 
-每個連結都開啟同一份簡報。播放時可用控制項切換主題與亮暗模式，留在同一張投影片比較效果。
+電路模型能提供哪些界面資訊？
 
-| 主題 | 淺色 | 深色 |
-|---|---|---|
-| Spring Glass | [淺色](floating-2q1c/slides.html?theme=spring-glass&mode=light){aria-label="Spring Glass 淺色"} | [深色](floating-2q1c/slides.html?theme=spring-glass&mode=dark){aria-label="Spring Glass 深色"} |
-| Tech Slate | [淺色](floating-2q1c/slides.html?theme=tech-slate&mode=light){aria-label="Tech Slate 淺色"} | [深色](floating-2q1c/slides.html?theme=tech-slate&mode=dark){aria-label="Tech Slate 深色"} |
-| Nordic Calm | [淺色](floating-2q1c/slides.html?theme=nordic-calm&mode=light){aria-label="Nordic Calm 淺色"} | [深色](floating-2q1c/slides.html?theme=nordic-calm&mode=dark){aria-label="Nordic Calm 深色"} |
-| Coffee Terminal | [淺色](floating-2q1c/slides.html?theme=coffee-terminal&mode=light){aria-label="Coffee Terminal 淺色"} | [深色](floating-2q1c/slides.html?theme=coffee-terminal&mode=dark){aria-label="Coffee Terminal 深色"} |
+::: {.askr-example-features}
+[獨立 HTML]{.askr-label .askr-label-plum} [頁首路徑]{.askr-label .askr-label-slate} [Plotly]{.askr-label .askr-label-denim} [雙語]{.askr-label .askr-label-sage} [單檔]{.askr-label .askr-label-stone}
+:::
+::::
+:::::
+
+::::: {#motion-examples .askr-card .askr-example-card}
+::: {.askr-example-thumb}
+![](assets/examples/motion-examples-zh-TW-light.webp){.light-content alt=""}![](assets/examples/motion-examples-zh-TW-dark.webp){.dark-content alt=""}
+:::
+
+:::: {.askr-card-body}
+### [動畫範例](examples/motion-examples.qmd) {.askr-card-title .unlisted}
+
+Askr 的三種動畫工具，放在真正的投影片上是什麼樣子？
+
+::: {.askr-example-features}
+[步驟舞台]{.askr-label .askr-label-teal} [腳本圖形]{.askr-label .askr-label-periwinkle} [縮時時間軸]{.askr-label .askr-label-terracotta} [雙語]{.askr-label .askr-label-sage}
+:::
+::::
+:::::
+
+::::::
 
 請參閱[操作說明](controls.qmd)了解快捷鍵與雙螢幕播放；[寫作指南](authoring.qmd)介紹兩種輸出與投影片版面；[交付](delivery.qmd)說明如何分享簡報。
