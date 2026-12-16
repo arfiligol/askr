@@ -341,7 +341,6 @@ window.FigureKit = (() => {
     const d = b.re * b.re + b.im * b.im;
     return complex((a.re * b.re + a.im * b.im) / d, (a.im * b.re - a.re * b.im) / d);
   };
-  const conjugate = (a) => complex(a.re, -a.im);
   const abs = (a) => Math.hypot(a.re, a.im);
   const phase = (a) => Math.atan2(a.im, a.re);
   const polar = (length, angle) => complex(length * Math.cos(angle), length * Math.sin(angle));
@@ -433,26 +432,6 @@ window.FigureKit = (() => {
     return group;
   };
 
-  // ---- Linked views ----
-  // One value that several views follow, such as a frequency cursor shared by a
-  // magnitude plot, a phase plot and the IQ plane. set(value) calls every
-  // watcher in the order they were added.
-  const link = (initial) => {
-    let value = initial;
-    const watchers = [];
-    return {
-      get value() { return value; },
-      set(next) {
-        value = next;
-        for (const watcher of watchers) watcher(value);
-      },
-      watch(watcher) {
-        watchers.push(watcher);
-        return watcher;
-      }
-    };
-  };
-
   // Drag across an SVG element to set a value: toValue(x, y) receives the
   // pointer in the SVG's own coordinates. The element gets data-prevent-swipe,
   // so a touch drag does not also change the slide. onStart runs when a drag
@@ -492,8 +471,7 @@ window.FigureKit = (() => {
     clamp, lerp, easeOut, easeInOut, duration, random, keepKeys, SLIDER_KEYS,
     dot, cross, scale, norm, unit, rotate, evolve,
     blochView, blochCurve, circlePoints, drawBloch, blochArrow, timed, loop, cover,
-    complex, add, subtract, times, divide, conjugate, abs, phase, polar,
-    trim, axes, power, scientific, sample, dots, plane, arrow, marker,
-    link, scrub
+    complex, add, subtract, times, divide, abs, phase, polar,
+    trim, axes, power, scientific, sample, dots, plane, arrow, marker, scrub
   };
 })();

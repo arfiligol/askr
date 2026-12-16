@@ -138,7 +138,6 @@
     const views = model.sweepViews(root, ctx, f, LAYOUT);
     tag(root, ctx, 756, 452);
     const note = kit.text(root, LAYOUT.magnitude.box.right, LAYOUT.magnitude.box.top - 14, say(ctx, "unchanged"), { class: "rf-label rf-small rf-muted", "text-anchor": "end", "data-askr-from": 1 });
-    kit.set(note, {});
 
     let moveFrom = null;
     let moving = false;

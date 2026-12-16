@@ -275,7 +275,7 @@ $$\class{rf-accent}{S_{21}}\;\class{askr-hl-4}{e^{-i\omega\tau'}}$$
 ```{=html}
 <div class="rf-controls rf-control-grid">
   <label for="cable-delay"><span class="askr-hl-4">removed <i>τ</i>′</span>
-    <input id="cable-delay" type="range" min="0" max="100" step="0.5" value="0" data-askr-presenter-sync>
+    <input id="cable-delay" type="range" min="0" max="100" step="0.1" value="0" data-askr-presenter-sync>
     <output id="cable-delay-value" for="cable-delay">0.0 ns</output>
   </label>
 </div>
@@ -307,7 +307,7 @@ Which change comes from the cable?
 ::: notes
 An audience exercise. Same sweep, same three views. Ask: which part of what we saw is the cable? Then let someone drag $\tau'$, the delay we take off, and watch two things: the phase slope on the left flattens, and the winding on the right tightens. The readout under the slider is how far the points sit from the best circle through them. The slider is mirrored in the presenter view.
 
-Good settings to try: 20 ns, the winding opens but is still a loop; 55 ns, one circle, distance about 0.4 %, the noise; 80 ns, wound the other way. The magnitude plot never moves: $|e^{-i\omega\tau'}|=1$.
+Good settings to try: 20 ns, the winding opens but is still a loop; 55 ns, one circle, distance about 0.3 %, the noise; 80 ns, wound the other way. The magnitude plot never moves: $|e^{-i\omega\tau'}|=1$.
 
 Click: the slider runs to the fitted delay, 54.7 ns, and the answer appears.
 

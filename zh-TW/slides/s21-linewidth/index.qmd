@@ -275,7 +275,7 @@ $$\class{rf-accent}{S_{21}}\;\class{askr-hl-4}{e^{-i\omega\tau'}}$$
 ```{=html}
 <div class="rf-controls rf-control-grid">
   <label for="cable-delay"><span class="askr-hl-4">扣掉的 <i>τ</i>′</span>
-    <input id="cable-delay" type="range" min="0" max="100" step="0.5" value="0" data-askr-presenter-sync>
+    <input id="cable-delay" type="range" min="0" max="100" step="0.1" value="0" data-askr-presenter-sync>
     <output id="cable-delay-value" for="cable-delay">0.0 ns</output>
   </label>
 </div>
@@ -307,7 +307,7 @@ SCQ Design 文件站 · resonator-spectroscopy 第 2 步：$\class{askr-hl-4}{\t
 ::: notes
 觀眾練習。同一組掃頻、同樣三張圖。問：剛剛看到的哪一部分是電纜？然後請人拖 $\tau'$，也就是我們扣掉的延遲，看兩件事：左邊的相位斜線變平，右邊的螺旋收緊。滑桿下的讀數是點離最佳圓有多遠。滑桿和講者檢視同步。
 
-可以試的值：20 ns，螺旋打開但還是一個圈；55 ns，一個圓，距離約 0.4 %，就是雜訊；80 ns，反方向繞。幅度圖完全不動：$|e^{-i\omega\tau'}|=1$。
+可以試的值：20 ns，螺旋打開但還是一個圈；55 ns，一個圓，距離約 0.3 %，就是雜訊；80 ns，反方向繞。幅度圖完全不動：$|e^{-i\omega\tau'}|=1$。
 
 點一下：滑桿跑到擬合出的延遲 54.7 ns，答案出現。
 
