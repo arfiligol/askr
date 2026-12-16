@@ -38,6 +38,22 @@ What did a round of agent work do, how long did it take, and did it work?
 ::::
 :::::
 
+::::: {#purcell-filter .askr-card .askr-example-card}
+::: {.askr-example-thumb}
+![](assets/examples/purcell-filter-slide-en-light.webp){.light-content alt=""}![](assets/examples/purcell-filter-slide-en-dark.webp){.dark-content alt=""}
+:::
+
+:::: {.askr-card-body}
+### [A notch where the qubit lives](examples/purcell-filter.qmd) {.askr-card-title .unlisted}
+
+How can a readout resonator let its photons out quickly without draining the qubit through the same line?
+
+::: {.askr-example-features}
+[Step stages]{.askr-label .askr-label-teal} [Scripted figures]{.askr-label .askr-label-periwinkle} [Highlight colours]{.askr-label .askr-label-amber} [Bilingual]{.askr-label .askr-label-sage} [Single file]{.askr-label .askr-label-stone}
+:::
+::::
+:::::
+
 ::::: {#floating-2q1c .askr-card .askr-example-card}
 ::: {.askr-example-thumb}
 ![](assets/examples/floating-2q1c-slide-en-light.webp){.light-content alt=""}![](assets/examples/floating-2q1c-slide-en-dark.webp){.dark-content alt=""}
