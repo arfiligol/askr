@@ -8,6 +8,10 @@ the changelog, the workflows, the build scripts and the bilingual docs.
 updates one copy and misses another ships contradicting instructions, so the
 Verify workflow runs this check on every pull request.
 
+The npm package `askr-slides` (`packages/askr-slides/`) carries the Askr version
+too, and its `dist/` is built, not committed; `check_npm_package` keeps the
+manifest, the license copy, the ignore rule and the template's version pins honest.
+
 Each fact has one authority, and every other statement of it is compared with
 that authority. Each mismatch is printed as `path:line: message`. The check
 does not decide which version is right. It skips `archives/` and the files
@@ -28,6 +32,15 @@ from askr_build import ROOT, file_sha256, tracked_files
 EXTENSION_METADATA = "_extensions/askr/_extension.yml"
 EXTENSION_DIRECTORY = "_extensions/askr"
 VERSION_MANIFEST = "askr-versions.json"
+PACKAGE_DIRECTORY = "packages/askr-slides"
+PACKAGE_MANIFEST = f"{PACKAGE_DIRECTORY}/package.json"
+PACKAGE_REPOSITORY = {
+    "type": "git",
+    "url": "git+https://github.com/arfiligol/askr.git",  # Trusted Publishing needs this exactly
+    "directory": PACKAGE_DIRECTORY,
+}
+PACKAGE_FILES = ["dist", "LICENSE*", "README.md"]
+DIST_IGNORE_RULE = f"/{PACKAGE_DIRECTORY}/dist/"
 CHANGELOG = "CHANGELOG.md"
 ASSET_MANIFEST = "ASSET_MANIFEST.md"
 HISTORY_FILES = frozenset({CHANGELOG, "VALIDATION.md", "PLAN.md"})
@@ -39,6 +52,8 @@ ASKR_VERSION_IN_DOCS = (
     re.compile(rf"quarto add arfiligol/askr@v(?P<value>{RELEASE})"),
     re.compile(rf"Askr `?v?(?P<value>{RELEASE})`? (?:supports|支援)"),
     re.compile(rf"`(?P<value>{RELEASE})` is the current release"),
+    # The npm package is released with Askr, and docs show its pinned CDN URLs.
+    re.compile(rf"askr-slides@(?P<value>{RELEASE})"),
     re.compile(rf"目前版本為 `(?P<value>{RELEASE})`"),
     # The versions page: the table row and JSON example of the root site.
     re.compile(rf"^\| (?P<value>{RELEASE}) \| `/` \|"),
@@ -86,13 +101,16 @@ def main() -> int:
         *check_quarto_build_version(),
         *check_quarto_supported_range(),
         *check_asset_manifest(),
+        *check_npm_package(),
     ]
     for problem in problems:
         print(problem)
     if problems:
         print(f"{len(problems)} consistency problem(s).", file=sys.stderr)
         return 1
-    print("Askr version, Quarto version, Quarto range and asset hashes agree.")
+    print(
+        "Askr version, Quarto version, Quarto range, asset hashes and the npm package agree."
+    )
     return 0
 
 
@@ -152,6 +170,58 @@ def check_asset_manifest() -> list[str]:
     if not rows:
         return [f"{ASSET_MANIFEST}:1: no asset rows found"]
     return [problem for row in rows for problem in asset_row_problems(row)]
+
+
+def check_npm_package() -> list[str]:
+    """Check that `askr-slides` matches the release and cannot publish something stale.
+
+    The version must equal Askr's. The repository field must be exact, because npm
+    Trusted Publishing matches it to the workflow's repository. The package ships
+    only what `files` lists, `dist/` stays out of git (it is built from sources that
+    are tracked), the license is the repository's, and the template's pins come from
+    tokens the build fills, never from a literal version.
+    """
+    manifest = json.loads((ROOT / PACKAGE_MANIFEST).read_text(encoding="utf-8"))
+    authority = extension_metadata("version")
+    line = first_line_containing(PACKAGE_MANIFEST, '"version"')
+    problems = mismatches(
+        "Askr version",
+        authority,
+        [Statement(PACKAGE_MANIFEST, line, manifest["version"])],
+    )
+    expected = {
+        "name": "askr-slides",
+        "license": "MIT",
+        "repository": PACKAGE_REPOSITORY,
+        "files": PACKAGE_FILES,
+    }
+    problems += [
+        f"{PACKAGE_MANIFEST}:{first_line_containing(PACKAGE_MANIFEST, f'"{key}"')}: "
+        f"{key} is {manifest.get(key)!r}, expected {value!r}"
+        for key, value in expected.items()
+        if manifest.get(key) != value
+    ]
+    license_copy = ROOT / PACKAGE_DIRECTORY / "LICENSE"
+    if (
+        not license_copy.is_file()
+        or license_copy.read_bytes() != (ROOT / "LICENSE").read_bytes()
+    ):
+        problems.append(f"{PACKAGE_DIRECTORY}/LICENSE:1: must be a copy of LICENSE")
+    if DIST_IGNORE_RULE not in read_lines(".gitignore"):
+        problems.append(
+            f".gitignore:1: must ignore {DIST_IGNORE_RULE}; dist is built, not committed"
+        )
+    problems += [
+        f"{path}:1: dist is built, not committed"
+        for path in tracked_files(f"{PACKAGE_DIRECTORY}/dist/*")
+    ]
+    for path in tracked_files(f"{PACKAGE_DIRECTORY}/src/*"):
+        problems += [
+            f"{path}:{number}: states the version {match.group()}; write a {{{{TOKEN}}}} the build fills"
+            for number, text in enumerate(read_lines(path), start=1)
+            for match in re.finditer(rf"@{RELEASE}", text)
+        ]
+    return problems
 
 
 def asset_row_problems(row: AssetRow) -> list[str]:

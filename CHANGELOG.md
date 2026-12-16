@@ -7,6 +7,11 @@ derive from these entries; an Unreleased entry is not a published release.
 
 ### Added
 
+- Author a Claude artifact directly from `askr-slides`’ HTML template. The
+  template loads the shared Askr theme and runtime, Reveal.js and MathJax from
+  pinned jsDelivr URLs. The bilingual guide explains how to plan separate
+  deliverables and compare them slide by slide. Claude artifacts require a
+  network connection and omit Presenter View and MathJax speech and braille.
 - Make slides move when motion explains a change. `askr-revealjs` and the
   standalone starter gain step stages (`data-askr-steps`, `data-askr-from` and
   empty `.askr-cue` fragments), scripted figures through

@@ -1,0 +1,88 @@
+# Publish the npm package `askr-slides` when a GitHub Release is published.
+#
+# Trusted Publishing: npm accepts this workflow's OIDC token, so the repository
+# holds no npm token. It needs the package to exist first and the trusted
+# publisher to be set on npmjs.com (repository arfiligol/askr, workflow
+# publish-npm.yml); the first publish is done by hand (AGENTS.md, "Publishing
+# askr-slides").
+#
+# "Run workflow" (workflow_dispatch) builds the package and runs
+# `npm publish --dry-run`: the same steps, nothing published.
+name: Publish npm
+
+on:
+  release:
+    types:
+      - published
+  workflow_dispatch:
+
+permissions:
+  id-token: write  # the OIDC token npm exchanges for a publish
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: quarto-dev/quarto-actions/setup@v2
+        with:
+          version: "1.11.9"
+
+      # Trusted Publishing needs Node 22.14 or later and npm 11.5.1 or later.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22.14"
+          registry-url: https://registry.npmjs.org
+
+      - name: Use npm 11.5.1 or later
+        run: |
+          npm install --global npm@^11.5.1
+          npm --version
+          node --version
+
+      - name: Release tag matches the package version
+        if: ${{ github.event_name == 'release' }}
+        run: |
+          version="$(node -p "require('./packages/askr-slides/package.json').version")"
+          test "v${version}" = "${GITHUB_REF_NAME}" \
+            || { echo "Release ${GITHUB_REF_NAME} does not match package.json version ${version}" >&2; exit 1; }
+
+      # A version npm already has cannot be published again; a re-run or a manual
+      # first publish by the Human then ends here instead of failing.
+      - name: Is this version already on npm
+        id: npm
+        run: |
+          version="$(node -p "require('./packages/askr-slides/package.json').version")"
+          if [ "$(npm view "askr-slides@${version}" version 2>/dev/null)" = "${version}" ]; then
+            echo "askr-slides@${version} is already on npm; skipping the publish."
+            echo "published=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "askr-slides@${version} is not on npm yet."
+            echo "published=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Build dist
+        run: python3 _scripts/build_npm_slides.py
+
+      - name: Package contents
+        working-directory: packages/askr-slides
+        run: npm pack --dry-run
+
+      - name: Publish (dry run)
+        if: ${{ github.event_name == 'workflow_dispatch' }}
+        working-directory: packages/askr-slides
+        run: npm publish --dry-run
+
+      - name: Publish
+        if: ${{ github.event_name == 'release' && steps.npm.outputs.published == 'false' }}
+        working-directory: packages/askr-slides
+        run: npm publish

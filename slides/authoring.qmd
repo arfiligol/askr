@@ -3,7 +3,19 @@ title: Tutorial
 description: Choose a source format for Askr slides and share the finished presentation.
 ---
 
-Choose how you want to edit your slides. Both routes can produce a single HTML file that your audience can open offline in a browser.
+List the requested files first. If the destinations are unclear, ask “Which versions do you need — Quarto source, offline playback, a Claude artifact, or another platform? Choose any combination.”
+
+For example, selecting the first three gives you the three files below. Plan the slides once, then write each version directly from its own starter. Do not convert one finished deck into another.
+
+| Example deliverable | Start here | How to check it |
+|---|---|---|
+| `talk.qmd` | [Quarto tutorial](authoring-quarto.qmd) | Render and inspect both the article and the slides |
+| `talk-offline.html` | [Standalone HTML starter](authoring-html.qmd) | Package it, move it to an empty folder and test Presenter View offline |
+| `talk-claude.html` | [Claude artifact template](delivery-artifact.qmd) | Check equations, animation and the timeline in the gallery |
+
+If the request also includes a ChatGPT gallery version, check its file and loading requirements first. Author a fourth file separately and verify it on that platform.
+
+**Compare by slide ID.** Check headings, chart data, equations, palette and animation order. For example, if step two highlights the inductor energy, every edition should highlight the same term. Report platform limits and any behavior you could not verify.
 
 ## Quarto project {#quarto-workflow}
 

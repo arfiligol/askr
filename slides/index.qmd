@@ -3,7 +3,7 @@ title: Slides overview
 description: Author Askr slides with Quarto or HTML and bring a deck to another computer.
 ---
 
-Choose a presentation path based on how your site is built.
+Start with the [list of deliverables](authoring.qmd). You can request a Quarto source, an offline HTML file and a [Claude artifact](delivery-artifact.qmd) together. Write each from the same slide plan using its own template.
 
 :::: {.askr-grid}
 ::::: {.askr-card}

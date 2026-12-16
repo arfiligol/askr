@@ -56,12 +56,25 @@ files below; files not named in `_extension.yml` are loaded by a Lua filter
 | `prepare_html_starter.py` | Prepares the pinned local browser tree (MathJax, fonts) for the HTML starter | `build_2q1c_portable.py`, manual |
 | `build_html_starter.py` | Builds two no-Quarto Reveal pages from `html_starter/` and the prepared assets | `build_2q1c_portable.py`, manual |
 | `build_chart_demo.py` | Rebuilds the public Plotly sine-curve demo from a hash-pinned npm tarball | manual (see `THIRD_PARTY.md`) |
-| `check_consistency.py` | Checks that the Askr version, Quarto build version and supported Quarto range agree across metadata, manifest, changelog, workflows, scripts and docs, and that `ASSET_MANIFEST.md` hashes match | CI (`verify.yml`), manual |
-| `check_slide_motion.py` | Opens the motion examples deck in headless Chromium and checks the lifecycle of `slides-motion.html` and `slides-timeline.html` (print pages, overview, scroll view, presenter previews, theme changes, touch, language switch, offline package, and the 2Q1C and Ramsey single files in a sandboxed viewer frame and from `file://`) | manual, optional (not in CI) |
+| `build_npm_slides.py` | Builds `packages/askr-slides/dist/`: the compiled slide theme and fonts, the eight `slides-*.html` fragments concatenated into `askr-slides.js`, the versioned artifact template, and the notices. Renders a one-slide deck with the pinned Quarto to get the theme | CI (`check-gallery.yml`, `publish-npm.yml`), `check_slide_motion.py`, manual |
+| `check_consistency.py` | Checks that the Askr version, Quarto build version and supported Quarto range agree across metadata, manifest, changelog, workflows, scripts and docs, that `ASSET_MANIFEST.md` hashes match, and that the `askr-slides` package (version, repository, files, license, ignored `dist/`, version-free template) is consistent | CI (`verify.yml`), manual |
+| `check_slide_motion.py` | Opens the motion examples deck in headless Chromium and checks the lifecycle of `slides-motion.html` and `slides-timeline.html` (print pages, overview, scroll view, presenter previews, theme changes, touch, language switch, offline package, the 2Q1C and Ramsey single files in a sandboxed viewer frame and from `file://`, and the artifact build: the directly authored template in a sandbox with versioned CDN request checks) | manual, optional (not in CI) |
 | `check_js_syntax.py` | Runs `node --check` on Askr's `.js` files and the inline `<script>` bodies of `_extensions/askr/*.html` and `html_starter/` | CI (`verify.yml`), manual |
 | `add_slides_export.lua` | Pandoc filter that adds the portable-export link to the hosted slide page | `build_2q1c_portable.py` |
 | `html_starter/` | Source of the editable HTML starter: `page.html`, `deck.css`, `slides/`, `README-standalone-authoring.md` | `build_html_starter.py` |
 | `slides-licenses/` | The Plotly and Quarto license notices bundled into exported slides; the other notices come from `_extensions/askr/licenses/` through `askr_build.LICENSE_NOTICE_SOURCES` | `package_slides.py`, `prepare_slides_assets.py` |
+
+### `packages/askr-slides/` (the npm package)
+
+`askr-slides` lets a deck load Askr's slide runtime from jsDelivr (`cdn.jsdelivr.net/npm/askr-slides@<version>/dist/`) instead of embedding it, so the deck's HTML holds only its own slides; this is the Claude artifact build (`slides/delivery-artifact.qmd`). Its version is Askr's version.
+
+| Path | Role |
+| --- | --- |
+| `package.json`, `README.md`, `LICENSE` | The manifest (`repository.url` is exactly `git+https://github.com/arfiligol/askr.git`, with `directory: packages/askr-slides`, which Trusted Publishing matches), the package page, and a copy of the root `LICENSE` that `check_consistency.py` keeps equal |
+| `src/artifact-template.html` | The HTML-authoring page, with `{{TOKENS}}` for every version; `build_npm_slides.py` fills them from `askr_build.py` and the extension version |
+| `dist/` | Built by `build_npm_slides.py`; ignored by git, never committed. A committed copy could only go stale: it is compiled from the extension, and its theme file name is a content hash. CI builds it (`check-gallery.yml`, `publish-npm.yml`) and `check_consistency.py` fails if a file under `dist/` is tracked |
+
+`dist/` holds `theme/askr-slides.css` and its fonts, `askr-theme-init.js`, `askr-slides.js` (the same eight fragments the HTML starter pastes into a page, not a second runtime), `artifact-template.html`, and `NOTICES.md` with `licenses/`.
 
 ### The Gallery site
 
@@ -83,7 +96,7 @@ files below; files not named in `_extension.yml` are loaded by a Lua filter
 | `THIRD_PARTY.md`, `ASSET_MANIFEST.md` | Provenance and SHA-256 of bundled third-party material, rendered as Gallery pages |
 | `PLAN.md`, `VALIDATION.md` | Historical release records up to v0.14.0 (later release evidence lives in PRs); published as Gallery pages, not current rules |
 | `README.md` | Installation and maintenance guide for users |
-| `.github/workflows/` | `check-gallery.yml` (PRs into `develop` and `main`), `verify.yml` (lint, syntax and consistency checks; PRs into `develop` and `main`, push to `develop`), `issue-structure.yml` (the Issues a PR closes carry `ready` and hang under a Topic; every PR, except `develop` to `main`), `publish-pages.yml` (push to `main`); `pull_request_template.md` is the PR body template |
+| `.github/workflows/` | `check-gallery.yml` (PRs into `develop` and `main`), `verify.yml` (lint, syntax and consistency checks; PRs into `develop` and `main`, push to `develop`), `issue-structure.yml` (the Issues a PR closes carry `ready` and hang under a Topic; every PR, except `develop` to `main`), `publish-pages.yml` (push to `main`), `publish-npm.yml` (GitHub Release published: publishes `askr-slides`; "Run workflow" dry-runs it); `pull_request_template.md` is the PR body template |
 
 `AGENTS.md` is excluded from the render list in `_quarto.yml` so it does not become a Gallery page.
 
@@ -134,6 +147,19 @@ The check opens `slides/motion-examples/` in headless Chromium. It checks each l
 `--portable` also packages the deck and opens it from `file://`; this needs Quarto and npm.
 
 The check does not use the network for the deck: it answers the MathJax requests to `cdn.jsdelivr.net` from the pinned npm packages (fetched once per run with `npm pack`, integrity-checked) and aborts any other off-machine request. Each wait is for a condition, not a delay, so a loaded machine gives the same result.
+
+## Publishing askr-slides
+
+`publish-npm.yml` publishes the package when a GitHub Release is published. It uses npm Trusted Publishing: the job has `id-token: write`, Node 22.14 or later and npm 11.5.1 or later, and the repository holds no npm token. It builds `dist/`, checks that the release tag is `v<package.json version>`, and runs `npm publish` in `packages/askr-slides`. "Run workflow" (`workflow_dispatch`) runs the same steps with `npm publish --dry-run`. Locally, `python3 _scripts/build_npm_slides.py`, then `cd packages/askr-slides && npm pack --dry-run` lists the files.
+
+The workflow skips the publish, with a log line, when `npm view askr-slides@<version> version` already returns that version, so a re-run or the Human's manual first publish never fails it. Trusted Publishing can only be set for a package that exists, so the order is:
+
+1. The release bump sets `_extensions/askr/_extension.yml` and `packages/askr-slides/package.json` (and every doc `askr-slides@<version>` URL; `check_consistency.py` lists them) to the new version.
+2. After the bump merges, the Human runs once, from the npm account `ili-chiu`: `python3 _scripts/build_npm_slides.py && cd packages/askr-slides && npm publish`.
+3. On npmjs.com, the Human adds the trusted publisher to the package: GitHub Actions, repository `arfiligol/askr`, workflow `publish-npm.yml`. Add `arfiligol` as an owner with `npm owner add arfiligol askr-slides` once that account is restored.
+4. Later releases publish automatically when the GitHub Release is published.
+
+jsDelivr serves a version only after it is published, so publish before announcing a deck that pins it.
 
 ## Branches and delivery
 

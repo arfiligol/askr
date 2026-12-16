@@ -123,6 +123,8 @@ website:
               href: slides/authoring-advanced.qmd
             - text: 動畫與縮時回放
               href: slides/authoring-motion.qmd
+            - text: Claude 成品版
+              href: slides/delivery-artifact.qmd
         - text: 範例
           href: slides/examples.qmd
         - text: 操作說明
