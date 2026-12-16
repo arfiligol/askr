@@ -28,6 +28,15 @@ derive from these entries; an Unreleased entry is not a published release.
   `build_zh_tw.py` copies the kit into `zh-TW/`, and `build_2q1c_portable.py`
   copies it into each portable build. (#151)
 
+### Fixed
+
+- The offline single file now renders every formula in its own font with no
+  network. It embeds every MathJax NewCM font range (pinned and hash-checked)
+  instead of the few ranges it carried before, so rarely used symbols no
+  longer fall back to another font. Files grow by about 5 MB;
+  past 16 MiB the packager only warns, and the gallery needs the Claude
+  artifact build. (#146)
+
 ## 0.20.0 — 2026-12-17
 
 ### Added

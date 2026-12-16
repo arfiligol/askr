@@ -99,15 +99,13 @@ VIEWER_DECKS = (
     },
     {
         # The HTML starter's single-file example: `\mathsf T` needs MathJax's NewCM
-        # sans-serif metrics module, which the file runs inline. Its theme CSS also
-        # carries an `@import` of a font stylesheet the file does not embed (an
-        # existing gap, outside #140); that one request is expected to fail.
+        # sans-serif range, which the file runs inline. Its theme CSS also
+        # carries an `@import` of a font stylesheet, which the file embeds.
         "name": "HTML starter example",
         "file": "slides/assets/askr-slides-html-example.html",
         "math_slide": "frequency-is-not-field",
         "math_term": "mjx-container mjx-c.mjx-c1D5B3.NCM-SS",
         "figure": None,
-        "known_missing": "source-sans-pro.css",
     },
     {
         "name": "2Q1C",
@@ -138,10 +136,6 @@ VIEWER_HOST = "http://viewer.test"
 FRAME_HOST = "http://frame.test"
 # The viewer's pop-up block: window.open returns null.
 BLOCK_POPUPS = "window.open = () => null;"
-# MathJax asks the CDN for NewCM font files the file does not embed (only the base
-# set is pinned and embedded); a viewer's `font-src` refuses them, as does an
-# offline machine, and the math keeps its fallback fonts. Known, not a regression.
-NOT_EMBEDDED_FONT = "mathjax-newcm-font/chtml/woff2/"
 # Chromium reports a CSP violation as a console error; this makes each one findable.
 REPORT_VIOLATIONS = """
 document.addEventListener("securitypolicyviolation", (event) =>
@@ -1338,25 +1332,7 @@ def check_sandboxed_viewer(browser: Browser, site: Path) -> list[Check]:
             frame = ready_frame(page)
             seen |= judge_sandboxed_deck(frame, spec, strict=strict)
             seen |= judge_presenter_button(page, frame, popups=not viewer)
-            known = spec.get("known_missing")
-            if known:
-                missing = [u for u in seen["stray requests"] if u.endswith(known)]
-                seen["stray requests"] = [
-                    u for u in seen["stray requests"] if u not in missing
-                ]
-                seen["expected missing requests"] = len(missing) or 1
-                dropped = 0
-                kept = []
-                for text in problems:
-                    if text.startswith("Failed to load resource") and dropped < 1:
-                        dropped += 1
-                    else:
-                        kept.append(text)
-                problems = kept
-            lazy_fonts = [p for p in problems if NOT_EMBEDDED_FONT in p]
-            problems = [p for p in problems if p not in lazy_fonts]
             seen["console and page errors"] = problems
-            seen["NewCM fonts the file does not embed (refused)"] = len(lazy_fonts)
             context.close()
             # The strict profile has no worker and no blob: scripts, so speech may be
             # missing and its refusals are expected; the deck itself must still work.

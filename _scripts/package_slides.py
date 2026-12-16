@@ -17,6 +17,8 @@ from urllib.parse import unquote
 
 from askr_build import (
     MATHJAX_VERSION,
+    NEWCM_DYNAMIC_SHA256,
+    NEWCM_FONT_SHA256,
     NEWCM_VERSION,
     NPM_PACKAGES,
     PINNED_ASSETS,
@@ -89,8 +91,22 @@ ASSET_SOURCES = {
     "mathjax/mathmaps/en.json": f"https://cdn.jsdelivr.net/npm/mathjax@{MATHJAX_VERSION}/sre/mathmaps/en.json",
     "mathjax/mathmaps/nemeth.json": f"https://cdn.jsdelivr.net/npm/mathjax@{MATHJAX_VERSION}/sre/mathmaps/nemeth.json",
 }
-FONT_FILES = tuple(
-    Path(name).name for name in PINNED_ASSETS if name.startswith("newcm/")
+ASSET_SOURCES.update(
+    {
+        f"newcm/dynamic/{name}.js": f"https://cdn.jsdelivr.net/npm/@mathjax/mathjax-newcm-font@{NEWCM_VERSION}/chtml/dynamic/{name}.js"
+        for name in NEWCM_DYNAMIC_SHA256
+    }
+)
+# The one place the bundle turns a font record's `%%URL%%` into a request URL;
+# every range's @font-face passes through it, so one patch covers them all.
+# A family with no file in the table gets an empty data: URL instead of a CDN
+# address, so the file never reaches for the network. NewCM 4.0.0 declares five
+# families (DVB, DVI, DVBI, ABB, ABBI) whose files its package does not ship;
+# the CDN answers 404 for them as well.
+FONT_URL_ANCHOR = "r.src=r.src.replace(/%%URL%%/,s)"
+FONT_URL_PATCH = (
+    'r.src=r.src.replace(/%%URL%%\\/([^")]+)/,'
+    '(m,f)=>window.__askrNcmFonts[f]||"data:,")'
 )
 MAP_FILES = ("base.json", "en.json", "nemeth.json")
 WORKER_IMPORT = "importScripts('${Gi(n)}');"
@@ -300,9 +316,8 @@ def validate_document(source: str, expected_language: str, path: Path) -> set[st
         raise PackageError(f"{path}: Quarto MathJax 4 bundle marker not found")
     if source.count(WORKER_IMPORT) != 1:
         raise PackageError(f"{path}: expected one pinned MathJax speech worker anchor")
-    for font in FONT_FILES:
-        if source.count(f'url("%%URL%%/{font}")') != 1:
-            raise PackageError(f"{path}: expected one MathJax font record for {font}")
+    if source.count(FONT_URL_ANCHOR) != 1:
+        raise PackageError(f"{path}: expected one MathJax font URL anchor")
     return sections
 
 
@@ -526,17 +541,7 @@ def prepare_locale(
         raise PackageError(f"{path}: MathJax worker anchor was not changed")
     prepared = prepared[:worker_start] + patched_worker + prepared[worker_end:]
 
-    embedded_fonts: dict[str, str] = {}
-    for filename in FONT_FILES:
-        relative_path = f"newcm/{filename}"
-        font = require_asset(assets_dir, relative_path)
-        embedded_fonts[filename] = data_uri(font, "font/woff2")
-        marker = f'url("%%URL%%/{filename}")'
-        if prepared.count(marker) != 1:
-            raise PackageError(
-                f"{path}: MathJax font marker changed unexpectedly: {filename}"
-            )
-        prepared = prepared.replace(marker, f'url("{embedded_fonts[filename]}")', 1)
+    prepared = embed_newcm_fonts(prepared, assets_dir, path)
 
     # Reject relative/external runtime requests that Quarto should already have embedded.
     remaining_external = [
@@ -556,6 +561,72 @@ def prepare_locale(
         )
     check_sandbox_compatible(prepared, path)
     return prepared
+
+
+def embed_newcm_fonts(prepared: str, assets_dir: Path, path: Path) -> str:
+    """Make every NewCM range load from the file itself, with no request.
+
+    MathJax draws a formula's glyphs from font files split by Unicode range and
+    loads the rarely used ranges while it typesets. The export carries all of
+    them (`NEWCM_FONT_SHA256`, `NEWCM_DYNAMIC_SHA256`), so what a formula needs
+    never depends on which ranges the deck's author happened to use.
+
+    - A table of every `.woff2` as a data URI goes in before the bundle, and the
+      bundle's `%%URL%%` step reads it instead of building a CDN address. The
+      fonts reach the page as `@font-face` data URIs, never as a data: script.
+    - Every range's loader script runs inline after the bundle, and its promise
+      is marked resolved: MathJax then finds each range loaded and fetches none.
+    """
+    fonts = {
+        f"{name}.woff2": data_uri(
+            require_asset(assets_dir, f"newcm/{name}.woff2"), "font/woff2"
+        )
+        for name in NEWCM_FONT_SHA256
+    }
+    ranges = {
+        name: read_text(
+            require_asset(assets_dir, f"newcm/dynamic/{name}.js"), f"NewCM range {name}"
+        )
+        for name in NEWCM_DYNAMIC_SHA256
+    }
+    if any(re.search(r"</script", code, re.I) for code in ranges.values()):
+        raise PackageError(
+            f"{path}: a NewCM range script contains a closing script tag"
+        )
+
+    bundle_tag, bundle_start, bundle_end = locate_script(
+        prepared, MATHJAX_BUNDLE_MARKER, path
+    )
+    bundle = prepared[bundle_start:bundle_end]
+    if bundle.count(FONT_URL_ANCHOR) != 1:
+        raise PackageError(f"{path}: MathJax font URL anchor changed unexpectedly")
+    bundle = bundle.replace(FONT_URL_ANCHOR, FONT_URL_PATCH, 1)
+
+    font_script = (
+        "<script>window.__askrNcmFonts="
+        + json.dumps(fonts, separators=(",", ":"))
+        + ";</script>\n"
+    )
+    range_script = (
+        '<script>(()=>{const files=MathJax._.output.fonts["mathjax-newcm"]'
+        ".chtml_ts.MathJaxNewcmFont.dynamicFiles;const ranges={"
+        + ",".join(
+            f"{json.dumps(name)}:()=>{{{code}\n}}" for name, code in ranges.items()
+        )
+        + "};for(const[name,run]of Object.entries(ranges)){run();"
+        "files[name].promise=Promise.resolve()}})();</script>\n"
+    )
+    close = prepared.index(">", bundle_end) + 1
+    return (
+        prepared[: bundle_tag.start]
+        + font_script
+        + prepared[bundle_tag.start : bundle_start]
+        + bundle
+        + prepared[bundle_end:close]
+        + "\n"
+        + range_script
+        + prepared[close:]
+    )
 
 
 def asset_manifest(assets_dir: Path) -> list[dict[str, str]]:
@@ -817,7 +888,8 @@ def make_package(inputs: PackageInputs) -> dict[str, object]:
         print(
             f"packager: warning: {inputs.output} is "
             f"{inputs.output.stat().st_size / 2**20:.1f} MiB, over the "
-            f"{VIEWER_FILE_LIMIT // 2**20} MiB per-file limit of sandboxed viewers",
+            f"{VIEWER_FILE_LIMIT // 2**20} MiB per-file limit of sandboxed viewers; "
+            "the file is written anyway. For such a viewer use the Claude artifact build",
             file=sys.stderr,
         )
     return {
