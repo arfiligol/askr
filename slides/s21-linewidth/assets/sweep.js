@@ -17,6 +17,8 @@
       "zh-TW": "同一組合成掃頻的三張圖，一邊扣掉試的延遲。扣對了，陡的相位斜線變平，繞圈收成一個圓；幅度完全不變。"
     },
     synthetic: { en: "synthetic data", "zh-TW": "合成資料" },
+    onMagnitude: { en: "f − 6 GHz, on the magnitude plot", "zh-TW": "f − 6 GHz，在幅度圖上" },
+    onPhase: { en: "f − 6 GHz, on the phase plot", "zh-TW": "f − 6 GHz，在相位圖上" },
     loop: { en: "resonance", "zh-TW": "共振" },
     unchanged: { en: "unchanged by any delay", "zh-TW": "延遲改不動它" }
   };
@@ -28,6 +30,37 @@
     iq: { ox: 566, oy: 226, scale: 400, extent: { left: 186, right: 186, up: 186, down: 186 } }
   };
   const tag = (root, ctx, x, y) => kit.text(root, x, y, say(ctx, "synthetic"), { class: "rf-label rf-small rf-muted", "text-anchor": "end" });
+  const CANVAS = { width: 760, height: 460 };
+
+  // A transparent range input laid over a plot's frequency span, with the range
+  // of the slider it stands in for and an id of its own. Dragging the plot is
+  // then a real range gesture: the browser moves the value under the pointer,
+  // and Askr's presenter sync forwards it like any synced slider. The canvas
+  // fills the figure's width at its own aspect, so percentages of the figure
+  // are percentages of the canvas.
+  const rangeOver = (host, source, id, label, box) => {
+    const input = document.createElement("input");
+    input.type = "range";
+    input.className = "sl-scrub";
+    input.id = id;
+    input.min = source.min;
+    input.max = source.max;
+    input.step = source.step;
+    input.value = source.value;
+    input.setAttribute("aria-label", label);
+    input.setAttribute("data-askr-presenter-sync", "");
+    input.setAttribute("data-prevent-swipe", "");
+    const percent = (value, total) => `${((100 * value) / total).toFixed(3)}%`;
+    Object.assign(input.style, {
+      left: percent(box.left, CANVAS.width),
+      width: percent(box.right - box.left, CANVAS.width),
+      top: percent(box.top - 10, CANVAS.height),
+      height: percent(box.bottom - box.top + 20, CANVAS.height)
+    });
+    host.append(input);
+    kit.keepKeys(input, kit.SLIDER_KEYS);
+    return input;
+  };
 
   // ---- One arrow per frequency ----
   const SWEEP = 5; // seconds for the cursor to run to the end of the sweep
@@ -42,22 +75,28 @@
     const { f, raw } = data;
     const last = f.length - 1;
     const resonance = Math.round(last / 2);
-    const root = kit.canvas(host, 760, 460, say(ctx, "arrowAria"));
+    const root = kit.canvas(host, CANVAS.width, CANVAS.height, say(ctx, "arrowAria"));
     const views = model.sweepViews(root, ctx, f, LAYOUT);
     tag(root, ctx, 756, 452);
+    // Drag along either frequency plot to move the same cursor.
+    const plots = slider ? [
+      rangeOver(host, slider, "arrow-frequency-on-magnitude", say(ctx, "onMagnitude"), LAYOUT.magnitude.box),
+      rangeOver(host, slider, "arrow-frequency-on-phase", say(ctx, "onPhase"), LAYOUT.phase.box)
+    ] : [];
+    const controls = slider ? [slider, ...plots] : [];
 
     const seen = new Array(f.length).fill(false);
     let index = 0;
     let from = 0; // where the step-1 run started
     let running = false;
-    const indexOfSlider = () => Math.round(kit.clamp((Number(slider?.value ?? -8) / 1e3 + model.SPAN) / (2 * model.SPAN)) * last);
+    const indexOf = (control) => Math.round(kit.clamp((Number(control.value) / 1e3 + model.SPAN) / (2 * model.SPAN)) * last);
     const mark = (a, b) => {
       for (let i = Math.min(a, b); i <= Math.max(a, b); i += 1) seen[i] = true;
     };
     const show = () => {
       views.draw(raw, { shown: seen, faint: true });
       views.cursor(index);
-      if (slider) slider.value = ((f[index] - model.F_C) * 1e3).toFixed(3);
+      for (const control of controls) control.value = ((f[index] - model.F_C) * 1e3).toFixed(3);
       if (output) output.textContent = `${model.mhz(f[index] - model.F_C, 2)} MHz`;
       if (magOut) magOut.textContent = kit.abs(raw[index]).toFixed(2);
       if (phaseOut) phaseOut.textContent = `${model.signed(views.phaseAt(index), 2)} rad`;
@@ -101,13 +140,8 @@
       index = next;
       show();
     };
-    slider?.addEventListener("input", () => move(indexOfSlider()));
+    for (const control of controls) control.addEventListener("input", () => move(indexOf(control)));
     if (slider) kit.keepKeys(slider, kit.SLIDER_KEYS);
-    // Drag along either frequency plot to move the same cursor.
-    for (const box of [LAYOUT.magnitude.box, LAYOUT.phase.box]) {
-      const pad = kit.svg("rect", { x: box.left, y: box.top - 10, width: box.right - box.left, height: box.bottom - box.top + 20, fill: "transparent" }, root);
-      kit.scrub(pad, (x) => move(views.indexAt(x)), () => { running = false; });
-    }
     show();
     return {
       ...timer,

@@ -243,7 +243,7 @@ What does one frequency point look like?
 ::: notes
 An audience exercise. One frequency point is one complex number, $S_{21}=I+iQ$: $I$ is the in-phase and $Q$ the quadrature part, what the VNA's two mixers measure. Draw it as an arrow from the origin. Its length is $|S_{21}|$ and its angle is the phase: the two plots on the left are the same arrow, read two ways. (This $Q$ is a voltage component, not a quality factor; it appears only on this slide.)
 
-Ask the room before moving anything: as $f$ sweeps up through the resonance, where does the arrow's tip go? Then drag the slider, or drag along either plot on the left. The cursor is shared: the dot on the magnitude plot, the dot on the phase plot and the arrow move together, and the tip leaves its trail. The faint points show where the rest of the sweep will land on the left; the IQ trail stays hidden until the tip passes. The slider is mirrored in the presenter view.
+Ask the room before moving anything: as $f$ sweeps up through the resonance, where does the arrow's tip go? Then drag the slider, or drag along either plot on the left. The cursor is shared: the dot on the magnitude plot, the dot on the phase plot and the arrow move together, and the tip leaves its trail. The faint points show where the rest of the sweep will land on the left; the IQ trail stays hidden until the tip passes. The slider and a drag on either plot are mirrored in the presenter view.
 
 Click: the cursor runs the whole sweep and parks on the resonance; the answer appears.
 

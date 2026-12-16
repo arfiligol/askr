@@ -56,11 +56,11 @@ derive from these entries; an Unreleased entry is not a published release.
   card. `_scripts/build_example_thumbnails.py` screenshots the thumbnails from
   the rendered decks. (#149)
 - `slides/deck-kit/` gains the helpers a second deck needed: complex numbers,
-  plot axes and planes, dot series, arrows, sliders that scrub a figure, and
-  the cover's notes. The predict-then-reveal panel moves into `deck.css` as
-  `rf-ask-split`, `rf-ask-panel`, `rf-ask`, `rf-ask-answer`, `rf-control-grid`,
-  `rf-readouts` and `rf-vote`. The Purcell filter deck now uses them and looks
-  and behaves as before. (#161)
+  plot axes and planes, dot series, arrows, and the cover's notes. The
+  predict-then-reveal panel moves into `deck.css` as `rf-ask-split`,
+  `rf-ask-panel`, `rf-ask`, `rf-ask-answer`, `rf-control-grid`, `rf-readouts`
+  and `rf-vote`. The Purcell filter deck now uses them and looks and behaves as
+  before. (#161)
 
 ### Fixed
 

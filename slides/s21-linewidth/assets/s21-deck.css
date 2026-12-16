@@ -89,3 +89,24 @@
 /* The frequency readout carries two decimals and a sign: a wider value column
    on that slide only, so "−8.00 MHz" stays inside its own box. */
 .reveal #one-arrow .rf-control-grid label { grid-template-columns: 6.6em minmax(0, 1fr) 5.4em; }
+
+/* A transparent range input over a frequency plot (sweep.js, rangeOver): the
+   plot itself is the control, so the track and thumb draw nothing, the hit area
+   is the plot's height, and the thumb is 2 px so the value under the pointer is
+   the frequency under it. Keyboard focus shows as a ring around the plot. */
+.reveal .sl-scrub {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: ew-resize;
+  margin: 0;
+  padding: 0;
+  position: absolute;
+  touch-action: none;
+}
+.reveal .sl-scrub::-webkit-slider-runnable-track { background: transparent; border: 0; height: 100%; }
+.reveal .sl-scrub::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; background: transparent; border: 0; height: 100%; width: 2px; }
+.reveal .sl-scrub::-moz-range-track { background: transparent; border: 0; height: 100%; }
+.reveal .sl-scrub::-moz-range-thumb { background: transparent; border: 0; height: 100%; width: 2px; }
+.reveal .sl-scrub:focus { outline: none; }
+.reveal .sl-scrub:focus-visible { outline: 2px solid var(--askr-slide-accent-ink); outline-offset: 2px; }

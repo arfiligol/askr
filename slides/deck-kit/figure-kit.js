@@ -432,46 +432,12 @@ window.FigureKit = (() => {
     return group;
   };
 
-  // Drag across an SVG element to set a value: toValue(x, y) receives the
-  // pointer in the SVG's own coordinates. The element gets data-prevent-swipe,
-  // so a touch drag does not also change the slide. onStart runs when a drag
-  // begins, so a figure can stop an animation that was moving the value.
-  const scrub = (element, toValue, onStart) => {
-    const root = element.ownerSVGElement ?? element;
-    element.setAttribute("data-prevent-swipe", "");
-    element.style.cursor = "ew-resize";
-    element.style.touchAction = "none";
-    const point = (event) => {
-      const matrix = root.getScreenCTM();
-      if (!matrix) return null;
-      const p = new DOMPoint(event.clientX, event.clientY).matrixTransform(matrix.inverse());
-      return [p.x, p.y];
-    };
-    let dragging = false;
-    element.addEventListener("pointerdown", (event) => {
-      dragging = true;
-      element.setPointerCapture?.(event.pointerId);
-      onStart?.();
-      const p = point(event);
-      if (p) toValue(...p);
-      event.preventDefault();
-    });
-    element.addEventListener("pointermove", (event) => {
-      if (!dragging) return;
-      const p = point(event);
-      if (p) toValue(...p);
-    });
-    const end = () => { dragging = false; };
-    element.addEventListener("pointerup", end);
-    element.addEventListener("pointercancel", end);
-  };
-
   return {
     TURN, set, svg, canvas, text, write, say, line, polyline, head,
     clamp, lerp, easeOut, easeInOut, duration, random, keepKeys, SLIDER_KEYS,
     dot, cross, scale, norm, unit, rotate, evolve,
     blochView, blochCurve, circlePoints, drawBloch, blochArrow, timed, loop, cover,
     complex, add, subtract, times, divide, abs, phase, polar,
-    trim, axes, power, scientific, sample, dots, plane, arrow, marker, scrub
+    trim, axes, power, scientific, sample, dots, plane, arrow, marker
   };
 })();

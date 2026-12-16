@@ -388,11 +388,6 @@ window.S21Kit = (() => {
         const [x1, y1] = iq.at(z[i]);
         vector.to(x0, y0, x1, y1, 13);
       },
-      // The point index nearest to screen x on either frequency plot.
-      indexAt(x) {
-        const value = F_C - SPAN + ((x - mag.box.left) / (mag.box.right - mag.box.left)) * 2 * SPAN;
-        return Math.round(kit.clamp((value - f[0]) / (f[f.length - 1] - f[0])) * (f.length - 1));
-      },
       phaseAt: (i) => th[i]
     };
   };
