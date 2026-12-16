@@ -7,19 +7,19 @@ Writing and delivering are two separate choices. Writing decides how you edit th
 
 ## Compare the formats
 
-| | [Quarto site](delivery-site.qmd) | [Offline single file](delivery-portable.qmd) |
+| | [Offline single file](delivery-portable.qmd) (recommended) | [Quarto site](delivery-site.qmd) |
 |---|---|---|
-| Where it opens | In a browser, at the site's URL | In any modern browser, straight from disk (`file://`) |
-| Needs a network? | Yes: the page loads from the site, and a Quarto deck loads MathJax from a CDN | No for slides, figures and equations. Links to other websites still do |
-| Presenter View | Yes. Allow pop-ups | Yes, when opened directly in a browser. Not in sandboxed viewers, which block pop-ups |
-| Size | A site of separate files | One file; sandboxed viewers accept up to 16 MiB |
-| Who can publish | Whoever runs the site | Anyone with the file; it needs no host |
-| Best for | A living page you update, next to its article | A talk away from your site, a conference computer, an attachment |
+| Where it opens | In any modern browser, straight from disk (`file://`) | In a browser, at the site's URL |
+| Needs a network? | No for slides, figures and equations. Links to other websites still do | Yes: the page loads from the site, and a Quarto deck loads MathJax from a CDN |
+| Presenter View | Yes, when opened directly in a browser. Not in sandboxed viewers, which block pop-ups | Yes. Allow pop-ups |
+| Size | One file; sandboxed viewers accept up to 16 MiB | A site of separate files |
+| Who can publish | Anyone with the file; it needs no host | Whoever runs the site |
+| Best for | A talk away from your site, a conference computer, an attachment | A living page you update, next to its article |
 
 ## Choose by the situation
 
-- The audience can open a URL and you keep editing: use the [site](delivery-site.qmd).
-- The venue may have no network, or you must send a file: use the [offline single file](delivery-portable.qmd).
+- **Default: the [offline single file](delivery-portable.qmd).** It is the most stable path. Everything is embedded, the bundled versions are pinned and verified by SHA-256, it opens with no network and no npm package or CDN, and it also displays in sandboxed viewers such as Claude's artifact gallery.
+- The deck lives next to an article and the audience can open a URL: use the [site](delivery-site.qmd).
 - You want both: publish the site and link a packaged file from it, so that **Export HTML** in Presenter View downloads it.
 
 Every delivery page has the same four parts: when to use it, how to make it, its limits, and how to check it worked.

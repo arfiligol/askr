@@ -7,12 +7,12 @@ Askr slides are Reveal.js decks with Askr's four palettes in light and dark, a C
 
 ## Write × deliver {#matrix}
 
-| How you write | Quarto site | Offline single file |
+| How you write | Offline single file (recommended) | Quarto site |
 |---|---|---|
 | [Quarto](authoring-quarto.qmd): one `.qmd` makes an article and a deck | Supported | Supported |
-| [HTML](authoring-html.qmd): edit the Reveal.js starter directly | Not a Quarto site; publish the folder to any static host | Supported |
+| [HTML](authoring-html.qmd): edit the Reveal.js starter directly | Supported | Not a Quarto site; publish the folder to any static host |
 
-[Choose a delivery format](delivery.qmd) explains each column. Pick the writing route first; the delivery can change later without rewriting the deck.
+[Choose a delivery format](delivery.qmd) explains each column. The offline single file is the recommended default: it is the most stable and needs no network. Pick the writing route first; the delivery can change later without rewriting the deck.
 
 ## Write
 
@@ -44,7 +44,7 @@ replays a record of work. For paired languages and interactive charts, see
 
 ## Deliver
 
-[Choose a delivery format](delivery.qmd) compares the options. Each has its own page: [on a Quarto site](delivery-site.qmd) and an [offline single file](delivery-portable.qmd).
+[Choose a delivery format](delivery.qmd) compares the options. Each has its own page: the [offline single file](delivery-portable.qmd) (recommended) and [on a Quarto site](delivery-site.qmd).
 
 ## Browse examples and controls
 

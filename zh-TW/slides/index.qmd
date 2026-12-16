@@ -7,12 +7,12 @@ Askr 簡報是 Reveal.js 簡報，內建四套配色（各有淺色與深色）�
 
 ## 怎麼寫 × 怎麼交付 {#matrix}
 
-| 怎麼寫 | Quarto 網站 | 離線單檔 |
+| 怎麼寫 | 離線單檔（建議） | Quarto 網站 |
 |---|---|---|
 | [Quarto](authoring-quarto.qmd)：一份 `.qmd` 產生文章與簡報 | 支援 | 支援 |
-| [HTML](authoring-html.qmd)：直接編輯 Reveal.js 入門範本 | 不屬於 Quarto 網站；把資料夾發布到任何靜態主機 | 支援 |
+| [HTML](authoring-html.qmd)：直接編輯 Reveal.js 入門範本 | 支援 | 不屬於 Quarto 網站；把資料夾發布到任何靜態主機 |
 
-每一欄的說明請看[選擇交付方式](delivery.qmd)。先選寫作路線；之後想改交付方式，不需要重寫簡報。
+每一欄的說明請看[選擇交付方式](delivery.qmd)。離線單檔是建議的預設：最穩定，而且不需要網路。先選寫作路線；之後想改交付方式，不需要重寫簡報。
 
 ## 寫作
 
@@ -38,7 +38,7 @@ Askr 簡報是 Reveal.js 簡報，內建四套配色（各有淺色與深色）�
 
 ## 交付
 
-[選擇交付方式](delivery.qmd)會比較各種選項。每種都有自己的頁面：[放在 Quarto 網站](delivery-site.qmd)與[離線單檔](delivery-portable.qmd)。
+[選擇交付方式](delivery.qmd)會比較各種選項。每種都有自己的頁面：[離線單檔](delivery-portable.qmd)（建議）與[放在 Quarto 網站](delivery-site.qmd)。
 
 ## 範例與操作說明
 
