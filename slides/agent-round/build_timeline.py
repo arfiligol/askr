@@ -28,7 +28,8 @@ of a problem row are derived from the instants and are estimates:
 - `work` (first span): from the Lead's first history comment on the problem's
   Issue to the pull request opening. It includes any time the Issue waited for
   an implementer, which GitHub does not record.
-- `wait`: from a push until the next push, or the merge. It covers checks, the
+- `wait`: from a push until the next push, or the end of the row (the merge, or
+  the decision that met its goal). It covers checks, the
   review, the merge decision and waiting for another pull request. When the
   head had findings or failed checks, the wait ends where its checks and review
   end, and the time to the next push is a fix round instead.
@@ -460,6 +461,13 @@ def events_of_problem(
         ),
     ]
     merged = parse_time(pull["merged_at"]) if pull["merged_at"] else None
+    goal = (
+        gh(f"repos/{REPOSITORY}/issues/comments/{problem.goal_comment}")
+        if problem.goal_comment
+        else None
+    )
+    # A row ends at its merge, or at the decision that met its goal instead.
+    finished = merged or (parse_time(goal["created_at"]) if goal else None)
     heads = pushed_heads(pull, opened)
     reviews = {r["commit"]: r for r in rounds.get(problem.pull, [])}
     fix_number = 0
@@ -478,7 +486,7 @@ def events_of_problem(
         needs_fix = bool(
             (review and review["findings"]) or (checks and checks["failed"])
         )
-        wait_end = wait_ends_at(settled, following, merged, needs_fix)
+        wait_end = wait_ends_at(settled, following, finished, needs_fix)
         if wait_end > head["pushed"]:
             events.append(
                 span(
@@ -502,8 +510,7 @@ def events_of_problem(
                     review["url"] if review else pull["html_url"],
                 )
             )
-    if problem.goal_comment:
-        goal = gh(f"repos/{REPOSITORY}/issues/comments/{problem.goal_comment}")
+    if goal:
         events.append(
             point(
                 problem.id,
@@ -531,17 +538,19 @@ def events_of_problem(
 def wait_ends_at(
     settled: datetime,
     following: datetime | None,
-    merged: datetime | None,
+    finished: datetime | None,
     needs_fix: bool,
 ) -> datetime:
     """Where a head's waiting stops.
 
-    The last head waits on to the merge. A head that needs no fix waits until
+    The last head waits on to the row's end: the merge, or the decision that
+    met its goal. A row still open has no end, so its wait stops when its
+    checks and review do. A head that needs no fix waits until
     the next push. A head that needs one waits only until its checks and review
     are done.
     """
     if following is None:
-        return merged or settled
+        return finished or settled
     return min(settled, following) if needs_fix else following
 
 

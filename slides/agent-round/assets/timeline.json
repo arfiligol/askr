@@ -7,7 +7,7 @@
  "timezone": "Asia/Taipei",
  "interval": {
   "start": "2026-12-15T12:50:39Z",
-  "end": "2026-12-16T07:31:08Z"
+  "end": "2026-12-16T08:35:58Z"
  },
  "playback": 60,
  "coordination": {
@@ -639,7 +639,7 @@
    "problem": "prototype",
    "type": "wait",
    "start": "2026-12-15T13:51:16Z",
-   "end": "2026-12-15T13:53:48Z",
+   "end": "2026-12-15T14:07:06Z",
    "label": {
     "en": "Waiting",
     "zh-TW": "等待"
