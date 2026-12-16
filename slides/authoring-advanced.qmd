@@ -78,6 +78,8 @@ The same file also opens inside sandboxed viewers such as Claude's artifact gall
 
 In such a viewer, layout, math (including `\class` highlights), motion and the language and theme controls work. If the viewer also forbids workers, math is still typeset but has no spoken description. Presenter View needs a pop-up window, so there the button shows a notice; open the file directly in a browser to present with notes. The viewer also limits each file to 16 MiB: the packager warns when the output is larger. Heavier math fonts that MathJax fetches from the network when first used are not embedded, so a viewer without network access shows those formulas in fallback fonts.
 
+To publish a deck as a Claude artifact, which must be small enough for an agent to read, use the [Claude artifact build](delivery-artifact.qmd) instead: it loads the libraries from a CDN rather than embedding them.
+
 ## Rebuild the editable HTML starter {#rebuild-html-starter}
 
 After rendering the Gallery, run the following commands from the Askr checkout. Choose fresh output directories. The resulting HTML project can be edited with a text editor and previewed over local HTTP.

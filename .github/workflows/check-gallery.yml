@@ -33,3 +33,12 @@ jobs:
 
       - name: Build and verify standalone slide downloads
         run: python3 _scripts/build_2q1c_portable.py
+
+      # The npm package askr-slides is built from the extension; this keeps its
+      # build and file list working on every PR (publishing is publish-npm.yml).
+      - name: Build the npm package
+        run: python3 _scripts/build_npm_slides.py
+
+      - name: List the npm package's files
+        run: npm pack --dry-run
+        working-directory: packages/askr-slides

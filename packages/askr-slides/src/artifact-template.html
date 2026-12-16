@@ -1,0 +1,153 @@
+<!doctype html>
+<!--
+  Askr slides, artifact build. One small file; every library comes from a pinned
+  CDN URL, so a reader (or an agent) can read the whole file before publishing it.
+  Edit the four <section> slides below and the <title>; leave the rest.
+  Guide: https://arfiligol.github.io/askr/slides/delivery-artifact.html
+-->
+<html lang="en" data-askr-palette="spring-glass" data-askr-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Askr slides</title>
+  <link rel="stylesheet" href="{{JSDELIVR}}reveal.js@{{REVEAL_VERSION}}/dist/reset.css">
+  <link rel="stylesheet" href="{{JSDELIVR}}reveal.js@{{REVEAL_VERSION}}/dist/reveal.css">
+  <link rel="stylesheet" href="{{JSDELIVR}}askr-slides@{{ASKR_SLIDES_VERSION}}/dist/theme/askr-slides.css">
+  <style>
+    /* Size the content within Askr's fixed 1280 x 720 slide canvas. */
+    .reveal .slides section.askr-html-slide > :is(p, ul, ol) { font-size: 24px; line-height: 1.35; }
+    .reveal .slides section.askr-html-slide > .equation { font-size: 30px; margin-block: 12px; }
+    #energy [data-askr-steps] { font-size: 1.2em; margin-top: 28px; }
+  </style>
+  <script src="{{JSDELIVR}}askr-slides@{{ASKR_SLIDES_VERSION}}/dist/askr-theme-init.js"></script>
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["\\[", "\\]"]] },
+      options: {
+        // Reveal rewrites its .aria-status copy of the slide mid-typeset and aborts MathJax's first pass.
+        ignoreHtmlClass: "tex2jax_ignore|aria-status",
+        // Speech and braille fetch their rules from the CDN in a worker; a viewer that
+        // allows connections to its own origin only refuses that.
+        menuOptions: { settings: { speech: false, braille: false } }
+      }
+    };
+  </script>
+  <script defer src="{{JSDELIVR}}mathjax@{{MATHJAX_VERSION}}/tex-chtml.js"></script>
+  <!-- A deck with a Plotly chart also loads Plotly from the CDN, pinned the same way:
+  <script defer src="{{JSDELIVR}}plotly.js-basic-dist-min@{{PLOTLY_VERSION}}/plotly-basic.min.js"></script> -->
+</head>
+<body>
+  <div class="reveal">
+    <div class="slides">
+      <section id="title-slide" data-id="title-slide" class="quarto-title-block center" data-askr-header='["Introduction"]'>
+        <h1 class="title">A deck that loads from a CDN</h1>
+        <p class="subtitle">Askr slides as a Claude artifact</p>
+        <div class="quarto-title-authors">Your name</div>
+      </section>
+
+      <section id="energy" data-id="energy" class="slide level3 askr-html-slide" data-askr-header='["Method"]'>
+        <h3>Energy moves between two terms</h3>
+        <div data-askr-steps="">
+          <div class="equation">\[H=\class{askr-hl-1}{\frac{Q^2}{2C}}+\class{askr-hl-2}{\frac{\Phi^2}{2L}}\]</div>
+          <p><span class="askr-hl-1" data-askr-from="1">The first term is the energy in the capacitor.</span></p>
+          <p><span class="askr-hl-2" data-askr-from="2">The second term is the energy in the inductor.</span></p>
+        </div>
+        <div class="fragment askr-cue"></div>
+        <div class="fragment askr-cue"></div>
+        <div class="footer">Which term holds the energy?</div>
+      </section>
+
+      <section id="phasor" data-id="phasor" class="slide level3 askr-html-slide" data-askr-header='["Method"]'>
+        <h3>A phasor and its shadow</h3>
+        <div data-askr-steps="">
+          <div data-askr-motion="phasor"></div>
+        </div>
+        <div class="fragment askr-cue"></div>
+        <div class="footer">The next step adds the shadow on the horizontal axis.</div>
+      </section>
+
+      <section id="timeline" data-id="timeline" class="slide level3 askr-html-slide" data-askr-header='["Results"]'>
+        <h3>Two problems from one round</h3>
+        <div data-askr-motion="askr-timeline">
+          <script type="application/json">
+          {
+            "schema": "askr-timeline/1",
+            "title": {"en": "Two problems, one round"},
+            "timezone": "UTC",
+            "interval": {"start": "2026-01-01T09:00:00Z", "end": "2026-01-01T09:30:00Z"},
+            "playback": 12,
+            "problems": [
+              {"id": "build", "label": {"en": "Build the figure"}},
+              {"id": "check", "label": {"en": "Check the result"}}
+            ],
+            "events": [
+              {"problem": "build", "type": "work", "start": "2026-01-01T09:00:00Z", "end": "2026-01-01T09:12:00Z", "label": {"en": "Working"}},
+              {"problem": "build", "type": "merge", "start": "2026-01-01T09:13:00Z", "label": {"en": "Merged"}, "milestone": true},
+              {"problem": "check", "type": "work", "start": "2026-01-01T09:10:00Z", "end": "2026-01-01T09:24:00Z", "label": {"en": "Working"}},
+              {"problem": "check", "type": "merge", "start": "2026-01-01T09:26:00Z", "label": {"en": "Merged"}, "milestone": true}
+            ],
+            "counters": [{"label": {"en": "merged"}, "type": "merge", "total": true}]
+          }
+          </script>
+        </div>
+        <div class="footer">A record of work, replayed in seconds.</div>
+      </section>
+    </div>
+  </div>
+  <script src="{{JSDELIVR}}reveal.js@{{REVEAL_VERSION}}/dist/reveal.js"></script>
+  <script>
+    Reveal.initialize({
+      hash: true,
+      scrollActivationWidth: 0,
+      controls: false,
+      progress: false,
+      menu: false,
+      width: 1280,
+      height: 720,
+      margin: 0,
+      center: false,
+      transition: "none",
+      slideNumber: "c",
+      showSlideNumber: "all"
+    });
+  </script>
+  <script src="{{JSDELIVR}}askr-slides@{{ASKR_SLIDES_VERSION}}/dist/askr-slides.js"></script>
+  <script>
+    // A scripted figure: the phasor turns a quarter turn per second; its shadow moves as cos(theta).
+    AskrMotion.define("phasor", (host, ctx) => {
+      host.innerHTML = `
+        <svg viewBox="-130 -110 260 220" width="460" height="390" role="img" style="display: block; margin: 0 auto"
+             aria-label="A phasor turning at constant speed, and its shadow on the horizontal axis">
+          <circle r="90" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="2"/>
+          <line x1="-120" x2="120" stroke="currentColor" stroke-opacity=".35" stroke-width="2"/>
+          <g class="askr-hl-2" data-askr-from="1">
+            <line class="shadow" stroke="currentColor" stroke-width="2" stroke-dasharray="4 5"/>
+            <circle class="foot" r="7" fill="currentColor"/>
+          </g>
+          <g class="askr-hl-1">
+            <line class="arm" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+            <circle class="tip" r="8" fill="currentColor"/>
+          </g>
+        </svg>`;
+      const part = (name) => host.querySelector(`.${name}`);
+      const REST = Math.PI / 4;
+      let angle = REST;
+      const draw = () => {
+        const x = 90 * Math.cos(angle);
+        const y = -90 * Math.sin(angle);
+        for (const [name, values] of Object.entries({
+          arm: { x2: x, y2: y }, tip: { cx: x, cy: y }, shadow: { x1: x, y1: y, x2: x }, foot: { cx: x }
+        })) {
+          for (const [attribute, value] of Object.entries(values)) part(name).setAttribute(attribute, value);
+        }
+      };
+      draw();
+      return {
+        start() { ctx.frame((seconds) => { angle = REST + (Math.PI / 2) * seconds; draw(); }); },
+        stop() { angle = REST; },
+        still() { angle = REST; draw(); }
+      };
+    });
+  </script>
+</body>
+</html>

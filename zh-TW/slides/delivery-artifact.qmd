@@ -1,0 +1,92 @@
+---
+title: Claude 成品版
+description: 把 Askr 簡報發布成 Claude 成品。頁面只含你的投影片，函式庫從 CDN 以固定版本載入。
+---
+
+Askr 簡報要發布成 Claude 成品，HTML 檔必須小到能讀完，且所有函式庫都從 CDN 載入。成品版就是這樣的檔案。可以從 HTML 樣板做，也可以把 Quarto 輸出的簡報轉換；兩條路的結果都是一個檔案，除了 CDN 連結，內容只有你自己的簡報。
+
+## 什麼時候用 {#when}
+
+簡報要放進沙箱檢視器（例如 Claude 成品集）顯示，而且觀眾有網路時，用成品版。
+
+Claude 的成品工具規定：Agent 發布自己沒寫的檔案前，必須讀完整個檔案。[離線單檔](authoring-advanced.qmd#quarto-portable)內嵌 MathJax 與 Reveal.js，約 14 MB，沒有 Agent 讀得完。成品版把這些函式庫移出檔案：Reveal.js、MathJax 與 Askr runtime 從 `cdn.jsdelivr.net/npm` 以固定版本載入，檔案裡只有投影片。
+
+| 你要的 | 用 |
+| --- | --- |
+| 在 Claude 成品或類似的沙箱檢視器顯示簡報 | **本頁** |
+| 沒有網路也能放映，或要用講者檢視 | [離線單檔](authoring-advanced.qmd#quarto-portable) |
+| 放在自己架的網站上 | [Quarto](authoring-quarto.qmd) 原本的輸出 |
+
+## 怎麼做 {#make}
+
+Askr 的 runtime 與主題是 npm 套件 [`askr-slides`](https://www.npmjs.com/package/askr-slides)，版本號與 Askr 相同。下面的範例都固定在 `0.19.0`，請換成你使用的 Askr 版本。
+
+### HTML 路線 {#html-path}
+
+下載樣板，再把四張範例投影片換成你的內容。
+
+```bash
+curl -fsSL -o deck.html https://cdn.jsdelivr.net/npm/askr-slides@0.19.0/dist/artifact-template.html
+```
+
+樣板約 7 KB，從頭讀一遍就是整個檔案。依序有：
+
+- `<head>`：Reveal.js 與 Askr 主題的樣式表、MathJax、主題初始化 script，每一項都來自固定版本的 CDN 網址；
+- `<body>`：投影片，是 `.reveal .slides` 裡的 `<section>`；
+- 結尾的三個 script：Reveal.js、Reveal 設定、Askr runtime；最後是範例圖形自己的 script。
+
+修改 `<title>` 與各個 `<section>`。投影片的寫法與[獨立 HTML 教學](authoring-html.qmd)相同：固定的 `id`、`data-askr-header`、`.footer` 問句與講者備註。動畫（步驟舞台、腳本圖形、時間軸）與[動畫與縮時回放](authoring-motion.qmd)相同；圖形的 `<script>` 要放在 Askr runtime script 之後，樣板就是這樣放。投影片若用 Plotly，取消 `<head>` 裡 Plotly 那一行的註解，它會從同一個 CDN 載入固定版本的 basic 套件（瀏覽器檢查沒有涵蓋 Plotly 簡報）。
+
+### Quarto 路線 {#quarto-path}
+
+用 `askr-revealjs` 格式渲染簡報（不要加 `embed-resources`），再轉換輸出的頁面。
+
+```bash
+quarto render deck.qmd --to askr-revealjs
+curl -fsSL -o build_artifact_html.py https://cdn.jsdelivr.net/npm/askr-slides@0.19.0/dist/tools/build_artifact_html.py
+python3 build_artifact_html.py deck.html -o deck-artifact.html
+```
+
+轉換腳本到專案的 Askr 擴充（`_extensions/askr/`）讀出要載入的版本，只需要 Python 3.12。它改寫頁面：
+
+- Reveal.js、它的搜尋與縮放外掛、MathJax、Askr runtime 與主題，都改從固定版本的 CDN 網址載入。Quarto 自己的外掛（選單、行標示、支援、PDF 匯出）改從 `askr-slides` 套件載入，套件裡有這些檔案。
+- 你自己的 script、樣式表與圖片都內嵌，所以結果是一個檔案。
+- 講者備註外掛、剪貼簿與提示卡函式庫，以及指向另一種語言版本的連結，都會移除。
+
+腳本會印出檔案載入的每個網址；只要有網址不是固定版本的 `cdn.jsdelivr.net/npm`、有函式庫沒有 CDN，或簡報用了頁籤與程式碼複製按鈕，就會停止。腳本也在 Askr 原始碼庫的 `_scripts/build_artifact_html.py`。
+
+### 用 Claude 的成品工具發布 {#publish}
+
+以下是 Agent 的步驟。順序很重要：先檢查檔案再發布，因為成品工具要求 Agent 讀過檔案。
+
+1. **建置**：用上面的 HTML 路線或 Quarto 路線產生檔案，命名為 `deck-artifact.html`（HTML 路線用 `deck.html`）。
+2. **確認檔案只含它自己的簡報。**
+   - 執行 `wc -c deck-artifact.html`。樣板約 7 KB；Quarto 簡報的大小就是它自己圖形 script 的大小（旗艦的 Ramsey 簡報約 230 KB）。
+   - 列出檔案載入的來源：`grep -oE '(src|href)="https?://[^"]*"' deck-artifact.html | sort -u`。每一行都必須以 `https://cdn.jsdelivr.net/npm/` 開頭，並帶有 `@5.1.0` 這樣的版本。轉換腳本已經拒絕其他來源。
+   - 用 Read 工具讀完整個檔案。剩下的是作者自己的投影片、樣式與圖形 script。沒讀過的檔案不要發布，也不要發布離線單檔。
+3. **發布**：用成品工具。先呼叫它的 `guide`，再把檔案發布成 HTML 成品，並把連結交給使用者。成品一開始是私人的，要不要分享由使用者決定。
+4. **確認**：依下一節檢查，並回報你看到的結果。
+
+## 限制 {#limits}
+
+- **需要網路。** 頁面開啟時才從 jsDelivr 載入 Reveal.js、MathJax、主題與 runtime。離線時頁面沒有樣式、也看不到投影片。網址裡的版本必須已發布在 npm，沒發布的版本會回 404。
+- **沒有講者檢視。** 工具列的講者檢視按鈕會隱藏。Reveal 的講者頁面無法從 jsDelivr 載入（jsDelivr 以純文字回應 HTML），成品檢視器也擋彈出視窗。講者備註仍在檔案裡，但不會顯示。要帶備註放映，請用[離線單檔](authoring-advanced.qmd#quarto-portable)。
+- **MathJax 的語音與點字關閉。** 它們在 Worker 裡從 CDN 取規則，只允許連回自己網域的檢視器會擋掉。公式照常排版，`\class` 強調色可用，只是沒有語音描述。
+- **一個檔案一種語言。** 指向另一種語言版本的連結會移除。每種語言各發布成一個成品。
+- **Quarto 的功能若需要被移除的函式庫，建置會停止：** 頁籤與程式碼複製按鈕。註腳與引用的提示卡不會出現。
+- **單檔最多 16 MiB。** 超過時轉換腳本會停止。圖片以 `data:` 網址內嵌，大圖片會佔用這個額度。
+- **它符合的規則。** 成品工具要求 Agent 讀完自己沒寫、但要發布的每個檔案。函式庫不是被發布的檔案：它們留在 CDN，用版本固定，也能在套件網址讀到。被發布的是簡報，是 Agent 自己寫或轉換、並且讀過的檔案。
+
+## 怎麼確認做對了 {#check}
+
+打開成品，或用有網路的瀏覽器打開檔案：
+
+1. 投影片有樣式：標題頁、頁首、頁尾，以及頂端的工具列（目錄、上一張與下一張、主題選單、深色模式與全螢幕）。
+2. 方向鍵可以換頁。
+3. 公式已排版，不是原始 TeX。`\class{askr-hl-1}{…}` 的部分有強調色。
+4. 腳本圖形會動，時間軸會播放。
+5. 主題選單能換配色，深色模式按鈕能換亮暗。
+
+投影片沒有樣式或公式顯示成原始 TeX 時，打開瀏覽器主控台：`askr-slides@…` 出現 404，表示該版本還沒發布；請求被擋，表示檢視器的政策不允許那個來源。
+
+在 Askr 原始碼庫，`check_slide_motion.py --portable` 會在沙箱框架裡開啟樣板與轉換後的 Ramsey 簡報，框架的內容安全政策與 Claude 的相近（script、樣式與字型只能來自 jsDelivr npm；只能連回頁面自己的網域；擋彈出視窗）。它用本機副本回應 CDN 請求，不需要網路；出現主控台錯誤、政策違規或對其他來源的請求時就會失敗。
