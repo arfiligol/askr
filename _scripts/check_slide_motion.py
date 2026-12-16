@@ -12,15 +12,23 @@ points. It does not run in CI; run it by hand after `quarto render`:
 
 `--portable` also packages the bilingual examples deck with the documented
 offline commands (Quarto and npm needed) and opens it from `file://`.
+The decks load MathJax from a CDN; the script answers those requests from the
+pinned npm packages (`npm pack` once per run) and sends nothing off the machine,
+so the result does not depend on the network.
 Each check prints PASS or FAIL with what it saw; any FAIL exits with 1.
 """
 
 import argparse
+import atexit
 import functools
 import http.server
 import json
+import mimetypes
+import re
+import shutil
 import subprocess
 import sys
+import tarfile
 import tempfile
 import threading
 from collections.abc import Callable
@@ -28,8 +36,17 @@ from contextlib import contextmanager
 from dataclasses import dataclass
 from pathlib import Path
 
-from askr_build import ROOT
-from playwright.sync_api import Browser, Page, sync_playwright
+from askr_build import NPM_PACKAGES, ROOT, npm_integrity
+from playwright.sync_api import (
+    Browser,
+    BrowserContext,
+    Frame,
+    Page,
+    Route,
+    sync_playwright,
+)
+from playwright.sync_api import TimeoutError as PlaywrightTimeout
+from prepare_slides_assets import npm_archive
 
 
 DECK = "slides/motion-examples/index.html"
@@ -39,6 +56,16 @@ SLIDER_PORTABLE = "slides/assets/floating-2q1c-portable-preview.html"
 SLIDER = "#regional-mixing-angle"
 DECK_MATH = SLIDER_DECK
 VIEWPORT = {"width": 1280, "height": 776}
+
+# The deck loads MathJax and its font from this CDN. A check must not depend on the
+# network, so these pinned npm packages (the ones the offline downloads embed) answer
+# for it.
+CDN = "https://cdn.jsdelivr.net/npm/"
+CDN_PACKAGES = ("mathjax", "newcm")
+# The theme asks Google Fonts for typefaces; an empty stylesheet leaves the system fonts.
+FONT_STYLESHEETS = "https://fonts.googleapis.com/css"
+# Any request that does not stay on this machine is answered here, never sent out.
+OFF_MACHINE = re.compile(r"^https?://(?!(127\.0\.0\.1|localhost)[:/])")
 
 # Counts requestAnimationFrame calls, so a check can tell a running loop (about
 # one call per frame) from a still figure (none).
@@ -160,15 +187,69 @@ def serve(site: Path):
         def log_message(self, *args: object) -> None:
             pass
 
-    server = http.server.ThreadingHTTPServer(
-        ("127.0.0.1", 0), functools.partial(Quiet, directory=str(site))
-    )
+    class Patient(http.server.ThreadingHTTPServer):
+        # The default backlog is 5: a deck opening dozens of files at once under
+        # load gets "connection reset" for the ones that do not fit.
+        request_queue_size = 256
+
+        def handle_error(self, request: object, client_address: object) -> None:
+            pass  # A page closed mid-download is not an error of the check.
+
+    server = Patient(("127.0.0.1", 0), functools.partial(Quiet, directory=str(site)))
     thread = threading.Thread(target=server.serve_forever, daemon=True)
     thread.start()
     try:
         yield f"http://127.0.0.1:{server.server_address[1]}"
     finally:
         server.shutdown()
+
+
+# ---- Keeping the network out ----
+
+
+@functools.cache
+def vendored_cdn() -> dict[str, Path]:
+    """Unpack the pinned CDN packages once; return each one's CDN URL prefix and folder."""
+    work = Path(tempfile.mkdtemp(prefix="askr-cdn-"))
+    atexit.register(shutil.rmtree, work, ignore_errors=True)
+    folders = {}
+    for key in CDN_PACKAGES:
+        package = NPM_PACKAGES[key]
+        archive = npm_archive(package, None, work)
+        if npm_integrity(archive.read_bytes()) != package.integrity:
+            raise SystemExit(f"Integrity mismatch for {archive.name}")
+        folder = work / key
+        with tarfile.open(archive, "r:gz") as tar:
+            tar.extractall(folder, filter="data")
+        # MathJax asks for its font by package name alone; the pinned release answers.
+        for name in (package.spec, package.name):
+            folders[f"{CDN}{name}/"] = folder / "package"
+    return folders
+
+
+def serve_cdn_locally(context: BrowserContext) -> None:
+    """Answer CDN requests from the pinned packages; abort any other off-machine request."""
+    folders = vendored_cdn()
+
+    def answer(route: Route) -> None:
+        url = route.request.url.split("?", 1)[0]
+        if url == FONT_STYLESHEETS:
+            route.fulfill(body="", content_type="text/css")
+            return
+        for prefix, folder in folders.items():
+            if url.startswith(prefix):
+                file = (folder / url.removeprefix(prefix)).resolve()
+                if file.is_file() and file.is_relative_to(folder.resolve()):
+                    route.fulfill(
+                        path=file,
+                        content_type=mimetypes.guess_type(file.name)[0]
+                        or "application/octet-stream",
+                        headers={"access-control-allow-origin": "*"},
+                    )
+                    return
+        route.abort()
+
+    context.route(OFF_MACHINE, answer)
 
 
 # ---- Opening a deck ----
@@ -190,6 +271,7 @@ def deck(
         reduced_motion="reduce" if reduced else "no-preference",
         has_touch=touch,
     )
+    serve_cdn_locally(context)
     context.add_init_script(COUNT_FRAMES)
     if init:
         context.add_init_script(init)
@@ -233,6 +315,56 @@ def playhead(page: Page) -> float:
     )
 
 
+# A promise is waited for, never timed: a loaded machine takes longer, not differently.
+PATIENCE = 60_000
+
+READY = "!!(window.Reveal && Reveal.isReady && Reveal.isReady())"
+
+
+def wait_until(
+    target: Page | Frame, expression: str, arg: object = None, timeout: int = PATIENCE
+) -> bool:
+    """Wait for a page condition; say whether it came true, so the check reports what it saw."""
+    try:
+        target.wait_for_function(expression, arg=arg, timeout=timeout)
+    except PlaywrightTimeout:
+        return False
+    return True
+
+
+def settled(frame: Frame, expression: str) -> bool:
+    try:
+        return bool(frame.evaluate(expression))
+    except Exception:  # noqa: BLE001 - a frame mid-navigation has no page to ask
+        return False
+
+
+def ready_frame(page: Page) -> Frame:
+    """The frame that holds the opened deck: the page itself, or the frame inside a single-file wrapper."""
+    for _ in range(PATIENCE // 250):
+        for frame in page.frames:
+            if settled(frame, READY):
+                return frame
+        page.wait_for_timeout(250)
+    raise SystemExit("No frame of the opened file became a ready deck.")
+
+
+def ready_previews(window: Page, condition: str, count: int = 2) -> list[Frame]:
+    """The presenter window's preview frames, once each is a ready deck and `condition` holds in it."""
+    expression = f"({READY}) && ({condition})"
+    frames: list[Frame] = []
+    for _ in range(PATIENCE // 250):
+        frames = window.frames[1:]
+        if len(frames) == count and all(settled(f, expression) for f in frames):
+            break
+        window.wait_for_timeout(250)
+    return frames
+
+
+def figure_is(name: str, figure_state: str) -> str:
+    return f"document.querySelector('[data-askr-motion={name}]')?.dataset.askrMotionState === '{figure_state}'"
+
+
 # ---- Scenarios ----
 
 
@@ -256,8 +388,7 @@ def check_still_at_build(browser: Browser, base: str) -> Check:
     with deck(browser, f"{base}/{DECK}#/scripted-figure") as (page, _):
         with page.expect_popup() as popup:
             page.click("#askr-slides-speaker")
-        popup.value.wait_for_timeout(4000)
-        for index, frame in enumerate(popup.value.frames[1:]):
+        for index, frame in enumerate(ready_previews(popup.value, "true")):
             frame.evaluate(PROBE, "scripted-figure")
             seen[f"preview {index + 1}"] = frame.get_attribute(
                 "#probe", "data-still-at-build"
@@ -302,28 +433,66 @@ def check_redraw_after_theme_change(browser: Browser, base: str) -> Check:
     )
 
 
-def check_contents_leave_and_return(browser: Browser, base: str) -> Check:
-    """Leaving through Contents stops a figure; returning replays it."""
-    with deck(browser, f"{base}/{DECK}#/scripted-figure") as (page, errors):
+# Logs every value the timeline writes to its playhead, so a check reads what the
+# figure did between two looks instead of what it happened to show at each.
+LOG_PLAYHEAD = """() => {
+  const host = document.querySelector('[data-askr-motion=askr-timeline]');
+  window.__playheads = [];
+  new MutationObserver(() => window.__playheads.push(Number(host.dataset.playhead)))
+    .observe(host, { attributes: true, attributeFilter: ['data-playhead'] });
+}"""
 
-        def jump(title: str) -> dict:
+
+def check_contents_leave_and_return(browser: Browser, base: str) -> Check:
+    """Leaving through Contents stops a figure; returning replays it from the start."""
+    with deck(browser, f"{base}/{DECK}#/scripted-figure") as (page, errors):
+        page.evaluate(LOG_PLAYHEAD)
+
+        def jump(title: str, figures: dict[str, str]) -> dict:
+            """Open the slide `title` from Contents, wait until the figures are in `figures`, then look."""
+            before = page.evaluate("Reveal.getCurrentSlide().id")
             page.click("#askr-slides-menu")
-            page.wait_for_timeout(300)
             page.locator(
                 "#askr-slides-contents a.askr-slides-item-link", has_text=title
             ).first.click()
-            page.wait_for_timeout(2500)
+            wait_until(page, "(id) => Reveal.getCurrentSlide().id !== id", before)
+            wait_until(
+                page,
+                "(want) => Object.entries(want).every(([name, state]) => "
+                "document.querySelector(`[data-askr-motion=${name}]`)?.dataset.askrMotionState === state)",
+                figures,
+            )
             return state(page)
 
+        wait_until(page, figure_is("phasor", "running"))
         on_phasor = state(page)
-        on_timeline = jump("Two problems")
-        on_stage = jump("Energy moves")
-        back = jump("Two problems")
+        on_timeline = jump(
+            "Two problems", {"phasor": "stopped", "askr-timeline": "running"}
+        )
+        on_stage = jump(
+            "Energy moves", {"phasor": "stopped", "askr-timeline": "stopped"}
+        )
+        # Stopped means no frame runs and the timeline writes nothing more.
+        writes = page.evaluate("window.__playheads.length")
+        page.wait_for_timeout(700)
+        frozen = page.evaluate("window.__playheads.length") == writes
+        page.evaluate("window.__playheads = []")
+        back = jump("Two problems", {"phasor": "stopped", "askr-timeline": "running"})
+        # The replay starts at the beginning, and then the playhead moves forward.
+        advanced = wait_until(
+            page, "window.__playheads.some((time) => time > 0)", timeout=PATIENCE
+        )
+        heads = page.evaluate("window.__playheads")
     passed = (
         on_phasor["figures"]["phasor"] == "running"
         and on_timeline["figures"] == {"phasor": "stopped", "askr-timeline": "running"}
+        and on_stage["figures"] == {"phasor": "stopped", "askr-timeline": "stopped"}
         and on_stage["frames"] == 0
-        and float(back["playhead"]) < float(on_timeline["playhead"])
+        and frozen
+        and back["figures"] == {"phasor": "stopped", "askr-timeline": "running"}
+        and bool(heads)
+        and heads[0] == 0
+        and advanced
         and not errors
     )
     return Check(
@@ -333,7 +502,10 @@ def check_contents_leave_and_return(browser: Browser, base: str) -> Check:
             "phasor": on_phasor,
             "timeline": on_timeline,
             "stage": on_stage,
+            "frozen while stopped": frozen,
             "back": back,
+            "playheads after return": heads[:5],
+            "advanced": advanced,
             "errors": errors,
         },
     )
@@ -395,7 +567,7 @@ def check_reduced_motion(browser: Browser, base: str) -> Check:
 def check_timeline_controls(browser: Browser, base: str) -> Check:
     """Pause holds, a drag scrubs, a milestone jumps; times use the record's zone."""
     with deck(browser, f"{base}/{DECK}#/timeline") as (page, _):
-        page.wait_for_timeout(1000)
+        wait_until(page, figure_is("askr-timeline", "running"))
         page.click(".askr-timeline-play")
         held = [playhead(page), page.wait_for_timeout(700) or playhead(page)]
         box = page.locator(".askr-timeline svg").bounding_box()
@@ -437,7 +609,11 @@ def check_milestone_list_scroll(browser: Browser, base: str) -> Check:
     with deck(browser, f"{base}/{DECK}#/step-stage") as (page, _):
         page.evaluate(every_check_a_milestone)
         go(page, "timeline")
-        page.wait_for_timeout(4000)
+        wait_until(
+            page,
+            figure_is("askr-timeline", "running")
+            + " && !!document.querySelector('.askr-timeline-milestones [data-state=current]')",
+        )
         page.click(".askr-timeline-play")
         page.evaluate("""() => { window.__changes = 0; new MutationObserver((m) => { window.__changes += m.length; })
           .observe(document.querySelector('.askr-timeline'), {subtree: true, attributes: true, childList: true, characterData: true}); }""")
@@ -502,6 +678,7 @@ def check_touch_scrub(browser: Browser, base: str) -> Check:
 
     seen = {}
     with deck(browser, f"{base}/{DECK}#/timeline", touch=True) as (page, _):
+        wait_until(page, figure_is("askr-timeline", "running"))
         page.click(".askr-timeline-play")
         before = playhead(page)
         drag(page, ".askr-timeline svg", 300, 650)
@@ -585,12 +762,12 @@ def check_slider_swipe(browser: Browser, base: str) -> Check:
         page.wait_for_timeout(500)
         with page.expect_popup() as popup:
             page.click("#askr-slides-speaker")
-        popup.value.wait_for_timeout(4000)
+        previews = ready_previews(popup.value, f"!!document.querySelector('{SLIDER}')")
         seen["preview sliders marked"] = [
             frame.evaluate(
                 f"document.querySelector('{SLIDER}')?.hasAttribute('data-prevent-swipe') ?? null"
             )
-            for frame in popup.value.frames[1:]
+            for frame in previews
         ]
     passed = (
         slider_holds(seen)
@@ -623,13 +800,7 @@ def check_slider_swipe_portable(browser: Browser, site: Path) -> Check:
     context = browser.new_context(viewport=VIEWPORT, has_touch=True)
     page = context.new_page()
     page.goto(portable.as_uri())
-    page.wait_for_timeout(3500)
-    frame = next(
-        f
-        for f in page.frames
-        if f.evaluate("!!(window.Reveal && Reveal.isReady && Reveal.isReady())")
-    )
-    seen = slider_swipe(page, frame)
+    seen = slider_swipe(page, ready_frame(page))
     context.close()
     return Check(
         "portable file: slider touch drag keeps the slide; swipes elsewhere navigate",
@@ -653,7 +824,12 @@ def check_print_pages(browser: Browser, base: str) -> Check:
         ("Askr default", None),
     ):
         with deck(browser, f"{base}/{DECK}?print-pdf", init=init) as (page, errors):
-            page.wait_for_timeout(3000)
+            wait_until(
+                page,
+                "document.querySelector('.pdf-page') && [...document.querySelectorAll('.pdf-page [data-askr-motion]')]"
+                ".every((e) => e.dataset.askrMotionState === 'still')",
+            )
+            page.wait_for_timeout(500)
             seen[label] = page.evaluate(pages) + [
                 f"frames {page.evaluate(FRAME_RATE)}",
                 f"errors {len(errors)}",
@@ -710,7 +886,12 @@ def check_print_fade_out_step(browser: Browser, base: str) -> Check:
             "return initialize(", f"{scratch}\n    return initialize(", 1
         )
         with deck(browser, f"{base}/{DECK}?print-pdf", init=init) as (page, errors):
-            page.wait_for_timeout(3000)
+            wait_until(
+                page,
+                "document.querySelector('.pdf-page') && [...document.querySelectorAll('.pdf-page [data-askr-motion]')]"
+                ".every((e) => e.dataset.askrMotionState === 'still')",
+            )
+            page.wait_for_timeout(500)
             seen[f"separate={separate}"] = page.evaluate(pages) + [
                 f"errors {len(errors)}"
             ]
@@ -757,10 +938,12 @@ def check_scroll_view(browser: Browser, base: str) -> Check:
         go(page, "timeline")
         go(page, "scripted-figure")
         page.set_viewport_size({"width": 800, "height": 600})
-        page.wait_for_timeout(1500)
+        wait_until(page, "Reveal.isScrollView()")
+        page.wait_for_timeout(500)
         inside = state(page) | {"scroll": page.evaluate("Reveal.isScrollView()")}
         page.set_viewport_size(VIEWPORT)
-        page.wait_for_timeout(1500)
+        wait_until(page, "!Reveal.isScrollView()")
+        page.wait_for_timeout(500)
         go(page, "step-stage")
         go(page, "scripted-figure")
         phasor = state(page) | {
@@ -805,8 +988,11 @@ def check_presenter_previews(browser: Browser, base: str) -> Check:
         with page.expect_popup() as popup:
             page.click("#askr-slides-speaker")
         popup.value.on("pageerror", lambda error: errors.append(str(error)[:200]))
-        popup.value.wait_for_timeout(4000)
-        previews = [frame.evaluate(STATE) for frame in popup.value.frames[1:]]
+        frames = ready_previews(
+            popup.value,
+            f"{figure_is('askr-timeline', 'still')} && document.querySelector('[data-askr-motion=askr-timeline]').dataset.playhead === '1440.0'",
+        )
+        previews = [frame.evaluate(STATE) for frame in frames]
         audience = page.evaluate(STATE)
     passed = (
         len(previews) == 2
@@ -833,6 +1019,13 @@ UNTYPESET_MATH = """() => {
 }"""
 
 
+# True once the current slide has math and MathJax has typeset all of it.
+TYPESET_MATH = """(() => {
+  const math = [...Reveal.getCurrentSlide().querySelectorAll(".math")];
+  return math.length > 0 && math.every((m) => m.querySelector("mjx-container"));
+})()"""
+
+
 def check_presenter_math(browser: Browser, base: str) -> Check:
     """Presenter previews typeset math when opened from a slide other than the first.
 
@@ -850,8 +1043,8 @@ def check_presenter_math(browser: Browser, base: str) -> Check:
             "Emulation.setCPUThrottlingRate", slow
         )
         window.on("pageerror", lambda error: errors.append(str(error)[:200]))
-        window.wait_for_timeout(15000)
-        previews = [frame.evaluate(UNTYPESET_MATH) for frame in window.frames[1:]]
+        frames = ready_previews(window, TYPESET_MATH)
+        previews = [frame.evaluate(UNTYPESET_MATH) for frame in frames]
         audience = page.evaluate(UNTYPESET_MATH)
         status = page.evaluate("document.querySelector('.aria-status').textContent")
     passed = (
@@ -878,8 +1071,8 @@ def check_language_switch(browser: Browser, base: str) -> Check:
     with deck(browser, f"{base}/{DECK}#/timeline") as (page, errors):
         with page.expect_navigation():
             page.select_option("#askr-slides-language", "zh-TW")
-        page.wait_for_function("window.Reveal && Reveal.isReady()")
-        page.wait_for_timeout(1000)
+        page.wait_for_function("window.Reveal && Reveal.isReady()", timeout=PATIENCE)
+        wait_until(page, figure_is("askr-timeline", "running"))
         seen = state(page) | {
             "lang": page.evaluate("document.documentElement.lang"),
             "first row": page.evaluate(
@@ -910,18 +1103,19 @@ def check_portable_offline(browser: Browser, site: Path) -> Check:
         page.on("requestfailed", lambda request: failed.append(request.url[:120]))
         page.on("pageerror", lambda error: errors.append(str(error)[:200]))
         page.goto(portable.as_uri())
-        page.wait_for_timeout(3500)
-        frame = next(
-            f
-            for f in page.frames
-            if f.evaluate("!!(window.Reveal && Reveal.isReady && Reveal.isReady())")
-        )
+        frame = ready_frame(page)
         seen = {}
-        for slide in ("step-stage", "scripted-figure", "timeline"):
+        for slide, figure in (
+            ("step-stage", None),
+            ("scripted-figure", "phasor"),
+            ("timeline", "askr-timeline"),
+        ):
             frame.evaluate(
                 f"Reveal.slide(Reveal.getIndices(document.getElementById('{slide}')).h, 0, 99)"
             )
-            page.wait_for_timeout(1200)
+            if figure:
+                wait_until(frame, figure_is(figure, "running"))
+            wait_until(frame, "!!document.querySelector('mjx-container .askr-hl-1')")
             seen[slide] = frame.evaluate(STATE) | {
                 "hl-1": frame.evaluate(
                     "getComputedStyle(document.querySelector('mjx-container .askr-hl-1')).color"

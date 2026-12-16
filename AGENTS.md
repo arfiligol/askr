@@ -133,6 +133,8 @@ The check opens `slides/motion-examples/` in headless Chromium. It checks each l
 
 `--portable` also packages the deck and opens it from `file://`; this needs Quarto and npm.
 
+The check does not use the network for the deck: it answers the MathJax requests to `cdn.jsdelivr.net` from the pinned npm packages (fetched once per run with `npm pack`, integrity-checked) and aborts any other off-machine request. Each wait is for a condition, not a delay, so a loaded machine gives the same result.
+
 ## Branches and delivery
 
 - `develop` is the integration branch and the default branch. Each Issue gets one branch and one PR into `develop`.
