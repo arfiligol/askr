@@ -1778,6 +1778,121 @@ INLINED = (  # (name, markup added to the body, text that must be gone, text tha
         'data-fixture="assets',
         "base64,",
     ),
+    # Parsing edge cases: each is a way a reference can be written.
+    (
+        "linked stylesheet keeps its media",
+        '<link rel="stylesheet" media="print" href="assets/print.css">',
+        'href="assets/print.css"',
+        '<style media="print">',
+    ),
+    (
+        "CSS url(), quoted with parentheses",
+        '<style>.k3{background:url("assets/plot(1).png")}</style>',
+        "plot(1).png",
+        "base64,",
+    ),
+    (
+        "CSS url(), newlines inside",
+        "<style>.k4{background:url(\n  assets/dot.png\n)}</style>",
+        "assets/dot.png",
+        "base64,",
+    ),
+    (
+        "CSS url(), quoted with spaces around",
+        '<style>.k5{background:url( "assets/my image.png" )}</style>',
+        "my image.png",
+        "base64,",
+    ),
+    (
+        "CSS url(), escaped space",
+        "<style>.k6{background:url(assets/my\\ image.png)}</style>",
+        "my\\ image",
+        "base64,",
+    ),
+    (
+        "CSS URL() in capitals",
+        "<style>.k7{background:URL(assets/dot.png)}</style>",
+        "assets/dot.png",
+        "base64,",
+    ),
+    (
+        "CSS @import url() with media",
+        "<style>@import url(assets/extra.css) screen;</style>",
+        "assets/extra.css",
+        "@media screen",
+    ),
+    (
+        "CSS @import string with a media query",
+        '<style>@import "assets/extra.css" (min-width: 1px);</style>',
+        "assets/extra.css",
+        "@media (min-width: 1px)",
+    ),
+    (
+        "CSS @IMPORT in capitals",
+        '<style>@IMPORT "assets/extra.css";</style>',
+        "assets/extra.css",
+        ".fixture-import",
+    ),
+    (
+        "CSS image-set() url() with type()",
+        '<style>.k8{background:image-set(url(assets/dot.png) 1x type("image/png"))}</style>',
+        "assets/dot.png",
+        'type("image/png")',
+    ),
+    (
+        "CSS image-set() string with type()",
+        '<style>.k9{background:image-set("assets/dot.png" 1x type("image/png"))}</style>',
+        "assets/dot.png",
+        'type("image/png")',
+    ),
+    (
+        "srcset with a data: candidate",
+        '<img srcset="data:image/gif;base64,R0lGODlhAQABAAAAACw= 1x, assets/dot.png 2x" alt="">',
+        "assets/dot.png",
+        "R0lGODlhAQABAAAAACw=",
+    ),
+    (
+        "srcset with sizes",
+        '<img srcset="assets/dot.png 480w, assets/dot.png 800w" sizes="(max-width: 600px) 480px, 800px" alt="">',
+        'srcset="assets',
+        'sizes="(max-width: 600px) 480px, 800px"',
+    ),
+    (
+        "unquoted attribute value",
+        '<img src=assets/dot.png alt="">',
+        "src=assets/dot.png",
+        "base64,",
+    ),
+    (
+        "single-quoted attribute value",
+        "<img src='assets/dot.png' alt=''>",
+        "'assets/dot.png'",
+        "base64,",
+    ),
+    (
+        "capital tag and attribute names",
+        '<IMG SRC="assets/dot.png" ALT="">',
+        "assets/dot.png",
+        "base64,",
+    ),
+    (
+        "entity-quoted url() in a style attribute",
+        '<div style="background:url(&quot;assets/dot.png&quot;)"></div>',
+        "assets/dot.png",
+        "base64,",
+    ),
+    (
+        "numeric entity in a path",
+        '<img src="assets/dot&#46;png" alt="">',
+        "dot&#46;png",
+        "base64,",
+    ),
+    (
+        "query and &amp; after a local path",
+        '<img src="assets/dot.png?v=1&amp;w=2" alt="">',
+        "assets/dot.png",
+        "base64,",
+    ),
 )
 REFUSED = (  # (name, markup added to the body, what the error must name)
     ("CSS url(), remote", f'<style>.x{{background:url("{REMOTE}")}}</style>', REMOTE),
@@ -1812,6 +1927,47 @@ REFUSED = (  # (name, markup added to the body, what the error must name)
         '<img src="https://cdn.jsdelivr.net/npm/pkg/a.png" alt="">',
         "https://cdn.jsdelivr.net/npm/pkg/a.png",
     ),
+    (
+        "local background video",
+        '<section data-background-video="assets/clip.mp4"></section>',
+        "assets/clip.mp4",
+    ),
+    (
+        "data: URI as a background video",
+        '<section data-background-video="data:video/mp4;base64,AAAA"></section>',
+        "data:video/mp4;base64",
+    ),
+    (
+        "srcset: remote beside a data: candidate",
+        f'<img srcset="data:image/gif;base64,R0lGODlhAQABAAAAACw= 1x, {REMOTE} 2x" alt="">',
+        REMOTE,
+    ),
+    (
+        "remote URL with &amp; in a query",
+        '<img src="https://example.com/a.png?x=1&amp;y=2" alt="">',
+        "https://example.com/a.png?x=1&y=2",
+    ),
+    (
+        "CSS URL() in capitals, remote",
+        f"<style>.x{{background:URL({REMOTE})}}</style>",
+        REMOTE,
+    ),
+    (
+        "CSS @import string with media, remote",
+        f'<style>@import "{REMOTE}" screen;</style>',
+        REMOTE,
+    ),
+    ("CSS @IMPORT url(), remote", f"<style>@IMPORT url({REMOTE});</style>", REMOTE),
+    (
+        "CSS url(), quoted with parentheses, remote",
+        '<style>.x{background:url("https://example.com/plot(1).png")}</style>',
+        "https://example.com/plot(1).png",
+    ),
+    (
+        "preload link, remote",
+        f'<link rel="preload" href="{REMOTE}" as="image">',
+        REMOTE,
+    ),
 )
 KEPT = (  # (name, markup, text that must remain)
     (
@@ -1830,6 +1986,21 @@ KEPT = (  # (name, markup, text that must remain)
         "https://example.com/page",
     ),
     ("SVG anchor reference", '<svg><use href="#shape"/></svg>', 'href="#shape"'),
+    (
+        "pinned background videos",
+        '<section data-background-video="https://cdn.jsdelivr.net/npm/pkg@1.0.0/a.mp4,https://cdn.jsdelivr.net/npm/pkg@1.0.0/b.webm"></section>',
+        "pkg@1.0.0/a.mp4,https://cdn.jsdelivr.net/npm/pkg@1.0.0/b.webm",
+    ),
+    (
+        "URL text inside a CSS comment",
+        "<style>/* url(https://example.com/x.png) */.k{}</style>",
+        "https://example.com/x.png",
+    ),
+    (
+        "URL text inside a CSS string",
+        '<style>.k{content:"url(https://example.com/x.png)"}</style>',
+        "https://example.com/x.png",
+    ),
 )
 
 
@@ -1837,6 +2008,9 @@ def with_fixtures(rendered: Path, name: str, markup: str) -> Path:
     """Copy a rendered deck beside itself with `markup` added to its body, and the files it names."""
     (rendered.parent / "assets/dot.png").write_bytes(PIXEL)
     (rendered.parent / "assets/extra.css").write_text(".fixture-import{color:red}\n")
+    (rendered.parent / "assets/print.css").write_text(".fixture-print{color:red}\n")
+    (rendered.parent / "assets/plot(1).png").write_bytes(PIXEL)
+    (rendered.parent / "assets/my image.png").write_bytes(PIXEL)
     page = rendered.with_name(name)
     html = rendered.read_text(encoding="utf-8")
     page.write_text(html.replace("</body>", markup + "</body>", 1), encoding="utf-8")

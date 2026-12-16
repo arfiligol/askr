@@ -88,13 +88,6 @@ NODE = re.compile(
     re.DOTALL,
 )
 ATTRIBUTE = re.compile(r"""([^\s=/>"']+)(\s*=\s*)(?:"([^"]*)"|'([^']*)'|([^\s>"']+))""")
-CSS_IMPORT = re.compile(
-    r"""@import\s+(?:url\(\s*(['"]?)([^)'"]+)\1\s*\)|(['"])([^'"]+)\3)([^;]*);"""
-)
-CSS_URL = re.compile(r"""url\(\s*(['"]?)([^)'"]+)\1\s*\)""")
-CSS_IMAGE_SET = re.compile(r"(?:-webkit-)?image-set\(((?:[^()]|\([^()]*\))*)\)")
-CSS_STRING = re.compile(r"""(?<!type\()(["'])([^"']+)\1""")
-
 # Attributes whose value is fetched, whatever the element.
 LOAD_ATTRIBUTES = {
     "src",
@@ -127,6 +120,128 @@ NAVIGATION_RELATIONS = {
 }
 
 
+# ---- CSS, read as CSS Syntax Level 3 reads it ----
+#
+# A regular expression cannot tell `url("plot(1).png")` from a function call, or a string
+# from a comment, so CSS is scanned token by token: comments, strings (either quote,
+# backslash escapes), `url(` with a quoted or an unquoted argument (white space around it,
+# escapes inside it, any letter case), `@import`, and the strings of `image-set()`.
+
+CSS_ESCAPE = re.compile(r"\\([0-9a-fA-F]{1,6})[ \t\n\r\f]?|\\(.)", re.DOTALL)
+CSS_FUNCTION = re.compile(r"-?[A-Za-z_][\w-]*\(")
+CSS_SPACE = " \t\n\r\f"
+
+
+def css_unescape(text: str) -> str:
+    return CSS_ESCAPE.sub(
+        lambda m: chr(int(m.group(1), 16)) if m.group(1) else m.group(2), text
+    )
+
+
+def css_quote(text: str) -> str:
+    return (
+        '"' + text.replace("\\", "\\\\").replace('"', '\\"').replace("\n", "\\a ") + '"'
+    )
+
+
+def css_string(text: str, i: int) -> tuple[str, int]:
+    """Read the string that starts at `text[i]`; return its value and the index after it."""
+    quote, j, value = text[i], i + 1, []
+    while j < len(text) and text[j] != quote:
+        if text[j] == "\\" and j + 1 < len(text):
+            value.append(text[j : j + 2])
+            j += 2
+        else:
+            value.append(text[j])
+            j += 1
+    if j >= len(text):
+        raise SystemExit("CSS: a string is never closed")
+    return css_unescape("".join(value)), j + 1
+
+
+def css_url_argument(text: str, i: int) -> tuple[str, int]:
+    """Read what follows `url(`: a string or an unquoted URL, then `)`. Return value and end."""
+    while i < len(text) and text[i] in CSS_SPACE:
+        i += 1
+    if i < len(text) and text[i] in "\"'":
+        value, i = css_string(text, i)
+    else:
+        start = i
+        while i < len(text) and text[i] != ")" and text[i] not in CSS_SPACE:
+            i += 2 if text[i] == "\\" else 1
+        value = css_unescape(text[start:i])
+    while i < len(text) and text[i] in CSS_SPACE:
+        i += 1
+    if i >= len(text) or text[i] != ")":
+        raise SystemExit("CSS: a url( is not closed with )")
+    return value, i + 1
+
+
+def css_rewrite(text: str, on_url, on_import) -> str:
+    """Rewrite the URLs of CSS: `url()`, the strings of `image-set()`, and `@import`.
+
+    `on_url(url)` returns the URL to write; `on_import(url, media)` returns the text that
+    replaces the whole rule, or None to keep the rule as written.
+    """
+    out, i, functions = [], 0, []
+    while i < len(text):
+        char = text[i]
+        if text.startswith("/*", i):
+            end = text.find("*/", i + 2)
+            end = len(text) if end < 0 else end + 2
+            out.append(text[i:end])
+            i = end
+        elif char in "\"'":
+            value, end = css_string(text, i)
+            in_set = functions and functions[-1] in ("image-set", "-webkit-image-set")
+            out.append(css_quote(on_url(value)) if in_set else text[i:end])
+            i = end
+        elif char == "@" and text[i : i + 7].lower() == "@import":
+            end = css_import(text, i, on_import)
+            out.append(end[0])
+            i = end[1]
+        elif (call := CSS_FUNCTION.match(text, i)) and (
+            i == 0 or not re.match(r"[\w-]", text[i - 1])
+        ):
+            name = call.group(0)[:-1].lower()
+            if name == "url":
+                value, end = css_url_argument(text, call.end())
+                out.append(f"url({css_quote(on_url(value))})")
+                i = end
+            else:
+                functions.append(name)
+                out.append(call.group(0))
+                i = call.end()
+        else:
+            if char == "(":
+                functions.append("")
+            elif char == ")" and functions:
+                functions.pop()
+            out.append(char)
+            i += 1
+    return "".join(out)
+
+
+def css_import(text: str, start: int, on_import) -> tuple[str, int]:
+    """Handle one `@import` rule; return its replacement text and the index after it."""
+    i = start + len("@import")
+    while i < len(text) and text[i] in CSS_SPACE:
+        i += 1
+    if text[i : i + 4].lower() == "url(":
+        url, i = css_url_argument(text, i + 4)
+    elif i < len(text) and text[i] in "\"'":
+        url, i = css_string(text, i)
+    else:
+        raise SystemExit("CSS: an @import has no URL")
+    end = i
+    while end < len(text) and text[end] != ";":
+        end += css_string(text, end)[1] - end if text[end] in "\"'" else 1
+    media = text[i:end].strip()
+    replacement = on_import(url, media)
+    stop = min(end + 1, len(text))
+    return (text[start:stop] if replacement is None else replacement), stop
+
+
 class Resources:
     """Walk a page and bring every reference under the rule above.
 
@@ -154,7 +269,7 @@ class Resources:
 
     def locate(self, raw: str, base: Path, where: str) -> Path | None:
         """Return the local file a reference names, or None to keep it; stop on anything else."""
-        url = unescape(raw).strip()
+        url = raw.strip()
         if not url or url.startswith(("#", "data:")):
             return None
         if PINNED_CDN.match(url):
@@ -180,38 +295,24 @@ class Resources:
         data = file.read_bytes()
         media = mimetypes.guess_type(file.name)[0] or "application/octet-stream"
         self.inlined.append(f"{raw} ({len(data):,} bytes, as a data: URI)")
-        fragment = urlsplit(unescape(raw)).fragment
+        fragment = urlsplit(raw).fragment
         uri = f"data:{media};base64,{base64.b64encode(data).decode('ascii')}"
         return uri + (f"#{fragment}" if fragment else "")
 
     def css(self, text: str, base: Path, where: str) -> str:
         """Apply the rule to the `@import`, `url()` and `image-set()` references of CSS."""
 
-        def imported(match: re.Match[str]) -> str:
-            url = match.group(2) or match.group(4)
+        def imported(url: str, media: str) -> str | None:
             file = self.locate(url, base, f"@import in {where}")
             if file is None:
-                return match.group(0)
+                return None
             body = self.css(file.read_text(encoding="utf-8"), file.parent, str(file))
             self.inlined.append(f"{url} ({file.stat().st_size:,} bytes)")
-            media = match.group(5).strip()
             return f"@media {media} {{{body}}}" if media else body
 
-        def used(match: re.Match[str]) -> str:
-            return f'url("{self.url(match.group(2), base, f"url() in {where}")}")'
-
-        def image_set(match: re.Match[str]) -> str:
-            def string(item: re.Match[str]) -> str:
-                new = self.url(item.group(2), base, f"image-set() in {where}")
-                return f'"{new}"'
-
-            return match.group(0).replace(
-                match.group(1), CSS_STRING.sub(string, match.group(1))
-            )
-
-        text = CSS_IMPORT.sub(imported, text)
-        text = CSS_URL.sub(used, text)
-        return CSS_IMAGE_SET.sub(image_set, text)
+        return css_rewrite(
+            text, lambda url: self.url(url, base, f"url() in {where}"), imported
+        )
 
     def srcset(self, value: str, where: str) -> str:
         """Apply the rule to each candidate of a `srcset`; a data: URI may hold commas."""
@@ -263,15 +364,27 @@ class Resources:
             return self.css(value, self.folder, f"style attribute of <{tag}>")
         if name in SRCSET_ATTRIBUTES:
             return self.srcset(value, where)
-        if name == "data-background-video":  # a comma-separated list
-            return ",".join(
-                self.url(part.strip(), self.folder, where) for part in value.split(",")
-            )
+        if name == "data-background-video":
+            return self.background_video(value, where)
         loaded = name in LOAD_ATTRIBUTES or LOAD_PATTERN.match(name)
         if loaded or (name == "href" and tag not in {"a", "area"}):
             return self.url(value, self.folder, where)
         if self.looks_like_url(value):
             return self.url(value, self.folder, where)
+        return value
+
+    def background_video(self, value: str, where: str) -> str:
+        """Reveal splits this list on commas, so only pinned CDN URLs fit; no file is inlined."""
+        for part in value.split(","):
+            if not PINNED_CDN.match(part.strip()):
+                self.refuse(
+                    part.strip() or value,
+                    where,
+                    "is not a pinned jsDelivr npm URL. The artifact build does not carry "
+                    "background videos (a file is too large to inline, and a data: URI "
+                    "breaks Reveal's comma-separated list); use the offline single file",
+                )
+            self.loads.append(part.strip())
         return value
 
     def attributes(self, tag: str, text: str) -> str:
@@ -373,12 +486,16 @@ class Resources:
         target = self.library(libs.group(1), url) if libs else "inline"
         if target is None:
             return ""
+        kept = "".join(
+            f' {name}="{escape(attributes[name])}"'
+            for name in ("media", "id", "title")
+            if name in attributes
+        )
         if target != "inline":
-            return f'<link rel="stylesheet" href="{target}">\n'
+            return f'<link rel="stylesheet" href="{target}"{kept}>\n'
         css = self.css(file.read_text(encoding="utf-8"), file.parent, str(file))
-        identifier = f' id="{attributes["id"]}"' if "id" in attributes else ""
         self.inlined.append(f"{url} ({file.stat().st_size:,} bytes)")
-        return f"<style{identifier}>\n{css}\n</style>\n"
+        return f"<style{kept}>\n{css}\n</style>\n"
 
     def library_url(self, path: str) -> str | None:
         """Map a path under Quarto's `libs/` folder to a CDN URL, "inline", or None to drop it."""

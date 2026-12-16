@@ -74,6 +74,7 @@ These are the steps for an agent. The order matters: the file is checked before 
 - **MathJax speech and braille are off.** They fetch rules from the CDN in a worker, which a viewer that allows connections to its own origin only refuses. Math is typeset, `\class` highlights work, and there is no spoken description.
 - **One language per file.** The link to a counterpart deck is dropped. Publish each language as its own artifact.
 - **Quarto features that need a dropped library stop the build:** tabsets and code copy buttons. Footnote and citation hover cards do not appear.
+- **No local background videos.** A video file is too large to inline, and Reveal splits a background video list on commas, so a `data:` URI does not work. The converter stops on `data-background-video` unless every entry is a pinned `cdn.jsdelivr.net/npm` URL. For a deck with a video, use the [offline single file](authoring-advanced.qmd#quarto-portable).
 - **A file is at most 16 MiB.** The converter stops over that size. Images are inlined as `data:` URIs, so large images count against it.
 - **The rule it satisfies.** The artifact tool requires an agent to read every file it publishes that it did not write. The libraries are not published files: they stay on the CDN, where they are fixed by version and readable at their package URLs. The published file is the deck, which the agent wrote or converted and has read.
 
