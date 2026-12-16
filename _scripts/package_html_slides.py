@@ -54,8 +54,9 @@ def inline_css(
     if source_path in stack:
         raise ValueError(f"cyclic CSS import: {source_path}")
     stack = (*stack, source_path)
+    # Minified CSS writes `@import"x"` with no space, so the space is optional.
     import_pattern = re.compile(
-        r"@import\s+(?:url\(\s*)?([\"']?)([^\"')\s]+)\1\s*\)?([^;]*);", re.I
+        r"@import\s*(?:url\(\s*)?([\"']?)([^\"')\s]+)\1\s*\)?([^;]*);", re.I
     )
 
     def replace_import(match: re.Match[str]) -> str:

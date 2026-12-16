@@ -99,15 +99,13 @@ VIEWER_DECKS = (
     },
     {
         # The HTML starter's single-file example: `\mathsf T` needs MathJax's NewCM
-        # sans-serif metrics module, which the file runs inline. Its theme CSS also
-        # carries an `@import` of a font stylesheet the file does not embed (an
-        # existing gap, outside #140); that one request is expected to fail.
+        # sans-serif range, which the file runs inline. Its theme CSS also
+        # carries an `@import` of a font stylesheet, which the file embeds.
         "name": "HTML starter example",
         "file": "slides/assets/askr-slides-html-example.html",
         "math_slide": "frequency-is-not-field",
         "math_term": "mjx-container mjx-c.mjx-c1D5B3.NCM-SS",
         "figure": None,
-        "known_missing": "source-sans-pro.css",
     },
     {
         "name": "2Q1C",
@@ -1334,21 +1332,6 @@ def check_sandboxed_viewer(browser: Browser, site: Path) -> list[Check]:
             frame = ready_frame(page)
             seen |= judge_sandboxed_deck(frame, spec, strict=strict)
             seen |= judge_presenter_button(page, frame, popups=not viewer)
-            known = spec.get("known_missing")
-            if known:
-                missing = [u for u in seen["stray requests"] if u.endswith(known)]
-                seen["stray requests"] = [
-                    u for u in seen["stray requests"] if u not in missing
-                ]
-                seen["expected missing requests"] = len(missing) or 1
-                dropped = 0
-                kept = []
-                for text in problems:
-                    if text.startswith("Failed to load resource") and dropped < 1:
-                        dropped += 1
-                    else:
-                        kept.append(text)
-                problems = kept
             seen["console and page errors"] = problems
             context.close()
             # The strict profile has no worker and no blob: scripts, so speech may be
