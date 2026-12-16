@@ -7,7 +7,7 @@
 // Q = Q₀ cos θ and θ = ω₀t, the point (Φ/√(2L), Q/√(2C)) = √E (sin θ, cos θ):
 // A = Φ/√(2L) + iQ/√(2C) = A(0) e^(−iω₀t) turns clockwise, and E = |A|².
 (() => {
-  const kit = window.RamseyKit;
+  const kit = window.FigureKit;
   const PERIOD = 4; // seconds per LC period on screen
   const REST = Math.PI / 4; // t = T/8: both energies are visible
 

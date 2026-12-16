@@ -1,0 +1,971 @@
+---
+title: "qubit 住在凹口裡"
+subtitle: "讓讀出光子出去，把 qubit 的能量留住"
+author: "I-LI CHIU"
+date: 2026-12-17
+date-format: iso
+lang: zh-TW
+format:
+  askr-revealjs:
+    slide-level: 3
+    slide-number: c
+    title-slide-attributes:
+      data-askr-header: '`[&quot;實驗室會議&quot;]`{=html}'
+    css:
+      - ../deck-kit/deck.css
+      - assets/purcell-deck.css
+    include-in-header:
+      - text: |
+          <link rel="alternate" hreflang="en" href="../../../slides/purcell-filter/index.html">
+    include-after-body:
+      - text: |
+          <aside class="notes" data-pf-notes-for="title-slide">
+          <p>從副標題開始。要讀得快，讀出 resonator 就得很快地把光子漏到輸出線；同一條線也會把 qubit 的能量帶走。這場報告要回答：怎麼只擋住 qubit 的頻率、不擋讀出？</p>
+          <p>標題後方淡淡的曲線就是等一下要做出來的答案：讀出頻率留著通帶，qubit 頻率掉出一個很深的凹口。先不要解釋，下一頁先把問題講清楚。</p>
+          <p>轉場：「先看 filter 要解開的取捨。」</p>
+          <p>常見誤解：Purcell filter 不是把讀出 resonator 變差。耦合選對了，讀出線寬和原來一模一樣。</p>
+          </aside>
+          <script src="../deck-kit/figure-kit.js"></script>
+          <script src="assets/purcell-kit.js"></script>
+          <script src="assets/cover.js"></script>
+          <script src="assets/motivation.js"></script>
+          <script src="assets/theory.js"></script>
+          <script src="assets/interference.js"></script>
+          <script src="assets/device.js"></script>
+          <script src="assets/design.js"></script>
+          <script src="assets/glyphs.js"></script>
+          <script src="assets/backup.js"></script>
+---
+
+### 讀出更快，T₁ 更短 {#faster-readout data-askr-header='["動機"]'}
+
+::: rf-claim
+把讀出線寬 $\class{askr-hl-2}{\kappa_r}$ 調大，讀出變快，qubit 的 $\class{askr-hl-1}{T_1}$ 卻跟著變短；除非有 filter 把兩者分開。
+:::
+
+:::: {.rf-stage data-askr-steps=""}
+
+::: {.rf-figure data-askr-motion="pf-tradeoff"}
+:::
+
+::::
+
+::: rf-source
+SCQ Design 文件站 · purcell-filter。$\class{askr-hl-1}{T_1}=1/\Gamma_P$；沒有 filter 時 $\Gamma_P\approx(g/\Delta)^2\class{askr-hl-2}{\kappa_r}$，接上 bandpass filter 小 101 倍。[示意]{.rf-tag} $g/2\pi=100$ MHz、$\Delta/2\pi=-1$ GHz、$\kappa_f/2\pi=200$ MHz。
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+讀出變快，qubit 為什麼壽命變短？
+:::
+
+::: notes
+先給答案。讀出 resonator 是接在輸出線上的微波 resonator，它的線寬 $\kappa_r$ 是光子漏到線上的速率。$T_1$ 是 qubit 的能量衰減時間。
+
+1. 最上面的長條是光子壽命 $1/\kappa_r$：光子進出 resonator 有多快，這決定讀出能有多快。
+2. 第二條是 qubit 只經過這個 resonator 損耗時的 $T_1$，也就是 Purcell 限制的 $T_1$。
+
+第 0 步把 $\kappa_r/2\pi$ 從 2 MHz 調到 10 MHz。兩條一起縮短五倍；虛線框是起點。
+
+按一下：第三條，$\kappa_r$ 相同，多接一個 bandpass filter。$T_1$ 長了 101 倍，讀出那條完全沒動。讓兩者脫鉤，就是整場報告的主題。
+
+轉場：「前人做這種 filter 已經十五年了，先看他們怎麼做。」
+
+常見誤解：「那把 $\kappa_r$ 或 $g$ 調小就好」。$\kappa_r$ 小，讀出變慢；qubit 與 resonator 的耦合 $g$ 小，用來分辨 0 與 1 的 dispersive shift 也變小（SCQ Design，purcell-filter，自我測驗 3）。
+
+推導（SCQ Design，purcell-filter）：$\Gamma_P\approx(g/\Delta)^2\kappa(\omega_q)$，其中 $\Delta=\omega_q-\omega_r$。沒有 filter 時照文件站的做法取 $\kappa(\omega_q)\approx\kappa_r$：$\Gamma_P/2\pi=0.01\times10$ MHz $=100$ kHz，所以 $T_1=1/(2\pi\times100\ \mathrm{kHz})\approx1.6\ \mu$s，而且 $T_1\propto1/\kappa_r$。bandpass filter 讓 $\Gamma_P$ 乘上 $1/101$，$T_1\approx161\ \mu$s。光子壽命 $1/\kappa_r=1/(2\pi\times10\ \mathrm{MHz})\approx16$ ns。
+:::
+
+### 十五年的 filter {#prior-work data-askr-header='["動機"]'}
+
+::: rf-claim
+從一個 resonator 的漏損，到做在耦合裡的凹口：每一種設計，改的都是線在 qubit 頻率帶走多少。
+:::
+
+:::: {.rf-history .pf-history data-askr-steps=""}
+
+::: rf-history-axis
+:::
+
+::: rf-history-progress
+:::
+
+```{=html}
+<ol class="rf-history-points">
+  <li data-askr-from="0">
+    <span class="rf-history-year">2008</span><span class="rf-history-dot"></span>
+    <div class="rf-history-card">
+      <h4>Houck et al.</h4>
+      <p>qubit 經由讀出 resonator 衰減到線上；把環境畫成電路模型，就能預測 <i>T</i><sub>1</sub>。</p>
+      <p class="rf-history-ref"><a href="https://doi.org/10.1103/PhysRevLett.101.080502">Phys. Rev. Lett. 101, 080502</a></p>
+      <p class="rf-history-here">→ 在 qubit 的頻率漏掉</p>
+    </div>
+  </li>
+  <li data-askr-from="1">
+    <span class="rf-history-year">2010</span><span class="rf-history-dot"></span>
+    <div class="rf-history-card">
+      <h4>Reed et al.</h4>
+      <p>一段 λ/4 stub 在 qubit 頻率把輸出端短路：一個凹口，也是第一個「Purcell filter」。</p>
+      <p class="rf-history-ref"><a href="https://doi.org/10.1063/1.3435463">Appl. Phys. Lett. 96, 203110</a></p>
+      <p class="rf-history-here">→ 很深，但偏了</p>
+    </div>
+  </li>
+  <li data-askr-from="2">
+    <span class="rf-history-year">2014</span><span class="rf-history-dot"></span>
+    <div class="rf-history-card">
+      <h4>Jeffrey et al.</h4>
+      <p>feedline 上一個 bandpass filter（<i>Q</i><sub>F</sub> = 30）讓四個讀出 resonator 通過，qubit 都放在通帶外。</p>
+      <p class="rf-history-ref"><a href="https://doi.org/10.1103/PhysRevLett.112.190504">Phys. Rev. Lett. 112, 190504</a></p>
+      <p class="rf-history-here">→ 改 κ(ω) 的形狀，不是改 κ<sub>r</sub></p>
+    </div>
+  </li>
+  <li data-askr-from="3">
+    <span class="rf-history-year">2015</span><span class="rf-history-dot"></span>
+    <div class="rf-history-card">
+      <h4>Sete et al.</h4>
+      <p>bandpass filter 的量子理論：qubit 看到的是 resonator 在 qubit 自己頻率的損耗。</p>
+      <p class="rf-history-ref"><a href="https://doi.org/10.1103/PhysRevA.92.012325">Phys. Rev. A 92, 012325</a></p>
+      <p class="rf-history-here">→ 在 qubit 的頻率漏掉</p>
+    </div>
+  </li>
+  <li data-askr-from="4">
+    <span class="rf-history-year">2018</span><span class="rf-history-dot"></span>
+    <div class="rf-history-card">
+      <h4>Heinsoo et al.</h4>
+      <p>每個讀出 resonator 各配一個 filter；打到其他 resonator 的讀出訊號也一起被壓低。</p>
+      <p class="rf-history-ref"><a href="https://doi.org/10.1103/PhysRevApplied.10.034040">Phys. Rev. Applied 10, 034040</a></p>
+      <p class="rf-history-here">→ 哪一段該通過？</p>
+    </div>
+  </li>
+  <li data-askr-from="5">
+    <span class="rf-history-year">2025</span><span class="rf-history-dot"></span>
+    <div class="rf-history-card">
+      <h4>Spring et al.</h4>
+      <p>讀出 resonator 與 filter resonator 沿多導體線並排；電容耦合與電感耦合在一個頻率抵消。</p>
+      <p class="rf-history-ref"><a href="https://doi.org/10.1103/PRXQuantum.6.020345">PRX Quantum 6, 020345</a></p>
+      <p class="rf-history-here">→ 電容遇上電感</p>
+    </div>
+  </li>
+</ol>
+```
+
+::::
+
+::: rf-source
+每張卡片標出這場報告用到它的那一頁。時間軸不按比例。摘要依 SCQ Design 文件站 · purcell-filter。
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+前人怎麼擋？
+:::
+
+::: notes
+從左到右，一下一個點。
+
+- **Houck et al.（2008）** 量到一個 $T_1$ 被讀出 resonator 輻射限制的 transmon，並把環境畫成電路：電路其餘部分等效成一個電阻 $R=1/\operatorname{Re}Y$，$T_1=RC$。
+- **Reed et al.（2010）** 在輸出耦合電容外側接一段開路的 $\lambda/4$ stub。它在自己的頻率把 50 Ω 的輸出端短路，qubit 在那裡就看不到電導。他們把它叫做 Purcell filter。和沒有 stub 的電路模型相比，6.7 GHz 的 qubit 壽命長了約 50 倍；只有落在 stub 擋住的那一段頻率裡的 qubit 才受保護。
+- **Jeffrey et al.（2014）** 在 feedline 上做一個低 Q 的 filter resonator（$Q_F=\omega_f/\kappa_f=30$）。四個讀出 resonator 都在它的通帶裡，qubit 在通帶外；最快的一個 qubit 在 140 ns 內讀到 99.8% 的 separation fidelity。
+- **Sete et al.（2015）** 寫出這種 bandpass filter 的量子理論。他們把 $\kappa(\omega_q)$ 叫做 qubit「看到的」resonator 衰減。
+- **Heinsoo et al.（2018）** 讓每個讀出 resonator 各配一個 filter（Walter et al. 2017 也是）。讀一個 qubit 時，打到其他 resonator 的讀出訊號也一起變小。
+- **Spring et al.（2025）** 讓讀出 resonator 與 filter resonator 沿一段多導體傳輸線並排。電容耦合與電感耦合在一個頻率互相抵消，形成傳輸零點；把它放在 qubit 頻率，不必多加元件就多擋一層。
+
+轉場：「這些設計改的都是同一個東西。先從電路看起。」
+
+常見誤解：「Purcell filter」指的東西不只一種。Reed et al. 取這個名字時指的是凹口（notch），後來的論文多半指 bandpass filter。先問清楚是哪一種（SCQ Design，purcell-filter，「換句話說」）。
+
+這頁沒有推導；每個想法後面都有自己的一頁。
+:::
+
+### 兩個頻率，一條線 {#two-frequencies data-askr-header='["理論","Purcell 衰減"]'}
+
+::: rf-claim
+qubit 與讀出 resonator 漏進同一條線，各自在自己的頻率。
+:::
+
+:::: {.rf-stage data-askr-steps=""}
+
+::: {.rf-figure data-askr-motion="pf-two-frequencies"}
+:::
+
+::::
+
+::: rf-source
+SCQ Design 文件站 · purcell-filter。$\class{askr-hl-1}{\omega_q}$ qubit 頻率，$\class{askr-hl-2}{\omega_r}$ 讀出 resonator 頻率，$g$ 兩者的耦合，$\kappa$ resonator 對線的耦合。[示意]{.rf-tag} $\class{askr-hl-1}{\omega_q}/2\pi=6$ GHz、$\class{askr-hl-2}{\omega_r}/2\pi=7$ GHz；波包大小不按比例。
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+輸出線看到的是哪個頻率？
+:::
+
+::: notes
+從左到右讀電路。qubit 是一個電容加一個 Josephson junction（叉號），頻率 $\omega_q$。一個小電容決定耦合 $g$，把它接到頻率 $\omega_r$ 的讀出 resonator，畫成電容與電感並聯。另一個電容決定損耗率 $\kappa$，把 resonator 接到輸出線和放大器。
+
+按一下：讀出。我們在 $\omega_r$ 附近驅動 resonator，它的光子以 $\omega_r$ 沿線離開。這是我們要的訊號。
+
+再按一下：qubit。偶爾會有一個小小的 $\omega_q$ 波包也跟著離開：那是 qubit 自己的能量，經過同一個 resonator、同一條線漏掉。這就是 Purcell 衰減。
+
+轉場：「兩者差了 1 GHz，qubit 還能有多少跑到 resonator 裡？」
+
+常見誤解：「qubit 離 resonator 1 GHz 遠，resonator 帶不走它的能量。」失諧讓漏損變小，不是變成零；下一頁說小多少。
+
+推導（SCQ Design，purcell-filter，第 1 步）：從 junction 往外看，電路其餘部分是一個導納 $Y_q(\omega)$。它在 $\omega_q$ 的實部是電導，會把 qubit 的能量吃掉：$\Gamma_P=\operatorname{Re}Y_q(\omega_q)/C_\Sigma$，其中 $C_\Sigma$ 是 qubit 的總電容。備用頁把它一路推到「在 qubit 的頻率漏掉」那一頁的式子。
+:::
+
+### qubit 有一點住在 resonator 裡 {#qubit-share data-askr-header='["理論","Purcell 衰減"]'}
+
+::: rf-claim
+即使離共振很遠，qubit 的激發仍有 $\class{askr-hl-1}{(g/\Delta)^2}$ 待在讀出 resonator 裡。
+:::
+
+:::: {.rf-stage data-askr-steps=""}
+
+::: rf-equation
+$$\class{askr-hl-1}{\eta}\approx\class{askr-hl-1}{\left(\frac{g}{\Delta}\right)^2},\qquad\Delta=\omega_q-\omega_r$$
+:::
+
+::: {.rf-figure data-askr-motion="pf-share"}
+:::
+
+::::
+
+::: rf-source
+SCQ Design 文件站 · purcell-filter，式 (share)，在 $|\Delta|\gg g$ 時成立。$\class{askr-hl-1}{\eta}$ 是 qubit 在激發態時，在 resonator 裡找到一個光子的機率。[示意]{.rf-tag} $g/2\pi=100$ MHz。
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+qubit 有多少待在 resonator 裡？
+:::
+
+::: notes
+耦合的 mode 會混在一起。qubit 激發時，有一小部分激發其實是讀出 resonator 裡的一個光子。這個比例是 $\eta\approx(g/\Delta)^2$，$g$ 是耦合強度，$\Delta=\omega_q-\omega_r$ 是 detuning。
+
+第 0 步：$g/2\pi=100$ MHz、$\Delta/2\pi=-1$ GHz，$\eta=1/100$。左邊的長條就是它，滿格是 1%。
+
+按一下：detuning 加倍到 $-2$ GHz。點沿曲線往下滑，長條掉到 $1/400$，剩四分之一：比例隨 $1/\Delta^2$ 變。
+
+轉場：「這 1% 的 qubit，resonator 漏到哪裡，它就跟著漏到哪裡。漏多快？」
+
+常見誤解：「1% 可以忽略。」10 MHz 損耗率的 1% 是 100 kHz，$T_1$ 只有 1.6 µs；第一頁就是從這裡開始的。
+
+推導（SCQ Design，purcell-filter）：$|\Delta|\gg g$ 時，對 $g$ 做一階微擾，qubit 的激發態混進一個 resonator 光子，振幅是 $g/\Delta$，機率是 $(g/\Delta)^2$。靠近共振、$|\Delta|\lesssim g$ 時式子不成立，兩者 hybridize 成兩個都會漏的 mode（文件站，適用條件：avoided crossing）。
+:::
+
+### 在 qubit 的頻率漏掉 {#leak-at-qubit data-askr-header='["理論","Purcell 衰減"]'}
+
+::: rf-claim
+qubit 的衰減率是它的比例乘上 resonator 的損耗率；損耗率要取在 qubit 的頻率，不是讀出頻率。
+:::
+
+:::: {.rf-stage data-askr-steps=""}
+
+::: rf-equation
+$$\Gamma_P\approx\class{askr-hl-1}{\left(\frac{g}{\Delta}\right)^2}\,\class{askr-hl-2}{\kappa(\omega_q)}$$
+:::
+
+::: {.rf-figure data-askr-motion="pf-kappa-probes"}
+:::
+
+::::
+
+::: rf-source
+SCQ Design 文件站 · purcell-filter，式 (purcell)。$\class{askr-hl-2}{\kappa(\omega)}$ 是讀出 resonator 若在頻率 $\omega$ 振盪、能量漏到線上的速率；沒有 filter 時隨 $\omega^2$ 增加。[示意]{.rf-tag} $\class{askr-hl-2}{\kappa_r}/2\pi=10$ MHz。
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+Purcell 衰減率怎麼算？
+:::
+
+::: notes
+式子有兩個因子，兩種顏色。第一個是上一頁的比例。第二個是 resonator 的損耗率 $\kappa(\omega)$：resonator 若在 $\omega$ 振盪，能量漏到線上有多快。$\Gamma_P$ 是 Purcell 衰減率；只有這個通道時，$T_1=1/\Gamma_P$。
+
+第 0 步：沒有 filter 的 $\kappa(\omega)$。resonator 經電容接到線上，$\kappa$ 隨 $\omega^2$ 緩慢增加。$\omega_r$ 的探針讀到 $\kappa_r=10$ MHz：這就是讀出線寬。
+
+按一下：$\omega_q$ 的探針。qubit 的激發以 $\omega_q$ 振盪，待在 resonator 裡的那一部分就以 $\kappa(\omega_q)$ 漏掉，這裡約 7.3 MHz。沒有 filter 時兩個探針讀到的數字差不多：讓讀出變快的東西，也同樣讓 qubit 漏得快。
+
+轉場：「所以要動的不是 $\kappa_r$，而是 $\kappa(\omega)$ 的形狀。」
+
+常見誤解：課本上的 $(g/\Delta)^2\kappa_r$ 是沒有 filter 的特例。Sete et al. 把 $\kappa(\omega_q)$ 叫做 qubit「看到的」resonator 衰減；它要再乘上 $(g/\Delta)^2$ 才是 qubit 的衰減率（SCQ Design，purcell-filter，「換句話說」）。
+
+推導（SCQ Design，purcell-filter，第 1 到 3 步；備用頁）：$\Gamma_P=\operatorname{Re}Y_q(\omega_q)/C_\Sigma$；耦合電容與 resonator 分掉 qubit 的電壓，得到 $\operatorname{Re}Y_q\approx\bigl(\omega_qC_g/2C_r\Delta\bigr)^2\operatorname{Re}Y_{\mathrm{env}}(\omega_q)$；代入 $\kappa(\omega)=\operatorname{Re}Y_{\mathrm{env}}(\omega)/C_r$ 與 $g=\tfrac{C_g}{2}\sqrt{\omega_q\omega_r/C_\Sigma C_r}$，丟掉 $\Delta/\omega_r$ 這一階的修正，就是 $(g/\Delta)^2\kappa(\omega_q)$。沒有 filter 時 $\kappa(\omega)=\kappa_r(\omega/\omega_r)^2$，所以 $\kappa(\omega_q)=10\times(6/7)^2\approx7.3$ MHz。
+:::
+
+### 改 κ(ω) 的形狀，不是改 κ~r~ {#shape-kappa data-askr-header='["理論","Bandpass filter"]'}
+
+::: rf-claim
+bandpass filter 在 $\class{askr-hl-2}{\omega_r}$ 保留 $\class{askr-hl-2}{\kappa}$、在 $\class{askr-hl-1}{\omega_q}$ 把它拿掉：讀出一樣快，qubit 多活一百倍。
+:::
+
+:::: {.rf-stage data-askr-steps=""}
+
+::: rf-equation
+$$\class{askr-hl-2}{\kappa(\omega)}\approx\frac{4J^2/\class{askr-hl-3}{\kappa_f}}{1+4\,(\omega-\class{askr-hl-3}{\omega_f})^2/\class{askr-hl-3}{\kappa_f}^2}$$
+:::
+
+::: {.rf-figure data-askr-motion="pf-kappa-shape"}
+:::
+
+::::
+
+::: rf-source
+SCQ Design 文件站 · purcell-filter，式 (lorentzian)、(result)。$\class{askr-hl-3}{\omega_f}$、$\class{askr-hl-3}{\kappa_f}$ 是 filter 的頻率與線寬；$J$ 是讀出 resonator 與 filter 的耦合，選成讓 $\class{askr-hl-2}{\kappa(\omega_r)=\kappa_r}$。[示意]{.rf-tag} $\class{askr-hl-3}{\kappa_f}/2\pi=200$ MHz、$\class{askr-hl-3}{\omega_f}=\class{askr-hl-2}{\omega_r}$。沒有 filter 的 $T_1$ 照文件站取 $\kappa(\omega_q)\approx\kappa_r$。
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+filter 改的是什麼？
+:::
+
+::: notes
+第 0 步是上一頁的曲線，以及它給的 $T_1$：約 1.6 µs。
+
+按一下：在讀出 resonator 與輸出線之間放一個低 Q 的 filter resonator。讀出 resonator 現在只能經過 filter 損耗，$\kappa(\omega)$ 就變成 filter 的形狀：以 filter 頻率 $\omega_f$ 為中心、寬 $\kappa_f$ 的 Lorentzian。看兩個探針。$\omega_r$ 在通帶裡，$\kappa$ 維持 10 MHz：讀出和原來一樣快。$\omega_q$ 離中心五個 $\kappa_f$，掉了兩個數量級，約 0.1 MHz。$T_1$ 升到約 161 µs。
+
+轉場：「bandpass filter 是用一段寬寬的斜坡來擋。能不能直接挖一個洞？那要靠干涉。」
+
+常見誤解：「filter 讓 $\kappa_r$ 變小。」沒有；讀出 resonator 與 filter 的耦合 $J$ 就是選成讓 $\kappa(\omega_r)$ 等於我們要的 $\kappa_r$。變的是 $\kappa(\omega)$ 的形狀。
+
+推導（SCQ Design，purcell-filter，第 4、5 步）：filter 和第 2 步的耦合電容一樣在分壓，得到上面的 Lorentzian。它在 $\omega_q$ 與 $\omega_r$ 的值相除，$J$ 就約掉：
+$\kappa(\omega_q)/\kappa_r=\bigl[1+4(\omega_r-\omega_f)^2/\kappa_f^2\bigr]/\bigl[1+4(\omega_q-\omega_f)^2/\kappa_f^2\bigr]$。$\omega_f=\omega_r$、$(\omega_q-\omega_f)/2\pi=-1$ GHz 時是 $1/(1+100)=1/101$。保持 $\kappa_r$ 所需的耦合是 $J=\sqrt{\kappa_r\kappa_f}/2$，約 22 MHz。注意 $2\pi$：$\Gamma_P/2\pi\approx0.99$ kHz，$T_1=1/(2\pi\times0.99\ \mathrm{kHz})\approx161\ \mu$s；忘了 $2\pi$ 會錯算成約 1 ms（文件站自我測驗 2）。沒有 filter 的虛線在 6 GHz 比 $\kappa_r$ 低約四分之一；文件站沒有 filter 的 $T_1$ 1.6 µs 取 $\kappa(\omega_q)\approx\kappa_r$，差的和式子丟掉的修正同一階。
+:::
+
+### 兩條路，一個和 {#two-paths data-askr-header='["干涉","傳輸零點"]'}
+
+::: rf-claim
+訊號經過 notch resonator 時走兩條路；兩個箭頭等長反向的地方，什麼都過不去。
+:::
+
+:::: {.rf-stage data-askr-steps=""}
+
+::: rf-equation
+$$\class{rf-accent}{S_{21}}=1\class{askr-hl-4}{{}-\frac{\kappa_{\mathrm{ext}}/2}{\kappa/2-i(\omega-\omega_0)}}$$
+:::
+
+::: {.rf-figure data-askr-motion="pf-two-paths"}
+:::
+
+::::
+
+::: rf-source
+SCQ Design 文件站 · transmission-zero（notch resonator，依 Probst et al. 2015）與 phasor-convention：時間因子 $e^{-i\omega t}$，每個箭頭都隨時間順時針轉；圖畫的是 $t=0$。$\omega_0$ 共振頻率，$\kappa=\kappa_{\mathrm{int}}+\kappa_{\mathrm{ext}}$ 線寬，內部損耗加上漏到 feedline。[示意]{.rf-tag} $\kappa_{\mathrm{int}}=0$。
+:::
+
+::: footer
+什麼是傳輸零點？
+:::
+
+::: notes
+notch resonator 側接在一條 feedline 上。從 port 1 到 port 2 的訊號有兩條路：直接沿 feedline 走過去（灰色箭頭，固定是 1），或先進 resonator 再出來（彩色箭頭）。穿透振幅 $S_{21}$ 是兩者的和：從原點畫出的那個箭頭。它的長度畫在右邊。
+
+每個箭頭都是一個複數振幅。照文件站的約定，每個箭頭也都以 $e^{-i\omega t}$ 一起順時針轉；只有相對角度重要，所以我們畫 $t=0$ 的樣子。
+
+看掃描。遠低於共振時，經過 resonator 的路很短，和約為 1。接近 $\omega_0$ 時它變長並轉過來，頻率升高時是逆時針轉：在這個約定裡，落後的路徑（像延遲 $e^{+i\omega\tau}$）就是往這個方向轉。到 $\omega_0$ 時它長度為 1、正好指回來：等長反向。和為零，曲線出現凹口。過了共振，它繼續轉、再變短。
+
+轉場：「兩件事決定能不能抵消：角度和長度。我們把兩個都拿來調。」
+
+常見誤解：「穿透掉下去，是 resonator 吸收了功率。」$\kappa_{\mathrm{int}}=0$ 時什麼都沒被吸收：功率被反射回 port 1。零點來自干涉。
+
+推導（SCQ Design，transmission-zero，第 3 步）：經過 resonator 的那一項是 $-(\kappa_{\mathrm{ext}}/2)/(\kappa/2-i(\omega-\omega_0))=-(\kappa_{\mathrm{ext}}/\kappa)/(1-2ix)$，$x=(\omega-\omega_0)/\kappa$。它的尖端走在直徑 $\kappa_{\mathrm{ext}}/\kappa$ 的圓上，角度 $\pi+\arctan2x$ 隨 $\omega$ 增加。$x=0$ 時 $S_{21}=1-\kappa_{\mathrm{ext}}/\kappa=\kappa_{\mathrm{int}}/\kappa$，$\kappa_{\mathrm{int}}=0$ 時為零。VNA 用 $e^{j\omega t}$；它的 $S_{21}$ 要先取共軛，所以它的圓是這個圓的鏡像（文件站，phasor-convention）。
+:::
+
+### 調整凹口 {#tune-the-notch data-askr-header='["干涉","傳輸零點"]'}
+
+::: rf-claim
+相位決定兩個箭頭在哪裡反向，幅度決定它們能不能抵消；零點兩者都要。
+:::
+
+:::: {.rf-stage .rf-split .pf-ask-split data-askr-steps=""}
+
+::: pf-ask-panel
+
+::: pf-ask
+先猜：哪一根拉桿讓凹口移動，哪一根決定它多深？
+:::
+
+$$\class{rf-accent}{S_{21}}=1-\class{askr-hl-4}{a\,e^{i\phi}}\frac{\kappa/2}{\kappa/2-i(\omega-\omega_0)}$$
+
+```{=html}
+<div class="rf-controls pf-controls">
+  <label for="tune-phase"><span class="askr-hl-4">相位 <i>φ</i></span>
+    <input id="tune-phase" type="range" min="-60" max="60" step="5" value="0" data-askr-presenter-sync>
+    <output id="tune-phase-value" for="tune-phase">0°</output>
+  </label>
+  <label for="tune-ratio"><span class="askr-hl-4">幅度比 <i>a</i></span>
+    <input id="tune-ratio" type="range" min="0.4" max="1.4" step="0.05" value="0.7" data-askr-presenter-sync>
+    <output id="tune-ratio-value" for="tune-ratio">0.70</output>
+  </label>
+</div>
+```
+
+::: {.pf-answer data-askr-from="1"}
+**$\phi$ 讓它移動**：$\operatorname{Re}\tilde\omega_z=\omega_0-\tfrac{\kappa}{2}a\sin\phi$。**$a$ 決定深度。**只有在同一個頻率等長而且反向，才會到零：$a\cos\phi=1$。
+:::
+
+:::
+
+::: {.rf-figure data-askr-motion="pf-tune"}
+:::
+
+::::
+
+::: rf-source
+SCQ Design 文件站 · transmission-zero 第 3 步：兩條路徑之間多一個相位，零點離開 $\omega_0$，凹口變得不對稱（Probst et al. 2015，feedline 不匹配）。$a$ 是兩條路徑在共振時的幅度比，$\phi$ 是它們多出來的相位。[示意]{.rf-tag}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+相位與幅度各管什麼？
+:::
+
+::: notes
+觀眾練習。式子和上一頁一樣，只是在經過 resonator 的那條路上加了兩個旋鈕：幅度比 $a$ 與多出來的相位 $\phi$。圖的左邊是凹口最低點的箭頭，右邊是 $|S_{21}|$。先別動，問大家：哪個旋鈕讓凹口移動、哪個讓它變深？拉桿和講者檢視同步。
+
+建議的順序：
+
+- 從 $a=0.70$、$\phi=0$ 開始：凹口在 $\omega_0$，深度 0.30。
+- 把 $a$ 拉到 1：深度到零，位置不動。
+- 把 $\phi$ 拉到 30°：凹口往左移約四分之一個線寬，而且不再到零（約 0.12）。最低點的兩個箭頭不再同時等長又反向。
+- 把 $a$ 拉到約 1.15：又到零，位置在 $-0.29\kappa$。這就是 $a\cos\phi=1$。
+
+按一下：答案。
+
+轉場：「凹口為什麼不一定能到零？看零點住在哪裡。」
+
+常見誤解：「箭頭等長就會到零。」等長只是一半。一個複數為零，實部與虛部都要為零：兩個條件，所以角度也必須正好相反（SCQ Design，transmission-zero，第 2 步）。
+
+推導（SCQ Design，transmission-zero，式 one-pole）：把 $S_{21}$ 寫成 $1+R/(\omega-\tilde\omega_0)$，$\tilde\omega_0=\omega_0-i\kappa/2$、$R=-ia\,e^{i\phi}\kappa/2$。零點是 $\tilde\omega_z=\tilde\omega_0-R=\omega_0-\tfrac{\kappa}{2}a\sin\phi+i\tfrac{\kappa}{2}(a\cos\phi-1)$。相位移動它的實部；只有 $a\cos\phi=1$ 時它落在實軸上，才真的到零。$\phi\ne0$ 時凹口不對稱，最低點既不是 $\operatorname{Re}\tilde\omega_z$ 也不是 $\omega_0$（文件站，適用條件）。
+:::
+
+### 零點不在實軸上 {#zeros-off-axis data-askr-header='["干涉","Pole 與 zero"]'}
+
+::: rf-claim
+量測只走實數頻率軸；零點離它多近，凹口就有多深。
+:::
+
+:::: {.rf-stage data-askr-steps=""}
+
+::: rf-equation
+$$|\class{rf-accent}{S_{21}}(\omega)|=\frac{|\omega-\class{askr-hl-4}{\tilde\omega_z}|}{|\omega-\tilde\omega_0|},\qquad\tilde\omega_0=\omega_0-i\frac{\kappa}{2},\qquad\class{askr-hl-4}{\tilde\omega_z}=\omega_0-i\frac{\kappa_{\mathrm{int}}}{2}$$
+:::
+
+::: {.rf-figure data-askr-motion="pf-pole-zero"}
+:::
+
+::::
+
+::: rf-source
+SCQ Design 文件站 · transmission-zero，式 (ratio)、(one-pole)；phasor-convention：衰減 mode 的 pole 在實軸下方。$\tilde\omega_0$ pole，$\class{askr-hl-4}{\tilde\omega_z}$ zero，頻率以 $\kappa$ 為單位。[示意]{.rf-tag} $\kappa_{\mathrm{int}}/\kappa=0.4$，再變成 0。
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+凹口為什麼不是無限深？
+:::
+
+::: notes
+複數頻率平面。在 $\omega_0$ 振盪、能量以 $\kappa$ 衰減的 mode，複數頻率（pole）是 $\tilde\omega_0=\omega_0-i\kappa/2$，在這個約定裡位於實軸下方。穿透 $S_{21}$ 也在某處為零：零點 $\tilde\omega_z$，就是那個圓圈。
+
+量測只用實數頻率：我們只沿著粗線走。每一點的 $|S_{21}|$ 是到零點的距離除以到 pole 的距離。
+
+第 0 步：resonator 有內部損耗，$\kappa_{\mathrm{int}}/\kappa=0.4$。零點在 pole 上方、實軸下方。走過去時，比值最低降到 0.4，不會更低。
+
+按一下：拿掉內部損耗。零點升到實軸上；到它的距離可以是零，$|S_{21}|$ 也就可以是零。
+
+轉場：「Purcell filter 要的是一個落在 qubit 頻率的零點。Spring et al. 找到一個不必多加元件的做法。」
+
+常見誤解：「凹口最低點就是共振頻率。」只有對稱的凹口才是。零點與 pole 的實部不同時，最低點兩者都不是（SCQ Design，transmission-zero，適用條件與自我測驗 4）。
+
+推導（SCQ Design，transmission-zero，第 3 步）：在一個孤立的 pole 附近，$S_{21}=S_{\mathrm{reg}}(\omega-\tilde\omega_z)/(\omega-\tilde\omega_0)$；取絕對值、$S_{\mathrm{reg}}=1$，就是上面的式子。notch resonator 的 $\tilde\omega_z=\tilde\omega_0+i\kappa_{\mathrm{ext}}/2=\omega_0-i\kappa_{\mathrm{int}}/2$，所以 $\omega_0$ 的深度是 $(\kappa_{\mathrm{int}}/2)/(\kappa/2)=\kappa_{\mathrm{int}}/\kappa$。零點一般不在實軸上：要再多調一個實數參數（這裡是 $\kappa_{\mathrm{int}}=0$）才會落上去。零點屬於選定的響應：換一對 port，或把 $S$ 換成 $Y$、$Z$，零點就移動，pole 不變（文件站，transmission-zero）。
+:::
+
+### 電容遇上電感 {#capacitive-inductive data-askr-header='["裝置","內建凹口"]'}
+
+::: rf-claim
+Spring et al. 讓兩個 resonator 同時有電容耦合與電感耦合；在一個頻率兩者抵消，什麼都過不去。
+:::
+
+:::: {.rf-stage data-askr-steps=""}
+
+::: rf-equation
+$$\class{rf-accent}{Y_c(\omega)}=-i\omega C_m+\class{askr-hl-4}{\frac{i}{\omega L_m}}=0\quad\text{在}\quad\class{askr-hl-4}{\omega_z}=\frac{1}{\sqrt{L_mC_m}}$$
+:::
+
+::: {.rf-figure data-askr-motion="pf-cancel"}
+:::
+
+::::
+
+::: rf-source
+Spring et al.，[PRX Quantum 6, 020345 (2025)](https://doi.org/10.1103/PRXQuantum.6.020345)，摘要見 SCQ Design 文件站 · purcell-filter。集總圖像是我們畫的，依文件站的導納 $-i\omega C$ 與 $i/\omega L$（$e^{-i\omega t}$）。$C_m$、$L_m$ 是互電容與互感。[示意]{.rf-tag} $\class{askr-hl-4}{\omega_z}/2\pi=6$ GHz。
+:::
+
+::: footer
+不加元件，怎麼做出零點？
+:::
+
+::: notes
+Spring et al. 讓讀出 resonator 與 filter resonator 沿一段多導體傳輸線並排。靠得這麼近的兩條導體同時用兩種方式耦合：互電容與互感。
+
+照文件站的約定，電容的導納是 $-i\omega C$，箭頭朝下；電感的是 $i/(\omega L)$，箭頭朝上。兩者方向永遠相反。頻率升高時電容的箭頭變長、電感的變短。看掃描：$\omega_z$ 以下電感贏，以上電容贏，在 $\omega_z$ 兩者等長：合耦合 $Y_c$ 為零。耦合為零就什麼都傳不過去，所以兩個 resonator 之間的 transfer impedance $Z_{21}$ 在那裡等於零。把幾何設計成 $\omega_z=\omega_q$。
+
+轉場：「現在把這個零點拖到 qubit 上。」
+
+常見誤解：「多擋一層就要多一個元件。」這裡的凹口來自本來就在的耦合，不必多加元件（SCQ Design，purcell-filter，「Intrinsic notch」）。
+
+推導，以及哪些是我們加的：兩個並聯導納 $Y_1$、$Y_2$ 由耦合 $Y_c$ 連起來，構成一個 two-port：$Y_{11}=Y_1+Y_c$、$Y_{22}=Y_2+Y_c$、$Y_{12}=Y_{21}=-Y_c$。取反矩陣，$Z_{21}=Y_c/[Y_1Y_2+Y_c(Y_1+Y_2)]$，正好在 $Y_c=0$ 時為零。$Y_c=-i\omega C_m+i/(\omega L_m)$ 在 $\omega_z=1/\sqrt{L_mC_m}$ 為零。Spring et al. 的頻率相依來自沿線分布的耦合；這個集總圖像是我們為了直覺畫的，不是他們的模型。文件站只說兩種耦合抵消、$Z_{21}=0$。用 $e^{j\omega t}$ 的書裡箭頭是鏡像，$j\omega C$ 朝上、$1/(j\omega L)$ 朝下；抵消的結論一樣。
+:::
+
+### 把零點放在 ω~q~ {#zero-on-qubit data-askr-header='["裝置","內建凹口"]'}
+
+::: rf-claim
+把零點拖到 $\class{askr-hl-1}{\omega_q}$：讀出的通帶不動，qubit 的 $\class{askr-hl-1}{T_1}$ 一下跳上去。
+:::
+
+:::: {.rf-stage data-askr-steps=""}
+
+::: pf-head
+
+::: pf-ask
+先猜：零點該放在哪裡？它對讀出有什麼影響？
+:::
+
+```{=html}
+<div class="rf-controls">
+  <label for="zero-frequency"><span class="askr-hl-4">零點 <i>ω</i><sub>z</sub>/2π</span>
+    <input id="zero-frequency" type="range" min="5.4" max="6.6" step="0.01" value="6.4" data-askr-presenter-sync>
+    <output id="zero-frequency-value" for="zero-frequency">6.40 GHz</output>
+  </label>
+</div>
+```
+
+:::
+
+::: {.rf-figure data-askr-motion="pf-place-zero"}
+:::
+
+::::
+
+::: rf-source
+文件站的 bandpass $\class{askr-hl-2}{\kappa(\omega)}$ 乘上 $|Y_c(\omega)/Y_c(\omega_r)|^2$，保持 $\class{askr-hl-2}{\kappa(\omega_r)=\kappa_r}$（SCQ Design 文件站 · purcell-filter 第 4 步，把耦合電容換成 $Y_c$）。[示意]{.rf-tag} 零點在實軸下方 10 MHz；$g$、$\Delta$、$\kappa_r$、$\kappa_f$ 用文件站的值。
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+零點要放在哪裡？
+:::
+
+::: notes
+曲線是經過耦合區的 $|Z_{21}(\omega)|$，在讀出頻率歸一成 1，縱軸取對數。拉桿移動它的零點。右邊是讀出 resonator 在 $\omega_r$ 的損耗率，以及 qubit 的 Purcell 限制 $T_1$，按下去之前先藏起來。
+
+問大家：零點要放哪裡？讀出會不會受影響？然後再拖。零點一開始在 6.40 GHz，沒有對準。
+
+按一下：$T_1$ 讀數。可以試：
+
+- 6.40 GHz：約 310 µs，是只有 bandpass filter（161 µs）的兩倍。
+- 6.10 GHz：約 11 ms。
+- 6.00 GHz，正好在 qubit 上：約 1.4 s。深度只受零點離實軸多遠限制，這裡是 10 MHz。
+- 6.60 GHz，靠近 $\omega_r$：約 61 µs，比只有 bandpass 還差。零點靠近 $\omega_r$ 時，要保持 $\kappa_r$，耦合在每個頻率都得更強，$\omega_q$ 也一樣。
+
+讀出的數字始終不動：我們保持 $\kappa(\omega_r)=\kappa_r$，和文件站互動圖反解 $J$ 的做法一樣。
+
+轉場：「對準了，凹口很驚人。如果 qubit 沒對準呢？」
+
+常見誤解：「在 qubit 頻率挖凹口會傷到讀出。」零點離 $\omega_r$ 有 1 GHz；讀出的損耗率取在 $\omega_r$，不會動。
+
+推導（我們加的，依 SCQ Design，purcell-filter，第 4 步）：bandpass 那一步給 $\kappa(\omega)=(\omega C_c)^2\operatorname{Re}Y_{\mathrm{out}}/(C_r|Y_f|^2)$。把耦合電容的 $\omega C_c$ 換成 $|Y_c(\omega)|$，$Y_c\propto(\omega^2-\tilde\omega_z^2)/\omega$、$\tilde\omega_z=\omega_z-i\epsilon$；把耦合縮放成保持 $\kappa_r$ 後，$\kappa(\omega)$ 就是 Lorentzian 乘上 $|Y_c(\omega)/Y_c(\omega_r)|^2$。再用 $T_1=1/[(g/\Delta)^2\kappa(\omega_q)]$。$\epsilon/2\pi=10$ MHz（示意值）時，$\omega_z=\omega_q$ 的因子約 $1/8600$。
+:::
+
+### 哪一段該通過？ {#which-band data-askr-header='["設計","通帶"]'}
+
+::: rf-claim
+揭曉之前，先替線上的每個頻率決定：filter 該讓它通過，還是擋下？
+:::
+
+:::: {.rf-stage .rf-split .pf-ask-split data-askr-steps=""}
+
+::: pf-ask-panel
+
+::: pf-ask
+投票：每個頻率要保留還是擋下。
+:::
+
+```{=html}
+<div class="pf-bands">
+  <label for="band-qubit"><span class="askr-hl-1"><i>ω</i><sub>q</sub></span>
+    <input id="band-qubit" type="range" min="0" max="2" step="1" value="1" data-askr-presenter-sync>
+    <span class="pf-band-scale" aria-hidden="true"><span>擋下</span><span>?</span><span>保留</span></span>
+    <output id="band-qubit-value" for="band-qubit">?</output>
+  </label>
+  <label for="band-readout"><span class="askr-hl-2"><i>ω</i><sub>r</sub></span>
+    <input id="band-readout" type="range" min="0" max="2" step="1" value="1" data-askr-presenter-sync>
+    <span class="pf-band-scale" aria-hidden="true"><span>擋下</span><span>?</span><span>保留</span></span>
+    <output id="band-readout-value" for="band-readout">?</output>
+  </label>
+  <label for="band-neighbour"><span class="askr-hl-2"><i>ω</i><sub>r</sub>′</span>
+    <input id="band-neighbour" type="range" min="0" max="2" step="1" value="1" data-askr-presenter-sync>
+    <span class="pf-band-scale" aria-hidden="true"><span>擋下</span><span>?</span><span>保留</span></span>
+    <output id="band-neighbour-value" for="band-neighbour">?</output>
+  </label>
+</div>
+```
+
+::: {.pf-answer data-askr-from="1"}
+$\class{askr-hl-2}{\omega_r}$ 要保留，給讀出用；$\class{askr-hl-1}{\omega_q}$ 要擋下，防 Purcell 衰減。鄰近的讀出 $\class{askr-hl-2}{\omega_r'}$ 看設計。
+:::
+
+:::
+
+::: {.rf-figure data-askr-motion="pf-bands"}
+:::
+
+::::
+
+::: rf-source
+SCQ Design 文件站 · purcell-filter：四個讀出 resonator 共用一個 $Q_F=30$ 的 filter（Jeffrey et al. 2014）；每個讀出 resonator 各配一個 filter（Heinsoo et al. 2018，$\kappa_f/2\pi=40$ MHz）。[示意]{.rf-tag} $\class{askr-hl-2}{\omega_r'}/2\pi=7.2$ GHz，同一條線上鄰近 qubit 的讀出 resonator。
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+哪些頻率該讓它通過？
+:::
+
+::: notes
+觀眾練習。三個頻率共用這條線：我們的 qubit $\omega_q$、它的讀出 resonator $\omega_r$，以及鄰近 qubit 的讀出 resonator $\omega_r'$。每一個都請大家投票，把拉桿撥到擋下或保留。拉桿和講者檢視同步。
+
+按一下：答案與兩種 filter 的形狀。
+
+- $\omega_r$：保留。那是讀出。
+- $\omega_q$：擋下。那是 Purcell 漏損。
+- $\omega_r'$：看設計，這正是重點。只有一個共用的 filter（實線）時，通帶要裝下線上每個讀出 resonator，所以要保留：Jeffrey et al. 把四個放進同一個 $Q_F=30$ 的通帶。每個 resonator 各配一個 filter（虛線）時，每個只放自己的：要擋下。Heinsoo et al. 指出，這樣也一起壓低了打到我們 resonator 的鄰近讀出訊號。
+
+轉場：「任務是擋住 $\omega_q$。寬寬的斜坡和窄窄的洞，哪個擋得好？」
+
+常見誤解：「filter 通過的越少越好。」通帶仍得裝下它服務的每個讀出訊號，還要容得下 $\omega_r$ 與 $\omega_f$ 的製程偏差（SCQ Design，purcell-filter，第 5 步數學細節）。
+
+推導：曲線是文件站 bandpass 那一步的 Lorentzian $1/[1+4(\omega-\omega_f)^2/\kappa_f^2]$。共用：中心在兩個讀出 resonator 之間，$\kappa_f=\omega_f/30$，約 240 MHz，兩個都在通帶裡。各自：$\kappa_f/2\pi=40$ MHz、中心在 $\omega_r$，對 200 MHz 外的 $\omega_r'$ 只放過約 1%。
+:::
+
+### 很深，但偏了 {#off-target data-askr-header='["設計","Bandpass 或凹口"]'}
+
+::: rf-claim
+凹口的保護遠多於 bandpass filter，但只在零點附近；bandpass filter 保護得少，卻幾乎到處都有。
+:::
+
+:::: {.rf-stage .rf-split .pf-ask-split data-askr-steps=""}
+
+::: pf-ask-panel
+
+::: pf-ask
+零點放在設計的 $\class{askr-hl-1}{\omega_q}$，但 qubit 偏了 100 MHz。現在哪一個保護得多：凹口，還是 bandpass filter？
+:::
+
+```{=html}
+<div class="rf-controls pf-controls">
+  <label for="offset"><span>偏移 <i>δ</i>/2π</span>
+    <input id="offset" type="range" min="-300" max="300" step="10" value="100" data-askr-presenter-sync>
+    <output id="offset-value" for="offset">+100 MHz</output>
+  </label>
+</div>
+<p class="pf-readouts"><span class="askr-hl-4">凹口 <b id="offset-notch">?</b></span> <span class="askr-hl-3">bandpass <b id="offset-bandpass">?</b></span></p>
+```
+
+::: {.pf-answer data-askr-from="2"}
+離零點約 ±90 MHz 以內，凹口勝。qubit 可調、或製程偏差大，就選 bandpass filter。
+:::
+
+:::
+
+::: {.rf-figure data-askr-motion="pf-off-target"}
+:::
+
+::::
+
+::: rf-source
+由 SCQ Design 文件站 · purcell-filter（式 lorentzian）與 transmission-zero（式 ratio）在備忘錄推導：零點附近 $\class{askr-hl-2}{\kappa}\propto|\omega-\class{askr-hl-4}{\tilde\omega_z}|^2$。保護倍數是 $\kappa_r/\kappa(\omega_q)$。[示意]{.rf-tag} 零點在實軸下方 10 MHz；$\kappa_f/2\pi=200$ MHz。
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+凹口再深，偏了還能保護多少？
+:::
+
+::: notes
+這裡的保護倍數，是和同樣 $\kappa_r$、沒有 filter 時相比，qubit 少漏多少：$\kappa_r/\kappa(\omega_q)$。兩種 filter 各自單獨看：「改 κ(ω) 的形狀」那一頁的 bandpass filter，以及上一頁的凹口，零點放在設計的 qubit 頻率。qubit 因製程偏差或調頻，落在離零點 $\delta$ 的地方。
+
+問大家：$\delta/2\pi=+100$ MHz 時哪一個保護得多？多數人會選凹口。
+
+按一下：曲線與讀數。100 MHz 時兩者差不多，×87 對 ×82。30 MHz 時凹口 ×870、bandpass ×95；正好在零點上 ×8600。300 MHz 時凹口只剩 ×10，bandpass 還有 ×50。
+
+再按一下：各自贏在哪裡。±90 MHz 以內是凹口，外面是 bandpass。
+
+所以：固定頻率、能放到幾十 MHz 以內的 qubit，適合凹口。可調的 qubit，或幾個讀出 resonator 共用一條線時，適合 bandpass：通帶外幾乎任何頻率都受保護（SCQ Design，purcell-filter，自我測驗 5）。Reed et al. 的 stub 凹口也只保護落在它擋住那一段的 qubit。
+
+轉場：「何必二選一？疊起來。」
+
+常見誤解：「凹口越深越好。」深度只在零點上有用；偏了，保護照樣隨 $1/\delta^2$ 掉，和多深無關。
+
+推導（我們加的；文件站沒有這條曲線）。零點在實軸上或附近時，任何響應在零點附近都正比於 $\omega-\tilde\omega_z$（transmission-zero，式 ratio），所以經過凹口的耦合、以及 $\kappa\propto|Y_c|^2$，隨 $|\omega-\tilde\omega_z|^2=\delta^2+\epsilon^2$ 變，$\epsilon$ 是零點離實軸的距離。歸一成保持 $\kappa_r$：$P_{\mathrm{notch}}\approx\Delta_z^2/(\delta^2+\epsilon^2)$，$\Delta_z=(\omega_r^2-\omega_z^2)/2\omega_z\approx\omega_r-\omega_z$，這裡約 1 GHz。bandpass 給 $P_{\mathrm{bp}}=1+4(\omega_q-\omega_f)^2/\kappa_f^2$，約 101（文件站，式 result）。兩者在 $\Delta_z/\delta\approx\sqrt{101}$、$\delta\approx90$ MHz 交會。圖上算的是完整的式子，不是這些近似。
+:::
+
+### 兩層 {#two-layers data-askr-header='["設計","Bandpass 或凹口"]'}
+
+::: rf-claim
+疊起來：bandpass filter 決定讀出的通帶，凹口把 $\class{askr-hl-1}{\omega_q}$ 剩下的再拿掉。
+:::
+
+:::: {.rf-stage data-askr-steps=""}
+
+::: {.rf-figure data-askr-motion="pf-two-layers"}
+:::
+
+::::
+
+::: rf-source
+和前三頁同一個模型：文件站的 bandpass $\class{askr-hl-2}{\kappa(\omega)}$ 乘上耦合的凹口，零點在 $\class{askr-hl-1}{\omega_q}$、實軸下方 10 MHz。[示意]{.rf-tag} 只算 Purcell 通道；到這個數量級，$T_1$ 由其他損耗決定（SCQ Design 文件站 · purcell-filter，自我測驗 4）。
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+兩層一起用會怎樣？
+:::
+
+::: notes
+同樣的 $\kappa(\omega)$ 座標，對數軸往下延伸得更低。虛線是沒有 filter，實線是 bandpass filter，通帶塗上底色。
+
+第 0 步：前兩條的 $T_1$：約 1.6 µs 與 161 µs。
+
+按一下：凹口乘進來。它的零點在 $\omega_q$，曲線在那裡再掉四個數量級，$\omega_r$ 的通帶不動。Purcell 限制的 $T_1$ 到約 1.4 s。
+
+這個數字只算 Purcell 通道。qubit 量到的 $T_1$ 還包括其他所有損耗，到這個數量級是它們主導。Purcell 通道不再是瓶頸，filter 的任務就完成了。
+
+$\omega_r$ 以上，疊起來的曲線反而比只有 bandpass 高：這個集總耦合隨頻率變強，要保持 $\kappa_r$，高頻那一側的耦合就更大。qubit 若在 resonator 上方，零點也要放到那一側。
+
+轉場：「帶三個問題回去。」
+
+常見誤解：「兩層之後就什麼都漏不掉了。」沒經過 filter 的就不會被擋。讀出 resonator 自己的內部損耗 $\kappa_{r,d}$ 直接接在 resonator 上，剩下的 Purcell 比例變成 $(\kappa(\omega_q)+\kappa_{r,d})/(\kappa_r+\kappa_{r,d})$（Sete et al. 2015；文件站，適用條件）。qubit 直接到 feedline 的寄生電容、或 package mode，也會繞過它。
+
+推導：$\kappa_{\mathrm{both}}(\omega)=\kappa_{\mathrm{bp}}(\omega)\,|Y_c(\omega)/Y_c(\omega_r)|^2$，就是前幾頁的兩個因子。在 $\omega_q$：$\kappa_r\times\tfrac{1}{101}\times\tfrac{1}{8600}$，所以 $T_1\approx161\ \mu\mathrm{s}\times8600\approx1.4$ s。Spring et al. 舉的例子裡，只靠 filter resonator 預測的 Purcell 極限只有 5 µs，所以他們再加了凹口（文件站，適用條件）。
+:::
+
+### 三個問題 {#discussion data-askr-header='["討論"]'}
+
+:::: {.rf-stage data-askr-steps=""}
+
+::: {.rf-questions}
+
+1. [你的 qubit 可以調 500 MHz。用凹口、bandpass filter，還是兩個都用？]{.rf-question}
+
+   [**提示。** 凹口只在零點附近有保護；這裡離開約 ±90 MHz，它就不如 bandpass filter。可調的 qubit 靠 bandpass filter。]{.rf-hint data-askr-from="1"}
+
+1. [加了 bandpass filter，$T_1$ 卻沒變。可能哪裡出了問題？]{.rf-question}
+
+   [**提示。** 有東西繞過了 filter：resonator 自己的損耗、到 feedline 的寄生路徑、package mode。或者 $T_1$ 本來就不是 Purcell 限制的。]{.rf-hint data-askr-from="2"}
+
+1. [為什麼不乾脆把 $\kappa_r$ 或 $g$ 調小？]{.rf-question}
+
+   [**提示。** $\kappa_r$ 小，讀出變慢；$g$ 小，分辨 0 與 1 的 dispersive shift 變小。filter 讓兩者可以分開選。]{.rf-hint data-askr-from="3"}
+
+:::
+
+::::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: notes
+每一題先讓大家回答，再給提示。
+
+1. 調頻範圍 500 MHz 時，凹口只在一個工作點附近對準；在其他地方，照「很深，但偏了」那一頁，它不到 bandpass filter 的 ×100。整個範圍用 bandpass filter；只有 qubit 大部分時間停在一個頻率時，才加凹口（SCQ Design，purcell-filter，自我測驗 5）。
+2. filter 只擋經過它的東西。讀出 resonator 的內部損耗直接接在 resonator 上；qubit 到 feedline 的寄生電容、或 package mode，會從旁邊繞過去。它們都會出現在從 junction 看出去的完整 $\operatorname{Re}Y_q(\omega_q)$ 裡，用整個佈局的電磁模擬算得出來。也可能 $T_1$ 本來就被 Purcell 衰減以外的東西限制（SCQ Design，purcell-filter，自我測驗 4）。
+3. $\kappa_r$ 決定光子進出多快，小了讀出就慢。$g$ 決定 resonator 用來分辨 0 與 1 的 dispersive shift，小了要讀更久。沒有 filter 時，讀出用的 $\kappa(\omega_r)$ 和 qubit 看到的 $\kappa(\omega_q)$ 幾乎是同一個數；filter 讓兩者可以分開選（SCQ Design，purcell-filter，自我測驗 3；Sete et al. 2015）。
+
+轉場：「整理一下要記住的事。」
+
+常見誤解：把「Purcell 限制的 $T_1$」當成 qubit 的 $T_1$。它只是一個通道的上限。
+
+這頁沒有新的推導；每個提示都對應前面的一頁。
+:::
+
+### 要記住的事 {#takeaways data-askr-header='["總結"]'}
+
+```{=html}
+<ol class="rf-takeaways">
+  <li><div class="rf-glyph" data-askr-motion="pf-glyph" data-glyph="share"></div>
+    <p>qubit 有 <span class="askr-hl-1">(<i>g</i>/<i>Δ</i>)²</span> 住在 resonator 裡，跟著它漏：<i>Γ</i><sub>P</sub> ≈ <span class="askr-hl-1">(<i>g</i>/<i>Δ</i>)²</span> <span class="askr-hl-2"><i>κ</i>(<i>ω</i><sub>q</sub>)</span>。<small>在 qubit 的頻率漏掉</small></p></li>
+  <li><div class="rf-glyph" data-askr-motion="pf-glyph" data-glyph="shape"></div>
+    <p>filter 改的是 <span class="askr-hl-2"><i>κ</i>(<i>ω</i>)</span> 的形狀：在 <span class="askr-hl-2"><i>ω</i><sub>r</sub></span> 留著，在 <span class="askr-hl-1"><i>ω</i><sub>q</sub></span> 拿掉。<small>改 κ(ω) 的形狀，不是改 κ<sub>r</sub></small></p></li>
+  <li><div class="rf-glyph" data-askr-motion="pf-glyph" data-glyph="cancel"></div>
+    <p>兩條路等長反向，做出一個<span class="askr-hl-4">零點</span>；零點不在實軸上，凹口就有限深。<small>兩條路，一個和 · 零點不在實軸上</small></p></li>
+  <li><div class="rf-glyph" data-askr-motion="pf-glyph" data-glyph="layers"></div>
+    <p><span class="askr-hl-4">凹口</span>深但窄，<span class="askr-hl-3">bandpass</span> 寬但淺；疊起來，保護倍數相乘。<small>很深，但偏了 · 兩層</small></p></li>
+</ol>
+```
+
+::: notes
+四句話，一句一個想法。每個小圖示是它出處那一頁的終點畫面，出處寫在句子下面。
+
+1. qubit 經由它在 resonator 裡的比例漏掉，速率是 resonator 在 qubit 頻率的損耗率。
+2. 所以去改這個損耗率的形狀：在讀出頻率留著，在 qubit 頻率拿掉。這就是 bandpass filter。
+3. 零點要兩條等大、反相的路徑；損耗讓它離開實軸，凹口就有限深。
+4. 凹口與 bandpass 不是對手。凹口只在零點附近深，bandpass 到處都有中等的保護；疊起來，保護倍數相乘。
+
+轉場：「後面是每一頁的出處；備用頁從電路推出 Purcell 的式子。」
+
+常見誤解：「Purcell filter 會讓讀出變慢。」做對了，$\kappa_r$ 不變；變小的只有 $\kappa(\omega_q)$。
+
+這頁沒有推導。
+:::
+
+### 參考資料 {#references data-askr-header='["參考資料"]'}
+
+::: rf-sources
+
+::: rf-source-kb
+[SCQ Design 文件站]{.rf-kicker}
+
+- purcell-filter：$(g/\Delta)^2$、$\Gamma_P\approx(g/\Delta)^2\kappa(\omega_q)$、bandpass 的 Lorentzian、三種 filter、適用條件、自我測驗、示意值
+- transmission-zero：兩條路徑、pole 與 zero、notch resonator、深度 $\kappa_{\mathrm{int}}/\kappa$
+- phasor-convention：$e^{-i\omega t}$、順時針轉的相量、$-i\omega C$ 與 $i/\omega L$
+
+[`OrcaLovePenguin/SCQ-Design` 在 `d7c233e` 的 `docs/knowledge/` 頁面。不在這些頁面裡、由備忘錄推導的：電容與電感的集總圖像、凹口的 $\kappa(\omega)$，以及保護倍數對偏移的曲線。]{.rf-muted-note}
+:::
+
+::: rf-source-papers
+[原始文獻]{.rf-kicker}
+
+- A. A. Houck et al., [Phys. Rev. Lett. 101, 080502 (2008)](https://doi.org/10.1103/PhysRevLett.101.080502)
+- M. D. Reed et al., [Appl. Phys. Lett. 96, 203110 (2010)](https://doi.org/10.1063/1.3435463)
+- E. Jeffrey et al., [Phys. Rev. Lett. 112, 190504 (2014)](https://doi.org/10.1103/PhysRevLett.112.190504)
+- E. A. Sete et al., [Phys. Rev. A 92, 012325 (2015)](https://doi.org/10.1103/PhysRevA.92.012325)
+- S. Probst et al., [Rev. Sci. Instrum. 86, 024706 (2015)](https://doi.org/10.1063/1.4907935)
+- T. Walter et al., [Phys. Rev. Applied 7, 054020 (2017)](https://doi.org/10.1103/PhysRevApplied.7.054020)
+- J. Heinsoo et al., [Phys. Rev. Applied 10, 034040 (2018)](https://doi.org/10.1103/PhysRevApplied.10.034040)
+- P. A. Spring et al., [PRX Quantum 6, 020345 (2025)](https://doi.org/10.1103/PRXQuantum.6.020345)
+
+[報告裡的每個數字都是示意值，取自文件站的例子。]{.rf-muted-note}
+:::
+
+:::
+
+::: notes
+報告裡每一句物理都追得到這些來源。文件站定下了約定：$\Delta=\omega_q-\omega_r$；$\kappa$、$g$、$\Gamma$ 都是角頻率，讀數一律除以 $2\pi$；時間因子 $e^{-i\omega t}$，所以相量順時針轉，衰減 mode 的 pole 在實軸下方。
+
+有三樣東西是我們加的，推導寫在各自那一頁的備忘錄：Spring et al. 凹口的電容與電感集總圖像、建在文件站 bandpass 那一步上的凹口 $\kappa(\omega)$，以及保護倍數對偏移的曲線。
+
+轉場：「開放提問；有人問 $(g/\Delta)^2\kappa(\omega_q)$ 從哪裡來，備用頁在後面。」
+
+常見誤解：從工程課本抄公式卻沒換約定。先把 $j$ 換成 $-i$（SCQ Design，phasor-convention）。
+
+這頁沒有推導。
+:::
+
+### 從 Re Y 到 Γ~P~ {#backup-derivation data-askr-header='["備用","推導"]'}
+
+::: rf-claim
+從電路到式子四步：功率除以能量、分壓、resonator 的損耗率、耦合 $g$。
+:::
+
+:::: {.rf-stage .rf-split .pf-derivation data-askr-steps="" style="--rf-figure-width: 470px"}
+
+::: {.rf-figure data-askr-motion="pf-derivation"}
+:::
+
+::: rf-steps
+
+[**功率除以能量。** $\Gamma_P=\dfrac{\operatorname{Re}\class{rf-accent}{Y_q}(\omega_q)}{C_\Sigma}$，因為 $P=\tfrac12\operatorname{Re}Y_q|V|^2$、$E=\tfrac12C_\Sigma|V|^2$。]{.rf-step data-askr-from="0"}
+
+[**分壓。** $\operatorname{Re}Y_q\approx\Bigl(\dfrac{\omega_qC_g}{2C_r\Delta}\Bigr)^2\operatorname{Re}Y_{\mathrm{env}}(\omega_q)$：在 $\omega_r$ 附近，resonator 的電納是 $2C_r(\omega-\omega_r)$。]{.rf-step data-askr-from="1"}
+
+[**損耗率。** $\class{askr-hl-2}{\kappa(\omega)}\equiv\operatorname{Re}Y_{\mathrm{env}}(\omega)/C_r$：resonator 若在 $\omega$ 振盪，能量漏得多快。]{.rf-step data-askr-from="2"}
+
+[**耦合。** 代入 $g=\tfrac{C_g}{2}\sqrt{\omega_q\omega_r/C_\Sigma C_r}$：$\Gamma_P\approx\class{askr-hl-1}{(g/\Delta)^2}\class{askr-hl-2}{\kappa(\omega_q)}$，丟掉 $\omega_q/\omega_r$。]{.rf-step data-askr-from="3"}
+
+:::
+
+::::
+
+::: rf-source
+SCQ Design 文件站 · purcell-filter 第 1 到 3 步與數學細節；Reed et al. 2010 的式 (1) 寫成 $T_1=C_q/\operatorname{Re}Y(\omega_q)$。
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+完整推導？
+:::
+
+::: notes
+備用頁，給問到推導的時候。
+
+第 0 步。把 qubit 當成振盪器：電容 $C_\Sigma$ 與 junction 並聯。從 junction 看出去，電路其餘部分是導納 $Y_q(\omega)$。一個週期平均下來，它的電導吃掉 $P=\tfrac12\operatorname{Re}Y_q(\omega_q)|V|^2$，qubit 存著 $E=\tfrac12C_\Sigma|V|^2$，所以能量以 $P/E=\operatorname{Re}Y_q(\omega_q)/C_\Sigma$ 衰減。這要求損耗小，$\operatorname{Re}Y_q\ll\omega_qC_\Sigma$。Purcell 衰減只牽涉最低兩個能階之間、頻率 $\omega_q$ 的能量交換，所以線性的圖像成立（Sete et al. 2015）。
+
+按一下。$C_g$ 與 resonator 節點串聯：$Y_q=-i\omega C_g+(\omega C_g)^2/Y_r$，$Y_r=-i\omega C_r+i/(\omega L_r)+Y_{\mathrm{env}}$。只有第二項有實部：$\operatorname{Re}Y_q=(\omega C_g)^2\operatorname{Re}Y_{\mathrm{env}}/|Y_r|^2$。在 $\omega_r$ 附近 $|Y_r(\omega_q)|\approx2C_r|\omega_q-\omega_r|$。同一個結果也可以讀成分壓：qubit 的電壓只有 $V_r/V=-i\omega C_g/Y_r$ 到了 resonator 節點。
+
+再按一下。定義 $\kappa(\omega)=\operatorname{Re}Y_{\mathrm{env}}(\omega)/C_r$：並聯在 $C_r$ 上的電導以這個速率吃掉 resonator 的能量。它在 $\omega_r$ 的值就是線寬 $\kappa_r$。
+
+再按一下。電容耦合時 $g=\tfrac{C_g}{2}\sqrt{\omega_q\omega_r/C_\Sigma C_r}$，來自兩邊電荷的 zero-point fluctuation。於是 $C_g^2/(4C_\Sigma C_r)=g^2/(\omega_q\omega_r)$，$\Gamma_P\approx(\omega_q/\omega_r)(g/\Delta)^2\kappa(\omega_q)$。因子 $\omega_q/\omega_r=1+\Delta/\omega_r$ 和已經丟掉的修正同一階，一起丟掉。
+
+轉場：回到提問。
+
+常見誤解：「這個式子任何 detuning 都成立。」1 GHz 已經是 $\omega_r$ 的一成，丟掉的因子不再接近 1：在這個集總模型裡，$\omega_q/2\pi=6$ GHz 時衰減只有卡片式子的約一半，8 GHz 時約兩倍。實際的佈局，要從完整電路或電磁模擬算出 $\operatorname{Re}Y_q(\omega_q)$（SCQ Design，purcell-filter，適用條件）。
+
+以上都在 SCQ Design，purcell-filter 第 1 到 3 步。
+:::

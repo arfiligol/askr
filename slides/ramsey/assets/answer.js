@@ -4,7 +4,7 @@
 // P₁(τ) = ½ + (A/2) e^(−τ/T₂*) cos(Δ_qd τ), with Δ_qd/2π = 2 MHz,
 // T₂* = 1.2 µs and A = 0.84; an exponential envelope is assumed.
 (() => {
-  const kit = window.RamseyKit;
+  const kit = window.FigureKit;
   const DELTA = kit.TURN * 2; // rad/µs
   const T2 = 1.2; // µs
   const A = 0.84;

@@ -2,7 +2,7 @@
 // row, then two cuts. The cosine is even in Δ_qd, so the cuts at +1.5 MHz and
 // −1.5 MHz are the same fringe: one fringe gives |Δ_qd|, not its sign.
 (() => {
-  const kit = window.RamseyKit;
+  const kit = window.FigureKit;
   const TAU_MAX = 2; // µs
   const DELTA_MAX = 3; // MHz
   const ROWS = 49;
