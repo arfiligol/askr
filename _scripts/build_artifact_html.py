@@ -29,8 +29,10 @@ import base64
 import mimetypes
 import re
 import sys
+from html import escape, unescape
 from html.parser import HTMLParser
 from pathlib import Path
+from typing import NoReturn
 from urllib.parse import unquote, urlsplit
 
 
@@ -57,34 +59,324 @@ UNSUPPORTED_MARKUP = {
 }
 
 LIBRARY_PATH = re.compile(r"/(?:[^/]+_files/libs|site_libs)/(.+)$")
-ATTRIBUTE = re.compile(r'([\w:-]+)(?:="([^"]*)")?')
-TAG_BODY = r"""(?:[^>"']|"[^"]*"|'[^']*')*"""
-# A script or style element, body included: the text inside is the deck's code, not markup.
-RAW_ELEMENT = re.compile(r"<(script|style)\b([^>]*)>(.*?)</\1>\s*", re.DOTALL)
-LINK = re.compile(rf"<link\b({TAG_BODY})>\s*")
-IMG = re.compile(rf"<img\b({TAG_BODY})>")
-CSS_URL = re.compile(r"url\(\s*(['\"]?)([^)'\"]+)\1\s*\)")
 AFTER_BODY = re.compile(
     r'<script id="quarto-html-after-body"[^>]*>.*?</script>\s*', re.DOTALL
 )
 
+# ---- The one resource walker ----
+#
+# Every place that can carry a URL goes through `Resources.url()`, which applies one
+# rule, deny by default:
+#   a file next to the deck       -> inlined (a data: URI, or the text of a CSS or JS file)
+#   `data:` or `#anchor`          -> kept
+#   a pinned jsDelivr npm URL     -> kept
+#   anything else                 -> the build stops, naming the URL and where it was found.
+# The walker visits every tag attribute, `style` attributes, `<style>` elements and linked
+# CSS (`url()`, `@import`, `image-set()`), and external scripts. The inside of the deck's own
+# scripts is code, not markup; a URL a script builds at run time is caught by the browser
+# check, which records every request the converted deck makes.
 
-class Conversion:
-    """One deck's conversion: the text being rewritten and what is left to report."""
+NODE = re.compile(
+    r"<!--.*?-->"
+    r"|<(script|style)\b([^>]*)>(.*?)</\1>\s*"
+    r"|<([a-zA-Z][\w:-]*)((?:[^>\"']|\"[^\"]*\"|'[^']*')*)>",
+    re.DOTALL,
+)
+ATTRIBUTE = re.compile(r"""([^\s=/>"']+)(\s*=\s*)(?:"([^"]*)"|'([^']*)'|([^\s>"']+))""")
+CSS_IMPORT = re.compile(
+    r"""@import\s+(?:url\(\s*(['"]?)([^)'"]+)\1\s*\)|(['"])([^'"]+)\3)([^;]*);"""
+)
+CSS_URL = re.compile(r"""url\(\s*(['"]?)([^)'"]+)\1\s*\)""")
+CSS_IMAGE_SET = re.compile(r"(?:-webkit-)?image-set\(((?:[^()]|\([^()]*\))*)\)")
+CSS_STRING = re.compile(r"""(?<!type\()(["'])([^"']+)\1""")
 
-    def __init__(self, page: Path, version: str, reveal: str) -> None:
+# Attributes whose value is fetched, whatever the element.
+LOAD_ATTRIBUTES = {
+    "src",
+    "poster",
+    "data",
+    "xlink:href",
+    "data-src",
+    "data-preview-link",
+}
+LOAD_PATTERN = re.compile(r"^data-(?:background|preview)-(?:image|video|iframe|link)$")
+SRCSET_ATTRIBUTES = {"srcset", "imagesrcset", "data-srcset"}
+# Attributes that hold text or navigate, not fetch: a link to another site is not a load.
+NAVIGATION = {
+    ("a", "href"),
+    ("area", "href"),
+    ("form", "action"),
+    ("blockquote", "cite"),
+    ("q", "cite"),
+    ("meta", "content"),
+}
+TEXT_ATTRIBUTES = {"title", "alt", "aria-label", "aria-description", "placeholder"}
+NAVIGATION_RELATIONS = {
+    "canonical",
+    "alternate",
+    "author",
+    "license",
+    "prev",
+    "next",
+    "help",
+}
+
+
+class Resources:
+    """Walk a page and bring every reference under the rule above.
+
+    With `inline=False` the same walk only checks: a file reference that would have been
+    inlined is an error, so a converted page can be audited by the code that made it.
+    """
+
+    def __init__(
+        self, page: Path, version: str, reveal: str, *, inline: bool = True
+    ) -> None:
         self.page = page
         self.folder = page.parent
         self.version = version
         self.reveal = reveal
+        self.inline = inline
         self.askr = f"{CDN}askr-slides@{version}/dist/"
         self.dropped: list[str] = []
         self.inlined: list[str] = []
+        self.loads: list[str] = []
 
-    # ---- Where a reference goes ----
+    # ---- The rule ----
+
+    def refuse(self, url: str, where: str, why: str) -> NoReturn:
+        raise SystemExit(f"{self.page.name}: {url} ({where}) {why}")
+
+    def locate(self, raw: str, base: Path, where: str) -> Path | None:
+        """Return the local file a reference names, or None to keep it; stop on anything else."""
+        url = unescape(raw).strip()
+        if not url or url.startswith(("#", "data:")):
+            return None
+        if PINNED_CDN.match(url):
+            self.loads.append(url)
+            return None
+        parts = urlsplit(url)
+        if parts.scheme or parts.netloc:
+            return self.refuse(
+                url, where, "is not a pinned jsDelivr npm URL, so a viewer may block it"
+            )
+        file = (base / unquote(parts.path)).resolve()
+        if not file.is_file():
+            return self.refuse(url, where, f"does not exist ({file})")
+        if not self.inline:
+            return self.refuse(url, where, "is a file reference left in the page")
+        return file
+
+    def url(self, raw: str, base: Path, where: str) -> str:
+        """Apply the rule to one URL; return what stands in its place."""
+        file = self.locate(raw, base, where)
+        if file is None:
+            return raw
+        data = file.read_bytes()
+        media = mimetypes.guess_type(file.name)[0] or "application/octet-stream"
+        self.inlined.append(f"{raw} ({len(data):,} bytes, as a data: URI)")
+        fragment = urlsplit(unescape(raw)).fragment
+        uri = f"data:{media};base64,{base64.b64encode(data).decode('ascii')}"
+        return uri + (f"#{fragment}" if fragment else "")
+
+    def css(self, text: str, base: Path, where: str) -> str:
+        """Apply the rule to the `@import`, `url()` and `image-set()` references of CSS."""
+
+        def imported(match: re.Match[str]) -> str:
+            url = match.group(2) or match.group(4)
+            file = self.locate(url, base, f"@import in {where}")
+            if file is None:
+                return match.group(0)
+            body = self.css(file.read_text(encoding="utf-8"), file.parent, str(file))
+            self.inlined.append(f"{url} ({file.stat().st_size:,} bytes)")
+            media = match.group(5).strip()
+            return f"@media {media} {{{body}}}" if media else body
+
+        def used(match: re.Match[str]) -> str:
+            return f'url("{self.url(match.group(2), base, f"url() in {where}")}")'
+
+        def image_set(match: re.Match[str]) -> str:
+            def string(item: re.Match[str]) -> str:
+                new = self.url(item.group(2), base, f"image-set() in {where}")
+                return f'"{new}"'
+
+            return match.group(0).replace(
+                match.group(1), CSS_STRING.sub(string, match.group(1))
+            )
+
+        text = CSS_IMPORT.sub(imported, text)
+        text = CSS_URL.sub(used, text)
+        return CSS_IMAGE_SET.sub(image_set, text)
+
+    def srcset(self, value: str, where: str) -> str:
+        """Apply the rule to each candidate of a `srcset`; a data: URI may hold commas."""
+        candidates = []
+        i, n = 0, len(value)
+        while i < n:
+            while i < n and (value[i].isspace() or value[i] == ","):
+                i += 1
+            start = i
+            while i < n and not value[i].isspace():
+                i += 1
+            token, descriptor = value[start:i], ""
+            if token.endswith(","):
+                token = token.rstrip(",")
+            else:
+                start, depth = i, 0
+                while i < n and not (value[i] == "," and depth == 0):
+                    depth += (value[i] == "(") - (value[i] == ")")
+                    i += 1
+                descriptor = value[start:i].strip()
+            if token:
+                candidates.append(
+                    f"{self.url(token, self.folder, where)} {descriptor}".strip()
+                )
+        return ", ".join(candidates)
+
+    # ---- Attributes ----
+
+    def looks_like_url(self, value: str) -> bool:
+        """An attribute no rule names counts as a URL when it is one or names a file here."""
+        if not value or re.search(r"\s", value) or value.startswith("#"):
+            return False
+        if re.match(r"^(?:https?:)?//", value):
+            return True
+        if "/" not in value and "." not in value:
+            return False
+        try:
+            return (self.folder / unquote(urlsplit(value).path)).is_file()
+        except (OSError, ValueError):
+            return False
+
+    def attribute(self, tag: str, name: str, value: str) -> str:
+        where = f"<{tag} {name}>"
+        if name.startswith("xmlns") or name in TEXT_ATTRIBUTES:
+            return value
+        if (tag, name) in NAVIGATION:
+            return value
+        if name == "style":
+            return self.css(value, self.folder, f"style attribute of <{tag}>")
+        if name in SRCSET_ATTRIBUTES:
+            return self.srcset(value, where)
+        if name == "data-background-video":  # a comma-separated list
+            return ",".join(
+                self.url(part.strip(), self.folder, where) for part in value.split(",")
+            )
+        loaded = name in LOAD_ATTRIBUTES or LOAD_PATTERN.match(name)
+        if loaded or (name == "href" and tag not in {"a", "area"}):
+            return self.url(value, self.folder, where)
+        if self.looks_like_url(value):
+            return self.url(value, self.folder, where)
+        return value
+
+    def attributes(self, tag: str, text: str) -> str:
+        def one(match: re.Match[str]) -> str:
+            raw = next(group for group in match.groups()[2:] if group is not None)
+            value = unescape(raw)
+            new = self.attribute(tag.lower(), match.group(1).lower(), value)
+            if new == value:
+                return match.group(0)
+            return f'{match.group(1)}{match.group(2)}"{escape(new, quote=True)}"'
+
+        return ATTRIBUTE.sub(one, text)
+
+    # ---- Elements ----
+
+    def walk(self, text: str) -> str:
+        """Visit every tag, style element and external script of the page."""
+        return NODE.sub(self.node, text)
+
+    def node(self, match: re.Match[str]) -> str:
+        if match.group(0).startswith("<!--"):
+            return match.group(0)
+        if match.group(1):
+            return self.raw_element(match)
+        tag, text = match.group(4), match.group(5)
+        if tag.lower() == "link":
+            return self.link(match)
+        return f"<{tag}{self.attributes(tag, text)}>"
+
+    def raw_element(self, match: re.Match[str]) -> str:
+        tag, attributes, body = match.group(1, 2, 3)
+        if tag == "style":
+            css = self.css(body, self.folder, "<style>")
+            return f"<style{attributes}>{css}</style>\n"
+        if re.search(r"\bsrc\s*=", attributes):
+            return self.script(attributes, match.group(0))
+        return match.group(0)
+
+    def library(self, path: str, url: str) -> str | None:
+        """The CDN URL of a library, None to drop it, or "inline" to keep its text."""
+        target = self.library_url(path)
+        if target not in (None, "inline"):
+            self.loads.append(target)
+        if target is None:
+            self.dropped.append(url)
+        return target
+
+    def script(self, attribute_text: str, original: str) -> str:
+        attributes = {
+            m.group(1).lower(): unescape(
+                next(g for g in m.groups()[2:] if g is not None)
+            )
+            for m in ATTRIBUTE.finditer(attribute_text)
+        }
+        url = attributes["src"]
+        file = self.locate(url, self.folder, "<script src>")
+        if file is None:
+            return original
+        libs = LIBRARY_PATH.search(file.as_posix())
+        if libs:
+            target = self.library(libs.group(1), url)
+            return "" if target is None else f'<script src="{target}"></script>\n'
+        for flag in ("defer", "async"):
+            if flag in attributes:
+                self.refuse(
+                    url,
+                    "<script src>",
+                    f"has `{flag}`, which an inlined script cannot keep; remove it",
+                )
+        extra = ' type="module"' if attributes.get("type") == "module" else ""
+        body = file.read_text(encoding="utf-8").replace("</script", "<\\/script")
+        self.inlined.append(f"{url} ({file.stat().st_size:,} bytes)")
+        return f"<script{extra}>\n{body}\n</script>\n"
+
+    def link(self, match: re.Match[str]) -> str:
+        text = match.group(5)
+        attributes = {
+            m.group(1).lower(): unescape(
+                next(g for g in m.groups()[2:] if g is not None)
+            )
+            for m in ATTRIBUTE.finditer(text)
+        }
+        relations = set(attributes.get("rel", "").lower().split())
+        url = attributes.get("href", "")
+        if "alternate" in relations and attributes.get("hreflang"):
+            self.dropped.append(url)  # the counterpart deck is not in the artifact
+            return ""
+        if "askr-portable-html" in relations:
+            self.dropped.append(url)  # the offline download is not part of the artifact
+            return ""
+        if "stylesheet" not in relations:
+            if relations & NAVIGATION_RELATIONS:
+                return match.group(0)
+            return f"<link{self.attributes('link', text)}>\n"
+        file = self.locate(url, self.folder, "<link rel=stylesheet>")
+        if file is None:
+            return match.group(0)
+        libs = LIBRARY_PATH.search(file.as_posix())
+        target = self.library(libs.group(1), url) if libs else "inline"
+        if target is None:
+            return ""
+        if target != "inline":
+            return f'<link rel="stylesheet" href="{target}">\n'
+        css = self.css(file.read_text(encoding="utf-8"), file.parent, str(file))
+        identifier = f' id="{attributes["id"]}"' if "id" in attributes else ""
+        self.inlined.append(f"{url} ({file.stat().st_size:,} bytes)")
+        return f"<style{identifier}>\n{css}\n</style>\n"
 
     def library_url(self, path: str) -> str | None:
-        """Map a path under the deck's `libs/` folder to a CDN URL, or None to drop it."""
+        """Map a path under Quarto's `libs/` folder to a CDN URL, "inline", or None to drop it."""
         if any(path.startswith(prefix) for prefix in DROPPED_LIBRARIES):
             return None
         reveal_root = f"{CDN}reveal.js@{self.reveal}/"
@@ -107,138 +399,6 @@ class Conversion:
             f"{self.page.name}: the deck loads {path}, which no CDN carries and the "
             "artifact build does not support. Remove the feature that needs it."
         )
-
-    def resolve(self, url: str, base: Path) -> tuple[str, Path] | None:
-        """Return (path under libs/ or "", file) for a relative reference; None if it is external."""
-        parts = urlsplit(url)
-        if parts.scheme or parts.netloc or url.startswith(("#", "data:")):
-            return None
-        file = (base / unquote(parts.path)).resolve()
-        # Quarto puts its libraries in `<deck>_files/libs/` for one page and in
-        # `site_libs/` (above the page) in a website; both hold the same tree.
-        libs = LIBRARY_PATH.search(file.as_posix())
-        return (libs.group(1) if libs else ""), file
-
-    def read(self, file: Path, url: str) -> bytes:
-        if not file.is_file():
-            raise SystemExit(f"{self.page.name}: {url} does not exist ({file})")
-        return file.read_bytes()
-
-    def data_uri(self, url: str, base: Path) -> str:
-        resolved = self.resolve(url, base)
-        if resolved is None:
-            return url
-        _, file = resolved
-        data = self.read(file, url)
-        media = mimetypes.guess_type(file.name)[0] or "application/octet-stream"
-        self.inlined.append(f"{url} ({len(data):,} bytes, as a data: URI)")
-        return f"data:{media};base64,{base64.b64encode(data).decode('ascii')}"
-
-    def inline_css(self, css: str, base: Path) -> str:
-        def replace(match: re.Match[str]) -> str:
-            return f'url("{self.data_uri(match.group(2), base)}")'
-
-        return CSS_URL.sub(replace, css)
-
-    # ---- The rewrites ----
-
-    def rewrite(self, text: str) -> str:
-        """Rewrite the page's references, leaving the inside of the deck's own scripts alone."""
-        pieces = []
-        position = 0
-        for match in RAW_ELEMENT.finditer(text):
-            pieces.append(self.markup(text[position : match.start()]))
-            pieces.append(self.raw_element(match))
-            position = match.end()
-        pieces.append(self.markup(text[position:]))
-        return "".join(pieces)
-
-    def markup(self, text: str) -> str:
-        text = LINK.sub(self.link, text)
-        text = IMG.sub(self.image, text)
-        return self.background_images(text)
-
-    def raw_element(self, match: re.Match[str]) -> str:
-        tag, attributes, body = match.groups()
-        if tag == "style":
-            css = self.inline_css(body, self.folder)
-            return f"<style{attributes}>{css}</style>\n"
-        if "src=" in attributes and not body.strip():
-            return self.script(attributes, match.group(0))
-        return match.group(0)
-
-    def script(self, attribute_text: str, original: str) -> str:
-        attributes = attributes_of(attribute_text)
-        url = attributes.get("src")
-        if url is None:
-            return original
-        resolved = self.resolve(url, self.folder)
-        if resolved is None:
-            return original
-        path, file = resolved
-        if path:
-            target = self.library_url(path)
-            if target is None:
-                self.dropped.append(url)
-                return ""
-            return f'<script src="{target}"></script>\n'
-        for flag in ("defer", "async"):
-            if flag in attributes:
-                raise SystemExit(
-                    f"{self.page.name}: {url} has `{flag}`, which an inlined script cannot keep. Remove it."
-                )
-        extra = ' type="module"' if attributes.get("type") == "module" else ""
-        body = self.read(file, url).decode("utf-8").replace("</script", "<\\/script")
-        self.inlined.append(f"{url} ({file.stat().st_size:,} bytes)")
-        return f"<script{extra}>\n{body}\n</script>\n"
-
-    def link(self, match: re.Match[str]) -> str:
-        attributes = attributes_of(match.group(1))
-        relations = attributes.get("rel", "").split()
-        url = attributes.get("href", "")
-        if "alternate" in relations and attributes.get("hreflang"):
-            self.dropped.append(url)  # the counterpart deck is not in the artifact
-            return ""
-        if "askr-portable-html" in relations:
-            self.dropped.append(url)  # the offline download is not part of the artifact
-            return ""
-        if "stylesheet" not in relations:
-            return match.group(0)
-        resolved = self.resolve(url, self.folder)
-        if resolved is None:
-            return match.group(0)
-        path, file = resolved
-        target = self.library_url(path) if path else "inline"
-        if target is None:
-            self.dropped.append(url)
-            return ""
-        if target != "inline":
-            return f'<link rel="stylesheet" href="{target}">\n'
-        css = self.inline_css(self.read(file, url).decode("utf-8"), file.parent)
-        identifier = f' id="{attributes["id"]}"' if "id" in attributes else ""
-        self.inlined.append(f"{url} ({file.stat().st_size:,} bytes)")
-        return f"<style{identifier}>\n{css}\n</style>\n"
-
-    def image(self, match: re.Match[str]) -> str:
-        tag = match.group(0)
-        for name in ("src", "data-src"):
-            value = attributes_of(match.group(1)).get(name)
-            if value:
-                tag = tag.replace(
-                    f'{name}="{value}"', f'{name}="{self.data_uri(value, self.folder)}"'
-                )
-        return tag
-
-    def background_images(self, text: str) -> str:
-        pattern = re.compile(r'(data-background-image=")([^"]+)(")')
-        return pattern.sub(
-            lambda m: m.group(1) + self.data_uri(m.group(2), self.folder) + m.group(3),
-            text,
-        )
-
-
-def attributes_of(text: str) -> dict[str, str]:
-    return {name: value for name, value in ATTRIBUTE.findall(text)}
 
 
 # ---- Finding Askr's own blocks, whatever Quarto did to them ----
@@ -410,58 +570,27 @@ def check_unsupported(page: Path, text: str) -> None:
             )
 
 
-def load_sources(text: str) -> list[str]:
-    """Every URL the page fetches: script, stylesheet, `@import`, `url()` and `src`."""
-    found = re.findall(r'<script\b[^>]*\bsrc="([^"]+)"', text)
-    found += re.findall(r'<link\b[^>]*\bhref="([^"]+)"[^>]*>', text)
-    found += re.findall(
-        r'<(?:iframe|source|video|audio|embed)\b[^>]*\bsrc="([^"]+)"', text
-    )
-    found += re.findall(r'<img\b[^>]*\bsrc="([^"]+)"', text)
-    found += css_references(text)
-    return found
-
-
-def css_references(text: str) -> list[str]:
-    """Every `url()` and `@import` in the page's style elements and `style` attributes."""
-    found = []
-    styles = [m.group(3) for m in RAW_ELEMENT.finditer(text) if m.group(1) == "style"]
-    styles += re.findall(r'\bstyle="([^"]*)"', text)
-    for css in styles:
-        found += [m.group(2) for m in CSS_URL.finditer(css)]
-        found += re.findall(r"@import\s*['\"]([^'\"]+)['\"]", css)
-    return found
-
-
 def check_sources(page: Path, text: str) -> list[str]:
-    """Stop on any load that is not a pinned CDN URL or inline data; return the loads."""
-    sources = load_sources(text)
-    stray = sorted(
-        {
-            url
-            for url in sources
-            if not url.startswith(("data:", "#")) and not PINNED_CDN.match(url)
-        }
-    )
-    if stray:
-        raise SystemExit(
-            f"{page.name}: these loads are not pinned jsDelivr npm URLs: "
-            + ", ".join(stray)
-        )
-    return sources
+    """Audit a converted page with the same walker: stop on any reference the rule refuses.
+
+    Returns every pinned CDN URL the page loads.
+    """
+    audit = Resources(page, "0.0.0", "0.0.0", inline=False)
+    audit.walk(text)
+    return audit.loads
 
 
 def convert(
     page: Path, extension_dir: Path | None, version: str | None
-) -> tuple[str, Conversion]:
+) -> tuple[str, Resources]:
     text = page.read_text(encoding="utf-8")
     extension = find_extension(page.parent, extension_dir)
     version = version or extension_version(extension)
-    conversion = Conversion(page, version, reveal_version(page, text))
+    conversion = Resources(page, version, reveal_version(page, text))
     check_unsupported(page, text)
     text = replace_askr_blocks(text, extension, conversion.askr)
     text = AFTER_BODY.sub("", text)
-    text = conversion.rewrite(text)
+    text = conversion.walk(text)
     text = re.sub(r"RevealNotes\s*,\s*|,\s*RevealNotes\b", "", text)
     text = turn_off_speech(page, text)
     return text, conversion

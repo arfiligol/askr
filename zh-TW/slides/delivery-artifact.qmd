@@ -53,7 +53,7 @@ python3 build_artifact_html.py deck.html -o deck-artifact.html
 - 你自己的 script、樣式表與圖片都內嵌，所以結果是一個檔案。
 - 講者備註外掛、剪貼簿與提示卡函式庫，以及指向另一種語言版本的連結，都會移除。
 
-腳本會印出檔案載入的每個網址；只要有網址不是固定版本的 `cdn.jsdelivr.net/npm`、有函式庫沒有 CDN，或簡報用了頁籤與程式碼複製按鈕，就會停止。腳本也在 Askr 原始碼庫的 `_scripts/build_artifact_html.py`。
+同一條規則涵蓋頁面裡的每一種參照（屬性、`style` 屬性、CSS 的 `url()`、`@import`、`image-set()`、`srcset`、SVG）：簡報旁邊的檔案會內嵌，`data:` 網址、`#錨點`與固定版本的 `cdn.jsdelivr.net/npm` 網址保留，其他一律（例如遠端的圖片或字型）停止建置並指出網址。腳本會印出檔案載入的每個網址；有函式庫沒有 CDN，或簡報用了頁籤與程式碼複製按鈕，就會停止。腳本也在 Askr 原始碼庫的 `_scripts/build_artifact_html.py`。
 
 ### 用 Claude 的成品工具發布 {#publish}
 

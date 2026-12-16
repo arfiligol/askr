@@ -1410,6 +1410,14 @@ ARTIFACT_CSP = (
 )
 CDN_PACKAGE = re.compile(rf"^{re.escape(CDN)}((?:@[^/]+/)?[^/]+)/")
 SPRING_GLASS_LIGHT_BG = "#FBFFFB"
+# The only requests an artifact may make: the viewer, its frame, pinned jsDelivr npm files,
+# data: or blob: URLs, and MathJax's own font files (it asks for its font package by name,
+# without a version). Anything else is a reference the converter missed.
+ALLOWED_REQUEST = re.compile(
+    rf"^(?:{re.escape(VIEWER_HOST)}|{re.escape(FRAME_HOST)}/deck\.html|"
+    rf"{re.escape(CDN)}(?:@[\w.-]+/)?[\w.-]+@\d+\.\d+\.\d+/|"
+    rf"{re.escape(CDN)}@mathjax/mathjax-newcm-font/chtml/|data:|blob:)"
+)
 # Text that only the Reveal.js, tippy or Quarto theme files contain; none may be in an artifact.
 LIBRARY_MARKERS = ("reveal.js 5.", "Reveal.initialize = ", "@popperjs", "tippy.js")
 ARTIFACT_DECKS = (
@@ -1427,6 +1435,13 @@ ARTIFACT_DECKS = (
         "figure": ("energy-sloshing", "lc-energy"),
         "timeline": None,
         "no_library_code": True,
+    },
+    {
+        "name": "Ramsey with every kind of local reference inlined",
+        "build": "kinds",
+        "math_slide": "energy-sloshing",
+        "figure": ("energy-sloshing", "lc-energy"),
+        "timeline": None,
     },
     {
         "name": "Ramsey converted by build_artifact_html.py",
@@ -1486,7 +1501,23 @@ def build_artifact_decks(work: Path, site: Path) -> dict[str, Path]:
             str(website),
         ]
     )
+    kinds = with_fixtures(
+        project / "slides/ramsey/index.html",
+        "kinds.html",
+        "".join(markup for _, markup, _, _ in INLINED),
+    )
+    kinds_out = work / "kinds-artifact.html"
+    run_quietly(
+        [
+            sys.executable,
+            str(dist / "tools/build_artifact_html.py"),
+            str(kinds),
+            "-o",
+            str(kinds_out),
+        ]
+    )
     return {
+        "kinds": kinds_out,
         "dist": dist,
         "template": dist / "artifact-template.html",
         "ramsey": ramsey,
@@ -1608,6 +1639,7 @@ def artifact_deck_passes(seen: dict, spec: dict) -> bool:
         and seen["palette switch recolours"]
         and not seen["console and page errors"]
         and not seen["stray requests"]
+        and not seen["requests outside the allowlist"]
     )
 
 
@@ -1643,11 +1675,20 @@ def check_artifact_viewer(browser: Browser, site: Path) -> list[Check]:
                 "pageerror",
                 lambda error, problems=problems: problems.append(str(error)[:160]),
             )
+            requests: list[str] = []
+            browser_page.on(
+                "request",
+                lambda request, seen_urls=requests: seen_urls.append(request.url),
+            )
             browser_page.goto(VIEWER_HOST)
             frame = ready_frame(browser_page)
             seen |= judge_artifact_deck(frame, spec)
             context.close()
             seen["console and page errors"] = problems
+            seen["requests"] = len(requests)
+            seen["requests outside the allowlist"] = [
+                url for url in requests if not ALLOWED_REQUEST.match(url)
+            ]
             seen["loaded from"] = sorted(seen["loaded from"])
             if spec.get("no_library_code"):
                 # Reveal.js and the theme must load from the CDN, not sit in the file.
@@ -1666,32 +1707,180 @@ def check_artifact_viewer(browser: Browser, site: Path) -> list[Check]:
                     seen,
                 )
             )
-        checks.append(check_converter_rejects_remote_css(built["rendered"]))
+        checks.append(check_converter_references(built["rendered"]))
     return checks
 
 
-def check_converter_rejects_remote_css(rendered: Path) -> Check:
-    """A remote `url()` in a deck's CSS would be blocked in the viewer, so the converter stops on it."""
-    marked = rendered.with_name("remote-css.html")
+# Every kind of reference a deck can carry, each with what the converter must do. A kind
+# the converter misses fails here, not in review.
+PIXEL = bytes.fromhex(
+    "89504e470d0a1a0a0000000d49484452000000010000000100000000376ef9240000000a"
+    "49444154789c6360000000020001e221bc330000000049454e44ae426082"
+)
+REMOTE = "https://example.com/a.png"
+INLINED = (  # (name, markup added to the body, text that must be gone, text that must appear)
+    (
+        "CSS url(), local",
+        "<style>.k1{background:url(assets/dot.png)}</style>",
+        "assets/dot.png",
+        "base64,",
+    ),
+    (
+        "CSS @import, local",
+        '<style>@import "assets/extra.css";</style>',
+        "assets/extra.css",
+        ".fixture-import",
+    ),
+    (
+        "CSS image-set(), local",
+        '<style>.k2{background:image-set("assets/dot.png" 1x)}</style>',
+        'image-set("assets',
+        "base64,",
+    ),
+    (
+        "style attribute, local",
+        '<div style="background:url(assets/dot.png)"></div>',
+        "url(assets/dot.png)",
+        "base64,",
+    ),
+    (
+        "data-background-image, local",
+        '<section data-background-image="assets/dot.png"></section>',
+        'data-background-image="assets',
+        "base64,",
+    ),
+    (
+        "srcset, local",
+        '<img srcset="assets/dot.png 1x, assets/dot.png 2x" alt="">',
+        'srcset="assets',
+        "base64,",
+    ),
+    (
+        "img src, local",
+        '<img src="assets/dot.png" alt="">',
+        'src="assets/dot.png"',
+        "base64,",
+    ),
+    (
+        "SVG image href, local",
+        '<svg><image href="assets/dot.png"/></svg>',
+        'href="assets/dot.png"',
+        "base64,",
+    ),
+    (
+        "SVG xlink:href, local",
+        '<svg><image xlink:href="assets/dot.png"/></svg>',
+        'xlink:href="assets/dot.png"',
+        "base64,",
+    ),
+    (
+        "other data-* attribute, local",
+        '<div data-fixture="assets/dot.png"></div>',
+        'data-fixture="assets',
+        "base64,",
+    ),
+)
+REFUSED = (  # (name, markup added to the body, what the error must name)
+    ("CSS url(), remote", f'<style>.x{{background:url("{REMOTE}")}}</style>', REMOTE),
+    ("CSS @import, remote", f'<style>@import url("{REMOTE}");</style>', REMOTE),
+    (
+        "CSS image-set(), remote",
+        f'<style>.x{{background:image-set("{REMOTE}" 1x)}}</style>',
+        REMOTE,
+    ),
+    (
+        "style attribute, remote",
+        f'<div style="background:url({REMOTE})"></div>',
+        REMOTE,
+    ),
+    (
+        "data-background-image, remote",
+        f'<section data-background-image="{REMOTE}"></section>',
+        REMOTE,
+    ),
+    ("srcset, remote", f'<img srcset="{REMOTE} 1x" alt="">', REMOTE),
+    ("img src, remote", f'<img src="{REMOTE}" alt="">', REMOTE),
+    ("SVG image href, remote", f'<svg><image href="{REMOTE}"/></svg>', REMOTE),
+    ("other data-* attribute, remote", f'<div data-fixture="{REMOTE}"></div>', REMOTE),
+    ("script src, remote", f'<script src="{REMOTE}"></script>', REMOTE),
+    (
+        "local file that does not exist",
+        '<img src="assets/missing.png" alt="">',
+        "assets/missing.png",
+    ),
+    (
+        "CDN URL without a pinned version",
+        '<img src="https://cdn.jsdelivr.net/npm/pkg/a.png" alt="">',
+        "https://cdn.jsdelivr.net/npm/pkg/a.png",
+    ),
+)
+KEPT = (  # (name, markup, text that must remain)
+    (
+        "pinned jsDelivr npm URL",
+        '<img src="https://cdn.jsdelivr.net/npm/pkg@1.0.0/a.png" alt="">',
+        "https://cdn.jsdelivr.net/npm/pkg@1.0.0/a.png",
+    ),
+    (
+        "data: URI",
+        '<img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="">',
+        "data:image/gif",
+    ),
+    (
+        "link to another site",
+        '<a href="https://example.com/page">x</a>',
+        "https://example.com/page",
+    ),
+    ("SVG anchor reference", '<svg><use href="#shape"/></svg>', 'href="#shape"'),
+)
+
+
+def with_fixtures(rendered: Path, name: str, markup: str) -> Path:
+    """Copy a rendered deck beside itself with `markup` added to its body, and the files it names."""
+    (rendered.parent / "assets/dot.png").write_bytes(PIXEL)
+    (rendered.parent / "assets/extra.css").write_text(".fixture-import{color:red}\n")
+    page = rendered.with_name(name)
     html = rendered.read_text(encoding="utf-8")
-    marked.write_text(
-        html.replace(
-            "</head>",
-            '<style>.x{background:url("https://example.com/logo.png")}</style></head>',
-            1,
-        ),
-        encoding="utf-8",
-    )
-    seen: dict = {}
+    page.write_text(html.replace("</body>", markup + "</body>", 1), encoding="utf-8")
+    return page
+
+
+def convert_outcome(page: Path) -> tuple[str, str]:
+    """Convert and audit a page: ('converted', text) or ('refused', the error)."""
     try:
-        text, _ = convert(marked, None, None)
-        check_sources(marked, text)
-        seen["result"] = "converted without an error"
-        passed = False
+        text, _ = convert(page, None, None)
+        check_sources(page, text)
     except SystemExit as stop:
-        seen["error"] = str(stop)[:200]
-        passed = "https://example.com/logo.png" in str(stop)
-    return Check("converter rejects a remote CSS url() and names it", passed, seen)
+        return "refused", str(stop)
+    return "converted", text
+
+
+def check_converter_references(rendered: Path) -> Check:
+    """The converter inlines, keeps or refuses each kind of reference as the rule says."""
+    seen: dict = {}
+    for index, (name, markup, gone, present) in enumerate(INLINED):
+        outcome, text = convert_outcome(
+            with_fixtures(rendered, f"k{index}.html", markup)
+        )
+        ok = outcome == "converted" and gone not in text and present in text
+        seen[name] = "inlined" if ok else f"WRONG: {outcome}: {text[:160]}"
+    for index, (name, markup, named) in enumerate(REFUSED):
+        outcome, text = convert_outcome(
+            with_fixtures(rendered, f"r{index}.html", markup)
+        )
+        ok = outcome == "refused" and named in text
+        seen[name] = (
+            "refused, names the URL" if ok else f"WRONG: {outcome}: {text[:160]}"
+        )
+    for index, (name, markup, remains) in enumerate(KEPT):
+        outcome, text = convert_outcome(
+            with_fixtures(rendered, f"p{index}.html", markup)
+        )
+        ok = outcome == "converted" and remains in text
+        seen[name] = "kept" if ok else f"WRONG: {outcome}: {text[:160]}"
+    passed = all(not value.startswith("WRONG") for value in seen.values())
+    return Check(
+        "converter inlines, keeps or refuses each kind of reference", passed, seen
+    )
 
 
 def check_portable_offline(browser: Browser, site: Path) -> Check:

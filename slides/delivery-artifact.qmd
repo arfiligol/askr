@@ -53,7 +53,7 @@ The converter reads the Askr extension in your project (`_extensions/askr/`) for
 - Your own scripts, stylesheets and images are inlined, so the result is one file.
 - The Notes plugin, the clipboard and hover-card libraries, and the link to a counterpart language are dropped.
 
-It prints every URL the file loads, and stops if one is not a pinned `cdn.jsdelivr.net/npm` URL, if a library has no CDN, or if the deck uses a tabset or a code copy button. The converter is also in the Askr repository as `_scripts/build_artifact_html.py`.
+One rule covers every reference in the page (attributes, `style` attributes, CSS `url()`, `@import` and `image-set()`, `srcset`, SVG): a file next to the deck is inlined, a `data:` URI, an `#anchor` and a pinned `cdn.jsdelivr.net/npm` URL are kept, and anything else, such as a remote image or font, stops the build with its URL named. It prints every URL the file loads, and also stops if a library has no CDN, or if the deck uses a tabset or a code copy button. The converter is also in the Askr repository as `_scripts/build_artifact_html.py`.
 
 ### Publishing with Claude's artifact tool {#publish}
 
