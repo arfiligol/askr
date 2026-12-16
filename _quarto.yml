@@ -145,8 +145,10 @@ website:
               href: slides/delivery-portable.qmd
             - text: "On a Quarto site"
               href: slides/delivery-site.qmd
-            - text: "Claude artifact build"
+            - text: Claude Artifacts
               href: slides/delivery-artifact.qmd
+            - text: ChatGPT Sites
+              href: slides/delivery-sites.qmd
         - text: "Present"
           href: slides/controls.qmd
     - id: usage

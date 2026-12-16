@@ -104,8 +104,9 @@ derive from these entries; an Unreleased entry is not a published release.
 
 - Split the Slides documentation into how you write and how you deliver.
   - New delivery section: "Choose a delivery format" compares the offline single
-    file (the recommended default), the Quarto site and the Claude artifact
-    build, and states which other AI work areas have been tested; each
+    file (the recommended default), a Quarto site, Claude Artifacts and ChatGPT Sites.
+    Both platforms have bilingual publishing guides. ChatGPT Sites reuses
+    the offline file unchanged. Each
     delivery page follows when to use it, how to make it, its limits and how to check it worked.
   - The overview has a write-by-deliver matrix. "Advanced integration" is now
     "Bilingual decks and interactive charts" and keeps its old URL through an

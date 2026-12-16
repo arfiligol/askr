@@ -132,8 +132,10 @@ website:
               href: slides/delivery-portable.qmd
             - text: 放在 Quarto 網站
               href: slides/delivery-site.qmd
-            - text: Claude 成品版
+            - text: Claude Artifacts
               href: slides/delivery-artifact.qmd
+            - text: ChatGPT Sites
+              href: slides/delivery-sites.qmd
         - text: 呈現
           href: slides/controls.qmd
     - id: usage

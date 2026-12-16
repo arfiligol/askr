@@ -5,16 +5,16 @@ description: Askr 簡報是什麼、怎麼寫，以及怎麼交付。
 
 Askr 簡報是 Reveal.js 簡報，內建四套配色（各有淺色與深色）、目錄面板、含備註與備忘錄的講者檢視，也可加入動畫。兩個選擇決定你的工作：**怎麼寫**簡報，以及**怎麼交付**。兩者互相獨立，下表列出 Askr 支援哪些組合。
 
-先確認[需要哪些成品](authoring.qmd)。可以同時交付 Quarto 原始檔、離線 HTML 和 [Claude 成品](delivery-artifact.qmd)。共用逐頁大綱，再用各自的範本分別撰寫。
+先確認[需要哪些成品](authoring.qmd)。[ChatGPT Sites](delivery-sites.qmd) 可直接發布離線 HTML。[Claude Artifacts](delivery-artifact.qmd) 則使用專用範本。
 
 ## 怎麼寫 × 怎麼交付 {#matrix}
 
-| 怎麼寫 | 離線單檔（建議） | Quarto 網站 | Claude 成品版 |
-|---|---|---|---|
-| [Quarto](authoring-quarto.qmd)：一份 `.qmd` 產生文章與簡報 | 支援 | 支援 | 不支援：請直接從樣板撰寫成品版簡報，或把 Quarto 簡報交付成離線單檔或網站 |
-| [HTML](authoring-html.qmd)：直接編輯 Reveal.js 入門範本 | 支援 | 不屬於 Quarto 網站；把資料夾發布到任何靜態主機 | 支援：直接從[成品樣板](delivery-artifact.qmd)撰寫簡報 |
+| 怎麼寫 | 離線單檔（建議） | Quarto 網站 | Claude Artifacts | ChatGPT Sites |
+|---|---|---|---|---|
+| [Quarto](authoring-quarto.qmd) | 封裝簡報 | 文章與簡報 | 另寫 HTML 版 | 發布封裝好的單檔 |
+| [HTML](authoring-html.qmd) | 封裝簡報 | 資料夾另放靜態主機 | 使用[成品範本](delivery-artifact.qmd) | 發布封裝好的單檔 |
 
-每一欄的說明請看[選擇交付方式](delivery.qmd)。離線單檔是建議的預設：最穩定，而且不需要網路。先選寫作路線；之後想改交付方式，不需要重寫簡報。
+每一欄的說明請看[選擇交付方式](delivery.qmd)。離線單檔是建議的預設：最穩定，而且不需要網路。
 
 ## 寫作
 
@@ -40,7 +40,7 @@ Askr 簡報是 Reveal.js 簡報，內建四套配色（各有淺色與深色）�
 
 ## 交付
 
-[選擇交付方式](delivery.qmd)會比較各種選項。每種都有自己的頁面：[離線單檔](delivery-portable.qmd)（建議）、[放在 Quarto 網站](delivery-site.qmd)與 [Claude 成品版](delivery-artifact.qmd)。
+[選擇交付方式](delivery.qmd)會比較各種選項。每種都有自己的頁面：[離線單檔](delivery-portable.qmd)（建議）、[放在 Quarto 網站](delivery-site.qmd)、[Claude Artifacts](delivery-artifact.qmd) 與 [ChatGPT Sites](delivery-sites.qmd)。
 
 ## 範例與操作說明
 

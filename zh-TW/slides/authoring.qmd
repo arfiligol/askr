@@ -5,17 +5,16 @@ description: 選擇怎麼寫 Askr 簡報（Quarto 或 HTML），再加入動畫�
 
 寫作是兩個選擇之一。在這裡決定你怎麼編輯簡報；觀眾在哪裡看到它是另一個選擇，請看[交付](delivery.qmd)。
 
-先列出要交付的檔案。若需求尚未說明，請先問「需要 Quarto 原始檔、離線播放檔、Claude 成品，還是其他平台的版本？可以複選。」
+先確認需要哪些成品。Quarto 原始檔、離線播放檔、Claude Artifacts 和 ChatGPT Sites 可以複選。
 
-例如同時選前三項，就交付下列三份檔案。先共用一份逐頁大綱，再依各自的範本直接撰寫。不要把某一版的輸出轉成另一版。
+先共用一份逐頁大綱。以下三份檔案就能交付到四個目的地，其中 Claude 版直接從專用範本撰寫。
 
 | 交付檔案範例 | 寫作起點 | 如何驗收 |
 |---|---|---|
 | `talk.qmd` | [Quarto 教學](authoring-quarto.qmd) | 建置後檢查文章與簡報 |
 | `talk-offline.html` | [獨立 HTML 範本](authoring-html.qmd) | 封裝後移至空資料夾，斷網開啟並測試講者檢視 |
 | `talk-claude.html` | [Claude 成品樣板](delivery-artifact.qmd) | 在成品集確認公式、動畫與時間軸 |
-
-若另指定 ChatGPT 作品集，請先確認該平台的檔案與載入限制，另寫第四份檔案，並在該平台驗證。
+| ChatGPT Sites 網址 | [直接發布同一份 `talk-offline.html`](delivery-sites.qmd) | 開啟部署網址，確認圖表互動與講者同步翻頁 |
 
 **逐頁比對**　用相同的投影片 ID 對照各版，檢查標題、圖表資料、公式、配色和動畫順序。例如第二步醒目標示電感能量時，每份簡報都應標示同一項。把平台限制與尚未驗證的功能列在交付說明中。
 
@@ -37,4 +36,4 @@ description: 選擇怎麼寫 Askr 簡報（Quarto 或 HTML），再加入動畫�
 
 ## 寫好之後交付
 
-簡報寫好後，[選擇交付方式](delivery.qmd)：離線單檔、Quarto 網站或 Claude 成品版。
+簡報寫好後，[選擇交付方式](delivery.qmd)：離線單檔、Quarto 網站、Claude Artifacts 或 ChatGPT Sites。
