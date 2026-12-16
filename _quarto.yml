@@ -125,8 +125,19 @@ website:
       contents:
         - text: "Overview"
           href: slides/index.qmd
-        - text: "Examples"
+        - section: "Examples"
           href: slides/examples.qmd
+          contents:
+            - text: "From LC levels to Ramsey fringes"
+              href: slides/examples/ramsey.qmd
+            - text: "One agent round, replayed"
+              href: slides/examples/agent-round.qmd
+            - text: "Floating 2Q1C"
+              href: slides/examples/floating-2q1c.qmd
+            - text: "Academic talk"
+              href: slides/examples/academic-talk.qmd
+            - text: "Motion examples"
+              href: slides/examples/motion-examples.qmd
         - section: "Write"
           href: slides/authoring.qmd
           contents:

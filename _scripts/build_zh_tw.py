@@ -165,6 +165,8 @@ def main() -> None:
     )
     for slide_assets in (
         Path("slides/deck-kit"),
+        # The example pages' styles, preview script and cover thumbnails.
+        Path("slides/assets"),
         Path("slides/floating-2q1c/assets"),
         Path("slides/motion-examples/assets"),
         Path("slides/ramsey/assets"),

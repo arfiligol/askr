@@ -1,0 +1,43 @@
+---
+title: Floating 2Q1C
+description: How much can a circuit's frequencies tell us about its local electric fields?
+---
+
+A research lesson that is both an article and a 14-slide deck from one source, in English and Traditional Chinese.
+
+::: {.askr-example-preview}
+[![](../assets/examples/floating-2q1c-cover-en-light.webp){.light-content alt=""}![](../assets/examples/floating-2q1c-cover-en-dark.webp){.dark-content alt=""}](../floating-2q1c/slides.html "Play the preview"){.askr-example-play}
+:::
+
+::: {.askr-slides-actions role="group" aria-label="Floating 2Q1C actions"}
+[Open the slides](../floating-2q1c/slides.html){.btn .askr-slides-action .askr-slides-action-primary}
+[Read the article](../floating-2q1c/index.qmd){.btn .askr-slides-action}
+[Download the single file](../assets/floating-2q1c-portable-preview.html){.btn .askr-slides-action download=""}
+[Try the Plotly slide](../floating-2q1c/slides.html#/regional-participation){.btn .askr-slides-action}
+:::
+
+## Story line
+
+1. **Theory**: Circuit topology · Linearized circuit · Spectral ambiguity
+2. **Method**: Electrostatics · Regional energy
+3. **Validation**: Comparison · Test paths · Evidence boundary
+4. **Sources**: Reading trail
+
+## Askr features
+
+- [Article and slides](../authoring-quarto.qmd): one `.qmd` renders the `askr-html` article and the `askr-revealjs` deck, sharing figures and equations.
+- [Plotly](../authoring-bilingual.qmd#plotly-integration): an interactive chart follows the palette and works in Presenter View.
+- [Header paths and footers](../authoring-quarto.qmd#headers-footers): the section sits in the header and the slide's question in the footer.
+- [Bilingual](../authoring-bilingual.qmd#paired-languages): both languages share slide IDs, so switching keeps your place.
+- [Single file](../delivery-portable.qmd#quarto-portable): both languages in one file that plays offline.
+
+## Palettes and modes
+
+Each link opens the deck in that palette and mode. While presenting, change both from the deck's toolbar.
+
+| Palette | Light | Dark |
+|---|---|---|
+| Spring Glass | [Light](../floating-2q1c/slides.html?theme=spring-glass&mode=light){aria-label="Spring Glass Light"} | [Dark](../floating-2q1c/slides.html?theme=spring-glass&mode=dark){aria-label="Spring Glass Dark"} |
+| Tech Slate | [Light](../floating-2q1c/slides.html?theme=tech-slate&mode=light){aria-label="Tech Slate Light"} | [Dark](../floating-2q1c/slides.html?theme=tech-slate&mode=dark){aria-label="Tech Slate Dark"} |
+| Nordic Calm | [Light](../floating-2q1c/slides.html?theme=nordic-calm&mode=light){aria-label="Nordic Calm Light"} | [Dark](../floating-2q1c/slides.html?theme=nordic-calm&mode=dark){aria-label="Nordic Calm Dark"} |
+| Coffee Terminal | [Light](../floating-2q1c/slides.html?theme=coffee-terminal&mode=light){aria-label="Coffee Terminal Light"} | [Dark](../floating-2q1c/slides.html?theme=coffee-terminal&mode=dark){aria-label="Coffee Terminal Dark"} |
