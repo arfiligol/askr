@@ -1,7 +1,17 @@
 ---
 title: 簡報範例
-description: 瀏覽科學教材並比較 Reveal.js 配色。
+description: 瀏覽旗艦動畫簡報與科學教材，並比較 Reveal.js 配色。
 ---
+
+## 從 LC 能階到 Ramsey 條紋 {#ramsey}
+
+只會讀出 0 或 1 的量測，怎麼告訴我們 qubit 的頻率，以及它能把相位記住多久？這份旗艦範例跟著一次 Ramsey 實驗，從 LC 電路一路走到螢幕上的條紋。每一頁的圖只在「變化」本身是重點時才動：能量在兩個元件之間來回、能階彎曲、脈衝轉動狀態、單次量測收斂成機率、可以調整的條紋，以及把影片倒著播的回波。全份簡報都用上 Askr 的步驟舞台、腳本圖形與強調色；推導寫在講者備忘錄裡。
+
+::: {.askr-slides-actions role="group" aria-label="Ramsey 簡報操作"}
+[開啟簡報](ramsey/index.html){.btn .askr-slides-action .askr-slides-action-primary}
+[試用 Ramsey 投影片](ramsey/index.html#/phase-becomes-population){.btn .askr-slides-action}
+[下載單檔](assets/ramsey-portable.html){.btn .askr-slides-action download=""}
+:::
 
 ## 浮動式 2Q1C {#floating-2q1c}
 

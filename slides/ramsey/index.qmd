@@ -1,0 +1,973 @@
+---
+title: "From LC levels to Ramsey fringes"
+subtitle: "How a phase becomes a population we can count"
+author: "I-LI CHIU"
+date: 2026-12-15
+date-format: iso
+lang: en
+format:
+  askr-revealjs:
+    slide-level: 3
+    slide-number: c
+    title-slide-attributes:
+      data-askr-header: '`[&quot;Lab meeting&quot;]`{=html}'
+    css: assets/ramsey-deck.css
+    include-in-header:
+      - text: |
+          <link rel="alternate" hreflang="zh-TW" href="../../zh-TW/slides/ramsey/index.html">
+    include-after-body:
+      - text: |
+          <aside class="notes" data-rf-notes-for="title-slide">
+          <p>Open with the question in the subtitle: a qubit's phase cannot be seen by a measurement, yet every coherence number we quote comes from it. This talk follows one experiment, the Ramsey fringe, from the circuit that makes the qubit to the curve on the screen.</p>
+          <p>The faint curve behind the title is that fringe. Do not explain it yet; the next slide gives the answer first.</p>
+          <p>Transition: "Here is the curve we will learn to read."</p>
+          <p>Common misconception: a Ramsey experiment is often described as "measuring T2". It measures a detuning, a decay and a contrast at once, and only the shape of the decay tells which noise is at work.</p>
+          </aside>
+          <script src="assets/figure-kit.js"></script>
+          <script src="assets/cover.js"></script>
+          <script src="assets/answer.js"></script>
+          <script src="assets/lc-energy.js"></script>
+          <script src="assets/ladder.js"></script>
+          <script src="assets/qubit-picture.js"></script>
+          <script src="assets/rotating-frame.js"></script>
+          <script src="assets/pulses.js"></script>
+          <script src="assets/shots.js"></script>
+          <script src="assets/ramsey.js"></script>
+          <script src="assets/predict.js"></script>
+          <script src="assets/fringe-map.js"></script>
+          <script src="assets/dephasing.js"></script>
+          <script src="assets/glyphs.js"></script>
+          <script src="assets/cpmg.js"></script>
+---
+
+### One curve, three readings {#answer-first data-askr-header='["Motivation"]'}
+
+::: rf-claim
+A Ramsey fringe is one curve, and each of its three features measures something different.
+:::
+
+:::: {.rf-stage .rf-split .rf-answer data-askr-steps=""}
+
+::: {.rf-figure data-askr-motion="answer-fringe"}
+:::
+
+::: rf-goals
+[You will be able to]{.rf-kicker}
+
+1. Explain how a second $\pi/2$ pulse turns a phase into a population.
+2. Read the detuning, the dephasing and the contrast off one fringe.
+3. Say which dephasing an echo undoes, and which it cannot.
+:::
+
+::::
+
+::: rf-source
+[Illustrative]{.rf-tag} $P_1=\tfrac12+\tfrac{A}{2}\,e^{-\tau/T_2^*}\cos(\class{askr-hl-1}{\Delta_{qd}}\tau)$ with $\class{askr-hl-1}{\Delta_{qd}}/2\pi=2$ MHz, $T_2^*=1.2\ \mu$s, $A=0.84$; exponential envelope assumed.
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+What does a Ramsey fringe measure?
+:::
+
+::: notes
+Give the answer before any theory. The curve is the probability $P_1$ of reading the qubit in $|1\rangle$, plotted against the wait $\tau$ between two $\pi/2$ pulses. Three clicks add three readings:
+
+1. The **period** is $2\pi/|\Delta_{qd}|$, where $\Delta_{qd}=\omega_q-\omega_d$ is the qubit frequency minus the drive frequency. The fringe is a frequency ruler.
+2. The **envelope** says how long the qubit remembers its phase. Its time constant is $T_2^*$ here; the star means slow noise is included (slide "Why the fringe fades").
+3. The **contrast** $A$, the swing at $\tau\to0$, is set by how well the pulses rotate and how well the readout tells 0 from 1.
+
+Then read the three goals aloud; each one is a slide later in the talk.
+
+Transition: "This is not a new trick. The same two-pulse idea runs from 1950 to today."
+
+Common misconception: the period is not set by the pulse length or the Rabi rate. With ideal pulses it depends only on $\Delta_{qd}$.
+
+Derivation (shown on the slide "Phase becomes population"): $P_1=\tfrac12(1+\cos\Delta_{qd}\tau)$ for ideal pulses and no noise. Here an exponential envelope and a contrast $A<1$ are assumed for illustration; the true envelope shape depends on the noise.
+:::
+
+### Sixty years of the same trick {#prior-work data-askr-header='["Motivation"]'}
+
+::: rf-claim
+Two pulses with a free wait in between, then echoes, then pulse trains: the circuit community borrowed a tool from beams and spins.
+:::
+
+:::: {.rf-history data-askr-steps=""}
+
+::: rf-history-axis
+:::
+
+::: rf-history-progress
+:::
+
+[49 years]{.rf-history-break}
+
+```{=html}
+<ol class="rf-history-points">
+  <li data-askr-from="0">
+    <span class="rf-history-year">1950</span><span class="rf-history-dot"></span>
+    <div class="rf-history-card">
+      <h4>Ramsey</h4>
+      <p>Two short fields separated by a long free flight: the fringe width is set by the flight, not by the pulses.</p>
+      <p class="rf-history-ref"><a href="https://doi.org/10.1103/PhysRev.78.695">Phys. Rev. 78, 695</a></p>
+      <p class="rf-history-here">→ Phase becomes population</p>
+    </div>
+  </li>
+  <li data-askr-from="1">
+    <span class="rf-history-year">1950</span><span class="rf-history-dot"></span>
+    <div class="rf-history-card">
+      <h4>Hahn</h4>
+      <p>Spin echo: a second pulse reverses the spread from a static field, and the signal comes back.</p>
+      <p class="rf-history-ref"><a href="https://doi.org/10.1103/PhysRev.80.580">Phys. Rev. 80, 580</a></p>
+      <p class="rf-history-here">→ Echo</p>
+    </div>
+  </li>
+  <li data-askr-from="2">
+    <span class="rf-history-year">1954 · 1958</span><span class="rf-history-dot"></span>
+    <div class="rf-history-card">
+      <h4>Carr–Purcell, Meiboom–Gill</h4>
+      <p>Trains of π pulses keep refocusing; a 90° phase shift stops pulse errors from piling up (CPMG).</p>
+      <p class="rf-history-ref"><a href="https://doi.org/10.1103/PhysRev.94.630">Phys. Rev. 94, 630</a> · <a href="https://doi.org/10.1063/1.1716296">Rev. Sci. Instrum. 29, 688</a></p>
+      <p class="rf-history-here">→ Backup: CPMG</p>
+    </div>
+  </li>
+  <li data-askr-from="3">
+    <span class="rf-history-year">2007</span><span class="rf-history-dot"></span>
+    <div class="rf-history-card">
+      <h4>Koch et al.</h4>
+      <p>Transmon: a large <i>E</i><sub>J</sub>/<i>E</i><sub>C</sub> makes the qubit insensitive to charge and keeps enough anharmonicity.</p>
+      <p class="rf-history-ref"><a href="https://doi.org/10.1103/PhysRevA.76.042319">Phys. Rev. A 76, 042319</a></p>
+      <p class="rf-history-here">→ Unequal steps</p>
+    </div>
+  </li>
+  <li data-askr-from="4">
+    <span class="rf-history-year">2011</span><span class="rf-history-dot"></span>
+    <div class="rf-history-card">
+      <h4>Bylander et al.</h4>
+      <p>CPMG on a superconducting qubit as a filter: the decay maps the noise spectrum.</p>
+      <p class="rf-history-ref"><a href="https://doi.org/10.1038/nphys1994">Nat. Phys. 7, 565</a> · <a href="https://arxiv.org/abs/1101.4707">arXiv:1101.4707</a></p>
+      <p class="rf-history-here">→ Backup: CPMG</p>
+    </div>
+  </li>
+</ol>
+```
+
+::::
+
+::: rf-source
+Each card names the slide of this talk that uses the idea. The time axis is not to scale; the gap marks 1958–2007.
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+Who solved this before us?
+:::
+
+::: notes
+Walk the line left to right, one click per point. The line runs from 1950 to 2011, sixty-one years; the gap marks the 49 years between Meiboom–Gill and the transmon.
+
+- **Ramsey (1950)** built a molecular-beam method with two separated oscillating fields. The molecules fly freely between them, so the resonance is as narrow as the flight is long. Atomic clocks still use it.
+- **Hahn (1950)** found the spin echo: spins in a non-uniform field fan out, and a second pulse makes them fan back in.
+- **Carr and Purcell (1954)** repeated the refocusing pulse; **Meiboom and Gill (1958)** shifted its phase by 90° so that small pulse errors cancel instead of adding up. Together: CPMG.
+- **Koch et al. (2007)** proposed the transmon, the circuit we use today.
+- **Bylander et al. (2011)** used CPMG on a superconducting flux qubit to measure the spectrum of its noise.
+
+Transition: "To see why the trick works on a circuit, start from the simplest circuit that oscillates."
+
+Common misconception: echoes were not invented for qubits. They come from nuclear magnetic resonance; the circuit community adopted them.
+
+No derivation on this slide; each idea returns later with its own.
+:::
+
+### Energy sloshing {#energy-sloshing data-askr-header='["Theory","LC oscillator"]'}
+
+::: rf-claim
+Energy moves back and forth between $C$ and $L$ while the total stays fixed.
+:::
+
+:::: {.rf-stage data-askr-steps=""}
+
+::: rf-equation
+$$H=\class{askr-hl-1}{Q^2/2C}+\class{askr-hl-2}{\Phi^2/2L}\qquad\omega_0=1/\sqrt{LC}$$
+:::
+
+::: {.rf-figure data-askr-motion="lc-energy"}
+:::
+
+::: {.rf-takeaway data-askr-from="3"}
+A circle of constant energy: after quantization it becomes a ladder of equal steps.
+:::
+
+::::
+
+::: rf-source
+SCQ Design KB · parallel-lc-resonator. $\class{askr-hl-1}{Q}$ is the charge on the top plate, $\class{askr-hl-2}{\Phi}$ the node flux, $\omega_0$ the resonance. One period takes 4 s on screen.
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+Where does the energy go in an LC circuit?
+:::
+
+::: notes
+Start with the circuit alone. Charge sloshes from the capacitor through the coil and back. The plus and minus marks show the charge on the plates; the dots are the current; the field lines fade with the energy stored in each element.
+
+Click 1: the energy bar. It is one bar for the total $E$, split into the capacitor part $Q^2/2C$ and the coil part $\Phi^2/2L$. The boundary moves; the top never does.
+
+Click 2: phase space. The point $(\Phi/\sqrt{2L},\,Q/\sqrt{2C})$ turns clockwise on a circle of radius $\sqrt E$. Its shadows on the two axes are the two energies.
+
+Click 3: the takeaway that sets up the next slide.
+
+Transition: "That circle has a fixed energy. What happens to it in quantum mechanics?"
+
+Common misconception: when the capacitor is empty the energy has not gone anywhere; it is all in the magnetic field of the coil.
+
+Derivation (SCQ Design, parallel-lc-resonator): Kirchhoff's current law gives $C\ddot\Phi+\Phi/L=0$, so $\Phi$ oscillates at $\omega_0=1/\sqrt{LC}$. With $A=\Phi/\sqrt{2L}+iQ/\sqrt{2C}$ one finds $\dot A=-i\omega_0A$, so $A(t)=A(0)e^{-i\omega_0t}$: the point turns clockwise on the $(\Phi, Q)$ plane, and $E=|A|^2$ stays fixed. We avoid the names $E_C$ and $E_L$ for the two parts here, because $E_C$ means the charging energy on the slide "Unequal steps".
+:::
+
+### Equal steps {#equal-steps data-askr-header='["Theory","Quantization"]'}
+
+::: rf-claim
+Quantized, the LC circuit is a ladder of equal steps, so one drive climbs all of them.
+:::
+
+:::: {.rf-stage .rf-split data-askr-steps="" style="--rf-figure-width: 760px"}
+
+::: {.rf-figure data-askr-motion="ladder" data-well="harmonic"}
+:::
+
+::: rf-steps
+$$\hat H=\hbar\omega_0\left(\hat a^\dagger\hat a+\tfrac12\right)$$
+
+[**Equal steps.** $E_n=\hbar\omega_0(n+\tfrac12)$, so every step is $\hbar\omega_0$.]{.rf-step data-askr-from="0"}
+
+[**Zero-point energy.** The lowest level sits $\hbar\omega_0/2$ above the bottom: $\Phi$ and $Q$ cannot both be zero.]{.rf-step data-askr-from="1"}
+
+[**One drive, every rung.** A drive at $\omega_0$ matches every step, so it pushes the circuit up the whole ladder. No two levels can be singled out.]{.rf-step data-askr-from="2"}
+:::
+
+::::
+
+::: rf-source
+SCQ Design KB · parallel-lc-resonator, zero-point-fluctuation. $\hat a^\dagger\hat a$ counts the quanta $n$. The well is $\class{askr-hl-2}{\Phi^2/2L}$.
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+Why can't an LC circuit be a qubit?
+:::
+
+::: notes
+The circle from the last slide becomes a ladder. $Q$ and $\Phi$ become operators with $[\hat\Phi,\hat Q]=i\hbar$, and the Hamiltonian becomes $\hbar\omega_0(\hat a^\dagger\hat a+\tfrac12)$.
+
+Click 1: the ground level is not at the bottom of the well. It is $\hbar\omega_0/2$ up: the zero-point energy.
+
+Click 2: a drive at $\omega_0$. Because every step has the same size, the drive is resonant with all of them at once and pumps the circuit up the ladder, just as it would push a classical swing higher. You cannot stop at level 1.
+
+Transition: "To make a qubit, the steps must differ. Replace the coil with a Josephson junction."
+
+Common misconception: the $\tfrac12$ in $\hbar\omega_0(n+\tfrac12)$ is not the $\tfrac12$ in $Q^2/2C$. The classical ones are geometry; the quantum one is the zero-point energy, which the classical oscillator does not have.
+
+Derivation: with $\hat\Phi=\Phi_{\mathrm{zpf}}(\hat a+\hat a^\dagger)$ and $\hat Q=-iQ_{\mathrm{zpf}}(\hat a-\hat a^\dagger)$, where $\Phi_{\mathrm{zpf}}=\sqrt{\hbar Z/2}$, $Q_{\mathrm{zpf}}=\sqrt{\hbar/2Z}$ and $Z=\sqrt{L/C}$, the two terms of $H$ add to $\hbar\omega_0(\hat a^\dagger\hat a+\tfrac12)$ (SCQ Design, zero-point-fluctuation).
+:::
+
+### Unequal steps {#unequal-steps data-askr-header='["Theory","Anharmonicity"]'}
+
+::: rf-claim
+A Josephson junction bends the well, the steps shrink as they climb, and one frequency addresses one step.
+:::
+
+:::: {.rf-stage .rf-split data-askr-steps="" style="--rf-figure-width: 760px"}
+
+::: {.rf-figure data-askr-motion="ladder" data-well="josephson"}
+:::
+
+::: rf-steps
+$$\hat H=\class{askr-hl-1}{4E_C(\hat n-n_g)^2}\class{askr-hl-2}{-E_J\cos\hat\varphi}$$
+
+[**Same ladder.** Start from the last slide: the junction's quadratic well with equal steps.]{.rf-step data-askr-from="0"}
+
+[**Cosine well.** The well flattens toward the top, and the steps shrink as they climb.]{.rf-step data-askr-from="1"}
+
+[**Anharmonicity.** $\omega_{12}=\omega_{01}+\class{askr-hl-3}{\alpha}$, with $\hbar\omega_{01}\approx\sqrt{8E_JE_C}-E_C$ and $\class{askr-hl-3}{\alpha}\approx-E_C/\hbar$.]{.rf-step data-askr-from="2"}
+
+[**Qubit.** A drive at $\omega_{01}$ moves only $|0\rangle\leftrightarrow|1\rangle$; the next step is off by $\class{askr-hl-3}{\alpha}$.]{.rf-step data-askr-from="3"}
+:::
+
+::::
+
+::: rf-source
+SCQ Design KB · transmon, josephson-anharmonicity. $\class{askr-hl-1}{E_C}=e^2/2C_\Sigma$, $\hat n$ Cooper pairs, $n_g$ offset charge, $\hat\varphi$ junction phase. [Illustrative]{.rf-tag} $E_J/E_C=50$, $n_g=0$.
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+Why can a microwave address only $|0\rangle\to|1\rangle$?
+:::
+
+::: notes
+The figure starts exactly where the last slide ended. The transmon is an LC circuit whose coil is a Josephson junction. Its energy is $4E_C(n-n_g)^2-E_J\cos\varphi$: the first term is the capacitor (charging energy $E_C=e^2/2C_\Sigma$, $n$ Cooper pairs, offset charge $n_g$), the second the junction ($E_J$, junction phase $\varphi$).
+
+Click 1: the well morphs from the quadratic approximation into the cosine. The dashed lines keep the old equal levels for comparison. The top levels move most.
+
+Click 2: anharmonicity. Put the $\omega_{01}$ step on top of level 1: it overshoots level 2 by $|\alpha|$. The zoom shows the gap; at $E_J/E_C=50$ it is only about 6 % of $\omega_{01}$.
+
+Click 3: the qubit is the lowest pair. A drive at $\omega_{01}$ is off resonance from $1\to2$ by $\alpha$.
+
+Transition: "With two levels isolated, the state of the qubit is a point on a sphere."
+
+Common misconception: anharmonicity is small, not large. It is enough because a pulse much longer than $1/|\alpha|$ has a bandwidth much narrower than $|\alpha|$. Short, strong pulses leak to $|2\rangle$ (SCQ Design, microwave-qubit-drive).
+
+Derivation (Koch et al. 2007; SCQ Design, josephson-anharmonicity): for $E_J\gg E_C$ expand $-E_J\cos\varphi\approx -E_J+E_J\varphi^2/2-E_J\varphi^4/24$. The quadratic part is an oscillator with $\hbar\omega_p=\sqrt{8E_JE_C}$; the quartic part at first order lowers level $n$ by $\tfrac{E_C}{12}(6n^2+6n+3)$. So $\hbar\omega_{01}\approx\sqrt{8E_JE_C}-E_C$ and $\hbar\alpha\approx-E_C$. The figure uses exact levels from diagonalizing $\hat H$ in the charge basis at $E_J/E_C=50$, $n_g=0$: $\hbar\omega_{01}=18.94\,E_C$ and $\hbar\alpha=-1.15\,E_C$.
+:::
+
+### Height is population, longitude is phase {#qubit-picture data-askr-header='["Theory","Qubit picture"]'}
+
+::: rf-claim
+A measurement reads the height of the state on the sphere; the longitude, its phase, is invisible to it.
+:::
+
+:::: {.rf-stage .rf-split data-askr-steps="" style="--rf-figure-width: 640px"}
+
+::: {.rf-figure data-askr-motion="qubit-picture"}
+:::
+
+::: rf-steps
+$$P_1=\frac{1-z}{2}$$
+
+[**Poles.** $|0\rangle$ is the north pole, $|1\rangle$ the south pole.]{.rf-step data-askr-from="0"}
+
+[**Height.** A state at height $z$ is read as 1 with probability $P_1=(1-z)/2$.]{.rf-step data-askr-from="1"}
+
+[**Longitude.** Moving along a circle of latitude changes the phase between $|0\rangle$ and $|1\rangle$. $P_1$ does not move.]{.rf-step data-askr-from="2"}
+
+::: {.rf-takeaway data-askr-from="2"}
+A direct measurement is blind to phase.
+:::
+:::
+
+::::
+
+::: rf-source
+SCQ Design KB · microwave-qubit-drive ($|0\rangle$ at the north pole). $z$ is the height of the Bloch vector, from $-1$ to $1$.
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+What can a measurement see?
+:::
+
+::: notes
+Any state of the two lowest levels is a point on a unit sphere. We put $|0\rangle$ at the north pole, as the SCQ Design pages do.
+
+Click 1: a state partway down. A measurement returns 0 or 1; the chance of 1 is $P_1=(1-z)/2$, read off the height alone. The bar beside the sphere shows it.
+
+Click 2: slide the state around its circle of latitude. The relative phase between $|0\rangle$ and $|1\rangle$ changes, the bar does not move. That is the problem this whole talk solves: the phase is real physics, and our detector cannot see it.
+
+Transition: "Before we turn phase into height, we need to describe how the state moves. A qubit at 5 GHz moves far too fast to watch, unless we ride along."
+
+Common misconception: "the qubit is in a superposition, so it is half 0 and half 1". Many states share $P_1=\tfrac12$; they differ in phase, which this measurement cannot tell apart.
+
+Derivation: write the state as $\cos(\vartheta/2)|0\rangle+e^{i\chi}\sin(\vartheta/2)|1\rangle$. Then $z=\cos\vartheta$ and $P_1=\sin^2(\vartheta/2)=(1-z)/2$, independent of the phase $\chi$, which sets the longitude. (We keep $\varphi$ for the junction phase.)
+:::
+
+### Ride along with the drive {#rotating-frame data-askr-header='["Control","Rotating frame"]'}
+
+::: rf-claim
+In a frame that turns with the drive, the GHz spin slows to the detuning, and a pulse becomes a fixed axis.
+:::
+
+:::: {.rf-stage .rf-split data-askr-steps="" style="--rf-figure-width: 560px"}
+
+::: {.rf-figure data-askr-motion="rotating-frame"}
+:::
+
+::: rf-steps
+$$\hat H_{\mathrm{rot}}=-\frac{\hbar}{2}\Bigl[\class{askr-hl-1}{\Delta_{qd}\hat\sigma_z}+\class{askr-hl-2}{\Omega\,(\cos\phi_d\,\hat\sigma_x+\sin\phi_d\,\hat\sigma_y)}\Bigr]$$
+
+[**Lab frame.** The free qubit turns at $\omega_q$, about $2\pi\times5$ GHz: a blur.]{.rf-step data-askr-from="0"}
+
+[**Rotating frame.** Turn the axes at the drive frequency $\omega_d$. Only the difference $\class{askr-hl-1}{\Delta_{qd}}=\omega_q-\omega_d$ is left, a slow drift.]{.rf-step data-askr-from="1"}
+
+[**Drive on.** The drive adds $\class{askr-hl-2}{\Omega}$ along $x$. The state turns about $-\boldsymbol\Omega$, with $\boldsymbol\Omega=(\class{askr-hl-2}{\Omega},0,\class{askr-hl-1}{\Delta_{qd}})$ for $\phi_d=0$.]{.rf-step data-askr-from="2"}
+:::
+
+::::
+
+::: rf-source
+SCQ Design KB · rotating-frame, rotating-wave-approximation, microwave-qubit-drive. $\Omega$ Rabi rate, $\phi_d$ drive phase. [Illustrative]{.rf-tag} speeds on screen are not to scale.
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+Why does a GHz qubit look slow?
+:::
+
+::: notes
+Left alone, the qubit's state precesses around the $z$ axis at the qubit frequency, about five billion turns per second. On screen it is a blur.
+
+Click 1: we switch to axes that turn at the drive frequency $\omega_d$. Seen from there, only the difference survives: the state drifts at $\Delta_{qd}=\omega_q-\omega_d$, megahertz instead of gigahertz. Seen from above the north pole, the drift is clockwise for $\Delta_{qd}>0$.
+
+Click 2: the drive. In this frame the microwave is a fixed field: a component $\Omega$ along $x$ (for drive phase $\phi_d=0$) and the detuning along $z$. The state turns about $-\boldsymbol\Omega$ at the rate $|\boldsymbol\Omega|=\sqrt{\Omega^2+\Delta_{qd}^2}$.
+
+Transition: "In this frame a pulse is simply a rotation by a known angle. Let's turn it on."
+
+Common misconception: the rotating frame is not an approximation; it is a change of coordinates. The approximation is the rotating-wave approximation, which drops terms that oscillate at $2\omega_d$.
+
+Derivation (SCQ Design, rotating-frame and microwave-qubit-drive): in the lab, $\hat H=-\tfrac{\hbar\omega_q}{2}\hat\sigma_z$ plus the drive. Transforming with $\hat U=e^{i\omega_dt|1\rangle\langle1|}$ and dropping the $2\omega_d$ terms gives $\hat H_{\mathrm{rot}}$ above. Since $\hat H_{\mathrm{rot}}=-(\hbar/2)\,\boldsymbol\Omega\cdot\hat{\boldsymbol\sigma}$, the evolution $e^{-i\hat H_{\mathrm{rot}}t/\hbar}$ turns the Bloch vector by $|\boldsymbol\Omega|t$ about $-\boldsymbol\Omega$. The minus sign is why the drift is clockwise from above.
+:::
+
+### Pulses are rotations {#pulses-rotate data-askr-header='["Control","Rabi"]'}
+
+::: rf-claim
+The area of a pulse is the angle it turns the state; detuning tilts the axis.
+:::
+
+:::: {.rf-stage data-askr-steps=""}
+
+::: rf-equation
+$$\class{askr-hl-2}{\Theta}=\int\class{askr-hl-2}{\Omega}\,dt\qquad P_1=\sin^2\frac{\class{askr-hl-2}{\Theta}}{2}$$
+
+::: {data-askr-from="2"}
+$$P_1=\frac{\class{askr-hl-2}{\Omega}^2}{\class{askr-hl-2}{\Omega}^2+\class{askr-hl-1}{\Delta_{qd}}^2}\sin^2\!\frac{\sqrt{\class{askr-hl-2}{\Omega}^2+\class{askr-hl-1}{\Delta_{qd}}^2}\,t}{2}$$
+:::
+:::
+
+::: {.rf-figure data-askr-motion="pulses"}
+:::
+
+::::
+
+::: rf-source
+SCQ Design KB · microwave-qubit-drive. $\class{askr-hl-2}{\Theta}$ rotation angle, $t$ pulse duration. Resonant pulses with $\phi_d=0$ turn about $-x$. [Illustrative]{.rf-tag} square pulses; the detuned case uses $\class{askr-hl-1}{\Delta_{qd}}=\class{askr-hl-2}{\Omega}$.
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+How does a microwave pulse move the state?
+:::
+
+::: notes
+Left: the pulse, its envelope $\Omega(t)$ on a short time axis. The shaded area is $\Theta=\int\Omega\,dt$. Middle: the state turning about $-x$. Right: $P_1=\sin^2(\Theta/2)$ with a marker at the current angle. All three move together.
+
+Step 0, a $\pi/2$ pulse: the area reaches $\pi/2$ and the state goes from the north pole to $+y$ on the equator: $P_1=\tfrac12$.
+
+Click 1, a $\pi$ pulse: twice the area, the state reaches the south pole: $P_1=1$.
+
+Click 2, a detuned drive with $\Delta_{qd}=\Omega$: the axis tilts toward $z$, the state runs around a cone and never reaches the south pole. The most it reaches is $\Omega^2/(\Omega^2+\Delta_{qd}^2)=\tfrac12$.
+
+Transition: "We can now move the state where we like. But what does it mean to 'measure $P_1$'?"
+
+Common misconception: $\Omega$ is an angular rate. A Rabi frequency quoted as $\Omega/2\pi=25$ MHz gives a $\pi$ pulse of $20$ ns, not $1/(25\ \mathrm{MHz})$ (SCQ Design, microwave-qubit-drive, self-test 2).
+
+Derivation: with $\Delta_{qd}=0$ and $\phi_d=0$, $\hat H_{\mathrm{rot}}=-(\hbar\Omega/2)\hat\sigma_x$ commutes with itself at all times, so the state turns about $-x$ by $\Theta=\int\Omega\,dt$. From the north pole that gives $z=\cos\Theta$ and $P_1=\sin^2(\Theta/2)$. With detuning, $e^{-i\hat H_{\mathrm{rot}}t/\hbar}=\cos\tfrac{\Omega_{\mathrm{tot}}t}{2}+i\sin\tfrac{\Omega_{\mathrm{tot}}t}{2}\,\tfrac{\boldsymbol\Omega\cdot\hat{\boldsymbol\sigma}}{\Omega_{\mathrm{tot}}}$ with $\Omega_{\mathrm{tot}}=\sqrt{\Omega^2+\Delta_{qd}^2}$, which gives the detuned Rabi formula (SCQ Design, self-test 3).
+:::
+
+### One shot, one bit {#one-shot data-askr-header='["Measurement","Single shots"]'}
+
+::: rf-claim
+Each readout gives 0 or 1. $P_1$ is how often we get 1, and it sharpens as $1/\sqrt{N}$.
+:::
+
+:::: {.rf-stage data-askr-steps=""}
+
+::: {.rf-figure data-askr-motion="shots"}
+:::
+
+::::
+
+::: rf-source
+SCQ Design KB · iq-readout-signal (one readout is one shot). The band $\pm\sqrt{p(1-p)/N}$ is the binomial standard error, standard statistics rather than a KB result. [Illustrative]{.rf-tag} simulated shots with $p=0.30$.
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+What does "measure $P_1$" mean?
+:::
+
+::: notes
+Prepare the same state again and again, and read it out each time. One readout is one shot, and each shot lands in 0 or in 1. Nothing in a single shot says "0.3".
+
+Step 0: the first shots fall one by one into the two bins. Click 1: speed up to a thousand shots; the running estimate $\hat p=k/N$ wanders, then settles. Click 2: the band of one standard error, $\sqrt{p(1-p)/N}$, which shrinks as $1/\sqrt N$.
+
+Every point of every fringe in this talk is such an estimate. To know $P_1$ to $\pm0.01$ near $p=\tfrac12$ you need about 2500 shots.
+
+Transition: "So we can count $P_1$. Now the central question: how can a phase, which a shot cannot see, change what we count?"
+
+Common misconception: the qubit is not "30 % excited" after a shot. The average over many shots is a probability, not a state that any single shot occupies (SCQ Design, iq-readout-signal).
+
+Derivation: the number of ones $k$ in $N$ shots is binomial with mean $Np$ and variance $Np(1-p)$, so $\hat p=k/N$ has standard error $\sqrt{p(1-p)/N}$. This is standard statistics, not a result of the SCQ Design pages. The shots on screen come from a seeded random generator with $p=0.30$.
+:::
+
+### Phase becomes population {#phase-becomes-population data-askr-header='["Measurement","Ramsey"]'}
+
+::: rf-claim
+The second $\pi/2$ pulse turns the phase gathered during the wait into a population we can count.
+:::
+
+:::: {.rf-stage data-askr-steps=""}
+
+::: rf-ramsey-head
+
+::: rf-equation
+$$P_1=\tfrac12\bigl(1+\cos\class{askr-hl-1}{\Delta_{qd}}\tau\bigr)$$
+:::
+
+```{=html}
+<div class="rf-controls">
+  <label for="ramsey-detuning"><span class="askr-hl-1"><i>Δ</i><sub>qd</sub>/2π</span>
+    <input id="ramsey-detuning" type="range" min="0.5" max="2.5" step="0.1" value="1.0" data-askr-presenter-sync aria-describedby="ramsey-convention">
+    <output id="ramsey-detuning-value" for="ramsey-detuning">1.0 MHz</output>
+  </label>
+  <button type="button" class="rf-button" data-rf-play aria-pressed="false">Pause</button>
+</div>
+```
+
+:::
+
+::: {.rf-figure data-askr-motion="ramsey"}
+:::
+
+::::
+
+::: {#ramsey-convention .rf-source}
+SCQ Design KB · microwave-qubit-drive, rotating-frame. Both $\class{askr-hl-2}{\pi/2}$ pulses ($\phi_d=0$) turn about $-x$; the wait $\tau$ turns about $-z$. [Illustrative]{.rf-tag} $\class{askr-hl-1}{\Delta_{qd}}$; no decay.
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+How does a phase become something we can count?
+:::
+
+::: notes
+Three panels move together: the pulse sequence with its playhead, the Bloch sphere with a $P_1$ bar, and $P_1$ against the wait $\tau$.
+
+Step 0, one sequence: the first $\pi/2$ pulse takes the state from the north pole to $+y$. During the wait it drifts clockwise (seen from above) by the angle $\Delta_{qd}\tau$. The second $\pi/2$ pulse tips it out of the equator, up or down by an amount set by that angle. The bar reads the height.
+
+Click 1, the sweep: repeat with longer and longer waits. Each sequence adds one point, and the points trace the fringe. Move the detuning slider: the fringe gets faster, and its period is $2\pi/\Delta_{qd}$.
+
+Transition: "Before we sweep, can you predict a point yourself?"
+
+Common misconception: the fringe period measures the detuning, not the Rabi rate. The pulses only have to be $\pi/2$; their speed does not enter.
+
+Derivation, from $\hat H_{\mathrm{rot}}=-\tfrac{\hbar}{2}[\Delta_{qd}\hat\sigma_z+\Omega(\cos\phi_d\hat\sigma_x+\sin\phi_d\hat\sigma_y)]$ (SCQ Design) with $\phi_d=0$. The evolution turns the Bloch vector by $|\boldsymbol\Omega|t$ about $-\boldsymbol\Omega$.
+
+1. First $\pi/2$ pulse, about $-x$: $(0,0,1)\to(0,1,0)$.
+2. Wait $\tau$, about $-z$ by $\Delta_{qd}\tau$: $(0,1,0)\to(\sin\Delta_{qd}\tau,\ \cos\Delta_{qd}\tau,\ 0)$, clockwise from above for $\Delta_{qd}>0$.
+3. Second $\pi/2$ pulse, about $-x$, which maps $(x,y,z)\to(x,\,z,\,-y)$: $(\sin\Delta_{qd}\tau,\ 0,\ -\cos\Delta_{qd}\tau)$.
+4. $P_1=(1-z)/2=\tfrac12(1+\cos\Delta_{qd}\tau)$, and $P_1=1$ at $\tau=0$: two $\pi/2$ pulses make a $\pi$ pulse.
+
+In the sweep the sphere speeds up so the fringe builds in about 25 s at the default detuning; it still turns through the full angle $\Delta_{qd}\tau$.
+:::
+
+### Predict, then reveal {#predict-then-reveal data-askr-header='["Measurement","Ramsey"]'}
+
+::: rf-claim
+Set the detuning and the wait, call out $P_1$, then reveal it on the fringe.
+:::
+
+:::: {.rf-stage .rf-split .rf-predict data-askr-steps=""}
+
+::: rf-predict-panel
+
+$$P_1=\tfrac12\bigl(1+\cos\class{askr-hl-1}{\Delta_{qd}}\tau\bigr)$$
+
+```{=html}
+<div class="rf-controls rf-predict-controls">
+  <label for="predict-detuning"><span class="askr-hl-1"><i>Δ</i><sub>qd</sub>/2π</span>
+    <input id="predict-detuning" type="range" min="0.5" max="2" step="0.25" value="1" data-askr-presenter-sync>
+    <output id="predict-detuning-value" for="predict-detuning">1.00 MHz</output>
+  </label>
+  <label for="predict-wait"><span><i>τ</i></span>
+    <input id="predict-wait" type="range" min="0" max="2" step="0.125" value="0.375" data-askr-presenter-sync>
+    <output id="predict-wait-value" for="predict-wait">0.375 µs</output>
+  </label>
+</div>
+<p class="rf-predict-phase" id="predict-phase"></p>
+```
+
+[Whole turns give $P_1=1$; half turns give $P_1=0$.]{.rf-predict-rule}
+
+:::
+
+::: {.rf-figure data-askr-motion="predict"}
+:::
+
+::::
+
+::: rf-source
+Same convention as the last slide. Predict first: the phase $\class{askr-hl-1}{\Delta_{qd}}\tau$ in turns is given, $P_1$ is hidden until the reveal. [Illustrative]{.rf-tag} no decay.
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+Can you predict $P_1$ before we measure?
+:::
+
+::: notes
+An audience exercise. Set a detuning and a wait with the sliders; the phase $\Delta_{qd}\tau$ appears in turns. Ask the room for $P_1$ before the click. The sliders are mirrored in the presenter view, so you can set them from there.
+
+Good settings to try:
+
+- $\Delta_{qd}/2\pi=1$ MHz, $\tau=0.25\ \mu$s: a quarter turn, $P_1=\tfrac12$.
+- $\tau=0.5\ \mu$s: half a turn, $P_1=0$.
+- $\Delta_{qd}/2\pi=2$ MHz, $\tau=0.5\ \mu$s: a full turn, $P_1=1$ again.
+
+Click: the value and the fringe, with a marker at the chosen $\tau$. Moving the sliders after the reveal moves the marker.
+
+Transition: "Now sweep the detuning as well as the wait, and read the whole map."
+
+Common misconception: $P_1$ does not grow steadily with the wait. It oscillates, and a longer wait can give a smaller $P_1$.
+
+Derivation: $P_1=\tfrac12(1+\cos2\pi n)$, where $n=\Delta_{qd}\tau/2\pi$ is the number of turns: with $\Delta_{qd}/2\pi$ in MHz and $\tau$ in µs, $n$ is their product.
+:::
+
+### Reading the fringe map {#reading-the-map data-askr-header='["Measurement","Ramsey"]'}
+
+::: rf-claim
+Each row of the map is one fringe; one fringe gives the size of the detuning, not its sign.
+:::
+
+:::: {.rf-stage data-askr-steps=""}
+
+::: {.rf-figure data-askr-motion="fringe-map"}
+:::
+
+::::
+
+::: rf-source
+Derived from SCQ Design KB · microwave-qubit-drive: $P_1=\tfrac12(1+\cos\class{askr-hl-1}{\Delta_{qd}}\tau)$ is even in $\class{askr-hl-1}{\Delta_{qd}}$. [Illustrative]{.rf-tag} no decay.
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+What does the fringe tell us about the drive?
+:::
+
+::: notes
+The map is $P_1$ against the wait $\tau$ (across) and the detuning $\Delta_{qd}$ (up). The scan builds row by row, as an experiment would: each row is one fringe at one drive frequency.
+
+Click 1: a cut at $\Delta_{qd}/2\pi=+1.5$ MHz. Below the map, that row is the fringe we know.
+
+Click 2: the mirror row at $-1.5$ MHz gives the identical fringe. The cosine is even in $\Delta_{qd}$, so one fringe tells $|\Delta_{qd}|$, not whether the qubit sits above or below the drive. The fix: move the drive by a known step $\delta$ and measure again. If the qubit is above the drive, the fringe slows to $|\Delta_{qd}|-\delta$; if below, it speeds up to $|\Delta_{qd}|+\delta$.
+
+Transition: "So far every fringe has kept its full height. Real ones fade. Why?"
+
+Common misconception: a faster fringe does not mean the qubit is above the drive. Speed gives the size of the detuning only.
+
+Derivation: $\cos(-\Delta_{qd}\tau)=\cos(\Delta_{qd}\tau)$. Moving the drive up by $\delta$ changes $\Delta_{qd}=\omega_q-\omega_d$ to $\Delta_{qd}-\delta$, so $|\Delta_{qd}-\delta|$ is smaller than $|\Delta_{qd}|$ exactly when $\Delta_{qd}>0$ (for $\delta<2|\Delta_{qd}|$).
+:::
+
+### Why the fringe fades {#why-it-fades data-askr-header='["Noise","Dephasing"]'}
+
+::: rf-claim
+Each repetition sees a slightly different detuning; the phases fan out, and their average shrinks.
+:::
+
+:::: {.rf-stage data-askr-steps=""}
+
+::: {.rf-figure data-askr-motion="dephasing"}
+:::
+
+::::
+
+::: rf-source
+SCQ Design KB · lindblad-master-equation: $\class{askr-hl-4}{\Gamma_2}=\Gamma_1/2+\Gamma_\phi=1/\class{askr-hl-4}{T_2}$ for fast, memoryless noise; $1/f$ noise gives no single $T_2$. [Illustrative]{.rf-tag} the shape depends on the noise; an exponential is assumed.
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+Why does the fringe fade?
+:::
+
+::: notes
+Look down on the equator from above. Each faint arrow is one repetition of the experiment. Slow noise moves the qubit frequency a little between repetitions, so each one drifts at a slightly different detuning.
+
+Step 0: the arrows start together at $+y$ and fan out as the wait grows. The bold arrow is their average, the only thing many shots can see. It shrinks.
+
+Click 1: the fringe below gets its envelope. The fringe is $\tfrac12$ plus half the average's projection, so its swing follows the length of the bold arrow.
+
+Click 2: a Gaussian envelope with the same $1/e$ time, for comparison. The two shapes come from different noise; telling them apart is the third discussion question. The hint line gives the Lindblad result for fast, memoryless noise: $\Gamma_2=\Gamma_1/2+\Gamma_\phi=1/T_2$, half the energy decay plus pure dephasing, with an exponential envelope. Slow noise adds the spread drawn here; the Ramsey decay time is then called $T_2^*$.
+
+Transition: "If the spread comes from slow noise, each arrow keeps its own speed. Could we run the film backwards?"
+
+Common misconception: the fringe does not fade because each qubit loses energy. Most of the fade here is phase spread across repetitions; every single shot still lands in 0 or 1.
+
+Derivation: a spread of detunings $p(\delta)$ makes the average $\int p(\delta)\,e^{-i\delta\tau}d\delta$. The figure uses a Lorentzian spread of half-width $1/T_2^*$, whose average is exactly $e^{-\tau/T_2^*}$: an exponential. A Gaussian spread gives a Gaussian envelope, and $1/f$ noise gives neither (SCQ Design, lindblad-master-equation, "when it fails"). The faint arrows (with a dot where each meets the rim) are 48 quantiles of that Lorentzian; the bold arrow is the exact average.
+:::
+
+### Echo: run the film backwards {#echo data-askr-header='["Noise","Echo"]'}
+
+::: rf-claim
+A $\pi$ pulse halfway through mirrors the fan, and static spread refocuses; fast noise and energy decay do not.
+:::
+
+:::: {.rf-stage data-askr-steps=""}
+
+::: {.rf-figure data-askr-motion="echo"}
+:::
+
+::::
+
+::: rf-source
+Hahn, [Phys. Rev. 80, 580 (1950)](https://doi.org/10.1103/PhysRev.80.580); not in the SCQ Design KB. Frame at the mean qubit frequency. [Illustrative]{.rf-tag} run 2 adds fast detuning noise and $T_1=4\ \mu$s.
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+Which errors can an echo undo?
+:::
+
+::: notes
+The same fan as before. Halfway through the wait, a $\pi$ pulse about $-x$ flips every arrow to the mirror side of the equator. Each arrow keeps its own speed, so the fast ones, now behind, catch up exactly at the end: the echo. The bold average grows back to full length.
+
+The trace on the right is the length of the average arrow against time: it dips, and after the pulse it recovers to full length at $\tau$.
+
+Click 1: a second run with two things an echo cannot undo. Fast noise changes each arrow's speed during the wait, so the second half does not mirror the first. Energy decay ($T_1$) shrinks every arrow. The refocused average is shorter.
+
+Transition: "That leaves three questions to discuss."
+
+Common misconception: an echo does not "remove decoherence". It removes the part of the dephasing that is static during one repetition. What remains is a stricter measure, usually called $T_{2E}$ (echo).
+
+The bold arrow and the trace are ensemble averages: exact for the static spread, and over 400 seeded noise realizations in the second run; the faint arrows are 24 members. The frame turns at the mean qubit frequency, so without noise the fan opens symmetrically about $+y$.
+
+Derivation: after the first half, an arrow with detuning $\delta$ sits at angle $\delta\tau/2$ from $+y$. The $\pi$ pulse about $-x$ maps $(x,y)\to(x,-y)$ on the equator, so it sits at $\delta\tau/2$ from $-y$ on the other side; the same drift for another $\tau/2$ brings it to $-y$ for every $\delta$ (Hahn 1950). With time-dependent $\delta(t)$, the two halves differ and the refocusing is incomplete.
+:::
+
+### Three questions {#discussion data-askr-header='["Discussion"]'}
+
+:::: {.rf-stage data-askr-steps=""}
+
+::: {.rf-questions}
+
+1. [Which errors does an echo cancel, and which can it not?]{.rf-question}
+
+   [**Hint.** Ask how the error changes during one repetition. Static or slow: cancelled. Faster than the wait, or energy decay: not.]{.rf-hint data-askr-from="1"}
+
+1. [You set $\class{askr-hl-1}{\Delta_{qd}}/2\pi=1$ MHz and see a 1.2 MHz fringe. What is off?]{.rf-question}
+
+   [**Hint.** The qubit frequency, not the drive: it is 0.2 MHz higher, or 2.2 MHz lower. Shift the drive by a known step to tell which.]{.rf-hint data-askr-from="2"}
+
+1. [How do you tell an exponential decay from a Gaussian one?]{.rf-question}
+
+   [**Hint.** Plot the log of the envelope against $\tau$ and against $\tau^2$; one is a straight line. The shape tells fast noise from slow noise.]{.rf-hint data-askr-from="3"}
+
+:::
+
+::::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: notes
+Pose each question and let the room answer before the hint.
+
+1. Echo: static and slow detuning errors cancel, because the second half mirrors the first. Noise faster than the wait, and $T_1$ decay, do not. That is why the echo time exceeds $T_2^*$ but stays below $2T_1$.
+2. The fringe frequency is $|\Delta_{qd}|/2\pi=1.2$ MHz while you set 1 MHz. Either $\Delta_{qd}=+1.2$ MHz, and the qubit is 0.2 MHz above where you thought, or $\Delta_{qd}=-1.2$ MHz and it is 2.2 MHz below. Move the drive by a known step and measure again (slide "Reading the fringe map").
+3. An exponential envelope is a line in $\ln(\text{envelope})$ against $\tau$; a Gaussian one is a line against $\tau^2$. Exponential points to fast, memoryless noise or a Lorentzian spread; Gaussian points to slow, quasi-static noise. $1/f$ noise fits neither exactly.
+
+Transition: "Let me collect what to remember."
+
+Common misconception: quoting "$T_2$" without the sequence and the decay shape. Ramsey, echo and CPMG give different times for the same qubit.
+
+No new derivation; each hint points back to a slide.
+:::
+
+### What to remember {#takeaways data-askr-header='["Summary"]'}
+
+```{=html}
+<ol class="rf-takeaways">
+  <li><div class="rf-glyph" data-askr-motion="glyph" data-glyph="latitude"></div>
+    <p>Height is population; longitude is phase. A measurement sees only height.<small>Height is population, longitude is phase</small></p></li>
+  <li><div class="rf-glyph" data-askr-motion="glyph" data-glyph="ramsey"></div>
+    <p>A second π/2 pulse turns phase into population: <i>P</i><sub>1</sub> = ½(1 + cos <span class="askr-hl-1"><i>Δ</i><sub>qd</sub></span><i>τ</i>).<small>Phase becomes population</small></p></li>
+  <li><div class="rf-glyph" data-askr-motion="glyph" data-glyph="fan"></div>
+    <p>A spread of detunings fades the fringe; the decay's shape tells which noise.<small>Why the fringe fades</small></p></li>
+  <li><div class="rf-glyph" data-askr-motion="glyph" data-glyph="echo"></div>
+    <p>An echo undoes static spread, not fast noise or energy decay.<small>Echo: run the film backwards</small></p></li>
+</ol>
+```
+
+::: notes
+Four lines, one per idea. Each icon is the resting frame of the slide it came from, named under the line.
+
+1. The measurement reads height only.
+2. Ramsey's second pulse turns the phase $\Delta_{qd}\tau$ into height: $P_1=\tfrac12(1+\cos\Delta_{qd}\tau)$.
+3. Repetitions with different detunings fan out; the average shrinks, and the shape of the decay identifies the noise.
+4. An echo mirrors the fan and refocuses whatever is static during one repetition.
+
+Transition: "The sources for every slide follow; the backup slide shows how many echoes turn into a noise filter."
+
+Common misconception: "the fringe gives the qubit frequency". It gives $|\omega_q-\omega_d|$; the sign needs a second detuning.
+
+No derivation on this slide.
+:::
+
+### Sources {#references data-askr-header='["References"]'}
+
+::: rf-sources
+
+::: rf-source-kb
+[SCQ Design knowledge base]{.rf-kicker}
+
+- parallel-lc-resonator: $H$, $\omega_0$, clockwise phase space
+- zero-point-fluctuation: $\hbar\omega_0(n+\tfrac12)$
+- transmon, josephson-anharmonicity: $E_C$, $E_J$, $\alpha\approx-E_C/\hbar$
+- rotating-frame, rotating-wave-approximation
+- microwave-qubit-drive: $\hat H_{\mathrm{rot}}$, $\Theta$, detuned Rabi
+- lindblad-master-equation: $\Gamma_2=\Gamma_1/2+\Gamma_\phi$
+- iq-readout-signal: shots and averages
+
+[Pages of `OrcaLovePenguin/SCQ-Design` at `d7c233e`, `docs/knowledge/`. The Ramsey $P_1$ is derived from them in the notes.]{.rf-muted-note}
+:::
+
+::: rf-source-papers
+[Original papers]{.rf-kicker}
+
+- N. F. Ramsey, [Phys. Rev. 78, 695 (1950)](https://doi.org/10.1103/PhysRev.78.695)
+- E. L. Hahn, [Phys. Rev. 80, 580 (1950)](https://doi.org/10.1103/PhysRev.80.580)
+- H. Y. Carr and E. M. Purcell, [Phys. Rev. 94, 630 (1954)](https://doi.org/10.1103/PhysRev.94.630)
+- S. Meiboom and D. Gill, [Rev. Sci. Instrum. 29, 688 (1958)](https://doi.org/10.1063/1.1716296)
+- J. Koch et al., [Phys. Rev. A 76, 042319 (2007)](https://doi.org/10.1103/PhysRevA.76.042319)
+- J. Bylander et al., [Nat. Phys. 7, 565 (2011)](https://doi.org/10.1038/nphys1994), [arXiv:1101.4707](https://arxiv.org/abs/1101.4707)
+
+[Echo, CPMG and $T_2^*$ are not in the knowledge base; those slides cite these papers.]{.rf-muted-note}
+:::
+
+:::
+
+::: notes
+Every physics statement in the talk traces to one of these. The SCQ Design pages fix the conventions: $|0\rangle$ at the north pole, $\Delta_{qd}=\omega_q-\omega_d$, $\Theta=\int\Omega\,dt$, clockwise LC phase space, $\alpha\approx-E_C/\hbar$. The Ramsey formula itself is not on those pages; the notes of "Phase becomes population" derive it from their rotating-frame Hamiltonian.
+
+Transition: "Questions; the backup slide is there if CPMG comes up."
+
+Common misconception: reading signs from another reference without checking its conventions. Drive phase and $\hat\sigma_z$ signs differ between papers (SCQ Design, microwave-qubit-drive).
+
+No derivation on this slide.
+:::
+
+### Many echoes make a filter {#cpmg data-askr-header='["Backup","CPMG"]'}
+
+::: rf-claim
+More $\pi$ pulses in the same time move the window of noise frequencies the qubit feels.
+:::
+
+:::: {.rf-stage data-askr-steps=""}
+
+::: {.rf-figure data-askr-motion="cpmg"}
+:::
+
+::::
+
+::: rf-source
+Carr–Purcell 1954, Meiboom–Gill 1958; filter idea as used by Bylander et al., [Nat. Phys. 7, 565 (2011)](https://doi.org/10.1038/nphys1994). Not in the SCQ Design KB. [Illustrative]{.rf-tag} filter computed from the pulse times; arbitrary units.
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+What does CPMG add?
+:::
+
+::: notes
+Backup, for questions about CPMG.
+
+Top: a sequence of total length $T$ with $N$ equally spaced $\pi$ pulses ($N=1$ is the Hahn echo). Each $\pi$ pulse flips the sign with which later phase adds up. Bottom: the filter function, the weight with which noise at frequency $f$ dephases the qubit, computed from those pulse times.
+
+Each click doubles $N$: 1, 2, 4, 8. The passband moves to higher frequency, near $f\approx N/2T$, and narrows. Changing $N$ at fixed $T$ samples the noise spectrum at different frequencies; that is how Bylander et al. measured it.
+
+Transition: back to questions.
+
+Common misconception: more pulses do not simply "protect better". They move the window; if the noise is strong at the new frequency, coherence can get worse.
+
+Derivation: with sign function $s(t)=\pm1$ flipping at each pulse, the accumulated phase is $\int_0^T s(t)\,\delta\omega(t)\,dt$. Its variance is $\int S(\omega)\,|\tilde s(\omega)|^2\,d\omega/2\pi$, where $\tilde s$ is the Fourier transform of $s$; the curve plotted is $|\tilde s(2\pi f)|^2$, normalized, for pulses at $t_k=(k-\tfrac12)T/N$.
+:::

@@ -49,7 +49,7 @@ files below; files not named in `_extension.yml` are loaded by a Lua filter
 | --- | --- | --- |
 | `askr_build.py` | Shared module: the checkout path (`ROOT`), every pinned third-party version (MathJax, NewCM, Reveal.js, Plotly, Quarto), the npm packages and assets pinned by hash, where each bundled license notice comes from (`LICENSE_NOTICE_SOURCES`), and the file helpers (hashing, copying, data URIs, listing tracked files) | imported by the other scripts; runs nothing itself |
 | `build_zh_tw.py` | Copies archives into `_site`, generates version manifests, copies the extension and shared assets into `zh-TW/`, then renders `zh-TW/` | `_quarto.yml` `post-render`, on full renders only |
-| `build_2q1c_portable.py` | After `quarto render`: builds the bilingual offline 2Q1C slide file and the HTML starter zip, and adds the download links to the hosted slide pages | CI (`check-gallery.yml`, `publish-pages.yml`), manual |
+| `build_2q1c_portable.py` | After `quarto render`: builds the bilingual offline slide file of each Gallery deck in `DECKS` (2Q1C, Ramsey) and the HTML starter zip, and adds the download links to the hosted slide pages | CI (`check-gallery.yml`, `publish-pages.yml`), manual |
 | `package_slides.py` | Packs the two Quarto Reveal outputs into one offline bilingual HTML file | `build_2q1c_portable.py`, `package_html_slides.py`, manual |
 | `package_html_slides.py` | Normalizes hand-written Reveal HTML pairs, then calls `package_slides.py` | manual (see `slides/authoring-html.qmd`) |
 | `prepare_slides_assets.py` | Stages pinned offline slide assets (Reveal files, fonts, licenses) | `build_2q1c_portable.py`, `prepare_html_starter.py`, manual |
@@ -71,7 +71,7 @@ files below; files not named in `_extension.yml` are loaded by a Lua filter
 | `index.qmd`, `components.qmd`, `credits.qmd`, `license.qmd`, `notebook-output.qmd`, `404.qmd` | Top-level pages |
 | `usage/` | How consumers adopt Askr, one feature per page |
 | `components/` | One page per Askr component (headings, callouts, code, tables, viewers, ...), with `images/` and `references.bib` |
-| `slides/` | Slides area: authoring guides, controls, examples; `floating-2q1c/` is the bilingual 2Q1C lesson deck and its assets; `motion-examples/` is the bilingual deck that runs the examples of `authoring-motion.qmd` |
+| `slides/` | Slides area: authoring guides, controls, examples; `floating-2q1c/` is the bilingual 2Q1C lesson deck and its assets; `motion-examples/` is the bilingual deck that runs the examples of `authoring-motion.qmd`; `ramsey/` is the bilingual flagship motion deck and its figure scripts |
 | `gallery/` | Layout, rhythm and callout demonstration pages and the long-list page |
 | `notebooks/`, `_includes/` | Saved notebook output example and the shared cells pages include |
 | `examples/` | Consumer override example (`consumer-override.yml`, `styles.scss`) |

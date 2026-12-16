@@ -148,6 +148,18 @@ PINNED_ASSETS = {
         "chtml/woff2/mjx-ncm-s5.woff2",
         "00a3fb74bec52ae36f6a3227b27955dd70dd5c21c16b9584374f40650839d657",
     ),
+    # Two more glyph ranges that the Ramsey deck's formulas use; without them
+    # an offline file asks the CDN for these glyphs.
+    "newcm/mjx-ncm-s3.woff2": PinnedAsset(
+        "newcm",
+        "chtml/woff2/mjx-ncm-s3.woff2",
+        "c1b39eb7e9845caeebf13745f4f185a48d11110016bba4f4f8529dafa51d1b1e",
+    ),
+    "newcm/mjx-ncm-so.woff2": PinnedAsset(
+        "newcm",
+        "chtml/woff2/mjx-ncm-so.woff2",
+        "025c356fb484f54a2cfa191d99999876fc6989911e953ba9c122470b9eea1c78",
+    ),
 }
 
 

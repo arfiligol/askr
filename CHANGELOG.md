@@ -26,6 +26,14 @@ derive from these entries; an Unreleased entry is not a published release.
 - The new page "Motion and time-lapse" has live examples, documents every
   timeline field, and shows how to write labels. (#128)
 
+- Add the Gallery's flagship motion deck "From LC levels to Ramsey fringes",
+  in English and Traditional Chinese. Its 18 slides and one backup follow a
+  single Ramsey experiment from an LC circuit to the fringe. Every figure is
+  computed rather than drawn, and every slide has speaker notes. The deck is
+  the first example on the Slides examples page, with a single-file bilingual
+  download that plays offline. `build_2q1c_portable.py` now packages every
+  Gallery deck listed in its `DECKS`. (#129)
+
 - Choose the palette and light or dark mode a portable single-file deck opens
   with, using `--starting-palette` and `--starting-mode` on `package_slides.py`
   and `package_html_slides.py`. The default stays Spring Glass Light, and later
