@@ -11,9 +11,11 @@
 // Z₂₁ = Y_c/[Y₁Y₂ + Y_c(Y₁ + Y₂)] of the two-port they couple. The lumped
 // scaling is ours, for intuition; it is not Spring et al.'s line model.
 //
-// "Put the zero on ω_q" multiplies the KB's bandpass κ(ω) by
-// |Y_c(ω)/Y_c(ω_r)|², which keeps κ(ω_r) = κ_r, with the zero 10 MHz below the
-// real axis (illustrative), so the notch is deep but finite.
+// "Put the zero on ω_q" plots the readout resonator's loss rate κ(ω): the KB's
+// bandpass κ(ω) times |Y_c(ω)/Y_c(ω_r)|², which keeps κ(ω_r) = κ_r, with the
+// zero 10 MHz below the real axis (illustrative), so the notch is deep but
+// finite. The notch enters only through the coupling factor; this is our
+// illustrative model, not Spring et al.'s full Z₂₁ (whose denominator it omits).
 (() => {
   const kit = window.FigureKit;
   const model = window.PurcellKit;
@@ -35,11 +37,14 @@
     frequency: { en: "*ω*/2π (GHz)", "zh-TW": "*ω*/2π（GHz）" },
     zeroHere: { en: "*Z*_{21} = 0", "zh-TW": "*Z*_{21} = 0" },
     placeAria: {
-      en: "The transfer impedance Z21 through the coupled section, normalised at the readout frequency, against frequency on a logarithmic scale. A slider moves the zero. Readouts give the loss rate at the readout frequency, which stays at 10 MHz, and the Purcell-limited T1, which peaks when the zero sits on the qubit frequency.",
-      "zh-TW": "通過耦合區的 transfer impedance Z21，以讀出頻率的值歸一，對頻率作圖，縱軸取對數。拉桿移動零點。讀數是讀出頻率的損耗率（維持 10 MHz）與 Purcell 限制的 T1；零點對準 qubit 頻率時 T1 最大。"
+      en: "The readout resonator's loss rate kappa against frequency on a logarithmic scale: with the bandpass filter alone, and with the bandpass filter and the coupling notch, whose zero a slider moves. The readout passband stays put. Readouts give kappa at the readout frequency, which stays at 10 MHz, kappa at the qubit frequency, and the Purcell-limited T1. The last step moves the zero onto the qubit frequency.",
+      "zh-TW": "讀出 resonator 的損耗率 kappa 對頻率作圖，縱軸取對數：只有 bandpass filter，以及 bandpass filter 加上耦合的凹口；拉桿移動凹口的零點。讀出的通帶不動。讀數是讀出頻率的 kappa（維持 10 MHz）、qubit 頻率的 kappa，以及 Purcell 限制的 T1。最後一步把零點移到 qubit 頻率。"
     },
-    z21Axis: { en: "|*Z*_{21}(*ω*)/*Z*_{21}(*ω*_{*r*})| (log)", "zh-TW": "|*Z*_{21}(*ω*)/*Z*_{21}(*ω*_{*r*})|（對數）" },
+    kappaAxis: { en: "*κ*(*ω*)/2π (MHz, log)", "zh-TW": "*κ*(*ω*)/2π（MHz，對數）" },
+    bandpassCurve: { en: "bandpass alone", "zh-TW": "只有 bandpass" },
+    notchCurve: { en: "bandpass × notch", "zh-TW": "bandpass × 凹口" },
     readoutKappa: { en: "readout *κ*(*ω*_{*r*})", "zh-TW": "讀出 *κ*(*ω*_{*r*})" },
+    qubitKappa: { en: "qubit decay *κ*(*ω*_{*q*})", "zh-TW": "qubit 衰減 *κ*(*ω*_{*q*})" },
     t1: { en: "Purcell-limited *T*_1", "zh-TW": "Purcell 限制的 *T*_1" },
     hidden: { en: "?", "zh-TW": "?" },
     bandpassOnly: { en: "bandpass alone: 161 µs", "zh-TW": "只有 bandpass：161 µs" }
@@ -115,53 +120,106 @@
   });
 
   // ---- Put the zero on ω_q ----
+  // Step 0 asks, step 1 reveals κ(ω_q) and T₁ wherever the slider is, and step 2
+  // moves the zero onto ω_q (the resting frame of print and reduced motion).
+  // The slider stays live throughout; stepping back below 2 restores where it
+  // was, so the question can be asked again.
   const BOX = { left: 120, right: 760, top: 40, bottom: 262 };
+  const MOVE = 1.6; // seconds for the zero to slide onto ω_q
   window.AskrMotion.define("pf-place-zero", (host, ctx) => {
     const stage = host.closest(".rf-stage");
     const slider = stage?.querySelector("#zero-frequency");
     const output = stage?.querySelector("#zero-frequency-value");
     const root = kit.canvas(host, 1184, 330, say(ctx, "placeAria"));
     const plot = model.axes(root, BOX, {
-      x: [4.5, 9.5], y: [1e-3, 10], log: true, xTicks: [5, 6, 7, 8, 9], yTicks: [1e-3, 1e-2, 1e-1, 1, 10],
-      yFormat: model.power
+      x: [4.5, 9.5], y: [1e-9, 1e-1], log: true, xTicks: [5, 6, 7, 8, 9], yTicks: [1e-9, 1e-7, 1e-5, 1e-3, 1e-1],
+      yFormat: (v) => model.power(v * 1e3)
     });
-    kit.text(root, BOX.left - 10, BOX.top - 22, say(ctx, "z21Axis"), { class: "rf-label rf-small rf-accent" });
+    kit.text(root, BOX.left - 10, BOX.top - 22, say(ctx, "kappaAxis"), { class: "rf-label rf-small askr-hl-2" });
     kit.text(root, BOX.right, BOX.bottom + 52, say(ctx, "frequency"), { class: "rf-label rf-small rf-muted", "text-anchor": "end" });
+    kit.svg("rect", { x: plot.px(model.F_F - model.KAPPA_F / 2), y: BOX.top, width: plot.px(model.F_F + model.KAPPA_F / 2) - plot.px(model.F_F - model.KAPPA_F / 2), height: BOX.bottom - BOX.top, class: "rf-fill askr-hl-3", opacity: 0.16 }, root);
     model.marker(root, plot, model.F_Q, "*ω*_{*q*}", "askr-hl-1", { above: -14 });
     model.marker(root, plot, model.F_R, "*ω*_{*r*}", "askr-hl-2", { above: -14 });
+    kit.svg("path", { d: model.sample(plot, model.kappaBandpass, 4.5, 9.5, 501), class: "rf-stroke askr-hl-2", "stroke-width": 2.4 }, root);
     const zero = kit.svg("g", { class: "askr-hl-4" }, root);
     const zeroLine = kit.line(zero, 0, BOX.top, 0, BOX.bottom, { "stroke-width": 2 });
     const zeroLabel = kit.text(zero, 0, BOX.bottom - 10, "*ω*_{*z*}", { class: "rf-label" });
-    const trace = kit.svg("path", { class: "rf-stroke rf-accent", "stroke-width": 3 }, root);
+    const trace = kit.svg("path", { class: "rf-stroke rf-accent", "stroke-width": 3.2 }, root);
+    kit.svg("circle", { cx: plot.px(model.F_R), cy: plot.py(model.KAPPA_R), r: 7, class: "rf-fill askr-hl-2" }, root);
+    const qubitDot = kit.svg("circle", { cx: plot.px(model.F_Q), r: 7, class: "rf-fill askr-hl-2", "data-askr-from": 1 }, root);
+
+    const legend = kit.svg("g", {}, root);
+    kit.line(legend, 540, BOX.top + 14, 568, BOX.top + 14, { class: "rf-stroke askr-hl-2", "stroke-width": 2.4 });
+    kit.text(legend, 576, BOX.top + 20, say(ctx, "bandpassCurve"), { class: "rf-label rf-small askr-hl-2" });
+    kit.line(legend, 540, BOX.top + 40, 568, BOX.top + 40, { class: "rf-stroke rf-accent", "stroke-width": 3.2 });
+    kit.text(legend, 576, BOX.top + 46, say(ctx, "notchCurve"), { class: "rf-label rf-small rf-accent" });
 
     const panel = kit.svg("g", {}, root);
-    kit.text(panel, 820, 70, say(ctx, "readoutKappa"), { class: "rf-label askr-hl-2" });
-    kit.text(panel, 820, 106, model.rate(model.KAPPA_R), { class: "rf-label rf-big rf-strong askr-hl-2" });
-    kit.text(panel, 820, 170, say(ctx, "t1"), { class: "rf-label askr-hl-1" });
-    const t1Value = kit.text(panel, 820, 210, "", { class: "rf-label rf-big rf-strong askr-hl-1" });
-    kit.text(panel, 820, 250, say(ctx, "bandpassOnly"), { class: "rf-label rf-small rf-muted", "data-askr-from": 1 });
+    kit.text(panel, 820, 56, say(ctx, "readoutKappa"), { class: "rf-label askr-hl-2" });
+    kit.text(panel, 820, 90, model.rate(model.KAPPA_R), { class: "rf-label rf-big rf-strong askr-hl-2" });
+    kit.text(panel, 820, 134, say(ctx, "qubitKappa"), { class: "rf-label askr-hl-2" });
+    const kappaValue = kit.text(panel, 820, 168, "", { class: "rf-label rf-big rf-strong askr-hl-2" });
+    kit.text(panel, 820, 212, say(ctx, "t1"), { class: "rf-label askr-hl-1" });
+    const t1Value = kit.text(panel, 820, 246, "", { class: "rf-label rf-big rf-strong askr-hl-1" });
+    kit.text(panel, 820, 284, say(ctx, "bandpassOnly"), { class: "rf-label rf-small rf-muted", "data-askr-from": 1 });
 
-    let step = 0;
-    const render = () => {
-      const fz = Number(slider?.value ?? 6.4);
+    let moveFrom = null; // the slider value before step 2, while the zero is moving or parked on ω_q
+    let moving = false;
+    let drawn = null;
+    const setSlider = (fz) => {
+      if (slider) slider.value = fz.toFixed(2);
+    };
+    const show = (step, fz) => {
       if (output) output.textContent = `${fz.toFixed(2)} GHz`;
-      const ratio = (f) => model.coupling(f, fz) / model.coupling(model.F_R, fz);
-      kit.set(trace, { d: model.sample(plot, ratio, 4.5, 9.5, 801) });
+      if (fz !== drawn) {
+        kit.set(trace, { d: model.sample(plot, (f) => model.kappaBoth(f, fz), 4.5, 9.5, 801) });
+        drawn = fz;
+      }
       kit.set(zeroLine, { x1: plot.px(fz), x2: plot.px(fz) });
       kit.set(zeroLabel, { x: plot.px(fz) + (fz < model.F_Q ? -10 : 10), "text-anchor": fz < model.F_Q ? "end" : "start" });
-      const kappaQubit = model.kappaBandpass(model.F_Q) * model.notch(model.F_Q, fz);
+      const kappaQubit = model.kappaBoth(model.F_Q, fz);
+      kit.set(qubitDot, { cy: plot.py(kappaQubit) });
+      kit.write(kappaValue, step >= 1 ? model.rate(kappaQubit) : say(ctx, "hidden"));
       kit.write(t1Value, step >= 1 ? model.time(model.t1(model.purcell(kappaQubit))) : say(ctx, "hidden"));
     };
-    slider?.addEventListener("input", render);
+    const timer = kit.timed(ctx, (step, seconds) => {
+      let fz = Number(slider?.value ?? 6.4);
+      if (moving) {
+        const u = kit.easeInOut(seconds / MOVE);
+        fz = kit.lerp(moveFrom, model.F_Q, u);
+        setSlider(fz);
+        if (u >= 1) {
+          moving = false;
+          fz = model.F_Q;
+          setSlider(fz);
+        }
+      }
+      show(step, fz);
+    }, {
+      onStep(next, previous) {
+        if (next >= 2 && previous < 2) {
+          moveFrom = Number(slider?.value ?? 6.4);
+          moving = true;
+        } else if (next < 2 && previous >= 2 && moveFrom !== null) {
+          moving = false;
+          setSlider(moveFrom);
+          moveFrom = null;
+        }
+      }
+    });
+    slider?.addEventListener("input", () => {
+      moving = false; // a hand on the slider takes over from the move
+      timer.render();
+    });
     if (slider) kit.keepKeys(slider, kit.SLIDER_KEYS);
-    render();
     return {
-      step(next) {
-        step = next;
-        render();
-      },
-      redraw: render,
-      still: render
+      ...timer,
+      stop() {
+        if (moveFrom !== null) setSlider(moveFrom);
+        moveFrom = null;
+        moving = false;
+        timer.stop();
+      }
     };
   });
 })();

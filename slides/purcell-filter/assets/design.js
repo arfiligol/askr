@@ -29,8 +29,8 @@
     passAxis: { en: "filter passband (normalised)", "zh-TW": "filter 通帶（歸一化）" },
     frequency: { en: "*ω*/2π (GHz)", "zh-TW": "*ω*/2π（GHz）" },
     offAria: {
-      en: "Protection against Purcell decay, on a logarithmic scale, against the qubit's offset from the notch's zero. The notch protects far more near the zero and falls off as the offset squared; the bandpass filter gives about a hundredfold everywhere. They cross near 100 MHz.",
-      "zh-TW": "對 Purcell 衰減的保護倍數（對數座標），對 qubit 偏離零點的距離作圖。凹口在零點附近保護得多得多，隨偏移的平方下降；bandpass filter 到處都是約一百倍。兩者在約 100 MHz 交會。"
+      en: "Protection against Purcell decay, on a logarithmic scale, against the qubit's offset from the notch's zero. The notch protects far more near the zero and falls off as the offset squared; the bandpass filter gives about a hundredfold everywhere, a little more below the zero and a little less above. The notch wins from about 84 MHz below the zero to about 103 MHz above it.",
+      "zh-TW": "對 Purcell 衰減的保護倍數（對數座標），對 qubit 偏離零點的距離作圖。凹口在零點附近保護得多得多，隨偏移的平方下降；bandpass filter 到處都是約一百倍，零點以下略多、以上略少。從零點以下約 84 MHz 到以上約 103 MHz，凹口勝。"
     },
     protection: { en: "protection *κ*_{*r*}/*κ*(*ω*_{*q*}) (log)", "zh-TW": "保護倍數 *κ*_{*r*}/*κ*(*ω*_{*q*})（對數）" },
     offset: { en: "qubit offset from the zero *δ*/2π (MHz)", "zh-TW": "qubit 偏離零點 *δ*/2π（MHz）" },
@@ -113,11 +113,22 @@
   // ---- Deep, but off target ----
   const protectionNotch = (delta) => 1 / model.notch(model.F_Q + delta, model.F_Q);
   const protectionBandpass = (delta) => model.KAPPA_R / model.kappaBandpass(model.F_Q + delta);
-  const crossing = (() => {
-    let delta = 0;
-    while (protectionNotch(delta) > protectionBandpass(delta) && delta < 0.5) delta += 0.001;
-    return delta; // GHz, on the positive side
-  })();
+  // Where the notch stops winning, found on each side on its own: neither curve
+  // is symmetric about the zero (the bandpass protects more below the qubit,
+  // farther from ω_f), so the two edges differ (about −84 and +103 MHz).
+  const crossing = (direction) => {
+    let inside = 0;
+    let outside = 0.5 * direction;
+    for (let i = 0; i < 60; i += 1) {
+      const middle = (inside + outside) / 2;
+      if (protectionNotch(middle) > protectionBandpass(middle)) inside = middle;
+      else outside = middle;
+    }
+    return inside * 1000; // MHz
+  };
+  const NOTCH_FROM = crossing(-1);
+  const NOTCH_TO = crossing(1);
+  const signed = (mhz) => `${mhz > 0 ? "+" : mhz < 0 ? "−" : ""}${Math.abs(Math.round(mhz))} MHz`;
 
   window.AskrMotion.define("pf-off-target", (host, ctx) => {
     const stage = host.closest(".rf-stage");
@@ -135,7 +146,9 @@
     kit.text(root, BOX.right, BOX.bottom + 52, say(ctx, "offset"), { class: "rf-label rf-small rf-muted", "text-anchor": "end" });
 
     const wins = kit.svg("g", { "data-askr-from": 2 }, root);
-    kit.svg("rect", { x: plot.px(-crossing * 1000), y: BOX.top, width: plot.px(crossing * 1000) - plot.px(-crossing * 1000), height: BOX.bottom - BOX.top, class: "rf-fill askr-hl-4", opacity: 0.12 }, wins);
+    kit.svg("rect", { x: plot.px(NOTCH_FROM), y: BOX.top, width: plot.px(NOTCH_TO) - plot.px(NOTCH_FROM), height: BOX.bottom - BOX.top, class: "rf-fill askr-hl-4", opacity: 0.12 }, wins);
+    kit.text(wins, plot.px(NOTCH_FROM) - 6, BOX.top + 18, signed(NOTCH_FROM), { class: "rf-label rf-small askr-hl-4", "text-anchor": "end" });
+    kit.text(wins, plot.px(NOTCH_TO) + 6, BOX.top + 18, signed(NOTCH_TO), { class: "rf-label rf-small askr-hl-4" });
     kit.text(wins, plot.px(0), BOX.bottom - 12, say(ctx, "notchWins"), { class: "rf-label rf-small askr-hl-4", "text-anchor": "middle" });
     kit.text(wins, plot.px(-220), BOX.bottom - 12, say(ctx, "bandpassWins"), { class: "rf-label rf-small askr-hl-3", "text-anchor": "middle" });
     kit.text(wins, plot.px(220), BOX.bottom - 12, say(ctx, "bandpassWins"), { class: "rf-label rf-small askr-hl-3", "text-anchor": "middle" });
@@ -153,7 +166,7 @@
     let step = 0;
     const render = () => {
       const delta = Number(slider?.value ?? 100);
-      if (output) output.textContent = `${delta > 0 ? "+" : delta < 0 ? "−" : ""}${Math.abs(delta)} MHz`;
+      if (output) output.textContent = signed(delta);
       const pn = protectionNotch(delta / 1000);
       const pb = protectionBandpass(delta / 1000);
       if (notchOut) notchOut.textContent = step >= 1 ? model.factor(pn) : "?";

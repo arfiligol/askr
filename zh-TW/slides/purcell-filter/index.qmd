@@ -580,7 +580,10 @@ Spring et al. 讓讀出 resonator 與 filter resonator 沿一段多導體傳輸�
 ::::
 
 ::: rf-source
-文件站的 bandpass $\class{askr-hl-2}{\kappa(\omega)}$ 乘上 $|Y_c(\omega)/Y_c(\omega_r)|^2$，保持 $\class{askr-hl-2}{\kappa(\omega_r)=\kappa_r}$（SCQ Design 文件站 · purcell-filter 第 4 步，把耦合電容換成 $Y_c$）。[示意]{.rf-tag} 零點在實軸下方 10 MHz；$g$、$\Delta$、$\kappa_r$、$\kappa_f$ 用文件站的值。
+文件站的 bandpass $\class{askr-hl-2}{\kappa(\omega)}$ 乘上 $|Y_c(\omega)/Y_c(\omega_r)|^2$，保持 $\class{askr-hl-2}{\kappa(\omega_r)=\kappa_r}$（SCQ Design 文件站 · purcell-filter 第 4 步，把耦合電容換成 $Y_c$）。凹口只透過耦合進來：這是我們的示意模型，不是 Spring et al. 完整的 $Z_{21}$。[示意]{.rf-tag} 零點在實軸下方 10 MHz；$g$、$\Delta$、$\kappa_r$、$\kappa_f$ 用文件站的值。
+:::
+
+::: {.fragment .askr-cue}
 :::
 
 ::: {.fragment .askr-cue}
@@ -591,16 +594,19 @@ Spring et al. 讓讀出 resonator 與 filter resonator 沿一段多導體傳輸�
 :::
 
 ::: notes
-曲線是經過耦合區的 $|Z_{21}(\omega)|$，在讀出頻率歸一成 1，縱軸取對數。拉桿移動它的零點。右邊是讀出 resonator 在 $\omega_r$ 的損耗率，以及 qubit 的 Purcell 限制 $T_1$，按下去之前先藏起來。
+圖上畫的是讀出 resonator 的損耗率 $\kappa(\omega)$，和「改 κ(ω) 的形狀」、「兩層」同一條對數軸：細線是只有 bandpass filter，粗線再加上耦合的凹口，拉桿移動它的零點。塗色的那一段是讀出的通帶。右邊是 $\omega_r$ 的 $\kappa$、$\omega_q$ 的 $\kappa$ 與 qubit 的 Purcell 限制 $T_1$；後兩個在第一次按下去之前先藏起來。
+
+模型要講清楚：凹口只以耦合上的一個因子 $|Y_c(\omega)/Y_c(\omega_r)|^2$ 進來。這是我們建在文件站 bandpass 那一步上的示意模型，不是 Spring et al. 完整的 $Z_{21}$；後者還有隨頻率變的分母。兩者零點相同，而這一頁要講的就是零點。
 
 問大家：零點要放哪裡？讀出會不會受影響？然後再拖。零點一開始在 6.40 GHz，沒有對準。
 
-按一下：$T_1$ 讀數。可以試：
+按一下：$\kappa(\omega_q)$ 與 $T_1$ 讀數，拉桿在哪就算哪。可以試：
 
-- 6.40 GHz：約 310 µs，是只有 bandpass filter（161 µs）的兩倍。
-- 6.10 GHz：約 11 ms。
-- 6.00 GHz，正好在 qubit 上：約 1.4 s。深度只受零點離實軸多遠限制，這裡是 10 MHz。
-- 6.60 GHz，靠近 $\omega_r$：約 61 µs，比只有 bandpass 還差。零點靠近 $\omega_r$ 時，要保持 $\kappa_r$，耦合在每個頻率都得更強，$\omega_q$ 也一樣。
+- 6.40 GHz：$\kappa(\omega_q)/2\pi\approx51$ kHz，$T_1\approx310$ µs，是只有 bandpass filter（99 kHz、161 µs）的兩倍。
+- 6.10 GHz：約 1.4 kHz，$T_1\approx11$ ms。
+- 6.60 GHz，靠近 $\omega_r$：約 260 kHz，$T_1\approx61$ µs，比只有 bandpass 還差。零點靠近 $\omega_r$ 時，要保持 $\kappa_r$，耦合在每個頻率都得更強，$\omega_q$ 也一樣。
+
+再按一下：零點滑到 $\omega_q$，也就是標題答應的答案：$\kappa(\omega_q)/2\pi\approx11$ Hz，$T_1\approx1.4$ s。深度只受零點離實軸多遠限制，這裡是 10 MHz。拉桿還是可以拖，可以再把它拉偏；往回一步，拉桿回到原來的位置。
 
 讀出的數字始終不動：我們保持 $\kappa(\omega_r)=\kappa_r$，和文件站互動圖反解 $J$ 的做法一樣。
 
@@ -708,7 +714,7 @@ SCQ Design 文件站 · purcell-filter：四個讀出 resonator 共用一個 $Q_
 ```
 
 ::: {.pf-answer data-askr-from="2"}
-離零點約 ±90 MHz 以內，凹口勝。qubit 可調、或製程偏差大，就選 bandpass filter。
+從零點以下約 84 MHz 到以上約 103 MHz，凹口勝；在 +100 MHz 幾乎平手。qubit 可調、或製程偏差大，就選 bandpass filter。
 :::
 
 :::
@@ -737,9 +743,9 @@ SCQ Design 文件站 · purcell-filter：四個讀出 resonator 共用一個 $Q_
 
 問大家：$\delta/2\pi=+100$ MHz 時哪一個保護得多？多數人會選凹口。
 
-按一下：曲線與讀數。100 MHz 時兩者差不多，×87 對 ×82。30 MHz 時凹口 ×870、bandpass ×95；正好在零點上 ×8600。300 MHz 時凹口只剩 ×10，bandpass 還有 ×50。
+按一下：曲線與讀數。在 +100 MHz 幾乎平手：凹口險勝，×87 對 ×82。多數人以為會大勝，這正是可以停下來講的地方。30 MHz 時凹口 ×870、bandpass ×95；正好在零點上 ×8600。300 MHz 時凹口只剩 ×10，bandpass 還有 ×50。
 
-再按一下：各自贏在哪裡。±90 MHz 以內是凹口，外面是 bandpass。
+再按一下：各自贏在哪裡。從約 $-84$ MHz 到 $+103$ MHz 是凹口，兩端以外是 bandpass。這一段不對稱，因為 bandpass filter 的保護不是平的：qubit 往下、離 $\omega_f$ 更遠，保護更多（$-100$ MHz 時 ×122）；往上則較少（$+100$ MHz 時 ×82）。
 
 所以：固定頻率、能放到幾十 MHz 以內的 qubit，適合凹口。可調的 qubit，或幾個讀出 resonator 共用一條線時，適合 bandpass：通帶外幾乎任何頻率都受保護（SCQ Design，purcell-filter，自我測驗 5）。Reed et al. 的 stub 凹口也只保護落在它擋住那一段的 qubit。
 
@@ -747,7 +753,7 @@ SCQ Design 文件站 · purcell-filter：四個讀出 resonator 共用一個 $Q_
 
 常見誤解：「凹口越深越好。」深度只在零點上有用；偏了，保護照樣隨 $1/\delta^2$ 掉，和多深無關。
 
-推導（我們加的；文件站沒有這條曲線）。零點在實軸上或附近時，任何響應在零點附近都正比於 $\omega-\tilde\omega_z$（transmission-zero，式 ratio），所以經過凹口的耦合、以及 $\kappa\propto|Y_c|^2$，隨 $|\omega-\tilde\omega_z|^2=\delta^2+\epsilon^2$ 變，$\epsilon$ 是零點離實軸的距離。歸一成保持 $\kappa_r$：$P_{\mathrm{notch}}\approx\Delta_z^2/(\delta^2+\epsilon^2)$，$\Delta_z=(\omega_r^2-\omega_z^2)/2\omega_z\approx\omega_r-\omega_z$，這裡約 1 GHz。bandpass 給 $P_{\mathrm{bp}}=1+4(\omega_q-\omega_f)^2/\kappa_f^2$，約 101（文件站，式 result）。兩者在 $\Delta_z/\delta\approx\sqrt{101}$、$\delta\approx90$ MHz 交會。圖上算的是完整的式子，不是這些近似。
+推導（我們加的；文件站沒有這條曲線）。零點在實軸上或附近時，任何響應在零點附近都正比於 $\omega-\tilde\omega_z$（transmission-zero，式 ratio），所以經過凹口的耦合、以及 $\kappa\propto|Y_c|^2$，隨 $|\omega-\tilde\omega_z|^2=\delta^2+\epsilon^2$ 變，$\epsilon$ 是零點離實軸的距離。歸一成保持 $\kappa_r$：$P_{\mathrm{notch}}\approx\Delta_z^2/(\delta^2+\epsilon^2)$，$\Delta_z=(\omega_r^2-\omega_z^2)/2\omega_z\approx\omega_r-\omega_z$，這裡約 1 GHz。bandpass 給 $P_{\mathrm{bp}}=1+4(\omega_q-\omega_f)^2/\kappa_f^2$，約 101（文件站，式 result）。若 $P_{\mathrm{bp}}$ 固定約 101，兩者會在 $\Delta_z/\delta\approx\sqrt{101}$、兩側都約 $\delta\approx100$ MHz 交會。但 $P_{\mathrm{bp}}=1+4(\omega_q+\delta-\omega_f)^2/\kappa_f^2$ 隨 $\delta$ 變，凹口自己的曲線也略不對稱（$-100$ MHz 時 ×84、$+100$ MHz 時 ×87，來自 $Y_c$ 裡的 $1/\omega$），所以兩個邊界移到約 $-84$ 與 $+103$ MHz。圖上算的是完整的式子，兩個邊界各自求出。
 :::
 
 ### 兩層 {#two-layers data-askr-header='["設計","Bandpass 或凹口"]'}
@@ -800,7 +806,7 @@ $\omega_r$ 以上，疊起來的曲線反而比只有 bandpass 高：這個集�
 
 1. [你的 qubit 可以調 500 MHz。用凹口、bandpass filter，還是兩個都用？]{.rf-question}
 
-   [**提示。** 凹口只在零點附近有保護；這裡離開約 ±90 MHz，它就不如 bandpass filter。可調的 qubit 靠 bandpass filter。]{.rf-hint data-askr-from="1"}
+   [**提示。** 凹口只在零點附近有保護；這裡只有從零點以下約 84 MHz 到以上約 103 MHz，它才勝過 bandpass filter。可調的 qubit 靠 bandpass filter。]{.rf-hint data-askr-from="1"}
 
 1. [加了 bandpass filter，$T_1$ 卻沒變。可能哪裡出了問題？]{.rf-question}
 
@@ -893,7 +899,7 @@ $\omega_r$ 以上，疊起來的曲線反而比只有 bandpass 高：這個集�
 - J. Heinsoo et al., [Phys. Rev. Applied 10, 034040 (2018)](https://doi.org/10.1103/PhysRevApplied.10.034040)
 - P. A. Spring et al., [PRX Quantum 6, 020345 (2025)](https://doi.org/10.1103/PRXQuantum.6.020345)
 
-[報告裡的每個數字都是示意值，取自文件站的例子。]{.rf-muted-note}
+[報告裡的每個數字都是示意值：取自文件站的例子，只有零點離實軸的距離（$\epsilon/2\pi=10$ MHz）與鄰近的讀出 resonator（$\omega_r'/2\pi=7.2$ GHz）是這裡選的。]{.rf-muted-note}
 :::
 
 :::

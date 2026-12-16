@@ -580,7 +580,10 @@ Predict first: where should the zero sit, and what does it do to the readout?
 ::::
 
 ::: rf-source
-KB bandpass $\class{askr-hl-2}{\kappa(\omega)}$ times $|Y_c(\omega)/Y_c(\omega_r)|^2$, which keeps $\class{askr-hl-2}{\kappa(\omega_r)=\kappa_r}$ (SCQ Design KB · purcell-filter, step 4, with the coupling capacitor replaced by $Y_c$). [Illustrative]{.rf-tag} zero 10 MHz below the real axis; KB values for $g$, $\Delta$, $\kappa_r$, $\kappa_f$.
+KB bandpass $\class{askr-hl-2}{\kappa(\omega)}$ times $|Y_c(\omega)/Y_c(\omega_r)|^2$, which keeps $\class{askr-hl-2}{\kappa(\omega_r)=\kappa_r}$ (SCQ Design KB · purcell-filter, step 4, with the coupling capacitor replaced by $Y_c$). The notch enters only through the coupling: our illustrative model, not Spring et al.'s full $Z_{21}$. [Illustrative]{.rf-tag} zero 10 MHz below the real axis; KB values for $g$, $\Delta$, $\kappa_r$, $\kappa_f$.
+:::
+
+::: {.fragment .askr-cue}
 :::
 
 ::: {.fragment .askr-cue}
@@ -591,16 +594,19 @@ Where should the zero go?
 :::
 
 ::: notes
-The curve is $|Z_{21}(\omega)|$ through the coupled section, scaled to 1 at the readout frequency, on a log scale. The slider moves its zero. On the right: the readout resonator's loss rate at $\omega_r$, and the qubit's Purcell-limited $T_1$, hidden until the click.
+The plot is the readout resonator's loss rate $\kappa(\omega)$, on the same log axis as "Shape κ(ω)" and "Two layers": the thin curve is the bandpass filter alone, the thick one adds the coupling notch, whose zero the slider moves. The shaded band is the readout passband. On the right: $\kappa$ at $\omega_r$, $\kappa$ at $\omega_q$ and the qubit's Purcell-limited $T_1$; the last two stay hidden until the first click.
+
+Be honest about the model: the notch enters only as a factor on the coupling, $|Y_c(\omega)/Y_c(\omega_r)|^2$. That is our illustrative model, built on the KB's bandpass step; it is not Spring et al.'s full $Z_{21}$, which has a frequency-dependent denominator. It shares the zero, which is what this slide is about.
 
 Ask the room: where does the zero go, and does the readout suffer? Then drag. The zero starts at 6.40 GHz, off target.
 
-Click: the $T_1$ readout. Good settings:
+Click 1: the $\kappa(\omega_q)$ and $T_1$ readouts, wherever the slider is. Good settings:
 
-- 6.40 GHz: about 310 µs, twice the bandpass filter alone (161 µs).
-- 6.10 GHz: about 11 ms.
-- 6.00 GHz, on the qubit: about 1.4 s. The depth is limited only by how far the zero sits below the axis, 10 MHz here.
-- 6.60 GHz, close to $\omega_r$: about 61 µs, worse than the bandpass alone. To keep $\kappa_r$ with a zero next door, the coupling must be stronger everywhere, including at $\omega_q$.
+- 6.40 GHz: $\kappa(\omega_q)/2\pi\approx51$ kHz, $T_1\approx310$ µs, twice the bandpass filter alone (99 kHz, 161 µs).
+- 6.10 GHz: about 1.4 kHz, $T_1\approx11$ ms.
+- 6.60 GHz, close to $\omega_r$: about 260 kHz, $T_1\approx61$ µs, worse than the bandpass alone. To keep $\kappa_r$ with a zero next door, the coupling must be stronger everywhere, including at $\omega_q$.
+
+Click 2: the zero slides onto $\omega_q$, the answer the title promises: $\kappa(\omega_q)/2\pi\approx11$ Hz and $T_1\approx1.4$ s. The depth is limited only by how far the zero sits below the axis, 10 MHz here. The slider stays live, so you can still pull it off target; stepping back puts it where it was.
 
 The readout number never moves: we keep $\kappa(\omega_r)=\kappa_r$, as the knowledge base's explorer does when it solves for $J$.
 
@@ -708,7 +714,7 @@ The zero sits at the design $\class{askr-hl-1}{\omega_q}$, but the qubit lands 1
 ```
 
 ::: {.pf-answer data-askr-from="2"}
-Within about ±90 MHz of the zero, the notch wins. A tunable qubit or a large fabrication spread favours the bandpass filter.
+The notch wins from about 84 MHz below the zero to 103 MHz above it; at +100 MHz it is almost a tie. A tunable qubit or a large fabrication spread favours the bandpass filter.
 :::
 
 :::
@@ -737,9 +743,9 @@ Protection here means how much less the qubit leaks than with no filter at the s
 
 Ask: at $\delta/2\pi=+100$ MHz, which protects more? Most people pick the notch.
 
-Click 1: the curves and the readouts. At 100 MHz they are about equal, ×87 against ×82. At 30 MHz the notch gives ×870 against ×95; on the zero, ×8600. At 300 MHz the notch is down to ×10 while the bandpass still gives ×50.
+Click 1: the curves and the readouts. At +100 MHz it is almost a tie: the notch still wins, narrowly, ×87 against ×82. Most of the room expected a landslide; this is the teaching moment. At 30 MHz the notch gives ×870 against ×95; on the zero, ×8600. At 300 MHz the notch is down to ×10 while the bandpass still gives ×50.
 
-Click 2: where each wins. Within about ±90 MHz, the notch. Beyond, the bandpass.
+Click 2: where each wins. The notch from about $-84$ MHz to $+103$ MHz; beyond either edge, the bandpass. The band is lopsided because the bandpass filter's protection is not flat: below the qubit, farther from $\omega_f$, it is larger (×122 at $-100$ MHz); above it, smaller (×82 at $+100$ MHz).
 
 So: a fixed-frequency qubit that you can place within tens of megahertz favours the notch. A tunable qubit, or several readout resonators sharing a line, favours the bandpass, which protects everywhere outside its passband (SCQ Design, purcell-filter, self-test 5). Reed et al.'s stub notch protected only qubits inside its stopband.
 
@@ -747,7 +753,7 @@ Transition: "Why choose? Stack them."
 
 Common misconception: "a deeper notch is always better". Depth buys protection only at the zero; off target, the protection falls as $1/\delta^2$ whatever the depth.
 
-Derivation (ours; the KB does not give this curve). Near a zero on or near the real axis, any response is proportional to $\omega-\tilde\omega_z$ (transmission-zero, eq. ratio), so the coupling through the notch, and with it $\kappa\propto|Y_c|^2$, goes as $|\omega-\tilde\omega_z|^2=\delta^2+\epsilon^2$, where $\epsilon$ is the zero's distance below the axis. Normalised to keep $\kappa_r$: $P_{\mathrm{notch}}\approx\Delta_z^2/(\delta^2+\epsilon^2)$, with $\Delta_z=(\omega_r^2-\omega_z^2)/2\omega_z\approx\omega_r-\omega_z$, 1 GHz here. The bandpass gives $P_{\mathrm{bp}}=1+4(\omega_q-\omega_f)^2/\kappa_f^2$, about 101 (KB, eq. result). They cross where $\Delta_z/\delta\approx\sqrt{101}$, $\delta\approx90$ MHz. The figure evaluates the full expressions, not these approximations.
+Derivation (ours; the KB does not give this curve). Near a zero on or near the real axis, any response is proportional to $\omega-\tilde\omega_z$ (transmission-zero, eq. ratio), so the coupling through the notch, and with it $\kappa\propto|Y_c|^2$, goes as $|\omega-\tilde\omega_z|^2=\delta^2+\epsilon^2$, where $\epsilon$ is the zero's distance below the axis. Normalised to keep $\kappa_r$: $P_{\mathrm{notch}}\approx\Delta_z^2/(\delta^2+\epsilon^2)$, with $\Delta_z=(\omega_r^2-\omega_z^2)/2\omega_z\approx\omega_r-\omega_z$, 1 GHz here. The bandpass gives $P_{\mathrm{bp}}=1+4(\omega_q-\omega_f)^2/\kappa_f^2$, about 101 (KB, eq. result). With a flat $P_{\mathrm{bp}}\approx101$ they would cross where $\Delta_z/\delta\approx\sqrt{101}$, near $\delta\approx100$ MHz on both sides. But $P_{\mathrm{bp}}=1+4(\omega_q+\delta-\omega_f)^2/\kappa_f^2$ changes with $\delta$, and the notch's own curve is slightly lopsided too (×84 at $-100$ MHz, ×87 at $+100$ MHz, from the $1/\omega$ in $Y_c$), so the edges move to about $-84$ and $+103$ MHz. The figure evaluates the full expressions and finds each edge on its own.
 :::
 
 ### Two layers {#two-layers data-askr-header='["Design","Bandpass or notch"]'}
@@ -798,7 +804,7 @@ Derivation: $\kappa_{\mathrm{both}}(\omega)=\kappa_{\mathrm{bp}}(\omega)\,|Y_c(\
 
 1. [Your qubit tunes over 500 MHz. Notch, bandpass filter, or both?]{.rf-question}
 
-   [**Hint.** A notch protects only near its zero; here, beyond about ±90 MHz it gives less than the bandpass filter. A tunable qubit leans on the bandpass filter.]{.rf-hint data-askr-from="1"}
+   [**Hint.** A notch protects only near its zero; here it beats the bandpass filter only from about 84 MHz below the zero to 103 MHz above it. A tunable qubit leans on the bandpass filter.]{.rf-hint data-askr-from="1"}
 
 1. [You add a bandpass filter, and $T_1$ does not change. What could be wrong?]{.rf-question}
 
@@ -891,7 +897,7 @@ No derivation on this slide.
 - J. Heinsoo et al., [Phys. Rev. Applied 10, 034040 (2018)](https://doi.org/10.1103/PhysRevApplied.10.034040)
 - P. A. Spring et al., [PRX Quantum 6, 020345 (2025)](https://doi.org/10.1103/PRXQuantum.6.020345)
 
-[Every number in the talk is illustrative, taken from the KB's examples.]{.rf-muted-note}
+[Every number in the talk is illustrative: from the KB's examples, except the zero's distance below the axis ($\epsilon/2\pi=10$ MHz) and the neighbouring readout ($\omega_r'/2\pi=7.2$ GHz), chosen here.]{.rf-muted-note}
 :::
 
 :::
