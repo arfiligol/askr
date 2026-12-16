@@ -153,16 +153,14 @@ The check does not use the network for the deck: it answers the MathJax requests
 
 `publish-npm.yml` publishes the package when a GitHub Release is published. It uses npm Trusted Publishing: the job has `id-token: write`, Node 22.14 or later and npm 11.5.1 or later, and the repository holds no npm token. It builds `dist/`, checks that the release tag is `v<package.json version>`, and runs `npm publish` in `packages/askr-slides`. "Run workflow" (`workflow_dispatch`) runs the same steps with `npm publish --dry-run`. Locally, `python3 _scripts/build_npm_slides.py`, then `cd packages/askr-slides && npm pack --dry-run` lists the files.
 
-Trusted Publishing can only be set for a package that exists, so the first publish is done once by the Human from the npm account `ili-chiu`:
+The workflow skips the publish, with a log line, when `npm view askr-slides@<version> version` already returns that version, so a re-run or the Human's manual first publish never fails it. Trusted Publishing can only be set for a package that exists, so the order is:
 
-```bash
-python3 _scripts/build_npm_slides.py
-cd packages/askr-slides && npm publish
-```
+1. The release bump sets `_extensions/askr/_extension.yml` and `packages/askr-slides/package.json` (and every doc `askr-slides@<version>` URL; `check_consistency.py` lists them) to the new version.
+2. After the bump merges, the Human runs once, from the npm account `ili-chiu`: `python3 _scripts/build_npm_slides.py && cd packages/askr-slides && npm publish`.
+3. On npmjs.com, the Human adds the trusted publisher to the package: GitHub Actions, repository `arfiligol/askr`, workflow `publish-npm.yml`. Add `arfiligol` as an owner with `npm owner add arfiligol askr-slides` once that account is restored.
+4. Later releases publish automatically when the GitHub Release is published.
 
-Then, on npmjs.com, add the trusted publisher to the package: GitHub Actions, repository `arfiligol/askr`, workflow `publish-npm.yml`. Add `arfiligol` as an owner with `npm owner add arfiligol askr-slides` once that account is restored. Later versions publish from the Release.
-
-A release bump updates `packages/askr-slides/package.json` with the other version copies; `check_consistency.py` fails when it differs from `_extensions/askr/_extension.yml`, and also when a doc's `askr-slides@<version>` URL differs. jsDelivr serves a version only after it is published, so publish the Release before announcing a deck that pins it.
+jsDelivr serves a version only after it is published, so publish before announcing a deck that pins it.
 
 ## Branches and delivery
 

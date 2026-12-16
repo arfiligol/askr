@@ -56,6 +56,20 @@ jobs:
           test "v${version}" = "${GITHUB_REF_NAME}" \
             || { echo "Release ${GITHUB_REF_NAME} does not match package.json version ${version}" >&2; exit 1; }
 
+      # A version npm already has cannot be published again; a re-run or a manual
+      # first publish by the Human then ends here instead of failing.
+      - name: Is this version already on npm
+        id: npm
+        run: |
+          version="$(node -p "require('./packages/askr-slides/package.json').version")"
+          if [ "$(npm view "askr-slides@${version}" version 2>/dev/null)" = "${version}" ]; then
+            echo "askr-slides@${version} is already on npm; skipping the publish."
+            echo "published=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "askr-slides@${version} is not on npm yet."
+            echo "published=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Build dist
         run: python3 _scripts/build_npm_slides.py
 
@@ -69,6 +83,6 @@ jobs:
         run: npm publish --dry-run
 
       - name: Publish
-        if: ${{ github.event_name == 'release' }}
+        if: ${{ github.event_name == 'release' && steps.npm.outputs.published == 'false' }}
         working-directory: packages/askr-slides
         run: npm publish

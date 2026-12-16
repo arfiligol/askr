@@ -72,6 +72,8 @@ DIST_LICENSES = {
     "askr-mit.txt": LICENSE_NOTICE_SOURCES["askr-mit.txt"],
     "quarto-mit.txt": LICENSE_NOTICE_SOURCES["quarto-mit.txt"],
     "source-sans-ofl.txt": LICENSE_NOTICE_SOURCES["source-sans-ofl.txt"],
+    "reveal-menu-mit.txt": LICENSE_NOTICE_SOURCES["reveal-menu-mit.txt"],
+    "reveal-pdfexport-mit.txt": LICENSE_NOTICE_SOURCES["reveal-pdfexport-mit.txt"],
 }
 
 SCRIPT = re.compile(r"<script>(.*?)</script>", re.DOTALL)
@@ -279,15 +281,16 @@ NOTICES = """# Third-party notices
 Plotly are not part of the package: a deck loads them from jsDelivr at the
 pinned versions, from their own npm packages and under their own licenses.
 
-| Material | License | Where it is in `dist/` |
-| --- | --- | --- |
-| Askr runtime and theme (`askr-slides.js`, `askr-theme-init.js`, `theme/askr-slides.css`, `tools/`) | MIT | `licenses/askr-mit.txt` |
-| Theme CSS compiled by Quarto on top of Reveal.js {reveal}'s `simple` theme | MIT (Quarto, Reveal.js) | `licenses/quarto-mit.txt`, `licenses/reveal-mit.txt` |
-| Source Sans fonts (`theme/fonts/source-sans-pro/`) | SIL OFL 1.1 | `licenses/source-sans-ofl.txt`, `theme/fonts/source-sans-pro/LICENSE` |
-| Quarto Reveal plugins (`quarto/`), copied unmodified from the pinned Quarto's output | MIT (Quarto) | `licenses/quarto-mit.txt` |
+| Material in `dist/` | License | Notice | Source |
+| --- | --- | --- | --- |
+| Askr runtime, theme and tools (`askr-slides.js`, `askr-theme-init.js`, `theme/askr-slides.css`, `tools/`) | MIT | `licenses/askr-mit.txt` | https://github.com/arfiligol/askr |
+| Theme CSS compiled by Quarto from Askr's SCSS on top of Reveal.js {reveal}'s `simple` theme | MIT (Quarto, Reveal.js) | `licenses/quarto-mit.txt`, `licenses/reveal-mit.txt` | https://github.com/quarto-dev/quarto-cli, https://github.com/hakimel/reveal.js |
+| Source Sans Pro fonts (`theme/fonts/source-sans-pro/`, woff files and CSS from Reveal.js) | SIL OFL 1.1 | `licenses/source-sans-ofl.txt`, `theme/fonts/source-sans-pro/LICENSE` | https://github.com/adobe-fonts/source-sans |
+| `quarto/reveal-menu/menu.js`, `menu.css` (reveal.js-menu, Greg Denehy) | MIT | `licenses/reveal-menu-mit.txt` | https://github.com/denehyg/reveal.js-menu (LICENSE) |
+| `quarto/reveal-menu/quarto-menu.*`, `quarto/quarto-support/`, `quarto/quarto-line-highlight/` (Quarto's own; line highlight is adapted from Reveal.js's highlight plugin) | MIT (Quarto, Reveal.js) | `licenses/quarto-mit.txt`, `licenses/reveal-mit.txt` | https://github.com/quarto-dev/quarto-cli |
+| `quarto/pdf-export/pdfexport.js` (reveal-pdfexport, Sören Weber, as shipped by Quarto) | MIT | `licenses/reveal-pdfexport-mit.txt` | https://github.com/McShelby/reveal-pdfexport (LICENSE) |
 
-The Quarto menu plugin (`quarto/reveal-menu/`) is built on the MIT-licensed
-reveal.js-menu plugin; Quarto keeps no separate notice for it.
+The Quarto plugins are copied unmodified from the pinned Quarto's output.
 
 Loaded from the CDN, not redistributed: Reveal.js {reveal} (MIT), MathJax {mathjax}
 and its New Computer Modern font package (Apache-2.0), and, when a deck uses

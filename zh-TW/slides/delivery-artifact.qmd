@@ -19,7 +19,7 @@ Claude 的成品工具規定：Agent 發布自己沒寫的檔案前，必須讀�
 
 ## 怎麼做 {#make}
 
-Askr 的 runtime 與主題是 npm 套件 [`askr-slides`](https://www.npmjs.com/package/askr-slides)，版本號與 Askr 相同。下面的範例都固定在 `0.19.0`，請換成你使用的 Askr 版本。
+Askr 的 runtime 與主題是 npm 套件 [`askr-slides`](https://www.npmjs.com/package/askr-slides)，版本號跟隨 Askr 的發行版：Askr `X.Y.Z` 對應 `askr-slides@X.Y.Z`。下面的範例都固定在 `0.19.0`，請換成你使用的 Askr 版本。
 
 ### HTML 路線 {#html-path}
 

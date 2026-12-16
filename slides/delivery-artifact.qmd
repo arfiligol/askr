@@ -19,7 +19,7 @@ Claude's artifact tool asks an agent to read every file it publishes that it did
 
 ## How to make it {#make}
 
-The Askr runtime and theme are the npm package [`askr-slides`](https://www.npmjs.com/package/askr-slides). Its version is Askr's version; every example below pins `0.19.0`, so use the version of the Askr you work with.
+The Askr runtime and theme are the npm package [`askr-slides`](https://www.npmjs.com/package/askr-slides). Its version follows the Askr release: the package for Askr `X.Y.Z` is `askr-slides@X.Y.Z`. Every example below pins `0.19.0`; use the version of the Askr you work with.
 
 ### HTML path {#html-path}
 
