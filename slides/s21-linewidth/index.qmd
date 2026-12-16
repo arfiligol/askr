@@ -55,7 +55,7 @@ A sweep of $\class{rf-accent}{S_{21}}$ comes back as magnitude, phase and an IQ 
 ::::
 
 ::: rf-source
-SCQ Design KB · resonator-spectroscopy. $\class{askr-hl-1}{\omega_r}$ resonance frequency, $\class{askr-hl-1}{Q_l}$ loaded quality factor (all losses), $\class{askr-hl-2}{Q_c}$ coupling and $\class{askr-hl-3}{Q_i}$ internal quality factor. [Synthetic]{.rf-tag} the deck's sweep, from the KB model plus noise; values in the notes.
+SCQ Design KB · resonator-spectroscopy. $\class{rf-accent}{S_{21}}$ transmission from port 1 to port 2, $\class{askr-hl-1}{\omega_r}$ resonance frequency, $\class{askr-hl-1}{Q_l}$ loaded quality factor (all losses), $\class{askr-hl-2}{Q_c}$ coupling and $\class{askr-hl-3}{Q_i}$ internal quality factor. [Synthetic]{.rf-tag} the deck's sweep, from the KB model plus noise; values in the notes.
 :::
 
 ::: {.fragment .askr-cue}
@@ -441,7 +441,7 @@ $$\frac{1}{\class{askr-hl-1}{Q_l}}=\frac{1}{\class{askr-hl-3}{Q_i}}+\frac{1}{\cl
 ::::
 
 ::: rf-source
-SCQ Design KB · quality-factor (sum of losses); resonator-spectroscopy, step 5: matched, $\class{rf-accent}{S_{\mathrm{norm}}}(\class{askr-hl-1}{\omega_r})=\class{askr-hl-1}{Q_l}/\class{askr-hl-3}{Q_i}$. Over-coupled: $\class{askr-hl-2}{\kappa_{\mathrm{ext}}}>\class{askr-hl-3}{\kappa_{\mathrm{int}}}$ (KB feedline-coupling-linewidth, after Göppl et al. 2008). [Illustrative]{.rf-tag} matched, $\class{askr-hl-2}{\phi}=0$, at 6 GHz.
+SCQ Design KB · quality-factor (sum of losses); resonator-spectroscopy, step 5: matched, $\class{rf-accent}{S_{\mathrm{norm}}}(\class{askr-hl-1}{\omega_r})=\class{askr-hl-1}{Q_l}/\class{askr-hl-3}{Q_i}$. Over-coupled: external linewidth $\class{askr-hl-2}{\kappa_{\mathrm{ext}}}$ above internal $\class{askr-hl-3}{\kappa_{\mathrm{int}}}$ (KB feedline-coupling-linewidth, after Göppl et al. 2008). [Illustrative]{.rf-tag} matched, $\class{askr-hl-2}{\phi}=0$, at 6 GHz.
 :::
 
 ::: {.fragment .askr-cue}

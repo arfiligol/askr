@@ -55,7 +55,7 @@ format:
 ::::
 
 ::: rf-source
-SCQ Design 文件站 · resonator-spectroscopy。$\class{askr-hl-1}{\omega_r}$ 共振頻率，$\class{askr-hl-1}{Q_l}$ 負載品質因子（所有損耗），$\class{askr-hl-2}{Q_c}$ 耦合與 $\class{askr-hl-3}{Q_i}$ 內部品質因子。[合成資料]{.rf-tag} 本場的掃頻，由文件站的模型加雜訊產生；數值見備忘錄。
+SCQ Design 文件站 · resonator-spectroscopy。$\class{rf-accent}{S_{21}}$ 從埠 1 到埠 2 的穿透，$\class{askr-hl-1}{\omega_r}$ 共振頻率，$\class{askr-hl-1}{Q_l}$ 負載品質因子（所有損耗），$\class{askr-hl-2}{Q_c}$ 耦合與 $\class{askr-hl-3}{Q_i}$ 內部品質因子。[合成資料]{.rf-tag} 本場的掃頻，由文件站的模型加雜訊產生；數值見備忘錄。
 :::
 
 ::: {.fragment .askr-cue}
@@ -441,7 +441,7 @@ $$\frac{1}{\class{askr-hl-1}{Q_l}}=\frac{1}{\class{askr-hl-3}{Q_i}}+\frac{1}{\cl
 ::::
 
 ::: rf-source
-SCQ Design 文件站 · quality-factor（損耗相加）；resonator-spectroscopy 第 5 步：匹配時 $\class{rf-accent}{S_{\mathrm{norm}}}(\class{askr-hl-1}{\omega_r})=\class{askr-hl-1}{Q_l}/\class{askr-hl-3}{Q_i}$。過耦合：$\class{askr-hl-2}{\kappa_{\mathrm{ext}}}>\class{askr-hl-3}{\kappa_{\mathrm{int}}}$（文件站 feedline-coupling-linewidth，依 Göppl et al. 2008）。[示意]{.rf-tag} 匹配，$\class{askr-hl-2}{\phi}=0$，6 GHz。
+SCQ Design 文件站 · quality-factor（損耗相加）；resonator-spectroscopy 第 5 步：匹配時 $\class{rf-accent}{S_{\mathrm{norm}}}(\class{askr-hl-1}{\omega_r})=\class{askr-hl-1}{Q_l}/\class{askr-hl-3}{Q_i}$。過耦合：外部線寬 $\class{askr-hl-2}{\kappa_{\mathrm{ext}}}$ 大於內部線寬 $\class{askr-hl-3}{\kappa_{\mathrm{int}}}$（文件站 feedline-coupling-linewidth，依 Göppl et al. 2008）。[示意]{.rf-tag} 匹配，$\class{askr-hl-2}{\phi}=0$，6 GHz。
 :::
 
 ::: {.fragment .askr-cue}

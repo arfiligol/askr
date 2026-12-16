@@ -121,6 +121,8 @@ website:
               href: slides/examples/agent-round.qmd
             - text: qubit 住在凹口裡
               href: slides/examples/purcell-filter.qmd
+            - text: 讀懂一個共振
+              href: slides/examples/s21-linewidth.qmd
             - text: 浮接式 2Q1C
               href: slides/examples/floating-2q1c.qmd
             - text: 學術簡報

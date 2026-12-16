@@ -44,5 +44,5 @@ Askr 簡報是 Reveal.js 簡報，內建四套配色（各有淺色與深色）�
 
 ## 範例與操作說明
 
-- [範例](examples.qmd)把每份範例簡報做成一張卡片：Ramsey、Agent 一輪工作與 Purcell filter 的動畫簡報、2Q1C 文章與簡報、學術簡報與動畫範例。每份簡報都有自己的頁面，附預覽與各種配色的連結。
+- [範例](examples.qmd)把每份範例簡報做成一張卡片：Ramsey、Agent 一輪工作、Purcell filter 與 S₂₁ 線寬的動畫簡報、2Q1C 文章與簡報、學術簡報與動畫範例。每份簡報都有自己的頁面，附預覽與各種配色的連結。
 - [操作說明](controls.qmd)介紹播放導覽與講者工具。
