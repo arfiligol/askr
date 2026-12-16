@@ -132,6 +132,8 @@ website:
               href: slides/delivery-portable.qmd
             - text: 放在 Quarto 網站
               href: slides/delivery-site.qmd
+            - text: Claude 成品版
+              href: slides/delivery-artifact.qmd
         - text: 呈現
           href: slides/controls.qmd
     - id: usage

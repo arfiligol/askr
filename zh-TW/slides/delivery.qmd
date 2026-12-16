@@ -3,7 +3,7 @@ title: 選擇交付方式
 description: 比較 Askr 簡報可以交付到哪裡，並選出適合觀眾的方式。
 ---
 
-寫作與交付是兩個獨立的選擇。寫作決定你怎麼編輯簡報（[Quarto](authoring-quarto.qmd) 或 [HTML](authoring-html.qmd)）；交付決定觀眾在哪裡看到它。交付方式在這裡選；如[總覽](index.qmd#matrix)所示，下面每一種都能搭配兩種寫法。
+寫作與交付是兩個獨立的選擇。寫作決定你怎麼編輯簡報（[Quarto](authoring-quarto.qmd) 或 [HTML](authoring-html.qmd)）；交付決定觀眾在哪裡看到它。交付方式在這裡選；[總覽](index.qmd#matrix)列出每一種交付方式支援哪些寫法。
 
 ::: {#offline-backup .callout-important}
 ## 重要的簡報，請隨身備一份離線檔
@@ -13,19 +13,20 @@ description: 比較 Askr 簡報可以交付到哪裡，並選出適合觀眾的�
 
 ## 比較交付方式
 
-| | [離線單檔](delivery-portable.qmd)（建議） | [Quarto 網站](delivery-site.qmd) |
-|---|---|---|
-| 在哪裡開啟 | 任何現代瀏覽器，直接從硬碟開啟（`file://`） | 瀏覽器，開啟網站網址 |
-| 需要網路嗎 | 投影片、圖與公式不需要。連往其他網站的連結仍需要 | 需要：頁面從網站載入，Quarto 簡報也從 CDN 載入 MathJax |
-| 講者檢視 | 直接用瀏覽器開啟時可以；沙箱檢視器擋下彈出視窗，所以不行 | 可以，需允許彈出視窗 |
-| 大小 | 單一檔案；沙箱檢視器最多接受 16 MiB | 由多個檔案組成的網站 |
-| 誰能發布 | 拿到檔案的人都能，不需要主機 | 經營網站的人 |
-| 最適合 | 離開網站的報告、會議電腦、附件 | 會持續更新、和文章放在一起的頁面 |
+| | [離線單檔](delivery-portable.qmd)（建議） | [Quarto 網站](delivery-site.qmd) | [Claude 成品版](delivery-artifact.qmd) |
+|---|---|---|---|
+| 在哪裡開啟 | 任何現代瀏覽器，直接從硬碟開啟（`file://`） | 瀏覽器，開啟網站網址 | Claude 成品集，用瀏覽器開啟 |
+| 需要網路嗎 | 投影片、圖與公式不需要。連往其他網站的連結仍需要 | 需要：頁面從網站載入，Quarto 簡報也從 CDN 載入 MathJax | 需要：Reveal.js、MathJax 與 Askr runtime 從 jsDelivr 載入固定版本 |
+| 講者檢視 | 直接用瀏覽器開啟時可以；沙箱檢視器擋下彈出視窗，所以不行 | 可以，需允許彈出視窗 | 不行。檢視器擋下彈出視窗，所以講者檢視被隱藏 |
+| 大小 | 單一檔案；沙箱檢視器最多接受 16 MiB | 由多個檔案組成的網站 | 很小（樣板約 7 KB）；成品集最多接受 16 MiB |
+| 誰能發布 | 拿到檔案的人都能，不需要主機 | 經營網站的人 | 有 Claude 成品工具的 Agent，由它發布（一開始為私人） |
+| 最適合 | 離開網站的報告、會議電腦、附件 | 會持續更新、和文章放在一起的頁面 | 讓 AI Agent 直接把簡報發布到成品集 |
 
 ## 依情境選擇
 
 - **預設：[離線單檔](delivery-portable.qmd)。** 這是最穩定的方式。內含版本固定並以 SHA-256 驗證，不需要網路，也不依賴任何 npm 套件或 CDN，投影片、圖與公式都能離線使用（罕見符號可能改用備用字型），在沙箱檢視器（例如 Claude 成品集）中同樣能顯示。
 - 簡報跟文章放在一起，而且觀眾能開網址：用[網站](delivery-site.qmd)。
+- 要讓 AI Agent 直接把簡報發布到 Claude 成品集：用 [Claude 成品版](delivery-artifact.qmd)。它的檔案不含第三方程式碼，Agent 讀得完也能發布，但觀看時需要網路與 CDN。請直接從樣板撰寫；Quarto 簡報不會轉換成它。
 - 兩者都要：發布網站，並從網站連結一個打包檔，讓講者檢視的**匯出 HTML** 下載它。
 
 每個交付頁的段落順序都一樣：什麼時候用、怎麼做、限制、怎麼確認做對了。
@@ -36,7 +37,7 @@ description: 比較 Askr 簡報可以交付到哪裡，並選出適合觀眾的�
 
 | 作品區 | 狀態 |
 |---|---|
-| Claude 成品集 | 已實測，支援。單檔可在其中開啟；能用與不能用的功能見[沙箱檢視器說明](delivery-portable.qmd#sandboxed-viewers) |
+| Claude 成品集 | 已實測，支援兩種方式：[Claude 成品版](delivery-artifact.qmd)，以及單檔，單檔可在其中開啟；能用與不能用的功能見[沙箱檢視器說明](delivery-portable.qmd#sandboxed-viewers) |
 | Codex | 尚未測試 |
 | ChatGPT | 尚未測試 |
 

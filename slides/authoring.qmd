@@ -5,6 +5,20 @@ description: Choose how to write an Askr deck, with Quarto or with HTML, then ad
 
 Writing is one of two choices. Here you decide how you edit the deck. Where the audience sees it is a separate choice: see [Delivery](delivery.qmd).
 
+List the requested files first. If the destinations are unclear, ask “Which versions do you need — Quarto source, offline playback, a Claude artifact, or another platform? Choose any combination.”
+
+For example, selecting the first three gives you the three files below. Plan the slides once, then write each version directly from its own starter. Do not convert one finished deck into another.
+
+| Example deliverable | Start here | How to check it |
+|---|---|---|
+| `talk.qmd` | [Quarto tutorial](authoring-quarto.qmd) | Render and inspect both the article and the slides |
+| `talk-offline.html` | [Standalone HTML starter](authoring-html.qmd) | Package it, move it to an empty folder and test Presenter View offline |
+| `talk-claude.html` | [Claude artifact template](delivery-artifact.qmd) | Check equations, animation and the timeline in the gallery |
+
+If the request also includes a ChatGPT gallery version, check its file and loading requirements first. Author a fourth file separately and verify it on that platform.
+
+**Compare by slide ID.** Check headings, chart data, equations, palette and animation order. For example, if step two highlights the inductor energy, every edition should highlight the same term. Report platform limits and any behavior you could not verify.
+
 ## Quarto project {#quarto-workflow}
 
 Use Quarto when you want one `.qmd` file to produce an article and a slide deck. The tutorial starts with a complete lesson and builds both formats together. [Follow the Quarto tutorial](authoring-quarto.qmd).
@@ -23,4 +37,4 @@ Pair language editions and synchronize interactive charts with the palette and p
 
 ## Then deliver it
 
-When the deck is written, [choose a delivery format](delivery.qmd): a Quarto site or an offline single file.
+When the deck is written, [choose a delivery format](delivery.qmd): an offline single file, a Quarto site or a Claude artifact build.

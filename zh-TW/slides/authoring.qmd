@@ -5,6 +5,20 @@ description: 選擇怎麼寫 Askr 簡報（Quarto 或 HTML），再加入動畫�
 
 寫作是兩個選擇之一。在這裡決定你怎麼編輯簡報；觀眾在哪裡看到它是另一個選擇，請看[交付](delivery.qmd)。
 
+先列出要交付的檔案。若需求尚未說明，請先問「需要 Quarto 原始檔、離線播放檔、Claude 成品，還是其他平台的版本？可以複選。」
+
+例如同時選前三項，就交付下列三份檔案。先共用一份逐頁大綱，再依各自的範本直接撰寫。不要把某一版的輸出轉成另一版。
+
+| 交付檔案範例 | 寫作起點 | 如何驗收 |
+|---|---|---|
+| `talk.qmd` | [Quarto 教學](authoring-quarto.qmd) | 建置後檢查文章與簡報 |
+| `talk-offline.html` | [獨立 HTML 範本](authoring-html.qmd) | 封裝後移至空資料夾，斷網開啟並測試講者檢視 |
+| `talk-claude.html` | [Claude 成品樣板](delivery-artifact.qmd) | 在成品集確認公式、動畫與時間軸 |
+
+若另指定 ChatGPT 作品集，請先確認該平台的檔案與載入限制，另寫第四份檔案，並在該平台驗證。
+
+**逐頁比對**　用相同的投影片 ID 對照各版，檢查標題、圖表資料、公式、配色和動畫順序。例如第二步醒目標示電感能量時，每份簡報都應標示同一項。把平台限制與尚未驗證的功能列在交付說明中。
+
 ## Quarto 專案 {#quarto-workflow}
 
 如果你想用同一份 `.qmd` 產生文章和簡報，從這條路線開始。教學提供完整教材範例，並帶你建置兩種格式。[前往 Quarto 教學](authoring-quarto.qmd)。
@@ -23,4 +37,4 @@ description: 選擇怎麼寫 Askr 簡報（Quarto 或 HTML），再加入動畫�
 
 ## 寫好之後交付
 
-簡報寫好後，[選擇交付方式](delivery.qmd)：Quarto 網站或離線單檔。
+簡報寫好後，[選擇交付方式](delivery.qmd)：離線單檔、Quarto 網站或 Claude 成品版。

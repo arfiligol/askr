@@ -13,6 +13,7 @@ from __future__ import annotations
 import base64
 import hashlib
 import mimetypes
+import re
 import shutil
 import subprocess
 from dataclasses import dataclass
@@ -22,6 +23,38 @@ from typing import NamedTuple
 
 ROOT = Path(__file__).resolve().parents[1]
 """The Askr checkout that contains these scripts."""
+
+EXTENSION = ROOT / "_extensions/askr"
+EXTENSION_METADATA = EXTENSION / "_extension.yml"
+
+SLIDES_PACKAGE = ROOT / "packages/askr-slides"
+"""The npm package `askr-slides`; its `dist/` is built, never committed."""
+
+JSDELIVR_NPM = "https://cdn.jsdelivr.net/npm/"
+"""The CDN prefix a sandboxed artifact viewer allows for scripts, styles and fonts."""
+
+# The slide runtime is these fragments, in this order: each is markup, styles and
+# one script. The HTML starter pastes them into a page; the npm package `askr-slides`
+# concatenates them into `askr-slides.js`. `slides-theme-init.html` runs in the head.
+SLIDE_FRAGMENTS = (
+    "slides-controls.html",
+    "slides-chrome.html",
+    "slides-motion.html",
+    "slides-timeline.html",
+    "slides-contents.html",
+    "slides-help.html",
+    "slides-laser.html",
+    "slides-presenter.html",
+)
+THEME_INIT_FRAGMENT = "slides-theme-init.html"
+
+
+def askr_version() -> str:
+    """Return the Askr release written in `_extensions/askr/_extension.yml`."""
+    for line in EXTENSION_METADATA.read_text(encoding="utf-8").splitlines():
+        if match := re.fullmatch(r"version:\s*[\"']?(\d+\.\d+\.\d+)[\"']?\s*", line):
+            return match.group(1)
+    raise SystemExit(f"{EXTENSION_METADATA}: no top-level version")
 
 
 # Pinned third-party releases. Each version is written only here; the offline

@@ -17,6 +17,7 @@ from askr_build import (
     PLOTLY_VERSION,
     REVEAL_VERSION,
     ROOT,
+    SLIDE_FRAGMENTS,
     copy_required,
     file_sha256,
 )
@@ -24,16 +25,6 @@ from package_slides import parse_tags, section_ids
 
 
 SOURCE = ROOT / "_scripts/html_starter"
-FRAGMENTS = (
-    "slides-controls.html",
-    "slides-chrome.html",
-    "slides-motion.html",
-    "slides-timeline.html",
-    "slides-contents.html",
-    "slides-help.html",
-    "slides-laser.html",
-    "slides-presenter.html",
-)
 
 
 def main() -> None:
@@ -139,7 +130,7 @@ def main() -> None:
     )
     fragments = []
     fragment_hashes = {}
-    for name in FRAGMENTS:
+    for name in SLIDE_FRAGMENTS:
         path = repo / "_extensions/askr" / name
         source = path.read_text(encoding="utf-8").strip()
         if not source:

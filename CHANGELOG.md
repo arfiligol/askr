@@ -5,8 +5,27 @@ derive from these entries; an Unreleased entry is not a published release.
 
 ## Unreleased
 
+### Documentation
+
+- Split the Slides documentation into how you write and how you deliver.
+  - New delivery section: "Choose a delivery format" compares the offline single
+    file (the recommended default), the Quarto site and the Claude artifact
+    build, and states which other AI work areas have been tested; each
+    delivery page follows when to use it, how to make it, its limits and how to check it worked.
+  - The overview has a write-by-deliver matrix. "Advanced integration" is now
+    "Bilingual decks and interactive charts" and keeps its old URL through an
+    alias. All packaging and offline text moved to "Offline single file"; the
+    Quarto and HTML tutorials and the controls page link to it. (#142)
+
+## 0.20.0 — 2026-12-17
+
 ### Added
 
+- Author a Claude artifact directly from `askr-slides`’ HTML template. The
+  template loads the shared Askr theme and runtime, Reveal.js and MathJax from
+  pinned jsDelivr URLs. The bilingual guide explains how to plan separate
+  deliverables and compare them slide by slide. Claude artifacts require a
+  network connection and omit Presenter View and MathJax speech and braille.
 - Make slides move when motion explains a change. `askr-revealjs` and the
   standalone starter gain step stages (`data-askr-steps`, `data-askr-from` and
   empty `.askr-cue` fragments), scripted figures through
@@ -92,18 +111,6 @@ derive from these entries; an Unreleased entry is not a published release.
   now adds `data-prevent-swipe` to every `input[type=range]` and every control
   with `data-askr-presenter-sync` when the deck loads, so existing decks need
   no edit; custom drag controls still set it themselves. (#133)
-
-### Documentation
-
-- Split the Slides documentation into how you write and how you deliver.
-  - New delivery section: "Choose a delivery format" compares the Quarto site
-    and the offline single file and states which other AI work areas have been
-    tested; "On a Quarto site" and "Offline single file" each follow when to
-    use it, how to make it, its limits and how to check it worked.
-  - The overview has a write-by-deliver matrix. "Advanced integration" is now
-    "Bilingual decks and interactive charts" and keeps its old URL through an
-    alias. All packaging and offline text moved to "Offline single file"; the
-    Quarto and HTML tutorials and the controls page link to it. (#142)
 
 ## 0.19.0 — 2026-12-10
 

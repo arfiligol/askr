@@ -1,0 +1,41 @@
+---
+title: Claude 成品版
+description: 直接為 Claude 成品集撰寫簡報。
+---
+
+## 什麼時候使用 {#when}
+
+觀眾有網路，且會在 Claude 成品集觀看簡報時，選擇這個版本。撰寫前先確認 需要哪些成品。Quarto 文章與簡報、離線 HTML 和 Claude 成品可以一起交付。
+
+## 直接撰寫成品 {#make}
+
+1. 下載對應 Askr 版本的樣板。以下範例固定使用 0.20.0。
+
+   ```bash
+   curl -fsSL -o talk-claude.html https://cdn.jsdelivr.net/npm/askr-slides@0.20.0/dist/artifact-template.html
+   ```
+
+2. 讀完樣板，更新 `<title>`，再把 `.reveal .slides` 中的四個 `<section>` 換成自己的投影片，保留穩定的 ID、頁首路徑、頁尾問題與講者備註。投影片語法參考[獨立 HTML 教學](delivery-portable.qmd)，動畫參考[動態與時間軸](authoring-motion.qmd)。需要 Plotly 時，啟用固定版本的腳本。
+3. Reveal.js、MathJax 與 Askr runtime 維持固定版本的 CDN 網址。依各自的教學另外撰寫 Quarto 與離線來源，再依[離線流程](delivery-portable.qmd#html-portable)封裝。
+4. 比較各版本的投影片順序、標題、公式、圖表、備註與主題設定。在各自支援的檢視器測試互動。
+
+## 用 Claude 成品工具發布 {#publish}
+
+1. 檢查檔案大小與 CDN 引用。樣板約 7 KB，確認 npm 上已有指定版本。
+2. 發布前用 Read 工具讀完整個 HTML。成品工具要求 Agent 讀過自己沒有撰寫的每個發布檔案。
+3. 先呼叫成品工具的 `guide`，再發布 HTML 成品並提供連結。成品預設為私人。
+4. 開啟成品，檢查版面、換頁、公式、動畫與時間軸，回報檢視器的限制。
+
+## 給 Agent 的範例指令
+
+> 請為同一堂課交付 Quarto 文章與簡報、離線 HTML，以及 Claude 成品。依各自的 Askr 教學撰寫來源，維持投影片 ID、內容、公式與視覺角色一致。在各自的檢視器檢查，並回報差異。
+
+也可以另外要求 ChatGPT 作品集版本。先確認可用的發布工具與目前限制，再選擇範本並驗證相容性。
+
+## 限制 {#limits}
+
+- 成品需要網路，才能從 jsDelivr 載入固定版本的函式庫。尚未發布的版本會回傳 404。
+- 成品檢視器擋住彈出視窗，因此隱藏講者檢視。備註仍保留在來源檔。需要講者檢視時請用[離線檔](delivery-portable.qmd)。
+- MathJax 語音與點字需要 Worker 請求，檢視器會擋住。公式與 `\class` 強調色仍可使用。
+- 每種語言分別發布。成品工具的單檔上限為 16 MiB。
+- 重要的簡報請另外隨身備一個離線單檔當備案，見[備案建議](delivery.qmd#offline-backup)。

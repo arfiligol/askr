@@ -5,12 +5,14 @@ description: What Askr slides are, how you write them, and how you deliver them.
 
 Askr slides are Reveal.js decks with Askr's four palettes in light and dark, a Contents panel, a presenter view with notes and memos, and optional motion. Two choices shape your work: **how you write** the deck and **how you deliver** it. They are independent, and the table shows which pairs Askr supports.
 
+Start with the [list of deliverables](authoring.qmd). You can request a Quarto source, an offline HTML file and a [Claude artifact](delivery-artifact.qmd) together. Write each from the same slide plan using its own template.
+
 ## Write × deliver {#matrix}
 
-| How you write | Offline single file (recommended) | Quarto site |
-|---|---|---|
-| [Quarto](authoring-quarto.qmd): one `.qmd` makes an article and a deck | Supported | Supported |
-| [HTML](authoring-html.qmd): edit the Reveal.js starter directly | Supported | Not a Quarto site; publish the folder to any static host |
+| How you write | Offline single file (recommended) | Quarto site | Claude artifact build |
+|---|---|---|---|
+| [Quarto](authoring-quarto.qmd): one `.qmd` makes an article and a deck | Supported | Supported | Not supported: write the artifact deck directly from the template, or deliver the Quarto deck as the offline single file or the site |
+| [HTML](authoring-html.qmd): edit the Reveal.js starter directly | Supported | Not a Quarto site; publish the folder to any static host | Supported: write the deck directly from the [artifact template](delivery-artifact.qmd) |
 
 [Choose a delivery format](delivery.qmd) explains each column. The offline single file is the recommended default: it is the most stable and needs no network. Pick the writing route first; the delivery can change later without rewriting the deck.
 
@@ -44,7 +46,7 @@ replays a record of work. For paired languages and interactive charts, see
 
 ## Deliver
 
-[Choose a delivery format](delivery.qmd) compares the options. Each has its own page: the [offline single file](delivery-portable.qmd) (recommended) and [on a Quarto site](delivery-site.qmd).
+[Choose a delivery format](delivery.qmd) compares the options. Each has its own page: the [offline single file](delivery-portable.qmd) (recommended), [on a Quarto site](delivery-site.qmd) and the [Claude artifact build](delivery-artifact.qmd).
 
 ## Browse examples and controls
 

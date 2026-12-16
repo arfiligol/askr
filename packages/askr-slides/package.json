@@ -1,0 +1,28 @@
+{
+  "name": "askr-slides",
+  "version": "0.20.0",
+  "description": "Askr slide runtime and theme for Reveal.js decks that load from a CDN, such as Claude artifacts.",
+  "license": "MIT",
+  "author": "arfiligol",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/arfiligol/askr.git",
+    "directory": "packages/askr-slides"
+  },
+  "homepage": "https://arfiligol.github.io/askr/slides/delivery-artifact.html",
+  "bugs": {
+    "url": "https://github.com/arfiligol/askr/issues"
+  },
+  "keywords": [
+    "askr",
+    "slides",
+    "reveal.js",
+    "quarto",
+    "mathjax"
+  ],
+  "files": [
+    "dist",
+    "LICENSE*",
+    "README.md"
+  ]
+}

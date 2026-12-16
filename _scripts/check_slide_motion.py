@@ -15,6 +15,8 @@ offline commands (Quarto and npm needed) and opens it from `file://`. It then
 rebuilds the Gallery's 2Q1C and Ramsey single files and opens each one twice:
 from `file://`, and inside a sandboxed iframe on a second origin with a CSP and
 a pop-up block that approximate Claude's artifact gallery.
+It also builds the `askr-slides` npm package and opens the HTML artifact template in a sandboxed
+frame with the gallery CSP and a stricter jsDelivr-only request audit.
 The decks load MathJax from a CDN; the script answers those requests from the
 pinned npm packages (`npm pack` once per run) and sends nothing off the machine,
 so the result does not depend on the network.
@@ -39,7 +41,7 @@ from contextlib import contextmanager
 from dataclasses import dataclass
 from pathlib import Path
 
-from askr_build import NPM_PACKAGES, ROOT, npm_integrity
+from askr_build import NPM_PACKAGES, ROOT, askr_version, npm_integrity
 from playwright.sync_api import (
     Browser,
     BrowserContext,
@@ -64,7 +66,7 @@ VIEWPORT = {"width": 1280, "height": 776}
 # network, so these pinned npm packages (the ones the offline downloads embed) answer
 # for it.
 CDN = "https://cdn.jsdelivr.net/npm/"
-CDN_PACKAGES = ("mathjax", "newcm")
+CDN_PACKAGES = ("mathjax", "newcm", "reveal")
 # The theme asks Google Fonts for typefaces; an empty stylesheet leaves the system fonts.
 FONT_STYLESHEETS = "https://fonts.googleapis.com/css"
 # Any request that does not stay on this machine is answered here, never sent out.
@@ -216,6 +218,7 @@ def main() -> None:
         checks = [run(browser, base) for run in SCENARIOS]
         if args.portable:
             checks.append(check_portable_offline(browser, site))
+            checks.append(check_artifact_viewer(browser))
             if site.name == "_site":
                 checks.append(check_slider_swipe_portable(browser, site))
                 checks.extend(check_sandboxed_viewer(browser, site))
@@ -301,27 +304,35 @@ def vendored_cdn() -> dict[str, Path]:
     return folders
 
 
+def cdn_file(url: str, extra: dict[str, Path] | None = None) -> Path | None:
+    """The local file that answers a CDN URL, from the pinned packages or `extra` prefixes."""
+    url = url.split("?", 1)[0]
+    for prefix, folder in (vendored_cdn() | (extra or {})).items():
+        if url.startswith(prefix):
+            file = (folder / url.removeprefix(prefix)).resolve()
+            if file.is_file() and file.is_relative_to(folder.resolve()):
+                return file
+    return None
+
+
+def fulfill_cdn(route: Route, file: Path) -> None:
+    route.fulfill(
+        path=file,
+        content_type=mimetypes.guess_type(file.name)[0] or "application/octet-stream",
+        headers={"access-control-allow-origin": "*"},
+    )
+
+
 def serve_cdn_locally(context: BrowserContext) -> None:
     """Answer CDN requests from the pinned packages; abort any other off-machine request."""
-    folders = vendored_cdn()
 
     def answer(route: Route) -> None:
-        url = route.request.url.split("?", 1)[0]
-        if url == FONT_STYLESHEETS:
+        if route.request.url.split("?", 1)[0] == FONT_STYLESHEETS:
             route.fulfill(body="", content_type="text/css")
-            return
-        for prefix, folder in folders.items():
-            if url.startswith(prefix):
-                file = (folder / url.removeprefix(prefix)).resolve()
-                if file.is_file() and file.is_relative_to(folder.resolve()):
-                    route.fulfill(
-                        path=file,
-                        content_type=mimetypes.guess_type(file.name)[0]
-                        or "application/octet-stream",
-                        headers={"access-control-allow-origin": "*"},
-                    )
-                    return
-        route.abort()
+        elif file := cdn_file(route.request.url):
+            fulfill_cdn(route, file)
+        else:
+            route.abort()
 
     context.route(OFF_MACHINE, answer)
 
@@ -1380,6 +1391,222 @@ def check_sandboxed_viewer(browser: Browser, site: Path) -> list[Check]:
                 Check(f"{spec['name']} single file in {where}", bool(passed), seen)
             )
     return checks
+
+
+# ---- The artifact build: a deck that loads from jsDelivr ----
+
+# Claude's artifact viewer allows scripts, styles and fonts from these CDNs and nothing
+# else off its own origin (connect-src is its own origin only).
+ARTIFACT_HOSTS = (
+    "https://cdn.jsdelivr.net/npm/ https://cdnjs.cloudflare.com https://unpkg.com"
+)
+ARTIFACT_CSP = (
+    f"default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob: {ARTIFACT_HOSTS}; "
+    f"style-src 'self' 'unsafe-inline' {ARTIFACT_HOSTS} https://fonts.googleapis.com; "
+    f"font-src 'self' data: {ARTIFACT_HOSTS}; img-src 'self' data: blob:; "
+    "connect-src 'self'; worker-src 'self' blob:"
+)
+CDN_PACKAGE = re.compile(rf"^{re.escape(CDN)}((?:@[^/]+/)?[^/]+)/")
+SPRING_GLASS_LIGHT_BG = "#FBFFFB"
+# The only requests an artifact may make: the viewer, its frame, pinned jsDelivr npm files,
+# data: or blob: URLs. Every jsDelivr request must name a version. Anything else is a
+# reference the template missed.
+ALLOWED_REQUEST = re.compile(
+    rf"^(?:{re.escape(VIEWER_HOST)}|{re.escape(FRAME_HOST)}/deck\.html|"
+    rf"{re.escape(CDN)}(?:@[\w.-]+/)?[\w.-]+@\d+\.\d+\.\d+/|data:|blob:)"
+)
+# Text that only the Reveal.js, tippy or Quarto theme files contain; none may be in an artifact.
+LIBRARY_MARKERS = ("reveal.js 5.", "Reveal.initialize = ", "@popperjs", "tippy.js")
+
+
+def build_artifact_template(work: Path) -> Path:
+    """Build the npm package and use its directly authored HTML template."""
+    dist = work / "dist"
+    result = subprocess.run(
+        [
+            sys.executable,
+            str(ROOT / "_scripts/build_npm_slides.py"),
+            "--out",
+            str(dist),
+        ],
+        capture_output=True,
+        text=True,
+    )
+    if result.returncode:
+        raise SystemExit(f"npm package build failed:\n{result.stdout}{result.stderr}")
+    return dist / "artifact-template.html"
+
+
+def artifact_sources(page: Path) -> list[str]:
+    """Require every external script or stylesheet URL to use a pinned CDN version."""
+    html = page.read_text(encoding="utf-8")
+    sources = re.findall(r"""(?:src|href)=["'](https?://[^"']+)["']""", html)
+    for url in sources:
+        if not re.match(rf"^{re.escape(CDN)}(?:@[\w.-]+/)?[\w.-]+@\d+\.\d+\.\d+/", url):
+            raise SystemExit(f"Unpinned artifact source: {url}")
+    if not sources:
+        raise SystemExit("Artifact template has no CDN sources")
+    return sources
+
+
+def serve_artifact_viewer(
+    context: BrowserContext, page: Path, dist: Path, seen: dict
+) -> None:
+    """Answer the viewer page, the sandboxed frame with its CSP, and the CDN from local files.
+
+    `askr-slides@<version>/dist/` is answered from the built `dist/` (the package is not
+    published yet); Reveal.js and MathJax from the pinned npm packages. Any other request
+    is aborted and recorded.
+    """
+    host_page = (
+        f'<!doctype html><title>viewer</title><iframe src="{FRAME_HOST}/deck.html" '
+        f'sandbox="{VIEWER_SANDBOX}" style="position:fixed;inset:0;width:100%;'
+        'height:100%;border:0"></iframe>'
+    )
+    askr = {f"{CDN}askr-slides@{askr_version()}/dist/": dist}
+
+    def answer(route: Route) -> None:
+        url = route.request.url
+        if url.rstrip("/") == VIEWER_HOST:
+            route.fulfill(body=host_page, content_type="text/html")
+        elif url == f"{FRAME_HOST}/deck.html":
+            route.fulfill(
+                body=page.read_bytes(),
+                content_type="text/html; charset=utf-8",
+                headers={"content-security-policy": ARTIFACT_CSP},
+            )
+        elif url.startswith(("data:", "blob:")):
+            route.continue_()
+        elif (file := cdn_file(url, askr)) and (package := CDN_PACKAGE.match(url)):
+            seen["loaded from"].add(package.group(1))
+            fulfill_cdn(route, file)
+        else:
+            seen["stray requests"].append(url[:120])
+            route.abort()
+
+    context.route(re.compile(r"^https?://"), answer)
+
+
+def judge_artifact_deck(frame: Frame) -> dict:
+    """What an artifact deck shows: styled slides, Reveal, math with `\\class`, motion, timeline."""
+    seen: dict = {"reveal ready": settled(frame, READY)}
+    seen["slides"] = frame.evaluate("Reveal.getSlides().length")
+    seen["theme variables"] = frame.evaluate(
+        "getComputedStyle(document.documentElement).getPropertyValue('--askr-slide-bg').trim()"
+    )
+    seen["footer position"] = frame.evaluate(
+        "getComputedStyle(document.querySelector('.reveal .askr-slide-footer') "
+        "|| document.body).position"
+    )
+    seen["header band"] = frame.evaluate(
+        "!!document.querySelector('.askr-slide-chapter')"
+    )
+    seen["toolbars"] = frame.evaluate(
+        "document.querySelectorAll('.askr-slides-controls').length"
+    )
+    seen["toolbar shown"] = poll_until(
+        frame,
+        "document.querySelector('.askr-slides-controls') && "
+        "!document.querySelector('.askr-slides-controls').hidden",
+    )
+    seen["presenter button hidden"] = frame.evaluate(
+        "document.getElementById('askr-slides-speaker').hidden"
+    )
+    go_to = "Reveal.slide(Reveal.getIndices(document.getElementById('{}')).h, 0, 99)"
+    frame.evaluate(go_to.format("energy"))
+    seen["class math typeset"] = poll_until(
+        frame, "document.querySelector('mjx-container .askr-hl-1')"
+    )
+    seen["math errors"] = frame.evaluate(
+        "document.querySelectorAll('mjx-merror, [data-mjx-error]').length"
+    )
+    slide, figure = "phasor", "phasor"
+    frame.evaluate(go_to.format(slide))
+    seen["figure running"] = poll_until(frame, figure_is(figure, "running"))
+    frame.evaluate(go_to.format("timeline"))
+    seen["timeline running"] = poll_until(frame, figure_is("askr-timeline", "running"))
+    # The toolbar's theme controls recolour the deck, as in a hosted one.
+    frame.select_option("#askr-slides-palette", "coffee-terminal")
+    seen["palette switch recolours"] = poll_until(
+        frame,
+        "getComputedStyle(document.documentElement).getPropertyValue('--askr-slide-bg')"
+        f".trim() !== '{SPRING_GLASS_LIGHT_BG}'",
+    )
+    return seen
+
+
+def artifact_deck_passes(seen: dict) -> bool:
+    return bool(
+        seen["reveal ready"]
+        and seen["theme variables"].upper() == SPRING_GLASS_LIGHT_BG
+        and seen["footer position"] == "absolute"
+        and seen["header band"]
+        and seen["toolbars"] == 1
+        and seen["toolbar shown"]
+        and seen["presenter button hidden"]
+        and seen["class math typeset"]
+        and seen["math errors"] == 0
+        and seen["figure running"]
+        and seen["timeline running"]
+        and seen["palette switch recolours"]
+        and not seen["console and page errors"]
+        and not seen["stray requests"]
+        and not seen["requests outside the allowlist"]
+    )
+
+
+def check_artifact_viewer(browser: Browser) -> Check:
+    """Run the directly authored template under the gallery CSP and audit all requests."""
+    with tempfile.TemporaryDirectory(prefix="askr-artifact-") as work:
+        page = build_artifact_template(Path(work))
+        sources = sorted(set(artifact_sources(page)))
+        context = browser.new_context(viewport=VIEWPORT)
+        seen: dict = {
+            "html bytes": page.stat().st_size,
+            "html loads from": len(sources),
+            "stray requests": [],
+            "loaded from": set(),
+        }
+        problems: list[str] = []
+        context.add_init_script(BLOCK_POPUPS)
+        context.add_init_script(REPORT_VIOLATIONS)
+        serve_artifact_viewer(context, page, page.parent, seen)
+        browser_page = context.new_page()
+        browser_page.on(
+            "console",
+            lambda message, problems=problems: (
+                problems.append(message.text[:160]) if message.type == "error" else None
+            ),
+        )
+        browser_page.on(
+            "pageerror",
+            lambda error, problems=problems: problems.append(str(error)[:160]),
+        )
+        requests: list[str] = []
+        browser_page.on(
+            "request",
+            lambda request, seen_urls=requests: seen_urls.append(request.url),
+        )
+        browser_page.goto(VIEWER_HOST)
+        frame = ready_frame(browser_page)
+        seen |= judge_artifact_deck(frame)
+        context.close()
+        seen["console and page errors"] = problems
+        seen["requests"] = len(requests)
+        seen["requests outside the allowlist"] = [
+            url for url in requests if not ALLOWED_REQUEST.match(url)
+        ]
+        seen["loaded from"] = sorted(seen["loaded from"])
+        html = page.read_text(encoding="utf-8")
+        seen["library code inlined"] = [
+            marker for marker in LIBRARY_MARKERS if marker in html
+        ]
+        passed = (
+            artifact_deck_passes(seen)
+            and not seen["library code inlined"]
+            and seen["html bytes"] <= 16 * 2**20
+        )
+        return Check("Artifact template in a sandboxed viewer", passed, seen)
 
 
 def check_portable_offline(browser: Browser, site: Path) -> Check:

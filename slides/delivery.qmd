@@ -3,7 +3,7 @@ title: Choose a delivery format
 description: Compare where an Askr deck can be delivered, and pick the one that fits your audience.
 ---
 
-Writing and delivering are two separate choices. Writing decides how you edit the deck ([Quarto](authoring-quarto.qmd) or [HTML](authoring-html.qmd)). Delivery decides where the audience sees it. Pick the delivery here; every route below works with both ways of writing, as the [overview](index.qmd#matrix) shows.
+Writing and delivering are two separate choices. Writing decides how you edit the deck ([Quarto](authoring-quarto.qmd) or [HTML](authoring-html.qmd)). Delivery decides where the audience sees it. Pick the delivery here; the [overview](index.qmd#matrix) shows which ways of writing each route supports.
 
 ::: {#offline-backup .callout-important}
 ## For an important talk, carry an offline backup
@@ -13,19 +13,20 @@ Whatever your main delivery is, always carry a fully offline single file as a ba
 
 ## Compare the formats
 
-| | [Offline single file](delivery-portable.qmd) (recommended) | [Quarto site](delivery-site.qmd) |
-|---|---|---|
-| Where it opens | In any modern browser, straight from disk (`file://`) | In a browser, at the site's URL |
-| Needs a network? | No for slides, figures and equations. Links to other websites still do | Yes: the page loads from the site, and a Quarto deck loads MathJax from a CDN |
-| Presenter View | Yes, when opened directly in a browser. Not in sandboxed viewers, which block pop-ups | Yes. Allow pop-ups |
-| Size | One file; sandboxed viewers accept up to 16 MiB | A site of separate files |
-| Who can publish | Anyone with the file; it needs no host | Whoever runs the site |
-| Best for | A talk away from your site, a conference computer, an attachment | A living page you update, next to its article |
+| | [Offline single file](delivery-portable.qmd) (recommended) | [Quarto site](delivery-site.qmd) | [Claude artifact build](delivery-artifact.qmd) |
+|---|---|---|---|
+| Where it opens | In any modern browser, straight from disk (`file://`) | In a browser, at the site's URL | Claude's artifact gallery, in a browser |
+| Needs a network? | No for slides, figures and equations. Links to other websites still do | Yes: the page loads from the site, and a Quarto deck loads MathJax from a CDN | Yes: Reveal.js, MathJax and the Askr runtime load from jsDelivr at pinned versions |
+| Presenter View | Yes, when opened directly in a browser. Not in sandboxed viewers, which block pop-ups | Yes. Allow pop-ups | No. The viewer blocks pop-ups, so Presenter View is hidden |
+| Size | One file; sandboxed viewers accept up to 16 MiB | A site of separate files | Small (the template is about 7 KB); the gallery accepts up to 16 MiB |
+| Who can publish | Anyone with the file; it needs no host | Whoever runs the site | An agent with Claude's artifact tool, which publishes it (private at first) |
+| Best for | A talk away from your site, a conference computer, an attachment | A living page you update, next to its article | Letting an AI agent publish a deck straight to the gallery |
 
 ## Choose by the situation
 
 - **Default: the [offline single file](delivery-portable.qmd).** It is the most stable path. The bundled versions are pinned and verified by SHA-256, it opens with no network and no npm package or CDN, slides, figures and math work offline (fallback fonts may appear for rare symbols), and it also displays in sandboxed viewers such as Claude's artifact gallery.
 - The deck lives next to an article and the audience can open a URL: use the [site](delivery-site.qmd).
+- An AI agent should publish the deck directly to Claude's artifact gallery: use the [Claude artifact build](delivery-artifact.qmd). Its file contains no third-party code, so the agent can read and publish it, but viewing needs the network and the CDN. Write it directly from the template; a Quarto deck is not converted into it.
 - You want both: publish the site and link a packaged file from it, so that **Export HTML** in Presenter View downloads it.
 
 Every delivery page has the same four parts: when to use it, how to make it, its limits, and how to check it worked.
@@ -36,7 +37,7 @@ Some AI products let you publish a page and share it with others. Askr's offline
 
 | Work area | Status |
 |---|---|
-| Claude artifact gallery | Measured and supported. The single file opens there; the [sandboxed viewers note](delivery-portable.qmd#sandboxed-viewers) lists what works and what does not |
+| Claude artifact gallery | Measured and supported, two ways: the [Claude artifact build](delivery-artifact.qmd), and the single file, which opens there; the [sandboxed viewers note](delivery-portable.qmd#sandboxed-viewers) lists what works and what does not |
 | Codex | Not tested yet |
 | ChatGPT | Not tested yet |
 
