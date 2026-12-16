@@ -17,24 +17,15 @@ from pathlib import Path
 from typing import Sequence
 from urllib.parse import quote, unquote, urlsplit
 
-from askr_build import NEWCM_VERSION, ROOT, data_uri, file_sha256
+from askr_build import ROOT, data_uri
 from package_slides import (
     DEFAULT_MODE,
     DEFAULT_PALETTE,
     MODES,
     PALETTES,
-    locate_script,
     parse_tags,
     render_tag,
     replace_spans,
-)
-
-
-NEWCM_DYNAMIC_SHA256 = (
-    "06632edfc5bd2d36567cfc95a3f1b013c20aeb8bef55bce4a56358a163609573"
-)
-NEWCM_SS_WOFF_SHA256 = (
-    "6539658ab3f85c769ff024b20e0fff00ce6b835534c46d32703e9b8f267a2413"
 )
 
 
@@ -174,60 +165,10 @@ def normalize(
 
     source = replace_spans(source, replacements)
 
-    # MathJax's NewCM package requests this one metrics module for formulas in
-    # the example. Map the exact pinned module before URL normalization so the
-    # file:// packager never falls back to jsDelivr.
-    dynamic_module = (
-        allowed_root / "mathjax-fonts/chtml/dynamic/sans-serif.js"
-    ).resolve()
-    if allowed_root not in dynamic_module.parents or not dynamic_module.is_file():
-        raise ValueError(
-            f"{source_path}: pinned NewCM dynamic module is missing inside the asset root"
-        )
-    if file_sha256(dynamic_module) != NEWCM_DYNAMIC_SHA256:
-        raise ValueError(
-            f"{source_path}: NewCM dynamic module is not the pinned {NEWCM_VERSION} asset"
-        )
-    module_code = dynamic_module.read_text(encoding="utf-8")
-    if re.search(r"</script", module_code, re.I):
-        raise ValueError(
-            f"{source_path}: NewCM dynamic module contains a closing script tag"
-        )
-    ss_font = (allowed_root / "mathjax-fonts/chtml/woff2/mjx-ncm-ss.woff2").resolve()
-    if allowed_root not in ss_font.parents or not ss_font.is_file():
-        raise ValueError(
-            f"{source_path}: pinned NewCM sans-serif font is missing inside the asset root"
-        )
-    if file_sha256(ss_font) != NEWCM_SS_WOFF_SHA256:
-        raise ValueError(
-            f"{source_path}: NewCM sans-serif font is not the pinned {NEWCM_VERSION} asset"
-        )
-    sans_serif_url = 'url("%%URL%%/mjx-ncm-ss.woff2")'
-    if source.count(sans_serif_url) != 1:
-        raise ValueError(
-            f"{source_path}: expected one pinned MathJax sans-serif font record"
-        )
-    source = source.replace(sans_serif_url, f'url("{data_uri(ss_font)}")', 1)
-    # Run the module inline right after the MathJax bundle and mark its file
-    # loaded, so nothing is fetched: no URL for a viewer's CSP to refuse
-    # and nothing for MathJax to rewrite (base path, `.js`).
-    _, _, engine_end = locate_script(source, "var __webpack_modules__=", source_path)
-    engine_close = source.index(">", engine_end) + 1
-    source = (
-        source[:engine_close]
-        + "\n<script>"
-        + module_code
-        # MathJax loads a dynamic file once and remembers the promise; mark this
-        # one as loaded so it does not ask for a URL.
-        + ';MathJax._.output.fonts["mathjax-newcm"].chtml_ts.MathJaxNewcmFont'
-        + '.dynamicFiles["sans-serif"].promise=Promise.resolve();</script>'
-        + source[engine_close:]
-    )
-
     # The editable multi-file starter points MathJax at its local font folders.
-    # The single-file packager instead replaces MathJax's own %%URL%% font
-    # anchors with verified data URIs; retaining local output paths would cause
-    # a file:// consumer to request a non-existent sibling folder.
+    # The single-file packager instead embeds every NewCM font range itself
+    # (package_slides.embed_newcm_fonts); retaining local output paths would
+    # cause a file:// consumer to request a non-existent sibling folder.
     local_mathjax_fonts = re.compile(
         r'output\s*:\s*\{\s*fontURL\s*:\s*["\']\.\./mathjax-fonts/chtml/woff2["\']\s*,\s*'
         r'dynamicPrefix\s*:\s*["\']\.\./mathjax-fonts/chtml/dynamic["\']\s*\}\s*,?'

@@ -17,6 +17,7 @@ import json
 import os
 import re
 import subprocess
+import sys
 import tempfile
 from dataclasses import dataclass
 from pathlib import Path
@@ -410,6 +411,8 @@ def package_locale(
         raise SystemExit(
             result.stderr.strip() or f"packager exited {result.returncode}"
         )
+    # A warning (a file over the viewer limit) is on stderr even on success.
+    print(result.stderr, end="", file=sys.stderr, flush=True)
     print(result.stdout, end="", flush=True)
     return json.loads(result.stdout)
 

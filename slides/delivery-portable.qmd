@@ -101,7 +101,7 @@ The pair only sets the first state when the file opens. Once a viewer changes th
 
 ## Limits
 
-- **Stability over size.** The offline file favours stability and identical rendering over size. It may grow past the 16 MiB limit of Claude's artifact gallery once full math fonts are embedded (#146); in that case use the Claude artifact build for the gallery.
+- **Stability over size.** The file carries every MathJax NewCM font range, not only the ranges your formulas use, so each formula renders in the same font on any computer, with or without a network. That adds about 5 MB to the file. When the packager reports a file over the 16 MiB limit of Claude's artifact gallery, it only warns and still writes the file; for the gallery use the [Claude artifact build](delivery-artifact.qmd).
 - **A snapshot.** The file is the rendered source at packaging time. Edit the source and package again.
 - **Bilingual pair only.** The packager takes a bilingual pair, not a single-language deck (see the chain above). A single-language deck can be rendered and shared as an ordinary page, but it does not go through this chain. Request single-language packaging as a new feature rather than copying a placeholder translation.
 - **Scripts live in a source checkout.** `quarto add arfiligol/askr@v0.20.0` installs the extension (the two formats and their runtime). The prepare and package scripts live in an Askr source checkout, which is also where the Gallery builds its downloads; installing the extension does not give you them.
@@ -112,7 +112,7 @@ The pair only sets the first state when the file opens. Once a viewer changes th
 
 The same file also opens inside sandboxed viewers such as Claude's artifact gallery, which blocks stylesheets and scripts loaded from `data:` URLs, pop-up windows and requests to other sites. The packager therefore writes each stylesheet as an inline `<style>`, runs the MathJax `boldsymbol` and `html` extensions as inline scripts marked as already loaded (nothing is fetched), and starts the speech worker from a `blob:` URL made when the file opens. It stops with an error if the output still loads a stylesheet or script from a `data:` or `blob:` URL.
 
-In such a viewer, layout, math (including `\class` highlights), motion and the language and theme controls work. If the viewer also forbids workers, math is still typeset but has no spoken description. Presenter View needs a pop-up window, so there the button shows a notice; open the file directly in a browser to present with notes. The viewer also limits each file to 16 MiB: the packager warns when the output is larger. Heavier math fonts that MathJax fetches from the network when first used are not embedded, so a viewer without network access shows those formulas in fallback fonts.
+In such a viewer, layout, math (including `\class` highlights), motion and the language and theme controls work. If the viewer also forbids workers, math is still typeset but has no spoken description. Presenter View needs a pop-up window, so there the button shows a notice; open the file directly in a browser to present with notes. The viewer also limits each file to 16 MiB: the packager warns when the output is larger. Every math font is embedded as a font record inside an inline `<style>`, and MathJax's font range files run inline too, so the math needs no network in such a viewer.
 
 To publish a deck as a Claude artifact, which must be small enough for an agent to read, use the [Claude artifact build](delivery-artifact.qmd) instead: it loads the libraries from a CDN rather than embedding them.
 
@@ -121,4 +121,4 @@ To publish a deck as a Claude artifact, which must be small enough for an agent 
 - Open each language's deck in Presenter View and confirm the export downloads and opens before sharing it.
 - Open the downloaded file with the network off. Slides, figures and equations should all appear. After adding math extensions, figures, or interactive effects, test the exported file offline to make sure their resources are included.
 - Switch the palette, the mode and the language, and confirm the current slide is kept.
-- A packager that exits without an error has checked that no stylesheet or script loads from a `data:` or `blob:` URL; a warning about size means the file is over the 16 MiB a sandboxed viewer accepts.
+- A packager that exits without an error has checked that no stylesheet or script loads from a `data:` or `blob:` URL; a warning about size means the file is over the 16 MiB a sandboxed viewer accepts (the file is still written).

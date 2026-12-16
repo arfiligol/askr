@@ -8,7 +8,7 @@ Writing and delivering are two separate choices. Writing decides how you edit th
 ::: {#offline-backup .callout-important}
 ## For an important talk, carry an offline backup
 
-Whatever your main delivery is, always carry a fully offline single file as a backup. It needs no network, no CDN and no site, and it opens from a USB stick or the laptop itself. Slides, figures and math work offline; fallback fonts may appear for rare symbols.
+Whatever your main delivery is, always carry the offline single file as a backup. Everything the deck needs is inside the file: slides, figures and every math font. It needs no network, no CDN and no site, and it opens from a USB stick or the laptop itself. It looks the same with or without a connection.
 :::
 
 ## Compare the formats
