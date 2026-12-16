@@ -1,0 +1,26 @@
+.askr-toy-chart {
+  background: var(--askr-chart-paper, var(--qdk-canvas));
+  border: 1px solid var(--askr-slide-line, var(--qdk-border, #62717c));
+  border-radius: 12px;
+  color: var(--qdk-text);
+  margin-block: .65rem .35rem;
+  padding: .45rem .75rem .15rem;
+}
+.askr-toy-chart label { display: block; font-size: .92em; font-weight: 600; }
+.askr-toy-chart input[type="range"] {
+  accent-color: var(--askr-slide-accent-ink, var(--qdk-link));
+  display: block;
+  margin: .25rem 0 0;
+  width: min(100%, 520px);
+}
+.askr-toy-chart input[type="range"]:focus-visible {
+  outline: var(--qdk-focus-width, 3px) solid var(--qdk-focus, currentColor);
+  outline-offset: 3px;
+}
+#regional-participation-plot { height: 360px; min-width: 0; }
+.askr-figure-note { color: var(--qdk-muted); font-size: .88em; margin-block: .35rem 0; }
+.reveal .slides section #regional-participation-plot { height: 360px; }
+@media print {
+  .askr-toy-chart input[type="range"] { display: none; }
+  .askr-toy-chart { break-inside: avoid; }
+}

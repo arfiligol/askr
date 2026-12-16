@@ -5,6 +5,8 @@ derive from these entries; an Unreleased entry is not a published release.
 
 ## Unreleased
 
+## 0.20.0 — 2026-12-17
+
 ### Added
 
 - Author a Claude artifact directly from `askr-slides`’ HTML template. The

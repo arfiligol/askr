@@ -10,7 +10,7 @@ description: 以同一份 Quarto 教材建置 Askr 文章與簡報。
 在 Quarto 專案目錄安裝正式版擴充套件，並建立教材與本機圖片資料夾。
 
 ```bash
-quarto add arfiligol/askr@v0.19.0 --no-prompt
+quarto add arfiligol/askr@v0.20.0 --no-prompt
 mkdir -p lesson/assets
 ```
 
@@ -206,7 +206,7 @@ format:
 
 目前有兩項限制：
 
-- `quarto add arfiligol/askr@v0.19.0` 安裝的是 extension（兩種格式及其執行環境）。準備與封裝腳本在 Askr 原始碼庫，文件站也是用它們建置下載檔；安裝 extension 並不會取得這些腳本。
+- `quarto add arfiligol/askr@v0.20.0` 安裝的是 extension（兩種格式及其執行環境）。準備與封裝腳本在 Askr 原始碼庫，文件站也是用它們建置下載檔；安裝 extension 並不會取得這些腳本。
 - 封裝器需要雙語成對輸入：`--en-html` 與 `--zh-tw-html` 都要提供，彼此以 alternate 連結，且投影片 ID 相符。單語簡報可以建置並作為一般頁面分享，但不能走這條流程。需要單語封裝請另提功能需求，不要複製假翻譯來湊成對。
 
 ## Agent 協作

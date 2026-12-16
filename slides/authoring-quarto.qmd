@@ -10,7 +10,7 @@ Create one lesson in `.qmd` and render it as both an article and a presentation.
 From your Quarto project directory, install the released extension and create a folder for the lesson and its local figure.
 
 ```bash
-quarto add arfiligol/askr@v0.19.0 --no-prompt
+quarto add arfiligol/askr@v0.20.0 --no-prompt
 mkdir -p lesson/assets
 ```
 
@@ -206,7 +206,7 @@ The packaged file comes from a fixed chain of steps. [Advanced integration](auth
 
 Two limits apply today:
 
-- `quarto add arfiligol/askr@v0.19.0` installs the extension (the two formats and their runtime). The prepare and package scripts live in an Askr source checkout, which is also where the Gallery builds its downloads; installing the extension does not give you them.
+- `quarto add arfiligol/askr@v0.20.0` installs the extension (the two formats and their runtime). The prepare and package scripts live in an Askr source checkout, which is also where the Gallery builds its downloads; installing the extension does not give you them.
 - The packager needs a bilingual pair: both `--en-html` and `--zh-tw-html`, each linking the other as an alternate, with matching slide ids. A single-language deck can be rendered and shared as an ordinary page, but it does not go through this chain. Request single-language packaging as a new feature rather than copying a placeholder translation.
 
 ## Agent-assisted authoring
