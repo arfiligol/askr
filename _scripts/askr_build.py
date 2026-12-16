@@ -193,6 +193,18 @@ PINNED_ASSETS = {
         "chtml/woff2/mjx-ncm-so.woff2",
         "025c356fb484f54a2cfa191d99999876fc6989911e953ba9c122470b9eea1c78",
     ),
+    # Two more that the Purcell filter deck's formulas use (stretched delimiters
+    # among them); without them its offline file asks the CDN for these glyphs.
+    "newcm/mjx-ncm-s4.woff2": PinnedAsset(
+        "newcm",
+        "chtml/woff2/mjx-ncm-s4.woff2",
+        "cf8d6a85fbcc63649adc6ad9f1bb0dc2f44bcb95240f8ba5fa61ec5c0d8bad07",
+    ),
+    "newcm/mjx-ncm-v.woff2": PinnedAsset(
+        "newcm",
+        "chtml/woff2/mjx-ncm-v.woff2",
+        "bda6cc6b5a6f517974f4172951259dfc6f893f20889e80e97956fc3879f549f0",
+    ),
 }
 
 

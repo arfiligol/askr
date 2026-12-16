@@ -1,0 +1,975 @@
+---
+title: "A notch where the qubit lives"
+subtitle: "Letting readout photons out while keeping the qubit's energy in"
+author: "I-LI CHIU"
+date: 2026-12-17
+date-format: iso
+lang: en
+format:
+  askr-revealjs:
+    slide-level: 3
+    slide-number: c
+    title-slide-attributes:
+      data-askr-header: '`[&quot;Lab meeting&quot;]`{=html}'
+    css:
+      - ../deck-kit/deck.css
+      - assets/purcell-deck.css
+    include-in-header:
+      - text: |
+          <link rel="alternate" hreflang="zh-TW" href="../../zh-TW/slides/purcell-filter/index.html">
+    include-after-body:
+      - text: |
+          <aside class="notes" data-pf-notes-for="title-slide">
+          <p>Open with the subtitle. To read a qubit fast, its readout resonator must leak photons into the output line quickly. The same line then also drains the qubit. This talk asks how to block the qubit's frequency without blocking the readout.</p>
+          <p>The faint curve behind the title is the answer we will build: a passband at the readout frequency and a deep notch at the qubit frequency. Do not explain it yet; the next slide states the problem first.</p>
+          <p>Transition: "Here is the trade-off a filter removes."</p>
+          <p>Common misconception: a Purcell filter is not a worse readout resonator. With the right coupling, the readout linewidth stays exactly what it was.</p>
+          </aside>
+          <script src="../deck-kit/figure-kit.js"></script>
+          <script src="assets/purcell-kit.js"></script>
+          <script src="assets/cover.js"></script>
+          <script src="assets/motivation.js"></script>
+          <script src="assets/theory.js"></script>
+          <script src="assets/interference.js"></script>
+          <script src="assets/device.js"></script>
+          <script src="assets/design.js"></script>
+          <script src="assets/glyphs.js"></script>
+          <script src="assets/backup.js"></script>
+---
+
+### Faster readout, shorter T₁ {#faster-readout data-askr-header='["Motivation"]'}
+
+::: rf-claim
+Raise the readout linewidth $\class{askr-hl-2}{\kappa_r}$ and readout gets faster, but the qubit's $\class{askr-hl-1}{T_1}$ falls with it, unless a filter separates the two.
+:::
+
+:::: {.rf-stage data-askr-steps=""}
+
+::: {.rf-figure data-askr-motion="pf-tradeoff"}
+:::
+
+::::
+
+::: rf-source
+SCQ Design KB · purcell-filter. $\class{askr-hl-1}{T_1}=1/\Gamma_P$ with $\Gamma_P\approx(g/\Delta)^2\class{askr-hl-2}{\kappa_r}$ without a filter, 101 times smaller with the bandpass filter. [Illustrative]{.rf-tag} $g/2\pi=100$ MHz, $\Delta/2\pi=-1$ GHz, $\kappa_f/2\pi=200$ MHz.
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+Why does a faster readout shorten the qubit's life?
+:::
+
+::: notes
+Give the answer first. The readout resonator is a microwave resonator coupled to the output line; its linewidth $\kappa_r$ is the rate at which it loses photons into that line. $T_1$ is the qubit's energy-decay time.
+
+1. The top bar is the photon lifetime $1/\kappa_r$: how fast photons get into and out of the resonator, which sets how fast we can read.
+2. The second bar is the qubit's $T_1$ when its only loss is through that resonator: the Purcell-limited $T_1$.
+
+Step 0 turns $\kappa_r/2\pi$ from 2 to 10 MHz. Both bars shrink by the same factor of five; the dashed outlines show where they started.
+
+Click: the third bar has the same $\kappa_r$ plus a bandpass filter. $T_1$ is 101 times longer and the readout bar has not moved. That decoupling is the whole talk.
+
+Transition: "People have built such filters for fifteen years. Here is how."
+
+Common misconception: "then just lower $\kappa_r$ or $g$". A smaller $\kappa_r$ slows the readout; a smaller qubit–resonator coupling $g$ shrinks the dispersive shift that tells 0 from 1 (SCQ Design, purcell-filter, self-test 3).
+
+Derivation (SCQ Design, purcell-filter): $\Gamma_P\approx(g/\Delta)^2\kappa(\omega_q)$ with $\Delta=\omega_q-\omega_r$. Without a filter, take $\kappa(\omega_q)\approx\kappa_r$ as the KB does: $\Gamma_P/2\pi=0.01\times10$ MHz $=100$ kHz, so $T_1=1/(2\pi\times100\ \mathrm{kHz})\approx1.6\ \mu$s, and $T_1\propto1/\kappa_r$. The bandpass filter multiplies $\Gamma_P$ by $1/101$, so $T_1\approx161\ \mu$s. The photon lifetime is $1/\kappa_r=1/(2\pi\times10\ \mathrm{MHz})\approx16$ ns.
+:::
+
+### Fifteen years of filters {#prior-work data-askr-header='["Motivation"]'}
+
+::: rf-claim
+From one resonator's leak to a notch built into the coupling: each design shapes what the line takes at the qubit's frequency.
+:::
+
+:::: {.rf-history .pf-history data-askr-steps=""}
+
+::: rf-history-axis
+:::
+
+::: rf-history-progress
+:::
+
+```{=html}
+<ol class="rf-history-points">
+  <li data-askr-from="0">
+    <span class="rf-history-year">2008</span><span class="rf-history-dot"></span>
+    <div class="rf-history-card">
+      <h4>Houck et al.</h4>
+      <p>The qubit decays through its readout resonator into the line; a circuit model of that environment predicts <i>T</i><sub>1</sub>.</p>
+      <p class="rf-history-ref"><a href="https://doi.org/10.1103/PhysRevLett.101.080502">Phys. Rev. Lett. 101, 080502</a></p>
+      <p class="rf-history-here">→ Leak at the qubit's frequency</p>
+    </div>
+  </li>
+  <li data-askr-from="1">
+    <span class="rf-history-year">2010</span><span class="rf-history-dot"></span>
+    <div class="rf-history-card">
+      <h4>Reed et al.</h4>
+      <p>A λ/4 stub shorts the output at the qubit's frequency: a notch, and the first "Purcell filter".</p>
+      <p class="rf-history-ref"><a href="https://doi.org/10.1063/1.3435463">Appl. Phys. Lett. 96, 203110</a></p>
+      <p class="rf-history-here">→ Deep, but off target</p>
+    </div>
+  </li>
+  <li data-askr-from="2">
+    <span class="rf-history-year">2014</span><span class="rf-history-dot"></span>
+    <div class="rf-history-card">
+      <h4>Jeffrey et al.</h4>
+      <p>One bandpass filter (<i>Q</i><sub>F</sub> = 30) on the feedline passes four readout resonators; the qubits sit outside.</p>
+      <p class="rf-history-ref"><a href="https://doi.org/10.1103/PhysRevLett.112.190504">Phys. Rev. Lett. 112, 190504</a></p>
+      <p class="rf-history-here">→ Shape κ(ω), not κ<sub>r</sub></p>
+    </div>
+  </li>
+  <li data-askr-from="3">
+    <span class="rf-history-year">2015</span><span class="rf-history-dot"></span>
+    <div class="rf-history-card">
+      <h4>Sete et al.</h4>
+      <p>Quantum theory of the bandpass filter: the qubit sees the resonator's loss at its own frequency.</p>
+      <p class="rf-history-ref"><a href="https://doi.org/10.1103/PhysRevA.92.012325">Phys. Rev. A 92, 012325</a></p>
+      <p class="rf-history-here">→ Leak at the qubit's frequency</p>
+    </div>
+  </li>
+  <li data-askr-from="4">
+    <span class="rf-history-year">2018</span><span class="rf-history-dot"></span>
+    <div class="rf-history-card">
+      <h4>Heinsoo et al.</h4>
+      <p>One filter per readout resonator; it also damps the tones meant for the other resonators.</p>
+      <p class="rf-history-ref"><a href="https://doi.org/10.1103/PhysRevApplied.10.034040">Phys. Rev. Applied 10, 034040</a></p>
+      <p class="rf-history-here">→ Which band keeps transmission?</p>
+    </div>
+  </li>
+  <li data-askr-from="5">
+    <span class="rf-history-year">2025</span><span class="rf-history-dot"></span>
+    <div class="rf-history-card">
+      <h4>Spring et al.</h4>
+      <p>Readout and filter resonators share a multi-conductor line; capacitive and inductive coupling cancel at one frequency.</p>
+      <p class="rf-history-ref"><a href="https://doi.org/10.1103/PRXQuantum.6.020345">PRX Quantum 6, 020345</a></p>
+      <p class="rf-history-here">→ Capacitive meets inductive</p>
+    </div>
+  </li>
+</ol>
+```
+
+::::
+
+::: rf-source
+Each card names the slide of this talk that uses the idea. The time axis is not to scale. Summaries follow SCQ Design KB · purcell-filter.
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+How did others block the qubit's leak?
+:::
+
+::: notes
+Walk the line left to right, one click per point.
+
+- **Houck et al. (2008)** measured a transmon whose $T_1$ was limited by emission through the readout resonator, and modelled the environment as a circuit: the rest of the circuit acts as a resistor $R=1/\operatorname{Re}Y$, and $T_1=RC$.
+- **Reed et al. (2010)** added an open $\lambda/4$ stub outside the output capacitor. At its own frequency it shorts the 50 Ω output, so the qubit there sees no conductance. They called it a Purcell filter. Their qubit at 6.7 GHz lived about 50 times longer than in a circuit model without the stub; only qubits inside the stub's stopband are protected.
+- **Jeffrey et al. (2014)** put one low-Q filter resonator ($Q_F=\omega_f/\kappa_f=30$) on the feedline. All four readout resonators sit in its passband and the qubits outside it; the fastest qubit reached 99.8 % separation fidelity in 140 ns.
+- **Sete et al. (2015)** wrote the quantum theory of that bandpass filter. They call $\kappa(\omega_q)$ the resonator decay "seen by the qubit".
+- **Heinsoo et al. (2018)** gave each readout resonator its own filter (as did Walter et al. 2017). Reading one qubit then also sends less of its tone into the other resonators.
+- **Spring et al. (2025)** run the readout resonator and the filter resonator side by side along a multi-conductor line. The capacitive and the inductive coupling cancel at one frequency, a transmission zero, placed at the qubit: a second layer of protection without an extra element.
+
+Transition: "To see what all of these shape, start with the circuit."
+
+Common misconception: "Purcell filter" means different things. Reed et al. coined it for a notch; most later papers mean a bandpass filter. Ask which one (SCQ Design, purcell-filter, "In other words").
+
+No derivation on this slide; each idea returns later with its own.
+:::
+
+### Two frequencies, one wire {#two-frequencies data-askr-header='["Theory","Purcell decay"]'}
+
+::: rf-claim
+The qubit and the readout resonator drain into the same line, each at its own frequency.
+:::
+
+:::: {.rf-stage data-askr-steps=""}
+
+::: {.rf-figure data-askr-motion="pf-two-frequencies"}
+:::
+
+::::
+
+::: rf-source
+SCQ Design KB · purcell-filter. $\class{askr-hl-1}{\omega_q}$ qubit frequency, $\class{askr-hl-2}{\omega_r}$ readout resonator frequency, $g$ their coupling, $\kappa$ the resonator's coupling to the line. [Illustrative]{.rf-tag} $\class{askr-hl-1}{\omega_q}/2\pi=6$ GHz, $\class{askr-hl-2}{\omega_r}/2\pi=7$ GHz; packet sizes are not to scale.
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+Which frequencies does the output line see?
+:::
+
+::: notes
+Read the circuit from left to right. The qubit is a capacitor and a Josephson junction (the cross) at frequency $\omega_q$. A small capacitor, which sets the coupling $g$, connects it to the readout resonator at $\omega_r$, drawn as a capacitor in parallel with an inductor. A second capacitor, which sets the loss rate $\kappa$, connects the resonator to the output line and the amplifier.
+
+Click 1: readout. We drive the resonator near $\omega_r$, and its photons leave along the line at $\omega_r$. That is the signal we want.
+
+Click 2: the qubit. Once in a while a small packet at $\omega_q$ leaves too: the qubit's own energy, lost through the same resonator and the same line. That loss is Purcell decay.
+
+Transition: "How much of the qubit can reach the line, if the two are a gigahertz apart?"
+
+Common misconception: "the qubit is detuned by a gigahertz, so the resonator cannot take its energy". Detuning makes the leak small, not zero; the next slide says how small.
+
+Derivation (SCQ Design, purcell-filter, step 1): seen from the junction, the rest of the circuit is an admittance $Y_q(\omega)$. Its real part at $\omega_q$, a conductance, drains the qubit: $\Gamma_P=\operatorname{Re}Y_q(\omega_q)/C_\Sigma$, where $C_\Sigma$ is the qubit's total capacitance. The backup slide carries this to the formula on slide "Leak at the qubit's frequency".
+:::
+
+### A little of the qubit lives in the resonator {#qubit-share data-askr-header='["Theory","Purcell decay"]'}
+
+::: rf-claim
+Far from resonance, a share $\class{askr-hl-1}{(g/\Delta)^2}$ of the qubit's excitation still sits in the readout resonator.
+:::
+
+:::: {.rf-stage data-askr-steps=""}
+
+::: rf-equation
+$$\class{askr-hl-1}{\eta}\approx\class{askr-hl-1}{\left(\frac{g}{\Delta}\right)^2},\qquad\Delta=\omega_q-\omega_r$$
+:::
+
+::: {.rf-figure data-askr-motion="pf-share"}
+:::
+
+::::
+
+::: rf-source
+SCQ Design KB · purcell-filter, eq. (share), valid for $|\Delta|\gg g$. $\class{askr-hl-1}{\eta}$ is the chance of finding a photon in the resonator while the qubit is excited. [Illustrative]{.rf-tag} $g/2\pi=100$ MHz.
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+How much of the qubit lives in the resonator?
+:::
+
+::: notes
+Coupled modes mix. When the qubit is excited, a small part of that excitation is a photon in the readout resonator. The share is $\eta\approx(g/\Delta)^2$, where $g$ is the coupling and $\Delta=\omega_q-\omega_r$ the detuning.
+
+Step 0: $g/2\pi=100$ MHz and $\Delta/2\pi=-1$ GHz give $\eta=1/100$. The bar on the left shows it; full height is 1 %.
+
+Click: double the detuning to $-2$ GHz. The point slides down the curve and the bar falls to $1/400$, a quarter: the share goes as $1/\Delta^2$.
+
+Transition: "That one per cent of the qubit leaks wherever the resonator leaks. How fast?"
+
+Common misconception: "one per cent is negligible". One per cent of a 10 MHz loss rate is 100 kHz, a $T_1$ of 1.6 µs; slide 1 started there.
+
+Derivation (SCQ Design, purcell-filter): for $|\Delta|\gg g$, first-order perturbation theory in $g$ mixes the qubit's excited state with one resonator photon with amplitude $g/\Delta$, so the probability is $(g/\Delta)^2$. The formula fails near resonance, $|\Delta|\lesssim g$, where the two hybridize into two lossy modes (KB, validity: avoided crossing).
+:::
+
+### Leak at the qubit's frequency {#leak-at-qubit data-askr-header='["Theory","Purcell decay"]'}
+
+::: rf-claim
+The qubit decays at its share times the resonator's loss rate, read at the qubit's frequency, not at the readout frequency.
+:::
+
+:::: {.rf-stage data-askr-steps=""}
+
+::: rf-equation
+$$\Gamma_P\approx\class{askr-hl-1}{\left(\frac{g}{\Delta}\right)^2}\,\class{askr-hl-2}{\kappa(\omega_q)}$$
+:::
+
+::: {.rf-figure data-askr-motion="pf-kappa-probes"}
+:::
+
+::::
+
+::: rf-source
+SCQ Design KB · purcell-filter, eq. (purcell). $\class{askr-hl-2}{\kappa(\omega)}$ is the rate at which the readout resonator would lose energy to the line if it oscillated at $\omega$; without a filter it grows as $\omega^2$. [Illustrative]{.rf-tag} $\class{askr-hl-2}{\kappa_r}/2\pi=10$ MHz.
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+How do we compute the Purcell decay rate?
+:::
+
+::: notes
+The formula has two factors, in two colours. The first is the share from the last slide. The second is the resonator's loss rate $\kappa(\omega)$: how fast the resonator would lose energy to the line if it oscillated at $\omega$. $\Gamma_P$ is the Purcell decay rate, and $T_1=1/\Gamma_P$ when this is the only loss.
+
+Step 0: the curve $\kappa(\omega)$ without a filter. The resonator couples to the line through a capacitor, so $\kappa$ grows slowly, as $\omega^2$. The probe at $\omega_r$ reads $\kappa_r=10$ MHz: that is the readout linewidth.
+
+Click: the probe at $\omega_q$. The qubit's excitation oscillates at $\omega_q$, so the part of it in the resonator leaks at the rate $\kappa(\omega_q)$, about 7.3 MHz here. Without a filter the two probes read almost the same number: whatever speeds the readout also drains the qubit.
+
+Transition: "So the lever is not $\kappa_r$. It is the shape of $\kappa(\omega)$."
+
+Common misconception: the textbook form $(g/\Delta)^2\kappa_r$ is the no-filter case. Sete et al. call $\kappa(\omega_q)$ the resonator decay "seen by the qubit"; it is not the qubit's own rate until multiplied by $(g/\Delta)^2$ (SCQ Design, purcell-filter, "In other words").
+
+Derivation (SCQ Design, purcell-filter, steps 1 to 3; backup slide): $\Gamma_P=\operatorname{Re}Y_q(\omega_q)/C_\Sigma$; the coupling capacitor and the resonator divide the qubit's voltage, giving $\operatorname{Re}Y_q\approx\bigl(\omega_qC_g/2C_r\Delta\bigr)^2\operatorname{Re}Y_{\mathrm{env}}(\omega_q)$; with $\kappa(\omega)=\operatorname{Re}Y_{\mathrm{env}}(\omega)/C_r$ and $g=\tfrac{C_g}{2}\sqrt{\omega_q\omega_r/C_\Sigma C_r}$ this is $(g/\Delta)^2\kappa(\omega_q)$, dropping corrections of order $\Delta/\omega_r$. Without a filter $\kappa(\omega)=\kappa_r(\omega/\omega_r)^2$, so $\kappa(\omega_q)=10\times(6/7)^2\approx7.3$ MHz.
+:::
+
+### Shape κ(ω), not κ~r~ {#shape-kappa data-askr-header='["Theory","Bandpass filter"]'}
+
+::: rf-claim
+A bandpass filter keeps $\class{askr-hl-2}{\kappa}$ at $\class{askr-hl-2}{\omega_r}$ and removes it at $\class{askr-hl-1}{\omega_q}$: readout stays as fast, and the qubit lives a hundred times longer.
+:::
+
+:::: {.rf-stage data-askr-steps=""}
+
+::: rf-equation
+$$\class{askr-hl-2}{\kappa(\omega)}\approx\frac{4J^2/\class{askr-hl-3}{\kappa_f}}{1+4\,(\omega-\class{askr-hl-3}{\omega_f})^2/\class{askr-hl-3}{\kappa_f}^2}$$
+:::
+
+::: {.rf-figure data-askr-motion="pf-kappa-shape"}
+:::
+
+::::
+
+::: rf-source
+SCQ Design KB · purcell-filter, eqs. (lorentzian), (result). $\class{askr-hl-3}{\omega_f}$, $\class{askr-hl-3}{\kappa_f}$ filter frequency and linewidth; $J$ the readout–filter coupling, chosen so that $\class{askr-hl-2}{\kappa(\omega_r)=\kappa_r}$. [Illustrative]{.rf-tag} $\class{askr-hl-3}{\kappa_f}/2\pi=200$ MHz, $\class{askr-hl-3}{\omega_f}=\class{askr-hl-2}{\omega_r}$. The no-filter $T_1$ takes $\kappa(\omega_q)\approx\kappa_r$, as the KB does.
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+What does the filter change?
+:::
+
+::: notes
+Step 0 is the last slide's curve, with the $T_1$ it gives: about 1.6 µs.
+
+Click: put a low-Q filter resonator between the readout resonator and the line. The readout resonator now loses energy only through the filter, so $\kappa(\omega)$ takes the filter's shape: a Lorentzian of width $\kappa_f$ centred on the filter frequency $\omega_f$. Watch the two probes. At $\omega_r$, inside the passband, $\kappa$ stays at 10 MHz: readout is as fast as before. At $\omega_q$, two hundred megahertz-widths away, it falls by two orders of magnitude, to about 0.1 MHz. $T_1$ rises to about 161 µs.
+
+Transition: "A bandpass filter blocks with a broad slope. Can we block with a hole instead? That needs interference."
+
+Common misconception: "the filter lowers $\kappa_r$". It does not; we choose the readout–filter coupling $J$ so that $\kappa(\omega_r)$ is the $\kappa_r$ we want. What changes is the shape of $\kappa(\omega)$.
+
+Derivation (SCQ Design, purcell-filter, steps 4 and 5): the filter divides like the coupling capacitor of step 2, and gives the Lorentzian above. Dividing its values at $\omega_q$ and $\omega_r$ cancels $J$:
+$\kappa(\omega_q)/\kappa_r=\bigl[1+4(\omega_r-\omega_f)^2/\kappa_f^2\bigr]/\bigl[1+4(\omega_q-\omega_f)^2/\kappa_f^2\bigr]$. With $\omega_f=\omega_r$ and $(\omega_q-\omega_f)/2\pi=-1$ GHz, this is $1/(1+100)=1/101$. The coupling that keeps $\kappa_r$ is $J=\sqrt{\kappa_r\kappa_f}/2$, about 22 MHz. Mind the $2\pi$: $\Gamma_P/2\pi\approx0.99$ kHz, so $T_1=1/(2\pi\times0.99\ \mathrm{kHz})\approx161\ \mu$s; forgetting $2\pi$ gives about 1 ms (KB self-test 2). The dashed curve without a filter is about a quarter below $\kappa_r$ at 6 GHz; the KB's no-filter $T_1$ of 1.6 µs takes $\kappa(\omega_q)\approx\kappa_r$, and the difference is the same order as the corrections the formula drops.
+:::
+
+### Two paths, one sum {#two-paths data-askr-header='["Interference","Transmission zero"]'}
+
+::: rf-claim
+A signal past a notch resonator takes two paths; where their arrows are equal and opposite, nothing gets through.
+:::
+
+:::: {.rf-stage data-askr-steps=""}
+
+::: rf-equation
+$$\class{rf-accent}{S_{21}}=1\class{askr-hl-4}{{}-\frac{\kappa_{\mathrm{ext}}/2}{\kappa/2-i(\omega-\omega_0)}}$$
+:::
+
+::: {.rf-figure data-askr-motion="pf-two-paths"}
+:::
+
+::::
+
+::: rf-source
+SCQ Design KB · transmission-zero (notch resonator, after Probst et al. 2015) and phasor-convention: time factor $e^{-i\omega t}$, so every arrow turns clockwise in time; the figure is at $t=0$. $\omega_0$ resonance, $\kappa=\kappa_{\mathrm{int}}+\kappa_{\mathrm{ext}}$ its linewidth, internal plus to the feedline. [Illustrative]{.rf-tag} $\kappa_{\mathrm{int}}=0$.
+:::
+
+::: footer
+What is a transmission zero?
+:::
+
+::: notes
+A notch resonator hangs off a feedline. A signal from port 1 to port 2 has two ways through: straight along the feedline (the grey arrow, fixed at 1), or into the resonator and back out (the coloured arrow). $S_{21}$, the transmitted amplitude, is their sum: the arrow drawn from the origin. Its length is plotted on the right.
+
+Each arrow is a complex amplitude. In the knowledge base's convention every arrow also turns clockwise in time as $e^{-i\omega t}$, all together; only their relative angle matters, so we draw them at $t=0$.
+
+Watch the sweep. Far below resonance the resonator path is short and the sum is about 1. Approaching $\omega_0$ it grows and swings round, counterclockwise as the frequency rises: in this convention a path that lags, like a delay $e^{+i\omega\tau}$, turns that way. At $\omega_0$ it points straight back with length 1: equal and opposite. The sum is zero and the curve has its notch. Past resonance it swings on and shrinks again.
+
+Transition: "Two things decide whether they cancel: the angle and the length. Let's control both."
+
+Common misconception: "a dip in transmission means the resonator absorbs the power". With $\kappa_{\mathrm{int}}=0$ nothing is absorbed: the power is reflected back toward port 1. The zero is interference.
+
+Derivation (SCQ Design, transmission-zero, step 3): the resonator path is $-(\kappa_{\mathrm{ext}}/2)/(\kappa/2-i(\omega-\omega_0))=-(\kappa_{\mathrm{ext}}/\kappa)/(1-2ix)$ with $x=(\omega-\omega_0)/\kappa$. Its tip runs on a circle of diameter $\kappa_{\mathrm{ext}}/\kappa$, and its angle $\pi+\arctan2x$ grows with $\omega$. At $x=0$, $S_{21}=1-\kappa_{\mathrm{ext}}/\kappa=\kappa_{\mathrm{int}}/\kappa$, zero when $\kappa_{\mathrm{int}}=0$. A VNA uses $e^{j\omega t}$; take the complex conjugate of its $S_{21}$ first, so its circle is the mirror image of this one (KB, phasor-convention).
+:::
+
+### Tune the notch {#tune-the-notch data-askr-header='["Interference","Transmission zero"]'}
+
+::: rf-claim
+Phase decides where the two arrows oppose; amplitude decides whether they cancel. A zero needs both.
+:::
+
+:::: {.rf-stage .rf-split .pf-ask-split data-askr-steps=""}
+
+::: pf-ask-panel
+
+::: pf-ask
+Predict first: which slider moves the notch, and which sets its depth?
+:::
+
+$$\class{rf-accent}{S_{21}}=1-\class{askr-hl-4}{a\,e^{i\phi}}\frac{\kappa/2}{\kappa/2-i(\omega-\omega_0)}$$
+
+```{=html}
+<div class="rf-controls pf-controls">
+  <label for="tune-phase"><span class="askr-hl-4">phase <i>φ</i></span>
+    <input id="tune-phase" type="range" min="-60" max="60" step="5" value="0" data-askr-presenter-sync>
+    <output id="tune-phase-value" for="tune-phase">0°</output>
+  </label>
+  <label for="tune-ratio"><span class="askr-hl-4">amplitude <i>a</i></span>
+    <input id="tune-ratio" type="range" min="0.4" max="1.4" step="0.05" value="0.7" data-askr-presenter-sync>
+    <output id="tune-ratio-value" for="tune-ratio">0.70</output>
+  </label>
+</div>
+```
+
+::: {.pf-answer data-askr-from="1"}
+**$\phi$ moves it**: $\operatorname{Re}\tilde\omega_z=\omega_0-\tfrac{\kappa}{2}a\sin\phi$. **$a$ sets the depth.** It reaches zero only when the arrows are equal and opposite at one frequency: $a\cos\phi=1$.
+:::
+
+:::
+
+::: {.rf-figure data-askr-motion="pf-tune"}
+:::
+
+::::
+
+::: rf-source
+SCQ Design KB · transmission-zero, step 3: a phase between the two paths moves the zero off $\omega_0$ and makes the dip asymmetric (Probst et al. 2015, a mismatched feedline). $a$ amplitude ratio of the paths at resonance, $\phi$ their extra phase. [Illustrative]{.rf-tag}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+What do phase and amplitude each control?
+:::
+
+::: notes
+An audience exercise. The equation is last slide's, with two knobs on the resonator path: its amplitude ratio $a$ and an extra phase $\phi$. On the left of the figure, the arrows at the bottom of the notch; on the right, $|S_{21}|$. Ask the room before touching anything: which knob moves the notch, which deepens it? The sliders are mirrored in the presenter view.
+
+A good sequence:
+
+- Start at $a=0.70$, $\phi=0$: the notch is at $\omega_0$ with depth 0.30.
+- Drag $a$ to 1: the depth goes to zero, and the notch does not move.
+- Drag $\phi$ to 30°: the notch moves left, by about a quarter linewidth, and is no longer zero (about 0.12). The arrows at the bottom are no longer opposite and equal at once.
+- Drag $a$ up to about 1.15: zero again, now at $-0.29\kappa$. That is $a\cos\phi=1$.
+
+Click: the answer.
+
+Transition: "Why can't the notch always reach zero? Look at where the zero lives."
+
+Common misconception: "equal arrows give a zero". Equal is half of it. A complex number is zero only if its real and imaginary parts both vanish: two conditions, so the angle has to be exactly opposite as well (SCQ Design, transmission-zero, step 2).
+
+Derivation (SCQ Design, transmission-zero, eq. one-pole): write $S_{21}=1+R/(\omega-\tilde\omega_0)$ with $\tilde\omega_0=\omega_0-i\kappa/2$ and $R=-ia\,e^{i\phi}\kappa/2$. The zero is $\tilde\omega_z=\tilde\omega_0-R=\omega_0-\tfrac{\kappa}{2}a\sin\phi+i\tfrac{\kappa}{2}(a\cos\phi-1)$. The phase shifts its real part; it sits on the real axis, a true zero, only if $a\cos\phi=1$. With $\phi\ne0$ the dip is asymmetric and its deepest point is neither $\operatorname{Re}\tilde\omega_z$ nor $\omega_0$ (KB, validity).
+:::
+
+### Zeros live off the axis {#zeros-off-axis data-askr-header='["Interference","Poles and zeros"]'}
+
+::: rf-claim
+We only ever walk the real frequency axis; a notch is as deep as its zero is close to it.
+:::
+
+:::: {.rf-stage data-askr-steps=""}
+
+::: rf-equation
+$$|\class{rf-accent}{S_{21}}(\omega)|=\frac{|\omega-\class{askr-hl-4}{\tilde\omega_z}|}{|\omega-\tilde\omega_0|},\qquad\tilde\omega_0=\omega_0-i\frac{\kappa}{2},\qquad\class{askr-hl-4}{\tilde\omega_z}=\omega_0-i\frac{\kappa_{\mathrm{int}}}{2}$$
+:::
+
+::: {.rf-figure data-askr-motion="pf-pole-zero"}
+:::
+
+::::
+
+::: rf-source
+SCQ Design KB · transmission-zero, eqs. (ratio), (one-pole); phasor-convention: a decaying mode's pole sits below the real axis. $\tilde\omega_0$ pole, $\class{askr-hl-4}{\tilde\omega_z}$ zero, frequencies in units of $\kappa$. [Illustrative]{.rf-tag} $\kappa_{\mathrm{int}}/\kappa=0.4$, then 0.
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+Why is a notch not infinitely deep?
+:::
+
+::: notes
+The complex frequency plane. A mode that rings at $\omega_0$ and loses energy at the rate $\kappa$ has the complex frequency, or pole, $\tilde\omega_0=\omega_0-i\kappa/2$, below the real axis in this convention. The transmission $S_{21}$ is also zero somewhere: the zero $\tilde\omega_z$, the ring.
+
+A measurement only uses real frequencies: we walk along the thick line. At each point, $|S_{21}|$ is the distance to the zero divided by the distance to the pole.
+
+Step 0: the resonator has internal loss, $\kappa_{\mathrm{int}}/\kappa=0.4$. The zero sits above the pole but below the axis. Walking past it, the ratio dips to 0.4 and no further.
+
+Click: remove the internal loss. The zero rises onto the axis; the distance to it can now be zero, and so can $|S_{21}|$.
+
+Transition: "In a Purcell filter we want that zero at the qubit's frequency. Spring et al. found one that needs no extra part."
+
+Common misconception: "the bottom of a dip is the resonance". Only for a symmetric dip. When zero and pole have different real parts, the minimum sits at neither (SCQ Design, transmission-zero, validity and self-test 4).
+
+Derivation (SCQ Design, transmission-zero, step 3): near one isolated pole, $S_{21}=S_{\mathrm{reg}}(\omega-\tilde\omega_z)/(\omega-\tilde\omega_0)$; take magnitudes for the equation above, with $S_{\mathrm{reg}}=1$. For the notch resonator, $\tilde\omega_z=\tilde\omega_0+i\kappa_{\mathrm{ext}}/2=\omega_0-i\kappa_{\mathrm{int}}/2$, so at $\omega_0$ the depth is $(\kappa_{\mathrm{int}}/2)/(\kappa/2)=\kappa_{\mathrm{int}}/\kappa$. A zero is generally off the axis: it takes one more tuned real parameter, here $\kappa_{\mathrm{int}}=0$, to put it on. The zero belongs to the chosen response: change the ports, or $S$ for $Y$ or $Z$, and it moves, while the poles stay (KB, transmission-zero).
+:::
+
+### Capacitive meets inductive {#capacitive-inductive data-askr-header='["Device","Intrinsic notch"]'}
+
+::: rf-claim
+Spring et al. couple the two resonators twice, capacitively and inductively; at one frequency the two cancel and nothing passes.
+:::
+
+:::: {.rf-stage data-askr-steps=""}
+
+::: rf-equation
+$$\class{rf-accent}{Y_c(\omega)}=-i\omega C_m+\class{askr-hl-4}{\frac{i}{\omega L_m}}=0\quad\text{at}\quad\class{askr-hl-4}{\omega_z}=\frac{1}{\sqrt{L_mC_m}}$$
+:::
+
+::: {.rf-figure data-askr-motion="pf-cancel"}
+:::
+
+::::
+
+::: rf-source
+Spring et al., [PRX Quantum 6, 020345 (2025)](https://doi.org/10.1103/PRXQuantum.6.020345), as summarised in SCQ Design KB · purcell-filter. The lumped picture is ours, from the KB's admittances $-i\omega C$ and $i/\omega L$ ($e^{-i\omega t}$). $C_m$, $L_m$ mutual capacitance and inductance. [Illustrative]{.rf-tag} $\class{askr-hl-4}{\omega_z}/2\pi=6$ GHz.
+:::
+
+::: footer
+How do you make a zero without adding an element?
+:::
+
+::: notes
+Spring et al. lay the readout resonator and the filter resonator side by side along a section of multi-conductor transmission line. Two conductors that close couple both ways at once: through their mutual capacitance and through their mutual inductance.
+
+In the knowledge base's convention a capacitive admittance is $-i\omega C$, an arrow pointing down, and an inductive one is $i/(\omega L)$, pointing up. They always point in opposite directions. As the frequency rises the capacitive arrow grows and the inductive one shrinks. Watch the sweep: below $\omega_z$ the inductive arrow wins, above it the capacitive one does, and at $\omega_z$ they are equal: the net coupling $Y_c$ is zero. A coupling that is zero passes nothing, so the transfer impedance $Z_{21}$ between the two resonators vanishes there. Choose the geometry so that $\omega_z=\omega_q$.
+
+Transition: "Now drag that zero onto the qubit."
+
+Common misconception: "a second filter means a second component". Here the notch comes from the coupling that is already there; no element is added (SCQ Design, purcell-filter, "Intrinsic notch").
+
+Derivation, and what is ours: two shunt admittances $Y_1$, $Y_2$ joined by a coupling $Y_c$ form a two-port with $Y_{11}=Y_1+Y_c$, $Y_{22}=Y_2+Y_c$, $Y_{12}=Y_{21}=-Y_c$. Inverting, $Z_{21}=Y_c/[Y_1Y_2+Y_c(Y_1+Y_2)]$, which is zero exactly when $Y_c=0$. With $Y_c=-i\omega C_m+i/(\omega L_m)$ that happens at $\omega_z=1/\sqrt{L_mC_m}$. Spring et al. get the frequency dependence from the distributed coupling along their line; this lumped picture is ours, for intuition, and is not their model. The KB states only that the two couplings cancel and $Z_{21}=0$. In an $e^{j\omega t}$ text the arrows are mirrored, $j\omega C$ up and $1/(j\omega L)$ down; the cancellation is the same.
+:::
+
+### Put the zero on ω~q~ {#zero-on-qubit data-askr-header='["Device","Intrinsic notch"]'}
+
+::: rf-claim
+Slide the zero onto $\class{askr-hl-1}{\omega_q}$: the readout passband stays where it is, and the qubit's $\class{askr-hl-1}{T_1}$ jumps.
+:::
+
+:::: {.rf-stage data-askr-steps=""}
+
+::: pf-head
+
+::: pf-ask
+Predict first: where should the zero sit, and what does it do to the readout?
+:::
+
+```{=html}
+<div class="rf-controls">
+  <label for="zero-frequency"><span class="askr-hl-4">zero <i>ω</i><sub>z</sub>/2π</span>
+    <input id="zero-frequency" type="range" min="5.4" max="6.6" step="0.01" value="6.4" data-askr-presenter-sync>
+    <output id="zero-frequency-value" for="zero-frequency">6.40 GHz</output>
+  </label>
+</div>
+```
+
+:::
+
+::: {.rf-figure data-askr-motion="pf-place-zero"}
+:::
+
+::::
+
+::: rf-source
+KB bandpass $\class{askr-hl-2}{\kappa(\omega)}$ times $|Y_c(\omega)/Y_c(\omega_r)|^2$, which keeps $\class{askr-hl-2}{\kappa(\omega_r)=\kappa_r}$ (SCQ Design KB · purcell-filter, step 4, with the coupling capacitor replaced by $Y_c$). The notch enters only through the coupling: our illustrative model, not Spring et al.'s full $Z_{21}$. [Illustrative]{.rf-tag} zero 10 MHz below the real axis; KB values for $g$, $\Delta$, $\kappa_r$, $\kappa_f$.
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+Where should the zero go?
+:::
+
+::: notes
+The plot is the readout resonator's loss rate $\kappa(\omega)$, on the same log axis as "Shape κ(ω)" and "Two layers": the thin curve is the bandpass filter alone, the thick one adds the coupling notch, whose zero the slider moves. The shaded band is the readout passband. On the right: $\kappa$ at $\omega_r$, $\kappa$ at $\omega_q$ and the qubit's Purcell-limited $T_1$; the last two stay hidden until the first click.
+
+Be honest about the model: the notch enters only as a factor on the coupling, $|Y_c(\omega)/Y_c(\omega_r)|^2$. That is our illustrative model, built on the KB's bandpass step; it is not Spring et al.'s full $Z_{21}$, which has a frequency-dependent denominator. It shares the zero, which is what this slide is about.
+
+Ask the room: where does the zero go, and does the readout suffer? Then drag. The zero starts at 6.40 GHz, off target.
+
+Click 1: the $\kappa(\omega_q)$ and $T_1$ readouts, wherever the slider is. Good settings:
+
+- 6.40 GHz: $\kappa(\omega_q)/2\pi\approx51$ kHz, $T_1\approx310$ µs, twice the bandpass filter alone (99 kHz, 161 µs).
+- 6.10 GHz: about 1.4 kHz, $T_1\approx11$ ms.
+- 6.60 GHz, close to $\omega_r$: about 260 kHz, $T_1\approx61$ µs, worse than the bandpass alone. To keep $\kappa_r$ with a zero next door, the coupling must be stronger everywhere, including at $\omega_q$.
+
+Click 2: the zero slides onto $\omega_q$, the answer the title promises: $\kappa(\omega_q)/2\pi\approx11$ Hz and $T_1\approx1.4$ s. The depth is limited only by how far the zero sits below the axis, 10 MHz here. The slider stays live, so you can still pull it off target; stepping back puts it where it was.
+
+The readout number never moves: we keep $\kappa(\omega_r)=\kappa_r$, as the knowledge base's explorer does when it solves for $J$.
+
+Transition: "On target, the notch is spectacular. What if the qubit misses it?"
+
+Common misconception: "a notch at the qubit frequency hurts the readout". The zero is a gigahertz from $\omega_r$; the readout loss rate is set at $\omega_r$ and stays put.
+
+Derivation (ours, from SCQ Design, purcell-filter, step 4): the bandpass step gives $\kappa(\omega)=(\omega C_c)^2\operatorname{Re}Y_{\mathrm{out}}/(C_r|Y_f|^2)$. Replace the coupling capacitor's $\omega C_c$ by $|Y_c(\omega)|$ with $Y_c\propto(\omega^2-\tilde\omega_z^2)/\omega$ and $\tilde\omega_z=\omega_z-i\epsilon$: $\kappa(\omega)$ becomes the Lorentzian times $|Y_c(\omega)/Y_c(\omega_r)|^2$, once the coupling is scaled to keep $\kappa_r$. Then $T_1=1/[(g/\Delta)^2\kappa(\omega_q)]$. With $\epsilon/2\pi=10$ MHz (illustrative) the factor at $\omega_z=\omega_q$ is about $1/8600$.
+:::
+
+### Which band keeps transmission? {#which-band data-askr-header='["Design","Passbands"]'}
+
+::: rf-claim
+Before the reveal, decide for each frequency on the line: should the filter let it through, or block it?
+:::
+
+:::: {.rf-stage .rf-split .pf-ask-split data-askr-steps=""}
+
+::: pf-ask-panel
+
+::: pf-ask
+Vote: keep or block each frequency.
+:::
+
+```{=html}
+<div class="pf-bands">
+  <label for="band-qubit"><span class="askr-hl-1"><i>ω</i><sub>q</sub></span>
+    <input id="band-qubit" type="range" min="0" max="2" step="1" value="1" data-askr-presenter-sync>
+    <span class="pf-band-scale" aria-hidden="true"><span>block</span><span>?</span><span>keep</span></span>
+    <output id="band-qubit-value" for="band-qubit">?</output>
+  </label>
+  <label for="band-readout"><span class="askr-hl-2"><i>ω</i><sub>r</sub></span>
+    <input id="band-readout" type="range" min="0" max="2" step="1" value="1" data-askr-presenter-sync>
+    <span class="pf-band-scale" aria-hidden="true"><span>block</span><span>?</span><span>keep</span></span>
+    <output id="band-readout-value" for="band-readout">?</output>
+  </label>
+  <label for="band-neighbour"><span class="askr-hl-2"><i>ω</i><sub>r</sub>′</span>
+    <input id="band-neighbour" type="range" min="0" max="2" step="1" value="1" data-askr-presenter-sync>
+    <span class="pf-band-scale" aria-hidden="true"><span>block</span><span>?</span><span>keep</span></span>
+    <output id="band-neighbour-value" for="band-neighbour">?</output>
+  </label>
+</div>
+```
+
+::: {.pf-answer data-askr-from="1"}
+Keep $\class{askr-hl-2}{\omega_r}$ for readout; block $\class{askr-hl-1}{\omega_q}$ against Purcell decay. The neighbour's readout $\class{askr-hl-2}{\omega_r'}$ depends on the design.
+:::
+
+:::
+
+::: {.rf-figure data-askr-motion="pf-bands"}
+:::
+
+::::
+
+::: rf-source
+SCQ Design KB · purcell-filter: one shared filter with $Q_F=30$ for four readout resonators (Jeffrey et al. 2014); one filter per readout resonator (Heinsoo et al. 2018, $\kappa_f/2\pi=40$ MHz). [Illustrative]{.rf-tag} $\class{askr-hl-2}{\omega_r'}/2\pi=7.2$ GHz, the readout resonator of a neighbouring qubit on the same line.
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+Which frequencies should pass?
+:::
+
+::: notes
+An audience exercise. Three frequencies share the line: our qubit $\omega_q$, its readout resonator $\omega_r$, and $\omega_r'$, the readout resonator of a neighbouring qubit. For each one, take a vote and set its slider to block or keep. The sliders are mirrored in the presenter view.
+
+Click: the answer and two filter shapes.
+
+- $\omega_r$: keep. That is the readout.
+- $\omega_q$: block. That is the Purcell leak.
+- $\omega_r'$: it depends, and that is the point. With one shared filter (solid curve), the passband must hold every readout resonator on the line, so keep it: Jeffrey et al. put four in one $Q_F=30$ passband. With one filter per resonator (dashed), each passes only its own: block it. Heinsoo et al. note that this also damps the neighbour's readout tone in our resonator.
+
+Transition: "Blocking $\omega_q$ is the job. A broad slope or a narrow hole: which blocks better?"
+
+Common misconception: "a filter should pass as little as possible". Its passband must still hold every readout tone it serves, plus the fabrication scatter of $\omega_r$ and $\omega_f$ (SCQ Design, purcell-filter, math details of step 5).
+
+Derivation: the curves are the Lorentzian $1/[1+4(\omega-\omega_f)^2/\kappa_f^2]$ of the knowledge base's bandpass step. Shared: centred between the two readout resonators with $\kappa_f=\omega_f/30$, about 240 MHz, so both are inside. Own: $\kappa_f/2\pi=40$ MHz at $\omega_r$, which passes $\omega_r'$ (200 MHz away) at about 1 %.
+:::
+
+### Deep, but off target {#off-target data-askr-header='["Design","Bandpass or notch"]'}
+
+::: rf-claim
+A notch protects far more than a bandpass filter, but only near its zero; a bandpass filter protects less, almost everywhere.
+:::
+
+:::: {.rf-stage .rf-split .pf-ask-split data-askr-steps=""}
+
+::: pf-ask-panel
+
+::: pf-ask
+The zero sits at the design $\class{askr-hl-1}{\omega_q}$, but the qubit lands 100 MHz away. Which protects more now: the notch or the bandpass filter?
+:::
+
+```{=html}
+<div class="rf-controls pf-controls">
+  <label for="offset"><span>offset <i>δ</i>/2π</span>
+    <input id="offset" type="range" min="-300" max="300" step="10" value="100" data-askr-presenter-sync>
+    <output id="offset-value" for="offset">+100 MHz</output>
+  </label>
+</div>
+<p class="pf-readouts"><span class="askr-hl-4">notch <b id="offset-notch">?</b></span> <span class="askr-hl-3">bandpass <b id="offset-bandpass">?</b></span></p>
+```
+
+::: {.pf-answer data-askr-from="2"}
+The notch wins from about 84 MHz below the zero to 103 MHz above it; at +100 MHz it is almost a tie. A tunable qubit or a large fabrication spread favours the bandpass filter.
+:::
+
+:::
+
+::: {.rf-figure data-askr-motion="pf-off-target"}
+:::
+
+::::
+
+::: rf-source
+Derived in the notes from SCQ Design KB · purcell-filter (eq. lorentzian) and transmission-zero (eq. ratio): near a zero, $\class{askr-hl-2}{\kappa}\propto|\omega-\class{askr-hl-4}{\tilde\omega_z}|^2$. Protection is $\kappa_r/\kappa(\omega_q)$. [Illustrative]{.rf-tag} zero 10 MHz below the axis; $\kappa_f/2\pi=200$ MHz.
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+How much protection is left when the qubit misses the zero?
+:::
+
+::: notes
+Protection here means how much less the qubit leaks than with no filter at the same $\kappa_r$: $\kappa_r/\kappa(\omega_q)$. Two filters, each alone: the bandpass filter of slide "Shape κ(ω)" and the notch of the last slide, with its zero at the design qubit frequency. The qubit lands $\delta$ away from the zero, through fabrication scatter or because it is tuned.
+
+Ask: at $\delta/2\pi=+100$ MHz, which protects more? Most people pick the notch.
+
+Click 1: the curves and the readouts. At +100 MHz it is almost a tie: the notch still wins, narrowly, ×87 against ×82. Most of the room expected a landslide; this is the teaching moment. At 30 MHz the notch gives ×870 against ×95; on the zero, ×8600. At 300 MHz the notch is down to ×10 while the bandpass still gives ×50.
+
+Click 2: where each wins. The notch from about $-84$ MHz to $+103$ MHz; beyond either edge, the bandpass. The band is lopsided because the bandpass filter's protection is not flat: below the qubit, farther from $\omega_f$, it is larger (×122 at $-100$ MHz); above it, smaller (×82 at $+100$ MHz).
+
+So: a fixed-frequency qubit that you can place within tens of megahertz favours the notch. A tunable qubit, or several readout resonators sharing a line, favours the bandpass, which protects everywhere outside its passband (SCQ Design, purcell-filter, self-test 5). Reed et al.'s stub notch protected only qubits inside its stopband.
+
+Transition: "Why choose? Stack them."
+
+Common misconception: "a deeper notch is always better". Depth buys protection only at the zero; off target, the protection falls as $1/\delta^2$ whatever the depth.
+
+Derivation (ours; the KB does not give this curve). Near a zero on or near the real axis, any response is proportional to $\omega-\tilde\omega_z$ (transmission-zero, eq. ratio), so the coupling through the notch, and with it $\kappa\propto|Y_c|^2$, goes as $|\omega-\tilde\omega_z|^2=\delta^2+\epsilon^2$, where $\epsilon$ is the zero's distance below the axis. Normalised to keep $\kappa_r$: $P_{\mathrm{notch}}\approx\Delta_z^2/(\delta^2+\epsilon^2)$, with $\Delta_z=(\omega_r^2-\omega_z^2)/2\omega_z\approx\omega_r-\omega_z$, 1 GHz here. The bandpass gives $P_{\mathrm{bp}}=1+4(\omega_q-\omega_f)^2/\kappa_f^2$, about 101 (KB, eq. result). With a flat $P_{\mathrm{bp}}\approx101$ they would cross where $\Delta_z/\delta\approx\sqrt{101}$, near $\delta\approx100$ MHz on both sides. But $P_{\mathrm{bp}}=1+4(\omega_q+\delta-\omega_f)^2/\kappa_f^2$ changes with $\delta$, and the notch's own curve is slightly lopsided too (×84 at $-100$ MHz, ×87 at $+100$ MHz, from the $1/\omega$ in $Y_c$), so the edges move to about $-84$ and $+103$ MHz. The figure evaluates the full expressions and finds each edge on its own.
+:::
+
+### Two layers {#two-layers data-askr-header='["Design","Bandpass or notch"]'}
+
+::: rf-claim
+Stack them: the bandpass filter sets the readout passband, and the notch removes what is left at $\class{askr-hl-1}{\omega_q}$.
+:::
+
+:::: {.rf-stage data-askr-steps=""}
+
+::: {.rf-figure data-askr-motion="pf-two-layers"}
+:::
+
+::::
+
+::: rf-source
+Same model as the last three slides: KB bandpass $\class{askr-hl-2}{\kappa(\omega)}$ times the coupling notch, zero at $\class{askr-hl-1}{\omega_q}$, 10 MHz below the axis. [Illustrative]{.rf-tag} Purcell channel only; at these numbers other losses set $T_1$ (SCQ Design KB · purcell-filter, self-test 4).
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+What do two layers buy?
+:::
+
+::: notes
+The same $\kappa(\omega)$ axes as before, now on a log scale that reaches far lower. The dashed curve is no filter, the solid one the bandpass filter, whose passband is shaded.
+
+Step 0: the $T_1$ readouts for the first two: about 1.6 µs and 161 µs.
+
+Click: the notch multiplies in. Its zero is at $\omega_q$, so the curve drops another four orders there while the passband at $\omega_r$ does not move. The Purcell-limited $T_1$ goes to about 1.4 s.
+
+That number is the Purcell channel alone. The qubit's measured $T_1$ also contains every other loss, which at this level dominates. The filter's job is done when the Purcell channel is no longer the limit.
+
+Transition: "Three questions to take home."
+
+Common misconception: "with two layers nothing can leak". Anything that does not pass through the filter is not filtered. The readout resonator's own internal loss, at rate $\kappa_{r,d}$, sits on the resonator itself, and the remaining Purcell fraction becomes $(\kappa(\omega_q)+\kappa_{r,d})/(\kappa_r+\kappa_{r,d})$ (Sete et al. 2015; KB, validity). Parasitic capacitance from the qubit straight to the feedline, or a package mode, bypasses it too.
+
+Derivation: $\kappa_{\mathrm{both}}(\omega)=\kappa_{\mathrm{bp}}(\omega)\,|Y_c(\omega)/Y_c(\omega_r)|^2$, the two factors of the previous slides. At $\omega_q$: $\kappa_r\times\tfrac{1}{101}\times\tfrac{1}{8600}$, so $T_1\approx161\ \mu\mathrm{s}\times8600\approx1.4$ s. Spring et al. give an example where the filter resonator alone predicts a Purcell limit of only 5 µs, which is why they add the notch (KB, validity).
+:::
+
+### Three questions {#discussion data-askr-header='["Discussion"]'}
+
+:::: {.rf-stage data-askr-steps=""}
+
+::: {.rf-questions}
+
+1. [Your qubit tunes over 500 MHz. Notch, bandpass filter, or both?]{.rf-question}
+
+   [**Hint.** A notch protects only near its zero; here it beats the bandpass filter only from about 84 MHz below the zero to 103 MHz above it. A tunable qubit leans on the bandpass filter.]{.rf-hint data-askr-from="1"}
+
+1. [You add a bandpass filter, and $T_1$ does not change. What could be wrong?]{.rf-question}
+
+   [**Hint.** Something bypasses the filter: the resonator's own loss, a parasitic path to the feedline, a package mode. Or $T_1$ was never Purcell-limited.]{.rf-hint data-askr-from="2"}
+
+1. [Why not just make $\kappa_r$ or $g$ smaller instead?]{.rf-question}
+
+   [**Hint.** A smaller $\kappa_r$ slows readout; a smaller $g$ shrinks the dispersive shift that tells 0 from 1. A filter lets you choose them separately.]{.rf-hint data-askr-from="3"}
+
+:::
+
+::::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: notes
+Pose each question and let the room answer before the hint.
+
+1. Over a 500 MHz tuning range the notch is on target only near one operating point; elsewhere, by slide "Deep, but off target", it falls below the bandpass filter's ×100. Use the bandpass filter for the whole range; add a notch only if the qubit spends most of its time at one frequency (SCQ Design, purcell-filter, self-test 5).
+2. The filter only filters what goes through it. The readout resonator's internal loss sits on the resonator itself; a parasitic capacitance from the qubit to the feedline, or a package mode, goes around it. All of them appear in the full $\operatorname{Re}Y_q(\omega_q)$ seen from the junction, which an electromagnetic simulation of the whole layout gives. And $T_1$ may be limited by something other than Purcell decay to begin with (SCQ Design, purcell-filter, self-test 4).
+3. $\kappa_r$ sets how fast photons get in and out, so a smaller one slows the readout. $g$ sets the dispersive shift of the resonator that distinguishes 0 from 1, so a smaller one takes longer to read. Without a filter, the readout's $\kappa(\omega_r)$ and the qubit's $\kappa(\omega_q)$ are nearly the same number; a filter lets you choose them separately (SCQ Design, purcell-filter, self-test 3; Sete et al. 2015).
+
+Transition: "Here is what to keep."
+
+Common misconception: quoting a "Purcell-limited $T_1$" as the qubit's $T_1$. It is one channel's bound.
+
+No new derivation; each hint points back to a slide.
+:::
+
+### What to remember {#takeaways data-askr-header='["Summary"]'}
+
+```{=html}
+<ol class="rf-takeaways">
+  <li><div class="rf-glyph" data-askr-motion="pf-glyph" data-glyph="share"></div>
+    <p>A share <span class="askr-hl-1">(<i>g</i>/<i>Δ</i>)²</span> of the qubit lives in the resonator and leaks with it: <i>Γ</i><sub>P</sub> ≈ <span class="askr-hl-1">(<i>g</i>/<i>Δ</i>)²</span> <span class="askr-hl-2"><i>κ</i>(<i>ω</i><sub>q</sub>)</span>.<small>Leak at the qubit's frequency</small></p></li>
+  <li><div class="rf-glyph" data-askr-motion="pf-glyph" data-glyph="shape"></div>
+    <p>A filter shapes <span class="askr-hl-2"><i>κ</i>(<i>ω</i>)</span>: keep it at <span class="askr-hl-2"><i>ω</i><sub>r</sub></span>, cut it at <span class="askr-hl-1"><i>ω</i><sub>q</sub></span>.<small>Shape κ(ω), not κ<sub>r</sub></small></p></li>
+  <li><div class="rf-glyph" data-askr-motion="pf-glyph" data-glyph="cancel"></div>
+    <p>Two paths, equal and opposite, make a <span class="askr-hl-4">zero</span>; off the real axis, the notch is finite.<small>Two paths, one sum · Zeros live off the axis</small></p></li>
+  <li><div class="rf-glyph" data-askr-motion="pf-glyph" data-glyph="layers"></div>
+    <p>A <span class="askr-hl-4">notch</span> is deep but narrow, a <span class="askr-hl-3">bandpass</span> broad but moderate; stacked, they multiply.<small>Deep, but off target · Two layers</small></p></li>
+</ol>
+```
+
+::: notes
+Four lines, one per idea. Each icon is the resting frame of the slide it came from, named under the line.
+
+1. The qubit leaks through its share in the resonator, at the resonator's loss rate taken at the qubit's frequency.
+2. So shape that loss rate: keep it at the readout frequency, cut it at the qubit's. That is a bandpass filter.
+3. A zero needs two paths of equal size and opposite phase; losses keep it off the real axis and the notch finite.
+4. Notch and bandpass are not rivals. The notch is deep only near its zero, the bandpass moderate everywhere; together their protection multiplies.
+
+Transition: "The sources for every slide follow; the backup slide derives the Purcell formula from the circuit."
+
+Common misconception: "a Purcell filter slows the readout". Done right, $\kappa_r$ is unchanged; only $\kappa(\omega_q)$ falls.
+
+No derivation on this slide.
+:::
+
+### Sources {#references data-askr-header='["References"]'}
+
+::: rf-sources
+
+::: rf-source-kb
+[SCQ Design knowledge base]{.rf-kicker}
+
+- purcell-filter: $(g/\Delta)^2$, $\Gamma_P\approx(g/\Delta)^2\kappa(\omega_q)$, the bandpass Lorentzian, the three filters, validity, self-tests, illustrative values
+- transmission-zero: two paths, poles and zeros, the notch resonator, depth $\kappa_{\mathrm{int}}/\kappa$
+- phasor-convention: $e^{-i\omega t}$, clockwise phasors, $-i\omega C$ and $i/\omega L$
+
+[Pages of `OrcaLovePenguin/SCQ-Design` at `d7c233e`, `docs/knowledge/`. Not in them, and derived in the notes: the lumped capacitive–inductive picture, the notch's $\kappa(\omega)$ and the protection against offset.]{.rf-muted-note}
+:::
+
+::: rf-source-papers
+[Original papers]{.rf-kicker}
+
+- A. A. Houck et al., [Phys. Rev. Lett. 101, 080502 (2008)](https://doi.org/10.1103/PhysRevLett.101.080502)
+- M. D. Reed et al., [Appl. Phys. Lett. 96, 203110 (2010)](https://doi.org/10.1063/1.3435463)
+- E. Jeffrey et al., [Phys. Rev. Lett. 112, 190504 (2014)](https://doi.org/10.1103/PhysRevLett.112.190504)
+- E. A. Sete et al., [Phys. Rev. A 92, 012325 (2015)](https://doi.org/10.1103/PhysRevA.92.012325)
+- S. Probst et al., [Rev. Sci. Instrum. 86, 024706 (2015)](https://doi.org/10.1063/1.4907935)
+- T. Walter et al., [Phys. Rev. Applied 7, 054020 (2017)](https://doi.org/10.1103/PhysRevApplied.7.054020)
+- J. Heinsoo et al., [Phys. Rev. Applied 10, 034040 (2018)](https://doi.org/10.1103/PhysRevApplied.10.034040)
+- P. A. Spring et al., [PRX Quantum 6, 020345 (2025)](https://doi.org/10.1103/PRXQuantum.6.020345)
+
+[Every number in the talk is illustrative: from the KB's examples, except the zero's distance below the axis ($\epsilon/2\pi=10$ MHz) and the neighbouring readout ($\omega_r'/2\pi=7.2$ GHz), chosen here.]{.rf-muted-note}
+:::
+
+:::
+
+::: notes
+Every physics statement in the talk traces to one of these. The knowledge base fixes the conventions: $\Delta=\omega_q-\omega_r$; $\kappa$, $g$ and $\Gamma$ in angular frequency, divided by $2\pi$ on every readout; the time factor $e^{-i\omega t}$, so phasors turn clockwise and poles of decaying modes sit below the real axis.
+
+Three things are ours, and the notes of their slides derive them: the lumped capacitive–inductive picture of Spring et al.'s notch, the notch's $\kappa(\omega)$ built on the KB's bandpass step, and the curve of protection against offset.
+
+Transition: "Questions; the backup slide is there if someone asks where $(g/\Delta)^2\kappa(\omega_q)$ comes from."
+
+Common misconception: copying a formula from an engineering text without converting it. Replace $j$ by $-i$ first (SCQ Design, phasor-convention).
+
+No derivation on this slide.
+:::
+
+### From Re Y to Γ~P~ {#backup-derivation data-askr-header='["Backup","Derivation"]'}
+
+::: rf-claim
+Four steps from the circuit to the formula: power over energy, a voltage divider, the resonator's loss rate, and the coupling $g$.
+:::
+
+:::: {.rf-stage .rf-split .pf-derivation data-askr-steps="" style="--rf-figure-width: 470px"}
+
+::: {.rf-figure data-askr-motion="pf-derivation"}
+:::
+
+::: rf-steps
+
+[**Power over energy.** $\Gamma_P=\dfrac{\operatorname{Re}\class{rf-accent}{Y_q}(\omega_q)}{C_\Sigma}$, since $P=\tfrac12\operatorname{Re}Y_q|V|^2$ and $E=\tfrac12C_\Sigma|V|^2$.]{.rf-step data-askr-from="0"}
+
+[**Divider.** $\operatorname{Re}Y_q\approx\Bigl(\dfrac{\omega_qC_g}{2C_r\Delta}\Bigr)^2\operatorname{Re}Y_{\mathrm{env}}(\omega_q)$: near $\omega_r$ the resonator's susceptance is $2C_r(\omega-\omega_r)$.]{.rf-step data-askr-from="1"}
+
+[**Loss rate.** $\class{askr-hl-2}{\kappa(\omega)}\equiv\operatorname{Re}Y_{\mathrm{env}}(\omega)/C_r$: how fast the resonator would lose energy at $\omega$.]{.rf-step data-askr-from="2"}
+
+[**Coupling.** With $g=\tfrac{C_g}{2}\sqrt{\omega_q\omega_r/C_\Sigma C_r}$: $\Gamma_P\approx\class{askr-hl-1}{(g/\Delta)^2}\class{askr-hl-2}{\kappa(\omega_q)}$, dropping $\omega_q/\omega_r$.]{.rf-step data-askr-from="3"}
+
+:::
+
+::::
+
+::: rf-source
+SCQ Design KB · purcell-filter, steps 1 to 3 and their math details; Reed et al. 2010, Eq. (1), writes $T_1=C_q/\operatorname{Re}Y(\omega_q)$.
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+Where does $(g/\Delta)^2\kappa(\omega_q)$ come from?
+:::
+
+::: notes
+Backup, for the derivation.
+
+Step 0. Treat the qubit as an oscillator: the capacitance $C_\Sigma$ in parallel with the junction. The rest of the circuit, seen from the junction, is an admittance $Y_q(\omega)$. Over one cycle its conductance dissipates $P=\tfrac12\operatorname{Re}Y_q(\omega_q)|V|^2$ while the qubit stores $E=\tfrac12C_\Sigma|V|^2$, so the energy decays at $P/E=\operatorname{Re}Y_q(\omega_q)/C_\Sigma$. This needs small loss, $\operatorname{Re}Y_q\ll\omega_qC_\Sigma$. Purcell decay only exchanges energy between the lowest two levels at $\omega_q$, so the linear picture holds (Sete et al. 2015).
+
+Click 1. $C_g$ in series with the resonator node: $Y_q=-i\omega C_g+(\omega C_g)^2/Y_r$, with $Y_r=-i\omega C_r+i/(\omega L_r)+Y_{\mathrm{env}}$. Only the second term has a real part: $\operatorname{Re}Y_q=(\omega C_g)^2\operatorname{Re}Y_{\mathrm{env}}/|Y_r|^2$. Near $\omega_r$, $|Y_r(\omega_q)|\approx2C_r|\omega_q-\omega_r|$. The same result reads as a voltage divider: only $V_r/V=-i\omega C_g/Y_r$ of the qubit's voltage reaches the resonator node.
+
+Click 2. Define $\kappa(\omega)=\operatorname{Re}Y_{\mathrm{env}}(\omega)/C_r$: a conductance across $C_r$ drains the resonator at that rate. Its value at $\omega_r$ is the linewidth $\kappa_r$.
+
+Click 3. For capacitive coupling, $g=\tfrac{C_g}{2}\sqrt{\omega_q\omega_r/C_\Sigma C_r}$, from the two charges' zero-point fluctuations. Then $C_g^2/(4C_\Sigma C_r)=g^2/(\omega_q\omega_r)$ and $\Gamma_P\approx(\omega_q/\omega_r)(g/\Delta)^2\kappa(\omega_q)$. The factor $\omega_q/\omega_r=1+\Delta/\omega_r$ is of the order already dropped; drop it.
+
+Transition: back to questions.
+
+Common misconception: "the formula holds for any detuning". At a gigahertz, a tenth of $\omega_r$, the dropped factors are no longer near 1: for this lumped model at $\omega_q/2\pi=6$ GHz the decay is about half the card's value, at 8 GHz about twice. For a real layout, compute $\operatorname{Re}Y_q(\omega_q)$ from the full circuit or an electromagnetic simulation (SCQ Design, purcell-filter, validity).
+
+All of this is in SCQ Design, purcell-filter, steps 1 to 3.
+:::

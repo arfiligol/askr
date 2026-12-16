@@ -8,7 +8,7 @@
 // Ω²/(Ω² + Δ_qd²) = ½ (SCQ Design, microwave-qubit-drive). Click the figure to
 // replay the step.
 (() => {
-  const kit = window.RamseyKit;
+  const kit = window.FigureKit;
   const STEPS = [
     { theta: Math.PI / 2, detuning: 0, seconds: 1.6 },
     { theta: Math.PI, detuning: 0, seconds: 2.4 },

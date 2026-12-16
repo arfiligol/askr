@@ -5,10 +5,28 @@ derive from these entries; an Unreleased entry is not a published release.
 
 ## Unreleased
 
+### Added
+
+- Add the Gallery's third flagship motion deck "A notch where the qubit lives",
+  in English and Traditional Chinese (`slides/purcell-filter/`). Its 18 slides
+  and one backup explain the interferometric Purcell filter: why a faster
+  readout shortens the qubit's T₁, how a bandpass filter reshapes the
+  resonator's loss rate, how two paths make a transmission zero, and when a
+  notch beats a bandpass filter. Every figure is computed from SCQ Design
+  knowledge-base equations or from derivations given in the speaker notes,
+  four slides take audience input with sliders, and every slide has speaker
+  notes. The hosted deck links its single-file bilingual download, which plays
+  offline. It is not on the Slides examples page yet. (#151)
+
 ### Changed
 
 - The Gallery site's page lists now open only the group that holds the current
   page; every other group starts collapsed, in both languages. (#150)
+- The flagship decks share one figure helper and one stylesheet in
+  `slides/deck-kit/` (`figure-kit.js`, global `FigureKit`, and `deck.css`). The
+  Ramsey deck now loads them from there and looks and behaves as before.
+  `build_zh_tw.py` copies the kit into `zh-TW/`, and `build_2q1c_portable.py`
+  copies it into each portable build. (#151)
 
 ## 0.20.0 — 2026-12-17
 

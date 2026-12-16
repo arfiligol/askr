@@ -12,6 +12,8 @@ _site/
 /zh-TW/slides/motion-examples/assets/
 /zh-TW/slides/ramsey/assets/
 /zh-TW/slides/agent-round/assets/
+/zh-TW/slides/purcell-filter/assets/
+/zh-TW/slides/deck-kit/
 __pycache__/
 
 # The npm package askr-slides: its dist/ is built by _scripts/build_npm_slides.py.

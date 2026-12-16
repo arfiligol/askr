@@ -4,7 +4,7 @@
 // P₁ = ½(1 + cos Δ_qd τ) from the previous slide; with Δ_qd/2π in MHz and τ
 // in µs, the number of turns Δ_qd τ/2π is their product.
 (() => {
-  const kit = window.RamseyKit;
+  const kit = window.FigureKit;
   const TAU_MAX = 2;
   const PLOT = { left: 92, right: 620, top: 196, bottom: 378 };
   const px = (tau) => kit.lerp(PLOT.left, PLOT.right, tau / TAU_MAX);

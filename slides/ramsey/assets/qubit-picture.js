@@ -6,7 +6,7 @@
 // does not. Along the latitude it turns clockwise seen from above, the sense
 // of free precession at Δ_qd > 0.
 (() => {
-  const kit = window.RamseyKit;
+  const kit = window.FigureKit;
   const Z = -0.2;
   const POLAR = Math.acos(Z);
   const START = (60 * Math.PI) / 180; // longitude, from +x toward +y

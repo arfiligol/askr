@@ -1,15 +1,13 @@
-// Shared helpers for the figures of the Ramsey deck.
+// Shared helpers for the figures of the Gallery's flagship motion decks
+// (slides/ramsey/, slides/purcell-filter/). Load it before a deck's figure
+// scripts; it defines window.FigureKit.
 //
 // Colours come from classes that set `color` (rf-text, rf-muted, rf-line,
-// rf-accent, rf-surface and Askr's askr-hl-1..4); shapes paint with
-// currentColor, so a palette or mode change recolours every SVG figure without
-// a redraw. The colour of each quantity is fixed for the whole deck:
-//   askr-hl-1  Q, E_C and the detuning Δ_qd
-//   askr-hl-2  Φ, E_L, E_J and the drive Ω (pulses)
-//   askr-hl-3  the anharmonicity α
-//   askr-hl-4  decoherence: envelopes, T₂, Γ₂, noise
-//   rf-accent  the state or subject of the slide
-window.RamseyKit = (() => {
+// rf-accent, rf-surface in deck.css, and Askr's askr-hl-1..4); shapes paint
+// with currentColor, so a palette or mode change recolours every SVG figure
+// without a redraw. Each deck fixes the meaning of each colour for the whole
+// deck and states it at the top of its own stylesheet.
+window.FigureKit = (() => {
   const NS = "http://www.w3.org/2000/svg";
   const TURN = 2 * Math.PI;
 

@@ -28,7 +28,7 @@ Try it on either language of the [2Q1C slide example](examples.qmd#floating-2q1c
 
 ### Package a custom Quarto deck {#quarto-portable}
 
-To build the Gallery's portable examples (the 2Q1C lesson and the Ramsey deck), render the site with `quarto render` and run `python3 _scripts/build_2q1c_portable.py`. This adds a download to each language version of each example.
+To build the Gallery's portable examples (the 2Q1C lesson and the flagship decks listed in the script's `DECKS`), render the site with `quarto render` and run `python3 _scripts/build_2q1c_portable.py`. This adds a download to each language version of each example.
 
 The chain is: render both decks with `embed-resources` and `self-contained-math`, prepare the pinned assets, package the two renders with the local Speaker View shell and Askr wrapper, publish the packaged file, then link it with `rel="askr-portable-html"`. **Export HTML** in Presenter View downloads that published file; it does not package anything at that moment. These scripts are in an Askr source checkout, not in the extension that `quarto add` installs. The packager requires a bilingual pair: `--en-html` and `--zh-tw-html` must link each other as alternates and carry matching slide ids, so a single-language deck cannot use this chain yet. Embedding resources alone does not make a deck a verified portable presenter. Run the Python scripts from an Askr source checkout with a normally rendered `_site`; replace each `<...>` placeholder with paths for your project. Asset preparation and packaging currently require Quarto 1.11.9 on the build machine.
 

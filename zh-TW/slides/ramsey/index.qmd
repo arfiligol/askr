@@ -11,7 +11,9 @@ format:
     slide-number: c
     title-slide-attributes:
       data-askr-header: '`[&quot;實驗室會議&quot;]`{=html}'
-    css: assets/ramsey-deck.css
+    css:
+      - ../deck-kit/deck.css
+      - assets/ramsey-deck.css
     include-in-header:
       - text: |
           <link rel="alternate" hreflang="en" href="../../../slides/ramsey/index.html">
@@ -23,7 +25,7 @@ format:
           <p>轉場：「這就是我們要學會讀的曲線。」</p>
           <p>常見誤解：常有人說 Ramsey 實驗是「量 T2」。它其實同時量到失諧、衰減與對比，而且只有衰減的形狀才說得出是哪一種雜訊。</p>
           </aside>
-          <script src="assets/figure-kit.js"></script>
+          <script src="../deck-kit/figure-kit.js"></script>
           <script src="assets/cover.js"></script>
           <script src="assets/answer.js"></script>
           <script src="assets/lc-energy.js"></script>

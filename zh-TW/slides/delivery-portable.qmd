@@ -28,7 +28,7 @@ description: 把 Askr 簡報封裝成一個 HTML 檔，從硬碟離線開啟，�
 
 ### 封裝自訂 Quarto 簡報 {#quarto-portable}
 
-要建置文件站的可攜範例（2Q1C 教材與 Ramsey 簡報），先執行 `quarto render`，再執行 `python3 _scripts/build_2q1c_portable.py`。每份範例的中英文版各有自己的下載入口。
+要建置文件站的可攜範例（2Q1C 教材，以及腳本 `DECKS` 列出的各份旗艦簡報），先執行 `quarto render`，再執行 `python3 _scripts/build_2q1c_portable.py`。每份範例的中英文版各有自己的下載入口。
 
 流程依序為：以 `embed-resources` 與 `self-contained-math` 建置兩種語言的簡報，準備固定版本資源，與本機 Speaker View 外殼及 Askr wrapper 封裝，發布封裝成品，再以 `rel="askr-portable-html"` 連結。講者檢視的**匯出 HTML** 下載的是這份已發布的成品，點擊當下並不會執行封裝。這些腳本位於 Askr 原始碼庫，不在 `quarto add` 安裝的 extension 內。封裝器需要雙語成對輸入：`--en-html` 與 `--zh-tw-html` 必須互相以 alternate 連結，並具有相符的投影片 ID，因此單語簡報目前不能使用這條流程。只嵌入資源並不代表已驗證可攜式講者功能。請在已建置一般網站、含 `_site` 的 Askr 原始碼庫執行 Python 腳本，並將每個 `<...>` 替換成專案路徑。資源準備與封裝目前需要在 Quarto 1.11.9 建置環境執行。
 

@@ -12,7 +12,7 @@ points. It does not run in CI; run it by hand after `quarto render`:
 
 `--portable` also packages the bilingual examples deck with the documented
 offline commands (Quarto and npm needed) and opens it from `file://`. It then
-rebuilds the Gallery's 2Q1C and Ramsey single files and opens each one twice:
+rebuilds the Gallery's single files (`VIEWER_DECKS`) and opens each one twice:
 from `file://`, and inside a sandboxed iframe on a second origin with a CSP and
 a pop-up block that approximate Claude's artifact gallery.
 It also builds the `askr-slides` npm package and opens the HTML artifact template in a sandboxed
@@ -83,6 +83,13 @@ VIEWER_DECKS = (
         "math_slide": "energy-sloshing",
         "math_term": "mjx-container .askr-hl-1",
         "figure": ("energy-sloshing", "lc-energy"),
+    },
+    {
+        "name": "Purcell filter",
+        "file": "slides/assets/purcell-filter-portable.html",
+        "math_slide": "leak-at-qubit",
+        "math_term": "mjx-container .askr-hl-2",
+        "figure": ("two-paths", "pf-two-paths"),
     },
     {
         "name": "Agent round",
@@ -1179,7 +1186,7 @@ def check_language_switch(browser: Browser, base: str) -> Check:
 
 
 def build_gallery_portables(site: Path) -> None:
-    """Build the Gallery's single files (2Q1C and Ramsey) next to the given `_site`."""
+    """Build the Gallery's single files (2Q1C and the motion decks) next to the given `_site`."""
     subprocess.run(
         [
             sys.executable,
