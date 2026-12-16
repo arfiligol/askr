@@ -34,6 +34,16 @@ derive from these entries; an Unreleased entry is not a published release.
   download that plays offline. `build_2q1c_portable.py` now packages every
   Gallery deck listed in its `DECKS`. (#129)
 
+- Add the Gallery's second flagship motion deck "One agent round, replayed", in
+  English and Traditional Chinese. It replays the real record of one round of
+  this repository's work (Issues, pull requests, check runs, Codex reviews and
+  history comments) with the `askr-timeline` figure, then adds up working,
+  waiting and fix rounds per problem, groups the review findings, lists what is
+  left and shows how to make one. `slides/agent-round/build_timeline.py` is the
+  reference generator: it only reads GitHub with `gh api`, runs by hand and
+  never at render or in CI. The deck sits after Ramsey on the Slides examples
+  page with a single-file bilingual download. (#137)
+
 - Choose the palette and light or dark mode a portable single-file deck opens
   with, using `--starting-palette` and `--starting-mode` on `package_slides.py`
   and `package_html_slides.py`. The default stays Spring Glass Light, and later

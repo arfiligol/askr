@@ -167,6 +167,7 @@ def main() -> None:
         Path("slides/floating-2q1c/assets"),
         Path("slides/motion-examples/assets"),
         Path("slides/ramsey/assets"),
+        Path("slides/agent-round/assets"),
     ):
         copy_required(ROOT / slide_assets, child / slide_assets)
     subprocess.run(["quarto", "render", str(child)], cwd=ROOT, check=True)
