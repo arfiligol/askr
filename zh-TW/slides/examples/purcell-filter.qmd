@@ -1,0 +1,50 @@
+---
+title: qubit 住在凹口裡
+description: 讀出 resonator 要很快把光子放出去，怎麼不讓 qubit 的能量也從同一條線漏掉？
+---
+
+一場實驗室會議的報告：18 張投影片加一張備用，有英文與繁中兩版。四張投影片先讓聽眾猜再揭曉，推導寫在講者備忘錄裡。
+
+::: {.askr-example-preview}
+[![](../assets/examples/purcell-filter-cover-zh-TW-light.webp){.light-content alt=""}![](../assets/examples/purcell-filter-cover-zh-TW-dark.webp){.dark-content alt=""}](../purcell-filter/index.html "播放預覽"){.askr-example-play}
+:::
+
+::: {.askr-slides-actions role="group" aria-label="Purcell filter 簡報操作"}
+[開啟簡報](../purcell-filter/index.html){.btn .askr-slides-action .askr-slides-action-primary}
+[下載單檔](../assets/purcell-filter-portable.html){.btn .askr-slides-action download=""}
+[試用零點拉桿](../purcell-filter/index.html#/zero-on-qubit){.btn .askr-slides-action}
+:::
+
+## 故事線
+
+1. **動機**：讀出更快，T₁ 更短 · 十五年的 filter
+2. **理論**：Purcell 衰減 · Bandpass filter
+3. **干涉**：傳輸零點 · Pole 與 zero
+4. **裝置**：內建凹口
+5. **設計**：通帶 · Bandpass 或凹口
+6. **討論**：三個問題
+7. **總結**：要記住的事
+8. **參考資料**：參考資料
+9. **備用**：推導
+
+## 用到的 Askr 能力
+
+- [步驟舞台](../authoring-motion.qmd#step-stage)：每按一下，圖上多一個探針、一條路徑或一個答案。
+- [腳本圖形](../authoring-motion.qmd#scripted-figure)：每條曲線都由文件站的模型算出來，讀數跟著拉桿變。
+- [強調色](../authoring-motion.qmd#tokens)：qubit、讀出 resonator、filter 與凹口在公式與圖上各用一個顏色，每種配色都一樣。
+- [同步拉桿](../controls.qmd#presenter-view)：四張投影片先讓聽眾預測再揭曉，拉桿在觀眾視窗與講者檢視的預覽之間保持同步。
+- [靜止畫面](../authoring-motion.qmd#still-frames)：列印、PDF 與減少動態效果時，每張圖都停在終點畫面，也就是該頁的答案。
+- [頁首路徑與頁尾](../authoring-quarto.qmd#headers-footers)：頁首標出段落，頁尾放當頁回答的問題。
+- [雙語](../authoring-bilingual.qmd#paired-languages)：兩種語言共用投影片 ID，切換語言時停在同一頁。
+- [單檔](../delivery-portable.qmd#quarto-portable)：兩種語言放在一個檔案裡，離線也能播放。
+
+## 配色與亮暗
+
+每個連結都用該配色與亮暗開啟簡報。播放時也可以從簡報的工具列切換。
+
+| 配色 | 淺色 | 深色 |
+|---|---|---|
+| Spring Glass | [淺色](../purcell-filter/index.html?theme=spring-glass&mode=light){aria-label="Spring Glass 淺色"} | [深色](../purcell-filter/index.html?theme=spring-glass&mode=dark){aria-label="Spring Glass 深色"} |
+| Tech Slate | [淺色](../purcell-filter/index.html?theme=tech-slate&mode=light){aria-label="Tech Slate 淺色"} | [深色](../purcell-filter/index.html?theme=tech-slate&mode=dark){aria-label="Tech Slate 深色"} |
+| Nordic Calm | [淺色](../purcell-filter/index.html?theme=nordic-calm&mode=light){aria-label="Nordic Calm 淺色"} | [深色](../purcell-filter/index.html?theme=nordic-calm&mode=dark){aria-label="Nordic Calm 深色"} |
+| Coffee Terminal | [淺色](../purcell-filter/index.html?theme=coffee-terminal&mode=light){aria-label="Coffee Terminal 淺色"} | [深色](../purcell-filter/index.html?theme=coffee-terminal&mode=dark){aria-label="Coffee Terminal 深色"} |

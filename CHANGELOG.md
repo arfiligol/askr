@@ -16,7 +16,9 @@ derive from these entries; an Unreleased entry is not a published release.
   knowledge-base equations or from derivations given in the speaker notes,
   four slides take audience input with sliders, and every slide has speaker
   notes. The hosted deck links its single-file bilingual download, which plays
-  offline. It is not on the Slides examples page yet. (#151)
+  offline. The deck has its card on the Slides examples page and its own
+  example page in the Examples group of the Page List, in both languages, with
+  thumbnails of its cover and of "Put the zero on ω_q". (#151)
 
 ### Changed
 

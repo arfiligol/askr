@@ -80,6 +80,7 @@ class ExampleDeck:
 EXAMPLES = (
     ExampleDeck("ramsey", "slides/ramsey/index.html", "phase-becomes-population"),
     ExampleDeck("agent-round", "slides/agent-round/index.html", "replay"),
+    ExampleDeck("purcell-filter", "slides/purcell-filter/index.html", "zero-on-qubit"),
     ExampleDeck(
         "floating-2q1c", "slides/floating-2q1c/slides.html", "regional-participation"
     ),

@@ -38,6 +38,22 @@ css: assets/examples.css
 ::::
 :::::
 
+::::: {#purcell-filter .askr-card .askr-example-card}
+::: {.askr-example-thumb}
+![](assets/examples/purcell-filter-slide-zh-TW-light.webp){.light-content alt=""}![](assets/examples/purcell-filter-slide-zh-TW-dark.webp){.dark-content alt=""}
+:::
+
+:::: {.askr-card-body}
+### [qubit 住在凹口裡](examples/purcell-filter.qmd) {.askr-card-title .unlisted}
+
+讀出 resonator 要很快把光子放出去，怎麼不讓 qubit 的能量也從同一條線漏掉？
+
+::: {.askr-example-features}
+[步驟舞台]{.askr-label .askr-label-teal} [腳本圖形]{.askr-label .askr-label-periwinkle} [強調色]{.askr-label .askr-label-amber} [雙語]{.askr-label .askr-label-sage} [單檔]{.askr-label .askr-label-stone}
+:::
+::::
+:::::
+
 ::::: {#floating-2q1c .askr-card .askr-example-card}
 ::: {.askr-example-thumb}
 ![](assets/examples/floating-2q1c-slide-zh-TW-light.webp){.light-content alt=""}![](assets/examples/floating-2q1c-slide-zh-TW-dark.webp){.dark-content alt=""}
