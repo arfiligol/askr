@@ -22,12 +22,18 @@
   const host = document.getElementById("askr-slides-audience");
   const deckId = document.documentElement.dataset.askrSlidesDeckId;
   const locales = Object.keys(payload);
+  // The packager writes the author's first-open look on the root element. It
+  // only seeds the session; later choices are read back from the audience.
+  const startingValue = (name, allowed, fallback) => {
+    const value = document.documentElement.dataset[name];
+    return allowed.includes(value) ? value : fallback;
+  };
 
   const session = {
     deckId,
     locale: locales.includes(document.documentElement.lang) ? document.documentElement.lang : locales[0],
-    palette: "spring-glass",
-    mode: "light",
+    palette: startingValue("askrStartingPalette", ["spring-glass", "tech-slate", "nordic-calm", "coffee-terminal"], "spring-glass"),
+    mode: startingValue("askrStartingMode", ["light", "dark"], "light"),
     audience: null,
     presenter: null,
     currentFrame: null,
@@ -50,7 +56,18 @@
     return url;
   };
 
+  // The audience document holds the viewer's current choice. Read it before
+  // building any deck so a later reload never falls back to the author default.
+  const adoptAudienceTheme = () => {
+    try {
+      const root = session.audience?.contentDocument?.documentElement;
+      if (root?.dataset.askrPalette) session.palette = root.dataset.askrPalette;
+      if (root?.dataset.askrTheme) session.mode = root.dataset.askrTheme;
+    } catch { /* A closed or navigating frame keeps the last known choice. */ }
+  };
+
   const parseDeck = (locale, role, slideId = "") => {
+    adoptAudienceTheme();
     const doc = new DOMParser().parseFromString(payload[locale], "text/html");
     const root = doc.documentElement;
     root.dataset.askrSlidesStandalone = "true";
@@ -258,8 +275,61 @@
     if (session.presenter && !session.presenter.closed) refreshPresenter();
   };
 
+  // Sandboxed viewers (an artifact gallery) refuse pop-ups: window.open returns
+  // null or throws. The deck stays usable and says why Presenter View is absent.
+  const showPresenterNotice = (audienceWindow) => {
+    const doc = audienceWindow.document;
+    let dialog = doc.getElementById("askr-slides-presenter-notice");
+    if (!dialog) {
+      const style = doc.createElement("style");
+      style.id = "askr-slides-presenter-notice-style";
+      style.textContent = `
+        #askr-slides-presenter-notice { box-sizing: border-box; width: min(32rem, calc(100vw - 2rem)); max-width: none; padding: 0;
+          color: var(--askr-slide-text, #202522); background: var(--askr-slide-bg, #fff);
+          border: 1px solid var(--askr-slide-line, rgba(80, 110, 90, .22)); border-radius: 1rem;
+          box-shadow: 0 1.5rem 5rem rgba(0, 0, 0, .28);
+          font-family: "Helvetica Neue", Arial, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif; }
+        #askr-slides-presenter-notice .askr-notice-head { display: flex; align-items: center; justify-content: space-between; gap: .75rem;
+          padding: .65rem 1.25rem; border-bottom: 1px solid var(--askr-slide-line, rgba(80, 110, 90, .22)); }
+        #askr-slides-presenter-notice h2 { margin: 0; font-size: 1.25rem; line-height: 1.25; color: inherit; }
+        #askr-slides-presenter-notice .askr-notice-body { padding: .35rem 1.25rem 1rem; }
+        #askr-slides-presenter-notice p { margin: .7rem 0 0; line-height: 1.55; font-size: .95rem; }
+        #askr-slides-presenter-notice .askr-notice-close { flex: none; min-width: 2.5rem; min-height: 2.5rem; display: grid; place-items: center;
+          border: 1px solid var(--askr-slide-line, rgba(80, 110, 90, .22)); border-radius: .65rem; color: inherit; background: transparent; font: inherit; cursor: pointer; }
+        #askr-slides-presenter-notice .askr-notice-close:focus-visible { outline: 3px solid var(--askr-slide-accent-ink, currentColor); outline-offset: 3px; }`;
+      doc.head.append(style);
+      dialog = doc.createElement("dialog");
+      dialog.id = "askr-slides-presenter-notice";
+      dialog.setAttribute("aria-labelledby", "askr-slides-presenter-notice-title");
+      dialog.innerHTML = `
+        <header class="askr-notice-head">
+          <h2 id="askr-slides-presenter-notice-title">Presenter View is not available here</h2>
+          <button class="askr-notice-close" type="button" aria-label="Close">OK</button>
+        </header>
+        <div class="askr-notice-body">
+          <p lang="en">This viewer does not allow pop-up windows. Open this file directly in a browser to use Presenter View. The presentation itself works here.</p>
+          <p lang="zh-TW">此檢視器不允許彈出視窗，無法開啟講者檢視。請直接用瀏覽器開啟這個檔案以使用講者檢視。簡報本身可以正常放映。</p>
+        </div>`;
+      const close = dialog.querySelector(".askr-notice-close");
+      close.addEventListener("click", () => dialog.close());
+      dialog.addEventListener("keydown", (event) => {
+        event.stopPropagation();
+        if (event.key === "Escape") {
+          event.preventDefault();
+          dialog.close();
+        }
+      });
+      doc.body.append(dialog);
+    }
+    if (!dialog.open) dialog.showModal();
+    dialog.querySelector(".askr-notice-close").focus();
+  };
+
   const createPresenterShell = () => {
-    const popup = window.open("about:blank", "_blank", "popup,width=1100,height=700");
+    let popup = null;
+    try {
+      popup = window.open("about:blank", "_blank", "popup,width=1100,height=700");
+    } catch { /* A sandbox without allow-popups throws; treat it like a blocked pop-up. */ }
     if (!popup) return null;
     popup.document.open();
     popup.document.write(shell);
@@ -384,7 +454,9 @@
     }
     clearMemoWarning();
     session.presenter = createPresenterShell();
-    if (session.presenter) { session.timerStartedAt = Date.now(); refreshPresenter(); }
+    if (!session.presenter) return showPresenterNotice(source);
+    session.timerStartedAt = Date.now();
+    refreshPresenter();
   };
 
   const switchLocale = (source, locale) => {

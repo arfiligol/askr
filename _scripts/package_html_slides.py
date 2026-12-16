@@ -18,7 +18,16 @@ from typing import Sequence
 from urllib.parse import quote, unquote, urlsplit
 
 from askr_build import NEWCM_VERSION, ROOT, data_uri, file_sha256
-from package_slides import parse_tags, render_tag, replace_spans
+from package_slides import (
+    DEFAULT_MODE,
+    DEFAULT_PALETTE,
+    MODES,
+    PALETTES,
+    locate_script,
+    parse_tags,
+    render_tag,
+    replace_spans,
+)
 
 
 NEWCM_DYNAMIC_SHA256 = (
@@ -179,7 +188,11 @@ def normalize(
         raise ValueError(
             f"{source_path}: NewCM dynamic module is not the pinned {NEWCM_VERSION} asset"
         )
-    module_data = data_uri(dynamic_module)
+    module_code = dynamic_module.read_text(encoding="utf-8")
+    if re.search(r"</script", module_code, re.I):
+        raise ValueError(
+            f"{source_path}: NewCM dynamic module contains a closing script tag"
+        )
     ss_font = (allowed_root / "mathjax-fonts/chtml/woff2/mjx-ncm-ss.woff2").resolve()
     if allowed_root not in ss_font.parents or not ss_font.is_file():
         raise ValueError(
@@ -195,20 +208,21 @@ def normalize(
             f"{source_path}: expected one pinned MathJax sans-serif font record"
         )
     source = source.replace(sans_serif_url, f'url("{data_uri(ss_font)}")', 1)
-    mathjax_assignment = re.compile(r"window\.MathJax\s*=\s*\{", re.I)
-    source, module_config_count = mathjax_assignment.subn(
-        lambda match: (
-            match.group(0)
-            + ' loader: { source: { "[mathjax-newcm]/chtml/dynamic/sans-serif.js": '
-            + repr(module_data)
-            + " } },"
-        ),
-        source,
+    # Run the module inline right after the MathJax bundle and mark its file
+    # loaded, so nothing is fetched: no URL for a viewer's CSP to refuse
+    # and nothing for MathJax to rewrite (base path, `.js`).
+    _, _, engine_end = locate_script(source, "var __webpack_modules__=", source_path)
+    engine_close = source.index(">", engine_end) + 1
+    source = (
+        source[:engine_close]
+        + "\n<script>"
+        + module_code
+        # MathJax loads a dynamic file once and remembers the promise; mark this
+        # one as loaded so it does not ask for a URL.
+        + ';MathJax._.output.fonts["mathjax-newcm"].chtml_ts.MathJaxNewcmFont'
+        + '.dynamicFiles["sans-serif"].promise=Promise.resolve();</script>'
+        + source[engine_close:]
     )
-    if module_config_count != 1:
-        raise ValueError(
-            f"{source_path}: expected one MathJax configuration object, found {module_config_count}"
-        )
 
     # The editable multi-file starter points MathJax at its local font folders.
     # The single-file packager instead replaces MathJax's own %%URL%% font
@@ -273,6 +287,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     )
     parser.add_argument("--deck-id", default="floating-2q1c")
     parser.add_argument("--starting-locale", choices=("en", "zh-TW"), default="en")
+    parser.add_argument("--starting-palette", choices=PALETTES, default=DEFAULT_PALETTE)
+    parser.add_argument("--starting-mode", choices=MODES, default=DEFAULT_MODE)
     args = parser.parse_args(argv)
 
     output = args.output.resolve()
@@ -309,6 +325,10 @@ def main(argv: Sequence[str] | None = None) -> int:
             args.deck_id,
             "--starting-locale",
             args.starting_locale,
+            "--starting-palette",
+            args.starting_palette,
+            "--starting-mode",
+            args.starting_mode,
             "--output",
             str(output),
         ]

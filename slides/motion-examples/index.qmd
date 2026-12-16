@@ -1,0 +1,64 @@
+---
+title: "Motion examples"
+subtitle: "Step stages, a scripted figure and a time-lapse"
+lang: en
+format:
+  askr-revealjs:
+    slide-level: 3
+    slide-number: c
+    css: assets/examples.css
+    include-in-header:
+      - text: |
+          <link rel="alternate" hreflang="zh-TW" href="../../zh-TW/slides/motion-examples/index.html">
+    include-after-body:
+      - text: |
+          <script src="assets/phasor.js"></script>
+---
+
+### Energy moves between two terms {#step-stage}
+
+::: {data-askr-steps=""}
+$$H=\class{askr-hl-1}{\frac{Q^2}{2C}}+\class{askr-hl-2}{\frac{\Phi^2}{2L}}$$
+
+[The first term is the energy in the capacitor.]{.askr-hl-1 data-askr-from="1"}
+
+[The second term is the energy in the inductor.]{.askr-hl-2 data-askr-from="2"}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+Step stage: `data-askr-steps`, `data-askr-from` and two cue fragments.
+:::
+
+### A phasor and its shadow {#scripted-figure}
+
+::: {data-askr-steps=""}
+::: {data-askr-motion="phasor"}
+:::
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+Scripted figure: `AskrMotion.define("phasor", …)`; the next step adds the shadow.
+:::
+
+### Two problems from one round {#timeline}
+
+::: {data-askr-motion="askr-timeline"}
+```{=html}
+<script type="application/json">
+{{< include assets/timeline-excerpt.json >}}
+</script>
+```
+:::
+
+::: footer
+Timeline: an `askr-timeline/1` record inside the slide.
+:::

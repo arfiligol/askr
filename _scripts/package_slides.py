@@ -83,6 +83,7 @@ LICENSE_INPUTS = {
 }
 ASSET_SOURCES = {
     "mathjax/boldsymbol.js": f"https://cdn.jsdelivr.net/npm/mathjax@{MATHJAX_VERSION}/input/tex/extensions/boldsymbol.js",
+    "mathjax/html.js": f"https://cdn.jsdelivr.net/npm/mathjax@{MATHJAX_VERSION}/input/tex/extensions/html.js",
     "mathjax/speech-worker.js": f"https://cdn.jsdelivr.net/npm/mathjax@{MATHJAX_VERSION}/sre/speech-worker.js",
     "mathjax/mathmaps/base.json": f"https://cdn.jsdelivr.net/npm/mathjax@{MATHJAX_VERSION}/sre/mathmaps/base.json",
     "mathjax/mathmaps/en.json": f"https://cdn.jsdelivr.net/npm/mathjax@{MATHJAX_VERSION}/sre/mathmaps/en.json",
@@ -94,6 +95,7 @@ FONT_FILES = tuple(
 MAP_FILES = ("base.json", "en.json", "nemeth.json")
 WORKER_IMPORT = "importScripts('${Gi(n)}');"
 MATHJAX_BUNDLE_MARKER = "var __webpack_modules__="
+VIEWER_FILE_LIMIT = 16 * 2**20  # per-file limit of Claude's artifact gallery
 
 
 class PackageError(ValueError):
@@ -109,6 +111,14 @@ class HtmlTag:
     raw: str
 
 
+# The palette ids and modes the slide theme accepts; the portable runtime
+# applies the chosen pair only when the file first opens.
+PALETTES = ("spring-glass", "tech-slate", "nordic-calm", "coffee-terminal")
+MODES = ("light", "dark")
+DEFAULT_PALETTE = "spring-glass"
+DEFAULT_MODE = "light"
+
+
 @dataclass(frozen=True)
 class PackageInputs:
     english_html: Path
@@ -120,6 +130,8 @@ class PackageInputs:
     output: Path
     deck_id: str
     starting_locale: str
+    starting_palette: str = DEFAULT_PALETTE
+    starting_mode: str = DEFAULT_MODE
 
 
 class TagCollector(HTMLParser):
@@ -163,14 +175,21 @@ class TitleCollector(HTMLParser):
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
         self.in_title = False
+        self.svg_depth = 0  # <title> inside <svg> names a figure, not the document
         self.parts: list[str] = []
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
-        if tag.lower() == "title":
+        name = tag.lower()
+        if name == "svg":
+            self.svg_depth += 1
+        elif name == "title" and self.svg_depth == 0:
             self.in_title = True
 
     def handle_endtag(self, tag: str) -> None:
-        if tag.lower() == "title":
+        name = tag.lower()
+        if name == "svg":
+            self.svg_depth = max(0, self.svg_depth - 1)
+        elif name == "title":
             self.in_title = False
 
     def handle_data(self, data: str) -> None:
@@ -293,6 +312,71 @@ def css_text_from_data_uri(href: str) -> str:
     return unquote(href.split(",", 1)[1])
 
 
+def inline_style(tag: HtmlTag, css: str, *, is_theme: bool, path: Path) -> str:
+    """Return a <style> element for a data: stylesheet link.
+
+    Sandboxed viewers (Claude's artifact gallery) block stylesheet links whose
+    source is a data: or blob: URL but allow inline <style>; the element keeps
+    the link's media and, for the Askr theme, its marker attribute.
+    """
+    if re.search(r"</style", css, re.I):
+        raise PackageError(f"{path}: embedded stylesheet contains a closing style tag")
+    attributes = {"media": tag.attributes.get("media")}
+    if is_theme:
+        attributes["data-askr-slides-theme"] = "true"
+    opening = "<style"
+    for name, value in attributes.items():
+        if value is not None:
+            opening += f' {name}="{html.escape(value, quote=True)}"'
+    return f"{opening}>{css}</style>"
+
+
+def blob_script_url(source: str) -> str:
+    """JavaScript expression that turns embedded base64 script text into a blob: URL."""
+    return (
+        "URL.createObjectURL(new Blob([Uint8Array.from(atob("
+        + json.dumps(base64_text(source))
+        + "),c=>c.charCodeAt(0))],{type:'text/javascript'}))"
+    )
+
+
+SANDBOX_PATTERNS = (
+    (
+        r"importScripts\(\s*[\"'`]\s*(?:data|blob):",
+        "importScripts of a data:/blob: URL",
+    ),
+    (r"data:(?:text|application)/(?:x-)?javascript", "a data: script source"),
+)
+
+
+def check_sandbox_compatible(document: str, path: Path) -> None:
+    """Fail when the output loads a stylesheet or script from a data:/blob: URL.
+
+    Sandboxed viewers block these loads with their CSP, so the deck would
+    open without its layout, math extensions or speech worker.
+    """
+    problems = []
+    for tag in parse_tags(document):
+        if tag.name == "link" and "stylesheet" in tag.attributes.get("rel", "").lower():
+            href = tag.attributes.get("href") or ""
+            if href.startswith(("data:", "blob:")):
+                problems.append(f"stylesheet link with a {href.split(':')[0]}: URL")
+        elif tag.name == "script":
+            src = tag.attributes.get("src") or ""
+            if src.startswith(("data:", "blob:")):
+                problems.append(f"script src with a {src.split(':')[0]}: URL")
+    for pattern, description in SANDBOX_PATTERNS:
+        found = re.search(pattern, document)
+        if found:
+            around = document[max(0, found.start() - 40) : found.end() + 40]
+            problems.append(f"{description} near {around!r}")
+    if problems:
+        raise PackageError(
+            f"{path}: output is not sandbox-viewer compatible: "
+            + "; ".join(dict.fromkeys(problems))
+        )
+
+
 def strip_speaker_transport(source: str, path: Path) -> str:
     """Remove Quarto's opener/postMessage script; Askr owns this transport."""
     removals = []
@@ -346,18 +430,25 @@ def prepare_locale(
     if len(heads) != 1:
         raise PackageError(f"{path}: expected one head element")
 
-    theme_links = []
+    edits: list[tuple[int, int, str]] = []
+    theme_count = 0
     for tag in tags:
-        if tag.name == "link" and tag.attributes.get("rel", "").lower() == "stylesheet":
-            css = css_text_from_data_uri(tag.attributes.get("href") or "")
-            if "--askr-slide-bg" in css:
-                theme_links.append(tag)
-    if len(theme_links) != 1:
+        if tag.name != "link" or tag.attributes.get("rel", "").lower() != "stylesheet":
+            continue
+        href = tag.attributes.get("href") or ""
+        if not href.startswith("data:text/css,"):
+            continue
+        css = css_text_from_data_uri(href)
+        is_theme = "--askr-slide-bg" in css
+        theme_count += is_theme
+        edits.append(
+            (tag.start, tag.end, inline_style(tag, css, is_theme=is_theme, path=path))
+        )
+    if theme_count != 1:
         raise PackageError(
             f"{path}: expected exactly one embedded Askr slide theme stylesheet"
         )
 
-    edits: list[tuple[int, int, str]] = []
     root = roots[0]
     edits.append(
         (
@@ -372,38 +463,41 @@ def prepare_locale(
             ),
         )
     )
-    theme = theme_links[0]
-    edits.append(
-        (theme.start, theme.end, render_tag(theme, {"data-askr-slides-theme": "true"}))
-    )
     prepared = replace_spans(source, edits)
 
     prepared_tags = parse_tags(prepared)
     # Reject a page without <head> (StopIteration) before editing it.
     next(tag for tag in prepared_tags if tag.name == "head")
-    # Tell MathJax's documented loader to serve the pinned extension as data.
-    # The priority-1 path filter stops the default URL prefix/suffix processing.
-    extension_path = "mathjax/boldsymbol.js"
-    extension = data_uri(require_asset(assets_dir, extension_path), "text/javascript")
-    loader_config = (
-        "<script>window.MathJax=window.MathJax||{};"
-        "const __askrLoader=window.MathJax.loader||{};"
-        "window.MathJax.loader=Object.assign({},__askrLoader,{"
-        'source:Object.assign({},__askrLoader.source,{"[tex]/boldsymbol":'
-        + json.dumps(extension + "#boldsymbol.js")
-        + "}),pathFilters:[[resource=>!resource.name.startsWith('data:'),1],"
-        "...(__askrLoader.pathFilters||[])]});</script>\n"
+    # The pinned extensions: boldsymbol, and html for `\class{askr-hl-n}{...}`.
+    extension_code = {
+        f"[tex]/{name}": read_text(
+            require_asset(assets_dir, f"mathjax/{name}.js"), f"MathJax {name}"
+        )
+        for name in ("boldsymbol", "html")
+    }
+    # The extensions run inline, right after the MathJax bundle, and are marked
+    # as already loaded: the loader then fetches nothing, so no CSP that limits
+    # script URLs (data:, blob: or both) can stop `\boldsymbol` or `\class`.
+    extension_script = (
+        "<script>MathJax.loader.preLoaded("
+        + ",".join(json.dumps(key) for key in extension_code)
+        + ");"
+        + "\n".join(extension_code.values())
+        + "</script>\n"
     )
+    if any(re.search(r"</script", code, re.I) for code in extension_code.values()):
+        raise PackageError(f"{path}: a MathJax extension contains a closing script tag")
 
-    engine_tag, _, _ = locate_script(prepared, MATHJAX_BUNDLE_MARKER, path)
+    _, _, engine_end = locate_script(prepared, MATHJAX_BUNDLE_MARKER, path)
+    engine_close = prepared.index(">", engine_end) + 1
     prepared = (
-        prepared[: engine_tag.start] + loader_config + prepared[engine_tag.start :]
+        prepared[:engine_close] + "\n" + extension_script + prepared[engine_close:]
     )
     # Re-find after insertion; offsets changed, but HTMLParser keeps edits structural.
     _, worker_start, worker_end = locate_script(prepared, WORKER_IMPORT, path)
     worker_source = prepared[worker_start:worker_end]
-    speech_worker = data_uri(
-        require_asset(assets_dir, "mathjax/speech-worker.js"), "text/javascript"
+    speech_worker = read_text(
+        require_asset(assets_dir, "mathjax/speech-worker.js"), "MathJax speech worker"
     )
     maps: dict[str, str] = {}
     for filename in MAP_FILES:
@@ -425,7 +519,7 @@ def prepare_locale(
     )
     patched_worker = worker_source.replace(
         WORKER_IMPORT,
-        worker_prelude + "importScripts(" + json.dumps(speech_worker) + ");",
+        worker_prelude + "importScripts(" + blob_script_url(speech_worker) + ");",
         1,
     )
     if patched_worker == worker_source:
@@ -460,6 +554,7 @@ def prepare_locale(
             f"{path}: generated output still has external/relative runtime assets: "
             + ", ".join(str(item) for item in remaining_external[:8])
         )
+    check_sandbox_compatible(prepared, path)
     return prepared
 
 
@@ -510,6 +605,8 @@ def build_outer_document(
     notices: list[dict[str, str]],
     deck_id: str,
     starting_locale: str,
+    starting_palette: str,
+    starting_mode: str,
     title: str,
 ) -> str:
     payload = safe_json_script({"en": english, "zh-TW": chinese})
@@ -519,7 +616,7 @@ def build_outer_document(
     safe_deck_id = html.escape(deck_id, quote=True)
     safe_title = html.escape(title, quote=True)
     return f'''<!doctype html>
-<html lang="{starting_locale}" data-askr-slides-standalone="true" data-askr-slides-deck-id="{safe_deck_id}">
+<html lang="{starting_locale}" data-askr-slides-standalone="true" data-askr-slides-deck-id="{safe_deck_id}" data-askr-starting-palette="{starting_palette}" data-askr-starting-mode="{starting_mode}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -546,7 +643,7 @@ def parse_arguments(argv: Sequence[str] | None = None) -> PackageInputs:
         ),
         epilog=(
             f"Assets are pinned by SHA-256 to MathJax {MATHJAX_VERSION} and its NewCM font "
-            "package. The assets directory must contain mathjax/{boldsymbol.js, "
+            "package. The assets directory must contain mathjax/{boldsymbol.js, html.js, "
             "speech-worker.js, mathmaps/*.json} and newcm/*.woff2 from the "
             "pinned npm packages. License directory filenames: "
             + ", ".join(filename for filename, _, _ in LICENSE_INPUTS.values())
@@ -599,6 +696,18 @@ def parse_arguments(argv: Sequence[str] | None = None) -> PackageInputs:
         help="Locale initially shown when the file opens",
     )
     parser.add_argument(
+        "--starting-palette",
+        choices=PALETTES,
+        default=DEFAULT_PALETTE,
+        help="Palette initially shown when the file opens (default: %(default)s)",
+    )
+    parser.add_argument(
+        "--starting-mode",
+        choices=MODES,
+        default=DEFAULT_MODE,
+        help="Light or dark mode initially shown when the file opens (default: %(default)s)",
+    )
+    parser.add_argument(
         "--output", type=Path, required=True, help="Destination single-file HTML path"
     )
     parsed = parser.parse_args(argv)
@@ -612,6 +721,8 @@ def parse_arguments(argv: Sequence[str] | None = None) -> PackageInputs:
         output=parsed.output,
         deck_id=parsed.deck_id,
         starting_locale=parsed.starting_locale,
+        starting_palette=parsed.starting_palette,
+        starting_mode=parsed.starting_mode,
     )
 
 
@@ -638,7 +749,16 @@ def validate_inputs(inputs: PackageInputs) -> None:
                 f"speaker shell is missing required selector: #{selector}"
             )
     wrapper = read_text(inputs.wrapper_script, "Askr standalone wrapper script")
+    if inputs.starting_palette not in PALETTES:
+        raise PackageError(
+            f"starting palette must be one of {', '.join(PALETTES)}; got {inputs.starting_palette!r}"
+        )
+    if inputs.starting_mode not in MODES:
+        raise PackageError(
+            f"starting mode must be one of {', '.join(MODES)}; got {inputs.starting_mode!r}"
+        )
     for contract in (
+        "askrStartingPalette",
         "askr-slides-locale-documents",
         "askr-slides-speaker-shell",
         "askr-slides-audience",
@@ -687,16 +807,27 @@ def make_package(inputs: PackageInputs) -> dict[str, object]:
         license_notices(inputs.licenses_dir),
         inputs.deck_id,
         inputs.starting_locale,
+        inputs.starting_palette,
+        inputs.starting_mode,
         document_title(english_source) or inputs.deck_id,
     )
     inputs.output.parent.mkdir(parents=True, exist_ok=True)
     inputs.output.write_text(document, encoding="utf-8")
+    if inputs.output.stat().st_size > VIEWER_FILE_LIMIT:
+        print(
+            f"packager: warning: {inputs.output} is "
+            f"{inputs.output.stat().st_size / 2**20:.1f} MiB, over the "
+            f"{VIEWER_FILE_LIMIT // 2**20} MiB per-file limit of sandboxed viewers",
+            file=sys.stderr,
+        )
     return {
         "output": str(inputs.output),
         "bytes": inputs.output.stat().st_size,
         "deck_id": inputs.deck_id,
         "languages": ["en", "zh-TW"],
         "starting_locale": inputs.starting_locale,
+        "starting_palette": inputs.starting_palette,
+        "starting_mode": inputs.starting_mode,
         "slides": len(english_sections),
         "pinned_assets": len(PINNED_ASSETS),
         "license_notices": len(LICENSE_INPUTS),

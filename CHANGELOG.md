@@ -5,6 +5,114 @@ derive from these entries; an Unreleased entry is not a published release.
 
 ## Unreleased
 
+## 0.20.0 — 2026-12-17
+
+### Added
+
+- Author a Claude artifact directly from `askr-slides`’ HTML template. The
+  template loads the shared Askr theme and runtime, Reveal.js and MathJax from
+  pinned jsDelivr URLs. The bilingual guide explains how to plan separate
+  deliverables and compare them slide by slide. Claude artifacts require a
+  network connection and omit Presenter View and MathJax speech and braille.
+- Make slides move when motion explains a change. `askr-revealjs` and the
+  standalone starter gain step stages (`data-askr-steps`, `data-askr-from` and
+  empty `.askr-cue` fragments), scripted figures through
+  `AskrMotion.define(name, factory)`, highlight tokens `--askr-slide-hl-1` to
+  `-4` (also as `\class{askr-hl-n}{…}` in MathJax) and motion tokens.
+  - Leaving a slide stops its motion, and returning replays it.
+  - Print, reduced motion and presenter previews show a still resting frame.
+  - Fragments keep Reveal's 0.2 s fade, now through `--askr-motion-fast`,
+    which drops to 0 ms in print and with reduced motion.
+- Replay a record of work with the built-in `askr-timeline` figure.
+  - It reads inline `askr-timeline/1` JSON, so a deck still plays from a
+    local file and as portable HTML.
+  - It shows one row per problem, labelled with what the work solves, and
+    gives times in the record's own time zone.
+  - Play, pause, scrub, jump to milestones, live counters, and a milestone
+    list that marks what has happened.
+- The new page "Motion and time-lapse" has live examples, documents every
+  timeline field, and shows how to write labels. (#128)
+
+- Add the Gallery's flagship motion deck "From LC levels to Ramsey fringes",
+  in English and Traditional Chinese. Its 18 slides and one backup follow a
+  single Ramsey experiment from an LC circuit to the fringe. Every figure is
+  computed rather than drawn, and every slide has speaker notes. The deck is
+  the first example on the Slides examples page, with a single-file bilingual
+  download that plays offline. `build_2q1c_portable.py` now packages every
+  Gallery deck listed in its `DECKS`. (#129)
+
+- Add the Gallery's second flagship motion deck "One agent round, replayed", in
+  English and Traditional Chinese. It replays the real record of one round of
+  this repository's work (Issues, pull requests, check runs, Codex reviews and
+  history comments) with the `askr-timeline` figure, then adds up working,
+  waiting and fix rounds per problem, groups the review findings, lists what is
+  left and shows how to make one. `slides/agent-round/build_timeline.py` is the
+  reference generator: it only reads GitHub with `gh api`, runs by hand and
+  never at render or in CI. The deck sits after Ramsey on the Slides examples
+  page with a single-file bilingual download. (#137)
+
+- Choose the palette and light or dark mode a portable single-file deck opens
+  with, using `--starting-palette` and `--starting-mode` on `package_slides.py`
+  and `package_html_slides.py`. The default stays Spring Glass Light, and later
+  viewer choices are kept. (#118)
+
+- Style `<mark>` (Quarto `[text]{.mark}`) on slides from the active palette and
+  mode, in the Quarto theme and the standalone starter, so a table can mark the
+  cells that differ from a baseline. Text on the mark reaches 4.5:1 contrast in
+  all four palettes in light and dark. The authoring pages explain when to use
+  it and that a mark means "different", not better, worse or significant.
+  (#114, #116)
+
+### Changed
+
+- The Quarto 2Q1C example and the Quarto project guide start from per-slide
+  header paths, footer labels, the native page number and a classified cover,
+  and state exactly how offline delivery and its bilingual-pair requirement
+  work. (#115)
+
+### Fixed
+
+- Typeset math in footer labels of portable files; they showed raw TeX
+  before.
+- Open the portable single-file presentation inside sandboxed viewers such as
+  Claude's artifact gallery as well as standalone. The packager writes each
+  stylesheet as an inline `<style>`, runs the MathJax extensions inline (no
+  fetch) and starts the speech worker from a `blob:` URL, so layout,
+  `\boldsymbol` and `\class` highlights work where `data:` stylesheets and
+  scripts are blocked. Without worker support, math is still typeset but has no
+  spoken description.
+  Where pop-ups are blocked, Presenter View shows a notice in both languages
+  and the deck stays usable. The packager fails if the output still loads a
+  `data:` or `blob:` stylesheet or a `data:` script, and warns when the file is
+  over 16 MiB, the viewer's per-file limit.
+- Show typeset math in the presenter previews when the presenter view opens
+  on any slide but the first. MathJax also typeset Reveal's `aria-status`
+  text copy of the slide, Reveal rewrote it mid-typeset, and the first pass
+  aborted, leaving raw TeX in the previews. `askr-revealjs` and the standalone
+  starter now have MathJax skip that region. (#132)
+- Use only the HTML document title for the portable HTML title; `<title>`
+  elements inside inline SVG no longer leak into it. (#119)
+- Lay out an auto-stretched slide image again once it loads. A jump through
+  Contents, a link or the URL to a slide whose image had not loaded yet left
+  the image 0 px high until the next slide change. (#117)
+- Keep a touch drag on a slider from also changing the slide. `askr-revealjs`
+  now adds `data-prevent-swipe` to every `input[type=range]` and every control
+  with `data-askr-presenter-sync` when the deck loads, so existing decks need
+  no edit; custom drag controls still set it themselves. (#133)
+
+### Documentation
+
+- Split the Slides documentation into how you write and how you deliver.
+  - New delivery section: "Choose a delivery format" compares the offline single
+    file (the recommended default), a Quarto site, Claude Artifacts and ChatGPT Sites.
+    Both platforms have bilingual publishing guides. ChatGPT Sites reuses
+    the offline file unchanged. Each
+    delivery page follows when to use it, how to make it, its limits and how to check it worked.
+  - The overview has a write-by-deliver matrix. "Advanced integration" is now
+    "Bilingual decks and interactive charts" and keeps its old URL through an
+    alias. All packaging and offline text moved to "Offline single file"; the
+    Quarto and HTML tutorials and the controls page link to it. (#142)
+
 ## 0.19.0 — 2026-12-10
 
 ### Added

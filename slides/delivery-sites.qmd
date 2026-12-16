@@ -1,0 +1,29 @@
+---
+title: ChatGPT Sites
+description: Publish an Askr portable HTML deck as a private ChatGPT Site.
+---
+
+## Choose the file {#file}
+
+Use ChatGPT Sites for an Askr gallery in ChatGPT. [Package a portable file](delivery-portable.qmd) from [Quarto](authoring-quarto.qmd) or [HTML](authoring-html.qmd), or reuse your existing offline file unchanged. If you also need [Claude Artifacts](delivery-artifact.qmd), write that edition from its own template.
+
+## Publish a private Site {#publish}
+
+1. Open the packaged HTML locally. Check slide navigation, formulas, interactive charts, motion and speaker notes. Keep the original file as the offline copy.
+2. Confirm that the agent has Sites publishing access. For a new Site, confirm the title and audience and register once, defaulting to owner-only access. For an update, open the existing project, check its audience and source, and preserve other entries. If access is missing, deliver the files and identify the missing permission.
+3. For one deck, copy the file to `dist/index.html`. For a gallery, give each deck a directory such as `dist/ramsey/index.html`. In `dist/index.html`, link to it with `<a href="./ramsey/">Ramsey</a>`. Preview each link. Include only files intended for the audience. Speaker notes travel inside the HTML.
+4. For a new static Site, configure `dist` as the static directory with no build step. For an update, use the existing directory and configuration. Follow the Sites tool instructions to save the source, package that same revision, save a version and deploy to the selected Site. Wait for success and get the URL. If the version was already saved, resume deployment from that version.
+
+For an existing Site, reuse its project ID and current access settings. Publish a new version and verify the deployed URL again. Keep credentials out of source files and messages.
+
+## Recover from problems {#limits}
+
+If a page requests sign-in, sign into the account with access. If assets fail to load, check that the file is self-contained and that local paths are included in the static directory. Check the deployment status before retrying a failed publication. If the Site loads but an interaction fails, test the same slide locally and report the difference.
+
+## Check the live deck {#verify}
+
+Open the deployed URL with an authorized account. Check formulas, animations and timeline playback where present. Move a Plotly slider and confirm the chart changes. Press **S** in the deck and allow the presenter pop-up. Advance from its toolbar and check that the audience slide follows. Return the URL, audience and any unverified checks.
+
+## Example agent request {#example}
+
+> Publish the supplied Askr portable HTML to a new private ChatGPT Site named “Physics seminar”. Serve the file directly as the entry page. Verify formulas, chart controls, motion and presenter synchronization at the deployed URL. Return the link and note any checks you could not perform. Keep the offline file unchanged.

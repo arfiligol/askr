@@ -1,7 +1,27 @@
 ---
 title: Slides examples
-description: Explore the scientific lesson and compare Reveal.js palettes.
+description: Explore the flagship motion deck and the scientific lesson, and compare Reveal.js palettes.
 ---
+
+## From LC levels to Ramsey fringes {#ramsey}
+
+How can a measurement that only ever reads 0 or 1 tell us a qubit's frequency, and how long it keeps its phase? This flagship deck follows one Ramsey experiment from an LC circuit to the fringe on the screen. Every slide has a figure that moves only where the change is the point: energy sloshing between two elements, levels that bend, pulses that turn the state, single shots that settle into a probability, a fringe you can tune, and an echo that runs the film backwards. It uses Askr's step stages, scripted figures and highlight colours throughout. Speaker notes carry the derivations.
+
+::: {.askr-slides-actions role="group" aria-label="Ramsey deck actions"}
+[Open the slides](ramsey/index.html){.btn .askr-slides-action .askr-slides-action-primary}
+[Try the Ramsey slide](ramsey/index.html#/phase-becomes-population){.btn .askr-slides-action}
+[Download the single file](assets/ramsey-portable.html){.btn .askr-slides-action download=""}
+:::
+
+## One agent round, replayed {#agent-round}
+
+What did a round of agent work do, how long did it take, and did it work? This flagship deck replays the real record of one round of this repository's work as a time-lapse: Issues, pull requests, check runs and Codex reviews, one row per problem, with a playhead that sweeps eighteen hours in a minute. It then adds up where the time went, shows what the reviews caught, lists what is left, and shows how any agent can make a deck like it. It uses Askr's time-lapse timeline, step stages and scripted figures; every event links to its GitHub record, and speaker notes say how each number is estimated.
+
+::: {.askr-slides-actions role="group" aria-label="Agent round deck actions"}
+[Open the slides](agent-round/index.html){.btn .askr-slides-action .askr-slides-action-primary}
+[Try the replay](agent-round/index.html#/replay){.btn .askr-slides-action}
+[Download the single file](assets/agent-round-portable.html){.btn .askr-slides-action download=""}
+:::
 
 ## Floating 2Q1C {#floating-2q1c}
 
@@ -33,4 +53,4 @@ Each link opens the same presentation. Change the theme or appearance from the p
 | Nordic Calm | [Light](floating-2q1c/slides.html?theme=nordic-calm&mode=light){aria-label="Nordic Calm Light"} | [Dark](floating-2q1c/slides.html?theme=nordic-calm&mode=dark){aria-label="Nordic Calm Dark"} |
 | Coffee Terminal | [Light](floating-2q1c/slides.html?theme=coffee-terminal&mode=light){aria-label="Coffee Terminal Light"} | [Dark](floating-2q1c/slides.html?theme=coffee-terminal&mode=dark){aria-label="Coffee Terminal Dark"} |
 
-See the [presentation controls](controls.qmd) for keyboard shortcuts and using two displays. The [authoring tutorial](authoring.qmd) covers both outputs and slide layouts.
+See the [presentation controls](controls.qmd) for keyboard shortcuts and using two displays. The [writing guide](authoring.qmd) covers both outputs and slide layouts; [delivery](delivery.qmd) covers sharing a deck.

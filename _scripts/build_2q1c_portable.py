@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
-"""Build the bilingual offline 2Q1C slide preview after `quarto render`.
+"""Build the Gallery's bilingual offline slide files after `quarto render`.
 
 This is an explicit preview command. The regular Gallery build does not call
-it or fetch packages. It uses the already-rendered `_site` for Reveal.js,
-prepares exact hash-pinned build assets, renders temporary self-contained
-copies of the two lesson sources, packages each starting locale, and refreshes
-the hosted slide pages with their export links.
+it or fetch packages. It uses the already-rendered `_site` for Reveal.js and
+prepares exact hash-pinned build assets. For each deck in `DECKS` (the 2Q1C
+lesson and the two flagship motion decks) it renders temporary self-contained
+copies of the two language sources, packages each starting locale, and
+refreshes the hosted slide pages with their export links. It also builds the
+HTML starter zip and its packaged example.
 """
 
 from __future__ import annotations
@@ -16,6 +18,7 @@ import os
 import re
 import subprocess
 import tempfile
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Sequence
 from zipfile import ZIP_DEFLATED, ZipFile
@@ -24,23 +27,58 @@ from askr_build import PLOTLY_BASIC_SCRIPT, ROOT, copy_required, file_sha256
 from package_slides import parse_tags, section_ids
 
 
-DECK_ID = "floating-2q1c"
-PREVIEW_FILENAME = "floating-2q1c-portable-preview.html"
 STARTER_ZIP_FILENAME = "askr-slides-html-starter.zip"
 STARTER_EXAMPLE_FILENAME = "askr-slides-html-example.html"
-SOURCE_PATHS = {
-    "en": Path("slides/floating-2q1c/index.qmd"),
-    "zh-TW": Path("zh-TW/slides/floating-2q1c/index.qmd"),
-}
-PREVIEW_PATHS = {
-    "en": Path("slides/assets") / PREVIEW_FILENAME,
-    "zh-TW": Path("zh-TW/slides/assets") / PREVIEW_FILENAME,
-}
-HOSTED_SLIDES_PATHS = {
-    "en": Path("slides/floating-2q1c/slides.html"),
-    "zh-TW": Path("zh-TW/slides/floating-2q1c/slides.html"),
-}
 LOCALES = ("en", "zh-TW")
+
+
+def slides_assets(locale: str) -> Path:
+    """The site folder that holds the packaged downloads of one language."""
+    return Path("zh-TW/slides/assets") if locale == "zh-TW" else Path("slides/assets")
+
+
+@dataclass(frozen=True)
+class PortableDeck:
+    """One bilingual Quarto deck of the Gallery and its offline download.
+
+    `folder` is the deck's directory under `slides/` (and `zh-TW/slides/`),
+    `page` the slide page Quarto writes there, and `filename` the packaged file
+    that lands in `slides/assets/` (and `zh-TW/slides/assets/`).
+    """
+
+    deck_id: str
+    folder: str
+    page: str
+    filename: str
+
+    def source(self, locale: str) -> Path:
+        prefix = Path("zh-TW") if locale == "zh-TW" else Path()
+        return prefix / "slides" / self.folder / "index.qmd"
+
+    def hosted(self, locale: str) -> Path:
+        prefix = Path("zh-TW") if locale == "zh-TW" else Path()
+        return prefix / "slides" / self.folder / self.page
+
+    def preview(self, locale: str) -> Path:
+        return slides_assets(locale) / self.filename
+
+    @property
+    def export_link(self) -> str:
+        return "../assets/" + self.filename
+
+
+DECKS = (
+    PortableDeck(
+        "floating-2q1c",
+        "floating-2q1c",
+        "slides.html",
+        "floating-2q1c-portable-preview.html",
+    ),
+    PortableDeck("ramsey", "ramsey", "index.html", "ramsey-portable.html"),
+    PortableDeck(
+        "agent-round", "agent-round", "index.html", "agent-round-portable.html"
+    ),
+)
 
 
 def run(
@@ -61,16 +99,19 @@ def validate_site(root: Path) -> None:
     for path in required:
         if not path.is_file():
             raise SystemExit(f"Missing build input. Run `quarto render` first: {path}")
-    for locale, source in SOURCE_PATHS.items():
-        qmd = root / source
-        assets = qmd.parent / "assets"
-        if not qmd.is_file() or not assets.is_dir():
-            raise SystemExit(f"Missing {locale} lesson source or assets: {qmd}")
+    for deck in DECKS:
+        for locale in LOCALES:
+            qmd = root / deck.source(locale)
+            assets = qmd.parent / "assets"
+            if not qmd.is_file() or not assets.is_dir():
+                raise SystemExit(f"Missing {locale} deck source or assets: {qmd}")
 
 
-def make_temp_project(root: Path, work: Path, locale: str) -> tuple[Path, Path]:
-    project = work / locale
-    project.mkdir()
+def make_temp_project(
+    root: Path, work: Path, deck: PortableDeck, locale: str
+) -> tuple[Path, Path]:
+    project = work / deck.deck_id / locale
+    project.mkdir(parents=True)
     language = "zh-TW" if locale == "zh-TW" else "en"
     (project / "_quarto.yml").write_text(
         f"project:\n  type: default\n  output-dir: rendered\nlang: {language}\n",
@@ -82,8 +123,8 @@ def make_temp_project(root: Path, work: Path, locale: str) -> tuple[Path, Path]:
         root / "_extensions/askr", target_is_directory=True
     )
 
-    source = root / SOURCE_PATHS[locale]
-    copied = project / "slides/floating-2q1c/index.qmd"
+    source = root / deck.source(locale)
+    copied = project / "slides" / deck.folder / "index.qmd"
     copied.parent.mkdir(parents=True)
     copy_required(source.parent / "assets", copied.parent / "assets")
     qmd_text = source.read_text(encoding="utf-8")
@@ -114,7 +155,7 @@ def mark_counterpart_external(qmd_text: str, locale: str) -> str:
 
 
 def render_portable_source(
-    quarto: str, project: Path, copied_qmd: Path, work: Path
+    quarto: str, project: Path, copied_qmd: Path, work: Path, deck: PortableDeck
 ) -> Path:
     output_dir = work / "rendered"
     command = [
@@ -132,7 +173,7 @@ def render_portable_source(
         str(output_dir),
     ]
     run(command, cwd=project)
-    rendered = output_dir / "slides/floating-2q1c/slides.html"
+    rendered = output_dir / "slides" / deck.folder / deck.page
     if not rendered.is_file():
         raise SystemExit(
             f"Quarto did not create the expected standalone source: {rendered}"
@@ -247,6 +288,7 @@ def verify_starter(starter: Path) -> None:
         f"assets/{PLOTLY_BASIC_SCRIPT}",
         "site_libs/revealjs/plugin/notes/notes.js",
         "mathjax/tex-chtml.js",
+        "mathjax/input/tex/extensions/html.js",
     ):
         if not (starter / relative).is_file():
             raise SystemExit(
@@ -323,6 +365,7 @@ def package_starter_example(
 
 def package_locale(
     root: Path,
+    deck: PortableDeck,
     english_html: Path,
     chinese_html: Path,
     assets: Path,
@@ -346,24 +389,29 @@ def package_locale(
         "--licenses-dir",
         str(licenses),
         "--deck-id",
-        DECK_ID,
+        deck.deck_id,
         "--starting-locale",
         locale,
         "--output",
         str(output),
     ]
     print("+", " ".join(command), flush=True)
-    result = subprocess.run(
-        command, cwd=root, check=True, capture_output=True, text=True
-    )
+    result = subprocess.run(command, cwd=root, capture_output=True, text=True)
+    if result.returncode:
+        # The packager says why it refused on stderr; do not hide it.
+        raise SystemExit(
+            result.stderr.strip() or f"packager exited {result.returncode}"
+        )
     print(result.stdout, end="", flush=True)
     return json.loads(result.stdout)
 
 
-def render_hosted_page(root: Path, quarto: str, locale: str) -> Path:
-    source = root / SOURCE_PATHS[locale]
+def render_hosted_page(
+    root: Path, quarto: str, deck: PortableDeck, locale: str
+) -> Path:
+    source = root / deck.source(locale)
     output_dir = root / "_site"
-    export_path = "../assets/" + PREVIEW_FILENAME
+    export_path = deck.export_link
     env = os.environ.copy()
     env["ASKR_PREVIEW_EXPORT_PATH"] = export_path
     command = [
@@ -377,7 +425,7 @@ def render_hosted_page(root: Path, quarto: str, locale: str) -> Path:
         str(root / "_scripts/add_slides_export.lua"),
     ]
     run(command, cwd=root, env=env)
-    rendered = output_dir / HOSTED_SLIDES_PATHS[locale]
+    rendered = output_dir / deck.hosted(locale)
     if not rendered.is_file():
         raise SystemExit(
             f"Quarto did not create the expected hosted slide page: {rendered}"
@@ -403,37 +451,74 @@ def verify_export_link(slide_html: Path, expected_href: str, locale: str) -> Non
         raise SystemExit(f"Portable export link missing or incorrect in {slide_html}")
 
 
+def build_deck(
+    root: Path,
+    quarto: str,
+    deck: PortableDeck,
+    work: Path,
+    assets: Path,
+    licenses: Path,
+) -> list[dict[str, object]]:
+    rendered_sources: dict[str, Path] = {}
+    for locale in LOCALES:
+        project, copied_qmd = make_temp_project(root, work, deck, locale)
+        rendered_sources[locale] = render_portable_source(
+            quarto, project, copied_qmd, work / deck.deck_id / locale, deck
+        )
+
+    staged_outputs: dict[str, Path] = {}
+    reports: dict[str, dict[str, object]] = {}
+    for locale in LOCALES:
+        output = work / f"{deck.deck_id}-{locale}-portable.html"
+        reports[locale] = package_locale(
+            root,
+            deck,
+            rendered_sources["en"],
+            rendered_sources["zh-TW"],
+            assets,
+            licenses,
+            output,
+            locale,
+        )
+        staged_outputs[locale] = output
+
+    hosted_pages = {
+        locale: render_hosted_page(root, quarto, deck, locale) for locale in LOCALES
+    }
+
+    published = []
+    for locale in LOCALES:
+        target = root / "_site" / deck.preview(locale)
+        copy_required(staged_outputs[locale], target)
+        target_hash = file_sha256(target)
+        if file_sha256(staged_outputs[locale]) != target_hash:
+            raise SystemExit(f"Preview copy hash mismatch: {target}")
+        published.append(
+            {
+                "deck": deck.deck_id,
+                "locale": locale,
+                "preview": str(target),
+                "bytes": target.stat().st_size,
+                "sha256": target_hash,
+                "hosted_slides": str(hosted_pages[locale]),
+                "export_link": deck.export_link,
+                "starting_locale": reports[locale]["starting_locale"],
+                "slide_count": reports[locale]["slides"],
+            }
+        )
+    return published
+
+
 def build(root: Path, quarto: str, npm_cache: Path | None) -> list[dict[str, object]]:
     validate_site(root)
-    with tempfile.TemporaryDirectory(prefix="askr-2q1c-portable-") as temp_name:
+    with tempfile.TemporaryDirectory(prefix="askr-portable-") as temp_name:
         work = Path(temp_name)
         assets, licenses = prepare_assets(root, work, quarto, npm_cache)
-        rendered_sources: dict[str, Path] = {}
-        for locale in LOCALES:
-            project, copied_qmd = make_temp_project(root, work, locale)
-            rendered_sources[locale] = render_portable_source(
-                quarto, project, copied_qmd, work / locale
+        published_reports = []
+        for deck in DECKS:
+            published_reports.extend(
+                build_deck(root, quarto, deck, work, assets, licenses)
             )
-
-        staged_outputs: dict[str, Path] = {}
-        reports = []
-        for locale in LOCALES:
-            output = work / f"{locale}-portable-preview.html"
-            report = package_locale(
-                root,
-                rendered_sources["en"],
-                rendered_sources["zh-TW"],
-                assets,
-                licenses,
-                output,
-                locale,
-            )
-            staged_outputs[locale] = output
-            reports.append(report)
-
-        hosted_pages = {
-            locale: render_hosted_page(root, quarto, locale) for locale in LOCALES
-        }
 
         starter = build_html_starter(root, work, npm_cache)
         starter_examples = {}
@@ -443,32 +528,8 @@ def build(root: Path, quarto: str, npm_cache: Path | None) -> list[dict[str, obj
             starter_examples[locale] = example
 
         starter_zip = write_starter_zip(root, starter)
-        published_reports = []
-        for locale in LOCALES:
-            target = root / "_site" / PREVIEW_PATHS[locale]
-            copy_required(staged_outputs[locale], target)
-            staged_hash = file_sha256(staged_outputs[locale])
-            target_hash = file_sha256(target)
-            if staged_hash != target_hash:
-                raise SystemExit(f"Preview copy hash mismatch: {target}")
-            published_reports.append(
-                {
-                    "locale": locale,
-                    "preview": str(target),
-                    "bytes": target.stat().st_size,
-                    "sha256": target_hash,
-                    "hosted_slides": str(hosted_pages[locale]),
-                    "export_link": "../assets/" + PREVIEW_FILENAME,
-                    "starting_locale": reports[LOCALES.index(locale)][
-                        "starting_locale"
-                    ],
-                    "slide_count": reports[LOCALES.index(locale)]["slides"],
-                }
-            )
         for locale, example in starter_examples.items():
-            target = (root / "_site" / PREVIEW_PATHS[locale]).with_name(
-                STARTER_EXAMPLE_FILENAME
-            )
+            target = root / "_site" / slides_assets(locale) / STARTER_EXAMPLE_FILENAME
             copy_required(example, target)
             published_reports.append(
                 {

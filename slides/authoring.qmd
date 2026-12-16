@@ -1,9 +1,22 @@
 ---
-title: Tutorial
-description: Choose a source format for Askr slides and share the finished presentation.
+title: Write slides
+description: Choose how to write an Askr deck, with Quarto or with HTML, then add motion, translations and charts.
 ---
 
-Choose how you want to edit your slides. Both routes can produce a single HTML file that your audience can open offline in a browser.
+Writing is one of two choices. Here you decide how you edit the deck. Where the audience sees it is a separate choice: see [Delivery](delivery.qmd).
+
+Ask which outputs the reader needs. They can choose any combination of Quarto source, offline playback, Claude Artifacts and ChatGPT Sites.
+
+Plan each slide once. The example below covers all four destinations with three files. Write the Claude edition directly from its template.
+
+| Example deliverable | Start here | How to check it |
+|---|---|---|
+| `talk.qmd` | [Quarto tutorial](authoring-quarto.qmd) | Render and inspect both the article and the slides |
+| `talk-offline.html` | [Standalone HTML starter](authoring-html.qmd) | Package it, move it to an empty folder and test Presenter View offline |
+| `talk-claude.html` | [Claude artifact template](delivery-artifact.qmd) | Check equations, animation and the timeline in the gallery |
+| ChatGPT Sites URL | [Publish the same `talk-offline.html`](delivery-sites.qmd) | Open the deployed URL and test chart controls and synchronized navigation |
+
+**Compare by slide ID.** Check headings, chart data, equations, palette and animation order. For example, if step two highlights the inductor energy, every edition should highlight the same term. Report platform limits and any behavior you could not verify.
 
 ## Quarto project {#quarto-workflow}
 
@@ -13,6 +26,14 @@ Use Quarto when you want one `.qmd` file to produce an article and a slide deck.
 
 Use the HTML starter when you want to edit Reveal.js slides directly. Preview the editable files over local HTTP, then package a single playback file when you are ready to share. [Follow the standalone HTML tutorial](authoring-html.qmd).
 
-## Advanced integration
+## Motion and time-lapse
 
-Pair language editions, synchronize charts, or enable offline HTML export for your own Quarto deck. [See advanced integration](authoring-advanced.qmd).
+Make a slide move with step stages, scripted figures and a timeline that replays a record of work. [Add motion](authoring-motion.qmd).
+
+## Bilingual decks and interactive charts
+
+Pair language editions and synchronize interactive charts with the palette and presenter. [See bilingual decks and interactive charts](authoring-bilingual.qmd).
+
+## Then deliver it
+
+When the deck is written, [choose a delivery format](delivery.qmd): an offline single file, a Quarto site, Claude Artifacts or ChatGPT Sites.

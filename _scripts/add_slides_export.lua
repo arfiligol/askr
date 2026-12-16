@@ -3,8 +3,9 @@ function Meta(meta)
   if href == nil then
     return meta
   end
-  if not href:match("^%.%./assets/floating%-2q1c%-portable%-preview%.html$") then
-    error("ASKR_PREVIEW_EXPORT_PATH must be the relative 2Q1C preview path")
+  -- A packaged deck sits in slides/assets/, next to the decks' folders.
+  if not href:match("^%.%./assets/[%l%d%-]+%.html$") then
+    error("ASKR_PREVIEW_EXPORT_PATH must be a relative ../assets/<name>.html path")
   end
 
   local includes = meta["header-includes"] or pandoc.MetaList({})

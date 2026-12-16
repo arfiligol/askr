@@ -1,7 +1,27 @@
 ---
 title: 簡報範例
-description: 瀏覽科學教材並比較 Reveal.js 配色。
+description: 瀏覽旗艦動畫簡報與科學教材，並比較 Reveal.js 配色。
 ---
+
+## 從 LC 能階到 Ramsey 條紋 {#ramsey}
+
+只會讀出 0 或 1 的量測，怎麼告訴我們 qubit 的頻率，以及它能把相位記住多久？這份旗艦範例跟著一次 Ramsey 實驗，從 LC 電路一路走到螢幕上的條紋。每一頁的圖只在「變化」本身是重點時才動：能量在兩個元件之間來回、能階彎曲、脈衝轉動狀態、單次量測收斂成機率、可以調整的條紋，以及把影片倒著播的回波。全份簡報都用上 Askr 的步驟舞台、腳本圖形與強調色；推導寫在講者備忘錄裡。
+
+::: {.askr-slides-actions role="group" aria-label="Ramsey 簡報操作"}
+[開啟簡報](ramsey/index.html){.btn .askr-slides-action .askr-slides-action-primary}
+[試用 Ramsey 投影片](ramsey/index.html#/phase-becomes-population){.btn .askr-slides-action}
+[下載單檔](assets/ramsey-portable.html){.btn .askr-slides-action download=""}
+:::
+
+## 一輪 Agent 工作，縮時回放 {#agent-round}
+
+一輪 Agent 工作做了什麼、花了多久、有沒有用？這份旗艦範例用這個 repo 一輪工作的真實紀錄做成縮時回放：Issue、PR、檢查與 Codex 審查，一個問題一行，播放頭一分鐘掃過十八小時。接著加總時間花在哪裡、看審查擋下了什麼、列出還剩什麼，並說明任何 Agent 都能怎麼做出這樣一份。它用上 Askr 的縮時時間軸、步驟舞台與腳本圖形；每個事件都連到它的 GitHub 紀錄，講者備忘錄說明每個數字怎麼估。
+
+::: {.askr-slides-actions role="group" aria-label="Agent 一輪簡報操作"}
+[開啟簡報](agent-round/index.html){.btn .askr-slides-action .askr-slides-action-primary}
+[試用縮時回放](agent-round/index.html#/replay){.btn .askr-slides-action}
+[下載單檔](assets/agent-round-portable.html){.btn .askr-slides-action download=""}
+:::
 
 ## 浮動式 2Q1C {#floating-2q1c}
 
@@ -33,4 +53,4 @@ description: 瀏覽科學教材並比較 Reveal.js 配色。
 | Nordic Calm | [淺色](floating-2q1c/slides.html?theme=nordic-calm&mode=light){aria-label="Nordic Calm 淺色"} | [深色](floating-2q1c/slides.html?theme=nordic-calm&mode=dark){aria-label="Nordic Calm 深色"} |
 | Coffee Terminal | [淺色](floating-2q1c/slides.html?theme=coffee-terminal&mode=light){aria-label="Coffee Terminal 淺色"} | [深色](floating-2q1c/slides.html?theme=coffee-terminal&mode=dark){aria-label="Coffee Terminal 深色"} |
 
-請參閱[操作說明](controls.qmd)了解快捷鍵與雙螢幕播放；[編寫教學](authoring.qmd)介紹兩種輸出與投影片版面。
+請參閱[操作說明](controls.qmd)了解快捷鍵與雙螢幕播放；[寫作指南](authoring.qmd)介紹兩種輸出與投影片版面；[交付](delivery.qmd)說明如何分享簡報。
