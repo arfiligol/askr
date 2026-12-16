@@ -56,6 +56,7 @@ UNSUPPORTED_MARKUP = {
     "code-copy-button": "code copy buttons",
 }
 
+LIBRARY_PATH = re.compile(r"/(?:[^/]+_files/libs|site_libs)/(.+)$")
 ATTRIBUTE = re.compile(r'([\w:-]+)(?:="([^"]*)")?')
 TAG_BODY = r"""(?:[^>"']|"[^"]*"|'[^']*')*"""
 # A script or style element, body included: the text inside is the deck's code, not markup.
@@ -113,12 +114,9 @@ class Conversion:
         if parts.scheme or parts.netloc or url.startswith(("#", "data:")):
             return None
         file = (base / unquote(parts.path)).resolve()
-        relative = (
-            file.relative_to(self.folder.resolve())
-            if self.folder.resolve() in file.parents
-            else None
-        )
-        libs = relative and re.match(r"[^/]+_files/libs/(.+)", relative.as_posix())
+        # Quarto puts its libraries in `<deck>_files/libs/` for one page and in
+        # `site_libs/` (above the page) in a website; both hold the same tree.
+        libs = LIBRARY_PATH.search(file.as_posix())
         return (libs.group(1) if libs else ""), file
 
     def read(self, file: Path, url: str) -> bytes:
@@ -200,6 +198,9 @@ class Conversion:
         url = attributes.get("href", "")
         if "alternate" in relations and attributes.get("hreflang"):
             self.dropped.append(url)  # the counterpart deck is not in the artifact
+            return ""
+        if "askr-portable-html" in relations:
+            self.dropped.append(url)  # the offline download is not part of the artifact
             return ""
         if "stylesheet" not in relations:
             return match.group(0)
@@ -381,7 +382,9 @@ def extension_version(extension: Path) -> str:
 
 def reveal_version(page: Path, text: str) -> str:
     """Read the Reveal.js release from the deck's own copy, which the CDN URL must match."""
-    match = re.search(r'<script src="([^"]*libs/revealjs/dist/reveal\.js)"', text)
+    match = re.search(
+        r'<script src="([^"]*(?:libs|site_libs)/revealjs/dist/reveal\.js)"', text
+    )
     if not match:
         raise SystemExit(
             f"{page.name} does not load Reveal.js; is it an askr-revealjs deck?"
@@ -414,8 +417,19 @@ def load_sources(text: str) -> list[str]:
     found += re.findall(
         r'<(?:iframe|source|video|audio|embed)\b[^>]*\bsrc="([^"]+)"', text
     )
-    found += re.findall(r"@import\s*(?:url\()?['\"]?([^'\")\s;]+)", text)
     found += re.findall(r'<img\b[^>]*\bsrc="([^"]+)"', text)
+    found += css_references(text)
+    return found
+
+
+def css_references(text: str) -> list[str]:
+    """Every `url()` and `@import` in the page's style elements and `style` attributes."""
+    found = []
+    styles = [m.group(3) for m in RAW_ELEMENT.finditer(text) if m.group(1) == "style"]
+    styles += re.findall(r'\bstyle="([^"]*)"', text)
+    for css in styles:
+        found += [m.group(2) for m in CSS_URL.finditer(css)]
+        found += re.findall(r"@import\s*['\"]([^'\"]+)['\"]", css)
     return found
 
 

@@ -43,7 +43,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from askr_build import NPM_PACKAGES, ROOT, askr_version, npm_integrity
-from build_artifact_html import check_sources
+from build_artifact_html import check_sources, convert
 from playwright.sync_api import (
     Browser,
     BrowserContext,
@@ -220,7 +220,7 @@ def main() -> None:
         checks = [run(browser, base) for run in SCENARIOS]
         if args.portable:
             checks.append(check_portable_offline(browser, site))
-            checks.extend(check_artifact_viewer(browser))
+            checks.extend(check_artifact_viewer(browser, site))
             if site.name == "_site":
                 checks.append(check_slider_swipe_portable(browser, site))
                 checks.extend(check_sandboxed_viewer(browser, site))
@@ -1410,6 +1410,8 @@ ARTIFACT_CSP = (
 )
 CDN_PACKAGE = re.compile(rf"^{re.escape(CDN)}((?:@[^/]+/)?[^/]+)/")
 SPRING_GLASS_LIGHT_BG = "#FBFFFB"
+# Text that only the Reveal.js, tippy or Quarto theme files contain; none may be in an artifact.
+LIBRARY_MARKERS = ("reveal.js 5.", "Reveal.initialize = ", "@popperjs", "tippy.js")
 ARTIFACT_DECKS = (
     {
         "name": "Artifact template",
@@ -1417,6 +1419,14 @@ ARTIFACT_DECKS = (
         "math_slide": "energy",
         "figure": ("phasor", "phasor"),
         "timeline": "timeline",
+    },
+    {
+        "name": "Ramsey converted from a rendered website",
+        "build": "website",
+        "math_slide": "energy-sloshing",
+        "figure": ("energy-sloshing", "lc-energy"),
+        "timeline": None,
+        "no_library_code": True,
     },
     {
         "name": "Ramsey converted by build_artifact_html.py",
@@ -1428,7 +1438,7 @@ ARTIFACT_DECKS = (
 )
 
 
-def build_artifact_decks(work: Path) -> dict[str, Path]:
+def build_artifact_decks(work: Path, site: Path) -> dict[str, Path]:
     """Build the npm package, then the template deck and the converted Ramsey deck."""
     dist = work / "dist"
     run_quietly(
@@ -1465,7 +1475,24 @@ def build_artifact_decks(work: Path) -> dict[str, Path]:
             str(ramsey),
         ]
     )
-    return {"dist": dist, "template": dist / "artifact-template.html", "ramsey": ramsey}
+    # The same deck as a Quarto website renders it: libraries in `site_libs/` above the page.
+    website = work / "ramsey-website-artifact.html"
+    run_quietly(
+        [
+            sys.executable,
+            str(dist / "tools/build_artifact_html.py"),
+            str(site / "slides/ramsey/index.html"),
+            "-o",
+            str(website),
+        ]
+    )
+    return {
+        "dist": dist,
+        "template": dist / "artifact-template.html",
+        "ramsey": ramsey,
+        "website": website,
+        "rendered": project / "slides/ramsey/index.html",
+    }
 
 
 def run_quietly(command: list[str], cwd: Path | None = None) -> None:
@@ -1584,11 +1611,11 @@ def artifact_deck_passes(seen: dict, spec: dict) -> bool:
     )
 
 
-def check_artifact_viewer(browser: Browser) -> list[Check]:
+def check_artifact_viewer(browser: Browser, site: Path) -> list[Check]:
     """Each artifact deck works in a sandboxed viewer whose CSP allows jsDelivr npm only."""
     checks = []
     with tempfile.TemporaryDirectory(prefix="askr-artifact-") as work:
-        built = build_artifact_decks(Path(work))
+        built = build_artifact_decks(Path(work), site)
         for spec in ARTIFACT_DECKS:
             page = built[spec["build"]]
             sources = sorted(set(check_sources(page, page.read_text(encoding="utf-8"))))
@@ -1622,14 +1649,49 @@ def check_artifact_viewer(browser: Browser) -> list[Check]:
             context.close()
             seen["console and page errors"] = problems
             seen["loaded from"] = sorted(seen["loaded from"])
+            if spec.get("no_library_code"):
+                # Reveal.js and the theme must load from the CDN, not sit in the file.
+                html = page.read_text(encoding="utf-8")
+                seen["library code inlined"] = [
+                    marker for marker in LIBRARY_MARKERS if marker in html
+                ]
+                seen["size under 400 kB"] = page.stat().st_size < 400_000
+            passed = artifact_deck_passes(seen, spec) and not seen.get(
+                "library code inlined"
+            )
             checks.append(
                 Check(
                     f"{spec['name']} in a sandboxed viewer (CSP: jsDelivr npm only)",
-                    artifact_deck_passes(seen, spec),
+                    bool(passed) and seen.get("size under 400 kB", True),
                     seen,
                 )
             )
+        checks.append(check_converter_rejects_remote_css(built["rendered"]))
     return checks
+
+
+def check_converter_rejects_remote_css(rendered: Path) -> Check:
+    """A remote `url()` in a deck's CSS would be blocked in the viewer, so the converter stops on it."""
+    marked = rendered.with_name("remote-css.html")
+    html = rendered.read_text(encoding="utf-8")
+    marked.write_text(
+        html.replace(
+            "</head>",
+            '<style>.x{background:url("https://example.com/logo.png")}</style></head>',
+            1,
+        ),
+        encoding="utf-8",
+    )
+    seen: dict = {}
+    try:
+        text, _ = convert(marked, None, None)
+        check_sources(marked, text)
+        seen["result"] = "converted without an error"
+        passed = False
+    except SystemExit as stop:
+        seen["error"] = str(stop)[:200]
+        passed = "https://example.com/logo.png" in str(stop)
+    return Check("converter rejects a remote CSS url() and names it", passed, seen)
 
 
 def check_portable_offline(browser: Browser, site: Path) -> Check:
