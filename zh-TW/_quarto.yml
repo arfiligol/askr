@@ -54,7 +54,7 @@ website:
     - id: gallery
       title: 頁面
       style: docked
-      collapse-level: 2
+      collapse-level: 1
       contents:
         - text: 總覽
           href: index.qmd
@@ -108,7 +108,7 @@ website:
     - id: slides
       title: 頁面
       style: docked
-      collapse-level: 2
+      collapse-level: 1
       contents:
         - text: 總覽
           href: slides/index.qmd
@@ -141,7 +141,7 @@ website:
     - id: usage
       title: 頁面
       style: docked
-      collapse-level: 2
+      collapse-level: 1
       contents:
         - text: 安裝 Askr
           href: usage/add-askr.qmd
@@ -170,7 +170,7 @@ website:
     - id: credits
       title: 頁面
       style: docked
-      collapse-level: 2
+      collapse-level: 1
       contents:
         - text: 致謝
           href: credits.qmd

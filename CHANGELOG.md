@@ -5,6 +5,11 @@ derive from these entries; an Unreleased entry is not a published release.
 
 ## Unreleased
 
+### Changed
+
+- The Gallery site's page lists now open only the group that holds the current
+  page; every other group starts collapsed, in both languages. (#150)
+
 ## 0.20.0 — 2026-12-17
 
 ### Added
