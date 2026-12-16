@@ -83,9 +83,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-235be74f11d152e066c30ad4f5d8a79b.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-fd29124282bb4c77115a93ceafb97143.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-86c336d5298a86115ad07b4f026a3771.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-fd29124282bb4c77115a93ceafb97143.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-d8965c1eb5701818a3de9d390a798c71.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-b335c46bc70d95ed1db97c8d5c2c5b4e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-d8965c1eb5701818a3de9d390a798c71.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script src="../site_libs/quarto-contrib/askr-image-viewer-1/image-viewer.js"></script>
 <link href="../site_libs/quarto-contrib/askr-image-viewer-1/image-viewer.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/askr-reading-0.9.0/reading.js"></script>
@@ -1772,6 +1772,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#scripted-charts" id="toc-scripted-charts" class="nav-link" data-scroll-target="#scripted-charts">程式化圖表主題</a></li>
   <li><a href="#全域與元件屬性" id="toc-全域與元件屬性" class="nav-link" data-scroll-target="#全域與元件屬性">全域與元件屬性</a></li>
   <li><a href="#自適應基準" id="toc-自適應基準" class="nav-link" data-scroll-target="#自適應基準">自適應基準</a></li>
+  <li><a href="#slide-highlight-motion" id="toc-slide-highlight-motion" class="nav-link" data-scroll-target="#slide-highlight-motion">投影片強調色與動態 token</a></li>
   <li><a href="#建置後的元件範例" id="toc-建置後的元件範例" class="nav-link" data-scroll-target="#建置後的元件範例">建置後的元件範例</a></li>
   </ul>
 </nav>
@@ -2470,6 +2471,126 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </table>
 <p>例如，<code>680px</code> 內文基準在 1920px 視窗寬度會變成 <code>748px</code>（×1.1），在 2560px 時則變成 <code>816px</code>（×1.2）。行動版內容會符合可用容器寬度。網站選項 <code>askr.reading-width: wide</code> 會將一般基準換成 <code>780px</code>，因此在 1920px 時為 <code>858px</code>，在 2560px 時為 <code>936px</code>。固定、浮動或不存在的側欄都會使用選定的閱讀欄寬度。Quarto 原生寬度擴展與閱讀模式仍保有原有行為。</p>
 <p>低於 992px 時，提示框水平內距與標題內距會使用 ×.8。分頁標籤預設維持 <code>.9rem</code> 字級與 <code>.35rem</code> 垂直內距，隨根字級縮放，不會被另一組分頁尺寸取代。</p>
+</section>
+<section id="slide-highlight-motion" class="level2">
+<h2 class="anchored" data-anchor-id="slide-highlight-motion">投影片強調色與動態 token</h2>
+<p>這些 token 用於 <code>askr-revealjs</code> 投影片與獨立 HTML 入門範例，用法見<a href="../slides/authoring-motion.html">動畫與縮時回放</a>。</p>
+<p><code>--askr-slide-hl-1</code> 到 <code>--askr-slide-hl-4</code> 讓同一個量在公式、圖形與文字中使用同一個顏色。<code>askr-hl-1</code> 到 <code>askr-hl-4</code> 這幾個 class 依它們設定 <code>color</code>，在 MathJax 中也可以寫成 <code>\class{askr-hl-1}{…}</code>。每個色值對所屬配色與亮暗模式的投影片背景（<code>--askr-slide-bg</code>）至少有 4.5:1 的對比。</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>配色</th>
+<th>模式</th>
+<th><code>hl-1</code></th>
+<th><code>hl-2</code></th>
+<th><code>hl-3</code></th>
+<th><code>hl-4</code></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Spring Glass</td>
+<td>亮</td>
+<td><code>#1F6CB0</code></td>
+<td><code>#945F0E</code></td>
+<td><code>#902559</code></td>
+<td><code>#5A3D96</code></td>
+</tr>
+<tr class="even">
+<td>Spring Glass</td>
+<td>暗</td>
+<td><code>#72B8F2</code></td>
+<td><code>#F5C076</code></td>
+<td><code>#EB8A99</code></td>
+<td><code>#D9C6FE</code></td>
+</tr>
+<tr class="odd">
+<td>Tech Slate</td>
+<td>亮</td>
+<td><code>#147874</code></td>
+<td><code>#9D580C</code></td>
+<td><code>#902559</code></td>
+<td><code>#65398F</code></td>
+</tr>
+<tr class="even">
+<td>Tech Slate</td>
+<td>暗</td>
+<td><code>#4DC8BA</code></td>
+<td><code>#F9BE78</code></td>
+<td><code>#EC8A92</code></td>
+<td><code>#DDC4FC</code></td>
+</tr>
+<tr class="odd">
+<td>Nordic Calm</td>
+<td>亮</td>
+<td><code>#0D70A4</code></td>
+<td><code>#985B0B</code></td>
+<td><code>#902559</code></td>
+<td><code>#5A3D96</code></td>
+</tr>
+<tr class="even">
+<td>Nordic Calm</td>
+<td>暗</td>
+<td><code>#7CC58C</code></td>
+<td><code>#F9BE78</code></td>
+<td><code>#E68AAF</code></td>
+<td><code>#D9C6FE</code></td>
+</tr>
+<tr class="odd">
+<td>Coffee Terminal</td>
+<td>亮</td>
+<td><code>#256EA4</code></td>
+<td><code>#4A7A3F</code></td>
+<td><code>#893059</code></td>
+<td><code>#5D4089</code></td>
+</tr>
+<tr class="even">
+<td>Coffee Terminal</td>
+<td>暗</td>
+<td><code>#78B9E7</code></td>
+<td><code>#B0D99B</code></td>
+<td><code>#DE90AE</code></td>
+<td><code>#D7C8F8</code></td>
+</tr>
+</tbody>
+</table>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>CSS 屬性</th>
+<th>值</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>--askr-motion-fast</code></td>
+<td><code>200ms</code></td>
+<td>fragment 淡入，和 Reveal 原本的時間相同</td>
+</tr>
+<tr class="even">
+<td><code>--askr-motion-base</code></td>
+<td><code>450ms</code></td>
+<td>步驟舞台中各部分的出現</td>
+</tr>
+<tr class="odd">
+<td><code>--askr-motion-slow</code></td>
+<td><code>900ms</code></td>
+<td>腳本圖形中較長的變化</td>
+</tr>
+<tr class="even">
+<td><code>--askr-motion-ease</code></td>
+<td><code>cubic-bezier(.2, .7, .2, 1)</code></td>
+<td>步驟舞台與圖形的緩動曲線</td>
+</tr>
+</tbody>
+</table>
+<p>列印（<code>?print-pdf</code>）與 <code>prefers-reduced-motion: reduce</code> 會把三個時長都設為 <code>0ms</code>。</p>
 </section>
 <section id="建置後的元件範例" class="level2">
 <h2 class="anchored" data-anchor-id="建置後的元件範例">建置後的元件範例</h2>
@@ -3457,7 +3578,7 @@ document.addEventListener('DOMContentLoaded', function () {
     </div>
   </div>
 </footer>
-<template id="askr-footer-credit"><span class="askr-footer-credit">Powered by <a href="https://arfiligol.github.io/askr/">Askr</a><span aria-hidden="true">·</span><a href="https://github.com/arfiligol/askr/releases/tag/v0.19.0" aria-label="Askr version 0.19.0">0.19.0</a></span></template>
+<template id="askr-footer-credit"><span class="askr-footer-credit">Powered by <a href="https://arfiligol.github.io/askr/">Askr</a><span aria-hidden="true">·</span><a href="https://github.com/arfiligol/askr/releases/tag/v0.20.0" aria-label="Askr version 0.20.0">0.20.0</a></span></template>
 <template id="askr-viewer-config" data-loop="true"></template>
 <template id="askr-language-config"><div class="askr-language-selector dropdown"><button class="askr-language-toggle dropdown-toggle" type="button" id="askr-language-toggle" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Language: 繁體中文" title="Language: 繁體中文"><svg aria-hidden="true" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg></button><ul class="dropdown-menu dropdown-menu-end askr-language-menu" aria-labelledby="askr-language-toggle" aria-label="Available languages"><li><a class="dropdown-item" data-askr-language-pair="same-path" href="/askr/" lang="en" hreflang="en"><span class="askr-language-label">English</span><span class="askr-language-marker"></span></a></li><li><a class="dropdown-item active" aria-current="true" data-askr-language-pair="same-path" href="/askr/zh-TW/" lang="zh-TW" hreflang="zh-TW"><span class="askr-language-label">繁體中文</span><span class="askr-language-marker"><span class="askr-language-check" aria-hidden="true">✓</span><span class="visually-hidden">Current</span></span></a></li></ul></div></template>
 <template id="askr-version-config" data-up="0"></template>
@@ -3466,9 +3587,13 @@ document.addEventListener('DOMContentLoaded', function () {
   "longTitle": "Interferometric Purcell Filter",
   "versions": [
     {
-      "label": "0.19.0",
+      "label": "0.20.0",
       "root": "./",
       "latest": true
+    },
+    {
+      "label": "0.19.0",
+      "root": "../v0.19.0/zh-TW/"
     },
     {
       "label": "0.18.4",

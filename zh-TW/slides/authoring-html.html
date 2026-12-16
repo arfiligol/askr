@@ -6,7 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="description" content="編輯 Askr Reveal.js 入門範本，並封裝成離線播放檔。">
+<meta name="description" content="編輯 Askr Reveal.js 入門範本，再交付成資料夾或單一檔案。">
 
 <title>獨立 HTML – Askr</title>
 <style>
@@ -84,9 +84,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-235be74f11d152e066c30ad4f5d8a79b.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-fd29124282bb4c77115a93ceafb97143.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-86c336d5298a86115ad07b4f026a3771.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-fd29124282bb4c77115a93ceafb97143.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-d8965c1eb5701818a3de9d390a798c71.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-b335c46bc70d95ed1db97c8d5c2c5b4e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-d8965c1eb5701818a3de9d390a798c71.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script src="../site_libs/quarto-contrib/askr-image-viewer-1/image-viewer.js"></script>
 <link href="../site_libs/quarto-contrib/askr-image-viewer-1/image-viewer.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/askr-reading-0.9.0/reading.js"></script>
@@ -1674,7 +1674,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="切換側邊欄導航" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="路徑"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../slides/authoring.html">教學</a></li><li class="breadcrumb-item"><a href="../slides/authoring-html.html">獨立 HTML 與 Reveal.js</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="路徑"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../slides/authoring.html">寫作</a></li><li class="breadcrumb-item"><a href="../slides/authoring-html.html">獨立 HTML 與 Reveal.js</a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
@@ -1692,11 +1692,17 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
  <span class="menu-text">總覽</span></a>
   </div>
 </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../slides/examples.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">範例</span></a>
+  </div>
+</li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="../slides/authoring.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text" id="quarto-sidebar-section-1-label">教學</span></a>
-            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true" aria-label="切換區段: 教學">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">寫作</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true" aria-label="切換區段: 寫作">
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
@@ -1715,22 +1721,57 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../slides/authoring-advanced.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">進階整合</span></a>
+  <a href="../slides/authoring-motion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">動畫與縮時回放</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../slides/authoring-bilingual.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">雙語簡報與互動圖表</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../slides/delivery.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">交付</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true" aria-label="切換區段: 交付">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../slides/delivery-portable.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">離線單檔（建議）</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../slides/delivery-site.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">放在 Quarto 網站</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../slides/delivery-artifact.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Claude Artifacts</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../slides/delivery-sites.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">ChatGPT Sites</span></a>
   </div>
 </li>
       </ul>
   </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../slides/examples.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">範例</span></a>
-  </div>
-</li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
   <a href="../slides/controls.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">操作說明</span></a>
+ <span class="menu-text">呈現</span></a>
   </div>
 </li>
     </ul>
@@ -1750,9 +1791,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#不同簡報的頁首路徑範例" id="toc-不同簡報的頁首路徑範例" class="nav-link" data-scroll-target="#不同簡報的頁首路徑範例">不同簡報的頁首路徑範例</a></li>
   </ul></li>
   <li><a href="#使用-askr-四套配色與亮暗模式" id="toc-使用-askr-四套配色與亮暗模式" class="nav-link" data-scroll-target="#使用-askr-四套配色與亮暗模式">3. 使用 Askr 四套配色與亮暗模式</a></li>
-  <li><a href="#加入公式講者備註與互動式-plotly-圖" id="toc-加入公式講者備註與互動式-plotly-圖" class="nav-link" data-scroll-target="#加入公式講者備註與互動式-plotly-圖">4. 加入公式、講者備註與互動式 Plotly 圖</a></li>
+  <li><a href="#加入公式講者備註與互動式-plotly-圖" id="toc-加入公式講者備註與互動式-plotly-圖" class="nav-link" data-scroll-target="#加入公式講者備註與互動式-plotly-圖">4. 加入公式、講者備註與互動式 Plotly 圖</a>
+  <ul class="collapse">
+  <li><a href="#在表格中標出差異" id="toc-在表格中標出差異" class="nav-link" data-scroll-target="#在表格中標出差異">在表格中標出差異</a></li>
+  </ul></li>
   <li><a href="#分享前檢查兩份頁面" id="toc-分享前檢查兩份頁面" class="nav-link" data-scroll-target="#分享前檢查兩份頁面">5. 分享前檢查兩份頁面</a></li>
-  <li><a href="#封裝成單一-html-檔供播放" id="toc-封裝成單一-html-檔供播放" class="nav-link" data-scroll-target="#封裝成單一-html-檔供播放">6. 封裝成單一 HTML 檔供播放</a></li>
+  <li><a href="#交付完成的簡報" id="toc-交付完成的簡報" class="nav-link" data-scroll-target="#交付完成的簡報">6. 交付完成的簡報</a></li>
+  <li><a href="#rebuild-html-starter" id="toc-rebuild-html-starter" class="nav-link" data-scroll-target="#rebuild-html-starter">重建可編輯的 HTML 入門範本</a></li>
   <li><a href="#agent-協作" id="toc-agent-協作" class="nav-link" data-scroll-target="#agent-協作">Agent 協作</a></li>
   </ul>
 </nav>
@@ -1761,14 +1806,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <main class="content" id="quarto-document-content" tabindex="-1">
 
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="路徑"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../slides/authoring.html">教學</a></li><li class="breadcrumb-item"><a href="../slides/authoring-html.html">獨立 HTML 與 Reveal.js</a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="路徑"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../slides/authoring.html">寫作</a></li><li class="breadcrumb-item"><a href="../slides/authoring-html.html">獨立 HTML 與 Reveal.js</a></li></ol></nav>
 <div class="quarto-title">
 <h1 class="title">獨立 HTML</h1>
 </div>
 
 <div>
   <div class="description">
-    編輯 Askr Reveal.js 入門範本，並封裝成離線播放檔。
+    編輯 Askr Reveal.js 入門範本，再交付成資料夾或單一檔案。
   </div>
 </div>
 
@@ -1785,7 +1830,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p>直接在 HTML 編輯 Reveal.js 投影片。編輯期間透過本機 HTTP 預覽；完成的單一 HTML 檔可直接用瀏覽器開啟。</p>
+<p>直接在 HTML 編輯 Reveal.js 投影片。編輯期間透過本機 HTTP 預覽；封裝後的單一 HTML 檔可直接用瀏覽器開啟。</p>
 <p>入門範例以雙量子位元與單一耦合器的浮接電路（2Q1C）為主題，提供八張英文及繁體中文投影片。檔案包含 Askr 工具列與主題、本機 Reveal.js 和 MathJax 4 資源，以及 <code>README-standalone-authoring.md</code>。<a href="../../slides/assets/askr-slides-html-starter.zip">下載可編輯的 ZIP</a>，或<a href="assets/askr-slides-html-example.html">開啟同一份教材的單一 HTML 範例</a>。</p>
 <section id="解壓縮範例並透過-http-預覽" class="level2">
 <h2 class="anchored" data-anchor-id="解壓縮範例並透過-http-預覽">1. 解壓縮範例並透過 HTTP 預覽</h2>
@@ -1909,32 +1954,40 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="anchored" data-anchor-id="加入公式講者備註與互動式-plotly-圖">4. 加入公式、講者備註與互動式 Plotly 圖</h2>
 <p>行內 TeX 使用 <code>\(...\)</code>，獨立公式使用 <code>\[...\]</code>。範例已設定本機 MathJax 4 與字體路徑，請保留 <code>&lt;head&gt;</code> 內的設定及本機腳本連結。使用 <code>&lt;aside class="notes"&gt;</code> 撰寫各語言的講者備註，補充先備知識與說明。Askr 講者檢視會顯示目前投影片上預先寫好的講者備註，並提供獨立的可編輯講者備忘錄。</p>
 <p>範例已包含可操作的 Plotly 圖表與本機 <code>assets/plotly-slide.js</code> 模組。編輯任一語言頁時，請保留 Plotly.js 與圖表資源。圖表標記與本機資源路徑見 ZIP 內的 <code>README-standalone-authoring.md</code>。</p>
+<section id="在表格中標出差異" class="level3">
+<h3 class="anchored" data-anchor-id="在表格中標出差異">在表格中標出差異</h3>
+<p>比較多組設定的表格，請把與基準不同的儲存格文字包在原生的 <code>&lt;mark&gt;</code> 中。Askr 的離線主題依目前的配色與亮暗模式為它上色，四種配色在亮色與暗色下，標記上的文字對比都至少 4.5:1；在 <code>.askr-row-guides</code> 與 <code>.askr-soft-bands</code> 表格中同樣清楚。不需要額外的 CSS，Quarto 格式的 <code>[文字]{.mark}</code> 呈現方式相同。</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode html code-with-copy"><code class="sourceCode html"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">div</span><span class="ot"> class</span><span class="op">=</span><span class="st">"askr-row-guides"</span><span class="dt">&gt;</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&lt;</span><span class="kw">table</span><span class="dt">&gt;</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&lt;</span><span class="kw">thead</span><span class="dt">&gt;&lt;</span><span class="kw">tr</span><span class="dt">&gt;&lt;</span><span class="kw">th</span><span class="dt">&gt;</span>參數<span class="dt">&lt;/</span><span class="kw">th</span><span class="dt">&gt;&lt;</span><span class="kw">th</span><span class="dt">&gt;</span>基準<span class="dt">&lt;/</span><span class="kw">th</span><span class="dt">&gt;&lt;</span><span class="kw">th</span><span class="dt">&gt;</span>比較<span class="dt">&lt;/</span><span class="kw">th</span><span class="dt">&gt;&lt;/</span><span class="kw">tr</span><span class="dt">&gt;&lt;/</span><span class="kw">thead</span><span class="dt">&gt;</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&lt;</span><span class="kw">tbody</span><span class="dt">&gt;</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&lt;</span><span class="kw">tr</span><span class="dt">&gt;&lt;</span><span class="kw">td</span><span class="dt">&gt;</span>耦合器寬度<span class="dt">&lt;/</span><span class="kw">td</span><span class="dt">&gt;&lt;</span><span class="kw">td</span><span class="dt">&gt;</span>12 µm<span class="dt">&lt;/</span><span class="kw">td</span><span class="dt">&gt;&lt;</span><span class="kw">td</span><span class="dt">&gt;&lt;</span><span class="kw">mark</span><span class="dt">&gt;</span>16 µm ▲ 已變更<span class="dt">&lt;/</span><span class="kw">mark</span><span class="dt">&gt;&lt;/</span><span class="kw">td</span><span class="dt">&gt;&lt;/</span><span class="kw">tr</span><span class="dt">&gt;</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&lt;</span><span class="kw">tr</span><span class="dt">&gt;&lt;</span><span class="kw">td</span><span class="dt">&gt;</span>間距<span class="dt">&lt;/</span><span class="kw">td</span><span class="dt">&gt;&lt;</span><span class="kw">td</span><span class="dt">&gt;</span>6 µm<span class="dt">&lt;/</span><span class="kw">td</span><span class="dt">&gt;&lt;</span><span class="kw">td</span><span class="dt">&gt;</span>6 µm<span class="dt">&lt;/</span><span class="kw">td</span><span class="dt">&gt;&lt;/</span><span class="kw">tr</span><span class="dt">&gt;</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&lt;</span><span class="kw">tr</span><span class="dt">&gt;&lt;</span><span class="kw">td</span><span class="dt">&gt;</span>頻率<span class="dt">&lt;/</span><span class="kw">td</span><span class="dt">&gt;&lt;</span><span class="kw">td</span><span class="dt">&gt;</span>5.00 GHz<span class="dt">&lt;/</span><span class="kw">td</span><span class="dt">&gt;&lt;</span><span class="kw">td</span><span class="dt">&gt;&lt;</span><span class="kw">mark</span><span class="dt">&gt;</span>5.12 GHz ▲ 已變更<span class="dt">&lt;/</span><span class="kw">mark</span><span class="dt">&gt;&lt;/</span><span class="kw">td</span><span class="dt">&gt;&lt;/</span><span class="kw">tr</span><span class="dt">&gt;</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&lt;/</span><span class="kw">tbody</span><span class="dt">&gt;</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&lt;/</span><span class="kw">table</span><span class="dt">&gt;</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;/</span><span class="kw">div</span><span class="dt">&gt;</span></span></code></pre></div><button title="複製到剪貼簿" class="code-copy-button"><i class="bi"></i></button></div>
+<p>每個標記都要搭配文字或符號（如上例的「▲ 已變更」），或在備註中說明標記的意思；只靠顏色，部分觀眾與灰階列印會看不出來。標記只表示「與基準不同」，不代表較好、較差或顯著；若有這類判斷，請用文字寫明。</p>
+</section>
 </section>
 <section id="分享前檢查兩份頁面" class="level2">
 <h2 class="anchored" data-anchor-id="分享前檢查兩份頁面">5. 分享前檢查兩份頁面</h2>
 <p>保持本機伺服器運作，分別檢查兩個語言頁面。開啟目錄並點選分類或投影片連結，確認用鍵盤翻頁時目前頁面的醒目提示會跟著更新，切換語言也會留在對應投影片。在亮暗模式下查看頁首、標題、頁尾和頁碼。檢查 MathJax 公式、講者備註、圖片與 Plotly 圖表，並在簡報和講者檢視中試用滑桿及懸停提示。部署到靜態網站時，請發布整個解壓縮資料夾，讓本機執行環境與字體都能載入。</p>
 </section>
-<section id="封裝成單一-html-檔供播放" class="level2">
-<h2 class="anchored" data-anchor-id="封裝成單一-html-檔供播放">6. 封裝成單一 HTML 檔供播放</h2>
-<p>解壓縮後的入門範例仍是可編輯的多檔案專案。若要產生一個可攜式播放檔，請在入門範例根目錄執行封裝器。準備固定版本資源需要 Python 3 與 npm；接收者可直接用瀏覽器開啟輸出的 HTML，不需要 Quarto、npm 或伺服器。外部連結仍需要網路。講者備忘錄草稿仍以獨立 JSON 檔保存。</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="va">askr_repo</span><span class="op">=</span>/path/to/askr</span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="st">"</span><span class="va">$askr_repo</span><span class="st">/_scripts/prepare_slides_assets.py"</span> <span class="at">--reveal-dir</span> site_libs/revealjs <span class="at">--out</span> portable-assets</span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="st">"</span><span class="va">$askr_repo</span><span class="st">/_scripts/package_html_slides.py"</span> <span class="dt">\</span></span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">--asset-root</span> . <span class="dt">\</span></span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">--en-html</span> en/index.html <span class="dt">\</span></span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">--zh-tw-html</span> zh-TW/index.html <span class="dt">\</span></span>
-<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">--speaker-shell</span> site_libs/revealjs/plugin/notes/speaker-view.html <span class="dt">\</span></span>
-<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">--assets-dir</span> portable-assets/assets <span class="dt">\</span></span>
-<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">--licenses-dir</span> portable-assets/licenses <span class="dt">\</span></span>
-<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">--deck-id</span> floating-2q1c-html <span class="dt">\</span></span>
-<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>  <span class="at">--starting-locale</span> zh-TW <span class="dt">\</span></span>
-<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>  <span class="at">--output</span> portable-deck.html</span></code></pre></div><button title="複製到剪貼簿" class="code-copy-button"><i class="bi"></i></button></div>
-<p><code>askr_repo</code> 請設為含有封裝腳本的 Askr 原始碼庫路徑。若要預設先開英文投影片，將 <code>--starting-locale</code> 改為 <code>en</code>。加入新的數學擴充、圖片或互動功能後，請斷網測試匯出檔，確認相關資源都有包含在內。</p>
+<section id="交付完成的簡報" class="level2">
+<h2 class="anchored" data-anchor-id="交付完成的簡報">6. 交付完成的簡報</h2>
+<p>解壓縮後的入門範例仍是可編輯的多檔案專案。你可以把完整資料夾發布到靜態主機，也可以為可能離線的觀眾封裝成單一播放檔。請<a href="../slides/delivery.html">選擇交付方式</a>，或直接看<a href="../slides/delivery-portable.html#html-portable">封裝獨立 HTML 簡報</a>。修改來源檔後，再重新封裝單一播放檔。</p>
+</section>
+<section id="rebuild-html-starter" class="level2">
+<h2 class="anchored" data-anchor-id="rebuild-html-starter">重建可編輯的 HTML 入門範本</h2>
+<p>建置 Askr 文件站後，在 Askr 原始碼庫執行以下命令。請使用新的輸出目錄。產出的 HTML 專案可用文字編輯器修改，並透過本機 HTTP 預覽。</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> _scripts/prepare_html_starter.py <span class="at">--quarto-site</span> _site <span class="at">--out</span> /tmp/askr-starter-assets</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> _scripts/build_html_starter.py <span class="at">--deps</span> /tmp/askr-starter-assets <span class="at">--out</span> /tmp/askr-standalone-html-minimal</span></code></pre></div><button title="複製到剪貼簿" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="agent-協作" class="level2">
 <h2 class="anchored" data-anchor-id="agent-協作">Agent 協作</h2>
 <p>請 Agent 只修改指定語言的 HTML 與本機資源，保留對應投影片 ID 及依賴檔路徑，並回報瀏覽器檢查結果。修改來源檔後，再重新封裝單一播放檔。</p>
-<p>新增圖表或配對語言版本時，可參考<a href="../slides/authoring-advanced.html">進階整合</a>。講者檢視的操作方式見<a href="../slides/controls.html">雙螢幕控制與快捷鍵</a>。</p>
+<p>新增圖表或配對語言版本時，可參考<a href="../slides/authoring-bilingual.html">雙語簡報與互動圖表</a>。講者檢視的操作方式見<a href="../slides/controls.html">雙螢幕控制與快捷鍵</a>。</p>
 
 
 </section>
@@ -2870,7 +2923,7 @@ document.addEventListener('DOMContentLoaded', function () {
     </div>
   </div>
 </footer>
-<template id="askr-footer-credit"><span class="askr-footer-credit">Powered by <a href="https://arfiligol.github.io/askr/">Askr</a><span aria-hidden="true">·</span><a href="https://github.com/arfiligol/askr/releases/tag/v0.19.0" aria-label="Askr version 0.19.0">0.19.0</a></span></template>
+<template id="askr-footer-credit"><span class="askr-footer-credit">Powered by <a href="https://arfiligol.github.io/askr/">Askr</a><span aria-hidden="true">·</span><a href="https://github.com/arfiligol/askr/releases/tag/v0.20.0" aria-label="Askr version 0.20.0">0.20.0</a></span></template>
 <template id="askr-viewer-config" data-loop="true"></template>
 <template id="askr-language-config"><div class="askr-language-selector dropdown"><button class="askr-language-toggle dropdown-toggle" type="button" id="askr-language-toggle" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Language: 繁體中文" title="Language: 繁體中文"><svg aria-hidden="true" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg></button><ul class="dropdown-menu dropdown-menu-end askr-language-menu" aria-labelledby="askr-language-toggle" aria-label="Available languages"><li><a class="dropdown-item" data-askr-language-pair="same-path" href="/askr/" lang="en" hreflang="en"><span class="askr-language-label">English</span><span class="askr-language-marker"></span></a></li><li><a class="dropdown-item active" aria-current="true" data-askr-language-pair="same-path" href="/askr/zh-TW/" lang="zh-TW" hreflang="zh-TW"><span class="askr-language-label">繁體中文</span><span class="askr-language-marker"><span class="askr-language-check" aria-hidden="true">✓</span><span class="visually-hidden">Current</span></span></a></li></ul></div></template>
 <template id="askr-version-config" data-up="0"></template>
@@ -2879,9 +2932,13 @@ document.addEventListener('DOMContentLoaded', function () {
   "longTitle": "Interferometric Purcell Filter",
   "versions": [
     {
-      "label": "0.19.0",
+      "label": "0.20.0",
       "root": "./",
       "latest": true
+    },
+    {
+      "label": "0.19.0",
+      "root": "../v0.19.0/zh-TW/"
     },
     {
       "label": "0.18.4",

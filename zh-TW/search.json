@@ -48,7 +48,7 @@
     "href": "usage/versions.html#發布新版本",
     "title": "文件版本",
     "section": "發布新版本",
-    "text": "發布新版本\n發布 Askr 圖集時，在根目錄清單列出目前版本，以及過去各 X.Y 系列保留的版本。同一系列的新修補版會直接取代根目錄上的網站。進入新系列時，將原本發布的網站複製到 archives/vX.Y.Z/。例如從 0.18.2 升至 0.19.0 時，將 0.18.2 放在 archives/v0.18.2/，公開路徑為 /v0.18.2/。圖集建置會從根目錄清單取得要發布的封存站。\n圖集也提供長標題範例。其版本清單欄位 longTitle 為選填，不會影響版本導覽。",
+    "text": "發布新版本\n發布 Askr 圖集時，在根目錄清單列出目前版本，以及過去各 X.Y 系列保留的版本。同一系列的新修補版會直接取代根目錄上的網站。進入新系列時，將原本發布的網站複製到 archives/vX.Y.Z/。例如從 0.19.0 升至 0.20.0 時，將 0.19.0 放在 archives/v0.19.0/，公開路徑為 /v0.19.0/。圖集建置會從根目錄清單取得要發布的封存站。\n圖集也提供長標題範例。其版本清單欄位 longTitle 為選填，不會影響版本導覽。",
     "crumbs": [
       "使用",
       "版本管理"
@@ -224,7 +224,40 @@
     "href": "slides/index.html",
     "title": "簡報總覽",
     "section": "",
-    "text": "請依網站的建置方式選擇簡報流程。\n要把簡報帶到另一台電腦播放，可參考可攜 HTML 操作說明。",
+    "text": "Askr 簡報是 Reveal.js 簡報，內建四套配色（各有淺色與深色）、目錄面板、含備註與備忘錄的講者檢視，也可加入動畫。兩個選擇決定你的工作：怎麼寫簡報，以及怎麼交付。兩者互相獨立，下表列出 Askr 支援哪些組合。\n先確認需要哪些成品。ChatGPT Sites 可直接發布離線 HTML。Claude Artifacts 則使用專用範本。",
+    "crumbs": [
+      "簡報",
+      "總覽"
+    ]
+  },
+  {
+    "objectID": "slides/index.html#matrix",
+    "href": "slides/index.html#matrix",
+    "title": "簡報總覽",
+    "section": "怎麼寫 × 怎麼交付",
+    "text": "怎麼寫 × 怎麼交付\n\n\n\n怎麼寫\n離線單檔（建議）\nQuarto 網站\nClaude Artifacts\nChatGPT Sites\n\n\n\n\nQuarto\n封裝簡報\n文章與簡報\n另寫 HTML 版\n發布封裝好的單檔\n\n\nHTML\n封裝簡報\n資料夾另放靜態主機\n使用成品範本\n發布封裝好的單檔\n\n\n\n每一欄的說明請看選擇交付方式。離線單檔是建議的預設：最穩定，而且不需要網路。",
+    "crumbs": [
+      "簡報",
+      "總覽"
+    ]
+  },
+  {
+    "objectID": "slides/index.html#寫作",
+    "href": "slides/index.html#寫作",
+    "title": "簡報總覽",
+    "section": "寫作",
+    "text": "寫作\n\n\n\nQuarto 單一來源\n以一份 .qmd 同時產生 Askr 文章與 Reveal.js 簡報。共用說明、圖片與公式，再為投影片安排專屬版面與資訊密度。\n\n\n\n\n獨立 HTML 與 Reveal.js\n直接編輯 Askr 的 Reveal.js HTML 範本。靜態網站也能使用相同的主題、版型與講者工具。\n\n\n\n要讓投影片動起來，請看動畫與縮時回放。內容包含步驟舞台、腳本圖形、強調色，以及回放工作紀錄的時間軸。要配對語言與使用互動圖表，請看雙語簡報與互動圖表。",
+    "crumbs": [
+      "簡報",
+      "總覽"
+    ]
+  },
+  {
+    "objectID": "slides/index.html#交付",
+    "href": "slides/index.html#交付",
+    "title": "簡報總覽",
+    "section": "交付",
+    "text": "交付\n選擇交付方式會比較各種選項。每種都有自己的頁面：離線單檔（建議）、放在 Quarto 網站、Claude Artifacts 與 ChatGPT Sites。",
     "crumbs": [
       "簡報",
       "總覽"
@@ -235,7 +268,7 @@
     "href": "slides/index.html#範例與操作說明",
     "title": "簡報總覽",
     "section": "範例與操作說明",
-    "text": "範例與操作說明\n\n範例包含 2Q1C 科學文章與簡報，以及簡報配色比較。\n操作說明介紹播放導覽與講者工具。",
+    "text": "範例與操作說明\n\n範例包含 Ramsey 與 Agent 一輪工作的動畫簡報、2Q1C 科學文章與簡報，以及簡報配色比較。\n操作說明介紹播放導覽與講者工具。",
     "crumbs": [
       "簡報",
       "總覽"
@@ -246,7 +279,29 @@
     "href": "slides/examples.html",
     "title": "簡報範例",
     "section": "",
-    "text": "只知道電路頻率，能推知多少局部電場資訊？本範例從兩個超導量子位元與一個可調耦合器的電路模型出發，介紹如何比較場分布。文章與簡報共用圖、公式與 Plotly 互動示範。\n\n閱讀文章 開啟簡報 試用 Plotly 投影片",
+    "text": "只會讀出 0 或 1 的量測，怎麼告訴我們 qubit 的頻率，以及它能把相位記住多久？這份旗艦範例跟著一次 Ramsey 實驗，從 LC 電路一路走到螢幕上的條紋。每一頁的圖只在「變化」本身是重點時才動：能量在兩個元件之間來回、能階彎曲、脈衝轉動狀態、單次量測收斂成機率、可以調整的條紋，以及把影片倒著播的回波。全份簡報都用上 Askr 的步驟舞台、腳本圖形與強調色；推導寫在講者備忘錄裡。\n\n開啟簡報 試用 Ramsey 投影片 下載單檔",
+    "crumbs": [
+      "簡報",
+      "範例"
+    ]
+  },
+  {
+    "objectID": "slides/examples.html#ramsey",
+    "href": "slides/examples.html#ramsey",
+    "title": "簡報範例",
+    "section": "",
+    "text": "只會讀出 0 或 1 的量測，怎麼告訴我們 qubit 的頻率，以及它能把相位記住多久？這份旗艦範例跟著一次 Ramsey 實驗，從 LC 電路一路走到螢幕上的條紋。每一頁的圖只在「變化」本身是重點時才動：能量在兩個元件之間來回、能階彎曲、脈衝轉動狀態、單次量測收斂成機率、可以調整的條紋，以及把影片倒著播的回波。全份簡報都用上 Askr 的步驟舞台、腳本圖形與強調色；推導寫在講者備忘錄裡。\n\n開啟簡報 試用 Ramsey 投影片 下載單檔",
+    "crumbs": [
+      "簡報",
+      "範例"
+    ]
+  },
+  {
+    "objectID": "slides/examples.html#agent-round",
+    "href": "slides/examples.html#agent-round",
+    "title": "簡報範例",
+    "section": "一輪 Agent 工作，縮時回放",
+    "text": "一輪 Agent 工作，縮時回放\n一輪 Agent 工作做了什麼、花了多久、有沒有用？這份旗艦範例用這個 repo 一輪工作的真實紀錄做成縮時回放：Issue、PR、檢查與 Codex 審查，一個問題一行，播放頭一分鐘掃過十八小時。接著加總時間花在哪裡、看審查擋下了什麼、列出還剩什麼，並說明任何 Agent 都能怎麼做出這樣一份。它用上 Askr 的縮時時間軸、步驟舞台與腳本圖形；每個事件都連到它的 GitHub 紀錄，講者備忘錄說明每個數字怎麼估。\n\n開啟簡報 試用縮時回放 下載單檔",
     "crumbs": [
       "簡報",
       "範例"
@@ -256,8 +311,8 @@
     "objectID": "slides/examples.html#floating-2q1c",
     "href": "slides/examples.html#floating-2q1c",
     "title": "簡報範例",
-    "section": "",
-    "text": "只知道電路頻率，能推知多少局部電場資訊？本範例從兩個超導量子位元與一個可調耦合器的電路模型出發，介紹如何比較場分布。文章與簡報共用圖、公式與 Plotly 互動示範。\n\n閱讀文章 開啟簡報 試用 Plotly 投影片",
+    "section": "浮動式 2Q1C",
+    "text": "浮動式 2Q1C\n只知道電路頻率，能推知多少局部電場資訊？本範例從兩個超導量子位元與一個可調耦合器的電路模型出發，介紹如何比較場分布。文章與簡報共用圖、公式與 Plotly 互動示範。\n\n閱讀文章 開啟簡報 試用 Plotly 投影片",
     "crumbs": [
       "簡報",
       "範例"
@@ -279,54 +334,316 @@
     "href": "slides/examples.html#比較範本",
     "title": "簡報範例",
     "section": "比較範本",
-    "text": "比較範本\n每個連結都開啟同一份簡報。播放時可用控制項切換主題與亮暗模式，留在同一張投影片比較效果。\n\n\n\n主題\n淺色\n深色\n\n\n\n\nSpring Glass\n淺色\n深色\n\n\nTech Slate\n淺色\n深色\n\n\nNordic Calm\n淺色\n深色\n\n\nCoffee Terminal\n淺色\n深色\n\n\n\n請參閱操作說明了解快捷鍵與雙螢幕播放；編寫教學介紹兩種輸出與投影片版面。",
+    "text": "比較範本\n每個連結都開啟同一份簡報。播放時可用控制項切換主題與亮暗模式，留在同一張投影片比較效果。\n\n\n\n主題\n淺色\n深色\n\n\n\n\nSpring Glass\n淺色\n深色\n\n\nTech Slate\n淺色\n深色\n\n\nNordic Calm\n淺色\n深色\n\n\nCoffee Terminal\n淺色\n深色\n\n\n\n請參閱操作說明了解快捷鍵與雙螢幕播放；寫作指南介紹兩種輸出與投影片版面；交付說明如何分享簡報。",
     "crumbs": [
       "簡報",
       "範例"
     ]
   },
   {
-    "objectID": "slides/authoring.html",
-    "href": "slides/authoring.html",
-    "title": "教學",
+    "objectID": "slides/delivery-sites.html",
+    "href": "slides/delivery-sites.html",
+    "title": "ChatGPT Sites",
     "section": "",
-    "text": "從你想編輯的來源格式開始。兩條路線都能產生單一 HTML 檔，讓觀眾直接用瀏覽器離線開啟。",
+    "text": "Askr 的 ChatGPT 作品集使用 ChatGPT Sites。將 Quarto 或 HTML 簡報打包成離線單檔，同一檔案可以離線播放，也可以直接上線。若已有離線檔，直接使用即可。另需 Claude Artifacts 時，請依該平台的範本撰寫。",
     "crumbs": [
       "簡報",
-      "教學"
+      "交付",
+      "ChatGPT Sites"
     ]
   },
   {
-    "objectID": "slides/authoring.html#quarto-workflow",
-    "href": "slides/authoring.html#quarto-workflow",
-    "title": "教學",
-    "section": "Quarto 專案",
-    "text": "Quarto 專案\n如果你想用同一份 .qmd 產生文章和簡報，從這條路線開始。教學提供完整教材範例，並帶你建置兩種格式。前往 Quarto 教學。",
+    "objectID": "slides/delivery-sites.html#file",
+    "href": "slides/delivery-sites.html#file",
+    "title": "ChatGPT Sites",
+    "section": "",
+    "text": "Askr 的 ChatGPT 作品集使用 ChatGPT Sites。將 Quarto 或 HTML 簡報打包成離線單檔，同一檔案可以離線播放，也可以直接上線。若已有離線檔，直接使用即可。另需 Claude Artifacts 時，請依該平台的範本撰寫。",
     "crumbs": [
       "簡報",
-      "教學"
+      "交付",
+      "ChatGPT Sites"
     ]
   },
   {
-    "objectID": "slides/authoring.html#html-workflow",
-    "href": "slides/authoring.html#html-workflow",
-    "title": "教學",
-    "section": "獨立 HTML",
-    "text": "獨立 HTML\n如果你想直接編輯 Reveal.js 投影片，從 HTML 入門範本開始。編輯期間透過本機 HTTP 預覽，分享前再封裝成單一播放檔。前往獨立 HTML 教學。",
+    "objectID": "slides/delivery-sites.html#publish",
+    "href": "slides/delivery-sites.html#publish",
+    "title": "ChatGPT Sites",
+    "section": "發布私人網站",
+    "text": "發布私人網站\n\n在本機開啟打包好的 HTML，檢查翻頁、公式、互動圖表、動畫與講者備註。保留原檔供離線使用。\n確認 Agent 可使用 Sites 發布工具。新站先確認名稱與閱覽對象，再註冊一次，預設僅擁有者可讀。更新時先讀取既有網站的專案、權限與來源，保留其他作品。若缺少工具或權限，交付檔案並說明還缺哪項存取權。\n單份簡報直接複製到 dist/index.html。多份簡報各自放到子目錄，例如 dist/ramsey/index.html。在 dist/index.html 寫作品目錄，以 &lt;a href=\"./ramsey/\"&gt;Ramsey&lt;/a&gt; 開啟該簡報。預覽每個連結，確認發布目錄只含預定分享的檔案。講者備註也包含在 HTML 裡。\n新站將靜態目錄設為 dist，不需建置。既有站沿用原目錄及發布設定。依 Sites 工具指示儲存來源，封裝同一版本，儲存並部署至指定網站。確認部署成功後取得網址。若已儲存版本，請用該版本繼續部署。\n\n更新既有網站時，沿用網站識別碼與存取設定，發布新版本並重新驗證網址。請勿將憑證放入來源檔或訊息。",
     "crumbs": [
       "簡報",
-      "教學"
+      "交付",
+      "ChatGPT Sites"
     ]
   },
   {
-    "objectID": "slides/authoring.html#進階整合",
-    "href": "slides/authoring.html#進階整合",
-    "title": "教學",
-    "section": "進階整合",
-    "text": "進階整合\n配對不同語言的簡報、同步互動圖表，或讓自己的 Quarto 簡報提供離線 HTML 下載。查看進階整合。",
+    "objectID": "slides/delivery-sites.html#limits",
+    "href": "slides/delivery-sites.html#limits",
+    "title": "ChatGPT Sites",
+    "section": "排除問題",
+    "text": "排除問題\n若網站要求登入，請使用有權限的帳號登入。若素材載入失敗，確認 HTML 已內嵌所需資源，並檢查本機引用的檔案是否位於靜態目錄。發布失敗時先查看部署狀態再重試。若網站可開啟但互動失效，請在本機測試同一頁並回報差異。",
     "crumbs": [
       "簡報",
-      "教學"
+      "交付",
+      "ChatGPT Sites"
+    ]
+  },
+  {
+    "objectID": "slides/delivery-sites.html#verify",
+    "href": "slides/delivery-sites.html#verify",
+    "title": "ChatGPT Sites",
+    "section": "驗證線上簡報",
+    "text": "驗證線上簡報\n以有權限的帳號開啟部署網址。確認公式、動畫與時間軸，拖曳 Plotly 滑桿並檢查圖表是否更新。在主簡報按 S 開啟講者檢視，允許彈出視窗。從講者工具列翻到下一頁，確認主簡報同步。交付網址、閱覽範圍及尚未驗證的項目。",
+    "crumbs": [
+      "簡報",
+      "交付",
+      "ChatGPT Sites"
+    ]
+  },
+  {
+    "objectID": "slides/delivery-sites.html#example",
+    "href": "slides/delivery-sites.html#example",
+    "title": "ChatGPT Sites",
+    "section": "給 Agent 的範例指令",
+    "text": "給 Agent 的範例指令\n\n將提供的 Askr 可攜 HTML 發布到新的私人 ChatGPT Site，名稱為「物理研討」。直接以此檔案作為首頁。在部署網址驗證公式、圖表控制、動畫與講者同步。回傳連結並說明無法完成的檢查。保留離線原檔。",
+    "crumbs": [
+      "簡報",
+      "交付",
+      "ChatGPT Sites"
+    ]
+  },
+  {
+    "objectID": "slides/delivery-portable.html",
+    "href": "slides/delivery-portable.html",
+    "title": "離線單檔",
+    "section": "",
+    "text": "單一 HTML 檔交付的簡報，把播放程式、樣式、字型與媒體都包在檔案裡。傳送檔案、存下來、用瀏覽器開啟即可。",
+    "crumbs": [
+      "簡報",
+      "交付",
+      "離線單檔（建議）"
+    ]
+  },
+  {
+    "objectID": "slides/delivery-portable.html#什麼時候用",
+    "href": "slides/delivery-portable.html#什麼時候用",
+    "title": "離線單檔",
+    "section": "什麼時候用",
+    "text": "什麼時候用\n\n觀眾或會場可能沒有網路。\n你要換一台電腦報告，又不想安裝任何東西、不用 Quarto、不架伺服器。\n你想把簡報附在訊息或工單上。\n檢視器只顯示單一檔案並加上沙箱，例如 Claude 成品集（限制見下方）。\n\n如果觀眾能開網址，網站更容易更新。兩者比較請看選擇交付方式。",
+    "crumbs": [
+      "簡報",
+      "交付",
+      "離線單檔（建議）"
+    ]
+  },
+  {
+    "objectID": "slides/delivery-portable.html#怎麼做",
+    "href": "slides/delivery-portable.html#怎麼做",
+    "title": "離線單檔",
+    "section": "怎麼做",
+    "text": "怎麼做\n取得檔案有三種方式，請依簡報的寫法選擇。\n\n下載作者已打包好的檔案\n若簡報提供可攜式檔案，請按 S 開啟講者檢視，再從講者工具列選擇講者檔案 → 匯出 HTML。只有作者已連結打包檔案時，才會出現這個選項。將 .html 檔存下後可直接用瀏覽器開啟；播放時不需要 Quarto 或網站伺服器。簡報所需的播放程式與資源都包在檔案內，因此可離線播放。投影片連往外部網站的連結仍需網路。\n匯出的簡報是來源檔建置後的靜態版本。來源中撰寫的講者備註仍是唯讀；可編輯的講者備忘錄是另一份草稿，請用講者檔案 → 匯出 JSON保存，再於講者檢視中用匯入 JSON繼續編輯。\n可以在浮接式 2Q1C 投影片範例的英文或繁中簡報試試看。瀏覽器下載的是事先打包好的檔案；講者檢視不會在你點擊當下即時打包。請在 .qmd 來源檔繼續編輯，並以獨立 JSON 檔匯出講者備忘錄。\n\n\n封裝自訂 Quarto 簡報\n要建置文件站的可攜範例（2Q1C 教材與 Ramsey 簡報），先執行 quarto render，再執行 python3 _scripts/build_2q1c_portable.py。每份範例的中英文版各有自己的下載入口。\n流程依序為：以 embed-resources 與 self-contained-math 建置兩種語言的簡報，準備固定版本資源，與本機 Speaker View 外殼及 Askr wrapper 封裝，發布封裝成品，再以 rel=\"askr-portable-html\" 連結。講者檢視的匯出 HTML 下載的是這份已發布的成品，點擊當下並不會執行封裝。這些腳本位於 Askr 原始碼庫，不在 quarto add 安裝的 extension 內。封裝器需要雙語成對輸入：--en-html 與 --zh-tw-html 必須互相以 alternate 連結，並具有相符的投影片 ID，因此單語簡報目前不能使用這條流程。只嵌入資源並不代表已驗證可攜式講者功能。請在已建置一般網站、含 _site 的 Askr 原始碼庫執行 Python 腳本，並將每個 &lt;...&gt; 替換成專案路徑。資源準備與封裝目前需要在 Quarto 1.11.9 建置環境執行。\n打包成品來自固定的步驟：\n\n以 embed-resources 與 self-contained-math 建置每種語言。\n準備固定版本的離線資源。\n對兩份建置結果執行 portable 封裝器。\n將封裝成品隨網站發布。\n在每份簡報以 rel=\"askr-portable-html\" 連結它；匯出 HTML 下載的就是這個連結的檔案。\n\nquarto render &lt;英文來源.qmd&gt; --to askr-revealjs -M embed-resources:true -M self-contained-math:true\nquarto render &lt;繁體中文來源.qmd&gt; --to askr-revealjs -M embed-resources:true -M self-contained-math:true\npython3 _scripts/prepare_slides_assets.py --quarto-site _site --out &lt;新的資源資料夾&gt;\npython3 _scripts/package_slides.py \\\n  --en-html &lt;已嵌入資源的英文簡報.html&gt; \\\n  --zh-tw-html &lt;已嵌入資源的繁中簡報.html&gt; \\\n  --speaker-shell _site/site_libs/revealjs/plugin/notes/speaker-view.html \\\n  --wrapper-js _extensions/askr/slides-portable.js \\\n  --assets-dir &lt;新的資源資料夾&gt;/assets \\\n  --licenses-dir &lt;新的資源資料夾&gt;/licenses \\\n  --deck-id &lt;固定的簡報識別碼&gt; \\\n  --starting-locale zh-TW \\\n  --output &lt;可攜式簡報.html&gt;\n將輸出檔放到發布網站，再於兩種語言來源檔的 askr-revealjs 設定下，以相對路徑加入 include-in-header。請提供一條指向同站已部署 .html 封裝檔的連結，讓講者檔案選單可顯示匯出 HTML。\nformat:\n  askr-revealjs:\n    include-in-header:\n      - text: |\n          &lt;link rel=\"askr-portable-html\" href=\"../assets/portable-deck.html\"&gt;\n從每份簡報輸出目錄到同一個網站封裝檔的相對路徑可能不同。分享前，請分別開啟兩種語言的簡報及講者檢視，確認選單能下載檔案，並實際開啟檢查。\n\n\n封裝獨立 HTML 簡報\n解壓縮後的入門範例仍是可編輯的多檔案專案。若要產生一個可攜式播放檔，請在入門範例根目錄執行封裝器。準備固定版本資源需要 Python 3 與 npm；接收者可直接用瀏覽器開啟輸出的 HTML，不需要 Quarto、npm 或伺服器。外部連結仍需要網路。講者備忘錄草稿仍以獨立 JSON 檔保存。\naskr_repo=/path/to/askr\npython3 \"$askr_repo/_scripts/prepare_slides_assets.py\" --reveal-dir site_libs/revealjs --out portable-assets\npython3 \"$askr_repo/_scripts/package_html_slides.py\" \\\n  --asset-root . \\\n  --en-html en/index.html \\\n  --zh-tw-html zh-TW/index.html \\\n  --speaker-shell site_libs/revealjs/plugin/notes/speaker-view.html \\\n  --assets-dir portable-assets/assets \\\n  --licenses-dir portable-assets/licenses \\\n  --deck-id floating-2q1c-html \\\n  --starting-locale zh-TW \\\n  --output portable-deck.html\naskr_repo 請設為含有封裝腳本的 Askr 原始碼庫路徑。若要預設先開英文投影片，將 --starting-locale 改為 en。\n\n\n選擇開場外觀\n若要讓檔案以不同外觀開啟，加入 --starting-palette（spring-glass、tech-slate、nordic-calm 或 coffee-terminal）與 --starting-mode（light 或 dark）。預設為 spring-glass 與 light；其他值會使建置失敗並顯示錯誤。package_html_slides.py 接受相同的兩個選項。\n  --starting-palette nordic-calm \\\n  --starting-mode dark \\\n這組設定只決定檔案開啟時的第一個狀態。觀看者切換配色、亮暗模式或語言，或開啟講者檢視後，系統會保留觀看者目前的選擇。",
+    "crumbs": [
+      "簡報",
+      "交付",
+      "離線單檔（建議）"
+    ]
+  },
+  {
+    "objectID": "slides/delivery-portable.html#限制",
+    "href": "slides/delivery-portable.html#限制",
+    "title": "離線單檔",
+    "section": "限制",
+    "text": "限制\n\n穩定優先於大小。 離線單檔以穩定與呈現一致為優先，而不是檔案大小。內嵌完整數學字型（#146）後，檔案可能超過 Claude 成品集 16 MiB 的上限；那時請改用 Claude 成品版交付到成品集。\n是快照。 檔案是封裝當下的建置結果。要修改請改來源檔，再封裝一次。\n只接受雙語成對輸入。 封裝器不接受單語簡報（見上方流程）。單語簡報可以建置並作為一般頁面分享，但不能走這條流程。需要單語封裝請另提功能需求，不要複製假翻譯來湊成對。\n腳本在原始碼庫。 quarto add arfiligol/askr@v0.20.0 安裝的是 extension（兩種格式及其執行環境）。準備與封裝腳本在 Askr 原始碼庫，文件站也是用它們建置下載檔；安裝 extension 並不會取得這些腳本。\n建置環境。 資源準備與封裝目前需要 Quarto 1.11.9，以及 Python 3 與 npm。\n網路。 投影片連往外部網站的連結仍需要網路。\n\n\n在沙箱檢視器中檢視\n同一份檔案也能在沙箱檢視器（例如 Claude 成品集）中開啟。這類檢視器會擋下從 data: 網址載入的樣式表與 script、彈出視窗，以及連到其他網站的請求。因此封裝器把每份樣式表寫成 inline &lt;style&gt;，把 MathJax 的 boldsymbol 與 html 擴充以 inline script 執行並標示為已載入（不再下載任何東西），語音 Worker 則在檔案開啟時改由 blob: 網址啟動。若產出仍有從 data: 或 blob: 網址載入的樣式表或 script，封裝會失敗並說明原因。\n在這類檢視器中，版面、公式（含 \\class 強調色）、動畫，以及語言與主題控制都能使用。若檢視器也禁止 Worker，公式仍會排版，只是沒有語音描述。講者檢視需要彈出視窗，所以按鈕只會顯示提示；要帶講者備註放映，請直接用瀏覽器開啟檔案。檢視器也限制單檔不得超過 16 MiB，輸出超過時封裝器會警告。MathJax 在第一次使用時才從網路載入的其餘字型沒有內嵌，沒有網路的檢視器會用備用字型顯示這些公式。\n要把簡報發布成 Claude 成品（檔案必須小到 Agent 讀得完），請改用 Claude 成品版：它從 CDN 載入函式庫，不內嵌。",
+    "crumbs": [
+      "簡報",
+      "交付",
+      "離線單檔（建議）"
+    ]
+  },
+  {
+    "objectID": "slides/delivery-portable.html#怎麼確認做對了",
+    "href": "slides/delivery-portable.html#怎麼確認做對了",
+    "title": "離線單檔",
+    "section": "怎麼確認做對了",
+    "text": "怎麼確認做對了\n\n分享前，分別開啟兩種語言的簡報及講者檢視，確認選單能下載檔案，並實際開啟檢查。\n關閉網路，開啟下載的檔案。投影片、圖與公式都應該出現。加入新的數學擴充、圖片或互動功能後，請斷網測試匯出檔，確認相關資源都有包含在內。\n切換配色、亮暗模式與語言，確認目前的投影片會保留。\n封裝器沒有報錯，代表已檢查過沒有從 data: 或 blob: 網址載入的樣式表或 script；出現大小警告，表示檔案超過沙箱檢視器接受的 16 MiB。",
+    "crumbs": [
+      "簡報",
+      "交付",
+      "離線單檔（建議）"
+    ]
+  },
+  {
+    "objectID": "slides/controls.html",
+    "href": "slides/controls.html",
+    "title": "操作說明",
+    "section": "",
+    "text": "開啟浮動式 2Q1C 簡報即可試用。按工具列上的 ?，會在目前投影片上開啟快捷鍵說明。當視窗較窄時，工具列會縮成圖示，保留操作空間。",
+    "crumbs": [
+      "簡報",
+      "呈現"
+    ]
+  },
+  {
+    "objectID": "slides/controls.html#portable-html",
+    "href": "slides/controls.html#portable-html",
+    "title": "操作說明",
+    "section": "匯出單一 HTML 檔案",
+    "text": "匯出單一 HTML 檔案\n若簡報提供可攜式檔案，請按 S 開啟講者檢視，再從講者工具列選擇講者檔案 → 匯出 HTML。如何製作這個檔案、它的限制與確認方式，請看離線單檔。",
+    "crumbs": [
+      "簡報",
+      "呈現"
+    ]
+  },
+  {
+    "objectID": "slides/controls.html#before-talk",
+    "href": "slides/controls.html#before-talk",
+    "title": "操作說明",
+    "section": "重要簡報前的檢查",
+    "text": "重要簡報前的檢查\n\n把離線單檔複製到報告用的電腦，並在關閉網路的狀態下開啟一次。\n在那個瀏覽器開啟講者檢視，確認備註與第二個視窗正常。\n選好報告時要用的配色與模式。",
+    "crumbs": [
+      "簡報",
+      "呈現"
+    ]
+  },
+  {
+    "objectID": "slides/controls.html#single-window",
+    "href": "slides/controls.html#single-window",
+    "title": "操作說明",
+    "section": "單視窗放映",
+    "text": "單視窗放映\n工具列與快捷鍵都在主簡報操作。\n\n\n\n\n\n\n\n按鍵\n操作\n\n\n\n\nF / Esc\n進入或退出全螢幕。Esc 也可關閉目前面板。\n\n\n← / →、空白鍵\n依閱讀順序切換投影片。空白鍵前進一張。\n\n\nHome / End\n第一張或最後一張投影片。\n\n\nM\n開啟或關閉目錄。\n\n\nO\n切換縮圖總覽，也可以從目錄內開啟。\n\n\nT\n切換目前配色的淺色或深色模式。\n\n\nL\n開啟或關閉雷射筆。\n\n\nS\n開啟講者檢視。\n\n\n?\n開啟快捷鍵說明。\n\n\n\n主題選單可切換整套配色。若作者提供對應語言版本，可以用語言選單切到相同的投影片，並帶入目前的主題與亮暗模式。",
+    "crumbs": [
+      "簡報",
+      "呈現"
+    ]
+  },
+  {
+    "objectID": "slides/controls.html#presenter-view",
+    "href": "slides/controls.html#presenter-view",
+    "title": "操作說明",
+    "section": "雙視窗放映（使用講者檢視）",
+    "text": "雙視窗放映（使用講者檢視）\n使用雙螢幕時，先將螢幕設定為延伸顯示。開啟講者檢視後，把講者視窗留在自己的螢幕，並把主簡報移到觀眾螢幕。若講者視窗未開啟，請確認瀏覽器允許這個網站開啟彈出式視窗。連線完成後，工具列會移到講者視窗。\n\n主簡報（觀眾畫面）\n\n點一下主簡報的空白處，再按 F 進入全螢幕。要退出時，在同一個視窗按 Esc。\n按左右方向鍵，兩個視窗會同步換頁。\nPlotly 圖表的拖曳和縮放會在操作的視窗生效。若要讓觀眾看到這些操作，請使用主簡報上的圖表控制項。\n\n\n\n講者檢視\n\n用工具列或左右鍵翻頁。M 開啟目錄，O 開啟縮圖總覽，T 切換亮暗模式，? 開啟操作說明。\n在浮動式 2Q1C 簡報中，可從主簡報或講者檢視的目前投影片預覽調整混合角滑桿，兩個視窗的圖表會同步更新。\n將游標停在浮動式 2Q1C 簡報目前投影片預覽中的長條上，主簡報也會顯示該長條的提示。即使兩邊圖表的尺寸不同，提示仍會對應同一根長條。移開游標即可清除提示。\n按 L 開啟雷射筆，再在目前這張投影片的預覽上移動游標。兩個視窗都會顯示逐漸消失的軌跡。\n講者視窗會顯示目前與下一張投影片、計時，以及來源 .qmd 中作者撰寫的唯讀講者備註。若有對應譯本，可在工具列切換語言，兩個視窗會載入對應投影片，備註會隨之切換，計時則會繼續。\n在講者備忘錄輸入目前這張投影片的純文字備忘。中英文的對應投影片共用同一則備忘，切換後可以接著編輯。關閉講者視窗前，請從工具列開啟講者檔案，再選擇匯出 JSON。檔案包含目前簡報中所有有內容的投影片備忘錄。要繼續編輯時，請用匯出時的語言開啟同一份簡報，再選擇講者檔案 → 匯入 JSON。匯入後，另一個語言的對應投影片也會顯示這些備忘錄。只要當次講者檢視仍有備忘錄，支援的瀏覽器可在關閉或重新整理任一視窗時顯示離開確認。講者視窗關閉後會清除草稿，每次修改後請重新匯出，離開前確認 JSON 已下載完成。\n如果這個瀏覽器曾存下這份簡報同語言版本的備忘錄，可選擇講者檔案 → 取回舊版備忘錄，再匯出留存。匯入和取回都只會把備忘錄填入沒有備忘錄的投影片，若有衝突會保留目前的草稿。\n選擇講者檔案 → 列印／另存 PDF，會在新分頁開啟目前語言版本的整份簡報列印畫面。從瀏覽器的列印對話框選擇另存為 PDF。PDF 只包含投影片，2Q1C 圖表在列印畫面會使用滑桿的初始值。\n\n關閉講者視窗後，工具列會回到主簡報。請從主簡報開啟講者檢視，讓兩個視窗配對。",
+    "crumbs": [
+      "簡報",
+      "呈現"
+    ]
+  },
+  {
+    "objectID": "slides/controls.html#檢查列印結果",
+    "href": "slides/controls.html#檢查列印結果",
+    "title": "操作說明",
+    "section": "檢查列印結果",
+    "text": "檢查列印結果\n等公式與圖片載入後再列印，並檢查 PDF 有無裁切。若互動圖表在列印時尚未顯示，請另外提供靜態圖。 Reveal 匯出 PDF。",
+    "crumbs": [
+      "簡報",
+      "呈現"
+    ]
+  },
+  {
+    "objectID": "slides/authoring-quarto.html",
+    "href": "slides/authoring-quarto.html",
+    "title": "Quarto 專案",
+    "section": "",
+    "text": "建立一份 .qmd 教材，建置文章與投影片兩種格式。公式、圖片與講者備註都放在同一份可編輯來源。",
+    "crumbs": [
+      "簡報",
+      "寫作",
+      "Quarto"
+    ]
+  },
+  {
+    "objectID": "slides/authoring-quarto.html#安裝-askr-並準備教材資料夾",
+    "href": "slides/authoring-quarto.html#安裝-askr-並準備教材資料夾",
+    "title": "Quarto 專案",
+    "section": "1. 安裝 Askr 並準備教材資料夾",
+    "text": "1. 安裝 Askr 並準備教材資料夾\n在 Quarto 專案目錄安裝正式版擴充套件，並建立教材與本機圖片資料夾。\nquarto add arfiligol/askr@v0.20.0 --no-prompt\nmkdir -p lesson/assets\n下載浮接電路 SVG 到 lesson/assets/，並命名為 circuit.svg。圖片與教材放在一起，發布文章、簡報及其資源資料夾時就能一併攜帶。",
+    "crumbs": [
+      "簡報",
+      "寫作",
+      "Quarto"
+    ]
+  },
+  {
+    "objectID": "slides/authoring-quarto.html#建立-lessonindex.qmd",
+    "href": "slides/authoring-quarto.html#建立-lessonindex.qmd",
+    "title": "Quarto 專案",
+    "section": "2. 建立 lesson/index.qmd",
+    "text": "2. 建立 lesson/index.qmd\n將以下範例複製到該檔案。YAML 宣告兩種輸出格式與封面分類；內文為每張投影片設定各自的頁首路徑與頁尾標籤，並使用圖與圖說搭配表格、短推導、講者備註與比較表。較完整的浮接式 2Q1C 教材採用相同寫法，並加入互動圖表。\n---\ntitle: \"浮接電路的正常模態\"\nsubtitle: \"雙量子位元與單一耦合器的小訊號模型\"\nauthor: \"作者姓名\"\ndate: \"2026-12-08\"\nlang: zh-TW\nformat:\n  askr-html:\n    format-links: false\n    html-math-method:\n      method: mathjax\n      url: https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js\n  askr-revealjs:\n    output-file: slides.html\n    slide-level: 3\n    slide-number: c\n    title-slide-attributes:\n      data-askr-header: '`[&quot;導論&quot;]`{=html}'\n---\n\n::: {.content-hidden when-format=\"revealjs\"}\n[開啟簡報](slides.html){.btn .btn-outline-secondary}\n:::\n\n## 電路模型 {.askr-section data-askr-header='[\"理論基礎\"]'}\n\n### 將每個島視為節點 {#circuit-model data-askr-header='[\"理論基礎\",\"電路拓樸\"]'}\n\n:::: {.columns}\n\n::: {.column width=\"56%\"}\n![浮接電路的概念拓撲圖。](assets/circuit.svg){fig-alt=\"兩個量子位元島透過耦合器連接；各島以電容耦合至焊墊與參考環境。\"}\n:::\n\n::: {.column width=\"42%\"}\n縮約電路之前，先保留每個浮接島及其對參考端的電容。縮約座標必須根據完整網路及電荷約束推導。\n\n::: {.askr-row-guides}\n\n| 電路部分 | 作用 |\n|:--|:--|\n| 量子位元支路 | 提供非線性電感與並聯電容 |\n| 耦合器焊墊 | 以電容耦合兩個量子位元 |\n| 參考端 | 完成電容模型 |\n\n:::\n:::\n\n::::\n\n:::: {.content-visible when-format=\"revealjs\"}\n::: {.footer}\n為什麼要保留每個浮接島？\n:::\n::::\n\n### 在穩定工作點附近線性化 {#linearization data-askr-header='[\"理論基礎\",\"線性化電路\"]'}\n\n對小訊號磁通偏差 $\\boldsymbol\\Phi$，無損線性化電路滿足\n\n::: {.askr-derivation}\n\n$$\n\\mathbf C\\ddot{\\boldsymbol\\Phi}+\\mathbf K\\boldsymbol\\Phi=0。\n$$ {#eq-circuit-motion}\n\n其中 $\\mathbf C$ 是電容矩陣，$\\mathbf K$ 是位能對磁通的 Hessian。代入諧振模態 $\\boldsymbol\\Phi(t)=\\mathbf v_m e^{i\\omega_m t}$，可得\n\n$$\n\\mathbf K\\mathbf v_m=\\omega_m^2\\mathbf C\\mathbf v_m。\n$$ {#eq-normal-mode}\n\n將諧振形式代入 @eq-circuit-motion，即得到廣義本徵值問題 @eq-normal-mode。其本徵值給出候選角頻率與各島的相對分布；單靠頻率無法決定局部電場。\n\n:::\n\n::: {.notes}\n解讀模態前，先說明工作點與座標慣例。這裡採用無損小訊號模型，不用來預測器件壽命。\n:::\n\n:::: {.content-visible when-format=\"revealjs\"}\n::: {.footer}\n模態頻率如何由模型得出？\n:::\n::::\n\n## 用適當的模型解讀模態 {#field-and-energy .askr-section data-askr-header='[\"驗證\"]'}\n\n### 區分頻率與局部電場 {#frequency-vs-field data-askr-header='[\"驗證\",\"頻率與電場\"]'}\n\n| 階段 | 結果 | 還需要什麼 |\n|:--|:--|:--|\n| 電路模型 | 候選頻率與模態形狀 | 靜電場解 |\n| 場重建 | 由端點響應組合出的空間電場 | 明確定義的材料區域 |\n| 區域電能 | 指定區域內的參與率 | 用於估算壽命的損耗參數 |\n\n:::: {.content-visible when-format=\"revealjs\"}\n::: {.footer}\n頻率無法告訴我們什麼？\n:::\n::::\n每個成為投影片的標題都有固定的 id（如 {#circuit-model}）。翻譯版本沿用相同的 ID，雙語配對才能保留目前投影片並共用講者備忘錄。圖片與說明適合用 .columns 並排；精簡比較可用 .askr-row-guides；公式需要緊湊排版時，可用 .askr-derivation 群組呈現。每張投影片聚焦在論述的一個步驟。",
+    "crumbs": [
+      "簡報",
+      "寫作",
+      "Quarto"
+    ]
+  },
+  {
+    "objectID": "slides/authoring-quarto.html#從同一份來源建置兩種格式",
+    "href": "slides/authoring-quarto.html#從同一份來源建置兩種格式",
+    "title": "Quarto 專案",
+    "section": "3. 從同一份來源建置兩種格式",
+    "text": "3. 從同一份來源建置兩種格式\nquarto render lesson/index.qmd --to all\nQuarto 會在專案設定的輸出目錄中，將兩份 HTML 放在同一個位置。一般網站專案若設定 output-dir: _site，輸出路徑會是 _site/lesson/index.html 與 _site/lesson/slides.html。簡報工具列的返回文章會開啟旁邊的 index.html。部署時請發布整個輸出目錄（通常是 _site/），不要只發布 lesson/：教材資源以及 Reveal.js、Bootstrap 等共用程式庫可能分別放在網站輸出目錄的不同位置，例如 site_libs/。",
+    "crumbs": [
+      "簡報",
+      "寫作",
+      "Quarto"
+    ]
+  },
+  {
+    "objectID": "slides/authoring-quarto.html#預覽並檢查結果",
+    "href": "slides/authoring-quarto.html#預覽並檢查結果",
+    "title": "Quarto 專案",
+    "section": "4. 預覽並檢查結果",
+    "text": "4. 預覽並檢查結果\n在專案根目錄執行 quarto preview .，開啟教材文章和簡報，再以實際播放尺寸檢查投影片。使用工具列逐一查看 Spring Glass、Tech Slate、Nordic Calm、Coffee Terminal 四套主題的亮暗模式。確認封面分類、每頁的頁首路徑與頁尾標籤和頁碼、目錄分組、章節頁、圖片與表格位置、兩個公式編號及連結、講者檢視頁備註、返回文章連結，以及窄螢幕上的版面。修改 index.qmd 後重新建置並複查。",
+    "crumbs": [
+      "簡報",
+      "寫作",
+      "Quarto"
+    ]
+  },
+  {
+    "objectID": "slides/authoring-quarto.html#選擇並調整版型",
+    "href": "slides/authoring-quarto.html#選擇並調整版型",
+    "title": "Quarto 專案",
+    "section": "5. 選擇並調整版型",
+    "text": "5. 選擇並調整版型\n\n\n\n\n\n\n\n投影片內容\nAskr 寫法\n\n\n\n\n封面\n在 YAML 設定 title、subtitle、author 和 date；以 title-slide-attributes 加上封面分類。作者與日期請簡短呈現。\n\n\n章節頁\n在二級標題（##）加上 .askr-section。若每張投影片都有自己的頁首路徑，則可省略。\n\n\n頁首與頁尾\n在投影片標題加上 data-askr-header，並在投影片加入 .footer 區塊。\n\n\n圖文並排\n用 .columns 包住 .column 區塊並明確設定欄寬；圖說與圖片放在一起。\n\n\n比較內容\n將 Markdown 表格包在 .askr-row-guides 或 .askr-soft-bands 中。\n\n\n與基準不同之處\n將有差異的儲存格文字寫成 [文字]{.mark}；見下方說明。\n\n\n公式推導\n用 .askr-derivation 群組相關公式與假設，並為編號公式設定固定 ID。\n\n\n講者提示\n將給講者的提示與提問放入 ::: {.notes}。\n\n\n\n章節頁標題會成為後續投影片的頁首標籤。可在 askr-revealjs 格式設定中加入 Reveal 的全份簡報 footer 與 slide-number。主題與亮暗模式由工具列選擇，網址也會記錄目前選項，例如 slides.html?theme=spring-glass&mode=dark。\n\n在表格中標出差異\n比較多組設定的表格，請把與基準不同的儲存格標出來，讓觀眾看出每一組改了什麼。將文字寫成 [文字]{.mark}，Pandoc 會產生原生的 &lt;mark&gt;。Askr 依目前的配色與亮暗模式為它上色，四種配色在亮色與暗色下，標記上的文字對比都至少 4.5:1；在 .askr-row-guides 與 .askr-soft-bands 表格中同樣清楚。不需要另外的 class 或 CSS。\n::: {.askr-row-guides}\n\n| 參數 | 基準 | 比較 |\n|:--|:--|:--|\n| 耦合器寬度 | 12 µm | [16 µm ▲ 已變更]{.mark} |\n| 間距 | 6 µm | 6 µm |\n| 頻率 | 5.00 GHz | [5.12 GHz ▲ 已變更]{.mark} |\n\n:::\n每個標記都要搭配文字或符號（如上例的「▲ 已變更」），或在圖說或備註中說明標記的意思；只靠顏色，部分觀眾與灰階列印會看不出來。標記只表示「與基準不同」，不代表較好、較差或顯著；若有這類判斷，請用文字寫明。",
+    "crumbs": [
+      "簡報",
+      "寫作",
+      "Quarto"
+    ]
+  },
+  {
+    "objectID": "slides/authoring-quarto.html#headers-footers",
+    "href": "slides/authoring-quarto.html#headers-footers",
+    "title": "Quarto 專案",
+    "section": "頁首、頁尾，以及 Askr 提供什麼",
+    "text": "頁首、頁尾，以及 Askr 提供什麼\n上面可複製的範例已使用逐頁寫法；浮接式 2Q1C 教材則把它用在完整簡報。各部分的性質不同。\n\n\n\n性質\n內容\n說明位置\n\n\n\n\nAskr 契約\n投影片標題上的 data-askr-header（一到三個字串的 JSON 陣列）；作為投影片直接子元素的 .footer 區塊，會取代全份簡報的 footer；以 slide-number: c 顯示原生頁碼；以 title-slide-attributes 設定封面的頁首路徑\n本頁\n\n\n可選的呈現慣例\n一到兩級頁首（需要時才用第三級）；以問句作為頁尾標籤；.askr-section 章節頁；只用全份簡報的 footer；靜態圖片；概念式標題\n每份簡報自行選擇，皆非必要；範例只展示其中一種一致的組合\n\n\n需額外整合\n互動式 Plotly 圖表；翻譯版本；離線交付\n雙語簡報與互動圖表；交付\n\n\n\n目錄會以第一級標籤歸納連續投影片，再列出各頁標題供跳轉。沒有 data-askr-header 的投影片，沿用前一張有設定路徑的 .askr-section 章節頁路徑；章節頁沒有設定時，則沿用該章節頁標題。沒有 .footer 的投影片會顯示全份簡報的 footer（若有設定），頁碼則兩種情況都會顯示。獨立 HTML 範例展示如何用這套方式組織沒有分隔頁的雙語簡報。\n封面由 Quarto 產生，因此頁首路徑要寫在 YAML。以行內 HTML 和 HTML 實體保留 JSON 的引號，避免 Quarto 做排版取代。\nformat:\n  askr-revealjs:\n    title-slide-attributes:\n      data-askr-header: '`[&quot;導論&quot;]`{=html}'",
+    "crumbs": [
+      "簡報",
+      "寫作",
+      "Quarto"
+    ]
+  },
+  {
+    "objectID": "slides/authoring-quarto.html#offline-delivery",
+    "href": "slides/authoring-quarto.html#offline-delivery",
+    "title": "Quarto 專案",
+    "section": "交付簡報",
+    "text": "交付簡報\n同一份來源可以交付成 Quarto 網站的一個頁面，也可以交付成離線開啟的單一 HTML 檔。比較請看選擇交付方式。封裝單檔的指令與限制在離線單檔。",
+    "crumbs": [
+      "簡報",
+      "寫作",
+      "Quarto"
+    ]
+  },
+  {
+    "objectID": "slides/authoring-quarto.html#agent-協作",
+    "href": "slides/authoring-quarto.html#agent-協作",
+    "title": "Quarto 專案",
+    "section": "Agent 協作",
+    "text": "Agent 協作\nAgent 編修 Quarto 教材時，先遵循專案的 AGENTS.md，並依照這份簡短交接清單執行：\n\n先檢查專案的 Quarto 與 Askr 版本、來源 .qmd 和本機圖片。修改共用來源，保留投影片／公式 ID、備註與連結。\n執行 quarto render lesson/index.qmd --to all 建置兩種格式，不要手改輸出的 HTML 或資源檔。\n在亮暗模式檢查文章與簡報的公式、圖片大小、頁尾間距、講者檢視備註及返回文章連結。回報修改的來源檔、建置命令、檢查結果，以及仍需人類審查的問題。\n\n\n\n\n\n\n\n註釋相關寫法與操作\n\n\n\n\n\n\n完整浮接式 2Q1C 教材包含 Plotly 互動圖、電場重建、參與率與參考資料。\n雙螢幕控制與快捷鍵說明觀眾簡報與講者視窗的操作方式。\nQuarto 條件內容、Reveal 講者備註和公式交互參照說明本教材使用的語法。不同輸出格式共用的公式應維持相同順序，移動公式後也請檢查連結。",
+    "crumbs": [
+      "簡報",
+      "寫作",
+      "Quarto"
     ]
   },
   {
@@ -334,10 +651,10 @@
     "href": "slides/authoring-html.html",
     "title": "獨立 HTML",
     "section": "",
-    "text": "直接在 HTML 編輯 Reveal.js 投影片。編輯期間透過本機 HTTP 預覽；完成的單一 HTML 檔可直接用瀏覽器開啟。\n入門範例以雙量子位元與單一耦合器的浮接電路（2Q1C）為主題，提供八張英文及繁體中文投影片。檔案包含 Askr 工具列與主題、本機 Reveal.js 和 MathJax 4 資源，以及 README-standalone-authoring.md。下載可編輯的 ZIP，或開啟同一份教材的單一 HTML 範例。",
+    "text": "直接在 HTML 編輯 Reveal.js 投影片。編輯期間透過本機 HTTP 預覽；封裝後的單一 HTML 檔可直接用瀏覽器開啟。\n入門範例以雙量子位元與單一耦合器的浮接電路（2Q1C）為主題，提供八張英文及繁體中文投影片。檔案包含 Askr 工具列與主題、本機 Reveal.js 和 MathJax 4 資源，以及 README-standalone-authoring.md。下載可編輯的 ZIP，或開啟同一份教材的單一 HTML 範例。",
     "crumbs": [
       "簡報",
-      "教學",
+      "寫作",
       "獨立 HTML 與 Reveal.js"
     ]
   },
@@ -349,7 +666,7 @@
     "text": "1. 解壓縮範例並透過 HTTP 預覽\n解壓縮 ZIP，保留資料夾結構，並透過本機 HTTP 提供頁面，讓 MathJax 4 能載入語音輔助程式。\nunzip askr-slides-html-starter.zip\ncd askr-standalone-html-minimal\npython3 -m http.server 8000 --bind 127.0.0.1\n開啟 http://127.0.0.1:8000/en/index.html 或 http://127.0.0.1:8000/zh-TW/index.html。",
     "crumbs": [
       "簡報",
-      "教學",
+      "寫作",
       "獨立 HTML 與 Reveal.js"
     ]
   },
@@ -361,7 +678,7 @@
     "text": "2. 編輯語言頁面並維持投影片 ID 一致\n編輯 en/index.html 與 zh-TW/index.html。.reveal .slides 裡的每個直屬 &lt;section&gt; 就是一張投影片。中英文的對應投影片請使用相同且固定的 id，並維持對應的分類層級。切換語言時，Askr 依 id 保留目前的投影片及其講者備忘錄。請在兩個語言頁面保留既有工具列、語言連結和講者檢視橋接程式。\n沿用 Quarto 的投影片母片標記，讓 Askr 識別封面與內容頁。封面使用 #title-slide，包含 h1.title、.subtitle 和 .quarto-title-authors，有日期時再加 .date。內容頁使用 class=\"slide level3\"，標題放在直屬 h3。範例另用 askr-html-slide 調整內文與公式字級，使內容適合 16:9 版面。使用 Markdown 撰寫投影片時，請參考 Quarto 編寫指南。\n\n設定頁首路徑、投影片標題與頁尾\n在投影片的 &lt;section&gt; 加上 data-askr-header，值為包含一到三個非空字串的 JSON 陣列。每個字串各代表一層。一般使用一到兩層即可，第三層能幫助定位主題時再加上。字串內的標點仍屬於該層標籤。Askr 在繁體中文以 ． 連接各層，英文則使用 ·。\n&lt;section id=\"title-slide\" class=\"quarto-title-block center\" data-askr-header='[\"導論\"]'&gt;\n  &lt;h1 class=\"title\"&gt;簡報標題&lt;/h1&gt;\n  &lt;p class=\"subtitle\"&gt;簡報副標題&lt;/p&gt;\n  &lt;div class=\"quarto-title-authors\"&gt;作者姓名&lt;/div&gt;\n&lt;/section&gt;\n&lt;section id=\"field-basis\" class=\"slide level3\" data-askr-header='[\"研究方法\",\"靜電場\",\"線性疊加\"]'&gt;\n  &lt;h3&gt;端點激發與模態電場重建&lt;/h3&gt;\n  &lt;p&gt;以各端點的模態電壓加權疊加靜電基底電場。&lt;/p&gt;\n  &lt;div class=\"footer\"&gt;端點電壓如何決定模態電場？&lt;/div&gt;\n  &lt;aside class=\"notes\"&gt;各基底電場都要使用一致的參考電位定義。&lt;/aside&gt;\n&lt;/section&gt;\n頁首標籤指出目前在簡報中的位置。投影片標題點出這一頁的概念，也會成為目錄的連結文字。頁尾標籤可放簡短的引導問題或背景說明，頁碼放在另一側。Askr 優先讀取投影片的直屬 .footer，其次使用整份簡報的頁尾（.reveal &gt; .footer）。若要隱藏該頁的頁尾標籤並保留頁碼，可在投影片設為 data-footer=\"false\"。\n目錄會將第一層標籤相同且相鄰的投影片歸為一類，並在各分類卡片顯示頁碼範圍。封面可透過路徑加入導論，仍沿用封面版型。若使用分節頁，請設定 class=\"title-slide slide level2 askr-section center\"，先放直屬 h2，再放含有段落的 .askr-slide-kicker div。未指定路徑的投影片會沿用前一張分節頁的路徑。若該分節頁也未設定路徑，則沿用分節頁標題。沒有分節頁的簡報，可在每張要納入分類的投影片上設定路徑。\n入門範例把封面和模型適用範圍放在導論（第 1–2 頁）。接著三張相鄰投影片各用兩層路徑，同屬理論基礎（第 3–5 頁）。研究方法（第 6–7 頁）同時使用三層的研究方法．靜電場．線性疊加和兩層的研究方法．區域電能。第三層在此指出靜電場計算中的線性疊加步驟，下一頁再進入電能積分。\n\n\n不同簡報的頁首路徑範例\n每列路徑的第一層就是目錄分類標籤，其餘層級依內容選擇。\n\n\n\n\n\n\n\n\n\n使用情境\n層數\n繁體中文頁首\n英文頁首\n\n\n\n\n短篇研究提案\n1\n研究動機\nMotivation\n\n\n文獻回顧\n2\n文獻回顧．表面損耗\nPrior Work · Surface Loss\n\n\n研究方法簡報\n2\n研究方法．場重建\nMethod · Field Reconstruction\n\n\n研究成果\n2\n研究成果．驗證\nResults · Validation\n\n\n課堂教學\n2\n靜電學．邊界條件\nElectrostatics · Boundary Conditions\n\n\n技術報告\n2\n效能評估．參數掃描\nPerformance · Parameter Sweeps\n\n\n進度報告\n2\n目前進展．工具鏈\nProgress · Toolchain\n\n\n較長的理論說明\n3\n理論基礎．靜電場．線性疊加\nTheory · Electrostatics · Superposition\n\n\n詳細課程教材\n3\n數值方法．有限元素法．誤差估計\nNumerical Methods · Finite Elements · Error Estimation\n\n\n詳細驗證報告\n3\n模擬驗證．網格收斂．局部電能\nValidation · Mesh Convergence · Local Energy\n\n\n\n範例電路圖使用本機的 assets/floating-topology.svg。新增圖片時也放入 assets/ 並維持相對路徑。不要移除或搬動 site_libs/、mathjax/ 或 mathjax-fonts/：主題、Reveal 執行環境、公式及字體都從這些資料夾載入。",
     "crumbs": [
       "簡報",
-      "教學",
+      "寫作",
       "獨立 HTML 與 Reveal.js"
     ]
   },
@@ -373,7 +690,7 @@
     "text": "3. 使用 Askr 四套配色與亮暗模式\n工具列已提供 Spring Glass、Tech Slate、Nordic Calm、Coffee Terminal 四套主題，各自都有亮暗模式。網址可指定開場配色和亮暗模式，例如 zh-TW/index.html?theme=spring-glass&mode=dark。播放時也可以用工具列切換。請讓 site_libs/revealjs/dist/theme/askr-slides-offline.css 留在本機字體資源旁，才能正確載入相對路徑的字體。",
     "crumbs": [
       "簡報",
-      "教學",
+      "寫作",
       "獨立 HTML 與 Reveal.js"
     ]
   },
@@ -382,10 +699,10 @@
     "href": "slides/authoring-html.html#加入公式講者備註與互動式-plotly-圖",
     "title": "獨立 HTML",
     "section": "4. 加入公式、講者備註與互動式 Plotly 圖",
-    "text": "4. 加入公式、講者備註與互動式 Plotly 圖\n行內 TeX 使用 \\(...\\)，獨立公式使用 \\[...\\]。範例已設定本機 MathJax 4 與字體路徑，請保留 &lt;head&gt; 內的設定及本機腳本連結。使用 &lt;aside class=\"notes\"&gt; 撰寫各語言的講者備註，補充先備知識與說明。Askr 講者檢視會顯示目前投影片上預先寫好的講者備註，並提供獨立的可編輯講者備忘錄。\n範例已包含可操作的 Plotly 圖表與本機 assets/plotly-slide.js 模組。編輯任一語言頁時，請保留 Plotly.js 與圖表資源。圖表標記與本機資源路徑見 ZIP 內的 README-standalone-authoring.md。",
+    "text": "4. 加入公式、講者備註與互動式 Plotly 圖\n行內 TeX 使用 \\(...\\)，獨立公式使用 \\[...\\]。範例已設定本機 MathJax 4 與字體路徑，請保留 &lt;head&gt; 內的設定及本機腳本連結。使用 &lt;aside class=\"notes\"&gt; 撰寫各語言的講者備註，補充先備知識與說明。Askr 講者檢視會顯示目前投影片上預先寫好的講者備註，並提供獨立的可編輯講者備忘錄。\n範例已包含可操作的 Plotly 圖表與本機 assets/plotly-slide.js 模組。編輯任一語言頁時，請保留 Plotly.js 與圖表資源。圖表標記與本機資源路徑見 ZIP 內的 README-standalone-authoring.md。\n\n在表格中標出差異\n比較多組設定的表格，請把與基準不同的儲存格文字包在原生的 &lt;mark&gt; 中。Askr 的離線主題依目前的配色與亮暗模式為它上色，四種配色在亮色與暗色下，標記上的文字對比都至少 4.5:1；在 .askr-row-guides 與 .askr-soft-bands 表格中同樣清楚。不需要額外的 CSS，Quarto 格式的 [文字]{.mark} 呈現方式相同。\n&lt;div class=\"askr-row-guides\"&gt;\n  &lt;table&gt;\n    &lt;thead&gt;&lt;tr&gt;&lt;th&gt;參數&lt;/th&gt;&lt;th&gt;基準&lt;/th&gt;&lt;th&gt;比較&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;\n    &lt;tbody&gt;\n      &lt;tr&gt;&lt;td&gt;耦合器寬度&lt;/td&gt;&lt;td&gt;12 µm&lt;/td&gt;&lt;td&gt;&lt;mark&gt;16 µm ▲ 已變更&lt;/mark&gt;&lt;/td&gt;&lt;/tr&gt;\n      &lt;tr&gt;&lt;td&gt;間距&lt;/td&gt;&lt;td&gt;6 µm&lt;/td&gt;&lt;td&gt;6 µm&lt;/td&gt;&lt;/tr&gt;\n      &lt;tr&gt;&lt;td&gt;頻率&lt;/td&gt;&lt;td&gt;5.00 GHz&lt;/td&gt;&lt;td&gt;&lt;mark&gt;5.12 GHz ▲ 已變更&lt;/mark&gt;&lt;/td&gt;&lt;/tr&gt;\n    &lt;/tbody&gt;\n  &lt;/table&gt;\n&lt;/div&gt;\n每個標記都要搭配文字或符號（如上例的「▲ 已變更」），或在備註中說明標記的意思；只靠顏色，部分觀眾與灰階列印會看不出來。標記只表示「與基準不同」，不代表較好、較差或顯著；若有這類判斷，請用文字寫明。",
     "crumbs": [
       "簡報",
-      "教學",
+      "寫作",
       "獨立 HTML 與 Reveal.js"
     ]
   },
@@ -397,19 +714,31 @@
     "text": "5. 分享前檢查兩份頁面\n保持本機伺服器運作，分別檢查兩個語言頁面。開啟目錄並點選分類或投影片連結，確認用鍵盤翻頁時目前頁面的醒目提示會跟著更新，切換語言也會留在對應投影片。在亮暗模式下查看頁首、標題、頁尾和頁碼。檢查 MathJax 公式、講者備註、圖片與 Plotly 圖表，並在簡報和講者檢視中試用滑桿及懸停提示。部署到靜態網站時，請發布整個解壓縮資料夾，讓本機執行環境與字體都能載入。",
     "crumbs": [
       "簡報",
-      "教學",
+      "寫作",
       "獨立 HTML 與 Reveal.js"
     ]
   },
   {
-    "objectID": "slides/authoring-html.html#封裝成單一-html-檔供播放",
-    "href": "slides/authoring-html.html#封裝成單一-html-檔供播放",
+    "objectID": "slides/authoring-html.html#交付完成的簡報",
+    "href": "slides/authoring-html.html#交付完成的簡報",
     "title": "獨立 HTML",
-    "section": "6. 封裝成單一 HTML 檔供播放",
-    "text": "6. 封裝成單一 HTML 檔供播放\n解壓縮後的入門範例仍是可編輯的多檔案專案。若要產生一個可攜式播放檔，請在入門範例根目錄執行封裝器。準備固定版本資源需要 Python 3 與 npm；接收者可直接用瀏覽器開啟輸出的 HTML，不需要 Quarto、npm 或伺服器。外部連結仍需要網路。講者備忘錄草稿仍以獨立 JSON 檔保存。\naskr_repo=/path/to/askr\npython3 \"$askr_repo/_scripts/prepare_slides_assets.py\" --reveal-dir site_libs/revealjs --out portable-assets\npython3 \"$askr_repo/_scripts/package_html_slides.py\" \\\n  --asset-root . \\\n  --en-html en/index.html \\\n  --zh-tw-html zh-TW/index.html \\\n  --speaker-shell site_libs/revealjs/plugin/notes/speaker-view.html \\\n  --assets-dir portable-assets/assets \\\n  --licenses-dir portable-assets/licenses \\\n  --deck-id floating-2q1c-html \\\n  --starting-locale zh-TW \\\n  --output portable-deck.html\naskr_repo 請設為含有封裝腳本的 Askr 原始碼庫路徑。若要預設先開英文投影片，將 --starting-locale 改為 en。加入新的數學擴充、圖片或互動功能後，請斷網測試匯出檔，確認相關資源都有包含在內。",
+    "section": "6. 交付完成的簡報",
+    "text": "6. 交付完成的簡報\n解壓縮後的入門範例仍是可編輯的多檔案專案。你可以把完整資料夾發布到靜態主機，也可以為可能離線的觀眾封裝成單一播放檔。請選擇交付方式，或直接看封裝獨立 HTML 簡報。修改來源檔後，再重新封裝單一播放檔。",
     "crumbs": [
       "簡報",
-      "教學",
+      "寫作",
+      "獨立 HTML 與 Reveal.js"
+    ]
+  },
+  {
+    "objectID": "slides/authoring-html.html#rebuild-html-starter",
+    "href": "slides/authoring-html.html#rebuild-html-starter",
+    "title": "獨立 HTML",
+    "section": "重建可編輯的 HTML 入門範本",
+    "text": "重建可編輯的 HTML 入門範本\n建置 Askr 文件站後，在 Askr 原始碼庫執行以下命令。請使用新的輸出目錄。產出的 HTML 專案可用文字編輯器修改，並透過本機 HTTP 預覽。\npython3 _scripts/prepare_html_starter.py --quarto-site _site --out /tmp/askr-starter-assets\npython3 _scripts/build_html_starter.py --deps /tmp/askr-starter-assets --out /tmp/askr-standalone-html-minimal",
+    "crumbs": [
+      "簡報",
+      "寫作",
       "獨立 HTML 與 Reveal.js"
     ]
   },
@@ -418,488 +747,255 @@
     "href": "slides/authoring-html.html#agent-協作",
     "title": "獨立 HTML",
     "section": "Agent 協作",
-    "text": "Agent 協作\n請 Agent 只修改指定語言的 HTML 與本機資源，保留對應投影片 ID 及依賴檔路徑，並回報瀏覽器檢查結果。修改來源檔後，再重新封裝單一播放檔。\n新增圖表或配對語言版本時，可參考進階整合。講者檢視的操作方式見雙螢幕控制與快捷鍵。",
+    "text": "Agent 協作\n請 Agent 只修改指定語言的 HTML 與本機資源，保留對應投影片 ID 及依賴檔路徑，並回報瀏覽器檢查結果。修改來源檔後，再重新封裝單一播放檔。\n新增圖表或配對語言版本時，可參考雙語簡報與互動圖表。講者檢視的操作方式見雙螢幕控制與快捷鍵。",
     "crumbs": [
       "簡報",
-      "教學",
+      "寫作",
       "獨立 HTML 與 Reveal.js"
     ]
   },
   {
-    "objectID": "notebook-output.html",
-    "href": "notebook-output.html",
-    "title": "已儲存的 Notebook 輸出",
+    "objectID": "license.html",
+    "href": "license.html",
+    "title": "授權條款",
     "section": "",
-    "text": "此頁會在文件網站建置時執行一個簡短的公開算術範例。同一項計算也收錄在此版本的 Notebook 原始檔（英文）；該檔案的輸出來自在本機執行這個 Notebook。\nvalues = [3, 5, 8]\ntotal = sum(values)\nprint(f\"Saved notebook output: {values} -&gt; {total}\")\n\nSaved notebook output: [3, 5, 8] -&gt; 16\n輸出刻意保持簡單：它展示 Notebook 式輸出區域確實可用，但不載入科學運算工作負載，也不會要求使用者執行 Notebook。",
+    "text": "Askr 採用下方的 MIT 授權條款。這是 Askr 專案本身的授權；使用此主題的文件站仍由各專案決定自己的授權。\n下方保留英文法律原文，與專案根目錄的 LICENSE 使用同一份來源。\n下載原始 LICENSE\nMIT License\nCopyright (c) 2026 arfiligol\nPermission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the “Software”), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:\nThe above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.\nTHE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE."
+  },
+  {
+    "objectID": "gallery/rhythm.html",
+    "href": "gallery/rhythm.html",
+    "title": "閱讀節奏",
+    "section": "",
+    "text": "本頁是 Gallery 內的一個章節，會列在左側清單，不會出現在標題列。\n標題列會保留 Gallery、Components、Usage 與 Credits。左側清單只列出 Gallery 中的閱讀範例。\n段落使用 Source Sans 3。閱讀欄維持與概覽頁相同的 630px 寬度，讓章節頁與上層頁面共享一致的閱讀寬度。",
     "crumbs": [
-      "元件",
-      "儲存的 Notebook 輸出"
+      "展示",
+      "節奏"
     ]
   },
   {
-    "objectID": "notebook-output.html#限制",
-    "href": "notebook-output.html#限制",
-    "title": "已儲存的 Notebook 輸出",
+    "objectID": "gallery/layout.html",
+    "href": "gallery/layout.html",
+    "title": "版面",
+    "section": "",
+    "text": "此網站由 Askr 說明自身。以下名稱代表這些頁面使用的三種導覽角色。",
+    "crumbs": [
+      "展示",
+      "版面"
+    ]
+  },
+  {
+    "objectID": "gallery/layout.html#areas",
+    "href": "gallery/layout.html#areas",
+    "title": "版面",
+    "section": "Areas",
+    "text": "Areas\n標題列項目是 Areas：Gallery、Components、Usage、Credits 與 Long list。選擇一個 Area 會切換 Page List。Area 不是頁面內的標題，也不會在左側重複列成同一批頁面。",
+    "crumbs": [
+      "展示",
+      "版面"
+    ]
+  },
+  {
+    "objectID": "gallery/layout.html#page-list",
+    "href": "gallery/layout.html#page-list",
+    "title": "版面",
+    "section": "Page List",
+    "text": "Page List\n左欄標題為 Pages。每個項目都是目前 Area 中的一個獨立頁面。Gallery 的清單列出此概覽的同層頁面，也包含本頁。\nComponents 會列出自己的頁面，例如已儲存的 Notebook 輸出。\n單一頁面內的標題不會列在這裡。",
+    "crumbs": [
+      "展示",
+      "版面"
+    ]
+  },
+  {
+    "objectID": "gallery/layout.html#section-list",
+    "href": "gallery/layout.html#section-list",
+    "title": "版面",
+    "section": "Section List",
+    "text": "Section List\n右欄標題為 Sections，只列出目前頁面的章節標題。本頁的 Areas、Page List、Section List、閱讀欄與 RWD 都會列在右側。",
+    "crumbs": [
+      "展示",
+      "版面"
+    ]
+  },
+  {
+    "objectID": "gallery/layout.html#閱讀欄",
+    "href": "gallery/layout.html#閱讀欄",
+    "title": "版面",
+    "section": "閱讀欄",
+    "text": "閱讀欄\n寬螢幕桌面上，文章會置中顯示。版面參考是觀看距離約 50cm 的 14 吋筆記型電腦：18px 字體、630px 欄寬，每行約 70 個字元。距離較遠的螢幕需要放大字級，才能維持相同視角。閱讀欄會隨字級放大，因此每行不會變短。低於 630px 時，文章會使用整個視窗寬度。",
+    "crumbs": [
+      "展示",
+      "版面"
+    ]
+  },
+  {
+    "objectID": "gallery/layout.html#響應式版面rwd",
+    "href": "gallery/layout.html#響應式版面rwd",
+    "title": "版面",
+    "section": "響應式版面（RWD）",
+    "text": "響應式版面（RWD）\n內容字級是文章與其標題的大小；UI 字級則是其他項目的大小，包括 Area 連結、左右側欄文字與圖示。兩種比例會各自變化。\n\n\n\n\n\n\n\n\n\n\n\n\n\n視窗寬度\n內容字級\nUI 倍率\nArea 連結\n側欄文字\n文章\n側欄\n欄間距\n\n\n\n\n992–1439\n17px\n1.08\n17px\n14px\n630px\n1280px 前為 200px，其後為 240px\n先為 16px，其後為 22px\n\n\n1440–1919\n18px\n1.15\n18px\n15px\n630px\n264px\n26px\n\n\n1920–2559\n20px\n1.27\n20px\n17px\n693px\n290px\n29px\n\n\n2560 以上\n22px\n1.4\n22px\n19px\n756px\n320px\n31px\n\n\n\n1440–1919px 是 14 吋筆記型電腦的參考範圍，內容維持 18px；此時 UI 倍率為 1.15，因此 Area 連結為 18px，圖示也依相同比例調整。更寬的範圍會依觀看距離分別調整內容與介面。這些範圍依版面寬度而定：縮放後寬度為 1920px 的 4K 螢幕會使用 1920 範圍；相同寬度的 16:9 與 16:10 螢幕則使用相同範圍。",
+    "crumbs": [
+      "展示",
+      "版面"
+    ]
+  },
+  {
+    "objectID": "credits.html",
+    "href": "credits.html",
+    "title": "致謝與出處",
+    "section": "",
+    "text": "Askr 的視覺設計大量參考 Quartz，並將選定的樣式概念改編至 Quarto；實際參考來源與修改紀錄列於第三方來源清單。\nQuartz 提供設計參考，並非執行環境相依套件。Schibsted Grotesk、Source Sans 3 與 IBM Plex Mono 依各自的 SIL Open Font License 在本機隨附。內文刻意使用指定版本的 Source Sans 3，作為 Source Sans Pro 的後繼改編字型；標題與導覽介面則使用 Schibsted Grotesk。Lucide 圖示依 ISC 授權在本機隨附，並附上衍生自 Feather 的 MIT 授權聲明。Askr 自身原始碼採 MIT 授權，但不取代任何第三方授權條款。\n\n第三方來源清單（原文）\n隨附資產清單（原文）\nAskr MIT 授權（原文）",
+    "crumbs": [
+      "致謝"
+    ]
+  },
+  {
+    "objectID": "components/references.html",
+    "href": "components/references.html",
+    "title": "參考文獻",
+    "section": "",
+    "text": "知識節點頁面會在句子中標示主張的出處，並在文末列出完整資料。本範例使用 Quarto 引用語法。這不是科學論文，也不介紹 SCQ 主題。\n文獻回顧應有所選擇，而不是列出讀過的所有資料 (Pautasso 2013年)。產生結果的軟體也應有可引用的識別資料 (Smith 等 2016年)。句子可以提及兩個來源，不必改成方括號清單。\n閱讀欄仍由設定字體的工具決定。Knuth 的 TeXbook 定義本頁沿用的方框模型 (Knuth 1984年)；Lamport 的手冊提供多數科學頁面仍採用的文件語法 (Lamport 1994年)；Bringhurst 則指出主題設計不應自行扭曲的排版原則 (Bringhurst 2004年)。\n設定 link-citations 後，Quarto 會將 @key 與 [@key] 轉成連結 (Posit 2026年)。Pandoc 會建立清單與回鏈 (MacFarlane 2026年)。長篇標題應留在清單中，不要放進章節標題：此處引用了出版格式手冊，完整書名會列在下方 (The University of Chicago Press 2017年)。",
+    "crumbs": [
+      "元件",
+      "參考文獻"
+    ]
+  },
+  {
+    "objectID": "components/references.html#限制",
+    "href": "components/references.html#限制",
+    "title": "參考文獻",
     "section": "限制",
-    "text": "限制\n主題會在文章寬度內顯示簡短列印結果。若儲存格會輸出寬表格或多頁診斷內容，應將其儲存為獨立產物，再於頁面摘要，而不是整份貼上。",
+    "text": "限制\n主題允許長識別字、DOI 或網址自動換行，讓它們留在閱讀欄內；參考文獻清單的凸排樣式則不會改動。\n請在句子中放入少量引用，不要每個子句都堆疊來源。清單應放在頁尾；章節標題應說明主張，不應承載整份參考文獻。",
     "crumbs": [
       "元件",
-      "儲存的 Notebook 輸出"
+      "參考文獻"
     ]
   },
   {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "Askr",
+    "objectID": "components/mathematics.html",
+    "href": "components/mathematics.html",
+    "title": "數學公式",
     "section": "",
-    "text": "Askr 是用來閱讀文件的主題：涵蓋版面尺度、字體、引用與提示框。它是供完整長篇閱讀使用的本機 askr-html 擴充套件。Quarto 原有的導覽、目錄、提示框收合、語法醒目提示、數學公式與程式執行功能都會保留，Askr 只提供克制的字體與面板樣式。這套視覺主題仍名為 Quiet Quartz。此網站如何安排區域、頁面清單與章節清單，請見版面。",
-    "crumbs": [
-      "展示",
-      "總覽"
-    ]
-  },
-  {
-    "objectID": "index.html#閱讀節奏",
-    "href": "index.html#閱讀節奏",
-    "title": "Askr",
-    "section": "閱讀節奏",
-    "text": "閱讀節奏\n內文使用 Source Sans 3，程式碼使用 IBM Plex Mono，中文與日文等文字則依本機系統後備字型順序顯示。細緻的藍綠色連結與薰衣草紫引用線刻意比文件本身更低調。\n\n\n\n\n\n\n註釋Quarto 原生功能，不是替代執行環境\n\n\n\nAskr 只負責呈現；各使用專案仍負責網站結構、Notebook 執行、數學內容、檢視器整合、存取控制與資料。",
-    "crumbs": [
-      "展示",
-      "總覽"
-    ]
-  },
-  {
-    "objectID": "index.html#行動版提示框檢視目標",
-    "href": "index.html#行動版提示框檢視目標",
-    "title": "Askr",
-    "section": "行動版提示框檢視目標",
-    "text": "行動版提示框檢視目標\n本節刻意保持精簡，適合窄螢幕閱讀。請在行動版寬度檢視標題列、圖示、巢狀面板、鍵盤焦點與本機水平溢位邊界。固定錨點為 #mobile-callout-inspection-target。\n\n\n\n\n\n\n提示無論巢狀深度為何，提示都維持藍綠色\n\n\n\n\n\n請在桌面與行動裝置上展開這個 Quarto 原生收合提示框。決定藍綠色的是提示類型，而非巢狀深度。\n\n\n\n\n\n\n重要巢狀的薰衣草紫重要提示\n\n\n\n這則重要提示在藍綠色提示框內仍維持薰衣草紫。句子刻意寫得較長，展示窄螢幕閱讀時如何自然換行，而不會造成整頁水平溢位。",
-    "crumbs": [
-      "展示",
-      "總覽"
-    ]
-  },
-  {
-    "objectID": "index.html#閱讀範例",
-    "href": "index.html#閱讀範例",
-    "title": "Askr",
-    "section": "閱讀範例",
-    "text": "閱讀範例\n\n讓頁面保持清爽\n文件設計系統應讓密集的證據更容易閱讀，不必要求每位作者都成為前端專家。重要的閱讀單位不是主視覺橫幅，而是一段文字、一格來源、一則審慎的註記，以及它們之間留白。\n英文與繁體中文版文件直接展示各種元件的排版。請見語言選擇器，了解如何為自己的網站設定相同的雙語結構。\n作者可在元件了解撰寫方式與邊界案例，再到使用指南了解專案如何設定 Askr。",
-    "crumbs": [
-      "展示",
-      "總覽"
-    ]
-  },
-  {
-    "objectID": "gallery/long-list.html",
-    "href": "gallery/long-list.html",
-    "title": "長清單",
-    "section": "",
-    "text": "此 Area 用來檢視較長的巢狀 Page List。請在窄視窗中開啟 Page List 按鈕並捲動查看。\n各群組會維持展開，讓清單長度清楚可見；較深層的項目會縮排顯示。\n此頁清單中的導覽示範沿用英文原文，例如 Quarter wave 01（原文）。",
-    "crumbs": [
-      "展示",
-      "長清單"
-    ]
-  },
-  {
-    "objectID": "gallery/callout.html",
-    "href": "gallery/callout.html",
-    "title": "提示框範例",
-    "section": "",
-    "text": "本頁是 Gallery 中用來展示收合式提示框的章節。標題列不會因此多出一個項目。\n\n\n\n\n\n\n提示Section callout\n\n\n\n\n\n請從 Gallery 左側清單開啟此提示框。Components 有自己的清單，因此這個項目不會出現在其中。",
-    "crumbs": [
-      "展示",
-      "提示區塊"
-    ]
-  },
-  {
-    "objectID": "components/tables.html",
-    "href": "components/tables.html",
-    "title": "表格",
-    "section": "",
-    "text": "表頭分隔線使用裝飾性柔和色彩，寬度為 1px；本文儲存格則使用 1px 內容邊框。每個表格（包含沒有標題的 pipe table）都會加入具名且可用鍵盤聚焦的水平捲動區域。會換行的表頭使用 1.35 行高。",
+    "text": "展示公式可在局部區域捲動。一般內文閱讀欄寬為 630px；全站 wide 寬版設定的閱讀欄寬為 780px。精簡的「複製」控制項會在游標移入或鍵盤焦點停留時出現，並複製不含外層 $$ 分隔符號的公式原始碼。若無法使用剪貼簿，公式下方會出現可選取的原始碼。複製成功後，按鈕會顯示「已複製！」並加上綠色外框，約兩秒後恢復為「複製」。\n像 方程式 1 這類原生參照仍會保留編號與連結。\n行內數學公式留在句子中，例如 \\(\\omega_r = 2\\pi f\\)。",
     "crumbs": [
       "元件",
-      "表格"
+      "數學"
     ]
   },
   {
-    "objectID": "components/tables.html#符號表與密集參數表",
-    "href": "components/tables.html#符號表與密集參數表",
-    "title": "表格",
-    "section": "符號表與密集參數表",
-    "text": "符號表與密集參數表\n將沒有標題的 pipe table 包在 .askr-symbol-table 中，即可使用較窄的術語欄與較寬的說明欄。在手機上，固定版面會讓長詞自動換行。加入 .askr-table-compact 可縮小內距；加入 .askr-table-numeric 則會讓整個表格使用等寬數字。這些類別也適用於原生表格。\n::: {.askr-symbol-table .askr-table-compact .askr-table-numeric}\n| Symbol | Meaning |\n| --- | --- |\n| $\\omega_r$ | Resonator angular frequency, in radians per second. |\n:::",
+    "objectID": "components/mathematics.html#複製設定",
+    "href": "components/mathematics.html#複製設定",
+    "title": "數學公式",
+    "section": "複製設定",
+    "text": "複製設定\n\n\n\n\n\n\n警告HTTP 預覽的複製限制\n\n\n\n檢查「複製」功能時，請在 HTTPS 網站上操作。以區域網路或 VPN 位址開啟的 HTTP 預覽不屬於安全環境，因此瀏覽器可能不提供標準剪貼簿 API，導致無法自動複製。此時可選取公式下方顯示的 LaTeX 原始碼，手動複製。\n請在 HTTPS 網站上再次確認；瀏覽器權限仍可能阻擋剪貼簿存取。詳見 MDN 的安全環境說明與 WebKit 的剪貼簿安全限制。\n\n\n在 _quarto.yml 的網站層級設定中，使用巢狀選項 askr.math-copy: false：\naskr:\n  math-copy: false\n單一頁面使用扁平的 front matter 鍵 askr-math-copy: false。頁面值會覆寫網站設定；askr-math-copy: true 則會在該頁啟用此功能。若只要停用單一公式的複製功能，可用 .no-math-copy 包住公式的 div，或將此類別加到原生公式屬性（$$ … $$ {#eq-name .no-math-copy}）。緊密清單中的展示公式也支援複製。原始碼會保留在資料屬性中；只有在複製遭拒時才會建立可選取的後備文字。搜尋仍保留 Quarto 原生公式文字，不會額外加入 Askr 公式原始碼副本。",
     "crumbs": [
       "元件",
-      "表格"
+      "數學"
     ]
   },
   {
-    "objectID": "components/tables.html#閱讀長表格",
-    "href": "components/tables.html#閱讀長表格",
-    "title": "表格",
-    "section": "閱讀長表格",
-    "text": "閱讀長表格\n主題包含寬表格，以及儲存格內無法斷行的路徑或 SHA-256 值：雜湊值可能會換行，額外欄位則在表格容器內捲動。較長的說明請放在附近的內文，讓表格仍便於比較。",
+    "objectID": "components/mathematics.html#原生語意區塊",
+    "href": "components/mathematics.html#原生語意區塊",
+    "title": "數學公式",
+    "section": "原生語意區塊",
+    "text": "原生語意區塊\n若要建立有編號的定義、定理、命題、引理、推論、備註、範例與證明，請使用 Quarto 原生識別字（def-、thm-、prp-、lem-、cor-、rem-、exm-）及 .proof。\n\n定義 1 (角頻率)  \n\n角頻率表示相位每秒改變多少弧度。\n\n\\[\n\\omega = 2\\pi f\n\\]\n\n\n\\(\\omega\\) 的單位是 rad/s。\n\\(f\\) 的單位是 Hz。\n\n\n\n\n證明. 一個週期是 \\(2\\pi\\) 弧度，因此將每秒週期數乘以 \\(2\\pi\\)，即可得到每秒弧度數。",
     "crumbs": [
       "元件",
-      "表格"
+      "數學"
     ]
   },
   {
-    "objectID": "components/prose.html",
-    "href": "components/prose.html",
-    "title": "內文",
-    "section": "",
-    "text": "文章連結使用字重 600，不加底線。段落中的連結會帶有低調的醒目底色；游標移入時，顏色會從連結色轉為第三層色彩。\n句子中有一個醒目連結。粗體與強調沿用內文字型。標記文字則以底色凸顯。",
-    "crumbs": [
-      "元件",
-      "正文"
-    ]
-  },
-  {
-    "objectID": "components/prose.html#link-previews",
-    "href": "components/prose.html#link-previews",
-    "title": "內文",
-    "section": "連結預覽",
-    "text": "連結預覽\n將游標移到角頻率、以鍵盤聚焦或用觸控點一下，就能先看公式與摘要。可從卡片開啟完整頁面，或按 Escape、點卡片外關閉。\n作者用 [連結文字](mathematics.qmd){.askr-preview} 啟用預覽，在目標頁用 ::: {.askr-link-summary} 標記一小段摘要。摘要可包含文字、清單和公式。要預覽的公式請直接放在段落或清單項目中。即使目標頁使用 Quarto 的其他公式排版方式，預覽卡片也會用 MathJax 顯示公式。Askr 會沿用目前頁面的 MathJax 設定，需要時才載入 MathJax。如果預覽無法載入，仍可循連結閱讀完整頁面。同站目標未提供摘要時，連結照常開啟，例如標題範例。",
-    "crumbs": [
-      "元件",
-      "正文"
-    ]
-  },
-  {
-    "objectID": "components/prose.html#清單",
-    "href": "components/prose.html#清單",
-    "title": "內文",
-    "section": "清單",
-    "text": "清單\n項目符號使用第三層色彩。\n\n無序清單\n若項目不需依序處理，請使用項目符號。\n\n結構範例\n\n文件\n\n概覽\n\n目的與功能\n支援的工作流程\n\n教學\n\n快速入門\n使用模型\n\n\n參考資料\n\n設定\n公開介面\n\n\n\n\n\n有序清單\n順序重要時，請使用有序標記。此結構依序交替使用數字、小寫英文字母，再回到數字。每個巢狀清單都有自己的順序；作者可透過 Quarto 原生 Markdown 選擇標記樣式。\n\n結構範例\n\n準備模型\n\n選擇版圖\n\n識別元件\n指派連接\n\n選擇分析方法\n\n執行工作流程\n\n檢視輸入\n執行選定的後端\n\n閱讀結果\n\n檢查報告\n記錄假設\n\n\n\n\n\n定義清單\n\n術語\n\n定義會與上方段落維持在相同的閱讀欄內。",
-    "crumbs": [
-      "元件",
-      "正文"
-    ]
-  },
-  {
-    "objectID": "components/prose.html#引文",
-    "href": "components/prose.html#引文",
-    "title": "內文",
-    "section": "引文",
-    "text": "引文\n\n引文左側的線寬為 3px，使用連結色。文字則維持內文色，不會變成淡化的旁註。",
-    "crumbs": [
-      "元件",
-      "正文"
-    ]
-  },
-  {
-    "objectID": "components/prose.html#分隔線",
-    "href": "components/prose.html#分隔線",
-    "title": "內文",
-    "section": "分隔線",
-    "text": "分隔線\n標題不會自帶這條線；作者可用 --- 明確加入。\n\n此線寬為 1px，使用內容分隔線色彩，並以完整不透明度顯示。",
-    "crumbs": [
-      "元件",
-      "正文"
-    ]
-  },
-  {
-    "objectID": "components/prose.html#限制",
-    "href": "components/prose.html#限制",
-    "title": "內文",
+    "objectID": "components/mathematics.html#限制",
+    "href": "components/mathematics.html#限制",
+    "title": "數學公式",
     "section": "限制",
-    "text": "限制\n主題包含段落中的連結，以及閱讀欄內的巢狀清單。若段落被當作標題使用，或清單項目其實是完整章節，應改寫為標題加上簡短段落。",
+    "text": "限制\n主題會讓長展示公式在閱讀欄內捲動。請勿把句子編成展示公式；應以文字說明物理量，並讓公式只表達關係。",
     "crumbs": [
       "元件",
-      "正文"
+      "數學"
     ]
   },
   {
-    "objectID": "components/labels.html",
-    "href": "components/labels.html",
-    "title": "標籤",
+    "objectID": "components/image-viewer.html",
+    "href": "components/image-viewer.html",
+    "title": "靜態圖片檢視器",
     "section": "",
-    "text": "標籤可以放在標題下方、段落或表格中，用短文字標示文件狀態、主題或適用範圍。",
-    "crumbs": [
-      "元件",
-      "標籤"
-    ]
-  },
-  {
-    "objectID": "components/labels.html#加入標籤",
-    "href": "components/labels.html#加入標籤",
-    "title": "標籤",
-    "section": "加入標籤",
-    "text": "加入標籤\n用 .askr-label 套用標籤樣式，再加上一個色名類別。下例用深海軍藍標示「技術預覽」。\n技術預覽\n[技術預覽]{.askr-label .askr-label-navy}\n文字與顏色可各自選擇。只寫 .askr-label 時會使用石板灰。標籤文字可用 Quarto 站內搜尋找到。若要依分類篩選頁面清單，請使用 Quarto 的 categories。",
-    "crumbs": [
-      "元件",
-      "標籤"
-    ]
-  },
-  {
-    "objectID": "components/labels.html#色票",
-    "href": "components/labels.html#色票",
-    "title": "標籤",
-    "section": "色票",
-    "text": "色票\n每組色票下方列出色名；加上 .askr-label- 前綴即可使用。\n\n中性與暖灰\n石板灰 暖石灰 淺砂色\nslate · stone · sand\n\n\n綠與青\n淺薄荷綠 鼠尾草綠 橄欖綠 霧青 深松綠\nmint · sage · olive · teal · pine\n\n\n藍與紫\n淡天空藍 灰牛仔藍 深海軍藍 長春花藍紫 淺薰衣草紫 深梅紫\nsky · denim · navy · periwinkle · lavender · plum\n\n\n黃、橙與紅\n淡奶油黃 柔琥珀 淡蜜桃 陶土橘 淡玫瑰紅 深莓紅\nbutter · amber · peach · terracotta · rose · berry",
-    "crumbs": [
-      "元件",
-      "標籤"
-    ]
-  },
-  {
-    "objectID": "components/headings.html",
-    "href": "components/headings.html",
-    "title": "標題",
-    "section": "",
-    "text": "Quarto 文章主題會在 h2 下方畫線。Askr 會移除這條線，包括錨點標題的偽元素，並清除多餘內距。標題仍使用字重 700、字距緊密的 Schibsted Grotesk。上方頁面標題是第一層標題範例。",
-    "crumbs": [
-      "元件",
-      "標題"
-    ]
-  },
-  {
-    "objectID": "components/headings.html#第二層標題沒有底線",
-    "href": "components/headings.html#第二層標題沒有底線",
-    "title": "標題",
-    "section": "第二層標題沒有底線",
-    "text": "第二層標題沒有底線\n此標題展示了這項變更：下方沒有邊框，也不會預留邊框空間。\n\n第三層標題\n用於章節中的步驟。\n\n第四層標題\n用於較小的段落區隔。第五與第六層標題沿用此字級。\n\n第五層標題\n\n第六層標題\n閱讀段落間的分隔是一般主題分隔線，不是標題底線。\n\n這條線是內容分隔線，並不附屬於標題。",
-    "crumbs": [
-      "元件",
-      "標題"
-    ]
-  },
-  {
-    "objectID": "components/headings.html#限制",
-    "href": "components/headings.html#限制",
-    "title": "標題",
-    "section": "限制",
-    "text": "限制\n主題包含一個會在閱讀欄內換成兩行的標題。若標題實際上是段落，應拆開處理：標題保持簡短，說明則放入本文。",
-    "crumbs": [
-      "元件",
-      "標題"
-    ]
-  },
-  {
-    "objectID": "components/code.html",
-    "href": "components/code.html",
-    "title": "程式碼",
-    "section": "",
-    "text": "行內程式碼會在醒目提示底色上使用 IBM Plex Mono。圍欄區塊以透明填色、1px 外框與 5px 圓角呈現，並保留足夠內距，避免「複製」按鈕遮住第一行。檔名區塊會在同一外框內加上淡色標題列。\n程式碼來源與 code-copy 是否啟用仍由 Quarto 提供；Askr 改用共用的文字按鈕，取代 Quarto 原本帶圖示與工具提示的控制項。英文頁面顯示 Copy，繁體中文頁面顯示「複製」；複製成功後分別顯示 Copied! 或「已複製！」並加上綠色外框，約兩秒後恢復。\n設為捲動的區塊會讓長行留在區塊內，不會撐寬整頁。\n行內範例為 askr-html。",
-    "crumbs": [
-      "元件",
-      "程式碼"
-    ]
-  },
-  {
-    "objectID": "components/code.html#提示區塊中的檔名",
-    "href": "components/code.html#提示區塊中的檔名",
-    "title": "程式碼",
-    "section": "提示區塊中的檔名",
-    "text": "提示區塊中的檔名\n原生檔名可標示程式碼內容，不必另外套一層卡片。長路徑會在程式碼區域內捲動；窄畫面上的檔名則可換行。\n\n\n\n\n\n\n註釋輸出路徑範例\n\n\n\n\n\n以下通用路徑用來展示報告清單，不對應實際檔案系統。\n\n\nreports/example-run/output-manifest.txt\n\nlayout: /work/projects/example-study/runs/reference-model/exports/geometry/component-layout.svg\nresults: /work/projects/example-study/runs/reference-model/analysis/frequency-sweep/results.csv\nreport: /work/projects/example-study/runs/reference-model/reports/summary/index.html",
-    "crumbs": [
-      "元件",
-      "程式碼"
-    ]
-  },
-  {
-    "objectID": "components/code.html#限制",
-    "href": "components/code.html#限制",
-    "title": "程式碼",
-    "section": "限制",
-    "text": "限制\n檔名範例會讓長行在可捲動區塊內顯示。請勿為了限制閱讀欄寬度而把段落包進程式碼圍欄：內文應放在文章中，圍欄則用來呈現原始碼。",
-    "crumbs": [
-      "元件",
-      "程式碼"
-    ]
-  },
-  {
-    "objectID": "components/cards.html",
-    "href": "components/cards.html",
-    "title": "卡片",
-    "section": "",
-    "text": "Askr 卡片使用 Quarto 原生的 fenced div（圍欄式區塊）語法。卡片外框沒有點擊處理， 標題連結是卡片的主要導覽方式；若在本文加入其他連結，仍會使用各自的原生目的地。\n若要在較寬螢幕並排呈現兩張卡片，請使用 .askr-grid。圖形頁的響應式群組範例說明斷點並展示一組卡片。",
-    "crumbs": [
-      "元件",
-      "卡片"
-    ]
-  },
-  {
-    "objectID": "components/cards.html#撰寫語法",
-    "href": "components/cards.html#撰寫語法",
-    "title": "卡片",
-    "section": "撰寫語法",
-    "text": "撰寫語法\n請依照頁面章節結構選擇標題層級。.unlisted 會讓這個實際標題不列入頁面目錄； 標題連結仍保有原生連結行為。\n:::: {.askr-card}\n::: {.askr-card-body}\n### [標題](target.qmd) {.askr-card-title .unlisted}\n\n簡短的補充段落。\n:::\n::::\n外層 .askr-card 呈現卡片外框，.askr-card-body 群組卡片內容， .askr-card-title 則設定作者選定的標題樣式。此寫法不使用 JavaScript， 也不會讓整張卡片都成為連結。",
-    "crumbs": [
-      "元件",
-      "卡片"
-    ]
-  },
-  {
-    "objectID": "components/cards.html#展示範例",
-    "href": "components/cards.html#展示範例",
-    "title": "卡片",
-    "section": "展示範例",
-    "text": "展示範例\n以下兩張卡片連至既有的使用指南。較長的繁體中文標題可用來檢視中日韓文字在卡片內的換行情形。\n\n\n安裝 Askr\n在 Quarto 專案安裝 Askr，並設定所需的網站選項。\n\n\n\n\n用 Areas、頁面清單與 Sections 整理網站導覽\n了解導覽區域、頁面清單與目前頁面的章節如何搭配運作。",
-    "crumbs": [
-      "元件",
-      "卡片"
-    ]
-  },
-  {
-    "objectID": "components/cards.html#由程式更新的回饋與讀數",
-    "href": "components/cards.html#由程式更新的回饋與讀數",
-    "title": "卡片",
-    "section": "由程式更新的回饋與讀數",
-    "text": "由程式更新的回饋與讀數\n若要在執行期間更新答題回饋，請沿用既有卡片外框。將 data-askr-feedback 設為 neutral、positive 或 negative，並在文字 中清楚說明狀態，不只依賴色彩。會動態更新的回饋卡片請加上 role=\"status\"，讓輔助科技能播報更新內容。\n\n\n答對了。 單位可以消去，結果也符合已定義的尺度。\n\n\n\n\n準備作答。 選擇答案後即可查看回饋。\n\n\n\n\n還不正確。 所選關係式無法描述這次測量。\n\n\n更新卡片元素的狀態與文字。外觀會隨頁面的亮暗配色改變：\nconst feedback = document.querySelector(\"#answer\");\nfeedback.dataset.askrFeedback = \"positive\";\nfeedback.querySelector(\".askr-card-body\").textContent =\n  \"答對了。單位可以消去，結果也符合已定義的尺度。\";\n若要呈現簡短數值，請使用描述清單與 .askr-metrics。空間足夠時會以多欄排列， 窄版頁面則會自動換行：\n\n\n\n頻率\n\n\n5.20 GHz\n\n\n\n\n品質因數\n\n\n1.8 × 10⁴\n\n\n\n\n溫度\n\n\n18 mK\n\n\n\n請將 &lt;dt&gt; 與 &lt;dd&gt; 放在同一個 &lt;div&gt; 中，維持標籤與數值的關聯。 程式可用相同標記建立或更新內容；不看色彩，文字與數值仍能理解。",
-    "crumbs": [
-      "元件",
-      "卡片"
-    ]
-  },
-  {
-    "objectID": "components/cards.html#遷移既有課程卡片",
-    "href": "components/cards.html#遷移既有課程卡片",
-    "title": "卡片",
-    "section": "遷移既有課程卡片",
-    "text": "遷移既有課程卡片\nAskr v0.12.0 新增卡片元件。目前版本見安裝指南。\n只替換下列舊卡片類別，保留標題文字、標題層級、連結目的地與說明內容； 同時移除 Bootstrap 通用的 card 與 card-body 類別。\n\n\n\n既有類別\nAskr 卡片類別\n\n\n\n\n.card.course-card\n.askr-card\n\n\n.card-body\n.askr-card-body\n\n\n.course-card-title\n.askr-card-title\n\n\n\n更新標記後，只移除本機針對舊課程卡片類別的 CSS 規則，保留其他專案樣式。 新撰寫的卡片則使用上方 fenced div 語法。",
-    "crumbs": [
-      "元件",
-      "卡片"
-    ]
-  },
-  {
-    "objectID": "components.html",
-    "href": "components.html",
-    "title": "元件",
-    "section": "",
-    "text": "多數頁面介紹 Askr 如何調整 Quarto 原生文章元件的樣式；「卡片」頁則說明一種以 Quarto 原生區塊語法撰寫的選用格式。以下每頁聚焦於一類元件或寫法。",
-    "crumbs": [
-      "元件",
-      "元件總覽"
-    ]
-  },
-  {
-    "objectID": "components.html#已調整",
-    "href": "components.html#已調整",
-    "title": "元件",
-    "section": "已調整",
-    "text": "已調整\n\n標題。第二層標題不再自動畫出 Quarto 底線；分隔線改由明確的 --- 表示。\n內文。文章連結、醒目文字、清單標記、引文與內容分隔線。\n提示框。五種原生類型及其外框、圖示與展開箭頭。\n卡片。以巢狀 fenced div 組成卡片，保留真正的標題與單一標題連結，且不需 JavaScript。\n標籤。可搜尋的行內標籤，提供 20 種半透明配色。\n程式碼。行內程式碼、圍欄程式碼區塊與本機溢位處理。\n表格。表頭與儲存格的分隔線。\n數學公式。展示公式會在內容寬度內捲動。\n參考文獻。文中引用與參考文獻清單。\n靜態圖片檢視器。靜態 SVG、PNG 與 JPEG，可在正文或浮動視窗中縮放、平移與 Fit。\n互動圖表檢視器。互動 HTML 圖表，可在正文或浮動視窗中保留原有的資料提示、縮放、平移與重設控制項。",
-    "crumbs": [
-      "元件",
-      "元件總覽"
-    ]
-  },
-  {
-    "objectID": "components.html#保留-quarto-原有呈現方式",
-    "href": "components.html#保留-quarto-原有呈現方式",
-    "title": "元件",
-    "section": "保留 Quarto 原有呈現方式",
-    "text": "保留 Quarto 原有呈現方式\n\n圖形與群組。欄、分頁、圖表，以及一張來自 Embla 的圖片。群組仍使用 Quarto 原有呈現方式；圖片使用 Quarto 摺疊的 Source。\n已儲存的 Notebook 輸出。實際執行過的儲存格，與圍欄程式碼區塊不同。\n\n網站外框，例如區域、頁面清單與置中閱讀欄，請見版面。",
-    "crumbs": [
-      "元件",
-      "元件總覽"
-    ]
-  },
-  {
-    "objectID": "components/callouts.html",
-    "href": "components/callouts.html",
-    "title": "提示框",
-    "section": "",
-    "text": "擴充套件將 Quarto 原生類型對應至固定的視覺意義：note 使用柔和藍色與資訊圖示，tip 使用藍綠色與火焰圖示，important 使用薰衣草紫與警示圓形圖示，warning 使用琥珀色與三角形警示圖示，caution 使用珊瑚色與八角形警示圖示。圖示是本機隨附的 Lucide SVG，透過 CSS 遮罩呈現，不需新增執行環境。\n在 Quarto DOM 容許的範圍內，外框、標題、語意化透明邊框與填色、5px 圓角、圖示和箭頭都盡量貼近 Quartz 的提示框範例。Quarto 的五種原生類型、收合行為與巢狀提示框就是目前的介面；此處不另行創造 Quartz 的其他類型與別名。\n若要在較寬螢幕並排呈現兩個提示框，請使用 .askr-grid。圖形頁的響應式群組範例說明斷點並展示一組提示框。",
-    "crumbs": [
-      "元件",
-      "提示區塊"
-    ]
-  },
-  {
-    "objectID": "components/callouts.html#五種提示框",
-    "href": "components/callouts.html#五種提示框",
-    "title": "提示框",
-    "section": "五種提示框",
-    "text": "五種提示框\n\n\n\n\n\n\n註釋說明\n\n\n\n使用說明提示提供背景資訊，但不打斷主要脈絡。\n\n\n\n\n\n\n\n\n提示提示\n\n\n\n使用提示提供實用做法。無論巢狀深度為何，圖示都維持火焰。\n\n\n\n\n\n\n\n\n重要重要\n\n\n\n使用重要提示標示會影響讀者決策的資訊。\n\n\n\n\n\n\n\n\n警告警告\n\n\n\n若讀者應先檢查某個條件再繼續，請使用警告。\n\n\n\n\n\n\n\n\n注意注意\n\n\n\n若有具體風險，且其後果應持續清楚可見，請使用注意提示。",
-    "crumbs": [
-      "元件",
-      "提示區塊"
-    ]
-  },
-  {
-    "objectID": "components/callouts.html#邊界案例",
-    "href": "components/callouts.html#邊界案例",
-    "title": "提示框",
-    "section": "邊界案例",
-    "text": "邊界案例\n\n\n\n\n\n\n註釋角頻率為 \\(\\omega = 2\\pi f\\)；將游標移到角頻率的定義 上方、以鍵盤聚焦或輕觸，即可預覽\n\n\n\n標題中的公式維持可讀，連結也能開啟預覽。\n\n\n\n\n\n\n\n\n註釋這段刻意較長的原生自訂標題，在窄版手機上會自然換行，而不會改變提示框類型\n\n\n\n較長的自訂標題仍屬於原生標題列。\n\n\n\n\n\n\n\n\n這是原生的無標題、無圖示簡潔提示框，語意類型仍是 tip。\n\n\n\n\n\n\n\n\n\n警告已收合的原生警告\n\n\n\n\n\n可透過 Quarto 原生展開控制查看本文。Askr 只替換箭頭圖樣，並讓控制項與標題置中對齊。\n\n\n\n\n\n\n\n\n\n注意已展開的原生注意提示\n\n\n\n\n\nminimal 外觀仍由 Quarto 選擇呈現方式，Askr 只套用至受支援的提示框 DOM 色彩。",
-    "crumbs": [
-      "元件",
-      "提示區塊"
-    ]
-  },
-  {
-    "objectID": "components/callouts.html#巢狀提示框",
-    "href": "components/callouts.html#巢狀提示框",
-    "title": "提示框",
-    "section": "巢狀提示框",
-    "text": "巢狀提示框\n\n\n\n\n\n\n提示先協助讀者掌握方向\n\n\n\n藍綠色的外層提供實用導讀。\n\n\n\n\n\n\n重要保留決策界線\n\n\n\n薰衣草紫的內層承載重要條件，不會沿用外層的藍綠色。\n\n\n\n\n\n\n\n\n\n\n提示檢視研究結果\n\n\n\n\n\n先讀結論，再視需要展開檢查步驟。\n\n\n\n\n\n\n重要檢查步驟\n\n\n\n\n\n引用結果前，回到原圖核對測量條件與假設。",
-    "crumbs": [
-      "元件",
-      "提示區塊"
-    ]
-  },
-  {
-    "objectID": "components/callouts.html#限制",
-    "href": "components/callouts.html#限制",
-    "title": "提示框",
-    "section": "限制",
-    "text": "限制\n主題在頁面不變寬的情況下，容納較長的原生標題與巢狀提示框。請勿在單一提示框中放入表格、圖形與多段文字；將這些內容移到文章本文，讓提示框只負責呈現警告。",
-    "crumbs": [
-      "元件",
-      "提示區塊"
-    ]
-  },
-  {
-    "objectID": "components/chart-viewer.html",
-    "href": "components/chart-viewer.html",
-    "title": "互動圖表檢視器",
-    "section": "",
-    "text": "使用圖表本身的控制項探索正弦曲線：將游標移至曲線查看數值，拖曳矩形區域放大，選擇 Pan 平移，或使用 Reset axes 回復座標範圍。「展開」會在浮動視窗開啟互動 HTML。Askr 提供外框與視窗控制項，Plotly 則負責繪圖與圖表操作。",
+    "text": "在正文或浮動視窗檢視靜態 SVG、PNG 與 JPEG。Askr 提供圖片縮放、平移與 Fit 控制項。\n點選獨立圖形或其按鈕，即可開啟 Askr 浮動檢視器。使用 + / −、Fit、拖曳平移或雙指縮放。按 Escape 可返回文章。\n此按鈕會開啟與上方圖形相同的圖片與說明文字。只有按鈕的項目會自行註冊隱藏的圖片來源：",
     "crumbs": [
       "元件",
       "檢視器",
-      "互動圖表檢視器"
+      "靜態圖片檢視器"
     ]
   },
   {
-    "objectID": "components/chart-viewer.html#正文中的圖表",
-    "href": "components/chart-viewer.html#正文中的圖表",
-    "title": "互動圖表檢視器",
-    "section": "正文中的圖表",
-    "text": "正文中的圖表\n這是 \\(y = \\sin(x)\\) 的公開數學示意圖。資料、Plotly JavaScript 與作者指定的配色都包含在同一個本地 HTML 檔案中，載入後不需要向 CDN 請求資源。\n探索正弦曲線開啟原始圖表\n圖表的淺色底與藍線是作者的配色。切換 Askr 主題時，周圍控制項會跟著切換，圖表則保留這些顏色。浮動圖表是獨立的檢視，會以自己的座標範圍開始操作；其中的縮放不會取代正文圖表的狀態。",
+    "objectID": "components/image-viewer.html#行內互動",
+    "href": "components/image-viewer.html#行內互動",
+    "title": "靜態圖片檢視器",
+    "section": "行內互動",
+    "text": "行內互動\n這張 PNG 可直接在文章內檢視。縮放後再展開：相同的檢視狀態會隨圖片移至浮動檢視器，返回時也會保留。\n\n\n\n\n\n\n圖 2: Embla 的長條與標記圖，直接顯示於本文，沒有重複圖形。",
     "crumbs": [
       "元件",
       "檢視器",
-      "互動圖表檢視器"
+      "靜態圖片檢視器"
     ]
   },
   {
-    "objectID": "components/chart-viewer.html#只有按鈕的入口",
-    "href": "components/chart-viewer.html#只有按鈕的入口",
-    "title": "互動圖表檢視器",
-    "section": "只有按鈕的入口",
-    "text": "只有按鈕的入口\n若只想提供較大的檢視入口，可在正文放置按鈕：\n開啟互動圖表\n關閉視窗或按 Escape 即可返回閱讀。縮放、平移與重設都由圖表原有工具列提供，浮動視窗不會再加入一組 Askr 圖片控制項。\n撰寫方式與可信任 HTML 的要求請見圖表檢視器指南；靜態圖片請見圖片檢視器。本地也附上範例的 HTML 來源與 Plotly MIT 授權。",
+    "objectID": "components/image-viewer.html#svg-互動",
+    "href": "components/image-viewer.html#svg-互動",
+    "title": "靜態圖片檢視器",
+    "section": "SVG 互動",
+    "text": "SVG 互動\n此既有 Askr 圖示是向量圖稿，不是科學版圖。放大時幾何邊緣仍清晰，且其檢視狀態與 PNG 分開。",
     "crumbs": [
       "元件",
       "檢視器",
-      "互動圖表檢視器"
+      "靜態圖片檢視器"
     ]
   },
   {
-    "objectID": "components/chart-viewer.html#live-chart",
-    "href": "components/chart-viewer.html#live-chart",
-    "title": "互動圖表檢視器",
-    "section": "正文中的即時圖表",
-    "text": "正文中的即時圖表\n理想 RC 電路中的電容一開始沒有電荷，接上電源後，電壓會隨時間上升。時間常數為 \\(\\tau=RC\\)，經過時間 \\(t\\) 時的電容電壓為\n\n\\[\nV_C(t)=V_{\\mathrm{s}}\\!\\left(1-e^{-t/\\tau}\\right).\n\\]\n\n調整時間常數、讀取時間和電源電壓。實心點會移到選定的時間，虛線標示電源電壓的 90%。解 \\(1-e^{-t/\\tau}=0.9\\)，可得 \\(t=\\tau\\ln 10\\approx2.30\\tau\\)。\n\nchargingLabels = document.documentElement.lang.toLowerCase().startsWith(\"zh\")\n  ? {\n      timeConstant: \"時間常數 τ（秒）\",\n      sampleTime: \"讀取時間 t（秒）\",\n      sourceVoltage: \"電源電壓\",\n      x: \"時間（秒）\",\n      y: \"電容電壓（V）\",\n      chart: \"電容充電曲線，實心點標示讀取時間，虛線標示 90% 電壓。\",\n      voltage: \"電容電壓\",\n      fraction: \"充電比例\",\n      elapsed: \"經過的時間常數\",\n      targetMet: \"已達到電源電壓的 90%。\",\n      stillCharging: \"尚未達到電源電壓的 90%。\",\n      emptyTime: \"輸入 0 到 6 秒之間的讀取時間。\"\n    }\n  : {\n      timeConstant: \"Time constant τ (s)\",\n      sampleTime: \"Read at t (s)\",\n      sourceVoltage: \"Supply voltage\",\n      x: \"Time (s)\",\n      y: \"Capacitor voltage (V)\",\n      chart: \"Capacitor charging curve. The dot marks the sample time and the dashed line marks 90% voltage.\",\n      voltage: \"Capacitor voltage\",\n      fraction: \"Charge fraction\",\n      elapsed: \"Time constants elapsed\",\n      targetMet: \"The capacitor has reached 90% of the supply voltage.\",\n      stillCharging: \"The capacitor is below 90% of the supply voltage.\",\n      emptyTime: \"Enter a sample time between 0 and 6 seconds.\"\n    }\n\nviewof timeConstant = Inputs.range([0.2, 2], {\n  value: 0.7, step: 0.1, label: chargingLabels.timeConstant\n})\n\nviewof sampleTime = Inputs.number([0, 6], {\n  value: 1, step: 0.1, label: chargingLabels.sampleTime\n})\n\nviewof sourceVoltage = Inputs.select([1, 3, 5], {\n  value: 3, format: volts =&gt; `${volts} V`, label: chargingLabels.sourceVoltage\n})\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nchargingPalette = Generators.observe(notify =&gt; {\n  const root = document.documentElement;\n  const update = () =&gt; {\n    const css = getComputedStyle(root);\n    notify(Object.fromEntries(\n      [\"plot\", \"paper\", \"text\", \"muted\", \"grid\", \"axis\"].map(name =&gt;\n        [name, css.getPropertyValue(`--askr-chart-${name}`).trim()])\n    ));\n  };\n  document.addEventListener(\"askr:theme-change\", update);\n  if (root.dataset.askrTheme) update();\n  return () =&gt; document.removeEventListener(\"askr:theme-change\", update);\n})\n\nchargeSample = Number.isFinite(sampleTime)\n  ? {time: sampleTime, voltage: voltageAt(sampleTime, timeConstant, sourceVoltage)}\n  : null\n\n{\n  const samples = Array.from({length: 121}, (_, index) =&gt; {\n    const time = index / 20;\n    return {time, voltage: voltageAt(time, timeConstant, sourceVoltage)};\n  });\n  const chart = Plot.plot({\n    ariaLabel: chargingLabels.chart,\n    width: Math.min(width, 720),\n    height: 280,\n    marginLeft: 58,\n    marginRight: 20,\n    x: {domain: [0, 6], label: chargingLabels.x},\n    y: {domain: [0, sourceVoltage], label: chargingLabels.y},\n    style: {color: chargingPalette.text},\n    marks: [\n      Plot.frame({fill: chargingPalette.plot, stroke: chargingPalette.axis}),\n      Plot.gridY({stroke: chargingPalette.grid, strokeOpacity: 1}),\n      Plot.ruleY([0.9 * sourceVoltage], {stroke: chargingPalette.muted, strokeDasharray: \"4,4\"}),\n      Plot.lineY(samples, {x: \"time\", y: \"voltage\", stroke: chargingPalette.text, strokeWidth: 2.2}),\n      Plot.ruleX(chargeSample ? [chargeSample.time] : [], {stroke: chargingPalette.axis}),\n      Plot.dot(chargeSample ? [chargeSample] : [], {x: \"time\", y: \"voltage\", fill: chargingPalette.text, r: 4})\n    ]\n  });\n  chart.style.backgroundColor = chargingPalette.paper;\n  return html`&lt;div id=\"rc-response-plot\"&gt;${chart}&lt;/div&gt;`;\n}\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n{\n  const voltage = chargeSample?.voltage;\n  const fraction = chargeSample ? voltage / sourceVoltage : null;\n  const elapsed = chargeSample ? chargeSample.time / timeConstant : null;\n  return html`&lt;dl class=\"askr-metrics\"&gt;\n    &lt;div&gt;&lt;dt&gt;${chargingLabels.voltage}&lt;/dt&gt;&lt;dd&gt;${chargeSample ? `${voltage.toFixed(2)} V` : \"–\"}&lt;/dd&gt;&lt;/div&gt;\n    &lt;div&gt;&lt;dt&gt;${chargingLabels.fraction}&lt;/dt&gt;&lt;dd&gt;${chargeSample ? `${(100 * fraction).toFixed(1)}%` : \"–\"}&lt;/dd&gt;&lt;/div&gt;\n    &lt;div&gt;&lt;dt&gt;${chargingLabels.elapsed}&lt;/dt&gt;&lt;dd&gt;${chargeSample ? `${elapsed.toFixed(2)} τ` : \"–\"}&lt;/dd&gt;&lt;/div&gt;\n  &lt;/dl&gt;`;\n}\n\n\n\n\n\n\n\nchargingFeedback = html`&lt;div class=\"askr-card\" data-askr-feedback=\"neutral\" role=\"status\"&gt;\n  &lt;div class=\"askr-card-body\"&gt;&lt;/div&gt;\n&lt;/div&gt;`\n\n{\n  const state = !chargeSample ? \"neutral\"\n    : chargeSample.voltage &gt;= 0.9 * sourceVoltage ? \"positive\" : \"negative\";\n  const message = !chargeSample ? chargingLabels.emptyTime\n    : state === \"positive\" ? chargingLabels.targetMet : chargingLabels.stillCharging;\n  chargingFeedback.dataset.askrFeedback = state;\n  chargingFeedback.querySelector(\".askr-card-body\").textContent = message;\n  return chargingFeedback;\n}\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nvoltageAt = (time, timeConstant, sourceVoltage) =&gt;\n  -sourceVoltage * Math.expm1(-time / timeConstant)\n\n\n\n\n\n\n輸入元件與圖表透過 Quarto 的 Observable JS 在正文執行。切換頁面主題時，圖表會跟著換色。最後一個程式區塊提供可重複使用的電壓計算式。即時圖表配色 · 回饋卡片與讀數",
+    "objectID": "components/image-viewer.html#圖集",
+    "href": "components/image-viewer.html#圖集",
+    "title": "靜態圖片檢視器",
+    "section": "圖集",
+    "text": "圖集\n\n\n\nEmbla 公開圖形：PNG 來源。\n\n\n\n\n\n同一公開圖形的 JPEG 編碼；縮放不會增加解析度。",
     "crumbs": [
       "元件",
       "檢視器",
-      "互動圖表檢視器"
+      "靜態圖片檢視器"
+    ]
+  },
+  {
+    "objectID": "components/image-viewer.html#排除的圖片",
+    "href": "components/image-viewer.html#排除的圖片",
+    "title": "靜態圖片檢視器",
+    "section": "排除的圖片",
+    "text": "排除的圖片\n這張圖片不會開啟浮動檢視器：\n\n\n\n已排除 Lightbox。",
+    "crumbs": [
+      "元件",
+      "檢視器",
+      "靜態圖片檢視器"
+    ]
+  },
+  {
+    "objectID": "components/image-viewer.html#帶連結的圖片",
+    "href": "components/image-viewer.html#帶連結的圖片",
+    "title": "靜態圖片檢視器",
+    "section": "帶連結的圖片",
+    "text": "帶連結的圖片\n下方圖片仍是一般導覽連結，會前往圖形使用指南。\n\n請見圖片檢視器，了解排除方式、按鈕語法與分組圖集。",
+    "crumbs": [
+      "元件",
+      "檢視器",
+      "靜態圖片檢視器"
+    ]
+  },
+  {
+    "objectID": "components/image-viewer.html#選擇檢視器",
+    "href": "components/image-viewer.html#選擇檢視器",
+    "title": "靜態圖片檢視器",
+    "section": "選擇檢視器",
+    "text": "選擇檢視器\n交付內容是靜態圖片時，使用圖片檢視器。匯出為 HTML 的互動圖表則可透過圖表檢視器保留原有的資料提示、縮放與平移控制。撰寫方式請見圖片檢視器指南。",
+    "crumbs": [
+      "元件",
+      "檢視器",
+      "靜態圖片檢視器"
     ]
   },
   {
@@ -1024,471 +1120,878 @@
     ]
   },
   {
-    "objectID": "components/image-viewer.html",
-    "href": "components/image-viewer.html",
-    "title": "靜態圖片檢視器",
+    "objectID": "components/chart-viewer.html",
+    "href": "components/chart-viewer.html",
+    "title": "互動圖表檢視器",
     "section": "",
-    "text": "在正文或浮動視窗檢視靜態 SVG、PNG 與 JPEG。Askr 提供圖片縮放、平移與 Fit 控制項。\n點選獨立圖形或其按鈕，即可開啟 Askr 浮動檢視器。使用 + / −、Fit、拖曳平移或雙指縮放。按 Escape 可返回文章。\n此按鈕會開啟與上方圖形相同的圖片與說明文字。只有按鈕的項目會自行註冊隱藏的圖片來源：",
+    "text": "使用圖表本身的控制項探索正弦曲線：將游標移至曲線查看數值，拖曳矩形區域放大，選擇 Pan 平移，或使用 Reset axes 回復座標範圍。「展開」會在浮動視窗開啟互動 HTML。Askr 提供外框與視窗控制項，Plotly 則負責繪圖與圖表操作。",
     "crumbs": [
       "元件",
       "檢視器",
-      "靜態圖片檢視器"
+      "互動圖表檢視器"
     ]
   },
   {
-    "objectID": "components/image-viewer.html#行內互動",
-    "href": "components/image-viewer.html#行內互動",
-    "title": "靜態圖片檢視器",
-    "section": "行內互動",
-    "text": "行內互動\n這張 PNG 可直接在文章內檢視。縮放後再展開：相同的檢視狀態會隨圖片移至浮動檢視器，返回時也會保留。\n\n\n\n\n\n\n圖 2: Embla 的長條與標記圖，直接顯示於本文，沒有重複圖形。",
+    "objectID": "components/chart-viewer.html#正文中的圖表",
+    "href": "components/chart-viewer.html#正文中的圖表",
+    "title": "互動圖表檢視器",
+    "section": "正文中的圖表",
+    "text": "正文中的圖表\n這是 \\(y = \\sin(x)\\) 的公開數學示意圖。資料、Plotly JavaScript 與作者指定的配色都包含在同一個本地 HTML 檔案中，載入後不需要向 CDN 請求資源。\n探索正弦曲線開啟原始圖表\n圖表的淺色底與藍線是作者的配色。切換 Askr 主題時，周圍控制項會跟著切換，圖表則保留這些顏色。浮動圖表是獨立的檢視，會以自己的座標範圍開始操作；其中的縮放不會取代正文圖表的狀態。",
     "crumbs": [
       "元件",
       "檢視器",
-      "靜態圖片檢視器"
+      "互動圖表檢視器"
     ]
   },
   {
-    "objectID": "components/image-viewer.html#svg-互動",
-    "href": "components/image-viewer.html#svg-互動",
-    "title": "靜態圖片檢視器",
-    "section": "SVG 互動",
-    "text": "SVG 互動\n此既有 Askr 圖示是向量圖稿，不是科學版圖。放大時幾何邊緣仍清晰，且其檢視狀態與 PNG 分開。",
+    "objectID": "components/chart-viewer.html#只有按鈕的入口",
+    "href": "components/chart-viewer.html#只有按鈕的入口",
+    "title": "互動圖表檢視器",
+    "section": "只有按鈕的入口",
+    "text": "只有按鈕的入口\n若只想提供較大的檢視入口，可在正文放置按鈕：\n開啟互動圖表\n關閉視窗或按 Escape 即可返回閱讀。縮放、平移與重設都由圖表原有工具列提供，浮動視窗不會再加入一組 Askr 圖片控制項。\n撰寫方式與可信任 HTML 的要求請見圖表檢視器指南；靜態圖片請見圖片檢視器。本地也附上範例的 HTML 來源與 Plotly MIT 授權。",
     "crumbs": [
       "元件",
       "檢視器",
-      "靜態圖片檢視器"
+      "互動圖表檢視器"
     ]
   },
   {
-    "objectID": "components/image-viewer.html#圖集",
-    "href": "components/image-viewer.html#圖集",
-    "title": "靜態圖片檢視器",
-    "section": "圖集",
-    "text": "圖集\n\n\n\nEmbla 公開圖形：PNG 來源。\n\n\n\n\n\n同一公開圖形的 JPEG 編碼；縮放不會增加解析度。",
+    "objectID": "components/chart-viewer.html#live-chart",
+    "href": "components/chart-viewer.html#live-chart",
+    "title": "互動圖表檢視器",
+    "section": "正文中的即時圖表",
+    "text": "正文中的即時圖表\n理想 RC 電路中的電容一開始沒有電荷，接上電源後，電壓會隨時間上升。時間常數為 \\(\\tau=RC\\)，經過時間 \\(t\\) 時的電容電壓為\n\n\\[\nV_C(t)=V_{\\mathrm{s}}\\!\\left(1-e^{-t/\\tau}\\right).\n\\]\n\n調整時間常數、讀取時間和電源電壓。實心點會移到選定的時間，虛線標示電源電壓的 90%。解 \\(1-e^{-t/\\tau}=0.9\\)，可得 \\(t=\\tau\\ln 10\\approx2.30\\tau\\)。\n\nchargingLabels = document.documentElement.lang.toLowerCase().startsWith(\"zh\")\n  ? {\n      timeConstant: \"時間常數 τ（秒）\",\n      sampleTime: \"讀取時間 t（秒）\",\n      sourceVoltage: \"電源電壓\",\n      x: \"時間（秒）\",\n      y: \"電容電壓（V）\",\n      chart: \"電容充電曲線，實心點標示讀取時間，虛線標示 90% 電壓。\",\n      voltage: \"電容電壓\",\n      fraction: \"充電比例\",\n      elapsed: \"經過的時間常數\",\n      targetMet: \"已達到電源電壓的 90%。\",\n      stillCharging: \"尚未達到電源電壓的 90%。\",\n      emptyTime: \"輸入 0 到 6 秒之間的讀取時間。\"\n    }\n  : {\n      timeConstant: \"Time constant τ (s)\",\n      sampleTime: \"Read at t (s)\",\n      sourceVoltage: \"Supply voltage\",\n      x: \"Time (s)\",\n      y: \"Capacitor voltage (V)\",\n      chart: \"Capacitor charging curve. The dot marks the sample time and the dashed line marks 90% voltage.\",\n      voltage: \"Capacitor voltage\",\n      fraction: \"Charge fraction\",\n      elapsed: \"Time constants elapsed\",\n      targetMet: \"The capacitor has reached 90% of the supply voltage.\",\n      stillCharging: \"The capacitor is below 90% of the supply voltage.\",\n      emptyTime: \"Enter a sample time between 0 and 6 seconds.\"\n    }\n\nviewof timeConstant = Inputs.range([0.2, 2], {\n  value: 0.7, step: 0.1, label: chargingLabels.timeConstant\n})\n\nviewof sampleTime = Inputs.number([0, 6], {\n  value: 1, step: 0.1, label: chargingLabels.sampleTime\n})\n\nviewof sourceVoltage = Inputs.select([1, 3, 5], {\n  value: 3, format: volts =&gt; `${volts} V`, label: chargingLabels.sourceVoltage\n})\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nchargingPalette = Generators.observe(notify =&gt; {\n  const root = document.documentElement;\n  const update = () =&gt; {\n    const css = getComputedStyle(root);\n    notify(Object.fromEntries(\n      [\"plot\", \"paper\", \"text\", \"muted\", \"grid\", \"axis\"].map(name =&gt;\n        [name, css.getPropertyValue(`--askr-chart-${name}`).trim()])\n    ));\n  };\n  document.addEventListener(\"askr:theme-change\", update);\n  if (root.dataset.askrTheme) update();\n  return () =&gt; document.removeEventListener(\"askr:theme-change\", update);\n})\n\nchargeSample = Number.isFinite(sampleTime)\n  ? {time: sampleTime, voltage: voltageAt(sampleTime, timeConstant, sourceVoltage)}\n  : null\n\n{\n  const samples = Array.from({length: 121}, (_, index) =&gt; {\n    const time = index / 20;\n    return {time, voltage: voltageAt(time, timeConstant, sourceVoltage)};\n  });\n  const chart = Plot.plot({\n    ariaLabel: chargingLabels.chart,\n    width: Math.min(width, 720),\n    height: 280,\n    marginLeft: 58,\n    marginRight: 20,\n    x: {domain: [0, 6], label: chargingLabels.x},\n    y: {domain: [0, sourceVoltage], label: chargingLabels.y},\n    style: {color: chargingPalette.text},\n    marks: [\n      Plot.frame({fill: chargingPalette.plot, stroke: chargingPalette.axis}),\n      Plot.gridY({stroke: chargingPalette.grid, strokeOpacity: 1}),\n      Plot.ruleY([0.9 * sourceVoltage], {stroke: chargingPalette.muted, strokeDasharray: \"4,4\"}),\n      Plot.lineY(samples, {x: \"time\", y: \"voltage\", stroke: chargingPalette.text, strokeWidth: 2.2}),\n      Plot.ruleX(chargeSample ? [chargeSample.time] : [], {stroke: chargingPalette.axis}),\n      Plot.dot(chargeSample ? [chargeSample] : [], {x: \"time\", y: \"voltage\", fill: chargingPalette.text, r: 4})\n    ]\n  });\n  chart.style.backgroundColor = chargingPalette.paper;\n  return html`&lt;div id=\"rc-response-plot\"&gt;${chart}&lt;/div&gt;`;\n}\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n{\n  const voltage = chargeSample?.voltage;\n  const fraction = chargeSample ? voltage / sourceVoltage : null;\n  const elapsed = chargeSample ? chargeSample.time / timeConstant : null;\n  return html`&lt;dl class=\"askr-metrics\"&gt;\n    &lt;div&gt;&lt;dt&gt;${chargingLabels.voltage}&lt;/dt&gt;&lt;dd&gt;${chargeSample ? `${voltage.toFixed(2)} V` : \"–\"}&lt;/dd&gt;&lt;/div&gt;\n    &lt;div&gt;&lt;dt&gt;${chargingLabels.fraction}&lt;/dt&gt;&lt;dd&gt;${chargeSample ? `${(100 * fraction).toFixed(1)}%` : \"–\"}&lt;/dd&gt;&lt;/div&gt;\n    &lt;div&gt;&lt;dt&gt;${chargingLabels.elapsed}&lt;/dt&gt;&lt;dd&gt;${chargeSample ? `${elapsed.toFixed(2)} τ` : \"–\"}&lt;/dd&gt;&lt;/div&gt;\n  &lt;/dl&gt;`;\n}\n\n\n\n\n\n\n\nchargingFeedback = html`&lt;div class=\"askr-card\" data-askr-feedback=\"neutral\" role=\"status\"&gt;\n  &lt;div class=\"askr-card-body\"&gt;&lt;/div&gt;\n&lt;/div&gt;`\n\n{\n  const state = !chargeSample ? \"neutral\"\n    : chargeSample.voltage &gt;= 0.9 * sourceVoltage ? \"positive\" : \"negative\";\n  const message = !chargeSample ? chargingLabels.emptyTime\n    : state === \"positive\" ? chargingLabels.targetMet : chargingLabels.stillCharging;\n  chargingFeedback.dataset.askrFeedback = state;\n  chargingFeedback.querySelector(\".askr-card-body\").textContent = message;\n  return chargingFeedback;\n}\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nvoltageAt = (time, timeConstant, sourceVoltage) =&gt;\n  -sourceVoltage * Math.expm1(-time / timeConstant)\n\n\n\n\n\n\n輸入元件與圖表透過 Quarto 的 Observable JS 在正文執行。切換頁面主題時，圖表會跟著換色。最後一個程式區塊提供可重複使用的電壓計算式。即時圖表配色 · 回饋卡片與讀數",
     "crumbs": [
       "元件",
       "檢視器",
-      "靜態圖片檢視器"
+      "互動圖表檢視器"
     ]
   },
   {
-    "objectID": "components/image-viewer.html#排除的圖片",
-    "href": "components/image-viewer.html#排除的圖片",
-    "title": "靜態圖片檢視器",
-    "section": "排除的圖片",
-    "text": "排除的圖片\n這張圖片不會開啟浮動檢視器：\n\n\n\n已排除 Lightbox。",
-    "crumbs": [
-      "元件",
-      "檢視器",
-      "靜態圖片檢視器"
-    ]
-  },
-  {
-    "objectID": "components/image-viewer.html#帶連結的圖片",
-    "href": "components/image-viewer.html#帶連結的圖片",
-    "title": "靜態圖片檢視器",
-    "section": "帶連結的圖片",
-    "text": "帶連結的圖片\n下方圖片仍是一般導覽連結，會前往圖形使用指南。\n\n請見圖片檢視器，了解排除方式、按鈕語法與分組圖集。",
-    "crumbs": [
-      "元件",
-      "檢視器",
-      "靜態圖片檢視器"
-    ]
-  },
-  {
-    "objectID": "components/image-viewer.html#選擇檢視器",
-    "href": "components/image-viewer.html#選擇檢視器",
-    "title": "靜態圖片檢視器",
-    "section": "選擇檢視器",
-    "text": "選擇檢視器\n交付內容是靜態圖片時，使用圖片檢視器。匯出為 HTML 的互動圖表則可透過圖表檢視器保留原有的資料提示、縮放與平移控制。撰寫方式請見圖片檢視器指南。",
-    "crumbs": [
-      "元件",
-      "檢視器",
-      "靜態圖片檢視器"
-    ]
-  },
-  {
-    "objectID": "components/mathematics.html",
-    "href": "components/mathematics.html",
-    "title": "數學公式",
+    "objectID": "components/callouts.html",
+    "href": "components/callouts.html",
+    "title": "提示框",
     "section": "",
-    "text": "展示公式可在局部區域捲動。一般內文閱讀欄寬為 630px；全站 wide 寬版設定的閱讀欄寬為 780px。精簡的「複製」控制項會在游標移入或鍵盤焦點停留時出現，並複製不含外層 $$ 分隔符號的公式原始碼。若無法使用剪貼簿，公式下方會出現可選取的原始碼。複製成功後，按鈕會顯示「已複製！」並加上綠色外框，約兩秒後恢復為「複製」。\n像 方程式 1 這類原生參照仍會保留編號與連結。\n行內數學公式留在句子中，例如 \\(\\omega_r = 2\\pi f\\)。",
+    "text": "擴充套件將 Quarto 原生類型對應至固定的視覺意義：note 使用柔和藍色與資訊圖示，tip 使用藍綠色與火焰圖示，important 使用薰衣草紫與警示圓形圖示，warning 使用琥珀色與三角形警示圖示，caution 使用珊瑚色與八角形警示圖示。圖示是本機隨附的 Lucide SVG，透過 CSS 遮罩呈現，不需新增執行環境。\n在 Quarto DOM 容許的範圍內，外框、標題、語意化透明邊框與填色、5px 圓角、圖示和箭頭都盡量貼近 Quartz 的提示框範例。Quarto 的五種原生類型、收合行為與巢狀提示框就是目前的介面；此處不另行創造 Quartz 的其他類型與別名。\n若要在較寬螢幕並排呈現兩個提示框，請使用 .askr-grid。圖形頁的響應式群組範例說明斷點並展示一組提示框。",
     "crumbs": [
       "元件",
-      "數學"
+      "提示區塊"
     ]
   },
   {
-    "objectID": "components/mathematics.html#複製設定",
-    "href": "components/mathematics.html#複製設定",
-    "title": "數學公式",
-    "section": "複製設定",
-    "text": "複製設定\n\n\n\n\n\n\n警告HTTP 預覽的複製限制\n\n\n\n檢查「複製」功能時，請在 HTTPS 網站上操作。以區域網路或 VPN 位址開啟的 HTTP 預覽不屬於安全環境，因此瀏覽器可能不提供標準剪貼簿 API，導致無法自動複製。此時可選取公式下方顯示的 LaTeX 原始碼，手動複製。\n請在 HTTPS 網站上再次確認；瀏覽器權限仍可能阻擋剪貼簿存取。詳見 MDN 的安全環境說明與 WebKit 的剪貼簿安全限制。\n\n\n在 _quarto.yml 的網站層級設定中，使用巢狀選項 askr.math-copy: false：\naskr:\n  math-copy: false\n單一頁面使用扁平的 front matter 鍵 askr-math-copy: false。頁面值會覆寫網站設定；askr-math-copy: true 則會在該頁啟用此功能。若只要停用單一公式的複製功能，可用 .no-math-copy 包住公式的 div，或將此類別加到原生公式屬性（$$ … $$ {#eq-name .no-math-copy}）。緊密清單中的展示公式也支援複製。原始碼會保留在資料屬性中；只有在複製遭拒時才會建立可選取的後備文字。搜尋仍保留 Quarto 原生公式文字，不會額外加入 Askr 公式原始碼副本。",
+    "objectID": "components/callouts.html#五種提示框",
+    "href": "components/callouts.html#五種提示框",
+    "title": "提示框",
+    "section": "五種提示框",
+    "text": "五種提示框\n\n\n\n\n\n\n註釋說明\n\n\n\n使用說明提示提供背景資訊，但不打斷主要脈絡。\n\n\n\n\n\n\n\n\n提示提示\n\n\n\n使用提示提供實用做法。無論巢狀深度為何，圖示都維持火焰。\n\n\n\n\n\n\n\n\n重要重要\n\n\n\n使用重要提示標示會影響讀者決策的資訊。\n\n\n\n\n\n\n\n\n警告警告\n\n\n\n若讀者應先檢查某個條件再繼續，請使用警告。\n\n\n\n\n\n\n\n\n注意注意\n\n\n\n若有具體風險，且其後果應持續清楚可見，請使用注意提示。",
     "crumbs": [
       "元件",
-      "數學"
+      "提示區塊"
     ]
   },
   {
-    "objectID": "components/mathematics.html#原生語意區塊",
-    "href": "components/mathematics.html#原生語意區塊",
-    "title": "數學公式",
-    "section": "原生語意區塊",
-    "text": "原生語意區塊\n若要建立有編號的定義、定理、命題、引理、推論、備註、範例與證明，請使用 Quarto 原生識別字（def-、thm-、prp-、lem-、cor-、rem-、exm-）及 .proof。\n\n定義 1 (角頻率)  \n\n角頻率表示相位每秒改變多少弧度。\n\n\\[\n\\omega = 2\\pi f\n\\]\n\n\n\\(\\omega\\) 的單位是 rad/s。\n\\(f\\) 的單位是 Hz。\n\n\n\n\n證明. 一個週期是 \\(2\\pi\\) 弧度，因此將每秒週期數乘以 \\(2\\pi\\)，即可得到每秒弧度數。",
+    "objectID": "components/callouts.html#邊界案例",
+    "href": "components/callouts.html#邊界案例",
+    "title": "提示框",
+    "section": "邊界案例",
+    "text": "邊界案例\n\n\n\n\n\n\n註釋角頻率為 \\(\\omega = 2\\pi f\\)；將游標移到角頻率的定義 上方、以鍵盤聚焦或輕觸，即可預覽\n\n\n\n標題中的公式維持可讀，連結也能開啟預覽。\n\n\n\n\n\n\n\n\n註釋這段刻意較長的原生自訂標題，在窄版手機上會自然換行，而不會改變提示框類型\n\n\n\n較長的自訂標題仍屬於原生標題列。\n\n\n\n\n\n\n\n\n這是原生的無標題、無圖示簡潔提示框，語意類型仍是 tip。\n\n\n\n\n\n\n\n\n\n警告已收合的原生警告\n\n\n\n\n\n可透過 Quarto 原生展開控制查看本文。Askr 只替換箭頭圖樣，並讓控制項與標題置中對齊。\n\n\n\n\n\n\n\n\n\n注意已展開的原生注意提示\n\n\n\n\n\nminimal 外觀仍由 Quarto 選擇呈現方式，Askr 只套用至受支援的提示框 DOM 色彩。",
     "crumbs": [
       "元件",
-      "數學"
+      "提示區塊"
     ]
   },
   {
-    "objectID": "components/mathematics.html#限制",
-    "href": "components/mathematics.html#限制",
-    "title": "數學公式",
+    "objectID": "components/callouts.html#巢狀提示框",
+    "href": "components/callouts.html#巢狀提示框",
+    "title": "提示框",
+    "section": "巢狀提示框",
+    "text": "巢狀提示框\n\n\n\n\n\n\n提示先協助讀者掌握方向\n\n\n\n藍綠色的外層提供實用導讀。\n\n\n\n\n\n\n重要保留決策界線\n\n\n\n薰衣草紫的內層承載重要條件，不會沿用外層的藍綠色。\n\n\n\n\n\n\n\n\n\n\n提示檢視研究結果\n\n\n\n\n\n先讀結論，再視需要展開檢查步驟。\n\n\n\n\n\n\n重要檢查步驟\n\n\n\n\n\n引用結果前，回到原圖核對測量條件與假設。",
+    "crumbs": [
+      "元件",
+      "提示區塊"
+    ]
+  },
+  {
+    "objectID": "components/callouts.html#限制",
+    "href": "components/callouts.html#限制",
+    "title": "提示框",
     "section": "限制",
-    "text": "限制\n主題會讓長展示公式在閱讀欄內捲動。請勿把句子編成展示公式；應以文字說明物理量，並讓公式只表達關係。",
+    "text": "限制\n主題在頁面不變寬的情況下，容納較長的原生標題與巢狀提示框。請勿在單一提示框中放入表格、圖形與多段文字；將這些內容移到文章本文，讓提示框只負責呈現警告。",
     "crumbs": [
       "元件",
-      "數學"
+      "提示區塊"
     ]
   },
   {
-    "objectID": "components/references.html",
-    "href": "components/references.html",
-    "title": "參考文獻",
+    "objectID": "components.html",
+    "href": "components.html",
+    "title": "元件",
     "section": "",
-    "text": "知識節點頁面會在句子中標示主張的出處，並在文末列出完整資料。本範例使用 Quarto 引用語法。這不是科學論文，也不介紹 SCQ 主題。\n文獻回顧應有所選擇，而不是列出讀過的所有資料 (Pautasso 2013年)。產生結果的軟體也應有可引用的識別資料 (Smith 等 2016年)。句子可以提及兩個來源，不必改成方括號清單。\n閱讀欄仍由設定字體的工具決定。Knuth 的 TeXbook 定義本頁沿用的方框模型 (Knuth 1984年)；Lamport 的手冊提供多數科學頁面仍採用的文件語法 (Lamport 1994年)；Bringhurst 則指出主題設計不應自行扭曲的排版原則 (Bringhurst 2004年)。\n設定 link-citations 後，Quarto 會將 @key 與 [@key] 轉成連結 (Posit 2026年)。Pandoc 會建立清單與回鏈 (MacFarlane 2026年)。長篇標題應留在清單中，不要放進章節標題：此處引用了出版格式手冊，完整書名會列在下方 (The University of Chicago Press 2017年)。",
+    "text": "多數頁面介紹 Askr 如何調整 Quarto 原生文章元件的樣式；「卡片」頁則說明一種以 Quarto 原生區塊語法撰寫的選用格式。以下每頁聚焦於一類元件或寫法。",
     "crumbs": [
       "元件",
-      "參考文獻"
+      "元件總覽"
     ]
   },
   {
-    "objectID": "components/references.html#限制",
-    "href": "components/references.html#限制",
-    "title": "參考文獻",
+    "objectID": "components.html#已調整",
+    "href": "components.html#已調整",
+    "title": "元件",
+    "section": "已調整",
+    "text": "已調整\n\n標題。第二層標題不再自動畫出 Quarto 底線；分隔線改由明確的 --- 表示。\n內文。文章連結、醒目文字、清單標記、引文與內容分隔線。\n提示框。五種原生類型及其外框、圖示與展開箭頭。\n卡片。以巢狀 fenced div 組成卡片，保留真正的標題與單一標題連結，且不需 JavaScript。\n標籤。可搜尋的行內標籤，提供 20 種半透明配色。\n程式碼。行內程式碼、圍欄程式碼區塊與本機溢位處理。\n表格。表頭與儲存格的分隔線。\n數學公式。展示公式會在內容寬度內捲動。\n參考文獻。文中引用與參考文獻清單。\n靜態圖片檢視器。靜態 SVG、PNG 與 JPEG，可在正文或浮動視窗中縮放、平移與 Fit。\n互動圖表檢視器。互動 HTML 圖表，可在正文或浮動視窗中保留原有的資料提示、縮放、平移與重設控制項。",
+    "crumbs": [
+      "元件",
+      "元件總覽"
+    ]
+  },
+  {
+    "objectID": "components.html#保留-quarto-原有呈現方式",
+    "href": "components.html#保留-quarto-原有呈現方式",
+    "title": "元件",
+    "section": "保留 Quarto 原有呈現方式",
+    "text": "保留 Quarto 原有呈現方式\n\n圖形與群組。欄、分頁、圖表，以及一張來自 Embla 的圖片。群組仍使用 Quarto 原有呈現方式；圖片使用 Quarto 摺疊的 Source。\n已儲存的 Notebook 輸出。實際執行過的儲存格，與圍欄程式碼區塊不同。\n\n網站外框，例如區域、頁面清單與置中閱讀欄，請見版面。",
+    "crumbs": [
+      "元件",
+      "元件總覽"
+    ]
+  },
+  {
+    "objectID": "components/cards.html",
+    "href": "components/cards.html",
+    "title": "卡片",
+    "section": "",
+    "text": "Askr 卡片使用 Quarto 原生的 fenced div（圍欄式區塊）語法。卡片外框沒有點擊處理， 標題連結是卡片的主要導覽方式；若在本文加入其他連結，仍會使用各自的原生目的地。\n若要在較寬螢幕並排呈現兩張卡片，請使用 .askr-grid。圖形頁的響應式群組範例說明斷點並展示一組卡片。",
+    "crumbs": [
+      "元件",
+      "卡片"
+    ]
+  },
+  {
+    "objectID": "components/cards.html#撰寫語法",
+    "href": "components/cards.html#撰寫語法",
+    "title": "卡片",
+    "section": "撰寫語法",
+    "text": "撰寫語法\n請依照頁面章節結構選擇標題層級。.unlisted 會讓這個實際標題不列入頁面目錄； 標題連結仍保有原生連結行為。\n:::: {.askr-card}\n::: {.askr-card-body}\n### [標題](target.qmd) {.askr-card-title .unlisted}\n\n簡短的補充段落。\n:::\n::::\n外層 .askr-card 呈現卡片外框，.askr-card-body 群組卡片內容， .askr-card-title 則設定作者選定的標題樣式。此寫法不使用 JavaScript， 也不會讓整張卡片都成為連結。",
+    "crumbs": [
+      "元件",
+      "卡片"
+    ]
+  },
+  {
+    "objectID": "components/cards.html#展示範例",
+    "href": "components/cards.html#展示範例",
+    "title": "卡片",
+    "section": "展示範例",
+    "text": "展示範例\n以下兩張卡片連至既有的使用指南。較長的繁體中文標題可用來檢視中日韓文字在卡片內的換行情形。\n\n\n安裝 Askr\n在 Quarto 專案安裝 Askr，並設定所需的網站選項。\n\n\n\n\n用 Areas、頁面清單與 Sections 整理網站導覽\n了解導覽區域、頁面清單與目前頁面的章節如何搭配運作。",
+    "crumbs": [
+      "元件",
+      "卡片"
+    ]
+  },
+  {
+    "objectID": "components/cards.html#由程式更新的回饋與讀數",
+    "href": "components/cards.html#由程式更新的回饋與讀數",
+    "title": "卡片",
+    "section": "由程式更新的回饋與讀數",
+    "text": "由程式更新的回饋與讀數\n若要在執行期間更新答題回饋，請沿用既有卡片外框。將 data-askr-feedback 設為 neutral、positive 或 negative，並在文字 中清楚說明狀態，不只依賴色彩。會動態更新的回饋卡片請加上 role=\"status\"，讓輔助科技能播報更新內容。\n\n\n答對了。 單位可以消去，結果也符合已定義的尺度。\n\n\n\n\n準備作答。 選擇答案後即可查看回饋。\n\n\n\n\n還不正確。 所選關係式無法描述這次測量。\n\n\n更新卡片元素的狀態與文字。外觀會隨頁面的亮暗配色改變：\nconst feedback = document.querySelector(\"#answer\");\nfeedback.dataset.askrFeedback = \"positive\";\nfeedback.querySelector(\".askr-card-body\").textContent =\n  \"答對了。單位可以消去，結果也符合已定義的尺度。\";\n若要呈現簡短數值，請使用描述清單與 .askr-metrics。空間足夠時會以多欄排列， 窄版頁面則會自動換行：\n\n\n\n頻率\n\n\n5.20 GHz\n\n\n\n\n品質因數\n\n\n1.8 × 10⁴\n\n\n\n\n溫度\n\n\n18 mK\n\n\n\n請將 &lt;dt&gt; 與 &lt;dd&gt; 放在同一個 &lt;div&gt; 中，維持標籤與數值的關聯。 程式可用相同標記建立或更新內容；不看色彩，文字與數值仍能理解。",
+    "crumbs": [
+      "元件",
+      "卡片"
+    ]
+  },
+  {
+    "objectID": "components/cards.html#遷移既有課程卡片",
+    "href": "components/cards.html#遷移既有課程卡片",
+    "title": "卡片",
+    "section": "遷移既有課程卡片",
+    "text": "遷移既有課程卡片\nAskr v0.12.0 新增卡片元件。目前版本見安裝指南。\n只替換下列舊卡片類別，保留標題文字、標題層級、連結目的地與說明內容； 同時移除 Bootstrap 通用的 card 與 card-body 類別。\n\n\n\n既有類別\nAskr 卡片類別\n\n\n\n\n.card.course-card\n.askr-card\n\n\n.card-body\n.askr-card-body\n\n\n.course-card-title\n.askr-card-title\n\n\n\n更新標記後，只移除本機針對舊課程卡片類別的 CSS 規則，保留其他專案樣式。 新撰寫的卡片則使用上方 fenced div 語法。",
+    "crumbs": [
+      "元件",
+      "卡片"
+    ]
+  },
+  {
+    "objectID": "components/code.html",
+    "href": "components/code.html",
+    "title": "程式碼",
+    "section": "",
+    "text": "行內程式碼會在醒目提示底色上使用 IBM Plex Mono。圍欄區塊以透明填色、1px 外框與 5px 圓角呈現，並保留足夠內距，避免「複製」按鈕遮住第一行。檔名區塊會在同一外框內加上淡色標題列。\n程式碼來源與 code-copy 是否啟用仍由 Quarto 提供；Askr 改用共用的文字按鈕，取代 Quarto 原本帶圖示與工具提示的控制項。英文頁面顯示 Copy，繁體中文頁面顯示「複製」；複製成功後分別顯示 Copied! 或「已複製！」並加上綠色外框，約兩秒後恢復。\n設為捲動的區塊會讓長行留在區塊內，不會撐寬整頁。\n行內範例為 askr-html。",
+    "crumbs": [
+      "元件",
+      "程式碼"
+    ]
+  },
+  {
+    "objectID": "components/code.html#提示區塊中的檔名",
+    "href": "components/code.html#提示區塊中的檔名",
+    "title": "程式碼",
+    "section": "提示區塊中的檔名",
+    "text": "提示區塊中的檔名\n原生檔名可標示程式碼內容，不必另外套一層卡片。長路徑會在程式碼區域內捲動；窄畫面上的檔名則可換行。\n\n\n\n\n\n\n註釋輸出路徑範例\n\n\n\n\n\n以下通用路徑用來展示報告清單，不對應實際檔案系統。\n\n\nreports/example-run/output-manifest.txt\n\nlayout: /work/projects/example-study/runs/reference-model/exports/geometry/component-layout.svg\nresults: /work/projects/example-study/runs/reference-model/analysis/frequency-sweep/results.csv\nreport: /work/projects/example-study/runs/reference-model/reports/summary/index.html",
+    "crumbs": [
+      "元件",
+      "程式碼"
+    ]
+  },
+  {
+    "objectID": "components/code.html#限制",
+    "href": "components/code.html#限制",
+    "title": "程式碼",
     "section": "限制",
-    "text": "限制\n主題允許長識別字、DOI 或網址自動換行，讓它們留在閱讀欄內；參考文獻清單的凸排樣式則不會改動。\n請在句子中放入少量引用，不要每個子句都堆疊來源。清單應放在頁尾；章節標題應說明主張，不應承載整份參考文獻。",
+    "text": "限制\n檔名範例會讓長行在可捲動區塊內顯示。請勿為了限制閱讀欄寬度而把段落包進程式碼圍欄：內文應放在文章中，圍欄則用來呈現原始碼。",
     "crumbs": [
       "元件",
-      "參考文獻"
+      "程式碼"
     ]
   },
   {
-    "objectID": "credits.html",
-    "href": "credits.html",
-    "title": "致謝與出處",
+    "objectID": "components/headings.html",
+    "href": "components/headings.html",
+    "title": "標題",
     "section": "",
-    "text": "Askr 的視覺設計大量參考 Quartz，並將選定的樣式概念改編至 Quarto；實際參考來源與修改紀錄列於第三方來源清單。\nQuartz 提供設計參考，並非執行環境相依套件。Schibsted Grotesk、Source Sans 3 與 IBM Plex Mono 依各自的 SIL Open Font License 在本機隨附。內文刻意使用指定版本的 Source Sans 3，作為 Source Sans Pro 的後繼改編字型；標題與導覽介面則使用 Schibsted Grotesk。Lucide 圖示依 ISC 授權在本機隨附，並附上衍生自 Feather 的 MIT 授權聲明。Askr 自身原始碼採 MIT 授權，但不取代任何第三方授權條款。\n\n第三方來源清單（原文）\n隨附資產清單（原文）\nAskr MIT 授權（原文）",
+    "text": "Quarto 文章主題會在 h2 下方畫線。Askr 會移除這條線，包括錨點標題的偽元素，並清除多餘內距。標題仍使用字重 700、字距緊密的 Schibsted Grotesk。上方頁面標題是第一層標題範例。",
     "crumbs": [
-      "致謝"
+      "元件",
+      "標題"
     ]
   },
   {
-    "objectID": "gallery/layout.html",
-    "href": "gallery/layout.html",
-    "title": "版面",
+    "objectID": "components/headings.html#第二層標題沒有底線",
+    "href": "components/headings.html#第二層標題沒有底線",
+    "title": "標題",
+    "section": "第二層標題沒有底線",
+    "text": "第二層標題沒有底線\n此標題展示了這項變更：下方沒有邊框，也不會預留邊框空間。\n\n第三層標題\n用於章節中的步驟。\n\n第四層標題\n用於較小的段落區隔。第五與第六層標題沿用此字級。\n\n第五層標題\n\n第六層標題\n閱讀段落間的分隔是一般主題分隔線，不是標題底線。\n\n這條線是內容分隔線，並不附屬於標題。",
+    "crumbs": [
+      "元件",
+      "標題"
+    ]
+  },
+  {
+    "objectID": "components/headings.html#限制",
+    "href": "components/headings.html#限制",
+    "title": "標題",
+    "section": "限制",
+    "text": "限制\n主題包含一個會在閱讀欄內換成兩行的標題。若標題實際上是段落，應拆開處理：標題保持簡短，說明則放入本文。",
+    "crumbs": [
+      "元件",
+      "標題"
+    ]
+  },
+  {
+    "objectID": "components/labels.html",
+    "href": "components/labels.html",
+    "title": "標籤",
     "section": "",
-    "text": "此網站由 Askr 說明自身。以下名稱代表這些頁面使用的三種導覽角色。",
+    "text": "標籤可以放在標題下方、段落或表格中，用短文字標示文件狀態、主題或適用範圍。",
     "crumbs": [
-      "展示",
-      "版面"
+      "元件",
+      "標籤"
     ]
   },
   {
-    "objectID": "gallery/layout.html#areas",
-    "href": "gallery/layout.html#areas",
-    "title": "版面",
-    "section": "Areas",
-    "text": "Areas\n標題列項目是 Areas：Gallery、Components、Usage、Credits 與 Long list。選擇一個 Area 會切換 Page List。Area 不是頁面內的標題，也不會在左側重複列成同一批頁面。",
+    "objectID": "components/labels.html#加入標籤",
+    "href": "components/labels.html#加入標籤",
+    "title": "標籤",
+    "section": "加入標籤",
+    "text": "加入標籤\n用 .askr-label 套用標籤樣式，再加上一個色名類別。下例用深海軍藍標示「技術預覽」。\n技術預覽\n[技術預覽]{.askr-label .askr-label-navy}\n文字與顏色可各自選擇。只寫 .askr-label 時會使用石板灰。標籤文字可用 Quarto 站內搜尋找到。若要依分類篩選頁面清單，請使用 Quarto 的 categories。",
     "crumbs": [
-      "展示",
-      "版面"
+      "元件",
+      "標籤"
     ]
   },
   {
-    "objectID": "gallery/layout.html#page-list",
-    "href": "gallery/layout.html#page-list",
-    "title": "版面",
-    "section": "Page List",
-    "text": "Page List\n左欄標題為 Pages。每個項目都是目前 Area 中的一個獨立頁面。Gallery 的清單列出此概覽的同層頁面，也包含本頁。\nComponents 會列出自己的頁面，例如已儲存的 Notebook 輸出。\n單一頁面內的標題不會列在這裡。",
+    "objectID": "components/labels.html#色票",
+    "href": "components/labels.html#色票",
+    "title": "標籤",
+    "section": "色票",
+    "text": "色票\n每組色票下方列出色名；加上 .askr-label- 前綴即可使用。\n\n中性與暖灰\n石板灰 暖石灰 淺砂色\nslate · stone · sand\n\n\n綠與青\n淺薄荷綠 鼠尾草綠 橄欖綠 霧青 深松綠\nmint · sage · olive · teal · pine\n\n\n藍與紫\n淡天空藍 灰牛仔藍 深海軍藍 長春花藍紫 淺薰衣草紫 深梅紫\nsky · denim · navy · periwinkle · lavender · plum\n\n\n黃、橙與紅\n淡奶油黃 柔琥珀 淡蜜桃 陶土橘 淡玫瑰紅 深莓紅\nbutter · amber · peach · terracotta · rose · berry",
     "crumbs": [
-      "展示",
-      "版面"
+      "元件",
+      "標籤"
     ]
   },
   {
-    "objectID": "gallery/layout.html#section-list",
-    "href": "gallery/layout.html#section-list",
-    "title": "版面",
-    "section": "Section List",
-    "text": "Section List\n右欄標題為 Sections，只列出目前頁面的章節標題。本頁的 Areas、Page List、Section List、閱讀欄與 RWD 都會列在右側。",
-    "crumbs": [
-      "展示",
-      "版面"
-    ]
-  },
-  {
-    "objectID": "gallery/layout.html#閱讀欄",
-    "href": "gallery/layout.html#閱讀欄",
-    "title": "版面",
-    "section": "閱讀欄",
-    "text": "閱讀欄\n寬螢幕桌面上，文章會置中顯示。版面參考是觀看距離約 50cm 的 14 吋筆記型電腦：18px 字體、630px 欄寬，每行約 70 個字元。距離較遠的螢幕需要放大字級，才能維持相同視角。閱讀欄會隨字級放大，因此每行不會變短。低於 630px 時，文章會使用整個視窗寬度。",
-    "crumbs": [
-      "展示",
-      "版面"
-    ]
-  },
-  {
-    "objectID": "gallery/layout.html#響應式版面rwd",
-    "href": "gallery/layout.html#響應式版面rwd",
-    "title": "版面",
-    "section": "響應式版面（RWD）",
-    "text": "響應式版面（RWD）\n內容字級是文章與其標題的大小；UI 字級則是其他項目的大小，包括 Area 連結、左右側欄文字與圖示。兩種比例會各自變化。\n\n\n\n\n\n\n\n\n\n\n\n\n\n視窗寬度\n內容字級\nUI 倍率\nArea 連結\n側欄文字\n文章\n側欄\n欄間距\n\n\n\n\n992–1439\n17px\n1.08\n17px\n14px\n630px\n1280px 前為 200px，其後為 240px\n先為 16px，其後為 22px\n\n\n1440–1919\n18px\n1.15\n18px\n15px\n630px\n264px\n26px\n\n\n1920–2559\n20px\n1.27\n20px\n17px\n693px\n290px\n29px\n\n\n2560 以上\n22px\n1.4\n22px\n19px\n756px\n320px\n31px\n\n\n\n1440–1919px 是 14 吋筆記型電腦的參考範圍，內容維持 18px；此時 UI 倍率為 1.15，因此 Area 連結為 18px，圖示也依相同比例調整。更寬的範圍會依觀看距離分別調整內容與介面。這些範圍依版面寬度而定：縮放後寬度為 1920px 的 4K 螢幕會使用 1920 範圍；相同寬度的 16:9 與 16:10 螢幕則使用相同範圍。",
-    "crumbs": [
-      "展示",
-      "版面"
-    ]
-  },
-  {
-    "objectID": "gallery/rhythm.html",
-    "href": "gallery/rhythm.html",
-    "title": "閱讀節奏",
+    "objectID": "components/prose.html",
+    "href": "components/prose.html",
+    "title": "內文",
     "section": "",
-    "text": "本頁是 Gallery 內的一個章節，會列在左側清單，不會出現在標題列。\n標題列會保留 Gallery、Components、Usage 與 Credits。左側清單只列出 Gallery 中的閱讀範例。\n段落使用 Source Sans 3。閱讀欄維持與概覽頁相同的 630px 寬度，讓章節頁與上層頁面共享一致的閱讀寬度。",
+    "text": "文章連結使用字重 600，不加底線。段落中的連結會帶有低調的醒目底色；游標移入時，顏色會從連結色轉為第三層色彩。\n句子中有一個醒目連結。粗體與強調沿用內文字型。標記文字則以底色凸顯。",
     "crumbs": [
-      "展示",
-      "節奏"
+      "元件",
+      "正文"
     ]
   },
   {
-    "objectID": "license.html",
-    "href": "license.html",
-    "title": "授權條款",
-    "section": "",
-    "text": "Askr 採用下方的 MIT 授權條款。這是 Askr 專案本身的授權；使用此主題的文件站仍由各專案決定自己的授權。\n下方保留英文法律原文，與專案根目錄的 LICENSE 使用同一份來源。\n下載原始 LICENSE\nMIT License\nCopyright (c) 2026 arfiligol\nPermission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the “Software”), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:\nThe above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.\nTHE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE."
+    "objectID": "components/prose.html#link-previews",
+    "href": "components/prose.html#link-previews",
+    "title": "內文",
+    "section": "連結預覽",
+    "text": "連結預覽\n將游標移到角頻率、以鍵盤聚焦或用觸控點一下，就能先看公式與摘要。可從卡片開啟完整頁面，或按 Escape、點卡片外關閉。\n作者用 [連結文字](mathematics.qmd){.askr-preview} 啟用預覽，在目標頁用 ::: {.askr-link-summary} 標記一小段摘要。摘要可包含文字、清單和公式。要預覽的公式請直接放在段落或清單項目中。即使目標頁使用 Quarto 的其他公式排版方式，預覽卡片也會用 MathJax 顯示公式。Askr 會沿用目前頁面的 MathJax 設定，需要時才載入 MathJax。如果預覽無法載入，仍可循連結閱讀完整頁面。同站目標未提供摘要時，連結照常開啟，例如標題範例。",
+    "crumbs": [
+      "元件",
+      "正文"
+    ]
   },
   {
-    "objectID": "slides/authoring-advanced.html",
-    "href": "slides/authoring-advanced.html",
-    "title": "進階整合",
+    "objectID": "components/prose.html#清單",
+    "href": "components/prose.html#清單",
+    "title": "內文",
+    "section": "清單",
+    "text": "清單\n項目符號使用第三層色彩。\n\n無序清單\n若項目不需依序處理，請使用項目符號。\n\n結構範例\n\n文件\n\n概覽\n\n目的與功能\n支援的工作流程\n\n教學\n\n快速入門\n使用模型\n\n\n參考資料\n\n設定\n公開介面\n\n\n\n\n\n有序清單\n順序重要時，請使用有序標記。此結構依序交替使用數字、小寫英文字母，再回到數字。每個巢狀清單都有自己的順序；作者可透過 Quarto 原生 Markdown 選擇標記樣式。\n\n結構範例\n\n準備模型\n\n選擇版圖\n\n識別元件\n指派連接\n\n選擇分析方法\n\n執行工作流程\n\n檢視輸入\n執行選定的後端\n\n閱讀結果\n\n檢查報告\n記錄假設\n\n\n\n\n\n定義清單\n\n術語\n\n定義會與上方段落維持在相同的閱讀欄內。",
+    "crumbs": [
+      "元件",
+      "正文"
+    ]
+  },
+  {
+    "objectID": "components/prose.html#引文",
+    "href": "components/prose.html#引文",
+    "title": "內文",
+    "section": "引文",
+    "text": "引文\n\n引文左側的線寬為 3px，使用連結色。文字則維持內文色，不會變成淡化的旁註。",
+    "crumbs": [
+      "元件",
+      "正文"
+    ]
+  },
+  {
+    "objectID": "components/prose.html#分隔線",
+    "href": "components/prose.html#分隔線",
+    "title": "內文",
+    "section": "分隔線",
+    "text": "分隔線\n標題不會自帶這條線；作者可用 --- 明確加入。\n\n此線寬為 1px，使用內容分隔線色彩，並以完整不透明度顯示。",
+    "crumbs": [
+      "元件",
+      "正文"
+    ]
+  },
+  {
+    "objectID": "components/prose.html#限制",
+    "href": "components/prose.html#限制",
+    "title": "內文",
+    "section": "限制",
+    "text": "限制\n主題包含段落中的連結，以及閱讀欄內的巢狀清單。若段落被當作標題使用，或清單項目其實是完整章節，應改寫為標題加上簡短段落。",
+    "crumbs": [
+      "元件",
+      "正文"
+    ]
+  },
+  {
+    "objectID": "components/tables.html",
+    "href": "components/tables.html",
+    "title": "表格",
     "section": "",
-    "text": "完成 Quarto 專案或獨立 HTML教學的預覽後，再依需要加入以下功能。",
+    "text": "表頭分隔線使用裝飾性柔和色彩，寬度為 1px；本文儲存格則使用 1px 內容邊框。每個表格（包含沒有標題的 pipe table）都會加入具名且可用鍵盤聚焦的水平捲動區域。會換行的表頭使用 1.35 行高。",
+    "crumbs": [
+      "元件",
+      "表格"
+    ]
+  },
+  {
+    "objectID": "components/tables.html#符號表與密集參數表",
+    "href": "components/tables.html#符號表與密集參數表",
+    "title": "表格",
+    "section": "符號表與密集參數表",
+    "text": "符號表與密集參數表\n將沒有標題的 pipe table 包在 .askr-symbol-table 中，即可使用較窄的術語欄與較寬的說明欄。在手機上，固定版面會讓長詞自動換行。加入 .askr-table-compact 可縮小內距；加入 .askr-table-numeric 則會讓整個表格使用等寬數字。這些類別也適用於原生表格。\n::: {.askr-symbol-table .askr-table-compact .askr-table-numeric}\n| Symbol | Meaning |\n| --- | --- |\n| $\\omega_r$ | Resonator angular frequency, in radians per second. |\n:::",
+    "crumbs": [
+      "元件",
+      "表格"
+    ]
+  },
+  {
+    "objectID": "components/tables.html#閱讀長表格",
+    "href": "components/tables.html#閱讀長表格",
+    "title": "表格",
+    "section": "閱讀長表格",
+    "text": "閱讀長表格\n主題包含寬表格，以及儲存格內無法斷行的路徑或 SHA-256 值：雜湊值可能會換行，額外欄位則在表格容器內捲動。較長的說明請放在附近的內文，讓表格仍便於比較。",
+    "crumbs": [
+      "元件",
+      "表格"
+    ]
+  },
+  {
+    "objectID": "gallery/callout.html",
+    "href": "gallery/callout.html",
+    "title": "提示框範例",
+    "section": "",
+    "text": "本頁是 Gallery 中用來展示收合式提示框的章節。標題列不會因此多出一個項目。\n\n\n\n\n\n\n提示Section callout\n\n\n\n\n\n請從 Gallery 左側清單開啟此提示框。Components 有自己的清單，因此這個項目不會出現在其中。",
+    "crumbs": [
+      "展示",
+      "提示區塊"
+    ]
+  },
+  {
+    "objectID": "gallery/long-list.html",
+    "href": "gallery/long-list.html",
+    "title": "長清單",
+    "section": "",
+    "text": "此 Area 用來檢視較長的巢狀 Page List。請在窄視窗中開啟 Page List 按鈕並捲動查看。\n各群組會維持展開，讓清單長度清楚可見；較深層的項目會縮排顯示。\n此頁清單中的導覽示範沿用英文原文，例如 Quarter wave 01（原文）。",
+    "crumbs": [
+      "展示",
+      "長清單"
+    ]
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Askr",
+    "section": "",
+    "text": "Askr 是用來閱讀文件的主題：涵蓋版面尺度、字體、引用與提示框。它是供完整長篇閱讀使用的本機 askr-html 擴充套件。Quarto 原有的導覽、目錄、提示框收合、語法醒目提示、數學公式與程式執行功能都會保留，Askr 只提供克制的字體與面板樣式。這套視覺主題仍名為 Quiet Quartz。此網站如何安排區域、頁面清單與章節清單，請見版面。",
+    "crumbs": [
+      "展示",
+      "總覽"
+    ]
+  },
+  {
+    "objectID": "index.html#閱讀節奏",
+    "href": "index.html#閱讀節奏",
+    "title": "Askr",
+    "section": "閱讀節奏",
+    "text": "閱讀節奏\n內文使用 Source Sans 3，程式碼使用 IBM Plex Mono，中文與日文等文字則依本機系統後備字型順序顯示。細緻的藍綠色連結與薰衣草紫引用線刻意比文件本身更低調。\n\n\n\n\n\n\n註釋Quarto 原生功能，不是替代執行環境\n\n\n\nAskr 只負責呈現；各使用專案仍負責網站結構、Notebook 執行、數學內容、檢視器整合、存取控制與資料。",
+    "crumbs": [
+      "展示",
+      "總覽"
+    ]
+  },
+  {
+    "objectID": "index.html#行動版提示框檢視目標",
+    "href": "index.html#行動版提示框檢視目標",
+    "title": "Askr",
+    "section": "行動版提示框檢視目標",
+    "text": "行動版提示框檢視目標\n本節刻意保持精簡，適合窄螢幕閱讀。請在行動版寬度檢視標題列、圖示、巢狀面板、鍵盤焦點與本機水平溢位邊界。固定錨點為 #mobile-callout-inspection-target。\n\n\n\n\n\n\n提示無論巢狀深度為何，提示都維持藍綠色\n\n\n\n\n\n請在桌面與行動裝置上展開這個 Quarto 原生收合提示框。決定藍綠色的是提示類型，而非巢狀深度。\n\n\n\n\n\n\n重要巢狀的薰衣草紫重要提示\n\n\n\n這則重要提示在藍綠色提示框內仍維持薰衣草紫。句子刻意寫得較長，展示窄螢幕閱讀時如何自然換行，而不會造成整頁水平溢位。",
+    "crumbs": [
+      "展示",
+      "總覽"
+    ]
+  },
+  {
+    "objectID": "index.html#閱讀範例",
+    "href": "index.html#閱讀範例",
+    "title": "Askr",
+    "section": "閱讀範例",
+    "text": "閱讀範例\n\n讓頁面保持清爽\n文件設計系統應讓密集的證據更容易閱讀，不必要求每位作者都成為前端專家。重要的閱讀單位不是主視覺橫幅，而是一段文字、一格來源、一則審慎的註記，以及它們之間留白。\n英文與繁體中文版文件直接展示各種元件的排版。請見語言選擇器，了解如何為自己的網站設定相同的雙語結構。\n作者可在元件了解撰寫方式與邊界案例，再到使用指南了解專案如何設定 Askr。",
+    "crumbs": [
+      "展示",
+      "總覽"
+    ]
+  },
+  {
+    "objectID": "notebook-output.html",
+    "href": "notebook-output.html",
+    "title": "已儲存的 Notebook 輸出",
+    "section": "",
+    "text": "此頁會在文件網站建置時執行一個簡短的公開算術範例。同一項計算也收錄在此版本的 Notebook 原始檔（英文）；該檔案的輸出來自在本機執行這個 Notebook。\nvalues = [3, 5, 8]\ntotal = sum(values)\nprint(f\"Saved notebook output: {values} -&gt; {total}\")\n\nSaved notebook output: [3, 5, 8] -&gt; 16\n輸出刻意保持簡單：它展示 Notebook 式輸出區域確實可用，但不載入科學運算工作負載，也不會要求使用者執行 Notebook。",
+    "crumbs": [
+      "元件",
+      "儲存的 Notebook 輸出"
+    ]
+  },
+  {
+    "objectID": "notebook-output.html#限制",
+    "href": "notebook-output.html#限制",
+    "title": "已儲存的 Notebook 輸出",
+    "section": "限制",
+    "text": "限制\n主題會在文章寬度內顯示簡短列印結果。若儲存格會輸出寬表格或多頁診斷內容，應將其儲存為獨立產物，再於頁面摘要，而不是整份貼上。",
+    "crumbs": [
+      "元件",
+      "儲存的 Notebook 輸出"
+    ]
+  },
+  {
+    "objectID": "slides/authoring-bilingual.html",
+    "href": "slides/authoring-bilingual.html",
+    "title": "雙語簡報與互動圖表",
+    "section": "",
+    "text": "完成 Quarto 專案或獨立 HTML教學的預覽後，再依需要加入以下功能。要封裝或發布簡報，請看交付。",
     "crumbs": [
       "簡報",
-      "教學",
-      "進階整合"
+      "寫作",
+      "雙語簡報與互動圖表"
     ]
   },
   {
-    "objectID": "slides/authoring-advanced.html#paired-languages",
-    "href": "slides/authoring-advanced.html#paired-languages",
-    "title": "進階整合",
+    "objectID": "slides/authoring-bilingual.html#paired-languages",
+    "href": "slides/authoring-bilingual.html#paired-languages",
+    "title": "雙語簡報與互動圖表",
     "section": "配對不同語言的簡報",
     "text": "配對不同語言的簡報\n中英文兩份簡報的對應投影片請使用相同且唯一的 id，並在兩份簡報各放一條指向另一個語言版本的同站連結。切換語言時，會保留目前投影片、配色及亮暗模式。對應投影片也共用同一則講者備忘錄。\n使用 Quarto 時，請把語言連結加在 askr-revealjs 下。例如，放在 zh-TW/ 的繁中簡報可以指向相鄰 en/ 資料夾中的英文簡報。\nformat:\n  askr-revealjs:\n    include-in-header:\n      - text: |\n          &lt;link rel=\"alternate\" hreflang=\"en\" href=\"../en/slides.html\"&gt;\n在英文簡報設定 hreflang=\"zh-TW\"，並連回繁中 slides.html。直接編輯 HTML 時，將同樣的連結放在兩份文件的 &lt;head&gt;，並使用實際檔名，例如 index.html。",
     "crumbs": [
       "簡報",
-      "教學",
-      "進階整合"
+      "寫作",
+      "雙語簡報與互動圖表"
     ]
   },
   {
-    "objectID": "slides/authoring-advanced.html#plotly-integration",
-    "href": "slides/authoring-advanced.html#plotly-integration",
-    "title": "進階整合",
+    "objectID": "slides/authoring-bilingual.html#plotly-integration",
+    "href": "slides/authoring-bilingual.html#plotly-integration",
+    "title": "雙語簡報與互動圖表",
     "section": "讓 Plotly 圖表配合主題與講者檢視",
-    "text": "讓 Plotly 圖表配合主題與講者檢視\n重繪互動式圖表時，可從文件根元素讀取 data-askr-theme 並監聽 askr:theme-change。圖表背景、文字和座標軸可使用 Askr 的配色變數。 Askr 圖表配色變數。\n若要從講者視窗的目前投影片預覽同步 Plotly 懸停提示，請為傳入 Plotly.newPlot 的元素設定固定 id 並加上 data-askr-presenter-hover。中英文頁應維持相同的資料序列與資料點順序。這項功能支援使用 closest 模式的直角座標長條圖與散佈圖。",
+    "text": "讓 Plotly 圖表配合主題與講者檢視\n固定的科學圖像（例如電路示意圖或已量測的圖表）用靜態圖（SVG 或圖片）；需要讓觀眾停在圖上讀值、縮放或調整參數時才用 Plotly。浮接式 2Q1C 教材各用了一個。Askr 不內建 Plotly；請像該教材一樣，在自己的 include-in-header 載入固定版本。\n重繪互動式圖表時，可從文件根元素讀取 data-askr-theme 並監聽 askr:theme-change。圖表背景、文字和座標軸可使用 Askr 的配色變數。 Askr 圖表配色變數。\n若要從講者視窗的目前投影片預覽同步 Plotly 懸停提示，請為傳入 Plotly.newPlot 的元素設定固定 id 並加上 data-askr-presenter-hover。中英文頁應維持相同的資料序列與資料點順序。這項功能僅支援使用 closest 模式的直角座標長條圖與散佈圖；其他圖表類型不會同步。",
     "crumbs": [
       "簡報",
-      "教學",
-      "進階整合"
+      "寫作",
+      "雙語簡報與互動圖表"
     ]
   },
   {
-    "objectID": "slides/authoring-advanced.html#quarto-portable",
-    "href": "slides/authoring-advanced.html#quarto-portable",
-    "title": "進階整合",
-    "section": "封裝自訂 Quarto 簡報供離線播放",
-    "text": "封裝自訂 Quarto 簡報供離線播放\n要建置文件站的 2Q1C 可攜範例，先執行 quarto render，再執行 python3 _scripts/build_2q1c_portable.py。中英文範例各有自己的下載入口。\n以下是維護者建置流程：將兩種語言簡報的資源與 MathJax 嵌入，準備固定版本資源，再與本機 Speaker View 外殼及 Askr wrapper 封裝。請在已建置一般網站、含 _site 的 Askr 原始碼庫執行 Python 腳本，並將每個 &lt;...&gt; 替換成專案路徑。資源準備與封裝目前需要在 Quarto 1.11.9 建置環境執行。\nquarto render &lt;英文來源.qmd&gt; --to askr-revealjs -M embed-resources:true -M self-contained-math:true\nquarto render &lt;繁體中文來源.qmd&gt; --to askr-revealjs -M embed-resources:true -M self-contained-math:true\npython3 _scripts/prepare_slides_assets.py --quarto-site _site --out &lt;新的資源資料夾&gt;\npython3 _scripts/package_slides.py \\\n  --en-html &lt;已嵌入資源的英文簡報.html&gt; \\\n  --zh-tw-html &lt;已嵌入資源的繁中簡報.html&gt; \\\n  --speaker-shell _site/site_libs/revealjs/plugin/notes/speaker-view.html \\\n  --wrapper-js _extensions/askr/slides-portable.js \\\n  --assets-dir &lt;新的資源資料夾&gt;/assets \\\n  --licenses-dir &lt;新的資源資料夾&gt;/licenses \\\n  --deck-id &lt;固定的簡報識別碼&gt; \\\n  --starting-locale zh-TW \\\n  --output &lt;可攜式簡報.html&gt;\n將輸出檔放到發布網站，再於兩種語言來源檔的 askr-revealjs 設定下，以相對路徑加入 include-in-header。請提供一條指向同站已部署 .html 封裝檔的連結，讓講者檔案選單可顯示匯出 HTML。\nformat:\n  askr-revealjs:\n    include-in-header:\n      - text: |\n          &lt;link rel=\"askr-portable-html\" href=\"../assets/portable-deck.html\"&gt;\n從每份簡報輸出目錄到同一個網站封裝檔的相對路徑可能不同。分享前，請分別開啟兩種語言的簡報及講者檢視，確認選單能下載檔案，並實際開啟檢查。",
+    "objectID": "slides/authoring-bilingual.html#quarto-portable",
+    "href": "slides/authoring-bilingual.html#quarto-portable",
+    "title": "雙語簡報與互動圖表",
+    "section": "封裝與離線播放",
+    "text": "封裝與離線播放\n封裝說明已搬到「交付」，這裡保留指標，讓舊錨點的連結仍能找到去處。請看封裝自訂 Quarto 簡報、在沙箱檢視器中檢視與重建可編輯的 HTML 入門範本。",
     "crumbs": [
       "簡報",
-      "教學",
-      "進階整合"
+      "寫作",
+      "雙語簡報與互動圖表"
     ]
   },
   {
-    "objectID": "slides/authoring-advanced.html#rebuild-html-starter",
-    "href": "slides/authoring-advanced.html#rebuild-html-starter",
-    "title": "進階整合",
-    "section": "重建可編輯的 HTML 入門範本",
-    "text": "重建可編輯的 HTML 入門範本\n建置 Askr 文件站後，在 Askr 原始碼庫執行以下命令。請使用新的輸出目錄。產出的 HTML 專案可用文字編輯器修改，並透過本機 HTTP 預覽。\npython3 _scripts/prepare_html_starter.py --quarto-site _site --out /tmp/askr-starter-assets\npython3 _scripts/build_html_starter.py --deps /tmp/askr-starter-assets --out /tmp/askr-standalone-html-minimal",
-    "crumbs": [
-      "簡報",
-      "教學",
-      "進階整合"
-    ]
-  },
-  {
-    "objectID": "slides/authoring-advanced.html#檢查列印結果",
-    "href": "slides/authoring-advanced.html#檢查列印結果",
-    "title": "進階整合",
-    "section": "檢查列印結果",
-    "text": "檢查列印結果\n等公式與圖片載入後再列印，並檢查 PDF 有無裁切。若互動圖表在列印時尚未顯示，請另外提供靜態圖。 Reveal 匯出 PDF。",
-    "crumbs": [
-      "簡報",
-      "教學",
-      "進階整合"
-    ]
-  },
-  {
-    "objectID": "slides/authoring-quarto.html",
-    "href": "slides/authoring-quarto.html",
-    "title": "Quarto 專案",
+    "objectID": "slides/authoring-motion.html",
+    "href": "slides/authoring-motion.html",
+    "title": "動畫與縮時回放",
     "section": "",
-    "text": "建立一份 .qmd 教材，建置文章與投影片兩種格式。公式、圖片與講者備註都放在同一份可編輯來源。",
+    "text": "askr-revealjs 格式與獨立 HTML 入門範例內建一個小型動畫 runtime，提供三種工具：\n本頁的例子在 slides/motion-examples/ 這份簡報裡執行。點進例子後，用方向鍵逐步播放。",
     "crumbs": [
       "簡報",
-      "教學",
-      "Quarto"
+      "寫作",
+      "動畫與縮時回放"
     ]
   },
   {
-    "objectID": "slides/authoring-quarto.html#安裝-askr-並準備教材資料夾",
-    "href": "slides/authoring-quarto.html#安裝-askr-並準備教材資料夾",
-    "title": "Quarto 專案",
-    "section": "1. 安裝 Askr 並準備教材資料夾",
-    "text": "1. 安裝 Askr 並準備教材資料夾\n在 Quarto 專案目錄安裝正式版擴充套件，並建立教材與本機圖片資料夾。\nquarto add arfiligol/askr@v0.19.0 --no-prompt\nmkdir -p lesson/assets\n下載浮接電路 SVG 到 lesson/assets/，並命名為 circuit.svg。圖片與教材放在一起，發布文章、簡報及其資源資料夾時就能一併攜帶。",
+    "objectID": "slides/authoring-motion.html#rules",
+    "href": "slides/authoring-motion.html#rules",
+    "title": "動畫與縮時回放",
+    "section": "原則",
+    "text": "原則\n\n動畫是為了說明變化。 每段動畫只呈現一個原因與它的結果，例如能量在兩項之間移動，或工作在等審查。若靜止畫面就能說清楚，就不要動。\n每個圖形都要有靜止畫面。 列印、減少動態效果與講者預覽只會顯示這個畫面，所以它本身就要能傳達重點。\n同一個顏色代表同一個量。 強調色把同一個量串起來，橫跨公式、圖形與文字。同一張投影片上，不要拿它表示別的東西。\n步驟跟著 fragment 走。 步驟數由投影片上的 fragment 決定。離開投影片時動畫停止，回來時從頭重播。",
     "crumbs": [
       "簡報",
-      "教學",
-      "Quarto"
+      "寫作",
+      "動畫與縮時回放"
     ]
   },
   {
-    "objectID": "slides/authoring-quarto.html#建立-lessonindex.qmd",
-    "href": "slides/authoring-quarto.html#建立-lessonindex.qmd",
-    "title": "Quarto 專案",
-    "section": "2. 建立 lesson/index.qmd",
-    "text": "2. 建立 lesson/index.qmd\n將以下範例複製到該檔案。YAML 宣告兩種輸出格式；內文使用章節標題、圖文雙欄、短推導、講者備註與表格版型。\n---\ntitle: \"浮接電路的正常模態\"\nsubtitle: \"雙量子位元與單一耦合器的小訊號模型\"\nauthor: \"作者姓名\"\ndate: \"2026-12-08\"\nlang: zh-TW\nformat:\n  askr-html:\n    format-links: false\n    html-math-method:\n      method: mathjax\n      url: https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js\n  askr-revealjs:\n    output-file: slides.html\n    slide-level: 3\n    footer: \"電路筆記 · 來源與講稿見備註\"\n    slide-number: c\n---\n\n::: {.content-hidden when-format=\"revealjs\"}\n[開啟簡報](slides.html){.btn .btn-outline-secondary}\n:::\n\n## 電路模型 {.askr-section}\n\n### 將每個島視為節點\n\n:::: {.columns}\n\n::: {.column width=\"56%\"}\n![浮接電路的概念拓撲圖。](assets/circuit.svg){fig-alt=\"兩個量子位元島透過耦合器連接；各島以電容耦合至焊墊與參考環境。\"}\n:::\n\n::: {.column width=\"42%\"}\n縮約電路之前，先保留每個浮接島及其對參考端的電容。縮約座標必須根據完整網路及電荷約束推導。\n\n::: {.askr-row-guides}\n\n| 電路部分 | 作用 |\n|:--|:--|\n| 量子位元支路 | 提供非線性電感與並聯電容 |\n| 耦合器焊墊 | 以電容耦合兩個量子位元 |\n| 參考端 | 完成電容模型 |\n\n:::\n:::\n\n::::\n\n### 在穩定工作點附近線性化\n\n對小訊號磁通偏差 $\\boldsymbol\\Phi$，無損線性化電路滿足\n\n::: {.askr-derivation}\n\n$$\n\\mathbf C\\ddot{\\boldsymbol\\Phi}+\\mathbf K\\boldsymbol\\Phi=0。\n$$ {#eq-circuit-motion}\n\n其中 $\\mathbf C$ 是電容矩陣，$\\mathbf K$ 是位能對磁通的 Hessian。代入諧振模態 $\\boldsymbol\\Phi(t)=\\mathbf v_m e^{i\\omega_m t}$，可得\n\n$$\n\\mathbf K\\mathbf v_m=\\omega_m^2\\mathbf C\\mathbf v_m。\n$$ {#eq-normal-mode}\n\n將諧振形式代入 @eq-circuit-motion，即得到廣義本徵值問題 @eq-normal-mode。其本徵值給出候選角頻率與各島的相對分布；單靠頻率無法決定局部電場。\n\n:::\n\n::: {.notes}\n解讀模態前，先說明工作點與座標慣例。這裡採用無損小訊號模型，不用來預測器件壽命。\n:::\n\n## 用適當的模型解讀模態 {#field-and-energy .askr-section}\n\n### 區分頻率與局部電場\n\n| 階段 | 結果 | 還需要什麼 |\n|:--|:--|:--|\n| 電路模型 | 候選頻率與模態形狀 | 靜電場解 |\n| 場重建 | 由端點響應組合出的空間電場 | 明確定義的材料區域 |\n| 區域電能 | 指定區域內的參與率 | 用於估算壽命的損耗參數 |\n圖片與說明適合用 .columns 並排；精簡比較可用 .askr-row-guides；公式需要緊湊排版時，可用 .askr-derivation 群組呈現。每張投影片聚焦在論述的一個步驟。",
+    "objectID": "slides/authoring-motion.html#step-stage",
+    "href": "slides/authoring-motion.html#step-stage",
+    "title": "動畫與縮時回放",
+    "section": "步驟舞台",
+    "text": "步驟舞台\n\n以完整大小開啟這個例子\n步驟舞台在原地變化。每一個 fragment 步驟加上一部分，不必換頁：\n::: {data-askr-steps=\"\"}\n$$H=\\class{askr-hl-1}{\\frac{Q^2}{2C}}+\\class{askr-hl-2}{\\frac{\\Phi^2}{2L}}$$\n\n[第一項是電容裡的能量。]{.askr-hl-1 data-askr-from=\"1\"}\n\n[第二項是電感裡的能量。]{.askr-hl-2 data-askr-from=\"2\"}\n:::\n\n::: {.fragment .askr-cue}\n:::\n\n::: {.fragment .askr-cue}\n:::\n各屬性的作用：\n\ndata-askr-steps 標出舞台容器。\n\nruntime 會在容器上設定 data-askr-step，值是投影片上已顯示的 fragment 步驟數，從 0 開始。\n共用同一個 data-fragment-index 的 fragment 算一步。\n\ndata-askr-from=\"n\" 標出容器裡的一部分。\n\n第 n 步之前，這部分隱藏，但保留位置。\n到第 n 步時，它在 --askr-motion-base 時間內淡入，runtime 也會在它上面加上 data-askr-reached。\n\n空的 .fragment.askr-cue 只推進一步，本身不顯示任何內容。\n\n其他變化可以寫 CSS，例如選取 [data-askr-step=\"2\"] .term。在獨立 HTML 中用法相同，每個 cue 寫成 &lt;div class=\"fragment askr-cue\"&gt;&lt;/div&gt;。",
     "crumbs": [
       "簡報",
-      "教學",
-      "Quarto"
+      "寫作",
+      "動畫與縮時回放"
     ]
   },
   {
-    "objectID": "slides/authoring-quarto.html#從同一份來源建置兩種格式",
-    "href": "slides/authoring-quarto.html#從同一份來源建置兩種格式",
-    "title": "Quarto 專案",
-    "section": "3. 從同一份來源建置兩種格式",
-    "text": "3. 從同一份來源建置兩種格式\nquarto render lesson/index.qmd --to all\nQuarto 會在專案設定的輸出目錄中，將兩份 HTML 放在同一個位置。一般網站專案若設定 output-dir: _site，輸出路徑會是 _site/lesson/index.html 與 _site/lesson/slides.html。簡報工具列的返回文章會開啟旁邊的 index.html。部署時請發布整個輸出目錄（通常是 _site/），不要只發布 lesson/：教材資源以及 Reveal.js、Bootstrap 等共用程式庫可能分別放在網站輸出目錄的不同位置，例如 site_libs/。",
+    "objectID": "slides/authoring-motion.html#scripted-figure",
+    "href": "slides/authoring-motion.html#scripted-figure",
+    "title": "動畫與縮時回放",
+    "section": "腳本圖形",
+    "text": "腳本圖形\n\n以完整大小開啟這個例子\n腳本圖形由兩部分組成：一個帶有 data-askr-motion=\"名稱\" 的元素，以及定義這個名稱的程式。要讓圖形參與步驟，把它放進步驟舞台：\n::: {data-askr-steps=\"\"}\n::: {data-askr-motion=\"phasor\"}\n:::\n:::\n\n::: {.fragment .askr-cue}\n:::\n程式要在 Askr 自己的 script 之後載入。Quarto 簡報中，文件的 include-after-body 會排在它們後面：\nformat:\n  askr-revealjs:\n    include-after-body:\n      - text: |\n          &lt;script src=\"assets/phasor.js\"&gt;&lt;/script&gt;\n以下是範例中的完整圖形：\n// A phasor turns a quarter turn per second. Step 1 adds its shadow on the\n// horizontal axis, which moves as cos θ. The resting frame is θ = 45°.\nAskrMotion.define(\"phasor\", (host, ctx) =&gt; {\n  host.innerHTML = `\n    &lt;svg viewBox=\"-130 -110 260 220\" width=\"520\" height=\"440\" role=\"img\" style=\"display: block; margin: 0 auto\"\n         aria-label=\"A phasor turning at constant speed, and its shadow on the horizontal axis\"&gt;\n      &lt;circle r=\"90\" fill=\"none\" stroke=\"currentColor\" stroke-opacity=\".35\" stroke-width=\"2\"/&gt;\n      &lt;line x1=\"-120\" x2=\"120\" stroke=\"currentColor\" stroke-opacity=\".35\" stroke-width=\"2\"/&gt;\n      &lt;g class=\"askr-hl-2\" data-askr-from=\"1\"&gt;\n        &lt;line class=\"shadow\" stroke=\"currentColor\" stroke-width=\"2\" stroke-dasharray=\"4 5\"/&gt;\n        &lt;circle class=\"foot\" r=\"7\" fill=\"currentColor\"/&gt;\n      &lt;/g&gt;\n      &lt;g class=\"askr-hl-1\"&gt;\n        &lt;line class=\"arm\" stroke=\"currentColor\" stroke-width=\"4\" stroke-linecap=\"round\"/&gt;\n        &lt;circle class=\"tip\" r=\"8\" fill=\"currentColor\"/&gt;\n      &lt;/g&gt;\n    &lt;/svg&gt;`;\n  const part = (name) =&gt; host.querySelector(`.${name}`);\n  const REST = Math.PI / 4;\n  let angle = REST;\n\n  const draw = () =&gt; {\n    const x = 90 * Math.cos(angle);\n    const y = -90 * Math.sin(angle);\n    part(\"arm\").setAttribute(\"x2\", x);\n    part(\"arm\").setAttribute(\"y2\", y);\n    part(\"tip\").setAttribute(\"cx\", x);\n    part(\"tip\").setAttribute(\"cy\", y);\n    part(\"shadow\").setAttribute(\"x1\", x);\n    part(\"shadow\").setAttribute(\"y1\", y);\n    part(\"shadow\").setAttribute(\"x2\", x);\n    part(\"foot\").setAttribute(\"cx\", x);\n  };\n\n  draw();\n  return {\n    start() {\n      ctx.frame((seconds) =&gt; {\n        angle = REST + (Math.PI / 2) * seconds;\n        draw();\n      });\n    },\n    stop() {\n      angle = REST;\n    },\n    still() {\n      angle = REST;\n      draw();\n    }\n  };\n});\nAskrMotion.define(name, factory) 為每個名稱登錄一次；同一個名稱再定義一次會拋出錯誤。對每個相符的元素，runtime 會在它的投影片第一次出現時呼叫 factory(element, ctx)。factory 可以回傳下列方法，每一個都可以省略：\n\n\n\n\n\n\n\n方法\nruntime 何時呼叫\n\n\n\n\nstart()\n每次進入投影片、而且畫面可以動的時候。\n\n\nstep(k)\n在 start() 之後，以及每次 fragment 改變時。k 是投影片目前的步驟。\n\n\nstop()\n離開投影片時。runtime 已經先取消這個圖形的 frame 迴圈。\n\n\nstill()\n靜止畫面中，在 step(k) 之後呼叫，畫出第 k 步的靜止畫面。\n\n\nredraw()\n配色或亮暗改變時；圖形若在別張投影片上，則在它的投影片再次出現時、start() 之前呼叫。用 currentColor 與 askr-hl-* class 上色的圖形，不需要這個方法也會換色。\n\n\n\n圖形透過 ctx 取得 runtime 提供的東西：\n\n\n\n\n\n\n\n成員\n意思\n\n\n\n\nctx.frame(callback)\n啟動一個 frame 迴圈。callback(seconds) 收到迴圈開始後經過的秒數。迴圈只在投影片是目前頁、而且不是靜止畫面時執行。回傳一個可以取消它的函式。\n\n\nctx.still\n列印、減少動態效果與講者預覽時為 true。\n\n\nctx.reduced\n觀眾要求減少動態效果時為 true。\n\n\nctx.locale\n\"en\" 或 \"zh-TW\"，依 &lt;html lang&gt; 判斷。\n\n\nctx.color(name)\n投影片顏色目前的值：accent、text、muted、surface、line、bg 或 hl-1 到 hl-4。畫 canvas 時用它；SVG 與 HTML 可以直接用 class。\n\n\n\nAskr 會自動處理滑桿：簡報載入時，它會在每個 input[type=range] 與每個帶 data-askr-presenter-sync 的控制項加上 data-prevent-swipe，所以觸控拖曳它們時不會順便換頁。自訂的拖曳控制項，例如拖曳快轉的區域，仍要在它本身或外層容器自己加 data-prevent-swipe；否則在觸控螢幕上拖曳超過約 40 px 時，Reveal 的觸控換頁會跟著換到別張投影片。時間軸已經在自己身上加了這個屬性。\nReveal 有時會複製投影片：\n\n每個 fragment 印成一頁時（pdf-separate-fragments，純 Reveal.js 預設開啟），每一步複製一份；\n離開捲動檢視時。\n\n每份複製都有自己的實例，從乾淨的元素重新建立。第一次建立前，runtime 會把元素的作者原始標記存進緊鄰它前方的惰性 &lt;template&gt;，複製出來的元素會先依這個 template 還原。請只在 element 之內建立內容與查找元素，不要依賴元素的 id。\n一個圖形出錯，只會停下那個圖形。runtime 只記錄一次錯誤，並在元素上設定 data-askr-motion-state=\"error\"。狀態值有 running、still、stopped 與 error。",
     "crumbs": [
       "簡報",
-      "教學",
-      "Quarto"
+      "寫作",
+      "動畫與縮時回放"
     ]
   },
   {
-    "objectID": "slides/authoring-quarto.html#預覽並檢查結果",
-    "href": "slides/authoring-quarto.html#預覽並檢查結果",
-    "title": "Quarto 專案",
-    "section": "4. 預覽並檢查結果",
-    "text": "4. 預覽並檢查結果\n在專案根目錄執行 quarto preview .，開啟教材文章和簡報，再以實際播放尺寸檢查投影片。使用工具列逐一查看 Spring Glass、Tech Slate、Nordic Calm、Coffee Terminal 四套主題的亮暗模式。確認封面、章節頁、圖片與表格位置、兩個公式編號及連結、講者檢視頁備註、返回文章連結，以及窄螢幕上的版面。修改 index.qmd 後重新建置並複查。",
+    "objectID": "slides/authoring-motion.html#tokens",
+    "href": "slides/authoring-motion.html#tokens",
+    "title": "動畫與縮時回放",
+    "section": "強調色與動態 token",
+    "text": "強調色與動態 token\n四個強調色用來把同一個量串起來，橫跨公式、圖形與文字。在每種配色與亮暗模式下，它們對投影片背景的對比都至少 4.5:1，而且和該配色的主色分得開。\n\n\n\n\n\n\n\n位置\n用 hl-1 上色的寫法\n\n\n\n\nMathJax\n\\class{askr-hl-1}{\\frac{Q^2}{2C}}\n\n\nMarkdown 文字\n[電容]{.askr-hl-1}\n\n\nHTML 或 SVG\nclass=\"askr-hl-1\"；SVG 圖形再加 fill=\"currentColor\" 或 stroke=\"currentColor\"\n\n\nCSS 或 canvas\nvar(--askr-slide-hl-1) 或 ctx.color(\"hl-1\")\n\n\n\n動態 token 決定時間長短。列印與減少動態效果時，三個時長都會變成 0ms。\n\n\n\n\n\n\n\n\nToken\n值\n用途\n\n\n\n\n--askr-motion-fast\n200ms\nfragment 淡入，和 Reveal 原本的時間相同。\n\n\n--askr-motion-base\n450ms\n步驟舞台中各部分的出現。\n\n\n--askr-motion-slow\n900ms\n圖形中較長的變化。\n\n\n--askr-motion-ease\ncubic-bezier(.2, .7, .2, 1)\n步驟舞台與圖形的緩動曲線。\n\n\n\n每個強調色在各配色中的色值，列在設計 token 頁。",
     "crumbs": [
       "簡報",
-      "教學",
-      "Quarto"
+      "寫作",
+      "動畫與縮時回放"
     ]
   },
   {
-    "objectID": "slides/authoring-quarto.html#選擇並調整版型",
-    "href": "slides/authoring-quarto.html#選擇並調整版型",
-    "title": "Quarto 專案",
-    "section": "5. 選擇並調整版型",
-    "text": "5. 選擇並調整版型\n\n\n\n\n\n\n\n投影片內容\nAskr 寫法\n\n\n\n\n封面\n在 YAML 設定 title、subtitle、author 和 date。作者與日期請簡短呈現。\n\n\n章節頁\n在二級標題（##）加上 .askr-section。\n\n\n圖文並排\n用 .columns 包住 .column 區塊並明確設定欄寬；圖說與圖片放在一起。\n\n\n比較內容\n將 Markdown 表格包在 .askr-row-guides 或 .askr-soft-bands 中。\n\n\n公式推導\n用 .askr-derivation 群組相關公式與假設，並為編號公式設定固定 ID。\n\n\n講者提示\n將給講者的提示與提問放入 ::: {.notes}。\n\n\n\n章節頁標題會成為後續投影片的頁首標籤。可在 askr-revealjs 格式設定中加入 Reveal 的 footer 與 slide-number。主題與亮暗模式由工具列選擇，網址也會記錄目前選項，例如 slides.html?theme=spring-glass&mode=dark。",
+    "objectID": "slides/authoring-motion.html#timeline",
+    "href": "slides/authoring-motion.html#timeline",
+    "title": "動畫與縮時回放",
+    "section": "縮時時間軸",
+    "text": "縮時時間軸\n\n以完整大小開啟這個例子\n內建圖形 askr-timeline 回放一段工作紀錄。紀錄是放在投影片裡的 JSON，簡報不會用 fetch 讀取，所以直接開啟本機檔案、或打包成 portable HTML 後也能播放。JSON 可以放在獨立檔案，由 Quarto 在 render 時帶入：\n::: {data-askr-motion=\"askr-timeline\"}\n```{=html}\n&lt;script type=\"application/json\"&gt;\n{{&lt; include assets/timeline.json &gt;}}\n&lt;/script&gt;\n```\n:::\n時間軸每個問題一列，列名寫這項工作解決了什麼。問題列上方可以加一條細的協調列，下方可以加一條發布列。同一個問題的所有事情，都畫在同一列、同一條時間軸上：\n\n工作進行與等待檢查或審查的時段；\n檢查結果；\n審查與它找到的問題；\nPR 開出與合併的時間點。\n\n播放控制：\n\n「播放」與「暫停」開始或停住播放。\n在圖上拖曳可以快轉或倒轉。\n點里程碑清單中的項目，會跳到那個時間點。\n\n清單會標出播放頭已經經過的里程碑，並強調最近的一個。靜止畫面是終點狀態。\n\n標籤寫給人看\n每個問題與每個事件都要有一個簡短的 label，寫給觀眾看。用白話寫出解決的問題或結果，最好不超過六個詞，例如「給新讀者的 repo 地圖」、「共用的建置模組」、「每個 PR 都有檢查」、「發布 v0.18.3」。\n標籤不寫單號（「#101」），也不寫動作（「合併 PR #101」）。編號放在 refs，連結放在 url；投影片上的編號以小字、淡色顯示，或出現在滑鼠提示中。標籤是作者寫好的資料；agent 工作的回顧由 Lead 撰寫。時間軸不會從 GitHub 標題自動產生標籤。請用 {\"en\": …, \"zh-TW\": …} 寫兩種語言，時間軸會依 &lt;html lang&gt; 選用。\n\n\naskr-timeline/1 的欄位\n\n\n\n\n\n\n\n\n欄位\n必填\n意思\n\n\n\n\nschema\n是\n固定為 \"askr-timeline/1\"。\n\n\ntitle\n否\n圖形的無障礙名稱（標籤）。\n\n\ntimezone\n是\n所有顯示時間使用的 IANA 時區，例如 \"Asia/Taipei\"。\n\n\ninterval.start、interval.end\n是\n回放的時段，ISO 8601 時間，需帶 Z 或時差。\n\n\nplayback\n否\n整段播放所需秒數，預設 24。\n\n\ncoordination.label\n否\n加上頂端的細協調列，放規劃與決定。\n\n\nproblems[]\n是\n每個問題一列，依顯示順序排列。\n\n\nproblems[].id\n是\n唯一的 id；coordination 與 release 保留給特殊列使用。\n\n\nproblems[].label\n是\n這項工作解決了什麼，六個詞以內（標籤）。\n\n\nproblems[].refs[]\n否\n次要的參照：kind（issue 或 pr）、number 與 url。\n\n\nrelease.label\n否\n加上底部的發布列，放發布與部署。\n\n\nevents[].problem\n是\n事件所在的列：問題的 id、coordination 或 release。\n\n\nevents[].type\n是\n發生了什麼，見下一張表。\n\n\nevents[].start、events[].end\n是；只有時段需要 end\nISO 8601 時間，需帶 Z 或時差。\n\n\nevents[].label\n是\n用白話寫的結果（標籤），會出現在滑鼠提示與里程碑清單中。\n\n\nevents[].outcome\n否\ncheck 可為 success、failure、cancelled；review 可為 findings、clean。\n\n\nevents[].url\n否\n事件出處的紀錄，標記會連到這裡。\n\n\nevents[].milestone\n否\n設為 true 時，事件會列入里程碑清單。在協調列與發布列，標籤也會顯示在標記上方。\n\n\ncounters[]\n否\n在圖旁計算已完成的事件數：先寫 label，再用 type、outcome、problem 中的任意幾個篩選。加上 total: true 會顯示「完成數/總數」。\n\n\ncaption.text、caption.url\n否\n圖下方的一行說明，通常寫紀錄的出處。\n\n\n\n標籤可以是字串，也可以是物件 {\"en\": …, \"zh-TW\": …}。\n\n\n\n\n\n\n\n\n類型\n種類\n畫法\n\n\n\n\nwork\n時段\n實心主色長條。\n\n\nwait\n時段\n淡色主色長條，表示在等待檢查或審查。\n\n\ncheck\n時段\n結果出來時，在長條上方畫一個短刻度。成功用 hl-1，失敗用 hl-3，取消的檢查只畫外框。\n\n\nreview\n時段\n長條下方的細 hl-2 條。若結果是 findings，結尾會有一個 hl-3 菱形。\n\n\ndeploy\n時段\nhl-4 長條。\n\n\nopen\n時間點\n空心圓，例如 PR 開出。\n\n\nmerge\n時間點\n實心圓點。\n\n\nrelease\n時間點\n主色菱形。\n\n\nnote\n時間點\n短刻度，例如協調列上的一個決定。\n\n\n\n下面這份最小紀錄，和上方範例取自同一批 GitHub 紀錄，只含一個問題、一次檢查與合併：\n{\n  \"schema\": \"askr-timeline/1\",\n  \"timezone\": \"Asia/Taipei\",\n  \"interval\": { \"start\": \"2026-12-08T18:00:00Z\", \"end\": \"2026-12-08T18:06:00Z\" },\n  \"problems\": [\n    {\n      \"id\": \"build-module\",\n      \"label\": { \"en\": \"One shared build module\", \"zh-TW\": \"共用的建置模組\" },\n      \"refs\": [{ \"kind\": \"pr\", \"number\": 100, \"url\": \"https://github.com/arfiligol/askr/pull/100\" }]\n    }\n  ],\n  \"events\": [\n    { \"problem\": \"build-module\", \"type\": \"work\", \"start\": \"2026-12-08T18:01:24Z\", \"end\": \"2026-12-08T18:05:30Z\",\n      \"label\": { \"en\": \"Working\", \"zh-TW\": \"進行中\" } },\n    { \"problem\": \"build-module\", \"type\": \"check\", \"start\": \"2026-12-08T18:02:14Z\", \"end\": \"2026-12-08T18:05:10Z\",\n      \"outcome\": \"success\", \"label\": \"gallery passed\",\n      \"url\": \"https://github.com/arfiligol/askr/actions/runs/48125376138/job/147686819225\" },\n    { \"problem\": \"build-module\", \"type\": \"merge\", \"start\": \"2026-12-08T18:05:30Z\",\n      \"label\": { \"en\": \"merged\", \"zh-TW\": \"已合併\" }, \"milestone\": true,\n      \"url\": \"https://github.com/arfiligol/askr/pull/100\" }\n  ]\n}\n不符合這些規則的紀錄會讓圖形停止。runtime 會記錄錯誤並指出欄位，例如 askr-timeline: events[3] needs a label。JSON 裡不可以出現 &lt;/script&gt; 這段文字。",
     "crumbs": [
       "簡報",
-      "教學",
-      "Quarto"
+      "寫作",
+      "動畫與縮時回放"
     ]
   },
   {
-    "objectID": "slides/authoring-quarto.html#分別設定投影片頁首與頁尾",
-    "href": "slides/authoring-quarto.html#分別設定投影片頁首與頁尾",
-    "title": "Quarto 專案",
-    "section": "分別設定投影片頁首與頁尾",
-    "text": "分別設定投影片頁首與頁尾\n在投影片標題加入 data-askr-header，用 JSON 陣列依序填寫階層。大多數投影片用一到兩級短標籤即可。目錄會以第一級標籤歸納連續投影片，再列出各頁標題供跳轉。頁首也可以沿用前一張章節頁的標題。\n### 參考激發與場的縮放 {#field-scaling data-askr-header='[\"理論基礎\",\"靜電場\"]'}\n\n端點電壓決定對應的參考激發場如何縮放。\n\n:::: {.content-visible when-format=\"revealjs\"}\n::: {.footer}\n端點電壓如何決定場強？\n:::\n::::\n單頁的 .footer 優先使用，沒有設定時沿用全份簡報的 footer 選項。頁碼仍由 Askr 顯示。獨立 HTML 範例展示如何用這套方式組織沒有分隔頁的雙語簡報。\n要讓 Quarto 產生的封面加入目錄分類，可在 Reveal 格式的 title-slide-attributes 設定第一級標籤。以行內 HTML 和 HTML 實體保留 JSON 的引號。\nformat:\n  askr-revealjs:\n    title-slide-attributes:\n      data-askr-header: '`[&quot;導論&quot;]`{=html}'",
+    "objectID": "slides/authoring-motion.html#still-frames",
+    "href": "slides/authoring-motion.html#still-frames",
+    "title": "動畫與縮時回放",
+    "section": "靜止畫面",
+    "text": "靜止畫面\n下列情況不會執行 frame 迴圈，每個圖形都畫出靜止畫面：\n\n\n\n\n\n\n\n\n情況\n步驟\n圖形\n\n\n\n\n?print-pdf\n每個列印頁自己的步驟：通常是最後一步，除非簡報每個 fragment 印一頁\n該步驟的 still()；時間軸顯示終點狀態\n\n\nprefers-reduced-motion: reduce\nfragment 照常推進，淡入時間為 0ms\n目前步驟的 still()\n\n\n講者預覽\n跟著觀眾畫面\nstill()；只有觀眾畫面會動\n\n\n總覽與捲動檢視\n各投影片自己的步驟\n不在目前頁的圖形呼叫 still()；目前頁照常播放\n\n\n\n檢查簡報時，讀每個舞台上的 data-askr-step，以及每個圖形上的 data-askr-motion-state。",
     "crumbs": [
       "簡報",
-      "教學",
-      "Quarto"
+      "寫作",
+      "動畫與縮時回放"
     ]
   },
   {
-    "objectID": "slides/authoring-quarto.html#試用可離線播放的-2q1c-範例",
-    "href": "slides/authoring-quarto.html#試用可離線播放的-2q1c-範例",
-    "title": "Quarto 專案",
-    "section": "試用可離線播放的 2Q1C 範例",
-    "text": "試用可離線播放的 2Q1C 範例\n從浮接式 2Q1C 投影片範例開啟英文或繁中簡報，按 S 開啟講者檢視，再選擇講者檔案 → 匯出 HTML。存下 .html 檔後，可以直接用瀏覽器開啟，無需安裝 Quarto 或啟動網站伺服器。投影片和內嵌資源可離線播放，外部參考資料的連結需要網路。請在 .qmd 來源檔繼續編輯，並以獨立 JSON 檔匯出講者備忘錄。\n封裝自己的 Quarto 簡報供離線播放。",
+    "objectID": "slides/authoring-motion.html#standalone",
+    "href": "slides/authoring-motion.html#standalone",
+    "title": "動畫與縮時回放",
+    "section": "獨立 HTML 與 portable 檔案",
+    "text": "獨立 HTML 與 portable 檔案\nHTML 入門範例載入同一套 runtime 與時間軸。圖形的 &lt;script&gt; 放在 &lt;/body&gt; 之前、Askr 的 script 之後，不要加 defer。Portable 打包會原樣保留內嵌的 script 與 JSON。因為不讀取任何外部資料，打包後的簡報可以從 file:// 離線播放。",
     "crumbs": [
       "簡報",
-      "教學",
-      "Quarto"
+      "寫作",
+      "動畫與縮時回放"
     ]
   },
   {
-    "objectID": "slides/authoring-quarto.html#agent-協作",
-    "href": "slides/authoring-quarto.html#agent-協作",
-    "title": "Quarto 專案",
-    "section": "Agent 協作",
-    "text": "Agent 協作\nAgent 編修 Quarto 教材時，先遵循專案的 AGENTS.md，並依照這份簡短交接清單執行：\n\n先檢查專案的 Quarto 與 Askr 版本、來源 .qmd 和本機圖片。修改共用來源，保留投影片／公式 ID、備註與連結。\n執行 quarto render lesson/index.qmd --to all 建置兩種格式，不要手改輸出的 HTML 或資源檔。\n在亮暗模式檢查文章與簡報的公式、圖片大小、頁尾間距、講者檢視備註及返回文章連結。回報修改的來源檔、建置命令、檢查結果，以及仍需人類審查的問題。\n\n\n\n\n\n\n\n註釋相關寫法與操作\n\n\n\n\n\n\n完整浮接式 2Q1C 教材包含 Plotly 互動圖、電場重建、參與率與參考資料。\n雙螢幕控制與快捷鍵說明觀眾簡報與講者視窗的操作方式。\nQuarto 條件內容、Reveal 講者備註和公式交互參照說明本教材使用的語法。不同輸出格式共用的公式應維持相同順序，移動公式後也請檢查連結。",
-    "crumbs": [
-      "簡報",
-      "教學",
-      "Quarto"
-    ]
-  },
-  {
-    "objectID": "slides/controls.html",
-    "href": "slides/controls.html",
-    "title": "操作說明",
+    "objectID": "slides/authoring.html",
+    "href": "slides/authoring.html",
+    "title": "寫簡報",
     "section": "",
-    "text": "開啟浮動式 2Q1C 簡報即可試用。按工具列上的 ?，會在目前投影片上開啟快捷鍵說明。當視窗較窄時，工具列會縮成圖示，保留操作空間。",
+    "text": "寫作是兩個選擇之一。在這裡決定你怎麼編輯簡報；觀眾在哪裡看到它是另一個選擇，請看交付。\n先確認需要哪些成品。Quarto 原始檔、離線播放檔、Claude Artifacts 和 ChatGPT Sites 可以複選。\n先共用一份逐頁大綱。以下三份檔案就能交付到四個目的地，其中 Claude 版直接從專用範本撰寫。\n逐頁比對　用相同的投影片 ID 對照各版，檢查標題、圖表資料、公式、配色和動畫順序。例如第二步醒目標示電感能量時，每份簡報都應標示同一項。把平台限制與尚未驗證的功能列在交付說明中。",
     "crumbs": [
       "簡報",
-      "操作說明"
+      "寫作"
     ]
   },
   {
-    "objectID": "slides/controls.html#portable-html",
-    "href": "slides/controls.html#portable-html",
-    "title": "操作說明",
-    "section": "匯出單一 HTML 檔案",
-    "text": "匯出單一 HTML 檔案\n若簡報提供可攜式檔案，請按 S 開啟講者檢視，再從講者工具列選擇講者檔案 → 匯出 HTML。只有作者已連結打包檔案時，才會出現這個選項。將 .html 檔存下後可直接用瀏覽器開啟；播放時不需要 Quarto 或網站伺服器。簡報所需的播放程式與資源都包在檔案內，因此可離線播放。投影片連往外部網站的連結仍需網路。\n匯出的簡報是來源檔建置後的靜態版本。來源中撰寫的講者備註仍是唯讀；可編輯的講者備忘錄是另一份草稿，請用講者檔案 → 匯出 JSON保存，再於講者檢視中用匯入 JSON繼續編輯。",
+    "objectID": "slides/authoring.html#quarto-workflow",
+    "href": "slides/authoring.html#quarto-workflow",
+    "title": "寫簡報",
+    "section": "Quarto 專案",
+    "text": "Quarto 專案\n如果你想用同一份 .qmd 產生文章和簡報，從這條路線開始。教學提供完整教材範例，並帶你建置兩種格式。前往 Quarto 教學。",
     "crumbs": [
       "簡報",
-      "操作說明"
+      "寫作"
     ]
   },
   {
-    "objectID": "slides/controls.html#single-window",
-    "href": "slides/controls.html#single-window",
-    "title": "操作說明",
-    "section": "單視窗放映",
-    "text": "單視窗放映\n工具列與快捷鍵都在主簡報操作。\n\n\n\n\n\n\n\n按鍵\n操作\n\n\n\n\nF / Esc\n進入或退出全螢幕。Esc 也可關閉目前面板。\n\n\n← / →、空白鍵\n依閱讀順序切換投影片。空白鍵前進一張。\n\n\nHome / End\n第一張或最後一張投影片。\n\n\nM\n開啟或關閉目錄。\n\n\nO\n切換縮圖總覽，也可以從目錄內開啟。\n\n\nT\n切換目前配色的淺色或深色模式。\n\n\nL\n開啟或關閉雷射筆。\n\n\nS\n開啟講者檢視。\n\n\n?\n開啟快捷鍵說明。\n\n\n\n主題選單可切換整套配色。若作者提供對應語言版本，可以用語言選單切到相同的投影片，並帶入目前的主題與亮暗模式。",
+    "objectID": "slides/authoring.html#html-workflow",
+    "href": "slides/authoring.html#html-workflow",
+    "title": "寫簡報",
+    "section": "獨立 HTML",
+    "text": "獨立 HTML\n如果你想直接編輯 Reveal.js 投影片，從 HTML 入門範本開始。編輯期間透過本機 HTTP 預覽，分享前再封裝成單一播放檔。前往獨立 HTML 教學。",
     "crumbs": [
       "簡報",
-      "操作說明"
+      "寫作"
     ]
   },
   {
-    "objectID": "slides/controls.html#presenter-view",
-    "href": "slides/controls.html#presenter-view",
-    "title": "操作說明",
-    "section": "雙視窗放映（使用講者檢視）",
-    "text": "雙視窗放映（使用講者檢視）\n使用雙螢幕時，先將螢幕設定為延伸顯示。開啟講者檢視後，把講者視窗留在自己的螢幕，並把主簡報移到觀眾螢幕。若講者視窗未開啟，請確認瀏覽器允許這個網站開啟彈出式視窗。連線完成後，工具列會移到講者視窗。\n\n主簡報（觀眾畫面）\n\n點一下主簡報的空白處，再按 F 進入全螢幕。要退出時，在同一個視窗按 Esc。\n按左右方向鍵，兩個視窗會同步換頁。\nPlotly 圖表的拖曳和縮放會在操作的視窗生效。若要讓觀眾看到這些操作，請使用主簡報上的圖表控制項。\n\n\n\n講者檢視\n\n用工具列或左右鍵翻頁。M 開啟目錄，O 開啟縮圖總覽，T 切換亮暗模式，? 開啟操作說明。\n在浮動式 2Q1C 簡報中，可從主簡報或講者檢視的目前投影片預覽調整混合角滑桿，兩個視窗的圖表會同步更新。\n將游標停在浮動式 2Q1C 簡報目前投影片預覽中的長條上，主簡報也會顯示該長條的提示。即使兩邊圖表的尺寸不同，提示仍會對應同一根長條。移開游標即可清除提示。\n按 L 開啟雷射筆，再在目前這張投影片的預覽上移動游標。兩個視窗都會顯示逐漸消失的軌跡。\n講者視窗會顯示目前與下一張投影片、計時，以及來源 .qmd 中作者撰寫的唯讀講者備註。若有對應譯本，可在工具列切換語言，兩個視窗會載入對應投影片，備註會隨之切換，計時則會繼續。\n在講者備忘錄輸入目前這張投影片的純文字備忘。中英文的對應投影片共用同一則備忘，切換後可以接著編輯。關閉講者視窗前，請從工具列開啟講者檔案，再選擇匯出 JSON。檔案包含目前簡報中所有有內容的投影片備忘錄。要繼續編輯時，請用匯出時的語言開啟同一份簡報，再選擇講者檔案 → 匯入 JSON。匯入後，另一個語言的對應投影片也會顯示這些備忘錄。只要當次講者檢視仍有備忘錄，支援的瀏覽器可在關閉或重新整理任一視窗時顯示離開確認。講者視窗關閉後會清除草稿，每次修改後請重新匯出，離開前確認 JSON 已下載完成。\n如果這個瀏覽器曾存下這份簡報同語言版本的備忘錄，可選擇講者檔案 → 取回舊版備忘錄，再匯出留存。匯入和取回都只會把備忘錄填入沒有備忘錄的投影片，若有衝突會保留目前的草稿。\n選擇講者檔案 → 列印／另存 PDF，會在新分頁開啟目前語言版本的整份簡報列印畫面。從瀏覽器的列印對話框選擇另存為 PDF。PDF 只包含投影片，2Q1C 圖表在列印畫面會使用滑桿的初始值。\n\n關閉講者視窗後，工具列會回到主簡報。請從主簡報開啟講者檢視，讓兩個視窗配對。",
+    "objectID": "slides/authoring.html#動畫與縮時回放",
+    "href": "slides/authoring.html#動畫與縮時回放",
+    "title": "寫簡報",
+    "section": "動畫與縮時回放",
+    "text": "動畫與縮時回放\n用步驟舞台、腳本圖形，以及回放工作紀錄的時間軸，讓投影片動起來。加入動畫。",
     "crumbs": [
       "簡報",
-      "操作說明"
+      "寫作"
+    ]
+  },
+  {
+    "objectID": "slides/authoring.html#雙語簡報與互動圖表",
+    "href": "slides/authoring.html#雙語簡報與互動圖表",
+    "title": "寫簡報",
+    "section": "雙語簡報與互動圖表",
+    "text": "雙語簡報與互動圖表\n配對不同語言的簡報，並讓互動圖表配合主題與講者檢視。查看雙語簡報與互動圖表。",
+    "crumbs": [
+      "簡報",
+      "寫作"
+    ]
+  },
+  {
+    "objectID": "slides/authoring.html#寫好之後交付",
+    "href": "slides/authoring.html#寫好之後交付",
+    "title": "寫簡報",
+    "section": "寫好之後交付",
+    "text": "寫好之後交付\n簡報寫好後，選擇交付方式：離線單檔、Quarto 網站、Claude Artifacts 或 ChatGPT Sites。",
+    "crumbs": [
+      "簡報",
+      "寫作"
+    ]
+  },
+  {
+    "objectID": "slides/delivery-artifact.html",
+    "href": "slides/delivery-artifact.html",
+    "title": "Claude Artifacts",
+    "section": "",
+    "text": "觀眾有網路，且會在 Claude 成品集觀看簡報時，選擇這個版本。撰寫前先確認需要哪些成品。Quarto 文章與簡報、離線 HTML 和 Claude 成品可以一起交付。 先確認 Agent 可呼叫 Claude 成品工具。若沒有權限，交付 HTML 並標示尚未發布。",
+    "crumbs": [
+      "簡報",
+      "交付",
+      "Claude Artifacts"
+    ]
+  },
+  {
+    "objectID": "slides/delivery-artifact.html#when",
+    "href": "slides/delivery-artifact.html#when",
+    "title": "Claude Artifacts",
+    "section": "",
+    "text": "觀眾有網路，且會在 Claude 成品集觀看簡報時，選擇這個版本。撰寫前先確認需要哪些成品。Quarto 文章與簡報、離線 HTML 和 Claude 成品可以一起交付。 先確認 Agent 可呼叫 Claude 成品工具。若沒有權限，交付 HTML 並標示尚未發布。",
+    "crumbs": [
+      "簡報",
+      "交付",
+      "Claude Artifacts"
+    ]
+  },
+  {
+    "objectID": "slides/delivery-artifact.html#make",
+    "href": "slides/delivery-artifact.html#make",
+    "title": "Claude Artifacts",
+    "section": "直接撰寫成品",
+    "text": "直接撰寫成品\n\n下載對應 Askr 版本的樣板。以下範例固定使用 0.20.0。\ncurl -fsSL -o talk-claude.html https://cdn.jsdelivr.net/npm/askr-slides@0.20.0/dist/artifact-template.html\n讀完樣板，填寫頁面描述並更新 &lt;title&gt;，再把 .reveal .slides 中的四個 &lt;section&gt; 換成自己的投影片，保留穩定的 ID、頁首路徑、頁尾問題與講者備註。投影片語法參考獨立 HTML 教學，動畫參考動態與時間軸。需要 Plotly 時，啟用固定版本的腳本。\nReveal.js、MathJax 與 Askr runtime 維持固定版本的 CDN 網址。依各自的教學另外撰寫 Quarto 與離線來源，再依離線流程封裝。\n比較各版本的投影片順序、標題、公式、圖表、備註與主題設定。在各自支援的檢視器測試互動。",
+    "crumbs": [
+      "簡報",
+      "交付",
+      "Claude Artifacts"
+    ]
+  },
+  {
+    "objectID": "slides/delivery-artifact.html#publish",
+    "href": "slides/delivery-artifact.html#publish",
+    "title": "Claude Artifacts",
+    "section": "用 Claude 成品工具發布",
+    "text": "用 Claude 成品工具發布\n\n檢查檔案大小與 CDN 引用。樣板約 7 KB，確認 npm 上已有指定版本。第三方函式庫保留在 CDN，維持自行撰寫的 HTML 內容。\n發布前用 Read 工具讀完整個 HTML。成品工具要求 Agent 讀過自己沒有撰寫的每個發布檔案。\n先呼叫成品工具的 guide，依目前的發布指示指定 talk-claude.html 為入口檔，提供標題與簡介並建立私人 HTML 成品，再將連結交給使用者。若發布失敗，保留來源檔並回報工具錯誤。",
+    "crumbs": [
+      "簡報",
+      "交付",
+      "Claude Artifacts"
+    ]
+  },
+  {
+    "objectID": "slides/delivery-artifact.html#給-agent-的範例指令",
+    "href": "slides/delivery-artifact.html#給-agent-的範例指令",
+    "title": "Claude Artifacts",
+    "section": "給 Agent 的範例指令",
+    "text": "給 Agent 的範例指令\n\n請為同一堂課交付 Quarto 文章與簡報、離線 HTML，以及 Claude 成品。依各自的 Askr 教學撰寫來源，維持投影片 ID、內容、公式與視覺角色一致。在各自的檢視器檢查，並回報差異。\n\nChatGPT Sites 的發布流程見 ChatGPT Sites 教學。",
+    "crumbs": [
+      "簡報",
+      "交付",
+      "Claude Artifacts"
+    ]
+  },
+  {
+    "objectID": "slides/delivery-artifact.html#limits",
+    "href": "slides/delivery-artifact.html#limits",
+    "title": "Claude Artifacts",
+    "section": "限制",
+    "text": "限制\n\n成品需要網路，才能從 jsDelivr 載入固定版本的函式庫。尚未發布的版本會回傳 404。\n成品檢視器擋住彈出視窗，因此隱藏講者檢視。備註仍保留在來源檔。需要講者檢視時請用離線檔。\nMathJax 語音與點字需要 Worker 請求，檢視器會擋住。公式與 \\class 強調色仍可使用。\n每種語言分別發布。成品工具的單檔上限為 16 MiB。\n重要的簡報請另外隨身備一個離線單檔當備案，見備案建議。",
+    "crumbs": [
+      "簡報",
+      "交付",
+      "Claude Artifacts"
+    ]
+  },
+  {
+    "objectID": "slides/delivery-artifact.html#verify",
+    "href": "slides/delivery-artifact.html#verify",
+    "title": "Claude Artifacts",
+    "section": "如何確認發布成功",
+    "text": "如何確認發布成功\n開啟成品，檢查封面、頁首、頁尾與頁碼，再確認換頁、主題與亮暗切換、公式強調色、動畫和時間軸播放。若無法點擊，可用投影片錨點檢查畫面，並指出哪些互動需要使用者操作確認。",
+    "crumbs": [
+      "簡報",
+      "交付",
+      "Claude Artifacts"
+    ]
+  },
+  {
+    "objectID": "slides/delivery-site.html",
+    "href": "slides/delivery-site.html",
+    "title": "放在 Quarto 網站",
+    "section": "",
+    "text": "網站上的簡報就是一般網頁，是最輕量的交付方式：建置、發布、傳網址。",
+    "crumbs": [
+      "簡報",
+      "交付",
+      "放在 Quarto 網站"
+    ]
+  },
+  {
+    "objectID": "slides/delivery-site.html#什麼時候用",
+    "href": "slides/delivery-site.html#什麼時候用",
+    "title": "放在 Quarto 網站",
+    "section": "什麼時候用",
+    "text": "什麼時候用\n\n觀眾能連到網站，而且你希望同一個網址永遠顯示最新版本。\n簡報要和它的文章放在一起，像範例那樣。\n你用有網路的筆電報告。\n\n如果觀眾可能沒有網路，或你需要傳一個檔案，請用離線單檔。",
+    "crumbs": [
+      "簡報",
+      "交付",
+      "放在 Quarto 網站"
+    ]
+  },
+  {
+    "objectID": "slides/delivery-site.html#怎麼做",
+    "href": "slides/delivery-site.html#怎麼做",
+    "title": "放在 Quarto 網站",
+    "section": "怎麼做",
+    "text": "怎麼做\n\n用 askr-revealjs 格式在 Quarto 專案寫簡報，或用獨立 HTML 入門範本。\n用 quarto render 建置專案。Quarto 來源用 --to all 會同時產生文章與簡報；簡報是文章旁邊的 slides.html。\n把建置結果發布到任何靜態主機，例如 GitHub Pages。HTML 入門範本請發布完整解壓縮的資料夾，讓本機執行環境與字型留在原位。\n從文章或導覽頁連到簡報並分享網址。像 slides.html?theme=nordic-calm&mode=dark 這樣的網址，會用該配色與模式開啟簡報。\n想讓觀眾也能把簡報下載成單一檔案，請封裝它，並用 rel=\"askr-portable-html\" 連結成品。",
+    "crumbs": [
+      "簡報",
+      "交付",
+      "放在 Quarto 網站"
+    ]
+  },
+  {
+    "objectID": "slides/delivery-site.html#限制",
+    "href": "slides/delivery-site.html#限制",
+    "title": "放在 Quarto 網站",
+    "section": "限制",
+    "text": "限制\n\n每次瀏覽都從網站取得簡報，所以觀眾需要網路。Quarto 簡報也從 CDN 載入 MathJax，所以公式同樣需要網路，除非你封裝它。\n講者檢視會開啟第二個視窗。請允許網站彈出視窗，否則視窗不會開啟。\n由經營網站的人發布簡報。觀眾沒有檔案，就無法把它發布到別處。\n重要的簡報請另外隨身備一個離線單檔當備案，見備案建議。",
+    "crumbs": [
+      "簡報",
+      "交付",
+      "放在 Quarto 網站"
+    ]
+  },
+  {
+    "objectID": "slides/delivery-site.html#怎麼確認做對了",
+    "href": "slides/delivery-site.html#怎麼確認做對了",
+    "title": "放在 Quarto 網站",
+    "section": "怎麼確認做對了",
+    "text": "怎麼確認做對了\n\n用無痕視窗開啟已發布的網址（不要用 quarto preview），並用鍵盤逐頁瀏覽。\n在工具列切換配色與模式；簡報有翻譯時也切換語言。\n按 S，確認講者檢視能開啟並顯示備註。\n確認公式與圖片都出現，頁面上每條連結（包括文章連向簡報的連結）都能到達簡報。",
+    "crumbs": [
+      "簡報",
+      "交付",
+      "放在 Quarto 網站"
+    ]
+  },
+  {
+    "objectID": "slides/delivery.html",
+    "href": "slides/delivery.html",
+    "title": "選擇交付方式",
+    "section": "",
+    "text": "寫作與交付是兩個獨立的選擇。寫作決定你怎麼編輯簡報（Quarto 或 HTML）；交付決定觀眾在哪裡看到它。交付方式在這裡選；總覽列出每一種交付方式支援哪些寫法。",
+    "crumbs": [
+      "簡報",
+      "交付"
+    ]
+  },
+  {
+    "objectID": "slides/delivery.html#比較交付方式",
+    "href": "slides/delivery.html#比較交付方式",
+    "title": "選擇交付方式",
+    "section": "比較交付方式",
+    "text": "比較交付方式\n\n\n\n\n離線單檔（建議）\nQuarto 網站\nClaude Artifacts\nChatGPT Sites\n\n\n\n\n在哪裡開啟\n任何現代瀏覽器，直接從硬碟開啟（file://）\n瀏覽器，開啟網站網址\nClaude 成品集，用瀏覽器開啟\n網站網址\n\n\n需要網路嗎\n投影片、圖與公式不需要。連往其他網站的連結仍需要\n需要：頁面從網站載入，Quarto 簡報也從 CDN 載入 MathJax\n需要：Reveal.js、MathJax 與 Askr runtime 從 jsDelivr 載入固定版本\n載入網站時需要\n\n\n講者檢視\n直接用瀏覽器開啟時可以；沙箱檢視器擋下彈出視窗，所以不行\n可以，需允許彈出視窗\n不行。檢視器擋下彈出視窗，所以講者檢視被隱藏\n可以，需允許彈出視窗\n\n\n大小\n單一檔案。Claude 成品集最多接受 16 MiB\n由多個檔案組成的網站\n很小（樣板約 7 KB）；成品集最多接受 16 MiB\n每份簡報一個離線檔，可加首頁\n\n\n誰能發布\n拿到檔案的人都能，不需要主機\n經營網站的人\n有 Claude 成品工具的 Agent，由它發布（一開始為私人）\n具備 Sites 存取與發布權限的 Agent\n\n\n最適合\n離開網站的報告、會議電腦、附件\n會持續更新、和文章放在一起的頁面\n讓 AI Agent 直接把簡報發布到成品集\n將離線簡報放到線上作品集",
+    "crumbs": [
+      "簡報",
+      "交付"
+    ]
+  },
+  {
+    "objectID": "slides/delivery.html#依情境選擇",
+    "href": "slides/delivery.html#依情境選擇",
+    "title": "選擇交付方式",
+    "section": "依情境選擇",
+    "text": "依情境選擇\n\n預設：離線單檔。 這是最穩定的方式。內含版本固定並以 SHA-256 驗證，不需要網路，也不依賴任何 npm 套件或 CDN，投影片、圖與公式都能離線使用（罕見符號可能改用備用字型），在沙箱檢視器（例如 Claude 成品集）中同樣能顯示。\n簡報跟文章放在一起，而且觀眾能開網址：用網站。\n要讓 AI Agent 直接把簡報發布到 Claude 成品集：用 Claude Artifacts。它的檔案不含第三方程式碼，Agent 讀得完也能發布，但觀看時需要網路與 CDN。請直接從樣板撰寫；Quarto 簡報不會轉換成它。\n要在 ChatGPT 作品集展示簡報，請用 Sites 發布離線檔。\n同時需要 Quarto 網站與離線檔時，發布網站，並從網站連結一個打包檔，讓講者檢視的匯出 HTML 下載它。\n\n每個交付頁的段落順序都一樣：什麼時候用、怎麼做、限制、怎麼確認做對了。",
+    "crumbs": [
+      "簡報",
+      "交付"
+    ]
+  },
+  {
+    "objectID": "slides/delivery.html#其他-ai-作品區",
+    "href": "slides/delivery.html#其他-ai-作品區",
+    "title": "選擇交付方式",
+    "section": "其他 AI 作品區",
+    "text": "其他 AI 作品區\n有些 AI 產品可以發布頁面並分享給別人。Askr 的離線單檔是純 HTML，所以可以在這類地方試用。目前狀態：\n\n\n\n作品區\n狀態\n\n\n\n\nClaude 成品集\n已實測，支援兩種方式：Claude Artifacts，以及單檔，單檔可在其中開啟；能用與不能用的功能見沙箱檢視器說明\n\n\nCodex\n尚未測試\n\n\nChatGPT Sites\n私人網站已實測 MathJax、Plotly、動畫、時間軸播放與講者檢視同步翻頁\n\n\n\n「尚未測試」是指還沒有人量測過，不代表不能用。如果你試過，請把看到的結果開成 Issue 回報。",
+    "crumbs": [
+      "簡報",
+      "交付"
     ]
   },
   {
@@ -1538,7 +2041,7 @@
     "href": "slides/floating-2q1c/index.html#frequency-not-field-map",
     "title": "從浮接電路到局部表面參與率",
     "section": "頻率不是電場分布",
-    "text": "頻率不是電場分布\n\n本徵值並不能完整決定本徵向量的空間分布。\n\n\n固定頻譜並旋轉雙座標基底\n固定角頻率 \\(\\omega_1=1\\) 與 \\(\\omega_2=2\\)，旋轉本徵向量以改變座標權重。\n令 \\(\\mathbf C=\\mathbf I\\)、\\(\\mathbf K_0=\\mathrm{diag}(1,4)\\)，並構造 \\(\\mathbf K(\\theta)=\\mathbf R(\\theta)\\mathbf K_0\\mathbf R(\\theta)^\\mathsf T\\)。旋轉會改變座標權重，但無因次角頻率 \\(\\omega_1=1\\) 與 \\(\\omega_2=2\\) 固定。對座標一的投影矩陣 \\(\\mathbf P_1=\\mathrm{diag}(1,0)\\)，\\(p_{1,1}=\\cos^2\\theta\\)，\\(p_{2,1}=\\sin^2\\theta\\)。來源示例用這組等本徵值矩陣，說明模態頻率本身無法決定局部分布。\n\n本徵向量混合角 θ：\n\n45°\n\n \n\n\n\n\n\n調整 θ、停在長條上讀取權重，或拖曳選取放大區域。無因次示例改寫自作者的 Floating 2Q1C 研究演講。\n\n\nθ = 0° 時，每個模態只分布在一個座標上；θ = 45° 時，兩個座標上的平方振幅相等；θ = 90° 時，座標權重交換。K 與同一對角矩陣正交相似，因此這是一組完全等本徵值的矩陣。它是數學示意，不是器件參與率的證據。來源演講接著用這個差異說明局部表面參與率；本教材會分開推導電場與電能步驟。"
+    "text": "頻率不是電場分布\n\n本徵值並不能完整決定本徵向量的空間分布。\n\n\n固定頻譜並旋轉雙座標基底\n固定角頻率 \\(\\omega_1=1\\) 與 \\(\\omega_2=2\\)，旋轉本徵向量以改變座標權重。\n令 \\(\\mathbf C=\\mathbf I\\)、\\(\\mathbf K_0=\\mathrm{diag}(1,4)\\)，並構造 \\(\\mathbf K(\\theta)=\\mathbf R(\\theta)\\mathbf K_0\\mathbf R(\\theta)^\\mathsf T\\)。旋轉會改變座標權重，但無因次角頻率 \\(\\omega_1=1\\) 與 \\(\\omega_2=2\\) 固定。對座標一的投影矩陣 \\(\\mathbf P_1=\\mathrm{diag}(1,0)\\)，\\(p_{1,1}=\\cos^2\\theta\\)，\\(p_{2,1}=\\sin^2\\theta\\)。來源示例用這組等本徵值矩陣，說明模態頻率本身無法決定局部分布。\n\n本徵向量混合角 θ：\n\n45°\n\n \n\n\n\n\n\n調整 θ、停在長條上讀取權重，或拖曳選取放大區域。無因次示例改寫自作者的 Floating 2Q1C 研究演講。\n\n電路圖是靜態 SVG，因為它是固定的概念示意圖。混合角圖表則是可互動的 Plotly 圖，因為讀者要調整參數並讀取數值。它使用 Askr 的圖表色彩 token，並在 askr:theme-change 時重繪；講者檢視的懸停同步目前涵蓋 Cartesian 長條圖與散佈圖，且限 closest 懸停模式。\n\nθ = 0° 時，每個模態只分布在一個座標上；θ = 45° 時，兩個座標上的平方振幅相等；θ = 90° 時，座標權重交換。K 與同一對角矩陣正交相似，因此這是一組完全等本徵值的矩陣。它是數學示意，不是器件參與率的證據。來源演講接著用這個差異說明局部表面參與率；本教材會分開推導電場與電能步驟。"
   },
   {
     "objectID": "slides/floating-2q1c/index.html#node-to-interface-energy",
@@ -1559,7 +2062,7 @@
     "href": "usage/add-askr.html",
     "title": "安裝 Askr",
     "section": "",
-    "text": "目前版本為 0.19.0。文件使用 askr-html，簡報使用 askr-revealjs。\n安裝後的擴充套件位於 _extensions/arfiligol/askr。Askr 不會從 CDN 載入字型、圖示或樣式。\n若要升級，請安裝較新的標籤版本，並重新建置專案。將更新後的 _extensions 複本提交至專案。請重新安裝經審查的標籤版本，不要直接編輯 _extensions/arfiligol/askr 內的檔案。",
+    "text": "目前版本為 0.20.0。文件使用 askr-html，簡報使用 askr-revealjs。\n安裝後的擴充套件位於 _extensions/arfiligol/askr。Askr 不會從 CDN 載入字型、圖示或樣式。\n若要升級，請安裝較新的標籤版本，並重新建置專案。將更新後的 _extensions 複本提交至專案。請重新安裝經審查的標籤版本，不要直接編輯 _extensions/arfiligol/askr 內的檔案。",
     "crumbs": [
       "使用",
       "安裝 Askr"
@@ -1570,7 +2073,7 @@
     "href": "usage/add-askr.html#quarto-相容性",
     "title": "安裝 Askr",
     "section": "Quarto 相容性",
-    "text": "Quarto 相容性\nAskr 0.19.0 支援穩定版 Quarto &gt;=1.9.38 &lt;1.12。圖集與發布流程使用 Quarto 1.11.9。\n既有專案可先安裝 Quarto 1.11.9，用 quarto --version 確認版本。Mac 上的 Quarto 1.11 需要 macOS 12 或更新版本。接著執行上方的 Askr 安裝指令，再用 quarto preview 檢查網站。你也可以沿用支援範圍內的 Quarto 版本來更新 Askr。\n設定 respect-user-color-scheme: true 可依照讀者的系統偏好選擇配色。若使用 RequireJS 相容設定，請設定 smooth-scroll: false。這些是由使用專案選擇的選項；Askr 格式預設值不變。\n選用的 Logout 與圖片檢視器仍保留原有設定方式。設定與權責範圍請見受保護文件與登出及圖片檢視器。",
+    "text": "Quarto 相容性\nAskr 0.20.0 支援穩定版 Quarto &gt;=1.9.38 &lt;1.12。圖集與發布流程使用 Quarto 1.11.9。\n既有專案可先安裝 Quarto 1.11.9，用 quarto --version 確認版本。Mac 上的 Quarto 1.11 需要 macOS 12 或更新版本。接著執行上方的 Askr 安裝指令，再用 quarto preview 檢查網站。你也可以沿用支援範圍內的 Quarto 版本來更新 Askr。\n設定 respect-user-color-scheme: true 可依照讀者的系統偏好選擇配色。若使用 RequireJS 相容設定，請設定 smooth-scroll: false。這些是由使用專案選擇的選項；Askr 格式預設值不變。\n選用的 Logout 與圖片檢視器仍保留原有設定方式。設定與權責範圍請見受保護文件與登出及圖片檢視器。",
     "crumbs": [
       "使用",
       "安裝 Askr"
@@ -1813,6 +2316,17 @@
     "title": "樣式變數",
     "section": "自適應基準",
     "text": "自適應基準\n公開基準不會在視窗規則中重新指派。Askr 會乘上內部倍率；--_qdk-* 屬性屬於實作細節。這能在各種寬度保留使用者設定的基準，以及預設版面幾何：\n\n\n\n視窗寬度（px）\n內文\n側欄／邊界\n欄間距\n根字級\nUI 倍率\n\n\n\n\n小於 630\n符合容器寬度\n264px\n26px\n16px\n1.02\n\n\n630–991.98\n符合容器寬度\n264px\n26px\n18px\n1.15\n\n\n992–1279.98\n630px\n200px\n16px\n17px\n1.08\n\n\n1280–1439.98\n630px\n240px\n22px\n17px\n1.08\n\n\n1440–1919.98\n630px\n264px\n26px\n18px\n1.15\n\n\n1920–2559.98\n693px\n290px\n29px\n20px\n1.27\n\n\n2560 以上\n756px\n320px\n31px\n22px\n1.4\n\n\n\n例如，680px 內文基準在 1920px 視窗寬度會變成 748px（×1.1），在 2560px 時則變成 816px（×1.2）。行動版內容會符合可用容器寬度。網站選項 askr.reading-width: wide 會將一般基準換成 780px，因此在 1920px 時為 858px，在 2560px 時為 936px。固定、浮動或不存在的側欄都會使用選定的閱讀欄寬度。Quarto 原生寬度擴展與閱讀模式仍保有原有行為。\n低於 992px 時，提示框水平內距與標題內距會使用 ×.8。分頁標籤預設維持 .9rem 字級與 .35rem 垂直內距，隨根字級縮放，不會被另一組分頁尺寸取代。",
+    "crumbs": [
+      "使用",
+      "樣式變數"
+    ]
+  },
+  {
+    "objectID": "usage/tokens.html#slide-highlight-motion",
+    "href": "usage/tokens.html#slide-highlight-motion",
+    "title": "樣式變數",
+    "section": "投影片強調色與動態 token",
+    "text": "投影片強調色與動態 token\n這些 token 用於 askr-revealjs 投影片與獨立 HTML 入門範例，用法見動畫與縮時回放。\n--askr-slide-hl-1 到 --askr-slide-hl-4 讓同一個量在公式、圖形與文字中使用同一個顏色。askr-hl-1 到 askr-hl-4 這幾個 class 依它們設定 color，在 MathJax 中也可以寫成 \\class{askr-hl-1}{…}。每個色值對所屬配色與亮暗模式的投影片背景（--askr-slide-bg）至少有 4.5:1 的對比。\n\n\n\n配色\n模式\nhl-1\nhl-2\nhl-3\nhl-4\n\n\n\n\nSpring Glass\n亮\n#1F6CB0\n#945F0E\n#902559\n#5A3D96\n\n\nSpring Glass\n暗\n#72B8F2\n#F5C076\n#EB8A99\n#D9C6FE\n\n\nTech Slate\n亮\n#147874\n#9D580C\n#902559\n#65398F\n\n\nTech Slate\n暗\n#4DC8BA\n#F9BE78\n#EC8A92\n#DDC4FC\n\n\nNordic Calm\n亮\n#0D70A4\n#985B0B\n#902559\n#5A3D96\n\n\nNordic Calm\n暗\n#7CC58C\n#F9BE78\n#E68AAF\n#D9C6FE\n\n\nCoffee Terminal\n亮\n#256EA4\n#4A7A3F\n#893059\n#5D4089\n\n\nCoffee Terminal\n暗\n#78B9E7\n#B0D99B\n#DE90AE\n#D7C8F8\n\n\n\n\n\n\n\n\n\n\n\nCSS 屬性\n值\n用途\n\n\n\n\n--askr-motion-fast\n200ms\nfragment 淡入，和 Reveal 原本的時間相同\n\n\n--askr-motion-base\n450ms\n步驟舞台中各部分的出現\n\n\n--askr-motion-slow\n900ms\n腳本圖形中較長的變化\n\n\n--askr-motion-ease\ncubic-bezier(.2, .7, .2, 1)\n步驟舞台與圖形的緩動曲線\n\n\n\n列印（?print-pdf）與 prefers-reduced-motion: reduce 會把三個時長都設為 0ms。",
     "crumbs": [
       "使用",
       "樣式變數"

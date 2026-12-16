@@ -83,9 +83,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-235be74f11d152e066c30ad4f5d8a79b.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-fd29124282bb4c77115a93ceafb97143.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-86c336d5298a86115ad07b4f026a3771.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-fd29124282bb4c77115a93ceafb97143.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-d8965c1eb5701818a3de9d390a798c71.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-b335c46bc70d95ed1db97c8d5c2c5b4e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-d8965c1eb5701818a3de9d390a798c71.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script src="../site_libs/quarto-contrib/askr-image-viewer-1/image-viewer.js"></script>
 <link href="../site_libs/quarto-contrib/askr-image-viewer-1/image-viewer.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/askr-reading-0.9.0/reading.js"></script>
@@ -1777,6 +1777,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#scripted-charts" id="toc-scripted-charts" class="nav-link" data-scroll-target="#scripted-charts">Scripted chart themes</a></li>
   <li><a href="#global-and-component-properties" id="toc-global-and-component-properties" class="nav-link" data-scroll-target="#global-and-component-properties">Global and component properties</a></li>
   <li><a href="#responsive-bases" id="toc-responsive-bases" class="nav-link" data-scroll-target="#responsive-bases">Responsive bases</a></li>
+  <li><a href="#slide-highlight-motion" id="toc-slide-highlight-motion" class="nav-link" data-scroll-target="#slide-highlight-motion">Slide highlight and motion tokens</a></li>
   <li><a href="#rendered-component-specimen" id="toc-rendered-component-specimen" class="nav-link" data-scroll-target="#rendered-component-specimen">Rendered component specimen</a></li>
   </ul>
 </nav>
@@ -2482,6 +2483,134 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tbody>
 </table>
 <p>For example a <code>680px</code> body base becomes <code>748px</code> at 1920px (×1.1) and <code>816px</code> at 2560px (×1.2). Mobile content fits the available container. Site option <code>askr.reading-width: wide</code> replaces the normal base with <code>780px</code>, giving <code>858px</code> at 1920px and <code>936px</code> at 2560px. Docked, floating and absent sidebars share the selected measure. Native width escapes and reader mode keep their Quarto behavior. Callout horizontal/header padding uses ×.8 below 992px. Tab labels stay <code>.9rem</code> with <code>.35rem</code> vertical padding by default, scaling with the root type rather than being replaced by another tab size.</p>
+</section>
+<section id="slide-highlight-motion" class="level2">
+<h2 class="anchored" data-anchor-id="slide-highlight-motion">Slide highlight and motion tokens</h2>
+<p>These tokens apply to <code>askr-revealjs</code> slides and the standalone HTML starter. <a href="../slides/authoring-motion.html">Motion and time-lapse</a> explains how to use them.</p>
+<p><code>--askr-slide-hl-1</code> to <code>--askr-slide-hl-4</code> colour one quantity the same way in an equation, a figure and the text. The classes <code>askr-hl-1</code> to <code>askr-hl-4</code> set <code>color</code> from them, and they also work inside MathJax as <code>\class{askr-hl-1}{…}</code>. Each value reaches at least 4.5:1 contrast against the slide background (<code>--askr-slide-bg</code>) of its palette and mode.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Palette</th>
+<th>Mode</th>
+<th><code>hl-1</code></th>
+<th><code>hl-2</code></th>
+<th><code>hl-3</code></th>
+<th><code>hl-4</code></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Spring Glass</td>
+<td>light</td>
+<td><code>#1F6CB0</code></td>
+<td><code>#945F0E</code></td>
+<td><code>#902559</code></td>
+<td><code>#5A3D96</code></td>
+</tr>
+<tr class="even">
+<td>Spring Glass</td>
+<td>dark</td>
+<td><code>#72B8F2</code></td>
+<td><code>#F5C076</code></td>
+<td><code>#EB8A99</code></td>
+<td><code>#D9C6FE</code></td>
+</tr>
+<tr class="odd">
+<td>Tech Slate</td>
+<td>light</td>
+<td><code>#147874</code></td>
+<td><code>#9D580C</code></td>
+<td><code>#902559</code></td>
+<td><code>#65398F</code></td>
+</tr>
+<tr class="even">
+<td>Tech Slate</td>
+<td>dark</td>
+<td><code>#4DC8BA</code></td>
+<td><code>#F9BE78</code></td>
+<td><code>#EC8A92</code></td>
+<td><code>#DDC4FC</code></td>
+</tr>
+<tr class="odd">
+<td>Nordic Calm</td>
+<td>light</td>
+<td><code>#0D70A4</code></td>
+<td><code>#985B0B</code></td>
+<td><code>#902559</code></td>
+<td><code>#5A3D96</code></td>
+</tr>
+<tr class="even">
+<td>Nordic Calm</td>
+<td>dark</td>
+<td><code>#7CC58C</code></td>
+<td><code>#F9BE78</code></td>
+<td><code>#E68AAF</code></td>
+<td><code>#D9C6FE</code></td>
+</tr>
+<tr class="odd">
+<td>Coffee Terminal</td>
+<td>light</td>
+<td><code>#256EA4</code></td>
+<td><code>#4A7A3F</code></td>
+<td><code>#893059</code></td>
+<td><code>#5D4089</code></td>
+</tr>
+<tr class="even">
+<td>Coffee Terminal</td>
+<td>dark</td>
+<td><code>#78B9E7</code></td>
+<td><code>#B0D99B</code></td>
+<td><code>#DE90AE</code></td>
+<td><code>#D7C8F8</code></td>
+</tr>
+</tbody>
+</table>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>CSS property</th>
+<th>Value</th>
+<th>Used for</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>--askr-motion-fast</code></td>
+<td><code>200ms</code></td>
+<td>Fragment fades; this is Reveal’s own timing</td>
+</tr>
+<tr class="even">
+<td><code>--askr-motion-base</code></td>
+<td><code>450ms</code></td>
+<td>Parts of a step stage</td>
+</tr>
+<tr class="odd">
+<td><code>--askr-motion-slow</code></td>
+<td><code>900ms</code></td>
+<td>Longer changes in a scripted figure</td>
+</tr>
+<tr class="even">
+<td><code>--askr-motion-ease</code></td>
+<td><code>cubic-bezier(.2, .7, .2, 1)</code></td>
+<td>Easing for step stages and figures</td>
+</tr>
+</tbody>
+</table>
+<p>Print (<code>?print-pdf</code>) and <code>prefers-reduced-motion: reduce</code> set the three durations to <code>0ms</code>.</p>
 </section>
 <section id="rendered-component-specimen" class="level2">
 <h2 class="anchored" data-anchor-id="rendered-component-specimen">Rendered component specimen</h2>
@@ -3474,7 +3603,7 @@ document.addEventListener('DOMContentLoaded', function () {
     </div>
   </div>
 </footer>
-<template id="askr-footer-credit"><span class="askr-footer-credit">Powered by <a href="https://arfiligol.github.io/askr/">Askr</a><span aria-hidden="true">·</span><a href="https://github.com/arfiligol/askr/releases/tag/v0.19.0" aria-label="Askr version 0.19.0">0.19.0</a></span></template>
+<template id="askr-footer-credit"><span class="askr-footer-credit">Powered by <a href="https://arfiligol.github.io/askr/">Askr</a><span aria-hidden="true">·</span><a href="https://github.com/arfiligol/askr/releases/tag/v0.20.0" aria-label="Askr version 0.20.0">0.20.0</a></span></template>
 <template id="askr-viewer-config" data-loop="true"></template>
 <template id="askr-language-config"><div class="askr-language-selector dropdown"><button class="askr-language-toggle dropdown-toggle" type="button" id="askr-language-toggle" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Language: English" title="Language: English"><svg aria-hidden="true" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg></button><ul class="dropdown-menu dropdown-menu-end askr-language-menu" aria-labelledby="askr-language-toggle" aria-label="Available languages"><li><a class="dropdown-item active" aria-current="true" data-askr-language-pair="same-path" href="/askr/" lang="en" hreflang="en"><span class="askr-language-label">English</span><span class="askr-language-marker"><span class="askr-language-check" aria-hidden="true">✓</span><span class="visually-hidden">Current</span></span></a></li><li><a class="dropdown-item" data-askr-language-pair="same-path" href="/askr/zh-TW/" lang="zh-TW" hreflang="zh-TW"><span class="askr-language-label">繁體中文</span><span class="askr-language-marker"></span></a></li></ul></div></template>
 <template id="askr-version-config" data-up="0"></template>
@@ -3483,9 +3612,13 @@ document.addEventListener('DOMContentLoaded', function () {
   "longTitle": "Interferometric Purcell Filter",
   "versions": [
     {
-      "label": "0.19.0",
+      "label": "0.20.0",
       "root": "/",
       "latest": true
+    },
+    {
+      "label": "0.19.0",
+      "root": "/v0.19.0/"
     },
     {
       "label": "0.18.4",

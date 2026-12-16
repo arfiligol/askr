@@ -6,7 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="description" content="瀏覽科學教材並比較 Reveal.js 配色。">
+<meta name="description" content="瀏覽旗艦動畫簡報與科學教材，並比較 Reveal.js 配色。">
 
 <title>簡報範例 – Askr</title>
 <style>
@@ -49,9 +49,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-235be74f11d152e066c30ad4f5d8a79b.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-fd29124282bb4c77115a93ceafb97143.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-86c336d5298a86115ad07b4f026a3771.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-fd29124282bb4c77115a93ceafb97143.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-d8965c1eb5701818a3de9d390a798c71.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-b335c46bc70d95ed1db97c8d5c2c5b4e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-d8965c1eb5701818a3de9d390a798c71.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script src="../site_libs/quarto-contrib/askr-image-viewer-1/image-viewer.js"></script>
 <link href="../site_libs/quarto-contrib/askr-image-viewer-1/image-viewer.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/askr-reading-0.9.0/reading.js"></script>
@@ -1657,11 +1657,17 @@ ul.task-list li input[type="checkbox"] {
  <span class="menu-text">總覽</span></a>
   </div>
 </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../slides/examples.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">範例</span></a>
+  </div>
+</li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="../slides/authoring.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text" id="quarto-sidebar-section-1-label">教學</span></a>
-            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true" aria-label="切換區段: 教學">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">寫作</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true" aria-label="切換區段: 寫作">
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
@@ -1680,22 +1686,57 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../slides/authoring-advanced.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">進階整合</span></a>
+  <a href="../slides/authoring-motion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">動畫與縮時回放</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../slides/authoring-bilingual.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">雙語簡報與互動圖表</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../slides/delivery.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">交付</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true" aria-label="切換區段: 交付">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../slides/delivery-portable.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">離線單檔（建議）</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../slides/delivery-site.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">放在 Quarto 網站</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../slides/delivery-artifact.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Claude Artifacts</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../slides/delivery-sites.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">ChatGPT Sites</span></a>
   </div>
 </li>
       </ul>
   </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../slides/examples.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">範例</span></a>
-  </div>
-</li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
   <a href="../slides/controls.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">操作說明</span></a>
+ <span class="menu-text">呈現</span></a>
   </div>
 </li>
     </ul>
@@ -1708,7 +1749,9 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">當頁章節</h2>
    
   <ul>
-  <li><a href="#floating-2q1c" id="toc-floating-2q1c" class="nav-link active" data-scroll-target="#floating-2q1c">浮動式 2Q1C</a></li>
+  <li><a href="#ramsey" id="toc-ramsey" class="nav-link active" data-scroll-target="#ramsey">從 LC 能階到 Ramsey 條紋</a></li>
+  <li><a href="#agent-round" id="toc-agent-round" class="nav-link" data-scroll-target="#agent-round">一輪 Agent 工作，縮時回放</a></li>
+  <li><a href="#floating-2q1c" id="toc-floating-2q1c" class="nav-link" data-scroll-target="#floating-2q1c">浮動式 2Q1C</a></li>
   <li><a href="#academic-talk" id="toc-academic-talk" class="nav-link" data-scroll-target="#academic-talk">帶有階層式頁首的學術簡報</a></li>
   <li><a href="#比較範本" id="toc-比較範本" class="nav-link" data-scroll-target="#比較範本">比較範本</a></li>
   </ul>
@@ -1725,7 +1768,7 @@ ul.task-list li input[type="checkbox"] {
 
 <div>
   <div class="description">
-    瀏覽科學教材並比較 Reveal.js 配色。
+    瀏覽旗艦動畫簡報與科學教材，並比較 Reveal.js 配色。
   </div>
 </div>
 
@@ -1742,6 +1785,20 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
+<section id="ramsey" class="level2">
+<h2 class="anchored" data-anchor-id="ramsey">從 LC 能階到 Ramsey 條紋</h2>
+<p>只會讀出 0 或 1 的量測，怎麼告訴我們 qubit 的頻率，以及它能把相位記住多久？這份旗艦範例跟著一次 Ramsey 實驗，從 LC 電路一路走到螢幕上的條紋。每一頁的圖只在「變化」本身是重點時才動：能量在兩個元件之間來回、能階彎曲、脈衝轉動狀態、單次量測收斂成機率、可以調整的條紋，以及把影片倒著播的回波。全份簡報都用上 Askr 的步驟舞台、腳本圖形與強調色；推導寫在講者備忘錄裡。</p>
+<div class="askr-slides-actions" role="group" aria-label="Ramsey 簡報操作">
+<p><a href="ramsey/index.html" class="btn askr-slides-action askr-slides-action-primary">開啟簡報</a> <a href="ramsey/index.html#/phase-becomes-population" class="btn askr-slides-action">試用 Ramsey 投影片</a> <a href="assets/ramsey-portable.html" class="btn askr-slides-action" download="">下載單檔</a></p>
+</div>
+</section>
+<section id="agent-round" class="level2">
+<h2 class="anchored" data-anchor-id="agent-round">一輪 Agent 工作，縮時回放</h2>
+<p>一輪 Agent 工作做了什麼、花了多久、有沒有用？這份旗艦範例用這個 repo 一輪工作的真實紀錄做成縮時回放：Issue、PR、檢查與 Codex 審查，一個問題一行，播放頭一分鐘掃過十八小時。接著加總時間花在哪裡、看審查擋下了什麼、列出還剩什麼，並說明任何 Agent 都能怎麼做出這樣一份。它用上 Askr 的縮時時間軸、步驟舞台與腳本圖形；每個事件都連到它的 GitHub 紀錄，講者備忘錄說明每個數字怎麼估。</p>
+<div class="askr-slides-actions" role="group" aria-label="Agent 一輪簡報操作">
+<p><a href="agent-round/index.html" class="btn askr-slides-action askr-slides-action-primary">開啟簡報</a> <a href="agent-round/index.html#/replay" class="btn askr-slides-action">試用縮時回放</a> <a href="assets/agent-round-portable.html" class="btn askr-slides-action" download="">下載單檔</a></p>
+</div>
+</section>
 <section id="floating-2q1c" class="level2">
 <h2 class="anchored" data-anchor-id="floating-2q1c">浮動式 2Q1C</h2>
 <p>只知道電路頻率，能推知多少局部電場資訊？本範例從兩個超導量子位元與一個可調耦合器的電路模型出發，介紹如何比較場分布。文章與簡報共用圖、公式與 Plotly 互動示範。</p>
@@ -1790,7 +1847,7 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 </tbody>
 </table>
-<p>請參閱<a href="../slides/controls.html">操作說明</a>了解快捷鍵與雙螢幕播放；<a href="../slides/authoring.html">編寫教學</a>介紹兩種輸出與投影片版面。</p>
+<p>請參閱<a href="../slides/controls.html">操作說明</a>了解快捷鍵與雙螢幕播放；<a href="../slides/authoring.html">寫作指南</a>介紹兩種輸出與投影片版面；<a href="../slides/delivery.html">交付</a>說明如何分享簡報。</p>
 
 
 </section>
@@ -2726,7 +2783,7 @@ document.addEventListener('DOMContentLoaded', function () {
     </div>
   </div>
 </footer>
-<template id="askr-footer-credit"><span class="askr-footer-credit">Powered by <a href="https://arfiligol.github.io/askr/">Askr</a><span aria-hidden="true">·</span><a href="https://github.com/arfiligol/askr/releases/tag/v0.19.0" aria-label="Askr version 0.19.0">0.19.0</a></span></template>
+<template id="askr-footer-credit"><span class="askr-footer-credit">Powered by <a href="https://arfiligol.github.io/askr/">Askr</a><span aria-hidden="true">·</span><a href="https://github.com/arfiligol/askr/releases/tag/v0.20.0" aria-label="Askr version 0.20.0">0.20.0</a></span></template>
 <template id="askr-viewer-config" data-loop="true"></template>
 <template id="askr-language-config"><div class="askr-language-selector dropdown"><button class="askr-language-toggle dropdown-toggle" type="button" id="askr-language-toggle" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Language: 繁體中文" title="Language: 繁體中文"><svg aria-hidden="true" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg></button><ul class="dropdown-menu dropdown-menu-end askr-language-menu" aria-labelledby="askr-language-toggle" aria-label="Available languages"><li><a class="dropdown-item" data-askr-language-pair="same-path" href="/askr/" lang="en" hreflang="en"><span class="askr-language-label">English</span><span class="askr-language-marker"></span></a></li><li><a class="dropdown-item active" aria-current="true" data-askr-language-pair="same-path" href="/askr/zh-TW/" lang="zh-TW" hreflang="zh-TW"><span class="askr-language-label">繁體中文</span><span class="askr-language-marker"><span class="askr-language-check" aria-hidden="true">✓</span><span class="visually-hidden">Current</span></span></a></li></ul></div></template>
 <template id="askr-version-config" data-up="0"></template>
@@ -2735,9 +2792,13 @@ document.addEventListener('DOMContentLoaded', function () {
   "longTitle": "Interferometric Purcell Filter",
   "versions": [
     {
-      "label": "0.19.0",
+      "label": "0.20.0",
       "root": "./",
       "latest": true
+    },
+    {
+      "label": "0.19.0",
+      "root": "../v0.19.0/zh-TW/"
     },
     {
       "label": "0.18.4",

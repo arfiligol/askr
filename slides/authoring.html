@@ -6,9 +6,9 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="description" content="Choose a source format for Askr slides and share the finished presentation.">
+<meta name="description" content="Choose how to write an Askr deck, with Quarto or with HTML, then add motion, translations and charts.">
 
-<title>Tutorial – Askr</title>
+<title>Write slides – Askr</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -49,9 +49,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-235be74f11d152e066c30ad4f5d8a79b.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-fd29124282bb4c77115a93ceafb97143.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-86c336d5298a86115ad07b4f026a3771.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-fd29124282bb4c77115a93ceafb97143.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-d8965c1eb5701818a3de9d390a798c71.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-b335c46bc70d95ed1db97c8d5c2c5b4e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-d8965c1eb5701818a3de9d390a798c71.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script src="../site_libs/quarto-contrib/askr-image-viewer-1/image-viewer.js"></script>
 <link href="../site_libs/quarto-contrib/askr-image-viewer-1/image-viewer.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/askr-reading-0.9.0/reading.js"></script>
@@ -1644,7 +1644,7 @@ ul.task-list li input[type="checkbox"] {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../slides/authoring.html">Tutorial</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../slides/authoring.html">Write</a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
@@ -1662,11 +1662,17 @@ ul.task-list li input[type="checkbox"] {
  <span class="menu-text">Overview</span></a>
   </div>
 </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../slides/examples.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Examples</span></a>
+  </div>
+</li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="../slides/authoring.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text" id="quarto-sidebar-section-1-label">Tutorial</span></a>
-            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true" aria-label="Toggle section: Tutorial">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Write</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true" aria-label="Toggle section: Write">
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
@@ -1685,22 +1691,57 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../slides/authoring-advanced.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Advanced integrations</span></a>
+  <a href="../slides/authoring-motion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Motion and time-lapse</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../slides/authoring-bilingual.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Bilingual decks and interactive charts</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../slides/delivery.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Deliver</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true" aria-label="Toggle section: Deliver">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../slides/delivery-portable.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Offline single file (recommended)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../slides/delivery-site.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">On a Quarto site</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../slides/delivery-artifact.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Claude Artifacts</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../slides/delivery-sites.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">ChatGPT Sites</span></a>
   </div>
 </li>
       </ul>
   </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../slides/examples.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Examples</span></a>
-  </div>
-</li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
   <a href="../slides/controls.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Presentation controls</span></a>
+ <span class="menu-text">Present</span></a>
   </div>
 </li>
     </ul>
@@ -1715,7 +1756,9 @@ ul.task-list li input[type="checkbox"] {
   <ul>
   <li><a href="#quarto-workflow" id="toc-quarto-workflow" class="nav-link active" data-scroll-target="#quarto-workflow">Quarto project</a></li>
   <li><a href="#html-workflow" id="toc-html-workflow" class="nav-link" data-scroll-target="#html-workflow">Standalone HTML</a></li>
-  <li><a href="#advanced-integration" id="toc-advanced-integration" class="nav-link" data-scroll-target="#advanced-integration">Advanced integration</a></li>
+  <li><a href="#motion-and-time-lapse" id="toc-motion-and-time-lapse" class="nav-link" data-scroll-target="#motion-and-time-lapse">Motion and time-lapse</a></li>
+  <li><a href="#bilingual-decks-and-interactive-charts" id="toc-bilingual-decks-and-interactive-charts" class="nav-link" data-scroll-target="#bilingual-decks-and-interactive-charts">Bilingual decks and interactive charts</a></li>
+  <li><a href="#then-deliver-it" id="toc-then-deliver-it" class="nav-link" data-scroll-target="#then-deliver-it">Then deliver it</a></li>
   </ul>
 </nav>
     </div>
@@ -1725,12 +1768,12 @@ ul.task-list li input[type="checkbox"] {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Tutorial</h1>
+<h1 class="title">Write slides</h1>
 </div>
 
 <div>
   <div class="description">
-    Choose a source format for Askr slides and share the finished presentation.
+    Choose how to write an Askr deck, with Quarto or with HTML, then add motion, translations and charts.
   </div>
 </div>
 
@@ -1747,7 +1790,41 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>Choose how you want to edit your slides. Both routes can produce a single HTML file that your audience can open offline in a browser.</p>
+<p>Writing is one of two choices. Here you decide how you edit the deck. Where the audience sees it is a separate choice: see <a href="../slides/delivery.html">Delivery</a>.</p>
+<p>Ask which outputs the reader needs. They can choose any combination of Quarto source, offline playback, Claude Artifacts and ChatGPT Sites.</p>
+<p>Plan each slide once. The example below covers all four destinations with three files. Write the Claude edition directly from its template.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Example deliverable</th>
+<th>Start here</th>
+<th>How to check it</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>talk.qmd</code></td>
+<td><a href="../slides/authoring-quarto.html">Quarto tutorial</a></td>
+<td>Render and inspect both the article and the slides</td>
+</tr>
+<tr class="even">
+<td><code>talk-offline.html</code></td>
+<td><a href="../slides/authoring-html.html">Standalone HTML starter</a></td>
+<td>Package it, move it to an empty folder and test Presenter View offline</td>
+</tr>
+<tr class="odd">
+<td><code>talk-claude.html</code></td>
+<td><a href="../slides/delivery-artifact.html">Claude artifact template</a></td>
+<td>Check equations, animation and the timeline in the gallery</td>
+</tr>
+<tr class="even">
+<td>ChatGPT Sites URL</td>
+<td><a href="../slides/delivery-sites.html">Publish the same <code>talk-offline.html</code></a></td>
+<td>Open the deployed URL and test chart controls and synchronized navigation</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Compare by slide ID.</strong> Check headings, chart data, equations, palette and animation order. For example, if step two highlights the inductor energy, every edition should highlight the same term. Report platform limits and any behavior you could not verify.</p>
 <section id="quarto-workflow" class="level2">
 <h2 class="anchored" data-anchor-id="quarto-workflow">Quarto project</h2>
 <p>Use Quarto when you want one <code>.qmd</code> file to produce an article and a slide deck. The tutorial starts with a complete lesson and builds both formats together. <a href="../slides/authoring-quarto.html">Follow the Quarto tutorial</a>.</p>
@@ -1756,9 +1833,17 @@ ul.task-list li input[type="checkbox"] {
 <h2 class="anchored" data-anchor-id="html-workflow">Standalone HTML</h2>
 <p>Use the HTML starter when you want to edit Reveal.js slides directly. Preview the editable files over local HTTP, then package a single playback file when you are ready to share. <a href="../slides/authoring-html.html">Follow the standalone HTML tutorial</a>.</p>
 </section>
-<section id="advanced-integration" class="level2">
-<h2 class="anchored" data-anchor-id="advanced-integration">Advanced integration</h2>
-<p>Pair language editions, synchronize charts, or enable offline HTML export for your own Quarto deck. <a href="../slides/authoring-advanced.html">See advanced integration</a>.</p>
+<section id="motion-and-time-lapse" class="level2">
+<h2 class="anchored" data-anchor-id="motion-and-time-lapse">Motion and time-lapse</h2>
+<p>Make a slide move with step stages, scripted figures and a timeline that replays a record of work. <a href="../slides/authoring-motion.html">Add motion</a>.</p>
+</section>
+<section id="bilingual-decks-and-interactive-charts" class="level2">
+<h2 class="anchored" data-anchor-id="bilingual-decks-and-interactive-charts">Bilingual decks and interactive charts</h2>
+<p>Pair language editions and synchronize interactive charts with the palette and presenter. <a href="../slides/authoring-bilingual.html">See bilingual decks and interactive charts</a>.</p>
+</section>
+<section id="then-deliver-it" class="level2">
+<h2 class="anchored" data-anchor-id="then-deliver-it">Then deliver it</h2>
+<p>When the deck is written, <a href="../slides/delivery.html">choose a delivery format</a>: an offline single file, a Quarto site, Claude Artifacts or ChatGPT Sites.</p>
 
 
 </section>
@@ -2699,7 +2784,7 @@ document.addEventListener('DOMContentLoaded', function () {
     </div>
   </div>
 </footer>
-<template id="askr-footer-credit"><span class="askr-footer-credit">Powered by <a href="https://arfiligol.github.io/askr/">Askr</a><span aria-hidden="true">·</span><a href="https://github.com/arfiligol/askr/releases/tag/v0.19.0" aria-label="Askr version 0.19.0">0.19.0</a></span></template>
+<template id="askr-footer-credit"><span class="askr-footer-credit">Powered by <a href="https://arfiligol.github.io/askr/">Askr</a><span aria-hidden="true">·</span><a href="https://github.com/arfiligol/askr/releases/tag/v0.20.0" aria-label="Askr version 0.20.0">0.20.0</a></span></template>
 <template id="askr-viewer-config" data-loop="true"></template>
 <template id="askr-language-config"><div class="askr-language-selector dropdown"><button class="askr-language-toggle dropdown-toggle" type="button" id="askr-language-toggle" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Language: English" title="Language: English"><svg aria-hidden="true" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg></button><ul class="dropdown-menu dropdown-menu-end askr-language-menu" aria-labelledby="askr-language-toggle" aria-label="Available languages"><li><a class="dropdown-item active" aria-current="true" data-askr-language-pair="same-path" href="/askr/" lang="en" hreflang="en"><span class="askr-language-label">English</span><span class="askr-language-marker"><span class="askr-language-check" aria-hidden="true">✓</span><span class="visually-hidden">Current</span></span></a></li><li><a class="dropdown-item" data-askr-language-pair="same-path" href="/askr/zh-TW/" lang="zh-TW" hreflang="zh-TW"><span class="askr-language-label">繁體中文</span><span class="askr-language-marker"></span></a></li></ul></div></template>
 <template id="askr-version-config" data-up="0"></template>
@@ -2708,9 +2793,13 @@ document.addEventListener('DOMContentLoaded', function () {
   "longTitle": "Interferometric Purcell Filter",
   "versions": [
     {
-      "label": "0.19.0",
+      "label": "0.20.0",
       "root": "/",
       "latest": true
+    },
+    {
+      "label": "0.19.0",
+      "root": "/v0.19.0/"
     },
     {
       "label": "0.18.4",

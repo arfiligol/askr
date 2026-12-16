@@ -6,7 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="description" content="使用 Quarto 或 HTML 編寫 Askr 簡報，也可以帶到另一台電腦播放。">
+<meta name="description" content="Askr 簡報是什麼、怎麼寫，以及怎麼交付。">
 
 <title>簡報總覽 – Askr</title>
 <style>
@@ -49,9 +49,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-235be74f11d152e066c30ad4f5d8a79b.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-fd29124282bb4c77115a93ceafb97143.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-86c336d5298a86115ad07b4f026a3771.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-fd29124282bb4c77115a93ceafb97143.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-d8965c1eb5701818a3de9d390a798c71.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-b335c46bc70d95ed1db97c8d5c2c5b4e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-d8965c1eb5701818a3de9d390a798c71.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script src="../site_libs/quarto-contrib/askr-image-viewer-1/image-viewer.js"></script>
 <link href="../site_libs/quarto-contrib/askr-image-viewer-1/image-viewer.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/askr-reading-0.9.0/reading.js"></script>
@@ -1657,11 +1657,17 @@ ul.task-list li input[type="checkbox"] {
  <span class="menu-text">總覽</span></a>
   </div>
 </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../slides/examples.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">範例</span></a>
+  </div>
+</li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="../slides/authoring.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text" id="quarto-sidebar-section-1-label">教學</span></a>
-            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true" aria-label="切換區段: 教學">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">寫作</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true" aria-label="切換區段: 寫作">
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
@@ -1680,22 +1686,57 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../slides/authoring-advanced.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">進階整合</span></a>
+  <a href="../slides/authoring-motion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">動畫與縮時回放</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../slides/authoring-bilingual.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">雙語簡報與互動圖表</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../slides/delivery.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">交付</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true" aria-label="切換區段: 交付">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../slides/delivery-portable.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">離線單檔（建議）</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../slides/delivery-site.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">放在 Quarto 網站</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../slides/delivery-artifact.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Claude Artifacts</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../slides/delivery-sites.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">ChatGPT Sites</span></a>
   </div>
 </li>
       </ul>
   </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../slides/examples.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">範例</span></a>
-  </div>
-</li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
   <a href="../slides/controls.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">操作說明</span></a>
+ <span class="menu-text">呈現</span></a>
   </div>
 </li>
     </ul>
@@ -1708,7 +1749,10 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">當頁章節</h2>
    
   <ul>
-  <li><a href="#範例與操作說明" id="toc-範例與操作說明" class="nav-link active" data-scroll-target="#範例與操作說明">範例與操作說明</a></li>
+  <li><a href="#matrix" id="toc-matrix" class="nav-link active" data-scroll-target="#matrix">怎麼寫 × 怎麼交付</a></li>
+  <li><a href="#寫作" id="toc-寫作" class="nav-link" data-scroll-target="#寫作">寫作</a></li>
+  <li><a href="#交付" id="toc-交付" class="nav-link" data-scroll-target="#交付">交付</a></li>
+  <li><a href="#範例與操作說明" id="toc-範例與操作說明" class="nav-link" data-scroll-target="#範例與操作說明">範例與操作說明</a></li>
   </ul>
 </nav>
     </div>
@@ -1723,7 +1767,7 @@ ul.task-list li input[type="checkbox"] {
 
 <div>
   <div class="description">
-    使用 Quarto 或 HTML 編寫 Askr 簡報，也可以帶到另一台電腦播放。
+    Askr 簡報是什麼、怎麼寫，以及怎麼交付。
   </div>
 </div>
 
@@ -1740,7 +1784,41 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>請依網站的建置方式選擇簡報流程。</p>
+<p>Askr 簡報是 Reveal.js 簡報，內建四套配色（各有淺色與深色）、目錄面板、含備註與備忘錄的講者檢視，也可加入動畫。兩個選擇決定你的工作：<strong>怎麼寫</strong>簡報，以及<strong>怎麼交付</strong>。兩者互相獨立，下表列出 Askr 支援哪些組合。</p>
+<p>先確認<a href="../slides/authoring.html">需要哪些成品</a>。<a href="../slides/delivery-sites.html">ChatGPT Sites</a> 可直接發布離線 HTML。<a href="../slides/delivery-artifact.html">Claude Artifacts</a> 則使用專用範本。</p>
+<section id="matrix" class="level2">
+<h2 class="anchored" data-anchor-id="matrix">怎麼寫 × 怎麼交付</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>怎麼寫</th>
+<th>離線單檔（建議）</th>
+<th>Quarto 網站</th>
+<th>Claude Artifacts</th>
+<th>ChatGPT Sites</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="../slides/authoring-quarto.html">Quarto</a></td>
+<td>封裝簡報</td>
+<td>文章與簡報</td>
+<td>另寫 HTML 版</td>
+<td>發布封裝好的單檔</td>
+</tr>
+<tr class="even">
+<td><a href="../slides/authoring-html.html">HTML</a></td>
+<td>封裝簡報</td>
+<td>資料夾另放靜態主機</td>
+<td>使用<a href="../slides/delivery-artifact.html">成品範本</a></td>
+<td>發布封裝好的單檔</td>
+</tr>
+</tbody>
+</table>
+<p>每一欄的說明請看<a href="../slides/delivery.html">選擇交付方式</a>。離線單檔是建議的預設：最穩定，而且不需要網路。</p>
+</section>
+<section id="寫作" class="level2">
+<h2 class="anchored" data-anchor-id="寫作">寫作</h2>
 <div class="askr-grid">
 <div class="askr-card">
 <section id="quarto-單一來源" class="level3 askr-card-title unlisted askr-card-body">
@@ -1755,11 +1833,16 @@ ul.task-list li input[type="checkbox"] {
 </section>
 </div>
 </div>
-<p>要把簡報帶到另一台電腦播放，可參考<a href="../slides/controls.html#portable-html">可攜 HTML 操作說明</a>。</p>
+<p>要讓投影片動起來，請看<a href="../slides/authoring-motion.html">動畫與縮時回放</a>。內容包含步驟舞台、腳本圖形、強調色，以及回放工作紀錄的時間軸。要配對語言與使用互動圖表，請看<a href="../slides/authoring-bilingual.html">雙語簡報與互動圖表</a>。</p>
+</section>
+<section id="交付" class="level2">
+<h2 class="anchored" data-anchor-id="交付">交付</h2>
+<p><a href="../slides/delivery.html">選擇交付方式</a>會比較各種選項。每種都有自己的頁面：<a href="../slides/delivery-portable.html">離線單檔</a>（建議）、<a href="../slides/delivery-site.html">放在 Quarto 網站</a>、<a href="../slides/delivery-artifact.html">Claude Artifacts</a> 與 <a href="../slides/delivery-sites.html">ChatGPT Sites</a>。</p>
+</section>
 <section id="範例與操作說明" class="level2">
 <h2 class="anchored" data-anchor-id="範例與操作說明">範例與操作說明</h2>
 <ul>
-<li><a href="../slides/examples.html">範例</a>包含 2Q1C 科學文章與簡報，以及簡報配色比較。</li>
+<li><a href="../slides/examples.html">範例</a>包含 Ramsey 與 Agent 一輪工作的動畫簡報、2Q1C 科學文章與簡報，以及簡報配色比較。</li>
 <li><a href="../slides/controls.html">操作說明</a>介紹播放導覽與講者工具。</li>
 </ul>
 
@@ -2697,7 +2780,7 @@ document.addEventListener('DOMContentLoaded', function () {
     </div>
   </div>
 </footer>
-<template id="askr-footer-credit"><span class="askr-footer-credit">Powered by <a href="https://arfiligol.github.io/askr/">Askr</a><span aria-hidden="true">·</span><a href="https://github.com/arfiligol/askr/releases/tag/v0.19.0" aria-label="Askr version 0.19.0">0.19.0</a></span></template>
+<template id="askr-footer-credit"><span class="askr-footer-credit">Powered by <a href="https://arfiligol.github.io/askr/">Askr</a><span aria-hidden="true">·</span><a href="https://github.com/arfiligol/askr/releases/tag/v0.20.0" aria-label="Askr version 0.20.0">0.20.0</a></span></template>
 <template id="askr-viewer-config" data-loop="true"></template>
 <template id="askr-language-config"><div class="askr-language-selector dropdown"><button class="askr-language-toggle dropdown-toggle" type="button" id="askr-language-toggle" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Language: 繁體中文" title="Language: 繁體中文"><svg aria-hidden="true" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg></button><ul class="dropdown-menu dropdown-menu-end askr-language-menu" aria-labelledby="askr-language-toggle" aria-label="Available languages"><li><a class="dropdown-item" data-askr-language-pair="same-path" href="/askr/" lang="en" hreflang="en"><span class="askr-language-label">English</span><span class="askr-language-marker"></span></a></li><li><a class="dropdown-item active" aria-current="true" data-askr-language-pair="same-path" href="/askr/zh-TW/" lang="zh-TW" hreflang="zh-TW"><span class="askr-language-label">繁體中文</span><span class="askr-language-marker"><span class="askr-language-check" aria-hidden="true">✓</span><span class="visually-hidden">Current</span></span></a></li></ul></div></template>
 <template id="askr-version-config" data-up="0"></template>
@@ -2706,9 +2789,13 @@ document.addEventListener('DOMContentLoaded', function () {
   "longTitle": "Interferometric Purcell Filter",
   "versions": [
     {
-      "label": "0.19.0",
+      "label": "0.20.0",
       "root": "./",
       "latest": true
+    },
+    {
+      "label": "0.19.0",
+      "root": "../v0.19.0/zh-TW/"
     },
     {
       "label": "0.18.4",

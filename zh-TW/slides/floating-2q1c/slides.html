@@ -37,7 +37,7 @@
     }
     .display.math{display: block; text-align: center; margin: 0.5rem auto;}
   </style>
-  <link rel="stylesheet" href="../../site_libs/revealjs/dist/theme/quarto-8dc64f24a4687e06c5265c659844be86.css">
+  <link rel="stylesheet" href="../../site_libs/revealjs/dist/theme/quarto-090b61f9f7c5e14fd1ad3072fd729e8b.css">
   <link rel="stylesheet" href="assets/lesson.css">
   <link href="../../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="../../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
@@ -158,6 +158,7 @@
   </script>
   <script defer="" src="assets/plotly-basic-3.1.0.min.js"></script>
   <link rel="alternate" hreflang="en" href="../../../slides/floating-2q1c/slides.html">
+  <script>window.MathJax=window.MathJax||{};window.MathJax.options=Object.assign({ignoreHtmlClass:"tex2jax_ignore|aria-status"},window.MathJax.options);</script>
   <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js"></script>
   <link rel="askr-portable-html" href="../assets/floating-2q1c-portable-preview.html">
 </head>
@@ -165,7 +166,7 @@
   <div class="reveal">
     <div class="slides">
 
-<section id="title-slide" class="quarto-title-block center">
+<section id="title-slide" data-askr-header="[&quot;導論&quot;]" class="quarto-title-block center">
   <h1 class="title">從浮接電路到局部表面參與率</h1>
   <p class="subtitle">雙量子位元與單一耦合器的建模脈絡</p>
 
@@ -180,13 +181,13 @@ Askr 科學教材
   <p class="date">2026-12-08</p>
 </section>
 <section>
-<section id="from-topology" class="title-slide slide level2 askr-section center">
+<section id="from-topology" class="title-slide slide level2 askr-section center" data-askr-header="[&quot;理論基礎&quot;]">
 <h2>從拓樸到模態</h2>
 <div class="askr-slide-kicker">
 <p>先把每個浮接島視為節點，再簡化電路。</p>
 </div>
 </section>
-<section id="circuit-model" class="slide level3">
+<section id="circuit-model" class="slide level3" data-askr-header="[&quot;理論基礎&quot;,&quot;電路拓樸&quot;]">
 <h3>八個島，三個浮接子系統</h3>
 <div class="columns">
 <div class="column" style="width:57%;">
@@ -223,8 +224,11 @@ Askr 科學教材
 </div>
 <p>其餘寄生項由完整的電容矩陣納入。</p>
 </div></div>
+<div class="footer">
+<p>浮接島如何與參考地耦合？</p>
+</div>
 </section>
-<section id="normal-modes" class="slide level3">
+<section id="normal-modes" class="slide level3" data-askr-header="[&quot;理論基礎&quot;,&quot;線性化電路&quot;]">
 <h3>線性化後得到廣義本徵值問題</h3>
 <div class="askr-derivation">
 <p>穩定工作點附近的小訊號磁通偏差 <span class="math inline">\(\boldsymbol\Phi\)</span>，在無損線性化電路中滿足</p>
@@ -278,15 +282,18 @@ Askr 科學教材
           overflow: hidden!important;
           display:block!important;
       }</style></aside>
+<div class="footer">
+<p>模態頻率與相對電壓如何決定？</p>
+</div>
 </section></section>
 <section>
-<section id="frequency-not-field-map" class="title-slide slide level2 askr-section center">
+<section id="frequency-not-field-map" class="title-slide slide level2 askr-section center" data-askr-header="[&quot;理論基礎&quot;]">
 <h2>頻率不是電場分布</h2>
 <div class="askr-slide-kicker">
 <p>本徵值並不能完整決定本徵向量的空間分布。</p>
 </div>
 </section>
-<section id="regional-participation" class="slide level3">
+<section id="regional-participation" class="slide level3" data-askr-header="[&quot;理論基礎&quot;,&quot;頻譜的多義性&quot;]">
 <h3>固定頻譜並旋轉雙座標基底</h3>
 <p>固定角頻率 <span class="math inline">\(\omega_1=1\)</span> 與 <span class="math inline">\(\omega_2=2\)</span>，旋轉本徵向量以改變座標權重。</p>
 <div class="askr-toy-chart" role="group" aria-labelledby="mixing-control-label">
@@ -315,23 +322,29 @@ Askr 科學教材
           overflow: hidden!important;
           display:block!important;
       }</style></aside>
+<div class="footer">
+<p>頻率相符能否決定區域權重？</p>
+</div>
 </section></section>
 <section>
-<section id="node-to-interface-energy" class="title-slide slide level2 askr-section center">
+<section id="node-to-interface-energy" class="title-slide slide level2 askr-section center" data-askr-header="[&quot;方法&quot;]">
 <h2>從節點電壓到介面電能</h2>
 <div class="askr-slide-kicker">
 <p>先求端點激發的靜電基底場，再依各模態向量線性組合。</p>
 </div>
 </section>
-<section id="field-basis" class="slide level3">
+<section id="field-basis" class="slide level3" data-askr-header="[&quot;方法&quot;,&quot;靜電場&quot;]">
 <h3>端點基底響應可重建模態電場</h3>
 <p>對每個獨立端點或島激發，在明確的參考定義下求解靜電基底場 <span class="math inline">\(\mathbf b_i(\mathbf r)\)</span>。線性靜電問題可用疊加原理得到模態電場：</p>
 <p><span id="eq-field-reconstruction"><span class="math display">\[
 \mathbf E_m(\mathbf r)=\sum_i v_{m,i}\,\mathbf b_i(\mathbf r)。
  \qquad(3)\]</span></span></p>
 <p><a href="#/eq-field-reconstruction" class="quarto-xref">方程式&nbsp;3</a> 的電場對模態電壓呈線性，但電能呈二次關係，因此相對符號與交叉項都很重要。單一基底解不是器件模態；通常也不能把各基底解的純量參與率相加成模態結果。</p>
+<div class="footer">
+<p>端點電壓如何決定模態電場？</p>
+</div>
 </section>
-<section id="surface-participation" class="slide level3">
+<section id="surface-participation" class="slide level3" data-askr-header="[&quot;方法&quot;,&quot;區域電能&quot;]">
 <h3>區域參與率是電能比例</h3>
 <p>對介電常數為實數、線性且不具色散的指定介電區域 <span class="math inline">\(R\)</span>，電能比例為</p>
 <p><span id="eq-surface-participation"><span class="math display">\[
@@ -358,15 +371,18 @@ U_R\propto \mathbf v_m^{\dagger}\mathbf C_R\mathbf v_m,
           overflow: hidden!important;
           display:block!important;
       }</style></aside>
+<div class="footer">
+<p>分母應該包含哪些電能？</p>
+</div>
 </section></section>
 <section>
-<section id="validate-target-quantity" class="title-slide slide level2 askr-section center">
+<section id="validate-target-quantity" class="title-slide slide level2 askr-section center" data-askr-header="[&quot;驗證&quot;]">
 <h2>驗證你真正要使用的量</h2>
 <div class="askr-slide-kicker">
 <p>頻率一致可能是必要條件，但不足以驗證局部電能。</p>
 </div>
 </section>
-<section id="validation" class="slide level3">
+<section id="validation" class="slide level3" data-askr-header="[&quot;驗證&quot;,&quot;比較條件&quot;]">
 <h3>比較同一模態、幾何與區域定義</h3>
 <table class="caption-top">
 <colgroup>
@@ -405,8 +421,11 @@ U_R\propto \mathbf v_m^{\dagger}\mathbf C_R\mathbf v_m,
 </tbody>
 </table>
 <p>即使角頻率固定，兩個模型在一個很小的高場區域仍可能不一致。反過來說，區域參與率本身也無法預測 <span class="math inline">\(T_1\)</span>：還需要材料損耗正切、其他損耗通道，以及介面模型有效性的依據。</p>
+<div class="footer">
+<p>哪些比較能支持介質損耗估計？</p>
+</div>
 </section>
-<section id="validation-paths" class="slide level3">
+<section id="validation-paths" class="slide level3" data-askr-header="[&quot;驗證&quot;,&quot;驗證路徑&quot;]">
 <h3>分別驗證預測與診斷基底</h3>
 <div class="askr-row-guides">
 <table class="caption-top">
@@ -442,8 +461,11 @@ U_R\propto \mathbf v_m^{\dagger}\mathbf C_R\mathbf v_m,
 </table>
 </div>
 <p>如果投影殘差小、獨立預測誤差大，就檢查電路權重、模態配對與電壓回代；作者的 Floating 2Q1C 研究演講也討論了這種比較流程。</p>
+<div class="footer">
+<p>投影殘差很小代表什麼？</p>
+</div>
 </section>
-<section id="scope" class="slide level3">
+<section id="scope" class="slide level3" data-askr-header="[&quot;驗證&quot;,&quot;證據界線&quot;]">
 <h3>範圍與證據界線</h3>
 <p>本教材建立可重複使用的推理脈絡，而非特定晶片的研究結果。內容沒有特定器件尺寸、模擬電場、實測頻率、參與率或相干時間。Plotly 圖由文中明確列出的雙座標矩陣模型產生；電路圖僅為概念圖。研究主張還需要可追溯的幾何、求解器設定、收斂證據、材料假設與比較資料。</p>
 <aside class="notes">
@@ -459,8 +481,11 @@ U_R\propto \mathbf v_m^{\dagger}\mathbf C_R\mathbf v_m,
           overflow: hidden!important;
           display:block!important;
       }</style></aside>
+<div class="footer">
+<p>這份教材不主張什麼？</p>
+</div>
 </section>
-<section id="references" class="slide level3">
+<section id="references" class="slide level3" data-askr-header="[&quot;參考來源&quot;]">
 <h3>延伸閱讀</h3>
 <ul>
 <li>作者的 Floating 2Q1C 研究演講：概念拓撲、等本徵值座標權重示意與電場重建討論的來源。</li>
@@ -1069,15 +1094,698 @@ U_R\propto \mathbf v_m^{\dagger}\mathbf C_R\mathbf v_m,
         revealElement.dataset.askrSlideChromeApplied = "true";
       };
 
+      // Reveal sizes stretched media from its natural size when a slide is shown. Quarto loads
+      // slide images lazily, so a jump to a slide whose media has not arrived measures 0 × 0 and
+      // leaves it 0 px high until the next layout. Lay out again, once per frame, when it loads.
+      let stretchLayoutFrame = 0;
+      const relayoutStretchedMedia = (event) => {
+        const media = event.target;
+        if (!(media instanceof Element) || !media.matches("img, video, iframe")) return;
+        if (!media.closest(".reveal .slides :is(.r-stretch, .stretch)")) return;
+        const reveal = window.Reveal;
+        if (stretchLayoutFrame || !reveal?.isReady?.() || reveal.isPrintView?.()) return;
+        stretchLayoutFrame = window.requestAnimationFrame(() => {
+          stretchLayoutFrame = 0;
+          reveal.layout();
+        });
+      };
+      // Load events do not bubble; a video reports its size with loadedmetadata, not load.
+      document.addEventListener("load", relayoutStretchedMedia, true);
+      document.addEventListener("loadedmetadata", relayoutStretchedMedia, true);
+
+      // Reveal's touch navigation treats a horizontal drag over about 40 px as a slide change
+      // unless the touch starts inside [data-prevent-swipe]. Reveal does not exempt range inputs,
+      // so every slider, and every control synced to the presenter, opts out here once.
+      const protectDragControls = () => {
+        document.querySelectorAll('.reveal input[type="range"], .reveal [data-askr-presenter-sync]')
+          .forEach((control) => {
+            if (!control.hasAttribute("data-prevent-swipe")) control.setAttribute("data-prevent-swipe", "");
+          });
+      };
+
       const initialize = () => {
         const reveal = window.Reveal;
         if (!reveal) return;
+        protectDragControls();
         if (reveal.isReady()) applySlideChrome(reveal);
         else reveal.on("ready", () => applySlideChrome(reveal));
       };
 
       if (window.Reveal) initialize();
       else window.addEventListener("load", initialize, { once: true });
+    })();
+    </script>
+    <script>
+    // Askr slide motion runtime. Two contracts, both driven by Reveal; the
+    // author's guide is slides/authoring-motion.qmd.
+    //
+    // Step stages. Every [data-askr-steps] element gets data-askr-step="k", where k
+    // is the number of fragment steps shown on its slide (fragments that share a
+    // data-fragment-index count once; under ?print-pdf, the step of the printed
+    // page, which is the last step unless Reveal prints one page per fragment).
+    // Descendants with data-askr-from="n" also get data-askr-reached once k >= n.
+    // An empty `.fragment.askr-cue` advances a step without showing anything.
+    //
+    // Scripted figures. window.AskrMotion.define(name, factory) gives every
+    // [data-askr-motion="name"] element one instance, created the first time its
+    // slide shows; a name is defined once. factory(element, ctx) may return start,
+    // stop, step(k), redraw and still. Entering a slide calls start() then
+    // step(k); fragments call step(k); leaving calls stop() and cancels the
+    // figure's frame loops, so the next visit starts again from the top. Under
+    // ?print-pdf, with prefers-reduced-motion and in presenter previews no loop
+    // runs: the runtime calls step(k) then still(), which draws the resting frame
+    // of that step. Overview and scroll view also show other slides: their
+    // figures get still frames too. askr:theme-change calls redraw() on every live
+    // instance, and on any other instance when its slide shows again, before
+    // start(). An error stops only the figure that raised it and is logged once.
+    //
+    // Identity. Which element has which instance lives here, in a WeakMap, never
+    // in the DOM. Reveal copies slides when it prints one page per fragment and
+    // when it leaves scroll view; such a copy has no entry, so it is a fresh host.
+    // Every build starts from a clean host: before an element is first built, its
+    // authored markup is kept in an inert <template> right before it, which
+    // copies carry along, and a copy is reset from it before its own build.
+    (() => {
+      const root = document.documentElement;
+      const query = new URLSearchParams(location.search);
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      const colorTokens = new Set(["accent", "text", "muted", "surface", "line", "bg", "hl-1", "hl-2", "hl-3", "hl-4"]);
+      const factories = new Map();
+      const instances = new WeakMap();
+      const live = new Set(); // instances whose slide is shown, for leaving and theme changes
+      let themeVersion = 0;
+      let printReady = false;
+
+      const printView = () => query.has("print-pdf") || root.classList.contains("print-pdf");
+      const presenterPreview = () => root.dataset.askrSlidesReceiver === "true";
+      const stillView = () => printView() || reducedMotion.matches || presenterPreview();
+      const slideOf = (element) => element.closest("section");
+
+      // Fragments that share a data-fragment-index form one step.
+      const countSteps = (slide, selector) => {
+        const steps = new Set();
+        for (const fragment of slide?.querySelectorAll(selector) ?? []) steps.add(fragment.dataset.fragmentIndex ?? fragment);
+        return steps.size;
+      };
+      // Live and one printed page per fragment: the fragments Reveal shows (it marks
+      // them .visible on each page). A single printed page per slide marks only
+      // .fragment:not(.fade-out) visible, so that page is at the last step: all of them.
+      const allFragmentsShown = () => printView() && window.Reveal?.getConfig?.().pdfSeparateFragments === false;
+      const stepOf = (slide) => countSteps(slide, allFragmentsShown() ? ".fragment" : ".fragment.visible");
+
+      const setStage = (stage) => {
+        const step = stepOf(slideOf(stage));
+        if (stage.dataset.askrStep !== String(step)) stage.dataset.askrStep = String(step);
+        for (const item of stage.querySelectorAll("[data-askr-from]")) {
+          item.toggleAttribute("data-askr-reached", step >= Number(item.dataset.askrFrom));
+        }
+      };
+
+      const fail = (figure, error) => {
+        figure.failed = true;
+        for (const cancel of [...figure.loops]) cancel();
+        figure.element.dataset.askrMotionState = "error";
+        console.error(`Askr motion figure "${figure.name}" stopped after an error.`, error);
+      };
+      const guard = (figure, action) => {
+        if (figure.failed) return;
+        try {
+          action();
+        } catch (error) {
+          fail(figure, error);
+        }
+      };
+      const call = (figure, method, ...args) => guard(figure, () => figure.api?.[method]?.(...args));
+
+      // A frame loop passes the seconds since it started. It runs only while the
+      // figure's slide is current and the view is not still.
+      const frameLoop = (figure, callback) => {
+        if (!figure.active || figure.still || figure.failed) return () => {};
+        let handle = 0;
+        let origin = null;
+        const tick = (now) => {
+          origin ??= now;
+          handle = requestAnimationFrame(tick);
+          guard(figure, () => callback((now - origin) / 1000));
+        };
+        const cancel = () => {
+          cancelAnimationFrame(handle);
+          figure.loops.delete(cancel);
+        };
+        handle = requestAnimationFrame(tick);
+        figure.loops.add(cancel);
+        return cancel;
+      };
+
+      const context = (figure) => Object.freeze({
+        color: (name) => colorTokens.has(name)
+          ? getComputedStyle(root).getPropertyValue(`--askr-slide-${name}`).trim()
+          : "",
+        frame: (callback) => frameLoop(figure, callback),
+        get reduced() { return reducedMotion.matches; },
+        get still() { return figure.still; },
+        get locale() { return root.lang.toLowerCase().startsWith("zh") ? "zh-TW" : "en"; }
+      });
+
+      // The authored markup of a figure element, kept as authored data in an inert
+      // template right before it. A copy of the element starts again from it.
+      const SOURCE = "template[data-askr-motion-source]";
+      const cleanHost = (element) => {
+        const source = element.previousElementSibling;
+        if (source?.matches(SOURCE)) {
+          element.replaceChildren(source.content.cloneNode(true));
+          return;
+        }
+        const template = document.createElement("template");
+        template.setAttribute("data-askr-motion-source", "");
+        template.innerHTML = element.innerHTML;
+        element.before(template);
+      };
+
+      const instance = (element, still) => {
+        const known = instances.get(element);
+        if (known) return known;
+        const factory = factories.get(element.dataset.askrMotion);
+        if (!factory) return null;
+        cleanHost(element);
+        // still is known before the factory runs, so ctx.still is right during construction.
+        const figure = { name: element.dataset.askrMotion, element, api: null, loops: new Set(), active: false, still, theme: themeVersion, failed: false };
+        instances.set(element, figure);
+        guard(figure, () => { figure.api = factory(element, context(figure)) || {}; });
+        return figure;
+      };
+
+      const show = (figure, step, still) => {
+        if (figure.failed) return;
+        if (figure.active && figure.still !== still) hide(figure);
+        if (!figure.active) {
+          figure.active = true;
+          live.add(figure);
+          figure.still = still;
+          // The palette or mode changed while the figure was off its slide.
+          if (figure.theme !== themeVersion) {
+            figure.theme = themeVersion;
+            call(figure, "redraw");
+          }
+          if (!still) call(figure, "start");
+        }
+        call(figure, "step", step);
+        if (figure.still) call(figure, "still");
+        if (!figure.failed) figure.element.dataset.askrMotionState = figure.still ? "still" : "running";
+      };
+
+      const hide = (figure) => {
+        if (!figure.active) return;
+        for (const cancel of [...figure.loops]) cancel();
+        if (!figure.still) call(figure, "stop");
+        figure.active = false;
+        live.delete(figure);
+        if (!figure.failed) figure.element.dataset.askrMotionState = "stopped";
+      };
+
+      const sync = () => {
+        const reveal = window.Reveal;
+        if (!reveal?.isReady?.()) return;
+        const printing = printView();
+        // Reveal's print view copies a page once per fragment step before pdf-ready;
+        // drawing waits for it, so each printed page is drawn once, at its own step.
+        if (printing && !printReady) return;
+        const showsAll = printing || reveal.isOverview?.() || reveal.isScrollView?.();
+        const current = reveal.getCurrentSlide();
+        const stillFor = (element) => stillView() || slideOf(element) !== current;
+        // An element Reveal replaced (scroll view restores slides from HTML) is gone.
+        for (const figure of [...live]) {
+          if (!figure.element.isConnected || (!showsAll && slideOf(figure.element) !== current)) hide(figure);
+        }
+        // A copy that has not been built yet has no state of its own.
+        for (const element of document.querySelectorAll("[data-askr-motion][data-askr-motion-state]")) {
+          if (!instances.has(element)) delete element.dataset.askrMotionState;
+        }
+        // Create figures before marking stages, so data-askr-from inside a
+        // figure's own drawing is reached on the first visit too.
+        const scope = showsAll ? document : current;
+        const shown = [...(scope?.querySelectorAll("[data-askr-motion]") ?? [])].map((element) => instance(element, stillFor(element))).filter(Boolean);
+        for (const stage of document.querySelectorAll("[data-askr-steps]")) setStage(stage);
+        for (const figure of shown) show(figure, stepOf(slideOf(figure.element)), stillFor(figure.element));
+      };
+
+      const restart = () => {
+        for (const figure of [...live]) hide(figure);
+        sync();
+      };
+
+      window.AskrMotion = Object.freeze({
+        define(name, factory) {
+          if (typeof name !== "string" || !name || typeof factory !== "function") {
+            throw new TypeError("AskrMotion.define(name, factory) needs a name and a factory function.");
+          }
+          if (factories.has(name)) throw new Error(`AskrMotion: a figure named "${name}" is already defined.`);
+          factories.set(name, factory);
+          sync();
+        }
+      });
+
+      document.addEventListener("askr:theme-change", () => {
+        themeVersion += 1;
+        for (const figure of live) {
+          figure.theme = themeVersion;
+          call(figure, "redraw");
+          if (figure.still) call(figure, "still");
+        }
+      });
+      reducedMotion.addEventListener?.("change", restart);
+
+      const connect = () => {
+        const reveal = window.Reveal;
+        if (!reveal?.on) return;
+        for (const name of ["ready", "slidechanged", "fragmentshown", "fragmenthidden", "overviewshown", "overviewhidden", "resize"]) reveal.on(name, sync);
+        reveal.on("pdf-ready", () => {
+          printReady = true;
+          sync();
+        });
+        sync();
+      };
+      if (window.Reveal) connect();
+      else window.addEventListener("load", connect, { once: true });
+    })();
+    </script>
+    <script>
+    // Askr time-lapse timeline: a scripted figure named "askr-timeline" that
+    // replays an `askr-timeline/1` record (slides/authoring-motion.qmd documents
+    // every field). The record is JSON in a script element of type
+    // application/json inside the figure element, never fetched, so a deck plays
+    // from file:// and in a portable file.
+    //
+    // One row per problem, labelled with what it solves; a thin coordination row
+    // above and a release row below. A playhead sweeps the real interval in
+    // `playback` seconds; marks grow or pop as it passes, counters count finished
+    // events and the milestone list marks what has happened. Times show in the
+    // record's own time zone. The still frame is the end state.
+    (() => {
+      const SCHEMA = "askr-timeline/1";
+      const NS = "http://www.w3.org/2000/svg";
+      const WIDTH = 880;
+      const LABEL_WIDTH = 220;
+      const PLOT = { left: 232, right: 866 };
+      const ROW = { coordination: 40, problem: 46, release: 40 };
+      const POP = 0.35; // seconds a passed point takes to pop
+      const RESERVED = new Set(["coordination", "release"]);
+      const SPANS = new Set(["work", "wait", "check", "review", "deploy"]);
+      const POINTS = new Set(["open", "merge", "release", "note"]);
+      const OUTCOME_TONE = { success: "askr-hl-1", failure: "askr-hl-3", cancelled: "tl-muted" };
+      const WORDS = {
+        en: {
+          play: "Play", pause: "Pause", milestones: "Milestones", elapsed: "elapsed (h:mm)",
+          speed: (rate, seconds, span) => `Playback ×${rate}: ${seconds} s for ${span}.`,
+          work: "working", wait: "waiting on checks or review", success: "check passed", failure: "check failed",
+          cancelled: "check cancelled", review: "review", findings: "review findings", deploy: "deploy"
+        },
+        "zh-TW": {
+          play: "播放", pause: "暫停", milestones: "里程碑", elapsed: "經過時間（時:分）",
+          speed: (rate, seconds, span) => `播放速度 ×${rate}：${seconds} 秒播完 ${span}。`,
+          work: "進行中", wait: "等待檢查或審查", success: "檢查通過", failure: "檢查失敗",
+          cancelled: "檢查取消", review: "審查", findings: "審查發現問題", deploy: "部署"
+        }
+      };
+
+      const svg = (tag, attributes = {}, parent = null) => {
+        const node = document.createElementNS(NS, tag);
+        for (const [name, value] of Object.entries(attributes)) node.setAttribute(name, value);
+        parent?.append(node);
+        return node;
+      };
+      const html = (tag, attributes = {}, parent = null, content = "") => {
+        const node = document.createElement(tag);
+        for (const [name, value] of Object.entries(attributes)) node.setAttribute(name, value);
+        if (content) node.textContent = content;
+        parent?.append(node);
+        return node;
+      };
+      const text = (parent, x, y, content, attributes = {}) => {
+        const node = svg("text", { x, y, ...attributes }, parent);
+        node.textContent = content;
+        return node;
+      };
+      const clamp = (value, low = 0, high = 1) => Math.min(high, Math.max(low, value));
+      const keepKeys = (control) => control.addEventListener("keydown", (event) => {
+        if (event.key === " " || event.key === "Enter") event.stopPropagation();
+      });
+
+      // ---- Reading and checking the record ----
+
+      const fail = (message) => { throw new Error(`askr-timeline: ${message}`); };
+      const instant = (value, where) => {
+        const seconds = Date.parse(value) / 1000;
+        if (typeof value !== "string" || !/(Z|[+-]\d\d:\d\d)$/.test(value) || !Number.isFinite(seconds)) {
+          fail(`${where} needs an ISO 8601 time with Z or a UTC offset, got ${JSON.stringify(value)}.`);
+        }
+        return seconds;
+      };
+      const label = (value, where) => {
+        const ok = typeof value === "string" ? value.trim() : value && typeof value === "object" && (value.en || value["zh-TW"]);
+        if (!ok) fail(`${where} needs a label: a string or {"en": ..., "zh-TW": ...}.`);
+        return value;
+      };
+
+      const readRecord = (data) => {
+        if (data?.schema !== SCHEMA) fail(`expected "schema": "${SCHEMA}", got ${JSON.stringify(data?.schema)}.`);
+        if (typeof data.timezone !== "string" || !data.timezone) fail('"timezone" is required: an IANA time zone such as "Asia/Taipei".');
+        try {
+          new Intl.DateTimeFormat("en", { timeZone: data.timezone });
+        } catch {
+          fail(`"timezone" must be an IANA time zone such as "Asia/Taipei", got ${JSON.stringify(data.timezone)}.`);
+        }
+        const start = instant(data.interval?.start, "interval.start");
+        const end = instant(data.interval?.end, "interval.end");
+        if (end <= start) fail("interval.end must be after interval.start.");
+        const playback = data.playback ?? 24;
+        if (!(playback > 0)) fail('"playback" must be a positive number of seconds.');
+        const rows = [];
+        if (data.coordination) rows.push({ id: "coordination", kind: "coordination", label: label(data.coordination.label, "coordination") });
+        for (const [index, problem] of (data.problems ?? []).entries()) {
+          if (typeof problem.id !== "string" || RESERVED.has(problem.id) || rows.some((row) => row.id === problem.id)) {
+            fail(`problems[${index}].id must be a unique string other than "coordination" and "release".`);
+          }
+          rows.push({ id: problem.id, kind: "problem", label: label(problem.label, `problems[${index}]`), refs: problem.refs ?? [] });
+        }
+        if (data.release) rows.push({ id: "release", kind: "release", label: label(data.release.label, "release") });
+        if (!rows.some((row) => row.kind === "problem")) fail('"problems" needs at least one problem.');
+        const events = (data.events ?? []).map((event, index) => {
+          const where = `events[${index}]`;
+          const row = rows.find((candidate) => candidate.id === event.problem);
+          if (!row) fail(`${where}.problem ${JSON.stringify(event.problem)} names no problem or declared row.`);
+          if (!SPANS.has(event.type) && !POINTS.has(event.type)) fail(`${where}.type ${JSON.stringify(event.type)} is not one of ${[...SPANS, ...POINTS].join(", ")}.`);
+          const t0 = instant(event.start, `${where}.start`) - start;
+          const t1 = SPANS.has(event.type) ? instant(event.end, `${where}.end`) - start : t0;
+          if (t1 < t0) fail(`${where}.end is before its start.`);
+          return { ...event, row, t0, t1, label: label(event.label, where) };
+        });
+        return { data, start, length: end - start, playback, rows, events, counters: data.counters ?? [] };
+      };
+
+      // ---- Time in the record's zone ----
+
+      const zoneClock = (zone) => {
+        const time = new Intl.DateTimeFormat("en-GB", { timeZone: zone, hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
+        const date = new Intl.DateTimeFormat("en-CA", { timeZone: zone, year: "numeric", month: "2-digit", day: "2-digit" });
+        const offset = new Intl.DateTimeFormat("en", { timeZone: zone, timeZoneName: "shortOffset" });
+        const parts = (seconds) => Object.fromEntries(time.formatToParts(new Date(seconds * 1000)).map((part) => [part.type, part.value]));
+        return {
+          time: (seconds) => time.format(new Date(seconds * 1000)),
+          date: (seconds) => date.format(new Date(seconds * 1000)),
+          zone: (seconds) => offset.formatToParts(new Date(seconds * 1000)).find((part) => part.type === "timeZoneName").value.replace("GMT", "UTC"),
+          minuteOfDay: (seconds) => Number(parts(seconds).hour) * 60 + Number(parts(seconds).minute)
+        };
+      };
+      const elapsed = (seconds) => `${Math.floor(seconds / 3600)}:${String(Math.floor((seconds % 3600) / 60)).padStart(2, "0")}`;
+      const tickStep = (length) => [1, 2, 5, 10, 15, 30, 60, 120, 180, 360, 720, 1440].find((minutes) => length / (minutes * 60) <= 8) ?? 1440;
+
+      // ---- Drawing ----
+
+      // Labels wrap to two lines when wider than the label column; then the
+      // Issue and PR numbers move to the hover title only.
+      const emWidth = (value) => [...value].reduce((sum, char) => sum + (char.codePointAt(0) > 0x2e80 ? 1 : 0.56), 0);
+      const splitLabel = (value, em) => {
+        if (emWidth(value) * em <= LABEL_WIDTH - 8) return [value];
+        const cjk = !value.includes(" ");
+        const pieces = cjk ? [...value] : value.split(" ");
+        let best = 1;
+        let bestGap = Infinity;
+        for (let i = 1; i < pieces.length; i += 1) {
+          const gap = Math.abs(emWidth(pieces.slice(0, i).join(cjk ? "" : " ")) - emWidth(pieces.slice(i).join(cjk ? "" : " ")));
+          if (gap < bestGap) [best, bestGap] = [i, gap];
+        }
+        return [pieces.slice(0, best).join(cjk ? "" : " "), pieces.slice(best).join(cjk ? "" : " ")];
+      };
+
+      // Places each row in place, so events keep pointing at their row.
+      const layoutRows = (rows) => {
+        let y = 4;
+        for (const row of rows) {
+          Object.assign(row, { top: y, height: ROW[row.kind], centre: row.kind === "problem" ? y + 26 : y + 28 });
+          y += row.height;
+        }
+        return rows;
+      };
+
+      window.AskrMotion.define("askr-timeline", (host, ctx) => {
+        const words = WORDS[ctx.locale] ?? WORDS.en;
+        const say = (value) => (typeof value === "string" ? value : value[ctx.locale] ?? value.en ?? value["zh-TW"]);
+        const source = host.querySelector('script[type="application/json"]');
+        if (!source) fail('put the record in a <script type="application/json"> inside the figure.');
+        const record = readRecord(JSON.parse(source.textContent));
+        const clock = zoneClock(record.data.timezone);
+        const rate = record.length / record.playback;
+        const rows = layoutRows(record.rows);
+        const plotBottom = rows.at(-1).top + rows.at(-1).height;
+        const axisY = plotBottom + 6;
+        const x = (t) => PLOT.left + ((PLOT.right - PLOT.left) * t) / record.length;
+        const at = (t) => clock.time(record.start + t);
+
+        host.classList.add("askr-timeline");
+        // Reveal's documented opt-out: a touch drag here scrubs instead of changing slides.
+        host.setAttribute("data-prevent-swipe", "");
+        const layout = html("div", { class: "askr-timeline-layout" }, host);
+        const main = html("div", { class: "askr-timeline-main" }, layout);
+        const side = html("div", { class: "askr-timeline-side" }, layout);
+        const title = record.data.title ? say(record.data.title) : "Timeline";
+        const root = svg("svg", { viewBox: `0 0 ${WIDTH} ${axisY + 36}`, role: "img", "aria-label": title }, main);
+
+        // Rows, labels and the time axis.
+        const frame = svg("g", {}, root);
+        for (const row of rows) {
+          if (row !== rows[0]) svg("line", { x1: 0, y1: row.top, x2: PLOT.right, y2: row.top, class: "tl-stroke tl-line" }, frame);
+          const name = say(row.label);
+          if (row.kind === "problem") {
+            const lines = splitLabel(name, 16);
+            const refs = row.refs.map((ref) => `#${ref.number}`).join(" · ");
+            const group = svg("g", {}, frame);
+            svg("title", {}, group).textContent = refs ? `${name} (${refs})` : name;
+            lines.forEach((line, index) => text(group, 0, row.top + (lines.length === 1 ? 22 : 19 + index * 18), line, { class: "tl-label tl-text" }));
+            if (lines.length === 1 && row.refs.length) {
+              let offset = 0;
+              for (const ref of row.refs) {
+                const link = ref.url ? svg("a", { href: ref.url, target: "_blank", rel: "noopener" }, frame) : frame;
+                const node = text(link, offset, row.top + 39, `#${ref.number}`, { class: "tl-small tl-muted" });
+                offset += 8 + 7.4 * node.textContent.length;
+              }
+            }
+          } else {
+            text(frame, 0, row.centre + 5, name, { class: "tl-small tl-muted tl-row-name" });
+          }
+        }
+        svg("line", { x1: PLOT.left, y1: axisY, x2: PLOT.right, y2: axisY, class: "tl-stroke tl-muted" }, frame);
+        const stepMinutes = tickStep(record.length);
+        const startMinute = clock.minuteOfDay(record.start) + (record.start % 60) / 60;
+        for (let t = ((stepMinutes - (startMinute % stepMinutes)) % stepMinutes) * 60; t <= record.length; t += stepMinutes * 60) {
+          svg("line", { x1: x(t), y1: axisY, x2: x(t), y2: axisY + 6, class: "tl-stroke tl-muted" }, frame);
+          text(frame, x(t), axisY + 24, at(t), { class: "tl-small tl-muted", "text-anchor": "middle" });
+        }
+        text(frame, 0, axisY + 24, `${clock.date(record.start)} · ${clock.zone(record.start)}`, { class: "tl-small tl-muted" });
+
+        // Each actor draws one event and knows how it looks at playhead time t.
+        const layers = ["spans", "ticks", "points", "tags"].map(() => svg("g", {}, root));
+        const actors = [];
+        const hover = (node, event) => {
+          const when = event.t1 > event.t0 ? `${at(event.t0)}–${at(event.t1)}` : at(event.t0);
+          svg("title", {}, node).textContent = `${say(event.label)} · ${when}`;
+          if (!event.url) return node;
+          const link = svg("a", { href: event.url, target: "_blank", rel: "noopener", tabindex: "-1" });
+          node.replaceWith(link);
+          link.append(node);
+          return node;
+        };
+        const grow = (event, layer, y, height, className, minimum = 0) => {
+          const rect = svg("rect", { x: x(event.t0), y, height, rx: Math.min(3, height / 2), class: className, width: 0 }, layer);
+          hover(rect, event);
+          actors.push((t) => {
+            const width = t < event.t0 ? 0 : Math.max(minimum, x(Math.min(t, event.t1)) - x(event.t0));
+            rect.setAttribute("width", width.toFixed(2));
+            rect.toggleAttribute("data-hidden", t < event.t0);
+          });
+        };
+        // A check shows as a short tick where its result arrived.
+        const mark = (event, y, className) => {
+          const rect = svg("rect", { x: (x(event.t1) - 1.5).toFixed(1), y, width: 3, height: 8, rx: 1, class: className }, layers[1]);
+          hover(rect, event);
+          actors.push((t) => rect.toggleAttribute("data-hidden", t < event.t1));
+        };
+        const pop = (event, y, shape, className, size) => {
+          const node = svg("g", { class: className }, layers[2]);
+          if (shape === "ring") svg("circle", { r: 1, class: "tl-ring" }, node);
+          else if (shape === "diamond") svg("path", { d: "M0 -1.3 L1.3 0 L0 1.3 L-1.3 0 Z", class: "tl-fill" }, node);
+          else if (shape === "tick") svg("path", { d: "M0 -1 V1", class: "tl-tick" }, node);
+          else svg("circle", { r: 1, class: "tl-fill tl-dot" }, node);
+          hover(node, event);
+          const cx = x(event.t0).toFixed(1);
+          actors.push((t) => {
+            const since = (t - event.t0) / rate;
+            const scale = since < 0 ? 0 : since < POP && !ctx.still ? 1 + 0.55 * Math.sin(Math.PI * (since / POP)) : 1;
+            node.setAttribute("transform", `translate(${cx} ${y}) scale(${(scale * size).toFixed(3)})`);
+          });
+        };
+        const tags = [];
+        for (const event of record.events) {
+          const c = event.row.centre;
+          if (event.type === "work") grow(event, layers[0], c - 6, 12, "tl-fill tl-accent");
+          else if (event.type === "wait") grow(event, layers[0], c - 6, 12, "tl-fill tl-accent tl-soft");
+          else if (event.type === "check") mark(event, c - 19, `tl-check ${OUTCOME_TONE[event.outcome] ?? "tl-muted"}${event.outcome === "cancelled" ? " tl-hollow" : ""}`);
+          else if (event.type === "review") {
+            grow(event, layers[1], c + 9, 6, "tl-fill askr-hl-2", 3);
+            if (event.outcome === "findings") pop({ ...event, t0: event.t1 }, c + 12, "diamond", "askr-hl-3", 5);
+          } else if (event.type === "deploy") grow(event, layers[0], c - 5, 10, "tl-fill askr-hl-4", 3);
+          else if (event.type === "open") pop(event, c, "ring", "tl-accent", 5);
+          else if (event.type === "merge") pop(event, c, "dot", "tl-accent", 5.5);
+          else if (event.type === "release") pop(event, c, "diamond", "tl-accent", 6.5);
+          else if (event.type === "note") pop(event, c, "tick", "tl-text", 8);
+          if (event.milestone && event.row.kind !== "problem") tags.push(event);
+        }
+
+        // Plain-language tags on the coordination and release rows; a tag that
+        // would overlap the previous one on its row stays in the hover title.
+        const lastRight = new Map();
+        for (const event of tags.sort((a, b) => a.t0 - b.t0)) {
+          const content = say(event.label);
+          const width = emWidth(content) * 14;
+          const left = clamp(x(event.t0) - width / 2, PLOT.left, PLOT.right - width);
+          if (left < (lastRight.get(event.row.id) ?? -Infinity) + 10) continue;
+          lastRight.set(event.row.id, left + width);
+          const tag = text(layers[3], left, event.row.centre - 12, content, { class: "tl-small tl-text tl-tag" });
+          actors.push((t) => tag.toggleAttribute("data-hidden", t < event.t0));
+        }
+
+        const playhead = svg("g", { class: "tl-accent tl-playhead" }, root);
+        svg("line", { x1: 0, y1: 2, x2: 0, y2: axisY, class: "tl-stroke" }, playhead);
+        svg("circle", { cx: 0, cy: axisY, r: 6, class: "tl-fill" }, playhead);
+        actors.push((t) => playhead.setAttribute("transform", `translate(${x(t).toFixed(1)} 0)`));
+
+        // Controls, legend and caption under the plot.
+        const controls = html("div", { class: "askr-timeline-controls" }, main);
+        const button = html("button", { type: "button", class: "askr-timeline-play", "aria-pressed": "false" }, controls, words.pause);
+        keepKeys(button);
+        const legend = html("div", { class: "askr-timeline-legend" }, controls);
+        const present = new Set(record.events.map((event) => event.type === "check" ? event.outcome : event.type));
+        if (record.events.some((event) => event.outcome === "findings")) present.add("findings");
+        for (const key of ["work", "wait", "success", "failure", "cancelled", "review", "findings", "deploy"]) {
+          if (!present.has(key)) continue;
+          const item = html("span", {}, legend);
+          html("i", { class: `askr-timeline-key-${key}`, "aria-hidden": "true" }, item);
+          item.append(words[key]);
+        }
+        if (record.data.caption) {
+          const caption = html("p", { class: "askr-timeline-caption" }, main, say(record.data.caption.text));
+          if (record.data.caption.url) {
+            caption.append(" ");
+            html("a", { href: record.data.caption.url, target: "_blank", rel: "noopener" }, caption, "↗");
+          }
+        }
+
+        // Counters, speed and milestones beside the plot.
+        const counters = html("dl", { class: "askr-timeline-counters" }, side);
+        const cell = (name) => {
+          const box = html("div", {}, counters);
+          const value = html("dd", {}, box);
+          html("dt", {}, box, name);
+          return value;
+        };
+        const finished = (event, t) => event.t1 <= t;
+        const matches = (spec, event) => (!spec.type || event.type === spec.type) && (!spec.outcome || event.outcome === spec.outcome) && (!spec.problem || event.problem === spec.problem);
+        const counted = record.counters.map((spec, index) => ({ spec, value: cell(say(label(spec.label, `counters[${index}]`))) }));
+        const clockCell = cell(words.elapsed);
+        html("p", { class: "askr-timeline-speed" }, side, words.speed(Math.round(rate), record.playback, elapsed(record.length)));
+        const list = html("ol", { class: "askr-timeline-milestones", "aria-label": words.milestones }, side);
+        const milestones = record.events.filter((event) => event.milestone).sort((a, b) => a.t1 - b.t1).map((event) => {
+          const item = html("li", {}, list);
+          const jump = html("button", { type: "button" }, item);
+          html("span", { class: "askr-timeline-time" }, jump, at(event.t1));
+          const name = event.row.kind === "problem" ? `${say(event.row.label)} — ${say(event.label)}` : say(event.label);
+          html("span", {}, jump, name);
+          keepKeys(jump);
+          return { item, jump, t: event.t1 };
+        });
+
+        let time = 0;
+        let followed = null;
+        let playing = false;
+        let last = null;
+        const setPlaying = (value) => {
+          playing = value;
+          button.textContent = value ? words.pause : words.play;
+          button.setAttribute("aria-pressed", String(!value));
+        };
+        const render = () => {
+          for (const actor of actors) actor(time);
+          for (const { spec, value } of counted) {
+            const now = record.events.filter((event) => matches(spec, event) && finished(event, time)).length;
+            value.textContent = spec.total ? `${now}/${record.events.filter((event) => matches(spec, event)).length}` : String(now);
+          }
+          clockCell.textContent = elapsed(time);
+          const current = milestones.findLast((entry) => entry.t <= time);
+          for (const entry of milestones) entry.item.dataset.state = entry === current ? "current" : entry.t <= time ? "past" : "future";
+          // Follow the list only when the current milestone changes, so a viewer can scroll it meanwhile.
+          if (current !== followed) {
+            followed = current;
+            if (current && (current.item.offsetTop < list.scrollTop || current.item.offsetTop + current.item.offsetHeight > list.scrollTop + list.clientHeight)) {
+              list.scrollTop = current.item.offsetTop - list.clientHeight / 2;
+            }
+          }
+          host.dataset.playhead = time.toFixed(1);
+        };
+        const seek = (t) => {
+          time = clamp(t, 0, record.length);
+          setPlaying(false);
+          render();
+        };
+
+        button.addEventListener("click", () => {
+          if (!playing && time >= record.length) time = 0;
+          last = null;
+          setPlaying(!playing);
+        });
+        milestones.forEach((entry) => entry.jump.addEventListener("click", () => seek(entry.t)));
+        const scrub = (event) => {
+          const box = root.getBoundingClientRect();
+          seek((((event.clientX - box.left) / box.width) * WIDTH - PLOT.left) / (PLOT.right - PLOT.left) * record.length);
+        };
+        root.addEventListener("pointerdown", (event) => {
+          if (event.button !== 0 || event.target.closest("a")) return;
+          root.setPointerCapture(event.pointerId);
+          scrub(event);
+        });
+        root.addEventListener("pointermove", (event) => {
+          if (root.hasPointerCapture(event.pointerId)) scrub(event);
+        });
+
+        render();
+        return {
+          start() {
+            time = 0;
+            last = null;
+            button.hidden = false;
+            setPlaying(true);
+            ctx.frame((seconds) => {
+              const dt = last === null ? 0 : seconds - last;
+              last = seconds;
+              // Paused or finished: nothing changes until a control acts, and controls render.
+              if (!playing) return;
+              time = Math.min(record.length, time + dt * rate);
+              if (time >= record.length) setPlaying(false);
+              render();
+            });
+          },
+          stop() {
+            time = 0;
+            setPlaying(false);
+          },
+          redraw: render,
+          still() {
+            // Nothing plays in a still view; scrubbing and milestones still work.
+            button.hidden = true;
+            time = record.length;
+            render();
+          }
+        };
+      });
     })();
     </script>
     <dialog id="askr-slides-contents" class="askr-slides-contents" aria-labelledby="askr-slides-contents-title">
@@ -1921,8 +2629,10 @@ U_R\propto \mathbf v_m^{\dagger}\mathbf C_R\mathbf v_m,
         try { return JSON.parse(value); } catch { return null; }
       };
       const sourceStyleLinks = () => Array.from(document.querySelectorAll('link[rel~="stylesheet"][href]'))
-        .filter((link) => link.href.includes("/dist/theme/") || /\/assets\/slides\.css(?:[?#]|$)/i.test(link.href) ||
-          (root.hasAttribute("data-askr-slides-standalone") && link.hasAttribute("data-askr-slides-theme")));
+        .filter((link) => link.href.includes("/dist/theme/") || /\/assets\/slides\.css(?:[?#]|$)/i.test(link.href));
+      // An exported single file inlines the theme as a <style> (sandboxed viewers block data: stylesheet links).
+      const portableThemeStyle = () => root.hasAttribute("data-askr-slides-standalone")
+        ? document.querySelector("style[data-askr-slides-theme]") : null;
       const notesScript = Array.from(document.scripts).find((script) => /\/plugin\/notes\/notes(?:\.esm)?\.js(?:[?#]|$)/.test(script.src));
       const speakerPage = notesScript && new URL("speaker-view.html", notesScript.src);
       const isSpeakerPage = (popup) => popup.location.pathname.endsWith("/plugin/notes/speaker-view.html");
@@ -2683,6 +3393,7 @@ U_R\propto \mathbf v_m^{\dagger}\mathbf C_R\mathbf v_m,
             presenterDocument.head.append(copy);
           }
           for (const sourceStyle of [
+            portableThemeStyle(),
             document.getElementById("askr-slides-contents-style"),
             document.getElementById("askr-slides-help-style")
           ]) {
