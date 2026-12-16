@@ -6,7 +6,7 @@ description: How much can a circuit's frequencies tell us about its local electr
 A research lesson that is both an article and a 14-slide deck from one source, in English and Traditional Chinese.
 
 ::: {.askr-example-preview}
-[![](../assets/examples/floating-2q1c-en-light.webp){.light-content alt=""}![](../assets/examples/floating-2q1c-en-dark.webp){.dark-content alt=""}](../floating-2q1c/slides.html "Play the preview"){.askr-example-play}
+[![](../assets/examples/floating-2q1c-cover-en-light.webp){.light-content alt=""}![](../assets/examples/floating-2q1c-cover-en-dark.webp){.dark-content alt=""}](../floating-2q1c/slides.html "Play the preview"){.askr-example-play}
 :::
 
 ::: {.askr-slides-actions role="group" aria-label="Floating 2Q1C actions"}

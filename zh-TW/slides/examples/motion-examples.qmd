@@ -6,12 +6,12 @@ description: Askr 的三種動畫工具，放在真正的投影片上是什麼�
 封面加三張投影片，一種工具一張，有英文與繁中兩版；[動畫與縮時回放](../authoring-motion.qmd)指南把每一張和它的原始碼放在一起。
 
 ::: {.askr-example-preview}
-[![](../assets/examples/motion-examples-zh-TW-light.webp){.light-content alt=""}![](../assets/examples/motion-examples-zh-TW-dark.webp){.dark-content alt=""}](../motion-examples/index.html "播放預覽"){.askr-example-play}
+[![](../assets/examples/motion-examples-cover-zh-TW-light.webp){.light-content alt=""}![](../assets/examples/motion-examples-cover-zh-TW-dark.webp){.dark-content alt=""}](../motion-examples/index.html "播放預覽"){.askr-example-play}
 :::
 
 ::: {.askr-slides-actions role="group" aria-label="動畫範例操作"}
 [開啟簡報](../motion-examples/index.html){.btn .askr-slides-action .askr-slides-action-primary}
-[試用縮時回放](../motion-examples/index.html#/timeline){.btn .askr-slides-action}
+[試用腳本圖形](../motion-examples/index.html#/scripted-figure){.btn .askr-slides-action}
 [閱讀動畫指南](../authoring-motion.qmd){.btn .askr-slides-action}
 :::
 

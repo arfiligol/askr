@@ -6,7 +6,7 @@ description: What can a circuit model tell us about an interface?
 An eight-slide research talk written directly in HTML from the Askr starter, in English and Traditional Chinese, and shared as one offline file.
 
 ::: {.askr-example-preview}
-[![](../assets/examples/academic-talk-en-light.webp){.light-content alt=""}![](../assets/examples/academic-talk-en-dark.webp){.dark-content alt=""}](../assets/askr-slides-html-example.html "Play the preview"){.askr-example-play}
+[![](../assets/examples/academic-talk-cover-en-light.webp){.light-content alt=""}![](../assets/examples/academic-talk-cover-en-dark.webp){.dark-content alt=""}](../assets/askr-slides-html-example.html "Play the preview"){.askr-example-play}
 :::
 
 ::: {.askr-slides-actions role="group" aria-label="Academic talk actions"}

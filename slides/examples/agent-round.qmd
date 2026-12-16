@@ -6,7 +6,7 @@ description: What did a round of agent work do, how long did it take, and did it
 A seven-slide review for a lab meeting or a project check-in, in English and Traditional Chinese; every event links to its GitHub record.
 
 ::: {.askr-example-preview}
-[![](../assets/examples/agent-round-en-light.webp){.light-content alt=""}![](../assets/examples/agent-round-en-dark.webp){.dark-content alt=""}](../agent-round/index.html "Play the preview"){.askr-example-play}
+[![](../assets/examples/agent-round-cover-en-light.webp){.light-content alt=""}![](../assets/examples/agent-round-cover-en-dark.webp){.dark-content alt=""}](../agent-round/index.html "Play the preview"){.askr-example-play}
 :::
 
 ::: {.askr-slides-actions role="group" aria-label="Agent round deck actions"}

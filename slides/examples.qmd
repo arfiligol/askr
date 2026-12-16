@@ -8,7 +8,7 @@ css: assets/examples.css
 
 ::::: {#ramsey .askr-card .askr-example-card}
 ::: {.askr-example-thumb}
-![](assets/examples/ramsey-en-light.webp){.light-content alt=""}![](assets/examples/ramsey-en-dark.webp){.dark-content alt=""}
+![](assets/examples/ramsey-slide-en-light.webp){.light-content alt=""}![](assets/examples/ramsey-slide-en-dark.webp){.dark-content alt=""}
 :::
 
 :::: {.askr-card-body}
@@ -24,7 +24,7 @@ How can a measurement that only ever reads 0 or 1 tell us a qubit's frequency, a
 
 ::::: {#agent-round .askr-card .askr-example-card}
 ::: {.askr-example-thumb}
-![](assets/examples/agent-round-en-light.webp){.light-content alt=""}![](assets/examples/agent-round-en-dark.webp){.dark-content alt=""}
+![](assets/examples/agent-round-slide-en-light.webp){.light-content alt=""}![](assets/examples/agent-round-slide-en-dark.webp){.dark-content alt=""}
 :::
 
 :::: {.askr-card-body}
@@ -40,7 +40,7 @@ What did a round of agent work do, how long did it take, and did it work?
 
 ::::: {#floating-2q1c .askr-card .askr-example-card}
 ::: {.askr-example-thumb}
-![](assets/examples/floating-2q1c-en-light.webp){.light-content alt=""}![](assets/examples/floating-2q1c-en-dark.webp){.dark-content alt=""}
+![](assets/examples/floating-2q1c-slide-en-light.webp){.light-content alt=""}![](assets/examples/floating-2q1c-slide-en-dark.webp){.dark-content alt=""}
 :::
 
 :::: {.askr-card-body}
@@ -56,7 +56,7 @@ How much can a circuit's frequencies tell us about its local electric fields?
 
 ::::: {#academic-talk .askr-card .askr-example-card}
 ::: {.askr-example-thumb}
-![](assets/examples/academic-talk-en-light.webp){.light-content alt=""}![](assets/examples/academic-talk-en-dark.webp){.dark-content alt=""}
+![](assets/examples/academic-talk-slide-en-light.webp){.light-content alt=""}![](assets/examples/academic-talk-slide-en-dark.webp){.dark-content alt=""}
 :::
 
 :::: {.askr-card-body}
@@ -72,7 +72,7 @@ What can a circuit model tell us about an interface?
 
 ::::: {#motion-examples .askr-card .askr-example-card}
 ::: {.askr-example-thumb}
-![](assets/examples/motion-examples-en-light.webp){.light-content alt=""}![](assets/examples/motion-examples-en-dark.webp){.dark-content alt=""}
+![](assets/examples/motion-examples-slide-en-light.webp){.light-content alt=""}![](assets/examples/motion-examples-slide-en-dark.webp){.dark-content alt=""}
 :::
 
 :::: {.askr-card-body}

@@ -6,7 +6,7 @@ description: 只會讀出 0 或 1 的量測，怎麼告訴我們 qubit 的頻率
 一場實驗室會議的報告：18 張投影片加一張備用，有英文與繁中兩版，推導寫在講者備忘錄裡。
 
 ::: {.askr-example-preview}
-[![](../assets/examples/ramsey-zh-TW-light.webp){.light-content alt=""}![](../assets/examples/ramsey-zh-TW-dark.webp){.dark-content alt=""}](../ramsey/index.html "播放預覽"){.askr-example-play}
+[![](../assets/examples/ramsey-cover-zh-TW-light.webp){.light-content alt=""}![](../assets/examples/ramsey-cover-zh-TW-dark.webp){.dark-content alt=""}](../ramsey/index.html "播放預覽"){.askr-example-play}
 :::
 
 ::: {.askr-slides-actions role="group" aria-label="Ramsey 簡報操作"}

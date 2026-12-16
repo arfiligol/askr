@@ -6,12 +6,12 @@ description: What does each of Askr's three motion tools look like on a real sli
 A title and three slides, one per tool, in English and Traditional Chinese; the [Motion and time-lapse](../authoring-motion.qmd) guide embeds each one next to its source.
 
 ::: {.askr-example-preview}
-[![](../assets/examples/motion-examples-en-light.webp){.light-content alt=""}![](../assets/examples/motion-examples-en-dark.webp){.dark-content alt=""}](../motion-examples/index.html "Play the preview"){.askr-example-play}
+[![](../assets/examples/motion-examples-cover-en-light.webp){.light-content alt=""}![](../assets/examples/motion-examples-cover-en-dark.webp){.dark-content alt=""}](../motion-examples/index.html "Play the preview"){.askr-example-play}
 :::
 
 ::: {.askr-slides-actions role="group" aria-label="Motion examples actions"}
 [Open the slides](../motion-examples/index.html){.btn .askr-slides-action .askr-slides-action-primary}
-[Try the time-lapse](../motion-examples/index.html#/timeline){.btn .askr-slides-action}
+[Try the scripted figure](../motion-examples/index.html#/scripted-figure){.btn .askr-slides-action}
 [Read the motion guide](../authoring-motion.qmd){.btn .askr-slides-action}
 :::
 

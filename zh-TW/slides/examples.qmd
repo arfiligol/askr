@@ -8,7 +8,7 @@ css: assets/examples.css
 
 ::::: {#ramsey .askr-card .askr-example-card}
 ::: {.askr-example-thumb}
-![](assets/examples/ramsey-zh-TW-light.webp){.light-content alt=""}![](assets/examples/ramsey-zh-TW-dark.webp){.dark-content alt=""}
+![](assets/examples/ramsey-slide-zh-TW-light.webp){.light-content alt=""}![](assets/examples/ramsey-slide-zh-TW-dark.webp){.dark-content alt=""}
 :::
 
 :::: {.askr-card-body}
@@ -24,7 +24,7 @@ css: assets/examples.css
 
 ::::: {#agent-round .askr-card .askr-example-card}
 ::: {.askr-example-thumb}
-![](assets/examples/agent-round-zh-TW-light.webp){.light-content alt=""}![](assets/examples/agent-round-zh-TW-dark.webp){.dark-content alt=""}
+![](assets/examples/agent-round-slide-zh-TW-light.webp){.light-content alt=""}![](assets/examples/agent-round-slide-zh-TW-dark.webp){.dark-content alt=""}
 :::
 
 :::: {.askr-card-body}
@@ -40,7 +40,7 @@ css: assets/examples.css
 
 ::::: {#floating-2q1c .askr-card .askr-example-card}
 ::: {.askr-example-thumb}
-![](assets/examples/floating-2q1c-zh-TW-light.webp){.light-content alt=""}![](assets/examples/floating-2q1c-zh-TW-dark.webp){.dark-content alt=""}
+![](assets/examples/floating-2q1c-slide-zh-TW-light.webp){.light-content alt=""}![](assets/examples/floating-2q1c-slide-zh-TW-dark.webp){.dark-content alt=""}
 :::
 
 :::: {.askr-card-body}
@@ -56,7 +56,7 @@ css: assets/examples.css
 
 ::::: {#academic-talk .askr-card .askr-example-card}
 ::: {.askr-example-thumb}
-![](assets/examples/academic-talk-zh-TW-light.webp){.light-content alt=""}![](assets/examples/academic-talk-zh-TW-dark.webp){.dark-content alt=""}
+![](assets/examples/academic-talk-slide-zh-TW-light.webp){.light-content alt=""}![](assets/examples/academic-talk-slide-zh-TW-dark.webp){.dark-content alt=""}
 :::
 
 :::: {.askr-card-body}
@@ -72,7 +72,7 @@ css: assets/examples.css
 
 ::::: {#motion-examples .askr-card .askr-example-card}
 ::: {.askr-example-thumb}
-![](assets/examples/motion-examples-zh-TW-light.webp){.light-content alt=""}![](assets/examples/motion-examples-zh-TW-dark.webp){.dark-content alt=""}
+![](assets/examples/motion-examples-slide-zh-TW-light.webp){.light-content alt=""}![](assets/examples/motion-examples-slide-zh-TW-dark.webp){.dark-content alt=""}
 :::
 
 :::: {.askr-card-body}

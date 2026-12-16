@@ -27,17 +27,17 @@ derive from these entries; an Unreleased entry is not a published release.
   Ramsey deck now loads them from there and looks and behaves as before.
   `build_zh_tw.py` copies the kit into `zh-TW/`, and `build_2q1c_portable.py`
   copies it into each portable build. (#151)
-- The Gallery's Slides examples page is a wall of cards, one per deck: a cover
-  thumbnail that follows light and dark, the question the deck answers, and the
-  Askr features it uses. Each deck (Ramsey, agent round, Floating 2Q1C, the
-  academic talk and the motion examples) has its own page in an Examples group
-  of the Page List, in both languages. A page has a preview that loads the deck
-  only when clicked and follows the site's light or dark mode, the deck's
-  actions, its story line, its features linked to the Write pages, and the
-  palette links that were on the examples page. The old anchors such as
-  `examples.html#ramsey` land on the matching card.
-  `_scripts/build_example_thumbnails.py` screenshots the thumbnails from the
-  rendered decks. (#149)
+- The Gallery's Slides examples page is a wall of cards, one per deck: a
+  thumbnail of its representative slide that follows light and dark, the
+  question the deck answers, and the Askr features it uses. Each deck (Ramsey,
+  agent round, Floating 2Q1C, the academic talk and the motion examples) has
+  its own page in an Examples group of the Page List, in both languages. A
+  page has a preview that loads the deck only when clicked and follows the
+  site's light or dark mode, the deck's actions, its story line, its features
+  linked to the Write pages, and the palette links that were on the examples
+  page. The old anchors such as `examples.html#ramsey` land on the matching
+  card. `_scripts/build_example_thumbnails.py` screenshots the thumbnails from
+  the rendered decks. (#149)
 
 ## 0.20.0 — 2026-12-17
 

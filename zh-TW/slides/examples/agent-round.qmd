@@ -6,7 +6,7 @@ description: 一輪 Agent 工作做了什麼、花了多久、有沒有用？
 適合實驗室會議或專案回顧的七張投影片，有英文與繁中兩版；每個事件都連到它的 GitHub 紀錄。
 
 ::: {.askr-example-preview}
-[![](../assets/examples/agent-round-zh-TW-light.webp){.light-content alt=""}![](../assets/examples/agent-round-zh-TW-dark.webp){.dark-content alt=""}](../agent-round/index.html "播放預覽"){.askr-example-play}
+[![](../assets/examples/agent-round-cover-zh-TW-light.webp){.light-content alt=""}![](../assets/examples/agent-round-cover-zh-TW-dark.webp){.dark-content alt=""}](../agent-round/index.html "播放預覽"){.askr-example-play}
 :::
 
 ::: {.askr-slides-actions role="group" aria-label="Agent 一輪簡報操作"}

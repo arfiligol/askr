@@ -6,7 +6,7 @@ description: How can a measurement that only ever reads 0 or 1 tell us a qubit's
 A lab-meeting talk of 18 slides and one backup, in English and Traditional Chinese, with derivations in the speaker notes.
 
 ::: {.askr-example-preview}
-[![](../assets/examples/ramsey-en-light.webp){.light-content alt=""}![](../assets/examples/ramsey-en-dark.webp){.dark-content alt=""}](../ramsey/index.html "Play the preview"){.askr-example-play}
+[![](../assets/examples/ramsey-cover-en-light.webp){.light-content alt=""}![](../assets/examples/ramsey-cover-en-dark.webp){.dark-content alt=""}](../ramsey/index.html "Play the preview"){.askr-example-play}
 :::
 
 ::: {.askr-slides-actions role="group" aria-label="Ramsey deck actions"}
