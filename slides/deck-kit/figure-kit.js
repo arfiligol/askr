@@ -1,6 +1,6 @@
 // Shared helpers for the figures of the Gallery's flagship motion decks
-// (slides/ramsey/, slides/purcell-filter/). Load it before a deck's figure
-// scripts; it defines window.FigureKit.
+// (slides/ramsey/, slides/purcell-filter/, slides/s21-linewidth/). Load it
+// before a deck's figure scripts; it defines window.FigureKit.
 //
 // Colours come from classes that set `color` (rf-text, rf-muted, rf-line,
 // rf-accent, rf-surface in deck.css, and Askr's askr-hl-1..4); shapes paint
@@ -309,10 +309,191 @@ window.FigureKit = (() => {
     };
   };
 
+  // A looping icon: draw(u) with u running 0 → 1 once per period; still views
+  // and the resting frame draw u = 1.
+  const loop = (ctx, period, draw) => timed(ctx, (step, seconds) => {
+    draw(Number.isFinite(seconds) ? (seconds % period) / period : 1);
+  });
+
+  // Quarto builds the title slide from metadata. A deck that wants a figure
+  // behind its title writes the speaker notes in include-after-body as
+  // <aside class="notes" data-…-notes-for="title-slide"> and calls this before
+  // AskrMotion.define, so the runtime finds the figure host on the slide.
+  const cover = ({ notes, className, motion }) => {
+    const slide = document.getElementById("title-slide");
+    if (!slide) return null;
+    const aside = notes ? document.querySelector(notes) : null;
+    if (aside) slide.append(aside);
+    const host = document.createElement("div");
+    host.className = className;
+    host.dataset.askrMotion = motion;
+    host.setAttribute("aria-hidden", "true");
+    slide.prepend(host);
+    return host;
+  };
+
+  // ---- Complex numbers ----
+  const complex = (re, im = 0) => ({ re, im });
+  const add = (a, b) => complex(a.re + b.re, a.im + b.im);
+  const subtract = (a, b) => complex(a.re - b.re, a.im - b.im);
+  const times = (a, b) => complex(a.re * b.re - a.im * b.im, a.re * b.im + a.im * b.re);
+  const divide = (a, b) => {
+    const d = b.re * b.re + b.im * b.im;
+    return complex((a.re * b.re + a.im * b.im) / d, (a.im * b.re - a.re * b.im) / d);
+  };
+  const conjugate = (a) => complex(a.re, -a.im);
+  const abs = (a) => Math.hypot(a.re, a.im);
+  const phase = (a) => Math.atan2(a.im, a.re);
+  const polar = (length, angle) => complex(length * Math.cos(angle), length * Math.sin(angle));
+
+  // ---- Plots ----
+  // A number with `digits` significant figures and no trailing zeros.
+  const trim = (value, digits) => {
+    const printed = Number(value.toPrecision(digits)).toString();
+    return printed.includes("e") ? value.toFixed(0) : printed;
+  };
+  // Axes in a box { left, right, top, bottom }. x is linear; y is linear or,
+  // with log: true, logarithmic. Returns px and py and draws ticks and labels.
+  const axes = (parent, box, { x, y, log = false, xTicks = [], yTicks = [], xFormat = String, yFormat = String, grid = true }) => {
+    const group = svg("g", {}, parent);
+    const px = (value) => lerp(box.left, box.right, (value - x[0]) / (x[1] - x[0]));
+    const toUnit = log
+      ? (value) => (Math.log10(Math.max(value, 1e-30)) - Math.log10(y[0])) / (Math.log10(y[1]) - Math.log10(y[0]))
+      : (value) => (value - y[0]) / (y[1] - y[0]);
+    const py = (value) => lerp(box.bottom, box.top, clamp(toUnit(value), -0.02, 1.02));
+    for (const tick of yTicks) {
+      if (grid) line(group, box.left, py(tick), box.right, py(tick), { class: "rf-stroke rf-line", "stroke-width": 1.1 });
+      text(group, box.left - 10, py(tick) + 6, yFormat(tick), { class: "rf-label rf-small rf-muted", "text-anchor": "end" });
+    }
+    line(group, box.left, box.bottom, box.right, box.bottom, { class: "rf-stroke rf-muted", "stroke-width": 1.3 });
+    for (const tick of xTicks) {
+      line(group, px(tick), box.bottom, px(tick), box.bottom + 5, { class: "rf-stroke rf-muted", "stroke-width": 1.2 });
+      text(group, px(tick), box.bottom + 26, xFormat(tick), { class: "rf-label rf-small rf-muted", "text-anchor": "middle" });
+    }
+    return { px, py, group, box };
+  };
+  // "10⁻²" style labels for a log axis.
+  const SUPERSCRIPT = { "-": "⁻", 0: "⁰", 1: "¹", 2: "²", 3: "³", 4: "⁴", 5: "⁵", 6: "⁶", 7: "⁷", 8: "⁸", 9: "⁹" };
+  const power = (value) => {
+    const exponent = Math.round(Math.log10(value));
+    if (exponent === 0) return "1";
+    if (exponent === 1) return "10";
+    return `10${String(exponent).split("").map((c) => SUPERSCRIPT[c]).join("")}`;
+  };
+  // A value as "6.4 × 10⁴" with `digits` significant figures.
+  const scientific = (value, digits = 2) => {
+    if (!Number.isFinite(value)) return "∞";
+    const exponent = Math.floor(Math.log10(Math.abs(value)));
+    const mantissa = Number((value / 10 ** exponent).toPrecision(digits));
+    if (mantissa >= 10) return scientific(10 ** (exponent + 1), digits);
+    return `${mantissa.toFixed(digits - 1)} × ${power(10 ** exponent)}`;
+  };
+  const sample = (plot, f, from, to, count = 361) => polyline(Array.from({ length: count }, (_, i) => {
+    const value = from + ((to - from) * i) / (count - 1);
+    return [plot.px(value), plot.py(f(value))];
+  }));
+  // Path data for round dots at the points: stroke the path with
+  // stroke-linecap: round and a stroke width equal to the dot's diameter.
+  const dots = (points) => points.map(([x, y]) => `M${x.toFixed(1)} ${y.toFixed(1)}h0`).join("");
+
+  // A complex plane with Re to the right and Im up: the origin at (ox, oy) and
+  // `scale` pixels per unit. extent { left, right, up, down } sets the axis
+  // lengths in pixels. at(z) gives screen coordinates.
+  const plane = (parent, { ox, oy, scale: unitLength, extent, labels = ["Re", "Im"] }) => {
+    const group = svg("g", { class: "rf-muted" }, parent);
+    line(group, ox - extent.left, oy, ox + extent.right, oy, { "stroke-width": 1.2 });
+    line(group, ox, oy + extent.down, ox, oy - extent.up, { "stroke-width": 1.2 });
+    if (labels) {
+      text(group, ox + extent.right, oy + 24, labels[0], { class: "rf-label rf-small", "text-anchor": "end" });
+      text(group, ox + 8, oy - extent.up + 4, labels[1], { class: "rf-label rf-small" });
+    }
+    const at = (z) => [ox + unitLength * z.re, oy - unitLength * z.im];
+    return { at, group, ox, oy, scale: unitLength };
+  };
+
+  // An arrow from (x0, y0) to (x1, y1): a shaft and an open head.
+  const arrow = (parent, attributes = {}) => {
+    const path = svg("path", { class: "rf-stroke", "stroke-width": 3, ...attributes }, parent);
+    return {
+      path,
+      to(x0, y0, x1, y1, size = 11) {
+        const length = Math.hypot(x1 - x0, y1 - y0);
+        if (length < 1.5) return set(path, { d: "" });
+        const angle = Math.atan2(y1 - y0, x1 - x0);
+        return set(path, { d: `M${x0.toFixed(1)} ${y0.toFixed(1)} L${x1.toFixed(1)} ${y1.toFixed(1)} ${head(x1, y1, angle, Math.min(size, length * 0.6))}` });
+      }
+    };
+  };
+
+  // A vertical frequency marker with its label on top.
+  const marker = (parent, plot, f, label, className, { dash = "4 5", above = 14 } = {}) => {
+    const group = svg("g", { class: className }, parent);
+    line(group, plot.px(f), plot.box.top - 4, plot.px(f), plot.box.bottom, { "stroke-width": 1.6, "stroke-dasharray": dash });
+    text(group, plot.px(f), plot.box.top - above, label, { class: "rf-label", "text-anchor": "middle" });
+    return group;
+  };
+
+  // ---- Linked views ----
+  // One value that several views follow, such as a frequency cursor shared by a
+  // magnitude plot, a phase plot and the IQ plane. set(value) calls every
+  // watcher in the order they were added.
+  const link = (initial) => {
+    let value = initial;
+    const watchers = [];
+    return {
+      get value() { return value; },
+      set(next) {
+        value = next;
+        for (const watcher of watchers) watcher(value);
+      },
+      watch(watcher) {
+        watchers.push(watcher);
+        return watcher;
+      }
+    };
+  };
+
+  // Drag across an SVG element to set a value: toValue(x, y) receives the
+  // pointer in the SVG's own coordinates. The element gets data-prevent-swipe,
+  // so a touch drag does not also change the slide. onStart runs when a drag
+  // begins, so a figure can stop an animation that was moving the value.
+  const scrub = (element, toValue, onStart) => {
+    const root = element.ownerSVGElement ?? element;
+    element.setAttribute("data-prevent-swipe", "");
+    element.style.cursor = "ew-resize";
+    element.style.touchAction = "none";
+    const point = (event) => {
+      const matrix = root.getScreenCTM();
+      if (!matrix) return null;
+      const p = new DOMPoint(event.clientX, event.clientY).matrixTransform(matrix.inverse());
+      return [p.x, p.y];
+    };
+    let dragging = false;
+    element.addEventListener("pointerdown", (event) => {
+      dragging = true;
+      element.setPointerCapture?.(event.pointerId);
+      onStart?.();
+      const p = point(event);
+      if (p) toValue(...p);
+      event.preventDefault();
+    });
+    element.addEventListener("pointermove", (event) => {
+      if (!dragging) return;
+      const p = point(event);
+      if (p) toValue(...p);
+    });
+    const end = () => { dragging = false; };
+    element.addEventListener("pointerup", end);
+    element.addEventListener("pointercancel", end);
+  };
+
   return {
     TURN, set, svg, canvas, text, write, say, line, polyline, head,
     clamp, lerp, easeOut, easeInOut, duration, random, keepKeys, SLIDER_KEYS,
     dot, cross, scale, norm, unit, rotate, evolve,
-    blochView, blochCurve, circlePoints, drawBloch, blochArrow, timed
+    blochView, blochCurve, circlePoints, drawBloch, blochArrow, timed, loop, cover,
+    complex, add, subtract, times, divide, conjugate, abs, phase, polar,
+    trim, axes, power, scientific, sample, dots, plane, arrow, marker,
+    link, scrub
   };
 })();

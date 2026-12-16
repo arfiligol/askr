@@ -404,18 +404,18 @@ Derivation (SCQ Design, transmission-zero, step 3): the resonator path is $-(\ka
 Phase decides where the two arrows oppose; amplitude decides whether they cancel. A zero needs both.
 :::
 
-:::: {.rf-stage .rf-split .pf-ask-split data-askr-steps=""}
+:::: {.rf-stage .rf-split .rf-ask-split data-askr-steps=""}
 
-::: pf-ask-panel
+::: rf-ask-panel
 
-::: pf-ask
+::: rf-ask
 Predict first: which slider moves the notch, and which sets its depth?
 :::
 
 $$\class{rf-accent}{S_{21}}=1-\class{askr-hl-4}{a\,e^{i\phi}}\frac{\kappa/2}{\kappa/2-i(\omega-\omega_0)}$$
 
 ```{=html}
-<div class="rf-controls pf-controls">
+<div class="rf-controls rf-control-grid">
   <label for="tune-phase"><span class="askr-hl-4">phase <i>φ</i></span>
     <input id="tune-phase" type="range" min="-60" max="60" step="5" value="0" data-askr-presenter-sync>
     <output id="tune-phase-value" for="tune-phase">0°</output>
@@ -427,7 +427,7 @@ $$\class{rf-accent}{S_{21}}=1-\class{askr-hl-4}{a\,e^{i\phi}}\frac{\kappa/2}{\ka
 </div>
 ```
 
-::: {.pf-answer data-askr-from="1"}
+::: {.rf-ask-answer data-askr-from="1"}
 **$\phi$ moves it**: $\operatorname{Re}\tilde\omega_z=\omega_0-\tfrac{\kappa}{2}a\sin\phi$. **$a$ sets the depth.** It reaches zero only when the arrows are equal and opposite at one frequency: $a\cos\phi=1$.
 :::
 
@@ -559,7 +559,7 @@ Slide the zero onto $\class{askr-hl-1}{\omega_q}$: the readout passband stays wh
 
 ::: pf-head
 
-::: pf-ask
+::: rf-ask
 Predict first: where should the zero sit, and what does it do to the readout?
 :::
 
@@ -623,35 +623,35 @@ Derivation (ours, from SCQ Design, purcell-filter, step 4): the bandpass step gi
 Before the reveal, decide for each frequency on the line: should the filter let it through, or block it?
 :::
 
-:::: {.rf-stage .rf-split .pf-ask-split data-askr-steps=""}
+:::: {.rf-stage .rf-split .rf-ask-split data-askr-steps=""}
 
-::: pf-ask-panel
+::: rf-ask-panel
 
-::: pf-ask
+::: rf-ask
 Vote: keep or block each frequency.
 :::
 
 ```{=html}
-<div class="pf-bands">
+<div class="rf-vote">
   <label for="band-qubit"><span class="askr-hl-1"><i>ω</i><sub>q</sub></span>
     <input id="band-qubit" type="range" min="0" max="2" step="1" value="1" data-askr-presenter-sync>
-    <span class="pf-band-scale" aria-hidden="true"><span>block</span><span>?</span><span>keep</span></span>
+    <span class="rf-vote-scale" aria-hidden="true"><span>block</span><span>?</span><span>keep</span></span>
     <output id="band-qubit-value" for="band-qubit">?</output>
   </label>
   <label for="band-readout"><span class="askr-hl-2"><i>ω</i><sub>r</sub></span>
     <input id="band-readout" type="range" min="0" max="2" step="1" value="1" data-askr-presenter-sync>
-    <span class="pf-band-scale" aria-hidden="true"><span>block</span><span>?</span><span>keep</span></span>
+    <span class="rf-vote-scale" aria-hidden="true"><span>block</span><span>?</span><span>keep</span></span>
     <output id="band-readout-value" for="band-readout">?</output>
   </label>
   <label for="band-neighbour"><span class="askr-hl-2"><i>ω</i><sub>r</sub>′</span>
     <input id="band-neighbour" type="range" min="0" max="2" step="1" value="1" data-askr-presenter-sync>
-    <span class="pf-band-scale" aria-hidden="true"><span>block</span><span>?</span><span>keep</span></span>
+    <span class="rf-vote-scale" aria-hidden="true"><span>block</span><span>?</span><span>keep</span></span>
     <output id="band-neighbour-value" for="band-neighbour">?</output>
   </label>
 </div>
 ```
 
-::: {.pf-answer data-askr-from="1"}
+::: {.rf-ask-answer data-askr-from="1"}
 Keep $\class{askr-hl-2}{\omega_r}$ for readout; block $\class{askr-hl-1}{\omega_q}$ against Purcell decay. The neighbour's readout $\class{askr-hl-2}{\omega_r'}$ depends on the design.
 :::
 
@@ -695,25 +695,25 @@ Derivation: the curves are the Lorentzian $1/[1+4(\omega-\omega_f)^2/\kappa_f^2]
 A notch protects far more than a bandpass filter, but only near its zero; a bandpass filter protects less, almost everywhere.
 :::
 
-:::: {.rf-stage .rf-split .pf-ask-split data-askr-steps=""}
+:::: {.rf-stage .rf-split .rf-ask-split data-askr-steps=""}
 
-::: pf-ask-panel
+::: rf-ask-panel
 
-::: pf-ask
+::: rf-ask
 The zero sits at the design $\class{askr-hl-1}{\omega_q}$, but the qubit lands 100 MHz away. Which protects more now: the notch or the bandpass filter?
 :::
 
 ```{=html}
-<div class="rf-controls pf-controls">
+<div class="rf-controls rf-control-grid">
   <label for="offset"><span>offset <i>δ</i>/2π</span>
     <input id="offset" type="range" min="-300" max="300" step="10" value="100" data-askr-presenter-sync>
     <output id="offset-value" for="offset">+100 MHz</output>
   </label>
 </div>
-<p class="pf-readouts"><span class="askr-hl-4">notch <b id="offset-notch">?</b></span> <span class="askr-hl-3">bandpass <b id="offset-bandpass">?</b></span></p>
+<p class="rf-readouts"><span class="askr-hl-4">notch <b id="offset-notch">?</b></span> <span class="askr-hl-3">bandpass <b id="offset-bandpass">?</b></span></p>
 ```
 
-::: {.pf-answer data-askr-from="2"}
+::: {.rf-ask-answer data-askr-from="2"}
 The notch wins from about 84 MHz below the zero to 103 MHz above it; at +100 MHz it is almost a tie. A tunable qubit or a large fabrication spread favours the bandpass filter.
 :::
 

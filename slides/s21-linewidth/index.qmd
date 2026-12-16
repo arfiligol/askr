@@ -1,0 +1,1070 @@
+---
+title: "Reading a resonance"
+subtitle: "From S₂₁ to a resonator's linewidth"
+author: "I-LI CHIU"
+date: 2026-12-17
+date-format: iso
+lang: en
+format:
+  askr-revealjs:
+    slide-level: 3
+    slide-number: c
+    title-slide-attributes:
+      data-askr-header: '`[&quot;Lab meeting&quot;]`{=html}'
+    css:
+      - ../deck-kit/deck.css
+      - assets/s21-deck.css
+    include-in-header:
+      - text: |
+          <link rel="alternate" hreflang="zh-TW" href="../../zh-TW/slides/s21-linewidth/index.html">
+    include-after-body:
+      - text: |
+          <aside class="notes" data-sl-notes-for="title-slide">
+          <p>Open with the subtitle. One sweep of a vector network analyser (VNA) across a superconducting resonator is the most common measurement in our lab. This talk reads that sweep: where the resonance is, how wide it is, and whether its loss is the resonator's own or the coupling we designed.</p>
+          <p>Behind the title, the data draw themselves twice: as a circle in the complex plane and, underneath, as a dip. They are the same points. Do not explain yet; the next slide gives the answer first.</p>
+          <p>Transition: "Here is what one sweep gives us."</p>
+          <p>Common misconception: the dip is the measurement and the circle is a curiosity. The circle carries the phase, and only the phase tells internal loss from coupling loss when the line is not perfectly matched.</p>
+          <p>Every data point in this talk is synthetic, generated from the SCQ Design knowledge base's model plus noise; the notes of each slide give the parameters.</p>
+          </aside>
+          <script src="../deck-kit/figure-kit.js"></script>
+          <script src="assets/s21-kit.js"></script>
+          <script src="assets/cover.js"></script>
+          <script src="assets/answer.js"></script>
+          <script src="assets/chain.js"></script>
+          <script src="assets/sweep.js"></script>
+          <script src="assets/circle.js"></script>
+          <script src="assets/losses.js"></script>
+          <script src="assets/mismatch.js"></script>
+          <script src="assets/fitting.js"></script>
+          <script src="assets/haloscope.js"></script>
+          <script src="assets/glyphs.js"></script>
+          <script src="assets/backup.js"></script>
+---
+
+### One sweep, four numbers {#four-numbers data-askr-header='["Motivation"]'}
+
+::: rf-claim
+A sweep of $\class{rf-accent}{S_{21}}$ comes back as magnitude, phase and an IQ trace; a fit turns it into four numbers.
+:::
+
+:::: {.rf-stage data-askr-steps=""}
+
+::: {.rf-figure data-askr-motion="sl-four-numbers"}
+:::
+
+::::
+
+::: rf-source
+SCQ Design KB · resonator-spectroscopy. $\class{askr-hl-1}{\omega_r}$ resonance frequency, $\class{askr-hl-1}{Q_l}$ loaded quality factor (all losses), $\class{askr-hl-2}{Q_c}$ coupling and $\class{askr-hl-3}{Q_i}$ internal quality factor. [Synthetic]{.rf-tag} the deck's sweep, from the KB model plus noise; values in the notes.
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+What can one sweep tell us?
+:::
+
+::: notes
+Give the answer first. A vector network analyser (VNA) sends a tone into the fridge and measures what comes back, for one frequency after another. The result, $S_{21}$, is one complex number per frequency. Three views of the same numbers: its magnitude $|S_{21}|$, its phase, and the IQ plane, where each frequency is one point.
+
+Step 0: the sweep draws itself. The dip, the wiggle on a steep phase slope, and the loop on a ring are one resonance.
+
+Click: the four numbers a fit reads from it. The resonance frequency $\omega_r$; the loaded quality factor $Q_l$, which counts every loss; and its two parts, the coupling quality factor $Q_c$ (energy leaking into the feedline we measure through) and the internal quality factor $Q_i$ (the resonator's own loss). By slide "Fitting in four moves" we will have read each of them ourselves.
+
+Transition: "Why do we want these four?"
+
+Common misconception: "the linewidth belongs to the resonator". $Q_l$ mixes the resonator's own loss with the coupling we designed; the circle separates them.
+
+Derivation and data (SCQ Design, resonator-spectroscopy, eq-start): $S_{21}=a_{\mathrm{env}}e^{-i\alpha_{\mathrm{env}}}e^{i\omega\tau}\bigl[1-(Q_l/\hat Q_c)/(1-2iQ_l(\omega-\omega_r)/\omega_r)\bigr]$. Synthetic device: $Q_l=9000$, $|\hat Q_c|=10^4$, $\phi=0.3$ (KB complex-coupling-quality-factor, self-test 2), so $Q_c=|\hat Q_c|/\cos\phi\approx1.05\times10^4$ and $Q_i\approx6.42\times10^4$; $\omega_r/2\pi=6$ GHz. Chain (illustrative, ours): $a_{\mathrm{env}}=0.42$, $\alpha_{\mathrm{env}}=1.1$ rad about the sweep centre, $\tau=55$ ns. 641 points over $\pm8$ MHz, Gaussian noise at SNR 300 (Probst et al. 2015, Eq. 14). The fit of slide "Fitting in four moves" returns $\omega_r/2\pi=6.0000$ GHz, $Q_l=9.04\times10^3$, $Q_c=1.05\times10^4$, $Q_i=6.45\times10^4$.
+:::
+
+### Why the linewidth matters {#why-linewidth data-askr-header='["Motivation"]'}
+
+::: rf-claim
+The same four numbers answer four different questions in the lab.
+:::
+
+:::: {.rf-stage data-askr-steps=""}
+
+```{=html}
+<ul class="sl-cards">
+  <li class="askr-hl-1" data-askr-from="0">
+    <span class="sl-symbol"><i>κ</i> = <i>ω</i><sub>r</sub>/<i>Q</i><sub>l</sub></span>
+    <h4>Readout speed</h4>
+    <p>A photon stays in the resonator for about 1/<i>κ</i>. A wider line empties faster and reads a qubit faster.</p>
+    <p class="sl-where">KB · quality-factor. Here 1/<i>κ</i> ≈ 240 ns.</p>
+  </li>
+  <li class="askr-hl-3" data-askr-from="1">
+    <span class="sl-symbol"><i>Q</i><sub>i</sub></span>
+    <h4>Material loss</h4>
+    <p>Only the resonator's own loss: the number that compares films, substrates and two-level systems.</p>
+    <p class="sl-where">KB · complex-coupling-quality-factor; McRae et al. 2020.</p>
+  </li>
+  <li class="askr-hl-2" data-askr-from="2">
+    <span class="sl-symbol"><i>Q</i><sub>c</sub></span>
+    <h4>Design check</h4>
+    <p>Set by the coupling capacitor and the line. Compare it with the value the simulation predicted.</p>
+    <p class="sl-where">KB · feedline-coupling-linewidth.</p>
+  </li>
+  <li class="askr-hl-1" data-askr-from="3">
+    <span class="sl-symbol"><i>ω</i><sub>r</sub>, <i>Q</i><sub>l</sub></span>
+    <h4>Haloscope cavity</h4>
+    <p>A dark-matter search measures its cavity's frequency and Q before every step of the scan.</p>
+    <p class="sl-where">Du et al. 2018 (ADMX).</p>
+  </li>
+</ul>
+```
+
+::::
+
+::: rf-source
+$\class{askr-hl-1}{\kappa}$ the linewidth, the energy decay rate: $\class{askr-hl-1}{\kappa}=\class{askr-hl-1}{\omega_r}/\class{askr-hl-1}{Q_l}$ (SCQ Design KB · quality-factor). [Illustrative]{.rf-tag} 1/κ for this deck's $\class{askr-hl-1}{Q_l}\approx9000$ at 6 GHz.
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+Why measure the linewidth?
+:::
+
+::: notes
+One card per click; each number answers a different person in the lab.
+
+- **Readout speed.** The linewidth $\kappa=\omega_r/Q_l$ is the rate at which the resonator loses energy. A photon lives about $1/\kappa$ in it; for a readout resonator, a larger $\kappa$ means a faster measurement (SCQ Design, quality-factor). Our resonator is a high-Q test piece: $1/\kappa\approx240$ ns.
+- **Material loss.** $Q_i$ counts only the resonator's own loss: dielectrics, surfaces, two-level systems. It is the standard probe of materials (SCQ Design, complex-coupling-quality-factor; McRae et al. 2020).
+- **Design check.** $Q_c$ is set by the coupling capacitor and the line: $Q_c=2C_\Sigma/(\omega_0C_c^2Z_0)$ for a matched feedline (SCQ Design, feedline-coupling-linewidth). The fitted $Q_c$ is a device quantity, so it can be compared with simulation directly (resonator-spectroscopy).
+- **Haloscope.** An axion search keeps measuring the frequency and Q of its cavity; slide "Same cavity, different question" shows why.
+
+Transition: "To get any of them, first be clear what the VNA actually measures."
+
+Common misconception: "a high $Q$ is always good". A readout resonator wants a large $\kappa$, a material test wants $Q_c$ close to $Q_i$ so that both can be read; the target depends on the question.
+
+Derivation: $1/\kappa=Q_l/\omega_r=9000/(2\pi\times6\ \mathrm{GHz})\approx240$ ns (energy lifetime; the amplitude lives $2/\kappa$, KB quality-factor, step 2).
+:::
+
+### What the VNA compares {#vna-compares data-askr-header='["Measurement","Reference planes"]'}
+
+::: rf-claim
+$\class{rf-accent}{S_{21}}$ compares the wave that comes back with the wave sent out; everything in between, cables and amplifiers too, is in it.
+:::
+
+:::: {.rf-stage data-askr-steps=""}
+
+::: rf-equation
+$$\class{rf-accent}{S_{21}}=\frac{b_2}{a_1}=\class{askr-hl-4}{a_{\mathrm{env}}e^{-i\alpha_{\mathrm{env}}}e^{i\omega\tau}}\,S_{21}^{\mathrm{dev}}(\omega)$$
+:::
+
+::: {.rf-figure data-askr-motion="sl-chain"}
+:::
+
+::::
+
+::: rf-source
+SCQ Design KB · resonator-spectroscopy (measurement chain, eq-start). $a_1$ wave sent into port 1, $b_2$ wave out of port 2; outside the reference planes, $\class{askr-hl-4}{a_{\mathrm{env}}}$ gain, $\class{askr-hl-4}{\alpha_{\mathrm{env}}}$ phase and $\class{askr-hl-4}{\tau}$ cable delay of the chain; $S_{21}^{\mathrm{dev}}$ the device between the planes. [Illustrative]{.rf-tag}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+Who divides by whom in S₂₁?
+:::
+
+::: notes
+$S_{21}$ is the wave that comes out of port 2 divided by the wave sent into port 1, magnitude and phase. The VNA compares them at its own connectors, so everything between is in the number.
+
+Step 0: follow the packet. The attenuators on the way down shrink it, the amplifiers on the way up grow it, and every metre of cable delays it. Between the two reference planes, the dashed lines, sits the device: the feedline on the chip and the resonator hanging off it.
+
+Click: the factorisation. If the chain does not reflect, each wave passes once, and the whole chain outside the planes multiplies $S_{21}$ by one complex factor: a gain $a_{\mathrm{env}}$, a phase $\alpha_{\mathrm{env}}$, and a phase $\omega\tau$ that grows with frequency, the cable delay. The device's own $S_{21}^{\mathrm{dev}}$ is what we want.
+
+Transition: "What does one frequency point of this look like?"
+
+Common misconception: "more attenuation changes the measured $Q$". A factor that does not resonate has no pole near $\omega_r$, so it can scale and turn the curve but cannot move the resonance or change its width (SCQ Design, resonator-spectroscopy). Power at the chip can change $Q_i$, through two-level systems; that is physics of the device, slide "Write it down".
+
+Derivation (SCQ Design, resonator-spectroscopy, math details of step 1): moving the reference plane of port $j$ out along a matched line by $\ell_j$ multiplies $S$ by $e^{i\beta_j\ell_j}$; for a dispersion-free cable $\beta_j\ell_j=\omega\tau_j$, so the two cables give $e^{i\omega(\tau_1+\tau_2)}$. Matched attenuators and amplifiers each multiply by a nearly constant complex number. Expanding the phase of the whole non-resonant factor to first order around $\omega_r$ gives $a_{\mathrm{env}}e^{-i\alpha_{\mathrm{env}}}e^{i\omega\tau}$ with $\tau=\partial_\omega\arg$. In the KB's $e^{-i\omega t}$ convention a delay is $e^{+i\omega\tau}$ (phasor-convention).
+:::
+
+### One arrow per frequency {#one-arrow data-askr-header='["Measurement","IQ plane"]'}
+
+::: rf-claim
+At each frequency $\class{rf-accent}{S_{21}}$ is one arrow in the IQ plane; its length and angle are the magnitude and phase plots.
+:::
+
+:::: {.rf-stage .rf-split .rf-ask-split data-askr-steps=""}
+
+::: rf-ask-panel
+
+::: rf-ask
+Predict first: as the frequency sweeps through the resonance, where does the arrow's tip go?
+:::
+
+$$\class{rf-accent}{S_{21}}=I+iQ=|\class{rf-accent}{S_{21}}|\,e^{i\arg\class{rf-accent}{S_{21}}}$$
+
+```{=html}
+<div class="rf-controls rf-control-grid">
+  <label for="arrow-frequency"><span><i>f</i> − 6 GHz</span>
+    <input id="arrow-frequency" type="range" min="-8" max="8" step="0.025" value="-8" data-askr-presenter-sync>
+    <output id="arrow-frequency-value" for="arrow-frequency">−8.00 MHz</output>
+  </label>
+</div>
+<p class="rf-readouts"><span class="rf-accent">|<i>S</i><sub>21</sub>| <b id="arrow-magnitude">0.42</b></span> <span class="rf-accent">arg <b id="arrow-phase">0</b></span></p>
+```
+
+::: {.rf-ask-answer data-askr-from="1"}
+**Around the origin**, about once across the sweep: that is the cable. **Through a small loop** at the resonance, where $|S_{21}|$ dips and the phase wiggles on its slope.
+:::
+
+:::
+
+::: {.rf-figure data-askr-motion="sl-one-arrow"}
+:::
+
+::::
+
+::: rf-source
+SCQ Design KB · resonator-spectroscopy. $I$, $Q$ real and imaginary parts (in-phase and quadrature); drag the slider or either frequency plot. [Synthetic]{.rf-tag} the deck's sweep.
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+What does one frequency point look like?
+:::
+
+::: notes
+An audience exercise. One frequency point is one complex number, $S_{21}=I+iQ$: $I$ is the in-phase and $Q$ the quadrature part, what the VNA's two mixers measure. Draw it as an arrow from the origin. Its length is $|S_{21}|$ and its angle is the phase: the two plots on the left are the same arrow, read two ways. (This $Q$ is a voltage component, not a quality factor; it appears only on this slide.)
+
+Ask the room before moving anything: as $f$ sweeps up through the resonance, where does the arrow's tip go? Then drag the slider, or drag along either plot on the left. The cursor is shared: the dot on the magnitude plot, the dot on the phase plot and the arrow move together, and the tip leaves its trail. The faint points show where the rest of the sweep will land on the left; the IQ trail stays hidden until the tip passes. The slider is mirrored in the presenter view.
+
+Click: the cursor runs the whole sweep and parks on the resonance; the answer appears.
+
+What they should see: the tip runs round the origin about once across 16 MHz, and makes a small loop near 6 GHz. Far from resonance the arrow's length is constant, so $|S_{21}|$ is flat; only its angle turns, steadily: the steep phase slope.
+
+Transition: "Which of these two motions is the cable?"
+
+Common misconception: "a phase that changes by several radians must be the resonance". Most of it here is the cable: a delay turns the arrow at a rate set by $\tau$, at every frequency.
+
+Derivation: $\arg S_{21}$ is plotted unwrapped, shifted by whole turns so that the middle of the sweep lies between $-\pi$ and $\pi$. Parameters as on slide "One sweep, four numbers".
+:::
+
+### Guess the cable {#guess-cable data-askr-header='["Measurement","Cable delay"]'}
+
+::: rf-claim
+A cable delay turns every point by $\class{askr-hl-4}{\omega\tau}$; removing it closes the winding into one circle and flattens the phase.
+:::
+
+:::: {.rf-stage .rf-split .rf-ask-split data-askr-steps=""}
+
+::: rf-ask-panel
+
+::: rf-ask
+Predict first: which part of this sweep is the cable? Drag $\class{askr-hl-4}{\tau'}$ until the points close into a circle.
+:::
+
+$$\class{rf-accent}{S_{21}}\;\class{askr-hl-4}{e^{-i\omega\tau'}}$$
+
+```{=html}
+<div class="rf-controls rf-control-grid">
+  <label for="cable-delay"><span class="askr-hl-4">removed <i>τ</i>′</span>
+    <input id="cable-delay" type="range" min="0" max="100" step="0.5" value="0" data-askr-presenter-sync>
+    <output id="cable-delay-value" for="cable-delay">0.0 ns</output>
+  </label>
+</div>
+<p class="rf-readouts"><span>distance from a circle (rms) <b id="cable-misfit">?</b></span></p>
+```
+
+::: {.rf-ask-answer data-askr-from="1"}
+**The steep phase slope and the winding** are the cable. Remove $\class{askr-hl-4}{\tau}\approx55$ ns and the points fall on one circle; $|\class{rf-accent}{S_{21}}|$ never changed.
+:::
+
+:::
+
+::: {.rf-figure data-askr-motion="sl-guess-cable"}
+:::
+
+::::
+
+::: rf-source
+SCQ Design KB · resonator-spectroscopy, step 2: $\class{askr-hl-4}{\tau}$ from the slope of the phase, refined until the points lie closest to a circle (Probst et al. 2015, Sec. III). Distance from a circle: rms over the fit window, in units of its radius. [Synthetic]{.rf-tag} true $\class{askr-hl-4}{\tau}=55$ ns.
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+Which change comes from the cable?
+:::
+
+::: notes
+An audience exercise. Same sweep, same three views. Ask: which part of what we saw is the cable? Then let someone drag $\tau'$, the delay we take off, and watch two things: the phase slope on the left flattens, and the winding on the right tightens. The readout under the slider is how far the points sit from the best circle through them. The slider is mirrored in the presenter view.
+
+Good settings to try: 20 ns, the winding opens but is still a loop; 55 ns, one circle, distance about 0.4 %, the noise; 80 ns, wound the other way. The magnitude plot never moves: $|e^{-i\omega\tau'}|=1$.
+
+Click: the slider runs to the fitted delay, 54.7 ns, and the answer appears.
+
+Transition: "With the cable gone, what is left is a circle. What does it tell us?"
+
+Common misconception: "the delay is a nuisance of the fit". It is the length of cable in the fridge: 55 ns is about 11 m of coaxial line at two-thirds of the speed of light, both ways together. Add a metre and $\tau$ changes; nothing about the device does (KB resonator-spectroscopy, self-test 4).
+
+Derivation (SCQ Design, resonator-spectroscopy, step 2 and its math details): a passive resonator's circle never encloses the origin, because $\operatorname{Re}(Q_l/\hat Q_c)=Q_l/Q_c<1$; its phase swings and returns, so the net slope of the phase across a wide sweep is the delay alone. The straight-line slope here gives 52.9 ns, a little low because the resonance sits on one side of the line; minimising the distance from a circle, as Probst et al. do, gives 54.7 ns. We remove $e^{-i(\omega-\omega_c)\tau'}$ about the sweep's centre $\omega_c$: the constant $e^{-i\omega_c\tau'}$ only turns the whole picture, and it is part of $\alpha_{\mathrm{env}}$, which the next slide divides out.
+:::
+
+### The circle {#the-circle data-askr-header='["Resonance","Normalisation"]'}
+
+::: rf-claim
+Far from resonance every point lands on $\class{askr-hl-4}{S_\infty}$; dividing by it puts the circle through 1, and its diameter is $\class{askr-hl-1}{Q_l}/\class{askr-hl-2}{\hat Q_c}$.
+:::
+
+:::: {.rf-stage data-askr-steps=""}
+
+::: rf-equation
+$$\class{rf-accent}{S_{\mathrm{norm}}}=\frac{\class{rf-accent}{S_{21}}\,\class{askr-hl-4}{e^{-i\omega\tau}}}{\class{askr-hl-4}{S_\infty}}=1-\frac{\class{askr-hl-1}{Q_l}/\class{askr-hl-2}{\hat Q_c}}{1-2i\class{askr-hl-1}{Q_l}(\omega-\class{askr-hl-1}{\omega_r})/\class{askr-hl-1}{\omega_r}}$$
+:::
+
+::: {.rf-figure data-askr-motion="sl-circle"}
+:::
+
+::::
+
+::: rf-source
+SCQ Design KB · resonator-spectroscopy, eqs. (anchor), (normalized), (result): $\class{askr-hl-4}{S_\infty}=\class{askr-hl-4}{a_{\mathrm{env}}e^{-i\alpha_{\mathrm{env}}}}$. $\class{askr-hl-2}{\hat Q_c}=|\class{askr-hl-2}{\hat Q_c}|e^{i\class{askr-hl-2}{\phi}}$ complex coupling quality factor, $\class{askr-hl-2}{\phi}$ its phase. [Synthetic]{.rf-tag} the deck's sweep, delay removed.
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+What is left once the delay is gone?
+:::
+
+::: notes
+Left: the sweep with the delay removed. Most of the 641 points crowd towards one spot: far from resonance the device does nothing, its bracket in the model is 1, so these points are the chain's own gain and phase. That spot is $S_\infty$, at distance $a_{\mathrm{env}}$ from the origin and angle $-\alpha_{\mathrm{env}}$. The resonance runs out from it and back, along the circle.
+
+Click: divide every point by $S_\infty$. The chain's gain and phase are gone, and the circle now passes through 1. The resonance point, $\omega=\omega_r$, sits at the far end of the diameter. That diameter, from the resonance point to 1, is the complex number $Q_l/\hat Q_c$: its length is $Q_l/|\hat Q_c|$ (0.90 here) and it is tilted by $\phi$ (0.30 rad) from the real axis. Here $\hat Q_c$ is the complex coupling quality factor; slide "A tilted circle" says where its phase comes from.
+
+Transition: "The circle also carries the linewidth. Where?"
+
+Common misconception: "take the average of the first and last points as $S_\infty$". With a fit window of two linewidths either side, those points are still about 0.49 rad short of $S_\infty$ seen from the centre; their average lies inside the circle, and every number after that is wrong (KB resonator-spectroscopy, self-test 3). $S_\infty$ comes from the fit: the centre, the radius and the angle curve of the next slide.
+
+Derivation (SCQ Design, resonator-spectroscopy, steps 4 and 5): seen from the circle's centre, a point's angle is $\pi-\phi-\alpha_{\mathrm{env}}+2\arctan[2Q_l(\omega-\omega_r)/\omega_r]$. As $\omega\to\pm\infty$ both ends reach the same point, $S_\infty=S_{\mathrm{cen}}+r\,e^{-i(\phi+\alpha_{\mathrm{env}})}=a_{\mathrm{env}}e^{-i\alpha_{\mathrm{env}}}$. Dividing by it gives $S_{\mathrm{norm}}$; at $\omega_r$ its denominator is 1, so $S_{\mathrm{norm}}(\omega_r)=1-Q_l/\hat Q_c$, the far end of the diameter. In practice take that point as the mirror image of 1 through the fitted centre, $2S_{\mathrm{cen}}/S_\infty-1$, not a single noisy data point.
+:::
+
+### Linewidth on the circle {#linewidth-circle data-askr-header='["Resonance","Linewidth"]'}
+
+::: rf-claim
+Seen from the centre, the circle turns half a revolution between $\class{askr-hl-1}{\omega_r}\pm\class{askr-hl-1}{\kappa}/2$: the linewidth is a half-turn.
+:::
+
+:::: {.rf-stage data-askr-steps=""}
+
+::: rf-equation
+$$\theta(\omega)=\theta_0+2\arctan\frac{2\class{askr-hl-1}{Q_l}(\omega-\class{askr-hl-1}{\omega_r})}{\class{askr-hl-1}{\omega_r}},\qquad\class{askr-hl-1}{\kappa}=\frac{\class{askr-hl-1}{\omega_r}}{\class{askr-hl-1}{Q_l}}$$
+:::
+
+::: {.rf-figure data-askr-motion="sl-linewidth"}
+:::
+
+::::
+
+::: rf-source
+SCQ Design KB · resonator-spectroscopy, eq. (phase), and quality-factor, eq. (fwhm). $\theta$ angle of a point seen from the circle's centre, $\theta_0$ its value at $\class{askr-hl-1}{\omega_r}$. [Synthetic]{.rf-tag} the deck's sweep, normalised; $\class{askr-hl-1}{\kappa}/2\pi\approx0.66$ MHz.
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+Where is the linewidth on the circle?
+:::
+
+::: notes
+Left, the normalised circle with an arm from its centre. Middle, the arm's angle against frequency. Right, the magnitude, now divided by $|S_\infty|$.
+
+Step 0: the cursor runs from $\omega_r-\kappa/2$ to $\omega_r+\kappa/2$. The arm turns half a circle, through the resonance point; the angle curve climbs from $-\pi/2$ to $+\pi/2$, steepest at $\omega_r$. Over the whole sweep the arm turns once; half of that turn happens inside one linewidth.
+
+Click: the two points a quarter turn either side of the resonance point, and the same two frequencies on the magnitude plot. Their distance is the linewidth: $\kappa=\omega_r/Q_l$, here $2\pi\times0.66$ MHz.
+
+Transition: "So $Q_l$ is on the circle. How is it split between the two losses?"
+
+Common misconception: "the linewidth is the width at half depth of $|S_{21}|$". It is the full width at half power, of $|S_{21}|^2$, not of the amplitude (KB quality-factor). For a matched resonator these two marks are where $|S_{21}|^2$ has come half-way back up. Our circle is slightly tilted ($\phi=0.3$), so the dip is a little lopsided around them; the quarter turns on the circle stay exact.
+
+Derivation (SCQ Design, resonator-spectroscopy, math details of step 3): with $\eta=2Q_l(\omega-\omega_r)/\omega_r$, the point minus the centre is proportional to $(1+i\eta)/(1-i\eta)=e^{2i\arctan\eta}$. At $\omega-\omega_r=\pm\omega_r/2Q_l=\pm\kappa/2$, $\eta=\pm1$ and the angle is $\pm\pi/2$. Fitting $\theta(\omega)$ gives $\omega_r$ and $Q_l$, and the constant $\theta_0=\pi-\phi-\alpha_{\mathrm{env}}$. $\kappa/2\pi=6\ \mathrm{GHz}/9040\approx0.66$ MHz.
+:::
+
+### Two ways to lose a photon {#two-losses data-askr-header='["Loss","Internal and coupling"]'}
+
+::: rf-claim
+Coupling loss grows the circle; internal loss shrinks it and fills the dip. Their sum sets the linewidth.
+:::
+
+:::: {.rf-stage .rf-split .rf-ask-split data-askr-steps=""}
+
+::: rf-ask-panel
+
+::: rf-ask
+Predict first: which knob makes the circle bigger? Where does the dip reach zero?
+:::
+
+$$\frac{1}{\class{askr-hl-1}{Q_l}}=\frac{1}{\class{askr-hl-3}{Q_i}}+\frac{1}{\class{askr-hl-2}{Q_c}}$$
+
+```{=html}
+<div class="rf-controls rf-control-grid">
+  <label for="loss-internal"><span class="askr-hl-3">internal <i>Q</i><sub>i</sub></span>
+    <input id="loss-internal" type="range" min="3.5" max="6" step="0.05" value="5" data-askr-presenter-sync>
+    <output id="loss-internal-value" for="loss-internal">1.0 × 10⁵</output>
+  </label>
+  <label for="loss-coupling"><span class="askr-hl-2">coupling <i>Q</i><sub>c</sub></span>
+    <input id="loss-coupling" type="range" min="3.5" max="6" step="0.05" value="4" data-askr-presenter-sync>
+    <output id="loss-coupling-value" for="loss-coupling">1.0 × 10⁴</output>
+  </label>
+</div>
+```
+
+::: {.rf-ask-answer data-askr-from="1"}
+**Coupling grows it**: the diameter is $\class{askr-hl-1}{Q_l}/\class{askr-hl-2}{Q_c}$. The dip stops at $\class{askr-hl-1}{Q_l}/\class{askr-hl-3}{Q_i}$: ½ at critical coupling, $\class{askr-hl-2}{Q_c}=\class{askr-hl-3}{Q_i}$, and 0 only as $\class{askr-hl-3}{Q_i}/\class{askr-hl-2}{Q_c}\to\infty$.
+:::
+
+:::
+
+::: {.rf-figure data-askr-motion="sl-two-losses"}
+:::
+
+::::
+
+::: rf-source
+SCQ Design KB · quality-factor (sum of losses); resonator-spectroscopy, step 5: matched, $\class{rf-accent}{S_{\mathrm{norm}}}(\class{askr-hl-1}{\omega_r})=\class{askr-hl-1}{Q_l}/\class{askr-hl-3}{Q_i}$. Over-coupled: $\class{askr-hl-2}{\kappa_{\mathrm{ext}}}>\class{askr-hl-3}{\kappa_{\mathrm{int}}}$ (KB feedline-coupling-linewidth, after Göppl et al. 2008). [Illustrative]{.rf-tag} matched, $\class{askr-hl-2}{\phi}=0$, at 6 GHz.
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+Where does the loss come from?
+:::
+
+::: notes
+An audience exercise. A photon in the resonator can leave two ways: it can be absorbed inside, by the resonator's own loss, counted by $Q_i$; or it can leak into the feedline, counted by $Q_c$. The rates add, so the inverse $Q$s add: $1/Q_l=1/Q_i+1/Q_c$. Here the line is matched, so the circle is not tilted.
+
+Ask before touching: which slider makes the circle bigger? At what setting does the dip reach zero? The sliders are mirrored in the presenter view.
+
+A good sequence, from $Q_i=10^5$, $Q_c=10^4$ (over-coupled: a big circle, a deep dip to 0.09):
+
+- Raise $Q_c$ to $10^5$, less coupling: the circle shrinks to diameter ½ and the dip stops at ½. That is critical coupling.
+- Raise $Q_c$ further: under-coupled, a small circle, a shallow dip.
+- Now lower $Q_i$ instead: the circle shrinks too, and the line widens, because $Q_l$ falls.
+
+Click: the answer, and $Q_c$ glides to $Q_i$: critical coupling, marked on the ruler.
+
+Transition: "Try it with two real cases."
+
+Common misconception: "at critical coupling the transmission dips to zero". That holds for a resonator in reflection. For a notch resonator the dip reaches ½ at critical coupling, and approaches 0 only when the coupling loss dwarfs the internal loss. Critical is where the resonator absorbs the most: half of the incoming power (ours, below).
+
+Derivation: matched, $S_{\mathrm{norm}}(\omega_r)=1-Q_l/Q_c$ and, with $1/Q_l=1/Q_i+1/Q_c$, this is $Q_l/Q_i$ (KB resonator-spectroscopy, math details of step 5). The diameter is $Q_l/Q_c=\kappa_{\mathrm{ext}}/\kappa$, the share of the loss that goes into the line. When $Q_c=Q_i$, $Q_l=Q_i/2$ and the dip is at ½. Why "critical" (ours, not in the KB): the notch resonator re-radiates equally both ways, so $S_{11}=S_{21}-1$; at resonance the absorbed fraction $1-|S_{21}|^2-|S_{11}|^2=2r(1-r)$ with $r=Q_l/Q_c$, largest, ½, at $r=\tfrac12$. The over- and under-coupled names follow Göppl et al. (2008) as summarised in the KB.
+:::
+
+### Predict the circle {#predict-circle data-askr-header='["Loss","Internal and coupling"]'}
+
+::: rf-claim
+Same coupling, different internal loss: before the reveal, decide which resonator draws the big circle.
+:::
+
+:::: {.rf-stage .rf-split .rf-ask-split data-askr-steps=""}
+
+::: rf-ask-panel
+
+::: rf-ask
+Both have $\class{askr-hl-2}{Q_c}=10^4$. **A** is clean, $\class{askr-hl-3}{Q_i}=10^6$; **B** is lossy, $\class{askr-hl-3}{Q_i}=10^4$. Which draws the big circle?
+:::
+
+```{=html}
+<div class="rf-vote">
+  <label for="predict-big"><span>big circle</span>
+    <input id="predict-big" type="range" min="0" max="2" step="1" value="1" data-askr-presenter-sync>
+    <span class="rf-vote-scale" aria-hidden="true"><span>A</span><span>?</span><span>B</span></span>
+    <output id="predict-big-value" for="predict-big">?</output>
+  </label>
+</div>
+```
+
+::: {.rf-ask-answer data-askr-from="1"}
+**A**: diameter $\class{askr-hl-1}{Q_l}/\class{askr-hl-2}{Q_c}=0.99$, a dip almost to 0. **B** is critically coupled: diameter ½, dip to ½, and twice as wide.
+:::
+
+:::
+
+::: {.rf-figure data-askr-motion="sl-predict-circle"}
+:::
+
+::::
+
+::: rf-source
+Same relations as the last slide: diameter $\class{askr-hl-1}{Q_l}/\class{askr-hl-2}{Q_c}$, dip $\class{askr-hl-1}{Q_l}/\class{askr-hl-3}{Q_i}$ (SCQ Design KB · resonator-spectroscopy, quality-factor). [Illustrative]{.rf-tag} matched, at 6 GHz; A solid, B dashed.
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+One clean, one lossy: what circle does each draw?
+:::
+
+::: notes
+An audience exercise. Two resonators from the same design, so the same coupling, $Q_c=10^4$; one made on a clean film, $Q_i=10^6$, one on a lossy one, $Q_i=10^4$. Take a vote: which draws the big circle? Set the slider to the room's answer; it is mirrored in the presenter view.
+
+Click: both circles trace and both dips grow.
+
+- A: $Q_l=1/(10^{-6}+10^{-4})\approx9900$, diameter 0.99, dip to 0.01, linewidth $\kappa/2\pi\approx0.61$ MHz.
+- B: $Q_l=5000$, diameter ½, dip to ½, linewidth 1.2 MHz: twice as wide.
+
+The lossy one draws the small circle, even though its loss is internal: the circle's size is the share of the loss that goes into the line.
+
+Transition: "So far the line was perfectly matched. Real lines are not."
+
+Common misconception: "a shallow dip means weak coupling". It means the coupling loss is a small share of the total. B has the same coupling as A; its dip is shallow because its internal loss is large.
+
+Derivation: $Q_l/Q_c=Q_i/(Q_i+Q_c)$ and $Q_l/Q_i=Q_c/(Q_i+Q_c)$, from $1/Q_l=1/Q_i+1/Q_c$ (KB quality-factor); $\kappa/2\pi=f_r/Q_l$.
+:::
+
+### A tilted circle {#tilted-circle data-askr-header='["Mismatch","Complex coupling"]'}
+
+::: rf-claim
+An impedance mismatch makes the coupling Q complex: its phase $\class{askr-hl-2}{\phi}$ turns the circle about 1 and tilts the dip.
+:::
+
+:::: {.rf-stage .rf-split .rf-ask-split data-askr-steps=""}
+
+::: rf-ask-panel
+
+::: rf-ask
+Predict first: if the circle turns about 1, what happens to the dip, and to the coupling loss?
+:::
+
+$$\frac{1}{\class{askr-hl-2}{Q_c}}=\operatorname{Re}\frac{1}{\class{askr-hl-2}{\hat Q_c}}=\frac{\cos\class{askr-hl-2}{\phi}}{|\class{askr-hl-2}{\hat Q_c}|}$$
+
+```{=html}
+<div class="rf-controls rf-control-grid">
+  <label for="tilt-phase"><span class="askr-hl-2">phase <i>φ</i></span>
+    <input id="tilt-phase" type="range" min="-0.6" max="0.6" step="0.02" value="0" data-askr-presenter-sync>
+    <output id="tilt-phase-value" for="tilt-phase">0.00 rad</output>
+  </label>
+</div>
+<p class="rf-readouts"><span class="askr-hl-2">|<i>Q̂</i><sub>c</sub>| <b id="tilt-qc-abs">1.05 × 10⁴</b></span></p>
+```
+
+::: {.rf-ask-answer data-askr-from="1"}
+**The dip tilts**: steep on one side, shallow on the other, and above 1 below resonance for $\class{askr-hl-2}{\phi}>0$. **The coupling loss** is the diameter's shadow on the real axis, $\class{askr-hl-1}{Q_l}/\class{askr-hl-2}{Q_c}$, not the diameter.
+:::
+
+:::
+
+::: {.rf-figure data-askr-motion="sl-tilt"}
+:::
+
+::::
+
+::: rf-source
+SCQ Design KB · complex-coupling-quality-factor, steps 4 and 5. $\class{askr-hl-2}{\phi}$ comes from a complex environment impedance at the coupling point (a wirebond, a connector). [Illustrative]{.rf-tag} $\class{askr-hl-1}{Q_l}=9000$, $\class{askr-hl-2}{Q_c}=1.05\times10^4$ held fixed; dashed: $\class{askr-hl-2}{\phi}=0$.
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+What does an impedance mismatch do?
+:::
+
+::: notes
+An audience exercise. Real feedlines are not perfectly matched: a wirebond, a connector or a step in the line reflects a little, and the reflected wave piles up at the coupling point. The resonator then sees an environment impedance with a phase, and the wave it sends back is turned by $\phi$. In the fit this appears as a complex coupling $Q$, $\hat Q_c=|\hat Q_c|e^{i\phi}$.
+
+Ask: if the circle turns about 1, what happens to the dip, and how much energy goes into the line? Then drag $\phi$. The slider is mirrored in the presenter view. We hold $Q_l$ and the true $Q_c$ fixed, as the knowledge base's explorer does, so only the tilt changes.
+
+What they should see: the circle turns about 1 and grows; its shadow on the real axis, the thick band, stays the length of the dashed matched diameter. The dip becomes lopsided and, below resonance for $\phi>0$, rises above 1. $|\hat Q_c|$ shrinks as $\cos\phi$.
+
+Click: the answer; $\phi$ glides to 0.30, the value in our synthetic data.
+
+Transition: "If the tilt is physics, what happens to a fit that ignores it?"
+
+Common misconception: "an asymmetric dip means a bad measurement". It is the environment, and the circle model captures it. A fitted $|\phi|>\pi/2$ is the real warning sign: a passive environment cannot give it (KB, self-test 4).
+
+Derivation (SCQ Design, complex-coupling-quality-factor, steps 3 to 5): in the notch formula the coupling term is $K/(\omega_rC_\Sigma)\equiv1/\hat Q_c$; only $\operatorname{Re}K$ carries energy out, $\operatorname{Im}K$ only shifts the frequency. So $1/Q_c=\operatorname{Re}(1/\hat Q_c)=\cos\phi/|\hat Q_c|$, and $1/Q_i=1/Q_l-\cos\phi/|\hat Q_c|$. At $\phi=0.3$: $|\hat Q_c|=1.05\times10^4\cos0.3=1.0\times10^4$, the deck's data.
+:::
+
+### Don't fit the magnitude alone {#magnitude-alone data-askr-header='["Mismatch","Complex coupling"]'}
+
+::: rf-claim
+On a tilted resonance a symmetric dip fit misreads $\class{askr-hl-3}{Q_i}$, and the error grows with $\class{askr-hl-3}{Q_i}/|\class{askr-hl-2}{\hat Q_c}|$; the circle keeps it.
+:::
+
+:::: {.rf-stage .rf-split .rf-ask-split data-askr-steps=""}
+
+::: rf-ask-panel
+
+::: rf-ask
+Predict first: fit only $|\class{rf-accent}{S_{21}}|^2$ with a symmetric dip. Is $\class{askr-hl-3}{Q_i}$ too high or too low, and does it get worse as $\class{askr-hl-3}{Q_i}$ grows?
+:::
+
+```{=html}
+<div class="rf-controls rf-control-grid">
+  <label for="magnitude-ratio"><span><i>Q</i><sub>i</sub>/|<i>Q̂</i><sub>c</sub>|</span>
+    <input id="magnitude-ratio" type="range" min="1" max="8" step="0.1" value="6.4" data-askr-presenter-sync>
+    <output id="magnitude-ratio-value" for="magnitude-ratio">6.4</output>
+  </label>
+</div>
+<p class="rf-readouts"><span class="askr-hl-3">true <i>Q</i><sub>i</sub> <b id="magnitude-truth">6.4 × 10⁴</b></span></p>
+<p class="rf-readouts"><span>circle <b id="magnitude-circle">?</b></span></p>
+<p class="rf-readouts"><span>magnitude <b id="magnitude-lorentz">?</b></span></p>
+```
+
+::: {.rf-ask-answer data-askr-from="1"}
+**Too high, and worse as $\class{askr-hl-3}{Q_i}$ grows.** The tilted dip dips deeper than $\class{askr-hl-1}{Q_l}/\class{askr-hl-3}{Q_i}$ on one side; a symmetric fit reads that depth as low internal loss.
+:::
+
+:::
+
+::: {.rf-figure data-askr-motion="sl-magnitude"}
+:::
+
+::::
+
+::: rf-source
+Circle: SCQ Design KB · resonator-spectroscopy and complex-coupling-quality-factor. Magnitude fit, ours: symmetric Lorentzian in $|\class{rf-accent}{S_{21}}|^2$, far level fixed at 1, $\class{askr-hl-3}{Q_i}=\class{askr-hl-1}{Q_l}/$depth. [Synthetic]{.rf-tag} $\class{askr-hl-2}{\phi}=0.3$, $|\class{askr-hl-2}{\hat Q_c}|=10^4$, 81 points over ±2 linewidths, SNR 100.
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+What goes wrong if you fit only the magnitude?
+:::
+
+::: notes
+An audience exercise. One synthetic tilted resonance, fitted two ways. Left: $|S_{21}|^2$ with the dashed symmetric Lorentzian fitted to it, the quick "fit the dip". Right: the same points in the IQ plane with the circle fit. The slider sets how much larger the internal $Q$ is than the coupling $Q$; $\phi=0.3$ throughout. The slider is mirrored in the presenter view.
+
+Ask: from the magnitude alone, will $Q_i$ come out too high or too low? Does it get better or worse as $Q_i$ grows?
+
+Click: the readouts and the trend. At the deck's value, $Q_i/|\hat Q_c|=6.4$, the circle gives $Q_i$ within about 1 %, the magnitude fit about 45 % too high. At 1 the error is a few per cent; at 8 it is about double.
+
+Why: the tilt pulls one side of the dip below $Q_l/Q_i$. A symmetric shape has nowhere to put the asymmetry, so its depth follows the low side, and $Q_i=Q_l/\text{depth}$ comes out high. The higher $Q_i$, the shallower the true depth $Q_l/Q_i$, and the larger the same tilt is in comparison.
+
+Transition: "So fit the circle. Here is the whole procedure on our sweep."
+
+Common misconception: "a magnitude fit is fine if the residuals look small". The symmetric curve matches these points to the eye; the error is in what the depth means.
+
+Derivation and caveat (ours; the KB does not give a magnitude-only fit). The fit is least squares of $|S|^2=1-(1-m^2)/(1+\eta^2)$ with $\eta=2Q_l(\omega-\omega_r)/\omega_r$, reporting $Q_i=Q_l/m$, the matched relation $S_{\mathrm{norm}}(\omega_r)=Q_l/Q_i$ (KB resonator-spectroscopy). The size and even the sign of its error depend on choices: fitting $|S_{21}|$ instead of $|S_{21}|^2$ gives only a few per cent here, and letting the far level float pushes $Q_i$ low instead. What does not depend on choices: a symmetric shape cannot hold $\phi$, so its $Q_i$ is not the resonator's. The KB's closed-form cousin is the $\phi$ rotation method, which fits the circle but takes $1/|\hat Q_c|$ as the coupling loss; it overestimates $Q_i$ by $(1-\cos\phi)/|\hat Q_c|$ in $1/Q_i$, about 40 % at this deck's values (complex-coupling-quality-factor, self-test 2; Khalil et al. 2012).
+:::
+
+### Fitting in four moves {#four-moves data-askr-header='["Fitting","Circle fit"]'}
+
+::: rf-claim
+Remove the delay, fit the circle, divide by $\class{askr-hl-4}{S_\infty}$, read the diameter: one sweep gives all four numbers.
+:::
+
+:::: {.rf-stage .rf-split data-askr-steps="" style="--rf-figure-width: 680px"}
+
+::: {.rf-figure data-askr-motion="sl-four-moves"}
+:::
+
+::: rf-steps
+
+[**Remove the delay.** Multiply by $\class{askr-hl-4}{e^{-i\omega\tau}}$; $\class{askr-hl-4}{\tau}$ from the phase slope, refined until the points lie on a circle.]{.rf-step data-askr-from="0"}
+
+[**Fit the circle.** An algebraic fit gives the centre; the angle seen from it gives $\class{askr-hl-1}{\omega_r}$ and $\class{askr-hl-1}{Q_l}$.]{.rf-step data-askr-from="1"}
+
+[**Divide by $\class{askr-hl-4}{S_\infty}$.** The far point, from the centre, radius and angle; then the circle passes through 1.]{.rf-step data-askr-from="2"}
+
+[**Read the diameter.** $\class{askr-hl-1}{Q_l}/\class{askr-hl-2}{\hat Q_c}=1-\class{rf-accent}{S_{\mathrm{norm}}}(\class{askr-hl-1}{\omega_r})$; then $1/\class{askr-hl-3}{Q_i}=1/\class{askr-hl-1}{Q_l}-\cos\class{askr-hl-2}{\phi}/|\class{askr-hl-2}{\hat Q_c}|$.]{.rf-step data-askr-from="3"}
+
+:::
+
+::::
+
+::: rf-source
+SCQ Design KB · resonator-spectroscopy, steps 2 to 5; Probst et al. 2015, Secs. II to IV (circle fit with Pratt's constraint, Chernov & Lesort 2005). Fit window ±2 linewidths. [Synthetic]{.rf-tag} the deck's sweep: true $\class{askr-hl-1}{Q_l}=9000$, $\class{askr-hl-3}{Q_i}=6.42\times10^4$.
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+What are the steps of the fit?
+:::
+
+::: notes
+The whole procedure on the deck's sweep, one move per click. The numbers on the right fill in as we go; they are computed live from the synthetic data.
+
+Step 0, remove the delay. The winding closes into the circle. $\tau=54.7$ ns (true 55).
+
+Click 1, fit the circle. An algebraic fit, which needs no starting guess, gives the centre and radius. Seen from the centre, each point's angle follows $\theta_0+2\arctan[2Q_l(\omega-\omega_r)/\omega_r]$: the small plot. Fitting it gives $\omega_r/2\pi=6.0000$ GHz and $Q_l=9.04\times10^3$.
+
+Click 2, divide by $S_\infty$. The far point is found from the centre, the radius and $\theta_0$, not from the data's ends; its length is $a_{\mathrm{env}}=0.420$. Every point is divided by it and the picture moves: the circle now passes through 1.
+
+Click 3, read the diameter. From the resonance point to 1: $|\hat Q_c|=1.00\times10^4$, $\phi=0.30$. Then $Q_c=|\hat Q_c|/\cos\phi=1.05\times10^4$ and $Q_i=6.45\times10^4$, against 9000 and $6.42\times10^4$ put into the data. These are the four numbers of the first slide.
+
+Transition: "This sweep had little noise. How much can a fit take?"
+
+Common misconception: "the circle fit is robust, so the delay can be rough". A wrong $\tau$ leaves a phase slope that twists the circle into a loop, and the centre and $\phi$ move with it (KB complex-coupling-quality-factor, validity). The delay comes first, and on high-SNR data.
+
+Derivation (SCQ Design, resonator-spectroscopy, steps 2 to 5 and their math details). Circle: minimise $\sum(Az_i+Bx_i+Cy_i+D)^2$ with $z=x^2+y^2$ under $B^2+C^2-4AD=1$, a 4×4 generalised eigenproblem whose smallest non-negative eigenvalue gives the circle; we solve it with Chernov's Newton iteration (Chernov & Lesort 2005). Delay: the slope of the unwrapped phase, then a golden-section search for the $\tau$ that puts the window's points closest to a circle. Angle: Levenberg–Marquardt on $\theta(\omega)$. $S_\infty=S_{\mathrm{cen}}+r\,e^{i(\theta_0-\pi)}$; $S_{\mathrm{norm}}(\omega_r)=2S_{\mathrm{cen}}/S_\infty-1$; $|\hat Q_c|=Q_l/|1-S_{\mathrm{norm}}(\omega_r)|$, $\phi=-\arg[1-S_{\mathrm{norm}}(\omega_r)]$.
+:::
+
+### How much noise is too much? {#noise data-askr-header='["Fitting","Noise"]'}
+
+::: rf-claim
+As the signal-to-noise ratio falls, the spread of fitted $\class{askr-hl-3}{Q_i}$ widens; too few points per linewidth widen it too.
+:::
+
+:::: {.rf-stage .rf-split .rf-ask-split data-askr-steps=""}
+
+::: rf-ask-panel
+
+::: rf-ask
+Predict first: lower the SNR from 40 to 10. How far do the fitted $\class{askr-hl-3}{Q_i}$ spread? And with 3 points per linewidth?
+:::
+
+```{=html}
+<div class="rf-controls rf-control-grid">
+  <label for="noise-snr"><span>SNR</span>
+    <input id="noise-snr" type="range" min="0.7" max="2.48" step="0.02" value="1.6" data-askr-presenter-sync>
+    <output id="noise-snr-value" for="noise-snr">40</output>
+  </label>
+  <label for="noise-points"><span>points per <i class="askr-hl-1">κ</i></span>
+    <input id="noise-points" type="range" min="2" max="20" step="1" value="10" data-askr-presenter-sync>
+    <output id="noise-points-value" for="noise-points">10</output>
+  </label>
+</div>
+<p class="rf-readouts"><span class="askr-hl-3">this fit <i>Q</i><sub>i</sub> <b id="noise-fit">6.4 × 10⁴</b></span></p>
+<p class="rf-readouts"><span class="askr-hl-3">middle 68 % <b id="noise-spread">?</b></span></p>
+```
+
+::: {.rf-ask-answer data-askr-from="1"}
+At 10 points per $\class{askr-hl-1}{\kappa}$: **−10 % to +27 % at SNR 10**, −2 % to +4 % at 40. With 3 points, SNR 10 gives −20 % to +33 %.
+:::
+
+:::
+
+::: {.rf-figure data-askr-motion="sl-noise"}
+:::
+
+::::
+
+::: rf-source
+SNR: circle radius over the noise per quadrature (Probst et al. 2015, Eq. 14). SCQ Design KB · resonator-spectroscopy, validity: $\class{askr-hl-3}{Q_i}$ reliable to SNR 20, stable above 40; fitting $\class{askr-hl-4}{\tau}$ and the chain too needs about 300. [Synthetic]{.rf-tag} chain divided out; 120 sweeps per SNR, ±2 linewidths.
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+How much noise makes the fit untrustworthy?
+:::
+
+::: notes
+An audience exercise. Left: one synthetic sweep at the chosen signal-to-noise ratio, its fitted circle (dashed) and the true circle (thin). Here SNR is Probst et al.'s: the circle's radius divided by the noise per quadrature. "Points per $\kappa$" is how many frequency points fall within one linewidth; the window is always two linewidths either side.
+
+Ask: drop the SNR from 40 to 10; how far apart will repeated fits of $Q_i$ land? Then with only 3 points per linewidth? The sliders are mirrored in the presenter view.
+
+Click: the chart and the spread. Each SNR on the chart is 120 synthetic sweeps, each fitted with the circle method of the last slide; the band holds the middle 68 % of the fitted $Q_i$, divided by the true value.
+
+- 10 points per linewidth: −10 % to +27 % at SNR 10, −5 % to +11 % at 20, −2 % to +4 % at 40.
+- 3 points per linewidth at SNR 10: −20 % to +33 %.
+- Below about 10 the fits also drift high, not just spread.
+
+That matches what Probst et al. report for their parameters, as the knowledge base summarises it: $Q_i$ stays reliable down to SNR about 20 and is stable above 40.
+
+Transition: "One more place where all this matters, far from qubits."
+
+Common misconception: "average longer and any $Q_i$ is fine". Averaging raises SNR, but the delay and the chain need SNR above 300 to be fitted at the same time. Probst et al.'s remedy: calibrate $\tau$, $a_{\mathrm{env}}$ and $\alpha_{\mathrm{env}}$ once on a high-power sweep, and divide every low-power sweep by them before fitting the circle (KB resonator-spectroscopy, validity). That is what this figure assumes.
+
+Derivation: the band is computed in the browser: for each SNR, 120 noisy copies of the normalised model ($Q_l=9000$, $|\hat Q_c|=10^4$, $\phi=0.3$), each fitted by circle, angle and diameter as on the last slide. The numbers quoted are this computation, not Probst et al.'s.
+:::
+
+### Same cavity, different question {#haloscope data-askr-header='["Application","Haloscope"]'}
+
+::: rf-claim
+A dark-matter haloscope measures its cavity's $\class{askr-hl-1}{f_c}$ and $\class{askr-hl-1}{Q_L}$ with a VNA, then listens inside that linewidth for a far narrower line.
+:::
+
+:::: {.rf-stage data-askr-steps=""}
+
+::: {.rf-figure data-askr-motion="sl-haloscope"}
+:::
+
+::::
+
+::: rf-source
+N. Du et al. (ADMX), [Phys. Rev. Lett. 120, 151301 (2018), arXiv:1804.05750](https://arxiv.org/abs/1804.05750): before each digitisation, $\class{askr-hl-1}{f_c}$ and loaded $\class{askr-hl-1}{Q_L}$ from $S_{21}$, coupling from $S_{11}$; their expected signal power grows with $\class{askr-hl-1}{Q_L}$. [Synthetic]{.rf-tag} every curve; no ADMX data.
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+Why does a dark-matter search measure a linewidth too?
+:::
+
+::: notes
+A haloscope looks for dark-matter axions turning into microwave photons inside a cavity in a strong magnetic field. We only compare the measurement workflow; nothing here is their data.
+
+Step 0, the VNA part. Du et al. (ADMX, 2018) describe one cycle of data taking: tune the cavity, measure its mode frequency $f_c$ and loaded $Q_L$ from the transmitted power, $|S_{21}|^2$, and measure the coupling of their antenna from the reflected power, $|S_{11}|$. The left plot is synthetic: a transmission peak, whose width is the linewidth $\kappa=2\pi f_c/Q_L$. This cavity sits between two ports, so its far-off point is 0, not 1; by the knowledge base, a transmission sweep alone then cannot tell coupling from internal loss (resonator-spectroscopy, validity), which is why the coupling needs its own measurement, in reflection.
+
+Click 1, the receiver part. Then they digitise the power coming out of the cavity over a band about as wide as the cavity, and average spectra. The right plot is synthetic: noise, averaged over more and more spectra, until a small excess, far narrower than the cavity's linewidth, stands out.
+
+Click 2: that excess is what a search looks for. Their Eq. (1) makes the expected signal power proportional to $Q_L$, so a wrong $Q_L$ is a wrong expected signal at that frequency; then the cavity is tuned a small step and the cycle repeats.
+
+Transition: "Whatever the question, a measurement is only as good as what we wrote down about it."
+
+Common misconception: "a haloscope looks for a resonance". It looks for excess power within the resonance it already measured; the cavity's linewidth is the window, and the signal is a narrow line inside it.
+
+Derivation and sources: workflow from Du et al. 2018 (the paragraph on data acquisition and their Eqs. 1 and 2, $\mathrm{SNR}=(P_{\mathrm{axion}}/kT_{\mathrm{sys}})\sqrt{t/b}$). The synthetic spectrum: one fixed Gaussian draw per bin, scaled by $1/\sqrt N$ for the mean of $N$ spectra; an excess of 5 % of the noise level, 3 % of the linewidth wide. Frequencies in units of the cavity linewidth; no ADMX number is used.
+:::
+
+### Write it down {#write-it-down data-askr-header='["Habits"]'}
+
+::: rf-claim
+A fitted $\class{askr-hl-3}{Q_i}$ means nothing without the conditions it was measured under. Hand over these six with every sweep.
+:::
+
+:::: {.rf-stage data-askr-steps=""}
+
+```{=html}
+<ol class="sl-checklist">
+  <li><span class="sl-box"><span class="sl-tick" data-askr-from="1">✓</span></span>
+    <p><strong>Reference planes</strong><span class="sl-why" data-askr-from="1">Where the device starts and ends: what <i>S</i><sub>21</sub> includes.</span></p></li>
+  <li><span class="sl-box"><span class="sl-tick" data-askr-from="2">✓</span></span>
+    <p><strong>Cables and attenuation</strong><span class="sl-why" data-askr-from="2">They set <i class="askr-hl-4">τ</i> and <i class="askr-hl-4">a</i><sub>env</sub>, and the power that reaches the chip.</span></p></li>
+  <li><span class="sl-box"><span class="sl-tick" data-askr-from="3">✓</span></span>
+    <p><strong>Input power</strong><span class="sl-why" data-askr-from="3">Two-level-system loss changes with power; too much power bends the resonance.</span></p></li>
+  <li><span class="sl-box"><span class="sl-tick" data-askr-from="4">✓</span></span>
+    <p><strong>Temperature</strong><span class="sl-why" data-askr-from="4">Two-level-system loss changes with temperature too.</span></p></li>
+  <li><span class="sl-box"><span class="sl-tick" data-askr-from="5">✓</span></span>
+    <p><strong>Fit model and phasor convention</strong><span class="sl-why" data-askr-from="5">Which <i>Q</i><sub>c</sub> (|<i>Q̂</i><sub>c</sub>|, Re, or complex), and whether the data were conjugated.</span></p></li>
+  <li><span class="sl-box"><span class="sl-tick" data-askr-from="6">✓</span></span>
+    <p><strong>Coupling and linewidth</strong><span class="sl-why" data-askr-from="6"><i class="askr-hl-1">Q</i><sub class="askr-hl-1">l</sub>, <i class="askr-hl-2">Q</i><sub class="askr-hl-2">c</sub>, <i class="askr-hl-2">φ</i>, <i class="askr-hl-3">Q</i><sub class="askr-hl-3">i</sub>, <i class="askr-hl-1">κ</i>/2π, each with its uncertainty and SNR.</span></p></li>
+</ol>
+```
+
+::::
+
+::: rf-source
+SCQ Design KB · resonator-spectroscopy (reference planes, chain, validity), complex-coupling-quality-factor (linear response, "in other words": three meanings of $Q_c$), phasor-convention. Temperature: McRae et al. 2020.
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+What do you write down when you hand over?
+:::
+
+::: notes
+Six things to record with every sweep, one tick per click. Each says why.
+
+1. **Reference planes.** The fit's $\omega_r$, $Q_l$ and $\hat Q_c$ are the device between the planes; say where they are (KB resonator-spectroscopy).
+2. **Cables and attenuation.** They set $\tau$ and $a_{\mathrm{env}}$, which are not device properties; and the VNA's output power minus the attenuation is the power at the chip.
+3. **Input power.** Two-level-system loss depends on power, so compare $Q_i$ of different samples at the same power; at high power, kinetic inductance bends the resonance, and the circle model no longer applies (KB complex-coupling-quality-factor, validity: linear response; McRae et al. 2020; Swenson et al. 2013).
+4. **Temperature.** Two-level-system loss also depends on temperature (McRae et al. 2020; this one is not in the KB).
+5. **Fit model and phasor convention.** Papers mean three different things by $Q_c$: Khalil et al.'s $1/\operatorname{Re}(1/\hat Q_e)$, Probst et al.'s complex number, McRae et al.'s magnitude $|\hat Q_c|$; matched they agree, mismatched they differ by $\cos\phi$ (KB complex-coupling-quality-factor, "in other words"). And say whether the VNA's $e^{j\omega t}$ data were conjugated (backup slide).
+6. **Coupling and linewidth.** The numbers, each with its uncertainty and the SNR of the sweep it came from.
+
+Transition: "Three questions to take home."
+
+Common misconception: "the fit result is the record". A $Q_i$ without its power, temperature and definition of $Q_c$ cannot be compared with anyone else's.
+
+No derivation on this slide.
+:::
+
+### Three questions {#discussion data-askr-header='["Discussion"]'}
+
+:::: {.rf-stage data-askr-steps=""}
+
+::: {.rf-questions}
+
+1. [A matched notch resonator's dip stops at $|S_{21}|=0.5$ of the far level. Is it under-, critically or over-coupled?]{.rf-question}
+
+   [**Hint.** The dip is $Q_l/Q_i$; ½ means $Q_c=Q_i$: critically coupled, not "half-way to over-coupled".]{.rf-hint data-askr-from="1"}
+
+1. [You add a metre of cable and fit again. Which fitted numbers should change?]{.rf-question}
+
+   [**Hint.** $\tau$, and $a_{\mathrm{env}}$ through the cable's loss. Not $\omega_r$, $Q_l$, $\hat Q_c$ or $Q_i$: a factor that does not reflect cannot move the circle.]{.rf-hint data-askr-from="2"}
+
+1. [Your fit returns $\phi=2.0$. What does it tell you?]{.rf-question}
+
+   [**Hint.** A passive environment gives $|\phi|\le\pi/2$. Look for another path past the coupling point, a neighbouring mode, or a wrong delay.]{.rf-hint data-askr-from="3"}
+
+:::
+
+::::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: notes
+Pose each question and let the room answer before the hint.
+
+1. Matched, $S_{\mathrm{norm}}(\omega_r)=Q_l/Q_i$; a depth of ½ means $Q_l=Q_i/2$, so $Q_c=Q_i$: critical coupling (slide "Two ways to lose a photon"). If the circle were tilted, the dip's minimum would not be $Q_l/Q_i$; read $\operatorname{Re}S_{\mathrm{norm}}(\omega_r)$ on the circle instead (KB resonator-spectroscopy, math details of step 5).
+2. Extra cable adds its delay to $\tau$ and its loss lowers $a_{\mathrm{env}}$; $\alpha_{\mathrm{env}}$ changes only if the cable's phase is not proportional to frequency. Multiplying by a factor that does not reflect leaves the normalised circle as it was (KB resonator-spectroscopy, self-test 4).
+3. $|\phi|>\pi/2$ means $\operatorname{Re}(1/\hat Q_c)<0$, a negative coupling loss, which a passive environment cannot give. The asymmetry has another source: a path around the coupling point (Fano interference, Rieger et al. 2023), a nearby mode, or a wrongly removed delay. Do not trust the $Q_i$ (KB complex-coupling-quality-factor, self-test 4).
+
+Transition: "Here is what to keep."
+
+Common misconception: treating the fit as a black box. Each question is answered by looking at the circle.
+
+No new derivation; each hint points back to a slide.
+:::
+
+### What to remember {#takeaways data-askr-header='["Summary"]'}
+
+```{=html}
+<ol class="rf-takeaways">
+  <li><div class="rf-glyph" data-askr-motion="sl-glyph" data-glyph="unwind"></div>
+    <p>Take off the <span class="askr-hl-4">cable delay</span> first: it winds the data; divided out, the resonance closes into a circle.<small>Guess the cable</small></p></li>
+  <li><div class="rf-glyph" data-askr-motion="sl-glyph" data-glyph="normalise"></div>
+    <p>Divide by <span class="askr-hl-4"><i>S</i><sub>∞</sub></span>: the circle passes through 1, and its diameter is <span class="askr-hl-1"><i>Q</i><sub>l</sub></span>/<span class="askr-hl-2"><i>Q̂</i><sub>c</sub></span>.<small>The circle</small></p></li>
+  <li><div class="rf-glyph" data-askr-motion="sl-glyph" data-glyph="halfturn"></div>
+    <p>The <span class="askr-hl-1">linewidth</span> is a half-turn: <span class="askr-hl-1"><i>ω</i><sub>r</sub> ± <i>κ</i>/2</span> sit a quarter turn either side of resonance.<small>Linewidth on the circle</small></p></li>
+  <li><div class="rf-glyph" data-askr-motion="sl-glyph" data-glyph="split"></div>
+    <p>Split the loss with the circle, not the dip: the diameter's shadow is <span class="askr-hl-2">coupling</span>, the rest is <span class="askr-hl-3">internal</span>.<small>A tilted circle · Don't fit the magnitude alone</small></p></li>
+</ol>
+```
+
+::: notes
+Four lines, one per idea. Each icon is the resting frame of the slide named under the line.
+
+1. The cable delay turns every point by $\omega\tau$; remove it first, and the resonance is a circle.
+2. Divide by the far point $S_\infty$ and the circle passes through 1; the diameter from the resonance point to 1 is $Q_l/\hat Q_c$.
+3. Seen from the circle's centre, the linewidth is half a turn: $\kappa=\omega_r/Q_l$.
+4. The diameter's shadow on the real axis is the coupling loss, $Q_l/Q_c=Q_l\cos\phi/|\hat Q_c|$; what is left of the way to 0 is the internal loss, $Q_l/Q_i$. A symmetric dip cannot make that split when the circle is tilted.
+
+Transition: "The sources for every slide follow; the backup slide shows how VNA data meet the knowledge base's formulas."
+
+Common misconception: "$Q_l$ is the resonator's quality". It is the sum of two losses; the circle tells them apart.
+
+No derivation on this slide.
+:::
+
+### Sources {#references data-askr-header='["References"]'}
+
+::: rf-sources
+
+::: rf-source-kb
+[SCQ Design knowledge base]{.rf-kicker}
+
+- resonator-spectroscopy: reference planes, the fit model with $a_{\mathrm{env}}$, $\alpha_{\mathrm{env}}$, $\tau$, removing the delay, $S_\infty$, normalisation, $Q_l/\hat Q_c$, validity
+- complex-coupling-quality-factor: $\hat Q_c$ and $\phi$, $1/Q_c=\operatorname{Re}(1/\hat Q_c)$, $1/Q_i=1/Q_l-\cos\phi/|\hat Q_c|$, the $\phi$RM overestimate
+- quality-factor: $\kappa=\omega_r/Q_l$, half power, $1/Q_l=1/Q_i+1/Q_c$
+- feedline-coupling-linewidth: notch coupling and its external linewidth
+- phasor-convention: $e^{-i\omega t}$; VNA data in $e^{j\omega t}$ are conjugated first
+
+[Pages of `OrcaLovePenguin/SCQ-Design` at `d7c233e`, `docs/knowledge/`. Not in them, and ours: the magnitude-only fit, the noise spread, why critical coupling absorbs most, the haloscope comparison.]{.rf-muted-note}
+:::
+
+::: rf-source-papers
+[Original papers]{.rf-kicker}
+
+- S. Probst et al., [Rev. Sci. Instrum. 86, 024706 (2015)](https://doi.org/10.1063/1.4907935)
+- M. Göppl et al., [J. Appl. Phys. 104, 113904 (2008)](https://doi.org/10.1063/1.3010859)
+- M. S. Khalil et al., [J. Appl. Phys. 111, 054510 (2012)](https://doi.org/10.1063/1.3692073)
+- C. R. H. McRae et al., [Rev. Sci. Instrum. 91, 091101 (2020)](https://doi.org/10.1063/5.0017378)
+- N. Du et al. (ADMX), [Phys. Rev. Lett. 120, 151301 (2018)](https://doi.org/10.1103/PhysRevLett.120.151301), [arXiv:1804.05750](https://arxiv.org/abs/1804.05750)
+- V. Pratt, [Comput. Graph. 21, 145 (1987)](https://doi.org/10.1145/37402.37420); N. Chernov and C. Lesort, [J. Math. Imaging Vis. 23, 239 (2005)](https://doi.org/10.1007/s10851-005-0482-8)
+- L. J. Swenson et al., [J. Appl. Phys. 113, 104501 (2013)](https://doi.org/10.1063/1.4794808); D. Rieger et al., [Phys. Rev. Applied 20, 014059 (2023)](https://doi.org/10.1103/PhysRevApplied.20.014059)
+
+[Every number in the talk is illustrative, and every data point synthetic: the device from the KB's self-test ($Q_l=9000$, $|\hat Q_c|=10^4$, $\phi=0.3$, 6 GHz); the chain, the noise and the haloscope curves chosen here.]{.rf-muted-note}
+:::
+
+:::
+
+::: notes
+Every physics statement in the talk traces to one of these. The knowledge base fixes the conventions: the time factor $e^{-i\omega t}$, so a delay is $e^{+i\omega\tau}$ and the circle runs counterclockwise as the frequency rises; $\hat Q_c=|\hat Q_c|e^{i\phi}$; $\kappa$ in angular frequency, divided by $2\pi$ on every readout.
+
+Four things are ours, and the notes of their slides say so: the magnitude-only fit and its error, the noise spread, the absorbed fraction at critical coupling, and the haloscope comparison, which follows Du et al. for the workflow and uses no data of theirs. Swenson et al. (2013) on nonlinear resonances and Rieger et al. (2023) on Fano interference come from the KB's validity sections; Pratt (1987) and Chernov and Lesort (2005) are the circle fit the figures run.
+
+Transition: "Questions; the backup slide is there if someone asks how VNA data meet the knowledge base's formulas."
+
+Common misconception: copying a fit formula from a paper without its convention. Replace $j$ by $-i$, or conjugate the data, first (SCQ Design, phasor-convention).
+
+No derivation on this slide.
+:::
+
+### Two conventions, one circle {#backup-conventions data-askr-header='["Backup","Phasor convention"]'}
+
+::: rf-claim
+A VNA writes $e^{j\omega t}$, the knowledge base $e^{-i\omega t}$: conjugate the data once, the circle flips, and every fitted $Q$ stays.
+:::
+
+:::: {.rf-stage data-askr-steps=""}
+
+::: rf-equation
+$$\class{rf-accent}{S_{21}^{\mathrm{KB}}}=\bigl(\class{rf-accent}{S_{21}^{\mathrm{VNA}}}\bigr)^{*}$$
+:::
+
+::: {.rf-figure data-askr-motion="sl-conventions"}
+:::
+
+::::
+
+::: rf-source
+SCQ Design KB · phasor-convention, eq. (conjugate); complex-coupling-quality-factor, self-test 3; resonator-spectroscopy ("Compare with the papers": Probst et al. write $e^{j\omega t}$ as $e^{i\omega t}$). [Synthetic]{.rf-tag} the deck's sweep, normalised.
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+How do the VNA's data meet the KB's formulas?
+:::
+
+::: notes
+Backup, for the convention question.
+
+A VNA, and most papers on resonator fitting, write a signal as $\operatorname{Re}[Xe^{j\omega t}]$; the knowledge base writes $\operatorname{Re}[Xe^{-i\omega t}]$. The same real signal has complex amplitudes that are conjugates of each other. So the VNA's $S_{21}$ is the conjugate of the one in our formulas.
+
+Step 0: the circle as the VNA reports it: below the real axis, traced clockwise as the frequency rises.
+
+Click: conjugate. The circle flips across the real axis and now runs counterclockwise, as the KB's formula draws it. The fitted $Q_l$, $|\hat Q_c|$ and $\phi$, and with them $Q_i$, are the same numbers you would get by fitting the raw VNA data with the $e^{j\omega t}$ version of the formula.
+
+Transition: back to questions.
+
+Common misconception: "conjugating changes the physics". Only imaginary parts flip: reactances, delay phases, the imaginary part of a pole. $|S_{21}|^2$, $\omega_r$, $\kappa$ and every $Q$ stay (KB phasor-convention). Fitting raw VNA data with the KB's formula without conjugating fails instead: the formula only draws counterclockwise circles, and the delay would have to be negative (KB complex-coupling-quality-factor, self-test 3).
+
+Derivation (SCQ Design, phasor-convention, step 6): $x(t)=\operatorname{Re}[Xe^{-i\omega t}]=\operatorname{Re}[X^*e^{+i\omega t}]$, and an engineering $e^{j\omega t}$ is $e^{+i\omega t}$; so $X_{\mathrm{eng}}=X^*$, and the scattering matrix conjugates element by element: no transpose, no port swap, once, where the data come in. In Probst et al.'s convention the fit's denominator is $1+2jQ_l(\omega-\omega_r)/\omega_r$; replacing $j$ by $-i$ gives the KB's.
+:::

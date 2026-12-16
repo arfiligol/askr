@@ -404,18 +404,18 @@ notch resonator 側接在一條 feedline 上。從 port 1 到 port 2 的訊號�
 相位決定兩個箭頭在哪裡反向，幅度決定它們能不能抵消；零點兩者都要。
 :::
 
-:::: {.rf-stage .rf-split .pf-ask-split data-askr-steps=""}
+:::: {.rf-stage .rf-split .rf-ask-split data-askr-steps=""}
 
-::: pf-ask-panel
+::: rf-ask-panel
 
-::: pf-ask
+::: rf-ask
 先猜：哪一根拉桿讓凹口移動，哪一根決定它多深？
 :::
 
 $$\class{rf-accent}{S_{21}}=1-\class{askr-hl-4}{a\,e^{i\phi}}\frac{\kappa/2}{\kappa/2-i(\omega-\omega_0)}$$
 
 ```{=html}
-<div class="rf-controls pf-controls">
+<div class="rf-controls rf-control-grid">
   <label for="tune-phase"><span class="askr-hl-4">相位 <i>φ</i></span>
     <input id="tune-phase" type="range" min="-60" max="60" step="5" value="0" data-askr-presenter-sync>
     <output id="tune-phase-value" for="tune-phase">0°</output>
@@ -427,7 +427,7 @@ $$\class{rf-accent}{S_{21}}=1-\class{askr-hl-4}{a\,e^{i\phi}}\frac{\kappa/2}{\ka
 </div>
 ```
 
-::: {.pf-answer data-askr-from="1"}
+::: {.rf-ask-answer data-askr-from="1"}
 **$\phi$ 讓它移動**：$\operatorname{Re}\tilde\omega_z=\omega_0-\tfrac{\kappa}{2}a\sin\phi$。**$a$ 決定深度。**只有在同一個頻率等長而且反向，才會到零：$a\cos\phi=1$。
 :::
 
@@ -559,7 +559,7 @@ Spring et al. 讓讀出 resonator 與 filter resonator 沿一段多導體傳輸�
 
 ::: pf-head
 
-::: pf-ask
+::: rf-ask
 先猜：零點該放在哪裡？它對讀出有什麼影響？
 :::
 
@@ -623,35 +623,35 @@ Spring et al. 讓讀出 resonator 與 filter resonator 沿一段多導體傳輸�
 揭曉之前，先替線上的每個頻率決定：filter 該讓它通過，還是擋下？
 :::
 
-:::: {.rf-stage .rf-split .pf-ask-split data-askr-steps=""}
+:::: {.rf-stage .rf-split .rf-ask-split data-askr-steps=""}
 
-::: pf-ask-panel
+::: rf-ask-panel
 
-::: pf-ask
+::: rf-ask
 投票：每個頻率要保留還是擋下。
 :::
 
 ```{=html}
-<div class="pf-bands">
+<div class="rf-vote">
   <label for="band-qubit"><span class="askr-hl-1"><i>ω</i><sub>q</sub></span>
     <input id="band-qubit" type="range" min="0" max="2" step="1" value="1" data-askr-presenter-sync>
-    <span class="pf-band-scale" aria-hidden="true"><span>擋下</span><span>?</span><span>保留</span></span>
+    <span class="rf-vote-scale" aria-hidden="true"><span>擋下</span><span>?</span><span>保留</span></span>
     <output id="band-qubit-value" for="band-qubit">?</output>
   </label>
   <label for="band-readout"><span class="askr-hl-2"><i>ω</i><sub>r</sub></span>
     <input id="band-readout" type="range" min="0" max="2" step="1" value="1" data-askr-presenter-sync>
-    <span class="pf-band-scale" aria-hidden="true"><span>擋下</span><span>?</span><span>保留</span></span>
+    <span class="rf-vote-scale" aria-hidden="true"><span>擋下</span><span>?</span><span>保留</span></span>
     <output id="band-readout-value" for="band-readout">?</output>
   </label>
   <label for="band-neighbour"><span class="askr-hl-2"><i>ω</i><sub>r</sub>′</span>
     <input id="band-neighbour" type="range" min="0" max="2" step="1" value="1" data-askr-presenter-sync>
-    <span class="pf-band-scale" aria-hidden="true"><span>擋下</span><span>?</span><span>保留</span></span>
+    <span class="rf-vote-scale" aria-hidden="true"><span>擋下</span><span>?</span><span>保留</span></span>
     <output id="band-neighbour-value" for="band-neighbour">?</output>
   </label>
 </div>
 ```
 
-::: {.pf-answer data-askr-from="1"}
+::: {.rf-ask-answer data-askr-from="1"}
 $\class{askr-hl-2}{\omega_r}$ 要保留，給讀出用；$\class{askr-hl-1}{\omega_q}$ 要擋下，防 Purcell 衰減。鄰近的讀出 $\class{askr-hl-2}{\omega_r'}$ 看設計。
 :::
 
@@ -695,25 +695,25 @@ SCQ Design 文件站 · purcell-filter：四個讀出 resonator 共用一個 $Q_
 凹口的保護遠多於 bandpass filter，但只在零點附近；bandpass filter 保護得少，卻幾乎到處都有。
 :::
 
-:::: {.rf-stage .rf-split .pf-ask-split data-askr-steps=""}
+:::: {.rf-stage .rf-split .rf-ask-split data-askr-steps=""}
 
-::: pf-ask-panel
+::: rf-ask-panel
 
-::: pf-ask
+::: rf-ask
 零點放在設計的 $\class{askr-hl-1}{\omega_q}$，但 qubit 偏了 100 MHz。現在哪一個保護得多：凹口，還是 bandpass filter？
 :::
 
 ```{=html}
-<div class="rf-controls pf-controls">
+<div class="rf-controls rf-control-grid">
   <label for="offset"><span>偏移 <i>δ</i>/2π</span>
     <input id="offset" type="range" min="-300" max="300" step="10" value="100" data-askr-presenter-sync>
     <output id="offset-value" for="offset">+100 MHz</output>
   </label>
 </div>
-<p class="pf-readouts"><span class="askr-hl-4">凹口 <b id="offset-notch">?</b></span> <span class="askr-hl-3">bandpass <b id="offset-bandpass">?</b></span></p>
+<p class="rf-readouts"><span class="askr-hl-4">凹口 <b id="offset-notch">?</b></span> <span class="askr-hl-3">bandpass <b id="offset-bandpass">?</b></span></p>
 ```
 
-::: {.pf-answer data-askr-from="2"}
+::: {.rf-ask-answer data-askr-from="2"}
 從零點以下約 84 MHz 到以上約 103 MHz，凹口勝；在 +100 MHz 幾乎平手。qubit 可調、或製程偏差大，就選 bandpass filter。
 :::
 

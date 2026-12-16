@@ -1,6 +1,6 @@
 /* Layout and figure styles shared by the Gallery's flagship motion decks
-   (slides/ramsey/, slides/purcell-filter/). Each deck loads this file first,
-   then its own stylesheet for what only it uses.
+   (slides/ramsey/, slides/purcell-filter/, slides/s21-linewidth/). Each deck
+   loads this file first, then its own stylesheet for what only it uses.
 
    Figure colours are classes that set `color`; SVG shapes paint with
    currentColor, so palettes and modes apply live. These classes keep the rf-
@@ -151,6 +151,62 @@
 .reveal .rf-controls input:focus-visible { outline: 3px solid var(--askr-slide-accent-ink); outline-offset: 2px; }
 /* Still views (print, reduced motion, presenter previews) hide Play/Pause. */
 .reveal .rf-button[hidden] { display: none; }
+
+/* ---- Predict, then reveal ---- */
+/* A question for the room, the controls to test it, and the answer that a
+   step reveals, in a first column of 380 px beside the figure. */
+.reveal .rf-ask-split { --rf-figure-width: 380px; }
+.reveal .rf-ask-panel { min-width: 0; }
+.reveal .rf-ask-panel mjx-container[display="true"] { margin: 6px 0 !important; }
+.reveal .rf-ask {
+  border-left: 3px solid var(--askr-slide-accent);
+  color: var(--askr-slide-text);
+  font-size: 21px;
+  line-height: 1.35;
+  margin: 0 0 12px;
+  padding: 2px 0 2px 14px;
+}
+.reveal .rf-ask p { margin: 0; }
+.reveal .rf-ask-answer {
+  border-left: 3px solid var(--askr-slide-line);
+  color: var(--askr-slide-text);
+  display: block;
+  font-size: 19px;
+  line-height: 1.38;
+  margin-top: 12px;
+  padding-left: 12px;
+}
+.reveal .rf-ask-answer p { margin: 0 0 6px; }
+/* Each control is one row of a fixed grid (name, slider, value) that never grows
+   past its column, so the value cannot run into the figure beside it. These
+   rules follow .rf-controls, which they refine. */
+.reveal .rf-control-grid { display: grid; gap: 12px; margin-top: 4px; }
+.reveal .rf-control-grid label {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: 6.6em minmax(0, 1fr) 4.6em;
+  width: 100%;
+}
+.reveal .rf-control-grid label > span:first-child { white-space: nowrap; }
+.reveal .rf-control-grid input[type="range"] { min-width: 0; width: 100%; }
+.reveal .rf-control-grid output { min-width: 0; white-space: nowrap; }
+.reveal .rf-readouts { display: flex; font-size: 19px; gap: 22px; margin: 10px 0 0; }
+.reveal .rf-readouts b { font-variant-numeric: tabular-nums; }
+
+/* A vote: one three-stop slider per item, with its scale under it. */
+.reveal .rf-vote { display: grid; gap: 14px; margin-top: 6px; }
+.reveal .rf-vote label { display: grid; gap: 4px 12px; grid-template-columns: 4.2em auto; }
+.reveal .rf-vote input[type="range"] { accent-color: var(--askr-slide-accent-ink); width: 150px; }
+.reveal .rf-vote input[type="range"]:focus-visible { outline: 3px solid var(--askr-slide-accent-ink); outline-offset: 2px; }
+.reveal .rf-vote .rf-vote-scale {
+  color: var(--askr-slide-muted);
+  display: flex;
+  font-size: 15px;
+  grid-column: 2;
+  justify-content: space-between;
+  width: 150px;
+}
+.reveal .rf-vote output { font-weight: 650; grid-column: 2; min-width: 0; }
 
 .reveal .rf-kicker {
   display: block;

@@ -1,0 +1,1070 @@
+---
+title: "讀懂一個共振"
+subtitle: "從 S₂₁ 到共振器的線寬"
+author: "I-LI CHIU"
+date: 2026-12-17
+date-format: iso
+lang: zh-TW
+format:
+  askr-revealjs:
+    slide-level: 3
+    slide-number: c
+    title-slide-attributes:
+      data-askr-header: '`[&quot;實驗室會議&quot;]`{=html}'
+    css:
+      - ../deck-kit/deck.css
+      - assets/s21-deck.css
+    include-in-header:
+      - text: |
+          <link rel="alternate" hreflang="en" href="../../../slides/s21-linewidth/index.html">
+    include-after-body:
+      - text: |
+          <aside class="notes" data-sl-notes-for="title-slide">
+          <p>從副標題開始。用向量網路分析儀（VNA）對超導共振器掃一次頻，是實驗室裡最常做的量測。這場報告要把這一次掃頻讀懂：共振在哪裡、有多寬、損耗是共振器自己的，還是我們設計的耦合。</p>
+          <p>標題後方，資料點畫了兩次：上面是複數平面上的一個圓，下面是一個 dip。它們是同一組點。先不要解釋，下一頁先給答案。</p>
+          <p>轉場：「一次掃頻給我們的是這些。」</p>
+          <p>常見誤解：dip 才是量測結果，圓只是好看。圓帶著相位；線路沒有完美匹配時，只有相位分得出內部損耗和耦合損耗。</p>
+          <p>這場報告裡的每個資料點都是合成資料：由 SCQ Design 文件站的模型加上雜訊產生，參數寫在每一頁的備忘錄。</p>
+          </aside>
+          <script src="../deck-kit/figure-kit.js"></script>
+          <script src="assets/s21-kit.js"></script>
+          <script src="assets/cover.js"></script>
+          <script src="assets/answer.js"></script>
+          <script src="assets/chain.js"></script>
+          <script src="assets/sweep.js"></script>
+          <script src="assets/circle.js"></script>
+          <script src="assets/losses.js"></script>
+          <script src="assets/mismatch.js"></script>
+          <script src="assets/fitting.js"></script>
+          <script src="assets/haloscope.js"></script>
+          <script src="assets/glyphs.js"></script>
+          <script src="assets/backup.js"></script>
+---
+
+### 一次掃頻，四個數 {#four-numbers data-askr-header='["動機"]'}
+
+::: rf-claim
+掃一次 $\class{rf-accent}{S_{21}}$，得到幅度、相位與 IQ 軌跡；擬合把它們變成四個數。
+:::
+
+:::: {.rf-stage data-askr-steps=""}
+
+::: {.rf-figure data-askr-motion="sl-four-numbers"}
+:::
+
+::::
+
+::: rf-source
+SCQ Design 文件站 · resonator-spectroscopy。$\class{askr-hl-1}{\omega_r}$ 共振頻率，$\class{askr-hl-1}{Q_l}$ 負載品質因子（所有損耗），$\class{askr-hl-2}{Q_c}$ 耦合與 $\class{askr-hl-3}{Q_i}$ 內部品質因子。[合成資料]{.rf-tag} 本場的掃頻，由文件站的模型加雜訊產生；數值見備忘錄。
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+掃一次頻能讀出什麼？
+:::
+
+::: notes
+先給答案。向量網路分析儀（VNA）送一個音進冰箱，量回來的是什麼，一個頻率接一個頻率。結果 $S_{21}$ 是每個頻率一個複數。同一組數有三種畫法：大小 $|S_{21}|$、相位，以及 IQ 平面，每個頻率是平面上一個點。
+
+第 0 步：掃頻自己畫出來。dip、陡峭相位斜線上的小擺動、圓環上的一個小圈，是同一個共振。
+
+點一下：擬合從裡面讀出的四個數。共振頻率 $\omega_r$；負載品質因子 $Q_l$，算進所有損耗；以及它的兩個部分：耦合品質因子 $Q_c$（能量漏進我們量測用的 feedline）與內部品質因子 $Q_i$（共振器自己的損耗）。到「四步擬合」那頁，每個數我們都會自己讀出來。
+
+轉場：「為什麼要這四個數？」
+
+常見誤解：「線寬是共振器自己的」。$Q_l$ 混了共振器自己的損耗和我們設計的耦合；圓把兩者分開。
+
+推導與資料（SCQ Design，resonator-spectroscopy，eq-start）：$S_{21}=a_{\mathrm{env}}e^{-i\alpha_{\mathrm{env}}}e^{i\omega\tau}\bigl[1-(Q_l/\hat Q_c)/(1-2iQ_l(\omega-\omega_r)/\omega_r)\bigr]$。合成元件：$Q_l=9000$、$|\hat Q_c|=10^4$、$\phi=0.3$（文件站 complex-coupling-quality-factor 自我測驗 2），所以 $Q_c=|\hat Q_c|/\cos\phi\approx1.05\times10^4$、$Q_i\approx6.42\times10^4$；$\omega_r/2\pi=6$ GHz。量測鏈（示意，這裡選的）：$a_{\mathrm{env}}=0.42$，以掃頻中心為基準的 $\alpha_{\mathrm{env}}=1.1$ rad，$\tau=55$ ns。±8 MHz 內 641 點，高斯雜訊，SNR 300（Probst et al. 2015，式 14）。「四步擬合」那頁的擬合得到 $\omega_r/2\pi=6.0000$ GHz、$Q_l=9.04\times10^3$、$Q_c=1.05\times10^4$、$Q_i=6.45\times10^4$。
+:::
+
+### 為什麼線寬重要 {#why-linewidth data-askr-header='["動機"]'}
+
+::: rf-claim
+同樣四個數，回答實驗室裡四個不同的問題。
+:::
+
+:::: {.rf-stage data-askr-steps=""}
+
+```{=html}
+<ul class="sl-cards">
+  <li class="askr-hl-1" data-askr-from="0">
+    <span class="sl-symbol"><i>κ</i> = <i>ω</i><sub>r</sub>/<i>Q</i><sub>l</sub></span>
+    <h4>讀出速度</h4>
+    <p>光子在共振器裡大約待 1/<i>κ</i>。線越寬，清空越快，讀 qubit 也越快。</p>
+    <p class="sl-where">文件站 · quality-factor。這裡 1/<i>κ</i> ≈ 240 ns。</p>
+  </li>
+  <li class="askr-hl-3" data-askr-from="1">
+    <span class="sl-symbol"><i>Q</i><sub>i</sub></span>
+    <h4>材料損耗</h4>
+    <p>只有共振器自己的損耗：用來比較薄膜、基板與二能階系統的那個數。</p>
+    <p class="sl-where">文件站 · complex-coupling-quality-factor；McRae et al. 2020。</p>
+  </li>
+  <li class="askr-hl-2" data-askr-from="2">
+    <span class="sl-symbol"><i>Q</i><sub>c</sub></span>
+    <h4>設計核對</h4>
+    <p>由耦合電容與線路決定。拿來和模擬預測的值比。</p>
+    <p class="sl-where">文件站 · feedline-coupling-linewidth。</p>
+  </li>
+  <li class="askr-hl-1" data-askr-from="3">
+    <span class="sl-symbol"><i>ω</i><sub>r</sub>, <i>Q</i><sub>l</sub></span>
+    <h4>haloscope 的腔體</h4>
+    <p>暗物質搜尋在掃描的每一步之前，都先量腔體的頻率與 Q。</p>
+    <p class="sl-where">Du et al. 2018（ADMX）。</p>
+  </li>
+</ul>
+```
+
+::::
+
+::: rf-source
+$\class{askr-hl-1}{\kappa}$ 線寬，也就是能量衰減率：$\class{askr-hl-1}{\kappa}=\class{askr-hl-1}{\omega_r}/\class{askr-hl-1}{Q_l}$（SCQ Design 文件站 · quality-factor）。[示意]{.rf-tag} 本場 $\class{askr-hl-1}{Q_l}\approx9000$、6 GHz 下的 1/κ。
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+為什麼要量線寬？
+:::
+
+::: notes
+每按一下出現一張卡；每個數回答實驗室裡不同的人。
+
+- **讀出速度。** 線寬 $\kappa=\omega_r/Q_l$ 是共振器失去能量的速率。光子在裡面大約活 $1/\kappa$；對讀出共振器，$\kappa$ 越大，量測越快（SCQ Design，quality-factor）。我們這顆是高 Q 的測試共振器：$1/\kappa\approx240$ ns。
+- **材料損耗。** $Q_i$ 只算共振器自己的損耗：介電、表面、二能階系統。它是材料研究的標準探針（SCQ Design，complex-coupling-quality-factor；McRae et al. 2020）。
+- **設計核對。** $Q_c$ 由耦合電容與線路決定：匹配的 feedline 下 $Q_c=2C_\Sigma/(\omega_0C_c^2Z_0)$（SCQ Design，feedline-coupling-linewidth）。擬合出的 $Q_c$ 是元件的量，可以直接和模擬比（resonator-spectroscopy）。
+- **haloscope。** 軸子搜尋一直在量它腔體的頻率與 Q；「同一個腔體，不同的問題」那頁說明原因。
+
+轉場：「要得到任何一個，先弄清楚 VNA 量的到底是什麼。」
+
+常見誤解：「Q 越高越好」。讀出共振器要大的 $\kappa$；材料測試要 $Q_c$ 接近 $Q_i$，兩個才都讀得出來。目標看你要回答什麼。
+
+推導：$1/\kappa=Q_l/\omega_r=9000/(2\pi\times6\ \mathrm{GHz})\approx240$ ns（能量壽命；振幅的壽命是 $2/\kappa$，文件站 quality-factor 第 2 步）。
+:::
+
+### VNA 比的是什麼 {#vna-compares data-askr-header='["量測","參考面"]'}
+
+::: rf-claim
+$\class{rf-accent}{S_{21}}$ 比的是回來的波與送出的波；中間所有東西，連電纜與放大器，都在裡面。
+:::
+
+:::: {.rf-stage data-askr-steps=""}
+
+::: rf-equation
+$$\class{rf-accent}{S_{21}}=\frac{b_2}{a_1}=\class{askr-hl-4}{a_{\mathrm{env}}e^{-i\alpha_{\mathrm{env}}}e^{i\omega\tau}}\,S_{21}^{\mathrm{dev}}(\omega)$$
+:::
+
+::: {.rf-figure data-askr-motion="sl-chain"}
+:::
+
+::::
+
+::: rf-source
+SCQ Design 文件站 · resonator-spectroscopy（量測鏈，eq-start）。$a_1$ 送進埠 1 的波，$b_2$ 從埠 2 出來的波；參考面之外，量測鏈的 $\class{askr-hl-4}{a_{\mathrm{env}}}$ 增益、$\class{askr-hl-4}{\alpha_{\mathrm{env}}}$ 相位與 $\class{askr-hl-4}{\tau}$ 電纜延遲；$S_{21}^{\mathrm{dev}}$ 是兩個參考面之間的元件。[示意]{.rf-tag}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+S₂₁ 到底是誰除以誰？
+:::
+
+::: notes
+$S_{21}$ 是從埠 2 出來的波除以送進埠 1 的波，大小與相位都算。VNA 在自己的接頭上比，所以中間的一切都在這個數裡。
+
+第 0 步：跟著波包走。往下的衰減器把它變小，往上的放大器把它變大，每一公尺電纜都讓它延遲。兩個參考面（虛線）之間是元件：晶片上的 feedline 與掛在旁邊的共振器。
+
+點一下：分解。如果量測鏈不反射，每個波只經過一次，參考面之外的整條鏈只是把 $S_{21}$ 乘上一個複數因子：增益 $a_{\mathrm{env}}$、相位 $\alpha_{\mathrm{env}}$，以及隨頻率增加的相位 $\omega\tau$，也就是電纜延遲。元件自己的 $S_{21}^{\mathrm{dev}}$ 才是我們要的。
+
+轉場：「這裡面的一個頻率點長什麼樣？」
+
+常見誤解：「衰減加多了，量到的 Q 會變」。不共振的因子在 $\omega_r$ 附近沒有極點，它只能縮放、轉動曲線，不能移動共振或改變寬度（SCQ Design，resonator-spectroscopy）。晶片上的功率可以透過二能階系統改變 $Q_i$；那是元件的物理，見「記下來」那頁。
+
+推導（SCQ Design，resonator-spectroscopy，第 1 步的數學細節）：把埠 $j$ 的參考面沿匹配線往外移 $\ell_j$，$S$ 乘上 $e^{i\beta_j\ell_j}$；無色散的電纜 $\beta_j\ell_j=\omega\tau_j$，兩條電纜給出 $e^{i\omega(\tau_1+\tau_2)}$。匹配的衰減器與放大器各乘上一個近乎常數的複數。把整個不共振因子的相位在 $\omega_r$ 附近展開到一階，得到 $a_{\mathrm{env}}e^{-i\alpha_{\mathrm{env}}}e^{i\omega\tau}$，其中 $\tau=\partial_\omega\arg$。在文件站的 $e^{-i\omega t}$ 約定下，延遲是 $e^{+i\omega\tau}$（phasor-convention）。
+:::
+
+### 每個頻率一支箭頭 {#one-arrow data-askr-header='["量測","IQ 平面"]'}
+
+::: rf-claim
+每個頻率的 $\class{rf-accent}{S_{21}}$ 是 IQ 平面上的一支箭頭；它的長度與角度，就是幅度圖與相位圖。
+:::
+
+:::: {.rf-stage .rf-split .rf-ask-split data-askr-steps=""}
+
+::: rf-ask-panel
+
+::: rf-ask
+先猜：頻率掃過共振時，箭頭的尖端會往哪裡走？
+:::
+
+$$\class{rf-accent}{S_{21}}=I+iQ=|\class{rf-accent}{S_{21}}|\,e^{i\arg\class{rf-accent}{S_{21}}}$$
+
+```{=html}
+<div class="rf-controls rf-control-grid">
+  <label for="arrow-frequency"><span><i>f</i> − 6 GHz</span>
+    <input id="arrow-frequency" type="range" min="-8" max="8" step="0.025" value="-8" data-askr-presenter-sync>
+    <output id="arrow-frequency-value" for="arrow-frequency">−8.00 MHz</output>
+  </label>
+</div>
+<p class="rf-readouts"><span class="rf-accent">|<i>S</i><sub>21</sub>| <b id="arrow-magnitude">0.42</b></span> <span class="rf-accent">arg <b id="arrow-phase">0</b></span></p>
+```
+
+::: {.rf-ask-answer data-askr-from="1"}
+**繞著原點走**，整段掃頻大約一圈：那是電纜。**在共振處繞一個小圈**，那裡 $|S_{21}|$ 往下凹，相位在斜線上擺一下。
+:::
+
+:::
+
+::: {.rf-figure data-askr-motion="sl-one-arrow"}
+:::
+
+::::
+
+::: rf-source
+SCQ Design 文件站 · resonator-spectroscopy。$I$、$Q$ 是實部與虛部（同相與正交）；可以拖滑桿，也可以拖左邊任一張頻率圖。[合成資料]{.rf-tag} 本場的掃頻。
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+一個頻率點長什麼樣？
+:::
+
+::: notes
+觀眾練習。一個頻率點是一個複數，$S_{21}=I+iQ$：$I$ 是同相、$Q$ 是正交分量，也就是 VNA 兩個混頻器量的東西。把它畫成從原點出發的箭頭。長度是 $|S_{21}|$，角度是相位：左邊兩張圖是同一支箭頭的兩種讀法。（這裡的 $Q$ 是電壓分量，不是品質因子；只在這一頁出現。）
+
+先別動，問觀眾：$f$ 往上掃過共振時，箭頭尖端會往哪裡走？然後拖滑桿，或沿著左邊任一張圖拖。游標是共用的：幅度圖上的點、相位圖上的點與箭頭一起動，尖端留下軌跡。淡色的點是左邊其餘掃頻會落在哪裡；IQ 的軌跡要等尖端經過才出現。滑桿和講者檢視同步。
+
+點一下：游標跑完整段掃頻，停在共振上，答案出現。
+
+他們應該看到：16 MHz 內尖端繞原點大約一圈，在 6 GHz 附近繞一個小圈。遠離共振時箭頭長度不變，所以 $|S_{21}|$ 是平的；只有角度穩定地轉：那條陡的相位斜線。
+
+轉場：「這兩種運動，哪一種是電纜？」
+
+常見誤解：「相位變了好幾個弧度，一定是共振」。這裡大部分是電纜：延遲在每個頻率都以 $\tau$ 決定的速率轉動箭頭。
+
+推導：$\arg S_{21}$ 畫的是展開後的相位，平移整數圈，讓掃頻中間落在 $-\pi$ 與 $\pi$ 之間。參數同「一次掃頻，四個數」。
+:::
+
+### 猜猜哪段是電纜 {#guess-cable data-askr-header='["量測","電纜延遲"]'}
+
+::: rf-claim
+電纜延遲讓每個點轉 $\class{askr-hl-4}{\omega\tau}$；扣掉它，螺旋收成一個圓，相位變平。
+:::
+
+:::: {.rf-stage .rf-split .rf-ask-split data-askr-steps=""}
+
+::: rf-ask-panel
+
+::: rf-ask
+先猜：這段掃頻哪一部分是電纜？拖動 $\class{askr-hl-4}{\tau'}$，直到點收成一個圓。
+:::
+
+$$\class{rf-accent}{S_{21}}\;\class{askr-hl-4}{e^{-i\omega\tau'}}$$
+
+```{=html}
+<div class="rf-controls rf-control-grid">
+  <label for="cable-delay"><span class="askr-hl-4">扣掉的 <i>τ</i>′</span>
+    <input id="cable-delay" type="range" min="0" max="100" step="0.5" value="0" data-askr-presenter-sync>
+    <output id="cable-delay-value" for="cable-delay">0.0 ns</output>
+  </label>
+</div>
+<p class="rf-readouts"><span>離圓的距離（rms）<b id="cable-misfit">?</b></span></p>
+```
+
+::: {.rf-ask-answer data-askr-from="1"}
+**陡的相位斜線與螺旋**是電纜。扣掉 $\class{askr-hl-4}{\tau}\approx55$ ns，點就落在同一個圓上；$|\class{rf-accent}{S_{21}}|$ 從頭到尾沒變。
+:::
+
+:::
+
+::: {.rf-figure data-askr-motion="sl-guess-cable"}
+:::
+
+::::
+
+::: rf-source
+SCQ Design 文件站 · resonator-spectroscopy 第 2 步：$\class{askr-hl-4}{\tau}$ 先由相位斜率估計，再調到點最貼近一個圓（Probst et al. 2015，Sec. III）。離圓的距離：擬合窗內的 rms，以圓半徑為單位。[合成資料]{.rf-tag} 真實 $\class{askr-hl-4}{\tau}=55$ ns。
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+哪一段變化來自電纜？
+:::
+
+::: notes
+觀眾練習。同一組掃頻、同樣三張圖。問：剛剛看到的哪一部分是電纜？然後請人拖 $\tau'$，也就是我們扣掉的延遲，看兩件事：左邊的相位斜線變平，右邊的螺旋收緊。滑桿下的讀數是點離最佳圓有多遠。滑桿和講者檢視同步。
+
+可以試的值：20 ns，螺旋打開但還是一個圈；55 ns，一個圓，距離約 0.4 %，就是雜訊；80 ns，反方向繞。幅度圖完全不動：$|e^{-i\omega\tau'}|=1$。
+
+點一下：滑桿跑到擬合出的延遲 54.7 ns，答案出現。
+
+轉場：「電纜拿掉之後剩下一個圓。它告訴我們什麼？」
+
+常見誤解：「延遲只是擬合的麻煩」。它是冰箱裡電纜的長度：55 ns 大約是光速三分之二下來回共 11 m 的同軸線。多接一公尺，$\tau$ 就變；元件什麼都沒變（文件站 resonator-spectroscopy，自我測驗 4）。
+
+推導（SCQ Design，resonator-spectroscopy 第 2 步與其數學細節）：被動共振器的圓永遠不會包住原點，因為 $\operatorname{Re}(Q_l/\hat Q_c)=Q_l/Q_c<1$；它的相位擺過去又回來，所以寬掃頻上相位的淨斜率只來自延遲。這裡直線斜率給出 52.9 ns，偏低一點，因為共振偏在直線的一側；照 Probst et al. 的做法把離圓距離降到最小，得到 54.7 ns。我們以掃頻中心 $\omega_c$ 為基準扣掉 $e^{-i(\omega-\omega_c)\tau'}$：常數 $e^{-i\omega_c\tau'}$ 只是轉動整張圖，它屬於 $\alpha_{\mathrm{env}}$，下一頁會一起除掉。
+:::
+
+### 那個圓 {#the-circle data-askr-header='["共振","歸一化"]'}
+
+::: rf-claim
+遠離共振的點都落在 $\class{askr-hl-4}{S_\infty}$；除以它，圓通過 1，直徑是 $\class{askr-hl-1}{Q_l}/\class{askr-hl-2}{\hat Q_c}$。
+:::
+
+:::: {.rf-stage data-askr-steps=""}
+
+::: rf-equation
+$$\class{rf-accent}{S_{\mathrm{norm}}}=\frac{\class{rf-accent}{S_{21}}\,\class{askr-hl-4}{e^{-i\omega\tau}}}{\class{askr-hl-4}{S_\infty}}=1-\frac{\class{askr-hl-1}{Q_l}/\class{askr-hl-2}{\hat Q_c}}{1-2i\class{askr-hl-1}{Q_l}(\omega-\class{askr-hl-1}{\omega_r})/\class{askr-hl-1}{\omega_r}}$$
+:::
+
+::: {.rf-figure data-askr-motion="sl-circle"}
+:::
+
+::::
+
+::: rf-source
+SCQ Design 文件站 · resonator-spectroscopy，式 (anchor)、(normalized)、(result)：$\class{askr-hl-4}{S_\infty}=\class{askr-hl-4}{a_{\mathrm{env}}e^{-i\alpha_{\mathrm{env}}}}$。$\class{askr-hl-2}{\hat Q_c}=|\class{askr-hl-2}{\hat Q_c}|e^{i\class{askr-hl-2}{\phi}}$ 複數耦合品質因子，$\class{askr-hl-2}{\phi}$ 是它的相位。[合成資料]{.rf-tag} 本場的掃頻，已扣延遲。
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+扣掉延遲之後剩下什麼？
+:::
+
+::: notes
+左邊：扣掉延遲的掃頻。641 點大部分擠向同一個位置：遠離共振時元件什麼都不做，模型裡它的中括號是 1，所以這些點就是量測鏈自己的增益與相位。那個位置是 $S_\infty$，離原點 $a_{\mathrm{env}}$、角度 $-\alpha_{\mathrm{env}}$。共振從它出發，沿著圓繞出去再回來。
+
+點一下：每個點除以 $S_\infty$。量測鏈的增益與相位消失，圓現在通過 1。共振點 $\omega=\omega_r$ 在直徑的另一端。這條直徑從共振點到 1，是複數 $Q_l/\hat Q_c$：長度是 $Q_l/|\hat Q_c|$（這裡 0.90），和實軸夾 $\phi$（0.30 rad）。這裡的 $\hat Q_c$ 是複數耦合品質因子；「歪掉的圓」那頁說明它的相位從哪來。
+
+轉場：「圓上也帶著線寬。在哪裡？」
+
+常見誤解：「拿第一點和最後一點的平均當 $S_\infty$」。擬合窗取兩側各兩個線寬時，從圓心看，這兩點離 $S_\infty$ 還差約 0.49 rad；它們的平均落在圓內，之後每個數都錯（文件站 resonator-spectroscopy，自我測驗 3）。$S_\infty$ 要從擬合來：下一頁的圓心、半徑與角度曲線。
+
+推導（SCQ Design，resonator-spectroscopy 第 4、5 步）：從圓心看，一個點的角度是 $\pi-\phi-\alpha_{\mathrm{env}}+2\arctan[2Q_l(\omega-\omega_r)/\omega_r]$。$\omega\to\pm\infty$ 時兩端到達同一點，$S_\infty=S_{\mathrm{cen}}+r\,e^{-i(\phi+\alpha_{\mathrm{env}})}=a_{\mathrm{env}}e^{-i\alpha_{\mathrm{env}}}$。除以它得到 $S_{\mathrm{norm}}$；在 $\omega_r$ 分母是 1，所以 $S_{\mathrm{norm}}(\omega_r)=1-Q_l/\hat Q_c$，也就是直徑的另一端。實作上這一點取 1 對擬合圓心的鏡像 $2S_{\mathrm{cen}}/S_\infty-1$，不取單一個有雜訊的資料點。
+:::
+
+### 圓上的線寬 {#linewidth-circle data-askr-header='["共振","線寬"]'}
+
+::: rf-claim
+從圓心看，圓在 $\class{askr-hl-1}{\omega_r}\pm\class{askr-hl-1}{\kappa}/2$ 之間轉半圈：線寬就是半圈。
+:::
+
+:::: {.rf-stage data-askr-steps=""}
+
+::: rf-equation
+$$\theta(\omega)=\theta_0+2\arctan\frac{2\class{askr-hl-1}{Q_l}(\omega-\class{askr-hl-1}{\omega_r})}{\class{askr-hl-1}{\omega_r}},\qquad\class{askr-hl-1}{\kappa}=\frac{\class{askr-hl-1}{\omega_r}}{\class{askr-hl-1}{Q_l}}$$
+:::
+
+::: {.rf-figure data-askr-motion="sl-linewidth"}
+:::
+
+::::
+
+::: rf-source
+SCQ Design 文件站 · resonator-spectroscopy 式 (phase)，與 quality-factor 式 (fwhm)。$\theta$ 是從圓心看一個點的角度，$\theta_0$ 是它在 $\class{askr-hl-1}{\omega_r}$ 的值。[合成資料]{.rf-tag} 本場的掃頻，已歸一化；$\class{askr-hl-1}{\kappa}/2\pi\approx0.66$ MHz。
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+線寬在圓上的哪裡？
+:::
+
+::: notes
+左邊是歸一化的圓，從圓心伸出一支手臂。中間是手臂角度對頻率。右邊是幅度，現在除以了 $|S_\infty|$。
+
+第 0 步：游標從 $\omega_r-\kappa/2$ 跑到 $\omega_r+\kappa/2$。手臂轉半圈，經過共振點；角度曲線從 $-\pi/2$ 爬到 $+\pi/2$，在 $\omega_r$ 最陡。整段掃頻手臂轉一圈；其中一半發生在一個線寬之內。
+
+點一下：共振點兩側各差四分之一圈的兩點，以及幅度圖上的同樣兩個頻率。兩者相距一個線寬：$\kappa=\omega_r/Q_l$，這裡是 $2\pi\times0.66$ MHz。
+
+轉場：「所以 $Q_l$ 在圓上。它怎麼分給兩種損耗？」
+
+常見誤解：「線寬是 $|S_{21}|$ 在一半深度處的寬度」。它是半功率的全寬，看的是 $|S_{21}|^2$，不是振幅（文件站 quality-factor）。匹配的共振器在這兩個標記處，$|S_{21}|^2$ 回升了一半。我們的圓稍微歪了（$\phi=0.3$），所以 dip 在兩個標記周圍有點不對稱；圓上的四分之一圈仍然精確。
+
+推導（SCQ Design，resonator-spectroscopy 第 3 步的數學細節）：令 $\eta=2Q_l(\omega-\omega_r)/\omega_r$，點減圓心正比於 $(1+i\eta)/(1-i\eta)=e^{2i\arctan\eta}$。在 $\omega-\omega_r=\pm\omega_r/2Q_l=\pm\kappa/2$，$\eta=\pm1$，角度是 $\pm\pi/2$。擬合 $\theta(\omega)$ 得到 $\omega_r$ 與 $Q_l$，以及常數 $\theta_0=\pi-\phi-\alpha_{\mathrm{env}}$。$\kappa/2\pi=6\ \mathrm{GHz}/9040\approx0.66$ MHz。
+:::
+
+### 光子的兩條去路 {#two-losses data-askr-header='["損耗","內部與耦合"]'}
+
+::: rf-claim
+耦合損耗讓圓變大；內部損耗讓圓變小、dip 變淺。兩者相加決定線寬。
+:::
+
+:::: {.rf-stage .rf-split .rf-ask-split data-askr-steps=""}
+
+::: rf-ask-panel
+
+::: rf-ask
+先猜：哪個旋鈕讓圓變大？dip 在哪裡碰到零？
+:::
+
+$$\frac{1}{\class{askr-hl-1}{Q_l}}=\frac{1}{\class{askr-hl-3}{Q_i}}+\frac{1}{\class{askr-hl-2}{Q_c}}$$
+
+```{=html}
+<div class="rf-controls rf-control-grid">
+  <label for="loss-internal"><span class="askr-hl-3">內部 <i>Q</i><sub>i</sub></span>
+    <input id="loss-internal" type="range" min="3.5" max="6" step="0.05" value="5" data-askr-presenter-sync>
+    <output id="loss-internal-value" for="loss-internal">1.0 × 10⁵</output>
+  </label>
+  <label for="loss-coupling"><span class="askr-hl-2">耦合 <i>Q</i><sub>c</sub></span>
+    <input id="loss-coupling" type="range" min="3.5" max="6" step="0.05" value="4" data-askr-presenter-sync>
+    <output id="loss-coupling-value" for="loss-coupling">1.0 × 10⁴</output>
+  </label>
+</div>
+```
+
+::: {.rf-ask-answer data-askr-from="1"}
+**耦合讓它變大**：直徑是 $\class{askr-hl-1}{Q_l}/\class{askr-hl-2}{Q_c}$。dip 停在 $\class{askr-hl-1}{Q_l}/\class{askr-hl-3}{Q_i}$：臨界耦合 $\class{askr-hl-2}{Q_c}=\class{askr-hl-3}{Q_i}$ 時是 ½，只有 $\class{askr-hl-3}{Q_i}/\class{askr-hl-2}{Q_c}\to\infty$ 才到 0。
+:::
+
+:::
+
+::: {.rf-figure data-askr-motion="sl-two-losses"}
+:::
+
+::::
+
+::: rf-source
+SCQ Design 文件站 · quality-factor（損耗相加）；resonator-spectroscopy 第 5 步：匹配時 $\class{rf-accent}{S_{\mathrm{norm}}}(\class{askr-hl-1}{\omega_r})=\class{askr-hl-1}{Q_l}/\class{askr-hl-3}{Q_i}$。過耦合：$\class{askr-hl-2}{\kappa_{\mathrm{ext}}}>\class{askr-hl-3}{\kappa_{\mathrm{int}}}$（文件站 feedline-coupling-linewidth，依 Göppl et al. 2008）。[示意]{.rf-tag} 匹配，$\class{askr-hl-2}{\phi}=0$，6 GHz。
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+損耗從哪裡來？
+:::
+
+::: notes
+觀眾練習。共振器裡的光子有兩條路可以離開：在裡面被吸收，也就是共振器自己的損耗，用 $Q_i$ 計；或漏進 feedline，用 $Q_c$ 計。速率相加，所以 $Q$ 的倒數相加：$1/Q_l=1/Q_i+1/Q_c$。這裡線路是匹配的，圓沒有歪。
+
+先別動，問：哪支滑桿讓圓變大？調到哪裡 dip 會碰到零？滑桿和講者檢視同步。
+
+建議的順序，從 $Q_i=10^5$、$Q_c=10^4$ 開始（過耦合：大圓，dip 深到 0.09）：
+
+- 把 $Q_c$ 調到 $10^5$，耦合變弱：圓縮到直徑 ½，dip 停在 ½。這就是臨界耦合。
+- $Q_c$ 再往上：欠耦合，小圓，淺 dip。
+- 改成調低 $Q_i$：圓也縮小，而且線變寬，因為 $Q_l$ 變小。
+
+點一下：答案出現，$Q_c$ 滑到 $Q_i$：臨界耦合，標在尺規上。
+
+轉場：「拿兩個真實的情況試試看。」
+
+常見誤解：「臨界耦合時穿透 dip 到零」。那是反射式的共振器。notch 式的共振器在臨界耦合時 dip 到 ½，只有耦合損耗遠大於內部損耗時才接近 0。臨界是共振器吸收最多的地方：入射功率的一半（這是我們推的，見下）。
+
+推導：匹配時 $S_{\mathrm{norm}}(\omega_r)=1-Q_l/Q_c$，配上 $1/Q_l=1/Q_i+1/Q_c$，就是 $Q_l/Q_i$（文件站 resonator-spectroscopy 第 5 步的數學細節）。直徑 $Q_l/Q_c=\kappa_{\mathrm{ext}}/\kappa$，是損耗中流進線路的比例。$Q_c=Q_i$ 時 $Q_l=Q_i/2$，dip 在 ½。為什麼叫「臨界」（我們推的，文件站沒有）：notch 共振器往兩邊等量輻射，所以 $S_{11}=S_{21}-1$；共振時吸收的比例 $1-|S_{21}|^2-|S_{11}|^2=2r(1-r)$，其中 $r=Q_l/Q_c$，在 $r=\tfrac12$ 時最大，是 ½。過耦合與欠耦合的名稱依文件站整理的 Göppl et al.（2008）。
+:::
+
+### 先猜圓的大小 {#predict-circle data-askr-header='["損耗","內部與耦合"]'}
+
+::: rf-claim
+耦合一樣、內部損耗不同：揭曉之前，先決定哪個共振器畫出大圓。
+:::
+
+:::: {.rf-stage .rf-split .rf-ask-split data-askr-steps=""}
+
+::: rf-ask-panel
+
+::: rf-ask
+兩個都是 $\class{askr-hl-2}{Q_c}=10^4$。**A** 很乾淨，$\class{askr-hl-3}{Q_i}=10^6$；**B** 有損耗，$\class{askr-hl-3}{Q_i}=10^4$。哪個畫出大圓？
+:::
+
+```{=html}
+<div class="rf-vote">
+  <label for="predict-big"><span>大圓</span>
+    <input id="predict-big" type="range" min="0" max="2" step="1" value="1" data-askr-presenter-sync>
+    <span class="rf-vote-scale" aria-hidden="true"><span>A</span><span>?</span><span>B</span></span>
+    <output id="predict-big-value" for="predict-big">?</output>
+  </label>
+</div>
+```
+
+::: {.rf-ask-answer data-askr-from="1"}
+**A**：直徑 $\class{askr-hl-1}{Q_l}/\class{askr-hl-2}{Q_c}=0.99$，dip 幾乎到 0。**B** 是臨界耦合：直徑 ½、dip 到 ½，寬兩倍。
+:::
+
+:::
+
+::: {.rf-figure data-askr-motion="sl-predict-circle"}
+:::
+
+::::
+
+::: rf-source
+和上一頁同樣的關係：直徑 $\class{askr-hl-1}{Q_l}/\class{askr-hl-2}{Q_c}$，dip $\class{askr-hl-1}{Q_l}/\class{askr-hl-3}{Q_i}$（SCQ Design 文件站 · resonator-spectroscopy、quality-factor）。[示意]{.rf-tag} 匹配，6 GHz；A 實線，B 虛線。
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+一個乾淨、一個有損耗，圓各長怎樣？
+:::
+
+::: notes
+觀眾練習。同一個設計做出的兩顆共振器，所以耦合一樣，$Q_c=10^4$；一顆做在乾淨的薄膜上，$Q_i=10^6$，一顆做在有損耗的薄膜上，$Q_i=10^4$。投票：哪一顆畫出大圓？把滑桿撥到大家的答案；它和講者檢視同步。
+
+點一下：兩個圓畫出來，兩個 dip 長出來。
+
+- A：$Q_l=1/(10^{-6}+10^{-4})\approx9900$，直徑 0.99，dip 到 0.01，線寬 $\kappa/2\pi\approx0.61$ MHz。
+- B：$Q_l=5000$，直徑 ½，dip 到 ½，線寬 1.2 MHz：寬兩倍。
+
+有損耗的那顆畫小圓，雖然它的損耗在內部：圓的大小是損耗中流進線路的比例。
+
+轉場：「到目前為止線路都完美匹配。真實的線路不是。」
+
+常見誤解：「dip 淺代表耦合弱」。它代表耦合損耗只占總損耗的一小部分。B 的耦合和 A 一樣；它的 dip 淺，是因為內部損耗大。
+
+推導：由 $1/Q_l=1/Q_i+1/Q_c$（文件站 quality-factor），$Q_l/Q_c=Q_i/(Q_i+Q_c)$、$Q_l/Q_i=Q_c/(Q_i+Q_c)$；$\kappa/2\pi=f_r/Q_l$。
+:::
+
+### 歪掉的圓 {#tilted-circle data-askr-header='["失配","複數耦合"]'}
+
+::: rf-claim
+阻抗不匹配讓耦合 Q 變成複數：它的相位 $\class{askr-hl-2}{\phi}$ 讓圓繞著 1 轉，dip 也跟著歪。
+:::
+
+:::: {.rf-stage .rf-split .rf-ask-split data-askr-steps=""}
+
+::: rf-ask-panel
+
+::: rf-ask
+先猜：圓繞著 1 轉的時候，dip 會怎樣？耦合損耗又會怎樣？
+:::
+
+$$\frac{1}{\class{askr-hl-2}{Q_c}}=\operatorname{Re}\frac{1}{\class{askr-hl-2}{\hat Q_c}}=\frac{\cos\class{askr-hl-2}{\phi}}{|\class{askr-hl-2}{\hat Q_c}|}$$
+
+```{=html}
+<div class="rf-controls rf-control-grid">
+  <label for="tilt-phase"><span class="askr-hl-2">相位 <i>φ</i></span>
+    <input id="tilt-phase" type="range" min="-0.6" max="0.6" step="0.02" value="0" data-askr-presenter-sync>
+    <output id="tilt-phase-value" for="tilt-phase">0.00 rad</output>
+  </label>
+</div>
+<p class="rf-readouts"><span class="askr-hl-2">|<i>Q̂</i><sub>c</sub>| <b id="tilt-qc-abs">1.05 × 10⁴</b></span></p>
+```
+
+::: {.rf-ask-answer data-askr-from="1"}
+**dip 歪了**：一邊陡、一邊緩，$\class{askr-hl-2}{\phi}>0$ 時在共振下方高過 1。**耦合損耗**是直徑在實軸上的投影 $\class{askr-hl-1}{Q_l}/\class{askr-hl-2}{Q_c}$，不是直徑本身。
+:::
+
+:::
+
+::: {.rf-figure data-askr-motion="sl-tilt"}
+:::
+
+::::
+
+::: rf-source
+SCQ Design 文件站 · complex-coupling-quality-factor 第 4、5 步。$\class{askr-hl-2}{\phi}$ 來自耦合點看到的複數環境阻抗（打線、接頭）。[示意]{.rf-tag} 固定 $\class{askr-hl-1}{Q_l}=9000$、$\class{askr-hl-2}{Q_c}=1.05\times10^4$；虛線：$\class{askr-hl-2}{\phi}=0$。
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+阻抗不匹配會怎樣？
+:::
+
+::: notes
+觀眾練習。真實的 feedline 不會完美匹配：打線、接頭或線路的一個台階都會反射一點，反射波在耦合點疊起來。共振器看到的環境阻抗就帶了相位，它送回去的波被轉了 $\phi$。擬合裡這表現成一個複數耦合 $Q$，$\hat Q_c=|\hat Q_c|e^{i\phi}$。
+
+問：圓繞著 1 轉的時候，dip 會怎樣？有多少能量流進線路？然後拖 $\phi$。滑桿和講者檢視同步。我們固定 $Q_l$ 與真正的 $Q_c$，和文件站的互動圖一樣，所以只有傾斜在變。
+
+他們應該看到：圓繞著 1 轉、變大；它在實軸上的投影（粗的那段）一直和虛線的匹配直徑一樣長。dip 變得不對稱，$\phi>0$ 時在共振下方高過 1。$|\hat Q_c|$ 隨 $\cos\phi$ 變小。
+
+點一下：答案出現；$\phi$ 滑到 0.30，也就是合成資料用的值。
+
+轉場：「如果傾斜是物理，忽略它的擬合會怎樣？」
+
+常見誤解：「dip 不對稱代表量壞了」。那是環境，圓的模型抓得到。真正的警訊是擬合出 $|\phi|>\pi/2$：被動的環境給不出這種值（文件站，自我測驗 4）。
+
+推導（SCQ Design，complex-coupling-quality-factor 第 3 到 5 步）：notch 公式裡的耦合項是 $K/(\omega_rC_\Sigma)\equiv1/\hat Q_c$；只有 $\operatorname{Re}K$ 把能量帶走，$\operatorname{Im}K$ 只移動頻率。所以 $1/Q_c=\operatorname{Re}(1/\hat Q_c)=\cos\phi/|\hat Q_c|$，$1/Q_i=1/Q_l-\cos\phi/|\hat Q_c|$。在 $\phi=0.3$：$|\hat Q_c|=1.05\times10^4\cos0.3=1.0\times10^4$，就是本場的資料。
+:::
+
+### 別只擬合幅度 {#magnitude-alone data-askr-header='["失配","複數耦合"]'}
+
+::: rf-claim
+共振歪掉時，對稱的 dip 擬合會讀錯 $\class{askr-hl-3}{Q_i}$，誤差隨 $\class{askr-hl-3}{Q_i}/|\class{askr-hl-2}{\hat Q_c}|$ 變大；圓擬合不會。
+:::
+
+:::: {.rf-stage .rf-split .rf-ask-split data-askr-steps=""}
+
+::: rf-ask-panel
+
+::: rf-ask
+先猜：只用對稱的 dip 擬合 $|\class{rf-accent}{S_{21}}|^2$。$\class{askr-hl-3}{Q_i}$ 會偏高還是偏低？$\class{askr-hl-3}{Q_i}$ 越大會越糟嗎？
+:::
+
+```{=html}
+<div class="rf-controls rf-control-grid">
+  <label for="magnitude-ratio"><span><i>Q</i><sub>i</sub>/|<i>Q̂</i><sub>c</sub>|</span>
+    <input id="magnitude-ratio" type="range" min="1" max="8" step="0.1" value="6.4" data-askr-presenter-sync>
+    <output id="magnitude-ratio-value" for="magnitude-ratio">6.4</output>
+  </label>
+</div>
+<p class="rf-readouts"><span class="askr-hl-3">真實 <i>Q</i><sub>i</sub> <b id="magnitude-truth">6.4 × 10⁴</b></span></p>
+<p class="rf-readouts"><span>圓擬合 <b id="magnitude-circle">?</b></span></p>
+<p class="rf-readouts"><span>只看幅度 <b id="magnitude-lorentz">?</b></span></p>
+```
+
+::: {.rf-ask-answer data-askr-from="1"}
+**偏高，而且 $\class{askr-hl-3}{Q_i}$ 越大越糟。** 歪掉的 dip 在一邊凹得比 $\class{askr-hl-1}{Q_l}/\class{askr-hl-3}{Q_i}$ 更深；對稱擬合把這個深度讀成內部損耗低。
+:::
+
+:::
+
+::: {.rf-figure data-askr-motion="sl-magnitude"}
+:::
+
+::::
+
+::: rf-source
+圓：SCQ Design 文件站 · resonator-spectroscopy 與 complex-coupling-quality-factor。只看幅度的擬合是我們做的：對 $|\class{rf-accent}{S_{21}}|^2$ 擬合對稱 Lorentzian，遠處固定為 1，$\class{askr-hl-3}{Q_i}=\class{askr-hl-1}{Q_l}/$深度。[合成資料]{.rf-tag} $\class{askr-hl-2}{\phi}=0.3$、$|\class{askr-hl-2}{\hat Q_c}|=10^4$，±2 線寬內 81 點，SNR 100。
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+只擬合幅度會錯在哪？
+:::
+
+::: notes
+觀眾練習。一個合成的歪共振，用兩種方法擬合。左邊：$|S_{21}|^2$ 與擬合上去的虛線對稱 Lorentzian，也就是快速的「擬合 dip」。右邊：同一組點在 IQ 平面上，用圓擬合。滑桿設定內部 $Q$ 比耦合 $Q$ 大多少；全程 $\phi=0.3$。滑桿和講者檢視同步。
+
+問：只看幅度，$Q_i$ 會偏高還是偏低？$Q_i$ 越大會變好還是變糟？
+
+點一下：讀數與趨勢圖出現。在本場的值 $Q_i/|\hat Q_c|=6.4$，圓給出的 $Q_i$ 誤差約 1 %，幅度擬合偏高約 45 %。比值 1 時誤差只有幾 %；8 時大約兩倍。
+
+原因：傾斜把 dip 的一邊拉到 $Q_l/Q_i$ 以下。對稱的形狀沒地方放這個不對稱，它的深度跟著低的那一邊走，$Q_i=Q_l/\text{深度}$ 就偏高。$Q_i$ 越高，真正的深度 $Q_l/Q_i$ 越淺，同樣的傾斜相對就越大。
+
+轉場：「所以擬合圓。下面是在我們的掃頻上走一遍完整步驟。」
+
+常見誤解：「殘差看起來小，幅度擬合就沒問題」。這條對稱曲線肉眼看貼得很好；錯在深度代表的意義。
+
+推導與限制（我們做的；文件站沒有只看幅度的擬合）。擬合是對 $|S|^2=1-(1-m^2)/(1+\eta^2)$ 做最小平方，$\eta=2Q_l(\omega-\omega_r)/\omega_r$，回報 $Q_i=Q_l/m$，用的是匹配時的關係 $S_{\mathrm{norm}}(\omega_r)=Q_l/Q_i$（文件站 resonator-spectroscopy）。它的誤差大小甚至正負號都取決於選擇：改擬合 $|S_{21}|$ 而不是 $|S_{21}|^2$，這裡只差幾 %；讓遠處的水平自由浮動，$Q_i$ 反而偏低。不取決於選擇的是：對稱的形狀放不進 $\phi$，所以它的 $Q_i$ 不是共振器的。文件站裡的閉式近親是 $\phi$ rotation method：它擬合圓，但把 $1/|\hat Q_c|$ 當成耦合損耗；在 $1/Q_i$ 裡多算了 $(1-\cos\phi)/|\hat Q_c|$，在本場的值下 $Q_i$ 高估約 40 %（complex-coupling-quality-factor，自我測驗 2；Khalil et al. 2012）。
+:::
+
+### 四步擬合 {#four-moves data-askr-header='["擬合","圓擬合"]'}
+
+::: rf-claim
+扣延遲、擬合圓、除以 $\class{askr-hl-4}{S_\infty}$、讀直徑：一次掃頻給出全部四個數。
+:::
+
+:::: {.rf-stage .rf-split data-askr-steps="" style="--rf-figure-width: 680px"}
+
+::: {.rf-figure data-askr-motion="sl-four-moves"}
+:::
+
+::: rf-steps
+
+[**扣延遲。** 乘上 $\class{askr-hl-4}{e^{-i\omega\tau}}$；$\class{askr-hl-4}{\tau}$ 由相位斜率估計，再調到點落在圓上。]{.rf-step data-askr-from="0"}
+
+[**擬合圓。** 代數擬合給出圓心；從圓心看的角度給出 $\class{askr-hl-1}{\omega_r}$ 與 $\class{askr-hl-1}{Q_l}$。]{.rf-step data-askr-from="1"}
+
+[**除以 $\class{askr-hl-4}{S_\infty}$。** 遠處的點由圓心、半徑與角度求出；除完之後圓通過 1。]{.rf-step data-askr-from="2"}
+
+[**讀直徑。** $\class{askr-hl-1}{Q_l}/\class{askr-hl-2}{\hat Q_c}=1-\class{rf-accent}{S_{\mathrm{norm}}}(\class{askr-hl-1}{\omega_r})$；再算 $1/\class{askr-hl-3}{Q_i}=1/\class{askr-hl-1}{Q_l}-\cos\class{askr-hl-2}{\phi}/|\class{askr-hl-2}{\hat Q_c}|$。]{.rf-step data-askr-from="3"}
+
+:::
+
+::::
+
+::: rf-source
+SCQ Design 文件站 · resonator-spectroscopy 第 2 到 5 步；Probst et al. 2015，Secs. II–IV（用 Pratt 約束的圓擬合，Chernov & Lesort 2005）。擬合窗 ±2 線寬。[合成資料]{.rf-tag} 本場的掃頻：真實 $\class{askr-hl-1}{Q_l}=9000$、$\class{askr-hl-3}{Q_i}=6.42\times10^4$。
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+擬合的步驟是什麼？
+:::
+
+::: notes
+在本場的掃頻上走一遍完整步驟，每按一下一步。右邊的數字隨著步驟填上；它們是在瀏覽器裡由合成資料即時算出來的。
+
+第 0 步，扣延遲。螺旋收成圓。$\tau=54.7$ ns（真實值 55）。
+
+第 1 下，擬合圓。代數擬合不需要起始猜測，給出圓心與半徑。從圓心看，每個點的角度依照 $\theta_0+2\arctan[2Q_l(\omega-\omega_r)/\omega_r]$：小圖那條。擬合它得到 $\omega_r/2\pi=6.0000$ GHz、$Q_l=9.04\times10^3$。
+
+第 2 下，除以 $S_\infty$。遠處的點由圓心、半徑與 $\theta_0$ 求出，不取資料的兩端；它的長度是 $a_{\mathrm{env}}=0.420$。每個點除以它，圖跟著動：圓現在通過 1。
+
+第 3 下，讀直徑。從共振點到 1：$|\hat Q_c|=1.00\times10^4$、$\phi=0.30$。然後 $Q_c=|\hat Q_c|/\cos\phi=1.05\times10^4$、$Q_i=6.45\times10^4$，對照放進資料的 9000 與 $6.42\times10^4$。這就是第一頁的四個數。
+
+轉場：「這組掃頻雜訊很小。擬合能承受多少雜訊？」
+
+常見誤解：「圓擬合很穩，延遲粗一點沒關係」。錯的 $\tau$ 留下一段相位斜率，把圓扭成一個圈，圓心與 $\phi$ 跟著跑（文件站 complex-coupling-quality-factor，適用條件）。延遲要先做，而且要用高 SNR 的資料。
+
+推導（SCQ Design，resonator-spectroscopy 第 2 到 5 步與其數學細節）。圓：在 $B^2+C^2-4AD=1$ 的約束下最小化 $\sum(Az_i+Bx_i+Cy_i+D)^2$，$z=x^2+y^2$，這是 4×4 的廣義特徵值問題，最小的非負特徵值給出圓；我們用 Chernov 的 Newton 迭代解（Chernov & Lesort 2005）。延遲：展開後相位的斜率，再用黃金分割搜尋找讓窗內的點最貼近一個圓的 $\tau$。角度：對 $\theta(\omega)$ 做 Levenberg–Marquardt。$S_\infty=S_{\mathrm{cen}}+r\,e^{i(\theta_0-\pi)}$；$S_{\mathrm{norm}}(\omega_r)=2S_{\mathrm{cen}}/S_\infty-1$；$|\hat Q_c|=Q_l/|1-S_{\mathrm{norm}}(\omega_r)|$，$\phi=-\arg[1-S_{\mathrm{norm}}(\omega_r)]$。
+:::
+
+### 雜訊多大算太大？ {#noise data-askr-header='["擬合","雜訊"]'}
+
+::: rf-claim
+訊雜比下降，擬合出的 $\class{askr-hl-3}{Q_i}$ 散得越開；一個線寬內的點太少也一樣。
+:::
+
+:::: {.rf-stage .rf-split .rf-ask-split data-askr-steps=""}
+
+::: rf-ask-panel
+
+::: rf-ask
+先猜：把 SNR 從 40 降到 10。擬合出的 $\class{askr-hl-3}{Q_i}$ 會散多開？每個線寬只有 3 點呢？
+:::
+
+```{=html}
+<div class="rf-controls rf-control-grid">
+  <label for="noise-snr"><span>SNR</span>
+    <input id="noise-snr" type="range" min="0.7" max="2.48" step="0.02" value="1.6" data-askr-presenter-sync>
+    <output id="noise-snr-value" for="noise-snr">40</output>
+  </label>
+  <label for="noise-points"><span>每個 <i class="askr-hl-1">κ</i> 內的點數</span>
+    <input id="noise-points" type="range" min="2" max="20" step="1" value="10" data-askr-presenter-sync>
+    <output id="noise-points-value" for="noise-points">10</output>
+  </label>
+</div>
+<p class="rf-readouts"><span class="askr-hl-3">這次擬合 <i>Q</i><sub>i</sub> <b id="noise-fit">6.4 × 10⁴</b></span></p>
+<p class="rf-readouts"><span class="askr-hl-3">中間 68 % <b id="noise-spread">?</b></span></p>
+```
+
+::: {.rf-ask-answer data-askr-from="1"}
+每個 $\class{askr-hl-1}{\kappa}$ 10 點時：**SNR 10 是 −10 % 到 +27 %**，40 是 −2 % 到 +4 %。只有 3 點時，SNR 10 是 −20 % 到 +33 %。
+:::
+
+:::
+
+::: {.rf-figure data-askr-motion="sl-noise"}
+:::
+
+::::
+
+::: rf-source
+SNR：圓半徑除以每個正交分量的雜訊（Probst et al. 2015，式 14）。SCQ Design 文件站 · resonator-spectroscopy 適用條件：$\class{askr-hl-3}{Q_i}$ 到 SNR 20 仍可靠，40 以上穩定；同時擬合 $\class{askr-hl-4}{\tau}$ 與量測鏈需要約 300。[合成資料]{.rf-tag} 已除掉量測鏈；每個 SNR 120 次掃頻，±2 線寬。
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+雜訊多大，擬合就不可信？
+:::
+
+::: notes
+觀眾練習。左邊：在選定訊雜比下的一次合成掃頻、它的擬合圓（虛線）與真實的圓（細線）。這裡的 SNR 是 Probst et al. 的定義：圓的半徑除以每個正交分量的雜訊。「每個 $\kappa$ 內的點數」是一個線寬內有幾個頻率點；擬合窗固定是兩側各兩個線寬。
+
+問：SNR 從 40 降到 10，重複擬合的 $Q_i$ 會落得多開？每個線寬只有 3 點呢？滑桿和講者檢視同步。
+
+點一下：圖與散布出現。圖上每個 SNR 是 120 次合成掃頻，每次都用上一頁的圓擬合；色帶包住擬合 $Q_i$ 除以真實值的中間 68 %。
+
+- 每個線寬 10 點：SNR 10 是 −10 % 到 +27 %，20 是 −5 % 到 +11 %，40 是 −2 % 到 +4 %。
+- 每個線寬 3 點、SNR 10：−20 % 到 +33 %。
+- SNR 低於約 10 時，擬合不只散開，還整體偏高。
+
+這和文件站整理的 Probst et al. 結果一致：$Q_i$ 到 SNR 約 20 仍可靠，40 以上穩定。
+
+轉場：「還有一個地方很需要這些，離 qubit 很遠。」
+
+常見誤解：「平均久一點，$Q_i$ 就都沒問題」。平均會提高 SNR，但要同時擬合延遲與量測鏈需要 SNR 300 以上。Probst et al. 的做法：先用高功率掃頻把 $\tau$、$a_{\mathrm{env}}$、$\alpha_{\mathrm{env}}$ 校準一次，之後每次低功率掃頻先除掉它們再擬合圓（文件站 resonator-spectroscopy，適用條件）。這張圖就是這樣假設的。
+
+推導：色帶在瀏覽器裡計算：每個 SNR 對歸一化模型（$Q_l=9000$、$|\hat Q_c|=10^4$、$\phi=0.3$）產生 120 份加雜訊的副本，每份照上一頁做圓、角度與直徑的擬合。引用的數字是這個計算的結果，不是 Probst et al. 的。
+:::
+
+### 同一個腔體，不同的問題 {#haloscope data-askr-header='["應用","haloscope"]'}
+
+::: rf-claim
+暗物質 haloscope 用 VNA 量腔體的 $\class{askr-hl-1}{f_c}$ 與 $\class{askr-hl-1}{Q_L}$，再在這個線寬裡聽一條窄得多的譜線。
+:::
+
+:::: {.rf-stage data-askr-steps=""}
+
+::: {.rf-figure data-askr-motion="sl-haloscope"}
+:::
+
+::::
+
+::: rf-source
+N. Du et al.（ADMX），[Phys. Rev. Lett. 120, 151301 (2018), arXiv:1804.05750](https://arxiv.org/abs/1804.05750)：每次數位化之前，由 $S_{21}$ 量 $\class{askr-hl-1}{f_c}$ 與負載 $\class{askr-hl-1}{Q_L}$，由 $S_{11}$ 量耦合；預期訊號功率隨 $\class{askr-hl-1}{Q_L}$ 增加。[合成資料]{.rf-tag} 每條曲線都是；沒有 ADMX 的數據。
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+暗物質實驗為什麼也要量線寬？
+:::
+
+::: notes
+haloscope 在強磁場中的腔體裡，找暗物質軸子轉成的微波光子。我們只對照量測流程；這裡沒有任何他們的數據。
+
+第 0 步，VNA 的部分。Du et al.（ADMX，2018）描述一輪資料擷取：調諧腔體，從穿透功率 $|S_{21}|^2$ 量模態頻率 $f_c$ 與負載 $Q_L$，從反射功率 $|S_{11}|$ 量天線的耦合。左圖是合成的：一個穿透峰，寬度是線寬 $\kappa=2\pi f_c/Q_L$。這個腔體夾在兩個埠之間，遠處的點是 0 而不是 1；依文件站，只看穿透掃頻分不出耦合與內部損耗（resonator-spectroscopy，適用條件），所以耦合要另外量，用反射。
+
+第 1 下，接收的部分。接著他們在大約和腔體一樣寬的頻帶內，數位化從腔體出來的功率，把頻譜平均起來。右圖是合成的：雜訊，平均的頻譜越來越多，直到一個比腔體線寬窄得多的小凸起冒出來。
+
+第 2 下：搜尋要找的就是這個凸起。他們的式 (1) 讓預期訊號功率正比於 $Q_L$，所以 $Q_L$ 錯了，那個頻率的預期訊號就錯了；然後腔體調一小步，重複這一輪。
+
+轉場：「不管問題是什麼，量測的好壞取決於我們記下了什麼。」
+
+常見誤解：「haloscope 在找一個共振」。它在已經量好的共振裡找多出來的功率；腔體的線寬是窗口，訊號是窗口裡的一條窄線。
+
+推導與來源：流程依 Du et al. 2018（資料擷取那一段，以及他們的式 1、2，$\mathrm{SNR}=(P_{\mathrm{axion}}/kT_{\mathrm{sys}})\sqrt{t/b}$）。合成頻譜：每個頻率格一個固定的高斯亂數，$N$ 個頻譜的平均乘上 $1/\sqrt N$；凸起高度是雜訊水平的 5 %，寬度是線寬的 3 %。頻率以腔體線寬為單位；沒有用到任何 ADMX 的數字。
+:::
+
+### 記下來 {#write-it-down data-askr-header='["習慣"]'}
+
+::: rf-claim
+擬合出的 $\class{askr-hl-3}{Q_i}$ 沒有量測條件就沒有意義。每次掃頻都要交出這六項。
+:::
+
+:::: {.rf-stage data-askr-steps=""}
+
+```{=html}
+<ol class="sl-checklist">
+  <li><span class="sl-box"><span class="sl-tick" data-askr-from="1">✓</span></span>
+    <p><strong>參考面</strong><span class="sl-why" data-askr-from="1">元件從哪裡開始、到哪裡結束：<i>S</i><sub>21</sub> 包含了什麼。</span></p></li>
+  <li><span class="sl-box"><span class="sl-tick" data-askr-from="2">✓</span></span>
+    <p><strong>電纜與衰減</strong><span class="sl-why" data-askr-from="2">它們決定 <i class="askr-hl-4">τ</i> 與 <i class="askr-hl-4">a</i><sub>env</sub>，以及到達晶片的功率。</span></p></li>
+  <li><span class="sl-box"><span class="sl-tick" data-askr-from="3">✓</span></span>
+    <p><strong>輸入功率</strong><span class="sl-why" data-askr-from="3">二能階系統的損耗隨功率變；功率太大，共振會彎掉。</span></p></li>
+  <li><span class="sl-box"><span class="sl-tick" data-askr-from="4">✓</span></span>
+    <p><strong>溫度</strong><span class="sl-why" data-askr-from="4">二能階系統的損耗也隨溫度變。</span></p></li>
+  <li><span class="sl-box"><span class="sl-tick" data-askr-from="5">✓</span></span>
+    <p><strong>擬合模型與相量約定</strong><span class="sl-why" data-askr-from="5">用哪個 <i>Q</i><sub>c</sub>（|<i>Q̂</i><sub>c</sub>|、取實部，或複數），以及資料有沒有取共軛。</span></p></li>
+  <li><span class="sl-box"><span class="sl-tick" data-askr-from="6">✓</span></span>
+    <p><strong>耦合與線寬</strong><span class="sl-why" data-askr-from="6"><i class="askr-hl-1">Q</i><sub class="askr-hl-1">l</sub>、<i class="askr-hl-2">Q</i><sub class="askr-hl-2">c</sub>、<i class="askr-hl-2">φ</i>、<i class="askr-hl-3">Q</i><sub class="askr-hl-3">i</sub>、<i class="askr-hl-1">κ</i>/2π，各附不確定度與 SNR。</span></p></li>
+</ol>
+```
+
+::::
+
+::: rf-source
+SCQ Design 文件站 · resonator-spectroscopy（參考面、量測鏈、適用條件）、complex-coupling-quality-factor（線性響應；「換句話說」：$Q_c$ 的三種意思）、phasor-convention。溫度：McRae et al. 2020。
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+交接時要記下什麼？
+:::
+
+::: notes
+每次掃頻要記下的六件事，每按一下打一個勾。每項都說明原因。
+
+1. **參考面。** 擬合出的 $\omega_r$、$Q_l$ 與 $\hat Q_c$ 是兩個參考面之間的元件；要寫明參考面在哪（文件站 resonator-spectroscopy）。
+2. **電纜與衰減。** 它們決定 $\tau$ 與 $a_{\mathrm{env}}$，這兩個不是元件的性質；VNA 輸出功率減掉衰減，才是晶片上的功率。
+3. **輸入功率。** 二能階系統的損耗與功率有關，比較不同樣品的 $Q_i$ 要在同樣功率下；功率高時動態電感會把共振彎掉，圓的模型就不適用（文件站 complex-coupling-quality-factor，適用條件：線性響應；McRae et al. 2020；Swenson et al. 2013）。
+4. **溫度。** 二能階系統的損耗也與溫度有關（McRae et al. 2020；這項文件站沒有寫）。
+5. **擬合模型與相量約定。** 不同論文的 $Q_c$ 指三種不同的東西：Khalil et al. 的 $1/\operatorname{Re}(1/\hat Q_e)$、Probst et al. 的複數、McRae et al. 的大小 $|\hat Q_c|$；匹配時三者一樣，失配時差一個 $\cos\phi$（文件站 complex-coupling-quality-factor，「換句話說」）。還要寫明 VNA 的 $e^{j\omega t}$ 資料有沒有取共軛（備用頁）。
+6. **耦合與線寬。** 這些數字，各附不確定度，以及它所來自那次掃頻的 SNR。
+
+轉場：「三個問題帶回家。」
+
+常見誤解：「擬合結果就是紀錄」。一個 $Q_i$ 沒有功率、溫度與 $Q_c$ 的定義，就沒辦法和別人的比。
+
+這頁沒有推導。
+:::
+
+### 三個問題 {#discussion data-askr-header='["討論"]'}
+
+:::: {.rf-stage data-askr-steps=""}
+
+::: {.rf-questions}
+
+1. [一個匹配的 notch 共振器，dip 停在遠處水平的 $|S_{21}|=0.5$。它是欠耦合、臨界耦合，還是過耦合？]{.rf-question}
+
+   [**提示。** dip 是 $Q_l/Q_i$；½ 代表 $Q_c=Q_i$：臨界耦合，不是「過耦合的一半」。]{.rf-hint data-askr-from="1"}
+
+1. [多接一公尺電纜再擬合一次。哪些擬合出的數應該變？]{.rf-question}
+
+   [**提示。** $\tau$，以及透過電纜損耗變的 $a_{\mathrm{env}}$。不是 $\omega_r$、$Q_l$、$\hat Q_c$ 或 $Q_i$：不反射的因子動不了圓。]{.rf-hint data-askr-from="2"}
+
+1. [擬合給出 $\phi=2.0$。這告訴你什麼？]{.rf-question}
+
+   [**提示。** 被動的環境給出 $|\phi|\le\pi/2$。去找繞過耦合點的另一條路徑、鄰近的模態，或錯的延遲。]{.rf-hint data-askr-from="3"}
+
+:::
+
+::::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: notes
+每個問題先讓大家回答，再給提示。
+
+1. 匹配時 $S_{\mathrm{norm}}(\omega_r)=Q_l/Q_i$；深度 ½ 代表 $Q_l=Q_i/2$，所以 $Q_c=Q_i$：臨界耦合（「光子的兩條去路」）。如果圓是歪的，dip 的最低點就不是 $Q_l/Q_i$；改在圓上讀 $\operatorname{Re}S_{\mathrm{norm}}(\omega_r)$（文件站 resonator-spectroscopy 第 5 步的數學細節）。
+2. 多的電纜把它的延遲加進 $\tau$，它的損耗讓 $a_{\mathrm{env}}$ 變小；只有電纜相位不正比於頻率時 $\alpha_{\mathrm{env}}$ 才會變。乘上一個不反射的因子，歸一化後的圓不變（文件站 resonator-spectroscopy，自我測驗 4）。
+3. $|\phi|>\pi/2$ 代表 $\operatorname{Re}(1/\hat Q_c)<0$，也就是負的耦合損耗，被動的環境給不出來。不對稱另有來源：繞過耦合點的路徑（Fano 干涉，Rieger et al. 2023）、附近的模態，或扣錯的延遲。不要相信這個 $Q_i$（文件站 complex-coupling-quality-factor，自我測驗 4）。
+
+轉場：「要帶走的是這些。」
+
+常見誤解：把擬合當黑盒子。每個問題都靠看圓來回答。
+
+沒有新的推導；每個提示都指回一頁。
+:::
+
+### 記住這些 {#takeaways data-askr-header='["總結"]'}
+
+```{=html}
+<ol class="rf-takeaways">
+  <li><div class="rf-glyph" data-askr-motion="sl-glyph" data-glyph="unwind"></div>
+    <p>先扣掉<span class="askr-hl-4">電纜延遲</span>：它把資料繞成螺旋；除掉之後，共振收成一個圓。<small>猜猜哪段是電纜</small></p></li>
+  <li><div class="rf-glyph" data-askr-motion="sl-glyph" data-glyph="normalise"></div>
+    <p>除以 <span class="askr-hl-4"><i>S</i><sub>∞</sub></span>：圓通過 1，直徑是 <span class="askr-hl-1"><i>Q</i><sub>l</sub></span>/<span class="askr-hl-2"><i>Q̂</i><sub>c</sub></span>。<small>那個圓</small></p></li>
+  <li><div class="rf-glyph" data-askr-motion="sl-glyph" data-glyph="halfturn"></div>
+    <p><span class="askr-hl-1">線寬</span>是半圈：<span class="askr-hl-1"><i>ω</i><sub>r</sub> ± <i>κ</i>/2</span> 在共振兩側各四分之一圈。<small>圓上的線寬</small></p></li>
+  <li><div class="rf-glyph" data-askr-motion="sl-glyph" data-glyph="split"></div>
+    <p>用圓分損耗，不用 dip：直徑的投影是<span class="askr-hl-2">耦合</span>，剩下的是<span class="askr-hl-3">內部</span>。<small>歪掉的圓 · 別只擬合幅度</small></p></li>
+</ol>
+```
+
+::: notes
+四句，一句一個概念。每個圖示是底下那頁的終點畫面。
+
+1. 電纜延遲讓每個點轉 $\omega\tau$；先扣掉它，共振就是一個圓。
+2. 除以遠處的點 $S_\infty$，圓通過 1；從共振點到 1 的直徑是 $Q_l/\hat Q_c$。
+3. 從圓心看，線寬是半圈：$\kappa=\omega_r/Q_l$。
+4. 直徑在實軸上的投影是耦合損耗 $Q_l/Q_c=Q_l\cos\phi/|\hat Q_c|$；到 0 剩下的距離是內部損耗 $Q_l/Q_i$。圓歪掉時，對稱的 dip 做不出這個分割。
+
+轉場：「接下來是每一頁的來源；備用頁說明 VNA 的資料怎麼對上文件站的式子。」
+
+常見誤解：「$Q_l$ 就是共振器的品質」。它是兩種損耗的和；圓把它們分開。
+
+這頁沒有推導。
+:::
+
+### 參考資料 {#references data-askr-header='["參考資料"]'}
+
+::: rf-sources
+
+::: rf-source-kb
+[SCQ Design 文件站]{.rf-kicker}
+
+- resonator-spectroscopy：參考面、含 $a_{\mathrm{env}}$、$\alpha_{\mathrm{env}}$、$\tau$ 的擬合模型、扣延遲、$S_\infty$、歸一化、$Q_l/\hat Q_c$、適用條件
+- complex-coupling-quality-factor：$\hat Q_c$ 與 $\phi$、$1/Q_c=\operatorname{Re}(1/\hat Q_c)$、$1/Q_i=1/Q_l-\cos\phi/|\hat Q_c|$、$\phi$RM 的高估
+- quality-factor：$\kappa=\omega_r/Q_l$、半功率、$1/Q_l=1/Q_i+1/Q_c$
+- feedline-coupling-linewidth：notch 耦合與它的外部線寬
+- phasor-convention：$e^{-i\omega t}$；$e^{j\omega t}$ 的 VNA 資料先取共軛
+
+[`OrcaLovePenguin/SCQ-Design` 在 `d7c233e` 的 `docs/knowledge/` 頁面。不在這些頁面裡、由我們做的：只看幅度的擬合、雜訊的散布、臨界耦合為何吸收最多、haloscope 的對照。]{.rf-muted-note}
+:::
+
+::: rf-source-papers
+[原始文獻]{.rf-kicker}
+
+- S. Probst et al., [Rev. Sci. Instrum. 86, 024706 (2015)](https://doi.org/10.1063/1.4907935)
+- M. Göppl et al., [J. Appl. Phys. 104, 113904 (2008)](https://doi.org/10.1063/1.3010859)
+- M. S. Khalil et al., [J. Appl. Phys. 111, 054510 (2012)](https://doi.org/10.1063/1.3692073)
+- C. R. H. McRae et al., [Rev. Sci. Instrum. 91, 091101 (2020)](https://doi.org/10.1063/5.0017378)
+- N. Du et al. (ADMX), [Phys. Rev. Lett. 120, 151301 (2018)](https://doi.org/10.1103/PhysRevLett.120.151301), [arXiv:1804.05750](https://arxiv.org/abs/1804.05750)
+- V. Pratt, [Comput. Graph. 21, 145 (1987)](https://doi.org/10.1145/37402.37420); N. Chernov and C. Lesort, [J. Math. Imaging Vis. 23, 239 (2005)](https://doi.org/10.1007/s10851-005-0482-8)
+- L. J. Swenson et al., [J. Appl. Phys. 113, 104501 (2013)](https://doi.org/10.1063/1.4794808); D. Rieger et al., [Phys. Rev. Applied 20, 014059 (2023)](https://doi.org/10.1103/PhysRevApplied.20.014059)
+
+[報告裡的每個數字都是示意值，每個資料點都是合成的：元件取自文件站的自我測驗（$Q_l=9000$、$|\hat Q_c|=10^4$、$\phi=0.3$、6 GHz）；量測鏈、雜訊與 haloscope 的曲線是這裡選的。]{.rf-muted-note}
+:::
+
+:::
+
+::: notes
+報告裡每個物理敘述都追溯到其中一項。文件站定下約定：時間因子 $e^{-i\omega t}$，所以延遲是 $e^{+i\omega\tau}$，頻率上升時圓逆時針走；$\hat Q_c=|\hat Q_c|e^{i\phi}$；$\kappa$ 用角頻率，每個讀數都除以 $2\pi$。
+
+有四件事是我們做的，各頁備忘錄都寫明了：只看幅度的擬合與它的誤差、雜訊的散布、臨界耦合時的吸收比例，以及 haloscope 的對照，流程依 Du et al.，沒有用他們的數據。Swenson et al.（2013）的非線性共振與 Rieger et al.（2023）的 Fano 干涉來自文件站的適用條件段落；Pratt（1987）與 Chernov and Lesort（2005）是圖裡跑的圓擬合。
+
+轉場：「請提問；如果有人問 VNA 的資料怎麼對上文件站的式子，備用頁在後面。」
+
+常見誤解：從論文抄擬合公式卻沒抄它的約定。先把 $j$ 換成 $-i$，或先把資料取共軛（SCQ Design，phasor-convention）。
+
+這頁沒有推導。
+:::
+
+### 兩種約定，同一個圓 {#backup-conventions data-askr-header='["備用","相量約定"]'}
+
+::: rf-claim
+VNA 寫 $e^{j\omega t}$，文件站寫 $e^{-i\omega t}$：資料取一次共軛，圓上下翻轉，擬合出的 $Q$ 都不變。
+:::
+
+:::: {.rf-stage data-askr-steps=""}
+
+::: rf-equation
+$$\class{rf-accent}{S_{21}^{\mathrm{KB}}}=\bigl(\class{rf-accent}{S_{21}^{\mathrm{VNA}}}\bigr)^{*}$$
+:::
+
+::: {.rf-figure data-askr-motion="sl-conventions"}
+:::
+
+::::
+
+::: rf-source
+SCQ Design 文件站 · phasor-convention 式 (conjugate)；complex-coupling-quality-factor 自我測驗 3；resonator-spectroscopy（「和論文對照」：Probst et al. 把 $e^{j\omega t}$ 寫成 $e^{i\omega t}$）。[合成資料]{.rf-tag} 本場的掃頻，已歸一化。
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+VNA 的資料怎麼對到文件站的式子？
+:::
+
+::: notes
+備用頁，給約定的問題用。
+
+VNA 與大部分共振器擬合的論文把訊號寫成 $\operatorname{Re}[Xe^{j\omega t}]$；文件站寫 $\operatorname{Re}[Xe^{-i\omega t}]$。同一個實訊號，兩邊的複數振幅互為共軛。所以 VNA 的 $S_{21}$ 是我們式子裡那個的共軛。
+
+第 0 步：VNA 回報的樣子：圓在實軸下方，頻率上升時順時針走。
+
+點一下：取共軛。圓翻到實軸另一側，改成逆時針走，和文件站的式子畫的一樣。擬合出的 $Q_l$、$|\hat Q_c|$、$\phi$ 以及 $Q_i$，和用 $e^{j\omega t}$ 版本的公式擬合原始 VNA 資料得到的完全一樣。
+
+轉場：回到提問。
+
+常見誤解：「取共軛會改變物理」。只有虛部翻號：電抗、延遲相位、極點的虛部。$|S_{21}|^2$、$\omega_r$、$\kappa$ 與每個 $Q$ 都不變（文件站 phasor-convention）。反過來，不取共軛就用文件站的式子擬合原始 VNA 資料會失敗：那個式子只畫得出逆時針的圓，延遲還得是負的（文件站 complex-coupling-quality-factor，自我測驗 3）。
+
+推導（SCQ Design，phasor-convention 第 6 步）：$x(t)=\operatorname{Re}[Xe^{-i\omega t}]=\operatorname{Re}[X^*e^{+i\omega t}]$，而工程的 $e^{j\omega t}$ 就是 $e^{+i\omega t}$；所以 $X_{\mathrm{eng}}=X^*$，散射矩陣逐元素取共軛：不轉置、不換埠，在資料進來的地方做一次。Probst et al. 的約定下擬合的分母是 $1+2jQ_l(\omega-\omega_r)/\omega_r$；把 $j$ 換成 $-i$ 就是文件站的。
+:::

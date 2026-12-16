@@ -48,10 +48,10 @@ window.PurcellKit = (() => {
   const t1 = (gammaOver2pi) => 1e-3 / (kit.TURN * gammaOver2pi);
 
   // ---- Numbers for labels ----
-  const trim = (value, digits) => {
-    const text = Number(value.toPrecision(digits)).toString();
-    return text.includes("e") ? value.toFixed(0) : text;
-  };
+  // trim, the complex numbers and the plot helpers (axes, power, sample,
+  // arrow, marker) are FigureKit's; this kit passes them on under the same
+  // names, so the figure scripts read them from PurcellKit as before.
+  const { trim, complex, add, times, abs, polar, axes, power, sample, arrow, marker } = kit;
   // A time in µs as "16 ns", "1.6 µs", "161 µs", "1.4 s".
   const time = (micro, digits = 2) => {
     if (micro < 1) return `${trim(micro * 1000, digits)} ns`;
@@ -69,13 +69,6 @@ window.PurcellKit = (() => {
   // A factor as "×101", "×8600".
   const factor = (value) => `×${value >= 1000 ? Math.round(value / 100) * 100 : trim(value, value >= 100 ? 3 : 2)}`;
 
-  // ---- Complex numbers, for the path sums ----
-  const complex = (re, im = 0) => ({ re, im });
-  const add = (a, b) => complex(a.re + b.re, a.im + b.im);
-  const times = (a, b) => complex(a.re * b.re - a.im * b.im, a.re * b.im + a.im * b.re);
-  const abs = (a) => Math.hypot(a.re, a.im);
-  const polar = (length, angle) => complex(length * Math.cos(angle), length * Math.sin(angle));
-
   // The path through a notch resonator side-coupled to a feedline, in the KB's
   // e^{−iωt} convention: S₂₁ = 1 − a e^{iφ}(κ/2)/(κ/2 − i(ω − ω₀)), with
   // x = (ω − ω₀)/κ. a = κ_ext/κ and φ = 0 is the matched case (KB
@@ -85,62 +78,6 @@ window.PurcellKit = (() => {
     return times(polar(-a, phi), lorentzian);
   };
   const s21 = (x, a = 1, phi = 0) => add(complex(1), resonatorPath(x, a, phi));
-
-  // ---- Plotting ----
-  // Axes in a box { left, right, top, bottom }. x is linear; y is linear or,
-  // with log: true, logarithmic. Returns px and py and draws ticks and labels.
-  const axes = (parent, box, { x, y, log = false, xTicks = [], yTicks = [], xFormat = String, yFormat = String, grid = true }) => {
-    const group = kit.svg("g", {}, parent);
-    const px = (value) => kit.lerp(box.left, box.right, (value - x[0]) / (x[1] - x[0]));
-    const toUnit = log
-      ? (value) => (Math.log10(Math.max(value, 1e-30)) - Math.log10(y[0])) / (Math.log10(y[1]) - Math.log10(y[0]))
-      : (value) => (value - y[0]) / (y[1] - y[0]);
-    const py = (value) => kit.lerp(box.bottom, box.top, kit.clamp(toUnit(value), -0.02, 1.02));
-    for (const tick of yTicks) {
-      if (grid) kit.line(group, box.left, py(tick), box.right, py(tick), { class: "rf-stroke rf-line", "stroke-width": 1.1 });
-      kit.text(group, box.left - 10, py(tick) + 6, yFormat(tick), { class: "rf-label rf-small rf-muted", "text-anchor": "end" });
-    }
-    kit.line(group, box.left, box.bottom, box.right, box.bottom, { class: "rf-stroke rf-muted", "stroke-width": 1.3 });
-    for (const tick of xTicks) {
-      kit.line(group, px(tick), box.bottom, px(tick), box.bottom + 5, { class: "rf-stroke rf-muted", "stroke-width": 1.2 });
-      kit.text(group, px(tick), box.bottom + 26, xFormat(tick), { class: "rf-label rf-small rf-muted", "text-anchor": "middle" });
-    }
-    return { px, py, group, box };
-  };
-  // "10⁻²" style labels for a log axis.
-  const SUPERSCRIPT = { "-": "⁻", 0: "⁰", 1: "¹", 2: "²", 3: "³", 4: "⁴", 5: "⁵", 6: "⁶", 7: "⁷", 8: "⁸", 9: "⁹" };
-  const power = (value) => {
-    const exponent = Math.round(Math.log10(value));
-    if (exponent === 0) return "1";
-    if (exponent === 1) return "10";
-    return `10${String(exponent).split("").map((c) => SUPERSCRIPT[c]).join("")}`;
-  };
-  const sample = (plot, f, from, to, count = 361) => kit.polyline(Array.from({ length: count }, (_, i) => {
-    const value = from + ((to - from) * i) / (count - 1);
-    return [plot.px(value), plot.py(f(value))];
-  }));
-
-  // An arrow from (x0, y0) to (x1, y1): a shaft and an open head.
-  const arrow = (parent, attributes = {}) => {
-    const path = kit.svg("path", { class: "rf-stroke", "stroke-width": 3, ...attributes }, parent);
-    return {
-      path,
-      to(x0, y0, x1, y1, size = 11) {
-        const length = Math.hypot(x1 - x0, y1 - y0);
-        if (length < 1.5) return kit.set(path, { d: "" });
-        const angle = Math.atan2(y1 - y0, x1 - x0);
-        return kit.set(path, { d: `M${x0.toFixed(1)} ${y0.toFixed(1)} L${x1.toFixed(1)} ${y1.toFixed(1)} ${kit.head(x1, y1, angle, Math.min(size, length * 0.6))}` });
-      }
-    };
-  };
-
-  // A vertical frequency marker with its label on top.
-  const marker = (parent, plot, f, label, className, { dash = "4 5", above = 14 } = {}) => {
-    const group = kit.svg("g", { class: className }, parent);
-    kit.line(group, plot.px(f), plot.box.top - 4, plot.px(f), plot.box.bottom, { "stroke-width": 1.6, "stroke-dasharray": dash });
-    kit.text(group, plot.px(f), plot.box.top - above, label, { class: "rf-label", "text-anchor": "middle" });
-    return group;
-  };
 
   return {
     F_R, F_Q, F_F, G, KAPPA_R, KAPPA_F, ZERO_LOSS,

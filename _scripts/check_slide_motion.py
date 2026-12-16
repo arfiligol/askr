@@ -92,6 +92,13 @@ VIEWER_DECKS = (
         "figure": ("two-paths", "pf-two-paths"),
     },
     {
+        "name": "S21 linewidth",
+        "file": "slides/assets/s21-linewidth-portable.html",
+        "math_slide": "the-circle",
+        "math_term": "mjx-container .askr-hl-2",
+        "figure": ("guess-cable", "sl-guess-cable"),
+    },
+    {
         "name": "Agent round",
         "file": "slides/assets/agent-round-portable.html",
         "math_slide": None,

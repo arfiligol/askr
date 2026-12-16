@@ -19,6 +19,21 @@ derive from these entries; an Unreleased entry is not a published release.
   offline. The deck has its card on the Slides examples page and its own
   example page in the Examples group of the Page List, in both languages, with
   thumbnails of its cover and of "Put the zero on ω_q". (#151)
+- Add the Gallery's fourth flagship motion deck "Reading a resonance", in
+  English and Traditional Chinese (`slides/s21-linewidth/`). Its 18 slides and
+  one backup read one VNA sweep of a superconducting resonator: what S₂₁
+  compares, how a cable delay winds the data, how the normalised circle gives
+  the resonance, the linewidth and the split into coupling and internal loss,
+  why a tilted resonance needs the circle and not the magnitude alone, how
+  much noise a fit tolerates, and how a dark-matter haloscope uses the same
+  measurement. Magnitude, phase and IQ plane follow one shared frequency
+  cursor; every data point is synthetic, generated from the SCQ Design
+  knowledge-base model plus noise and fitted in the browser; seven slides take
+  audience input with sliders; every slide has speaker notes. The hosted deck
+  links its single-file bilingual download, which plays offline. The deck has
+  its card on the Slides examples page and its own example page in the
+  Examples group of the Page List, in both languages, with thumbnails of its
+  cover and of "Guess the cable". (#161)
 
 ### Changed
 
@@ -40,6 +55,12 @@ derive from these entries; an Unreleased entry is not a published release.
   page. The old anchors such as `examples.html#ramsey` land on the matching
   card. `_scripts/build_example_thumbnails.py` screenshots the thumbnails from
   the rendered decks. (#149)
+- `slides/deck-kit/` gains the helpers a second deck needed: complex numbers,
+  plot axes and planes, dot series, arrows, sliders that scrub a figure, and
+  the cover's notes. The predict-then-reveal panel moves into `deck.css` as
+  `rf-ask-split`, `rf-ask-panel`, `rf-ask`, `rf-ask-answer`, `rf-control-grid`,
+  `rf-readouts` and `rf-vote`. The Purcell filter deck now uses them and looks
+  and behaves as before. (#161)
 
 ### Fixed
 
