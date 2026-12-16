@@ -1411,12 +1411,11 @@ ARTIFACT_CSP = (
 CDN_PACKAGE = re.compile(rf"^{re.escape(CDN)}((?:@[^/]+/)?[^/]+)/")
 SPRING_GLASS_LIGHT_BG = "#FBFFFB"
 # The only requests an artifact may make: the viewer, its frame, pinned jsDelivr npm files,
-# data: or blob: URLs, and MathJax's own font files (it asks for its font package by name,
-# without a version). Anything else is a reference the converter missed.
+# data: or blob: URLs. Every jsDelivr request must name a version. Anything else is a
+# reference the converter or the template missed.
 ALLOWED_REQUEST = re.compile(
     rf"^(?:{re.escape(VIEWER_HOST)}|{re.escape(FRAME_HOST)}/deck\.html|"
-    rf"{re.escape(CDN)}(?:@[\w.-]+/)?[\w.-]+@\d+\.\d+\.\d+/|"
-    rf"{re.escape(CDN)}@mathjax/mathjax-newcm-font/chtml/|data:|blob:)"
+    rf"{re.escape(CDN)}(?:@[\w.-]+/)?[\w.-]+@\d+\.\d+\.\d+/|data:|blob:)"
 )
 # Text that only the Reveal.js, tippy or Quarto theme files contain; none may be in an artifact.
 LIBRARY_MARKERS = ("reveal.js 5.", "Reveal.initialize = ", "@popperjs", "tippy.js")

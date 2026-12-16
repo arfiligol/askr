@@ -39,6 +39,7 @@ from askr_build import (
     JSDELIVR_NPM,
     LICENSE_NOTICE_SOURCES,
     MATHJAX_VERSION,
+    NEWCM_VERSION,
     NPM_PACKAGES,
     PLOTLY_VERSION,
     QUARTO_VERSION,
@@ -248,6 +249,7 @@ def write_template(out: Path, version: str) -> None:
         "REVEAL_VERSION": REVEAL_VERSION,
         "MATHJAX_VERSION": MATHJAX_VERSION,
         "PLOTLY_VERSION": PLOTLY_VERSION,
+        "NEWCM_VERSION": NEWCM_VERSION,
     }
     for token, value in values.items():
         text = text.replace("{{" + token + "}}", value)

@@ -37,6 +37,11 @@ from urllib.parse import unquote, urlsplit
 
 
 CDN = "https://cdn.jsdelivr.net/npm/"
+# MathJax asks for its font package by name, which the CDN answers with the newest release;
+# the deck names the release instead, so its math looks the same on every day it opens.
+# Equal to `askr_build.NEWCM_VERSION`; `check_consistency.py` keeps them so.
+NEWCM_VERSION = "4.0.0"
+NEWCM = f"{CDN}@mathjax/mathjax-newcm-font@{NEWCM_VERSION}/chtml/"
 LIMIT_MIB = 16  # the artifact viewer's size limit for one file
 PINNED_CDN = re.compile(rf"^{re.escape(CDN)}(?:@[\w.-]+/)?[\w.-]+@\d+\.\d+\.\d+/")
 
@@ -512,15 +517,17 @@ def replace_askr_blocks(text: str, extension: Path, askr: str) -> str:
 
 
 def turn_off_speech(page: Path, text: str) -> str:
-    """Stop MathJax's speech and braille: their worker fetches rules a viewer's CSP refuses."""
+    """Stop MathJax's speech and braille (a viewer's CSP refuses the worker's fetches) and pin its fonts."""
     options = 'ignoreHtmlClass:"tex2jax_ignore|aria-status"'
     if options not in text:
         raise SystemExit(
             f"{page.name}: cannot find the MathJax options that Askr's filter writes"
         )
-    return text.replace(
+    text = text.replace(
         options, options + ",menuOptions:{settings:{speech:false,braille:false}}", 1
     )
+    fonts = f'window.MathJax.output={{fontURL:"{NEWCM}woff2",dynamicPrefix:"{NEWCM}dynamic"}};'
+    return text.replace("window.MathJax.options=", fonts + "window.MathJax.options=", 1)
 
 
 def find_extension(folder: Path, given: Path | None) -> Path:

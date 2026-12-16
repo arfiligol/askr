@@ -201,6 +201,7 @@ def check_npm_package() -> list[str]:
         for key, value in expected.items()
         if manifest.get(key) != value
     ]
+    problems += converter_font_pin_problems()
     license_copy = ROOT / PACKAGE_DIRECTORY / "LICENSE"
     if (
         not license_copy.is_file()
@@ -222,6 +223,29 @@ def check_npm_package() -> list[str]:
             for match in re.finditer(rf"@{RELEASE}", text)
         ]
     return problems
+
+
+def converter_font_pin_problems() -> list[str]:
+    """The standalone converter repeats the MathJax font package version of `askr_build.py`."""
+    path = "_scripts/build_artifact_html.py"
+    pin = re.compile(rf'^NEWCM_VERSION = "(?P<value>{RELEASE})"')
+    found = [
+        Statement(path, number, match.group("value"))
+        for number, text in enumerate(read_lines(path), start=1)
+        if (match := pin.match(text))
+    ]
+    authority = next(pin_in_scripts for pin_in_scripts in newcm_pins())
+    return mismatches("MathJax font package version", authority, found)
+
+
+def newcm_pins() -> list[Statement]:
+    pin = re.compile(rf'^NEWCM_VERSION = "(?P<value>{RELEASE})"')
+    path = "_scripts/askr_build.py"
+    return [
+        Statement(path, number, match.group("value"))
+        for number, text in enumerate(read_lines(path), start=1)
+        if (match := pin.match(text))
+    ]
 
 
 def asset_row_problems(row: AssetRow) -> list[str]:

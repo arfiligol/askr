@@ -22,6 +22,11 @@
   <script src="{{JSDELIVR}}askr-slides@{{ASKR_SLIDES_VERSION}}/dist/askr-theme-init.js"></script>
   <script>
     window.MathJax = {
+      // The font files come from the pinned font package, not whatever release is newest.
+      output: {
+        fontURL: "{{JSDELIVR}}@mathjax/mathjax-newcm-font@{{NEWCM_VERSION}}/chtml/woff2",
+        dynamicPrefix: "{{JSDELIVR}}@mathjax/mathjax-newcm-font@{{NEWCM_VERSION}}/chtml/dynamic"
+      },
       tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["\\[", "\\]"]] },
       options: {
         // Reveal rewrites its .aria-status copy of the slide mid-typeset and aborts MathJax's first pass.
