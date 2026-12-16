@@ -26,46 +26,6 @@
 .reveal .mx-frame > svg { position: relative; }
 .reveal .mx-raster { display: block; pointer-events: none; position: absolute; }
 
-/* ---- Predict, then reveal ---- */
-.reveal .mx-ask {
-  border-left: 3px solid var(--askr-slide-accent);
-  color: var(--askr-slide-text);
-  font-size: 21px;
-  line-height: 1.35;
-  margin: 0 0 12px;
-  padding: 2px 0 2px 14px;
-}
-.reveal .mx-ask p { margin: 0; }
-.reveal .mx-answer {
-  border-left: 3px solid var(--askr-slide-line);
-  color: var(--askr-slide-text);
-  display: block;
-  font-size: 19px;
-  line-height: 1.38;
-  margin-top: 12px;
-  padding-left: 12px;
-}
-.reveal .mx-answer p { margin: 0 0 6px; }
-/* Each control is one row of a fixed grid (name, slider, value) that never grows
-   past its column, so the value cannot run into the figure beside it. */
-.reveal .mx-controls { display: grid; gap: 12px; margin-top: 4px; }
-.reveal .mx-controls label {
-  display: grid;
-  gap: 10px;
-  grid-template-columns: 6.6em minmax(0, 1fr) 4.6em;
-  width: 100%;
-}
-.reveal .mx-controls label > span:first-child { white-space: nowrap; }
-.reveal .mx-controls input[type="range"] { min-width: 0; width: 100%; }
-.reveal .mx-controls output { min-width: 0; white-space: nowrap; }
-/* The question and its controls in a first column of 380 px, the figure beside it. */
-.reveal .mx-ask-split { --rf-figure-width: 380px; }
-.reveal .mx-ask-split.rf-split { grid-template-columns: var(--rf-figure-width) minmax(0, 1fr); }
-.reveal .mx-ask-panel { min-width: 0; }
-.reveal .mx-ask-panel mjx-container[display="true"] { margin: 6px 0 !important; }
-.reveal .mx-readouts { display: flex; flex-wrap: wrap; font-size: 19px; gap: 4px 22px; margin: 10px 0 0; }
-.reveal .mx-readouts b { font-variant-numeric: tabular-nums; }
-
 /* ---- Pick a solver: one four-stop slider per question ---- */
 .reveal .mx-picks { display: grid; gap: 14px; margin-top: 6px; }
 .reveal .mx-picks label { display: grid; gap: 4px; }

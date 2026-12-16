@@ -93,8 +93,6 @@
     const root = kit.canvas(host, W, H, "");
     kit.set(root, { "aria-hidden": "true", role: null });
     const draw = glyphs[kind](root, ctx);
-    return kit.timed(ctx, (step, seconds) => {
-      draw(Number.isFinite(seconds) ? (seconds % PERIOD) / PERIOD : 1);
-    });
+    return kit.loop(ctx, PERIOD, draw);
   });
 })();

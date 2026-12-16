@@ -2,23 +2,14 @@
 // then gathers into a capacitor symbol: the pads turn into its plates and the
 // arcs flatten into the straight lines between them. It rests on the symbol.
 //
-// Quarto builds the title slide from metadata, so this script adds two things
-// to it: the speaker notes, written in the deck's include-after-body as
-// <aside class="notes" data-mx-notes-for="title-slide">, and the figure host.
-// Both run before AskrMotion.define, so the runtime finds the figure.
+// The notes are written in include-after-body as
+// <aside class="notes" data-mx-notes-for="title-slide">; FigureKit.cover moves
+// them onto the title slide and adds the figure host before AskrMotion.define.
 (() => {
   const kit = window.FigureKit;
   const model = window.MaxwellModel;
   const solver = window.FieldSolver;
-  const slide = document.getElementById("title-slide");
-  if (!slide) return;
-  const notes = document.querySelector('aside.notes[data-mx-notes-for="title-slide"]');
-  if (notes) slide.append(notes);
-  const host = document.createElement("div");
-  host.className = "mx-cover";
-  host.dataset.askrMotion = "mx-cover";
-  host.setAttribute("aria-hidden", "true");
-  slide.prepend(host);
+  if (!kit.cover({ notes: 'aside.notes[data-mx-notes-for="title-slide"]', className: "mx-cover", motion: "mx-cover" })) return;
 
   const WIDTH = 620;
   const HEIGHT = 300;

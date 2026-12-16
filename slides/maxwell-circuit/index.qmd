@@ -134,27 +134,27 @@ Derivation: in units of $\varepsilon_0$ per unit length the estimate is $t/s=0.2
 Between two wide plates the solver finds a uniform field, and C follows εA/d: halve the gap and C nearly doubles.
 :::
 
-:::: {.rf-stage .rf-split .mx-ask-split data-askr-steps=""}
+:::: {.rf-stage .rf-split .rf-ask-split data-askr-steps=""}
 
-::: mx-ask-panel
+::: rf-ask-panel
 
-::: mx-ask
+::: rf-ask
 Predict first: halve the gap $d$. What happens to $\class{rf-accent}{C}$?
 :::
 
 $$\class{rf-accent}{C}\approx\frac{\class{askr-hl-3}{\varepsilon}A}{d}$$
 
 ```{=html}
-<div class="rf-controls mx-controls">
+<div class="rf-controls rf-control-grid">
   <label for="plate-gap"><span>gap <i>d</i></span>
     <input id="plate-gap" type="range" min="20" max="60" step="5" value="50" data-askr-presenter-sync>
     <output id="plate-gap-value" for="plate-gap">50 µm</output>
   </label>
 </div>
-<p class="mx-readouts"><span><i>εA</i>/<i>d</i> <b id="plate-estimate">106 fF/mm</b></span> <span class="rf-accent">solver <i>C</i> <b id="plate-solver">124 fF/mm</b></span></p>
+<p class="rf-readouts"><span><i>εA</i>/<i>d</i> <b id="plate-estimate">106 fF/mm</b></span> <span class="rf-accent">solver <i>C</i> <b id="plate-solver">124 fF/mm</b></span></p>
 ```
 
-::: {.mx-answer data-askr-from="1"}
+::: {.rf-ask-answer data-askr-from="1"}
 **$C\propto1/d$.** From 50 to 25 µm, $\varepsilon A/d$ doubles and the solver's $C$ grows ×1.89: the edges add a little extra, less of it as the plates get wider relative to the gap.
 :::
 
@@ -238,26 +238,26 @@ Derivation (check on the solver; numbers in check_solver.mjs): the excess $(C/(\
 Put silicon under the pads: the flux crowds into it, C grows by $(\varepsilon_r+1)/2$, and the substrate ends up holding nearly all the field's energy.
 :::
 
-:::: {.rf-stage .rf-split .mx-ask-split data-askr-steps=""}
+:::: {.rf-stage .rf-split .rf-ask-split data-askr-steps=""}
 
-::: mx-ask-panel
+::: rf-ask-panel
 
-::: mx-ask
+::: rf-ask
 Predict first: silicon has $\class{askr-hl-3}{\varepsilon_r}=11.7$. How many times larger does $\class{rf-accent}{C}$ get?
 :::
 
 ```{=html}
-<div class="rf-controls mx-controls">
+<div class="rf-controls rf-control-grid">
   <label for="substrate-eps"><span class="askr-hl-3">substrate <i>ε</i><sub>r</sub></span>
     <input id="substrate-eps" type="range" min="1" max="13" step="0.1" value="1" data-askr-presenter-sync>
     <output id="substrate-eps-value" for="substrate-eps">1.0</output>
   </label>
 </div>
-<p class="mx-readouts"><span class="rf-accent"><i>C</i> <b id="substrate-c">23.2 fF/mm</b></span> <span class="rf-accent">× <b id="substrate-factor">1.00</b></span></p>
-<p class="mx-readouts"><span class="askr-hl-3">energy in the substrate <b id="substrate-share">0 %</b></span></p>
+<p class="rf-readouts"><span class="rf-accent"><i>C</i> <b id="substrate-c">23.2 fF/mm</b></span> <span class="rf-accent">× <b id="substrate-factor">1.00</b></span></p>
+<p class="rf-readouts"><span class="askr-hl-3">energy in the substrate <b id="substrate-share">0 %</b></span></p>
 ```
 
-::: {.mx-answer data-askr-from="1"}
+::: {.rf-ask-answer data-askr-from="1"}
 **×6.35, not ×11.7.** Half the space is still vacuum, so $C$ grows by $(\varepsilon_r+1)/2$. Yet the substrate holds $\varepsilon_r/(\varepsilon_r+1)=92$ % of the energy.
 :::
 
@@ -539,15 +539,15 @@ Derivation (what the deck's solver does; Jin 2014 for the method). The potential
 The error sits at the pad edges, where the field is strongest. Refine only there and C converges with a fraction of the unknowns.
 :::
 
-:::: {.rf-stage .rf-split .mx-ask-split data-askr-steps=""}
+:::: {.rf-stage .rf-split .rf-ask-split data-askr-steps=""}
 
-::: mx-ask-panel
+::: rf-ask-panel
 
-::: mx-ask
+::: rf-ask
 Predict first: the coarse mesh lights up where its error is largest. Where will the solver put its new triangles?
 :::
 
-::: {.mx-answer data-askr-from="1"}
+::: {.rf-ask-answer data-askr-from="1"}
 **At the four pad edges.** Next to the edge of a thin conductor the field grows without bound, so a linear triangle fits it worst there. Adaptive refinement reaches the finest uniform $C$ with about one twenty-sixth of the unknowns.
 :::
 
@@ -742,11 +742,11 @@ Derivation (SCQ Design, transmission-zero, notch resonator): the wave from port 
 Before the reveal, choose a solver for each design question.
 :::
 
-:::: {.rf-stage .rf-split .mx-ask-split data-askr-steps=""}
+:::: {.rf-stage .rf-split .rf-ask-split data-askr-steps=""}
 
-::: mx-ask-panel
+::: rf-ask-panel
 
-::: mx-ask
+::: rf-ask
 Vote: electrostatic, eigenmode or driven?
 :::
 

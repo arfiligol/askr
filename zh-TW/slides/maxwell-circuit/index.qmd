@@ -134,27 +134,27 @@ solver 的分類依 Palace 使用手冊的 [Problem types](https://awslabs.githu
 兩塊寬板之間，solver 找到均勻的場，C 跟著 εA/d 走：間距減半，C 幾乎加倍。
 :::
 
-:::: {.rf-stage .rf-split .mx-ask-split data-askr-steps=""}
+:::: {.rf-stage .rf-split .rf-ask-split data-askr-steps=""}
 
-::: mx-ask-panel
+::: rf-ask-panel
 
-::: mx-ask
+::: rf-ask
 先猜：把間距 $d$ 減半，$\class{rf-accent}{C}$ 會怎樣？
 :::
 
 $$\class{rf-accent}{C}\approx\frac{\class{askr-hl-3}{\varepsilon}A}{d}$$
 
 ```{=html}
-<div class="rf-controls mx-controls">
+<div class="rf-controls rf-control-grid">
   <label for="plate-gap"><span>間距 <i>d</i></span>
     <input id="plate-gap" type="range" min="20" max="60" step="5" value="50" data-askr-presenter-sync>
     <output id="plate-gap-value" for="plate-gap">50 µm</output>
   </label>
 </div>
-<p class="mx-readouts"><span><i>εA</i>/<i>d</i> <b id="plate-estimate">106 fF/mm</b></span> <span class="rf-accent">solver 的 <i>C</i> <b id="plate-solver">124 fF/mm</b></span></p>
+<p class="rf-readouts"><span><i>εA</i>/<i>d</i> <b id="plate-estimate">106 fF/mm</b></span> <span class="rf-accent">solver 的 <i>C</i> <b id="plate-solver">124 fF/mm</b></span></p>
 ```
 
-::: {.mx-answer data-askr-from="1"}
+::: {.rf-ask-answer data-askr-from="1"}
 **$C\propto1/d$。** 從 50 µm 到 25 µm，$\varepsilon A/d$ 加倍，solver 的 $C$ 乘上 1.89：邊緣多貢獻一點，板子相對於間距越寬，這一點就越少。
 :::
 
@@ -238,26 +238,26 @@ $$\class{rf-accent}{C}\approx\frac{\class{askr-hl-3}{\varepsilon}A}{d}$$
 在 pad 下面放矽：通量擠進矽裡，C 乘上 $(\varepsilon_r+1)/2$，而場的能量幾乎全存在基板裡。
 :::
 
-:::: {.rf-stage .rf-split .mx-ask-split data-askr-steps=""}
+:::: {.rf-stage .rf-split .rf-ask-split data-askr-steps=""}
 
-::: mx-ask-panel
+::: rf-ask-panel
 
-::: mx-ask
+::: rf-ask
 先猜：矽的 $\class{askr-hl-3}{\varepsilon_r}=11.7$。$\class{rf-accent}{C}$ 會變成幾倍？
 :::
 
 ```{=html}
-<div class="rf-controls mx-controls">
+<div class="rf-controls rf-control-grid">
   <label for="substrate-eps"><span class="askr-hl-3">基板 <i>ε</i><sub>r</sub></span>
     <input id="substrate-eps" type="range" min="1" max="13" step="0.1" value="1" data-askr-presenter-sync>
     <output id="substrate-eps-value" for="substrate-eps">1.0</output>
   </label>
 </div>
-<p class="mx-readouts"><span class="rf-accent"><i>C</i> <b id="substrate-c">23.2 fF/mm</b></span> <span class="rf-accent">× <b id="substrate-factor">1.00</b></span></p>
-<p class="mx-readouts"><span class="askr-hl-3">基板裡的能量 <b id="substrate-share">0 %</b></span></p>
+<p class="rf-readouts"><span class="rf-accent"><i>C</i> <b id="substrate-c">23.2 fF/mm</b></span> <span class="rf-accent">× <b id="substrate-factor">1.00</b></span></p>
+<p class="rf-readouts"><span class="askr-hl-3">基板裡的能量 <b id="substrate-share">0 %</b></span></p>
 ```
 
-::: {.mx-answer data-askr-from="1"}
+::: {.rf-ask-answer data-askr-from="1"}
 **乘 6.35，不是乘 11.7。** 還有一半的空間是真空，所以 $C$ 乘上 $(\varepsilon_r+1)/2$。但基板存了 $\varepsilon_r/(\varepsilon_r+1)=92$ % 的能量。
 :::
 
@@ -539,15 +539,15 @@ SCQ Design 文件站 · maxwell-capacitance-matrix，式 (floating) 與適用條
 誤差集中在 pad 的邊緣，那裡的場最強。只在那裡加密，C 用一小部分的未知數就收斂。
 :::
 
-:::: {.rf-stage .rf-split .mx-ask-split data-askr-steps=""}
+:::: {.rf-stage .rf-split .rf-ask-split data-askr-steps=""}
 
-::: mx-ask-panel
+::: rf-ask-panel
 
-::: mx-ask
+::: rf-ask
 先猜：粗網格在誤差最大的地方亮起來。solver 會把新的三角形放在哪裡？
 :::
 
-::: {.mx-answer data-askr-from="1"}
+::: {.rf-ask-answer data-askr-from="1"}
 **放在四個 pad 邊緣。** 薄導體邊緣旁邊的場會無限增大，線性三角形在那裡最貼不上。自適應加密用大約二十六分之一的未知數，就到達最細均勻網格的 $C$。
 :::
 
@@ -742,11 +742,11 @@ driven solver 給什麼？
 揭曉之前，為每個設計問題選一種 solver。
 :::
 
-:::: {.rf-stage .rf-split .mx-ask-split data-askr-steps=""}
+:::: {.rf-stage .rf-split .rf-ask-split data-askr-steps=""}
 
-::: mx-ask-panel
+::: rf-ask-panel
 
-::: mx-ask
+::: rf-ask
 投票：electrostatic、eigenmode 還是 driven？
 :::
 

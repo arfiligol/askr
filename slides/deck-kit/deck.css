@@ -1,7 +1,7 @@
 /* Layout and figure styles shared by the Gallery's flagship motion decks
    (slides/ramsey/, slides/purcell-filter/, slides/s21-linewidth/,
-   slides/four-wave-mixing/). Each deck loads this file first, then its own
-   stylesheet for what only it uses.
+   slides/four-wave-mixing/, slides/maxwell-circuit/). Each deck loads this
+   file first, then its own stylesheet for what only it uses.
 
    Figure colours are classes that set `color`; SVG shapes paint with
    currentColor, so palettes and modes apply live. These classes keep the rf-
