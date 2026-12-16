@@ -83,6 +83,12 @@ VIEWER_DECKS = (
         "figure": ("energy-sloshing", "lc-energy"),
     },
     {
+        "name": "Agent round",
+        "file": "slides/assets/agent-round-portable.html",
+        "math_slide": None,
+        "figure": ("replay", "askr-timeline"),
+    },
+    {
         "name": "2Q1C",
         "file": SLIDER_PORTABLE,
         "math_slide": "normal-modes",
@@ -1209,19 +1215,22 @@ def judge_sandboxed_deck(frame: Frame, spec: dict, *, strict: bool) -> dict:
     seen: dict = {"reveal ready": settled(frame, READY)}
     seen["slides"] = frame.evaluate("Reveal.getSlides().length")
     go_to = "Reveal.slide(Reveal.getIndices(document.getElementById('{}')).h, 0, 99)"
-    frame.evaluate(go_to.format(spec["math_slide"]))
-    seen["math typeset"] = poll_until(
-        frame, f"!!document.querySelector({json.dumps(spec['math_term'])})"
-    )
-    # The speech worker runs on a script it imports from a blob: URL.
-    seen["speech worker"] = poll_until(
-        frame,
-        "!!document.querySelector('mjx-container[data-speech-attached]')",
-        timeout=8_000 if strict else PATIENCE,
-    )
-    seen["math errors"] = frame.evaluate(
-        "document.querySelectorAll('mjx-merror, [data-mjx-error]').length"
-    )
+    if spec["math_slide"]:
+        frame.evaluate(go_to.format(spec["math_slide"]))
+        seen["math typeset"] = poll_until(
+            frame, f"!!document.querySelector({json.dumps(spec['math_term'])})"
+        )
+        # The speech worker runs on a script it imports from a blob: URL.
+        seen["speech worker"] = poll_until(
+            frame,
+            "!!document.querySelector('mjx-container[data-speech-attached]')",
+            timeout=8_000 if strict else PATIENCE,
+        )
+        seen["math errors"] = frame.evaluate(
+            "document.querySelectorAll('mjx-merror, [data-mjx-error]').length"
+        )
+    else:  # a deck without math has nothing to typeset
+        seen |= {"math typeset": True, "speech worker": True, "math errors": 0}
     seen["footer position"] = frame.evaluate(
         "getComputedStyle(document.querySelector('.reveal .askr-slide-footer') "
         "|| document.body).position"

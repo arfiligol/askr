@@ -74,9 +74,9 @@ Use the path from each rendered deck to the same published package; the English 
 
 ## Viewing in sandboxed viewers {#sandboxed-viewers}
 
-The same file also opens inside sandboxed viewers such as Claude's artifact gallery, which blocks stylesheets and scripts loaded from `data:` URLs, pop-up windows and requests to other sites. The packager therefore writes each stylesheet as an inline `<style>` and turns every embedded MathJax script (the `boldsymbol` and `html` extensions, the speech worker) into a `blob:` URL when the file opens, and it stops with an error if the output still loads a stylesheet or script from a `data:` or `blob:` URL.
+The same file also opens inside sandboxed viewers such as Claude's artifact gallery, which blocks stylesheets and scripts loaded from `data:` URLs, pop-up windows and requests to other sites. The packager therefore writes each stylesheet as an inline `<style>`, runs the MathJax `boldsymbol` and `html` extensions as inline scripts marked as already loaded (nothing is fetched), and starts the speech worker from a `blob:` URL made when the file opens. It stops with an error if the output still loads a stylesheet or script from a `data:` or `blob:` URL.
 
-In such a viewer, layout, math (including `\class` highlights), motion and the language and theme controls work. Presenter View needs a pop-up window, so there the button shows a notice; open the file directly in a browser to present with notes. The viewer also limits each file to 16 MiB: the packager warns when the output is larger. Heavier math fonts that MathJax fetches from the network when first used are not embedded, so a viewer without network access shows those formulas in fallback fonts.
+In such a viewer, layout, math (including `\class` highlights), motion and the language and theme controls work. If the viewer also forbids workers, math is still typeset but has no spoken description. Presenter View needs a pop-up window, so there the button shows a notice; open the file directly in a browser to present with notes. The viewer also limits each file to 16 MiB: the packager warns when the output is larger. Heavier math fonts that MathJax fetches from the network when first used are not embedded, so a viewer without network access shows those formulas in fallback fonts.
 
 ## Rebuild the editable HTML starter {#rebuild-html-starter}
 
