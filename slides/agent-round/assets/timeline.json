@@ -1,0 +1,1638 @@
+{
+ "schema": "askr-timeline/1",
+ "title": {
+  "en": "One agent round, replayed",
+  "zh-TW": "一輪 Agent 工作的縮時"
+ },
+ "timezone": "Asia/Taipei",
+ "interval": {
+  "start": "2026-12-15T12:50:39Z",
+  "end": "2026-12-16T07:11:19Z"
+ },
+ "playback": 60,
+ "coordination": {
+  "label": {
+   "en": "Lead and I-LI",
+   "zh-TW": "Lead 與 I-LI"
+  }
+ },
+ "problems": [
+  {
+   "id": "titles",
+   "label": {
+    "en": "Clean titles for single-file decks",
+    "zh-TW": "單檔簡報的標題不再混入圖說"
+   },
+   "refs": [
+    {
+     "kind": "issue",
+     "number": 119,
+     "url": "https://github.com/arfiligol/askr/issues/119"
+    },
+    {
+     "kind": "pr",
+     "number": 122,
+     "url": "https://github.com/arfiligol/askr/pull/122"
+    }
+   ]
+  },
+  {
+   "id": "differences",
+   "label": {
+    "en": "Mark what differs from a baseline",
+    "zh-TW": "標出與基準不同之處"
+   },
+   "refs": [
+    {
+     "kind": "issue",
+     "number": 114,
+     "url": "https://github.com/arfiligol/askr/issues/114"
+    },
+    {
+     "kind": "issue",
+     "number": 116,
+     "url": "https://github.com/arfiligol/askr/issues/116"
+    },
+    {
+     "kind": "pr",
+     "number": 123,
+     "url": "https://github.com/arfiligol/askr/pull/123"
+    }
+   ]
+  },
+  {
+   "id": "opening-look",
+   "label": {
+    "en": "Choose a single file's opening look",
+    "zh-TW": "單檔簡報可指定開場配色"
+   },
+   "refs": [
+    {
+     "kind": "issue",
+     "number": 118,
+     "url": "https://github.com/arfiligol/askr/issues/118"
+    },
+    {
+     "kind": "pr",
+     "number": 124,
+     "url": "https://github.com/arfiligol/askr/pull/124"
+    }
+   ]
+  },
+  {
+   "id": "quarto-example",
+   "label": {
+    "en": "A Quarto example that uses every header feature",
+    "zh-TW": "Quarto 範例用上頁首頁尾的全部功能"
+   },
+   "refs": [
+    {
+     "kind": "issue",
+     "number": 115,
+     "url": "https://github.com/arfiligol/askr/issues/115"
+    },
+    {
+     "kind": "pr",
+     "number": 125,
+     "url": "https://github.com/arfiligol/askr/pull/125"
+    }
+   ]
+  },
+  {
+   "id": "images",
+   "label": {
+    "en": "Images survive a direct jump",
+    "zh-TW": "直接跳頁時圖片不消失"
+   },
+   "refs": [
+    {
+     "kind": "issue",
+     "number": 117,
+     "url": "https://github.com/arfiligol/askr/issues/117"
+    },
+    {
+     "kind": "pr",
+     "number": 126,
+     "url": "https://github.com/arfiligol/askr/pull/126"
+    }
+   ]
+  },
+  {
+   "id": "prototype",
+   "label": {
+    "en": "A prototype to judge the feel of motion",
+    "zh-TW": "先做原型，看動畫的手感"
+   },
+   "refs": [
+    {
+     "kind": "issue",
+     "number": 121,
+     "url": "https://github.com/arfiligol/askr/issues/121"
+    },
+    {
+     "kind": "pr",
+     "number": 127,
+     "url": "https://github.com/arfiligol/askr/pull/127"
+    }
+   ]
+  },
+  {
+   "id": "motion",
+   "label": {
+    "en": "Motion that works with every Askr feature",
+    "zh-TW": "動畫與 Askr 每項功能共存"
+   },
+   "refs": [
+    {
+     "kind": "issue",
+     "number": 128,
+     "url": "https://github.com/arfiligol/askr/issues/128"
+    },
+    {
+     "kind": "pr",
+     "number": 130,
+     "url": "https://github.com/arfiligol/askr/pull/130"
+    }
+   ]
+  },
+  {
+   "id": "ramsey",
+   "label": {
+    "en": "A Ramsey lesson that moves",
+    "zh-TW": "會動的 Ramsey 課"
+   },
+   "refs": [
+    {
+     "kind": "issue",
+     "number": 129,
+     "url": "https://github.com/arfiligol/askr/issues/129"
+    },
+    {
+     "kind": "pr",
+     "number": 131,
+     "url": "https://github.com/arfiligol/askr/pull/131"
+    }
+   ]
+  },
+  {
+   "id": "sliders",
+   "label": {
+    "en": "Sliders that don't flip the slide",
+    "zh-TW": "拖滑桿不會翻頁"
+   },
+   "refs": [
+    {
+     "kind": "issue",
+     "number": 133,
+     "url": "https://github.com/arfiligol/askr/issues/133"
+    },
+    {
+     "kind": "pr",
+     "number": 134,
+     "url": "https://github.com/arfiligol/askr/pull/134"
+    }
+   ]
+  },
+  {
+   "id": "preview-math",
+   "label": {
+    "en": "Typeset math in presenter previews",
+    "zh-TW": "講者預覽的公式正確排版"
+   },
+   "refs": [
+    {
+     "kind": "issue",
+     "number": 132,
+     "url": "https://github.com/arfiligol/askr/issues/132"
+    },
+    {
+     "kind": "pr",
+     "number": 135,
+     "url": "https://github.com/arfiligol/askr/pull/135"
+    }
+   ]
+  },
+  {
+   "id": "stable-checks",
+   "label": {
+    "en": "Checks that give the same answer every run",
+    "zh-TW": "每次結果一致的檢查"
+   },
+   "refs": [
+    {
+     "kind": "issue",
+     "number": 136,
+     "url": "https://github.com/arfiligol/askr/issues/136"
+    }
+   ]
+  }
+ ],
+ "events": [
+  {
+   "problem": "coordination",
+   "type": "note",
+   "start": "2026-12-15T12:50:39Z",
+   "label": {
+    "en": "Topic opened",
+    "zh-TW": "開出 Topic"
+   },
+   "url": "https://github.com/arfiligol/askr/issues/120",
+   "milestone": true
+  },
+  {
+   "problem": "prototype",
+   "type": "work",
+   "start": "2026-12-15T12:52:22Z",
+   "end": "2026-12-15T13:51:16Z",
+   "label": {
+    "en": "Working",
+    "zh-TW": "進行中"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/127"
+  },
+  {
+   "problem": "differences",
+   "type": "work",
+   "start": "2026-12-15T12:52:23Z",
+   "end": "2026-12-15T12:57:34Z",
+   "label": {
+    "en": "Working",
+    "zh-TW": "進行中"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/123"
+  },
+  {
+   "problem": "quarto-example",
+   "type": "work",
+   "start": "2026-12-15T12:52:27Z",
+   "end": "2026-12-15T13:00:37Z",
+   "label": {
+    "en": "Working",
+    "zh-TW": "進行中"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/125"
+  },
+  {
+   "problem": "images",
+   "type": "work",
+   "start": "2026-12-15T12:52:30Z",
+   "end": "2026-12-15T13:14:23Z",
+   "label": {
+    "en": "Working",
+    "zh-TW": "進行中"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/126"
+  },
+  {
+   "problem": "opening-look",
+   "type": "work",
+   "start": "2026-12-15T12:52:33Z",
+   "end": "2026-12-15T12:59:52Z",
+   "label": {
+    "en": "Working",
+    "zh-TW": "進行中"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/124"
+  },
+  {
+   "problem": "titles",
+   "type": "work",
+   "start": "2026-12-15T12:52:37Z",
+   "end": "2026-12-15T12:56:47Z",
+   "label": {
+    "en": "Working",
+    "zh-TW": "進行中"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/122"
+  },
+  {
+   "problem": "titles",
+   "type": "open",
+   "start": "2026-12-15T12:56:47Z",
+   "label": {
+    "en": "Pull request opened",
+    "zh-TW": "開出 PR"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/122"
+  },
+  {
+   "problem": "titles",
+   "type": "wait",
+   "start": "2026-12-15T12:56:47Z",
+   "end": "2026-12-15T13:01:29Z",
+   "label": {
+    "en": "Waiting",
+    "zh-TW": "等待"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/122"
+  },
+  {
+   "problem": "titles",
+   "type": "check",
+   "start": "2026-12-15T12:56:54Z",
+   "end": "2026-12-15T13:00:11Z",
+   "label": {
+    "en": "Checks passed",
+    "zh-TW": "檢查通過"
+   },
+   "url": "https://github.com/arfiligol/askr/actions/runs/49545763778/job/152546521156",
+   "outcome": "success"
+  },
+  {
+   "problem": "titles",
+   "type": "review",
+   "start": "2026-12-15T12:56:56Z",
+   "end": "2026-12-15T12:57:51Z",
+   "label": {
+    "en": "Codex review: nothing to fix",
+    "zh-TW": "Codex 審查：沒有要修的"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/122#issuecomment-7735679220",
+   "outcome": "clean"
+  },
+  {
+   "problem": "differences",
+   "type": "open",
+   "start": "2026-12-15T12:57:34Z",
+   "label": {
+    "en": "Pull request opened",
+    "zh-TW": "開出 PR"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/123"
+  },
+  {
+   "problem": "differences",
+   "type": "wait",
+   "start": "2026-12-15T12:57:34Z",
+   "end": "2026-12-15T13:09:49Z",
+   "label": {
+    "en": "Waiting",
+    "zh-TW": "等待"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/123"
+  },
+  {
+   "problem": "differences",
+   "type": "check",
+   "start": "2026-12-15T12:57:41Z",
+   "end": "2026-12-15T13:01:28Z",
+   "label": {
+    "en": "Checks passed",
+    "zh-TW": "檢查通過"
+   },
+   "url": "https://github.com/arfiligol/askr/actions/runs/49546020468/job/152547391058",
+   "outcome": "success"
+  },
+  {
+   "problem": "differences",
+   "type": "review",
+   "start": "2026-12-15T12:57:46Z",
+   "end": "2026-12-15T12:58:27Z",
+   "label": {
+    "en": "Codex review: nothing to fix",
+    "zh-TW": "Codex 審查：沒有要修的"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/123#issuecomment-7735704316",
+   "outcome": "clean"
+  },
+  {
+   "problem": "coordination",
+   "type": "note",
+   "start": "2026-12-15T12:59:34Z",
+   "label": {
+    "en": "Portable-slides Topic reopened",
+    "zh-TW": "重新打開可攜簡報 Topic"
+   },
+   "url": "https://github.com/arfiligol/askr/issues/82#issuecomment-7735751544",
+   "milestone": true
+  },
+  {
+   "problem": "opening-look",
+   "type": "open",
+   "start": "2026-12-15T12:59:52Z",
+   "label": {
+    "en": "Pull request opened",
+    "zh-TW": "開出 PR"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/124"
+  },
+  {
+   "problem": "opening-look",
+   "type": "wait",
+   "start": "2026-12-15T12:59:52Z",
+   "end": "2026-12-15T13:16:12Z",
+   "label": {
+    "en": "Waiting",
+    "zh-TW": "等待"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/124"
+  },
+  {
+   "problem": "opening-look",
+   "type": "check",
+   "start": "2026-12-15T12:59:58Z",
+   "end": "2026-12-15T13:03:09Z",
+   "label": {
+    "en": "Checks passed",
+    "zh-TW": "檢查通過"
+   },
+   "url": "https://github.com/arfiligol/askr/actions/runs/49545732032/job/152546417314",
+   "outcome": "success"
+  },
+  {
+   "problem": "opening-look",
+   "type": "review",
+   "start": "2026-12-15T13:00:02Z",
+   "end": "2026-12-15T13:01:04Z",
+   "label": {
+    "en": "Codex review: nothing to fix",
+    "zh-TW": "Codex 審查：沒有要修的"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/124#issuecomment-7735766007",
+   "outcome": "clean"
+  },
+  {
+   "problem": "quarto-example",
+   "type": "open",
+   "start": "2026-12-15T13:00:37Z",
+   "label": {
+    "en": "Pull request opened",
+    "zh-TW": "開出 PR"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/125"
+  },
+  {
+   "problem": "quarto-example",
+   "type": "wait",
+   "start": "2026-12-15T13:00:37Z",
+   "end": "2026-12-15T13:54:56Z",
+   "label": {
+    "en": "Waiting",
+    "zh-TW": "等待"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/125"
+  },
+  {
+   "problem": "quarto-example",
+   "type": "check",
+   "start": "2026-12-15T13:00:43Z",
+   "end": "2026-12-15T13:03:17Z",
+   "label": {
+    "en": "Checks passed",
+    "zh-TW": "檢查通過"
+   },
+   "url": "https://github.com/arfiligol/askr/actions/runs/49545888303/job/152546931493",
+   "outcome": "success"
+  },
+  {
+   "problem": "quarto-example",
+   "type": "review",
+   "start": "2026-12-15T13:00:48Z",
+   "end": "2026-12-15T13:01:55Z",
+   "label": {
+    "en": "Codex review: nothing to fix",
+    "zh-TW": "Codex 審查：沒有要修的"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/125#issuecomment-7735788062",
+   "outcome": "clean"
+  },
+  {
+   "problem": "titles",
+   "type": "merge",
+   "start": "2026-12-15T13:01:29Z",
+   "label": {
+    "en": "Merged",
+    "zh-TW": "已合併"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/122",
+   "milestone": true
+  },
+  {
+   "problem": "differences",
+   "type": "wait",
+   "start": "2026-12-15T13:09:49Z",
+   "end": "2026-12-15T13:15:42Z",
+   "label": {
+    "en": "Waiting",
+    "zh-TW": "等待"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/123"
+  },
+  {
+   "problem": "differences",
+   "type": "check",
+   "start": "2026-12-15T13:09:51Z",
+   "end": "2026-12-15T13:12:32Z",
+   "label": {
+    "en": "Checks passed",
+    "zh-TW": "檢查通過"
+   },
+   "url": "https://github.com/arfiligol/askr/actions/runs/49547621969/job/152552990119",
+   "outcome": "success"
+  },
+  {
+   "problem": "images",
+   "type": "open",
+   "start": "2026-12-15T13:14:23Z",
+   "label": {
+    "en": "Pull request opened",
+    "zh-TW": "開出 PR"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/126"
+  },
+  {
+   "problem": "images",
+   "type": "wait",
+   "start": "2026-12-15T13:14:23Z",
+   "end": "2026-12-15T13:55:02Z",
+   "label": {
+    "en": "Waiting",
+    "zh-TW": "等待"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/126"
+  },
+  {
+   "problem": "images",
+   "type": "check",
+   "start": "2026-12-15T13:14:31Z",
+   "end": "2026-12-15T13:17:24Z",
+   "label": {
+    "en": "Checks passed",
+    "zh-TW": "檢查通過"
+   },
+   "url": "https://github.com/arfiligol/askr/actions/runs/49548491616/job/152556052554",
+   "outcome": "success"
+  },
+  {
+   "problem": "images",
+   "type": "review",
+   "start": "2026-12-15T13:14:34Z",
+   "end": "2026-12-15T13:15:28Z",
+   "label": {
+    "en": "Codex review: nothing to fix",
+    "zh-TW": "Codex 審查：沒有要修的"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/126#issuecomment-7736167968",
+   "outcome": "clean"
+  },
+  {
+   "problem": "coordination",
+   "type": "note",
+   "start": "2026-12-15T13:15:16Z",
+   "label": {
+    "en": "Images issue became a Topic",
+    "zh-TW": "圖片問題升為 Topic"
+   },
+   "url": "https://github.com/arfiligol/askr/issues/117#issuecomment-7736185650",
+   "milestone": true
+  },
+  {
+   "problem": "differences",
+   "type": "merge",
+   "start": "2026-12-15T13:15:42Z",
+   "label": {
+    "en": "Merged",
+    "zh-TW": "已合併"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/123",
+   "milestone": true
+  },
+  {
+   "problem": "opening-look",
+   "type": "wait",
+   "start": "2026-12-15T13:16:12Z",
+   "end": "2026-12-15T13:54:18Z",
+   "label": {
+    "en": "Waiting",
+    "zh-TW": "等待"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/124"
+  },
+  {
+   "problem": "opening-look",
+   "type": "check",
+   "start": "2026-12-15T13:16:14Z",
+   "end": "2026-12-15T13:19:08Z",
+   "label": {
+    "en": "Checks passed",
+    "zh-TW": "檢查通過"
+   },
+   "url": "https://github.com/arfiligol/askr/actions/runs/49548823626/job/152557199677",
+   "outcome": "success"
+  },
+  {
+   "problem": "prototype",
+   "type": "open",
+   "start": "2026-12-15T13:51:16Z",
+   "label": {
+    "en": "Pull request opened",
+    "zh-TW": "開出 PR"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/127"
+  },
+  {
+   "problem": "prototype",
+   "type": "wait",
+   "start": "2026-12-15T13:51:16Z",
+   "end": "2026-12-15T13:53:48Z",
+   "label": {
+    "en": "Waiting",
+    "zh-TW": "等待"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/127"
+  },
+  {
+   "problem": "prototype",
+   "type": "check",
+   "start": "2026-12-15T13:51:23Z",
+   "end": "2026-12-15T13:53:48Z",
+   "label": {
+    "en": "Checks passed",
+    "zh-TW": "檢查通過"
+   },
+   "url": "https://github.com/arfiligol/askr/actions/runs/49555646304/job/152581346235",
+   "outcome": "success"
+  },
+  {
+   "problem": "opening-look",
+   "type": "merge",
+   "start": "2026-12-15T13:54:18Z",
+   "label": {
+    "en": "Merged",
+    "zh-TW": "已合併"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/124",
+   "milestone": true
+  },
+  {
+   "problem": "quarto-example",
+   "type": "wait",
+   "start": "2026-12-15T13:54:56Z",
+   "end": "2026-12-15T14:08:23Z",
+   "label": {
+    "en": "Waiting",
+    "zh-TW": "等待"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/125"
+  },
+  {
+   "problem": "quarto-example",
+   "type": "check",
+   "start": "2026-12-15T13:54:58Z",
+   "end": "2026-12-15T13:57:55Z",
+   "label": {
+    "en": "Checks passed",
+    "zh-TW": "檢查通過"
+   },
+   "url": "https://github.com/arfiligol/askr/actions/runs/49556359846/job/152583881905",
+   "outcome": "success"
+  },
+  {
+   "problem": "images",
+   "type": "merge",
+   "start": "2026-12-15T13:55:02Z",
+   "label": {
+    "en": "Merged",
+    "zh-TW": "已合併"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/126",
+   "milestone": true
+  },
+  {
+   "problem": "coordination",
+   "type": "note",
+   "start": "2026-12-15T14:07:06Z",
+   "label": {
+    "en": "Direction confirmed",
+    "zh-TW": "I-LI 確認方向"
+   },
+   "url": "https://github.com/arfiligol/askr/issues/120#issuecomment-7737668857",
+   "milestone": true
+  },
+  {
+   "problem": "motion",
+   "type": "work",
+   "start": "2026-12-15T14:07:12Z",
+   "end": "2026-12-15T14:41:09Z",
+   "label": {
+    "en": "Working",
+    "zh-TW": "進行中"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/130"
+  },
+  {
+   "problem": "quarto-example",
+   "type": "merge",
+   "start": "2026-12-15T14:08:23Z",
+   "label": {
+    "en": "Merged",
+    "zh-TW": "已合併"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/125",
+   "milestone": true
+  },
+  {
+   "problem": "coordination",
+   "type": "note",
+   "start": "2026-12-15T14:09:22Z",
+   "label": {
+    "en": "Issue-title idea sent to the workflow",
+    "zh-TW": "向工作流程提議標題寫法"
+   },
+   "url": "https://github.com/OrcaLovePenguin/Agent-Workflow-Harness/issues/122",
+   "milestone": true
+  },
+  {
+   "problem": "ramsey",
+   "type": "work",
+   "start": "2026-12-15T14:11:47Z",
+   "end": "2026-12-15T15:27:23Z",
+   "label": {
+    "en": "Working",
+    "zh-TW": "進行中"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/131"
+  },
+  {
+   "problem": "motion",
+   "type": "open",
+   "start": "2026-12-15T14:41:09Z",
+   "label": {
+    "en": "Pull request opened",
+    "zh-TW": "開出 PR"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/130"
+  },
+  {
+   "problem": "motion",
+   "type": "wait",
+   "start": "2026-12-15T14:41:09Z",
+   "end": "2026-12-15T15:21:16Z",
+   "label": {
+    "en": "Waiting",
+    "zh-TW": "等待"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/130"
+  },
+  {
+   "problem": "motion",
+   "type": "check",
+   "start": "2026-12-15T14:41:17Z",
+   "end": "2026-12-15T15:21:16Z",
+   "label": {
+    "en": "Checks passed",
+    "zh-TW": "檢查通過"
+   },
+   "url": "https://github.com/arfiligol/askr/actions/runs/49574669210/job/152649323805",
+   "outcome": "success"
+  },
+  {
+   "problem": "motion",
+   "type": "review",
+   "start": "2026-12-15T14:41:17Z",
+   "end": "2026-12-15T14:43:12Z",
+   "label": {
+    "en": "Codex review: findings",
+    "zh-TW": "Codex 審查：有發現"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/130#pullrequestreview-6353393008",
+   "outcome": "findings"
+  },
+  {
+   "problem": "coordination",
+   "type": "note",
+   "start": "2026-12-15T14:54:50Z",
+   "label": {
+    "en": "Workflow repository adopted it",
+    "zh-TW": "工作流程 repo 採納"
+   },
+   "url": "https://github.com/OrcaLovePenguin/Agent-Workflow-Harness/issues/122",
+   "milestone": true
+  },
+  {
+   "problem": "motion",
+   "type": "work",
+   "start": "2026-12-15T15:21:16Z",
+   "end": "2026-12-15T15:22:09Z",
+   "label": {
+    "en": "Fix round 1",
+    "zh-TW": "第 1 輪修正"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/130#pullrequestreview-6353393008"
+  },
+  {
+   "problem": "motion",
+   "type": "wait",
+   "start": "2026-12-15T15:22:09Z",
+   "end": "2026-12-15T15:28:33Z",
+   "label": {
+    "en": "Waiting",
+    "zh-TW": "等待"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/130"
+  },
+  {
+   "problem": "motion",
+   "type": "check",
+   "start": "2026-12-15T15:22:12Z",
+   "end": "2026-12-15T15:28:33Z",
+   "label": {
+    "en": "Checks passed",
+    "zh-TW": "檢查通過"
+   },
+   "url": "https://github.com/arfiligol/askr/actions/runs/49576310117/job/152655217083",
+   "outcome": "success"
+  },
+  {
+   "problem": "motion",
+   "type": "review",
+   "start": "2026-12-15T15:22:33Z",
+   "end": "2026-12-15T15:24:31Z",
+   "label": {
+    "en": "Codex review: findings",
+    "zh-TW": "Codex 審查：有發現"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/130#pullrequestreview-6354215863",
+   "outcome": "findings"
+  },
+  {
+   "problem": "ramsey",
+   "type": "open",
+   "start": "2026-12-15T15:27:23Z",
+   "label": {
+    "en": "Pull request opened",
+    "zh-TW": "開出 PR"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/131"
+  },
+  {
+   "problem": "ramsey",
+   "type": "wait",
+   "start": "2026-12-15T15:27:23Z",
+   "end": "2026-12-15T15:52:48Z",
+   "label": {
+    "en": "Waiting",
+    "zh-TW": "等待"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/131"
+  },
+  {
+   "problem": "ramsey",
+   "type": "check",
+   "start": "2026-12-15T15:27:31Z",
+   "end": "2026-12-15T15:30:06Z",
+   "label": {
+    "en": "Checks passed",
+    "zh-TW": "檢查通過"
+   },
+   "url": "https://github.com/arfiligol/askr/actions/runs/49576090176/job/152654414195",
+   "outcome": "success"
+  },
+  {
+   "problem": "motion",
+   "type": "work",
+   "start": "2026-12-15T15:28:33Z",
+   "end": "2026-12-15T15:32:03Z",
+   "label": {
+    "en": "Fix round 2",
+    "zh-TW": "第 2 輪修正"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/130#pullrequestreview-6354215863"
+  },
+  {
+   "problem": "motion",
+   "type": "wait",
+   "start": "2026-12-15T15:32:03Z",
+   "end": "2026-12-15T18:31:14Z",
+   "label": {
+    "en": "Waiting",
+    "zh-TW": "等待"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/130"
+  },
+  {
+   "problem": "motion",
+   "type": "check",
+   "start": "2026-12-15T15:32:06Z",
+   "end": "2026-12-15T18:31:14Z",
+   "label": {
+    "en": "Checks passed",
+    "zh-TW": "檢查通過"
+   },
+   "url": "https://github.com/arfiligol/askr/actions/runs/49615840831/job/152797401579",
+   "outcome": "success"
+  },
+  {
+   "problem": "motion",
+   "type": "review",
+   "start": "2026-12-15T15:32:36Z",
+   "end": "2026-12-15T15:34:40Z",
+   "label": {
+    "en": "Codex review: findings",
+    "zh-TW": "Codex 審查：有發現"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/130#pullrequestreview-6354418020",
+   "outcome": "findings"
+  },
+  {
+   "problem": "ramsey",
+   "type": "wait",
+   "start": "2026-12-15T15:52:48Z",
+   "end": "2026-12-15T23:02:37Z",
+   "label": {
+    "en": "Waiting",
+    "zh-TW": "等待"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/131"
+  },
+  {
+   "problem": "ramsey",
+   "type": "check",
+   "start": "2026-12-15T15:52:50Z",
+   "end": "2026-12-15T15:55:55Z",
+   "label": {
+    "en": "Checks passed",
+    "zh-TW": "檢查通過"
+   },
+   "url": "https://github.com/arfiligol/askr/actions/runs/49582387976/job/152677061977",
+   "outcome": "success"
+  },
+  {
+   "problem": "ramsey",
+   "type": "review",
+   "start": "2026-12-15T15:53:38Z",
+   "end": "2026-12-15T15:56:15Z",
+   "label": {
+    "en": "Codex review: nothing to fix",
+    "zh-TW": "Codex 審查：沒有要修的"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/131#issuecomment-7740924951",
+   "outcome": "clean"
+  },
+  {
+   "problem": "coordination",
+   "type": "note",
+   "start": "2026-12-15T15:55:05Z",
+   "label": {
+    "en": "Direction check 1 asked",
+    "zh-TW": "第 1 次方向檢查"
+   },
+   "url": "https://github.com/arfiligol/askr/issues/128#event-39461715443",
+   "milestone": true
+  },
+  {
+   "problem": "preview-math",
+   "type": "work",
+   "start": "2026-12-15T15:55:30Z",
+   "end": "2026-12-15T23:03:22Z",
+   "label": {
+    "en": "Working",
+    "zh-TW": "進行中"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/135"
+  },
+  {
+   "problem": "coordination",
+   "type": "note",
+   "start": "2026-12-15T18:30:50Z",
+   "label": {
+    "en": "I-LI answers check 1",
+    "zh-TW": "I-LI 回覆第 1 次檢查"
+   },
+   "url": "https://github.com/arfiligol/askr/issues/128#issuecomment-7745560195",
+   "milestone": true
+  },
+  {
+   "problem": "motion",
+   "type": "work",
+   "start": "2026-12-15T18:31:14Z",
+   "end": "2026-12-15T18:32:14Z",
+   "label": {
+    "en": "Fix round 3",
+    "zh-TW": "第 3 輪修正"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/130#pullrequestreview-6354418020"
+  },
+  {
+   "problem": "motion",
+   "type": "wait",
+   "start": "2026-12-15T18:32:14Z",
+   "end": "2026-12-15T20:12:09Z",
+   "label": {
+    "en": "Waiting",
+    "zh-TW": "等待"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/130"
+  },
+  {
+   "problem": "motion",
+   "type": "check",
+   "start": "2026-12-15T18:32:16Z",
+   "end": "2026-12-15T20:12:09Z",
+   "label": {
+    "en": "Checks passed",
+    "zh-TW": "檢查通過"
+   },
+   "url": "https://github.com/arfiligol/askr/actions/runs/49636530309/job/152871606713",
+   "outcome": "success"
+  },
+  {
+   "problem": "motion",
+   "type": "review",
+   "start": "2026-12-15T18:32:38Z",
+   "end": "2026-12-15T18:35:08Z",
+   "label": {
+    "en": "Codex review: findings",
+    "zh-TW": "Codex 審查：有發現"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/130#pullrequestreview-6357721947",
+   "outcome": "findings"
+  },
+  {
+   "problem": "sliders",
+   "type": "work",
+   "start": "2026-12-15T18:33:27Z",
+   "end": "2026-12-15T22:59:29Z",
+   "label": {
+    "en": "Working",
+    "zh-TW": "進行中"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/134"
+  },
+  {
+   "problem": "motion",
+   "type": "work",
+   "start": "2026-12-15T20:12:09Z",
+   "end": "2026-12-15T20:18:33Z",
+   "label": {
+    "en": "Fix round 4",
+    "zh-TW": "第 4 輪修正"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/130#pullrequestreview-6357721947"
+  },
+  {
+   "problem": "motion",
+   "type": "wait",
+   "start": "2026-12-15T20:18:33Z",
+   "end": "2026-12-15T21:49:49Z",
+   "label": {
+    "en": "Waiting",
+    "zh-TW": "等待"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/130"
+  },
+  {
+   "problem": "motion",
+   "type": "check",
+   "start": "2026-12-15T20:18:35Z",
+   "end": "2026-12-15T21:49:49Z",
+   "label": {
+    "en": "Checks passed",
+    "zh-TW": "檢查通過"
+   },
+   "url": "https://github.com/arfiligol/askr/actions/runs/49655990119/job/152941398484",
+   "outcome": "success"
+  },
+  {
+   "problem": "motion",
+   "type": "review",
+   "start": "2026-12-15T20:19:07Z",
+   "end": "2026-12-15T20:21:07Z",
+   "label": {
+    "en": "Codex review: findings",
+    "zh-TW": "Codex 審查：有發現"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/130#pullrequestreview-6359457134",
+   "outcome": "findings"
+  },
+  {
+   "problem": "coordination",
+   "type": "note",
+   "start": "2026-12-15T21:47:29Z",
+   "label": {
+    "en": "Direction check 2 asked",
+    "zh-TW": "第 2 次方向檢查"
+   },
+   "url": "https://github.com/arfiligol/askr/issues/128#event-39500513011",
+   "milestone": true
+  },
+  {
+   "problem": "coordination",
+   "type": "note",
+   "start": "2026-12-15T21:48:12Z",
+   "label": {
+    "en": "I-LI answers check 2",
+    "zh-TW": "I-LI 回覆第 2 次檢查"
+   },
+   "url": "https://github.com/arfiligol/askr/issues/128#issuecomment-7750941038",
+   "milestone": true
+  },
+  {
+   "problem": "motion",
+   "type": "work",
+   "start": "2026-12-15T21:49:49Z",
+   "end": "2026-12-15T22:15:10Z",
+   "label": {
+    "en": "Fix round 5",
+    "zh-TW": "第 5 輪修正"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/130#pullrequestreview-6359457134"
+  },
+  {
+   "problem": "motion",
+   "type": "wait",
+   "start": "2026-12-15T22:15:10Z",
+   "end": "2026-12-15T22:40:49Z",
+   "label": {
+    "en": "Waiting",
+    "zh-TW": "等待"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/130"
+  },
+  {
+   "problem": "motion",
+   "type": "check",
+   "start": "2026-12-15T22:15:13Z",
+   "end": "2026-12-15T22:40:50Z",
+   "label": {
+    "en": "Checks passed",
+    "zh-TW": "檢查通過"
+   },
+   "url": "https://github.com/arfiligol/askr/actions/runs/49665706886/job/152976063644",
+   "outcome": "success"
+  },
+  {
+   "problem": "motion",
+   "type": "review",
+   "start": "2026-12-15T22:15:42Z",
+   "end": "2026-12-15T22:18:10Z",
+   "label": {
+    "en": "Codex review: findings",
+    "zh-TW": "Codex 審查：有發現"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/130#pullrequestreview-6361242372",
+   "outcome": "findings"
+  },
+  {
+   "problem": "motion",
+   "type": "wait",
+   "start": "2026-12-15T22:40:49Z",
+   "end": "2026-12-15T22:44:32Z",
+   "label": {
+    "en": "Waiting",
+    "zh-TW": "等待"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/130"
+  },
+  {
+   "problem": "motion",
+   "type": "check",
+   "start": "2026-12-15T22:40:51Z",
+   "end": "2026-12-15T22:43:51Z",
+   "label": {
+    "en": "Checks passed",
+    "zh-TW": "檢查通過"
+   },
+   "url": "https://github.com/arfiligol/askr/actions/runs/49665715844/job/152976094085",
+   "outcome": "success"
+  },
+  {
+   "problem": "motion",
+   "type": "review",
+   "start": "2026-12-15T22:41:03Z",
+   "end": "2026-12-15T22:42:40Z",
+   "label": {
+    "en": "Codex review: nothing to fix",
+    "zh-TW": "Codex 審查：沒有要修的"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/130#issuecomment-7738687246",
+   "outcome": "clean"
+  },
+  {
+   "problem": "motion",
+   "type": "merge",
+   "start": "2026-12-15T22:44:32Z",
+   "label": {
+    "en": "Merged",
+    "zh-TW": "已合併"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/130",
+   "milestone": true
+  },
+  {
+   "problem": "sliders",
+   "type": "open",
+   "start": "2026-12-15T22:59:29Z",
+   "label": {
+    "en": "Pull request opened",
+    "zh-TW": "開出 PR"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/134"
+  },
+  {
+   "problem": "sliders",
+   "type": "wait",
+   "start": "2026-12-15T22:59:29Z",
+   "end": "2026-12-15T23:05:40Z",
+   "label": {
+    "en": "Waiting",
+    "zh-TW": "等待"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/134"
+  },
+  {
+   "problem": "sliders",
+   "type": "check",
+   "start": "2026-12-15T22:59:36Z",
+   "end": "2026-12-15T23:05:40Z",
+   "label": {
+    "en": "Checks passed",
+    "zh-TW": "檢查通過"
+   },
+   "url": "https://github.com/arfiligol/askr/actions/runs/49670129114/job/152991703477",
+   "outcome": "success"
+  },
+  {
+   "problem": "sliders",
+   "type": "review",
+   "start": "2026-12-15T22:59:37Z",
+   "end": "2026-12-15T23:00:50Z",
+   "label": {
+    "en": "Codex review: findings",
+    "zh-TW": "Codex 審查：有發現"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/134#pullrequestreview-6361793874",
+   "outcome": "findings"
+  },
+  {
+   "problem": "ramsey",
+   "type": "wait",
+   "start": "2026-12-15T23:02:37Z",
+   "end": "2026-12-15T23:59:22Z",
+   "label": {
+    "en": "Waiting",
+    "zh-TW": "等待"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/131"
+  },
+  {
+   "problem": "ramsey",
+   "type": "check",
+   "start": "2026-12-15T23:02:39Z",
+   "end": "2026-12-15T23:59:22Z",
+   "label": {
+    "en": "Checks passed",
+    "zh-TW": "檢查通過"
+   },
+   "url": "https://github.com/arfiligol/askr/actions/runs/49679048495/job/153023117591",
+   "outcome": "success"
+  },
+  {
+   "problem": "preview-math",
+   "type": "open",
+   "start": "2026-12-15T23:03:22Z",
+   "label": {
+    "en": "Pull request opened",
+    "zh-TW": "開出 PR"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/135"
+  },
+  {
+   "problem": "preview-math",
+   "type": "wait",
+   "start": "2026-12-15T23:03:22Z",
+   "end": "2026-12-15T23:10:19Z",
+   "label": {
+    "en": "Waiting",
+    "zh-TW": "等待"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/135"
+  },
+  {
+   "problem": "preview-math",
+   "type": "check",
+   "start": "2026-12-15T23:03:28Z",
+   "end": "2026-12-15T23:06:01Z",
+   "label": {
+    "en": "Checks passed",
+    "zh-TW": "檢查通過"
+   },
+   "url": "https://github.com/arfiligol/askr/actions/runs/49669744837/job/152990368154",
+   "outcome": "success"
+  },
+  {
+   "problem": "preview-math",
+   "type": "review",
+   "start": "2026-12-15T23:03:29Z",
+   "end": "2026-12-15T23:04:22Z",
+   "label": {
+    "en": "Codex review: nothing to fix",
+    "zh-TW": "Codex 審查：沒有要修的"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/135#issuecomment-7752771335",
+   "outcome": "clean"
+  },
+  {
+   "problem": "sliders",
+   "type": "work",
+   "start": "2026-12-15T23:05:40Z",
+   "end": "2026-12-15T23:17:13Z",
+   "label": {
+    "en": "Fix round 1",
+    "zh-TW": "第 1 輪修正"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/134#pullrequestreview-6361793874"
+  },
+  {
+   "problem": "preview-math",
+   "type": "wait",
+   "start": "2026-12-15T23:10:19Z",
+   "end": "2026-12-15T23:55:47Z",
+   "label": {
+    "en": "Waiting",
+    "zh-TW": "等待"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/135"
+  },
+  {
+   "problem": "preview-math",
+   "type": "check",
+   "start": "2026-12-15T23:10:22Z",
+   "end": "2026-12-15T23:13:21Z",
+   "label": {
+    "en": "Checks passed",
+    "zh-TW": "檢查通過"
+   },
+   "url": "https://github.com/arfiligol/askr/actions/runs/49670964946/job/152994660483",
+   "outcome": "success"
+  },
+  {
+   "problem": "sliders",
+   "type": "wait",
+   "start": "2026-12-15T23:17:13Z",
+   "end": "2026-12-15T23:21:19Z",
+   "label": {
+    "en": "Waiting",
+    "zh-TW": "等待"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/134"
+  },
+  {
+   "problem": "sliders",
+   "type": "check",
+   "start": "2026-12-15T23:17:15Z",
+   "end": "2026-12-15T23:21:19Z",
+   "label": {
+    "en": "Checks passed",
+    "zh-TW": "檢查通過"
+   },
+   "url": "https://github.com/arfiligol/askr/actions/runs/49672846352/job/153001292296",
+   "outcome": "success"
+  },
+  {
+   "problem": "sliders",
+   "type": "review",
+   "start": "2026-12-15T23:17:27Z",
+   "end": "2026-12-15T23:18:24Z",
+   "label": {
+    "en": "Codex review: findings",
+    "zh-TW": "Codex 審查：有發現"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/134#pullrequestreview-6362002143",
+   "outcome": "findings"
+  },
+  {
+   "problem": "sliders",
+   "type": "work",
+   "start": "2026-12-15T23:21:19Z",
+   "end": "2026-12-15T23:51:04Z",
+   "label": {
+    "en": "Fix round 2",
+    "zh-TW": "第 2 輪修正"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/134#pullrequestreview-6362002143"
+  },
+  {
+   "problem": "sliders",
+   "type": "wait",
+   "start": "2026-12-15T23:51:04Z",
+   "end": "2026-12-15T23:55:14Z",
+   "label": {
+    "en": "Waiting",
+    "zh-TW": "等待"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/134"
+  },
+  {
+   "problem": "sliders",
+   "type": "check",
+   "start": "2026-12-15T23:51:06Z",
+   "end": "2026-12-15T23:54:13Z",
+   "label": {
+    "en": "Checks passed",
+    "zh-TW": "檢查通過"
+   },
+   "url": "https://github.com/arfiligol/askr/actions/runs/49677769992/job/153018621759",
+   "outcome": "success"
+  },
+  {
+   "problem": "sliders",
+   "type": "review",
+   "start": "2026-12-15T23:51:09Z",
+   "end": "2026-12-15T23:52:03Z",
+   "label": {
+    "en": "Codex review: nothing to fix",
+    "zh-TW": "Codex 審查：沒有要修的"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/134#issuecomment-7752680358",
+   "outcome": "clean"
+  },
+  {
+   "problem": "stable-checks",
+   "type": "work",
+   "start": "2026-12-15T23:51:36Z",
+   "end": "2026-12-16T07:11:19Z",
+   "label": {
+    "en": "Working",
+    "zh-TW": "進行中"
+   },
+   "url": "https://github.com/arfiligol/askr/issues/136"
+  },
+  {
+   "problem": "sliders",
+   "type": "merge",
+   "start": "2026-12-15T23:55:14Z",
+   "label": {
+    "en": "Merged",
+    "zh-TW": "已合併"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/134",
+   "milestone": true
+  },
+  {
+   "problem": "preview-math",
+   "type": "wait",
+   "start": "2026-12-15T23:55:47Z",
+   "end": "2026-12-15T23:59:25Z",
+   "label": {
+    "en": "Waiting",
+    "zh-TW": "等待"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/135"
+  },
+  {
+   "problem": "preview-math",
+   "type": "check",
+   "start": "2026-12-15T23:55:49Z",
+   "end": "2026-12-15T23:58:57Z",
+   "label": {
+    "en": "Checks passed",
+    "zh-TW": "檢查通過"
+   },
+   "url": "https://github.com/arfiligol/askr/actions/runs/49678523829/job/153021255875",
+   "outcome": "success"
+  },
+  {
+   "problem": "ramsey",
+   "type": "review",
+   "start": "2026-12-15T23:56:03Z",
+   "end": "2026-12-15T23:58:40Z",
+   "label": {
+    "en": "Codex review: findings",
+    "zh-TW": "Codex 審查：有發現"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/131#pullrequestreview-6362428819",
+   "outcome": "findings"
+  },
+  {
+   "problem": "preview-math",
+   "type": "review",
+   "start": "2026-12-15T23:56:08Z",
+   "end": "2026-12-15T23:57:26Z",
+   "label": {
+    "en": "Codex review: nothing to fix",
+    "zh-TW": "Codex 審查：沒有要修的"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/135#issuecomment-7752771335",
+   "outcome": "clean"
+  },
+  {
+   "problem": "ramsey",
+   "type": "work",
+   "start": "2026-12-15T23:59:22Z",
+   "end": "2026-12-16T00:00:55Z",
+   "label": {
+    "en": "Fix round 1",
+    "zh-TW": "第 1 輪修正"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/131#pullrequestreview-6362428819"
+  },
+  {
+   "problem": "preview-math",
+   "type": "merge",
+   "start": "2026-12-15T23:59:25Z",
+   "label": {
+    "en": "Merged",
+    "zh-TW": "已合併"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/135",
+   "milestone": true
+  },
+  {
+   "problem": "coordination",
+   "type": "note",
+   "start": "2026-12-15T23:59:45Z",
+   "label": {
+    "en": "Portable-slides Topic closed",
+    "zh-TW": "可攜簡報 Topic 完成關閉"
+   },
+   "url": "https://github.com/arfiligol/askr/issues/82#issuecomment-7753975406",
+   "milestone": true
+  },
+  {
+   "problem": "ramsey",
+   "type": "wait",
+   "start": "2026-12-16T00:00:55Z",
+   "end": "2026-12-16T06:33:16Z",
+   "label": {
+    "en": "Waiting",
+    "zh-TW": "等待"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/131"
+  },
+  {
+   "problem": "ramsey",
+   "type": "check",
+   "start": "2026-12-16T00:00:57Z",
+   "end": "2026-12-16T00:04:20Z",
+   "label": {
+    "en": "Checks passed",
+    "zh-TW": "檢查通過"
+   },
+   "url": "https://github.com/arfiligol/askr/actions/runs/49679324311/job/153024057682",
+   "outcome": "success"
+  },
+  {
+   "problem": "ramsey",
+   "type": "review",
+   "start": "2026-12-16T00:01:10Z",
+   "end": "2026-12-16T00:09:12Z",
+   "label": {
+    "en": "Codex review: nothing to fix",
+    "zh-TW": "Codex 審查：沒有要修的"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/131#issuecomment-7740924951",
+   "outcome": "clean"
+  },
+  {
+   "problem": "ramsey",
+   "type": "merge",
+   "start": "2026-12-16T06:33:16Z",
+   "label": {
+    "en": "Merged",
+    "zh-TW": "已合併"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/131",
+   "milestone": true
+  }
+ ],
+ "counters": [
+  {
+   "label": {
+    "en": "Pull requests merged",
+    "zh-TW": "已合併的 PR"
+   },
+   "type": "merge"
+  },
+  {
+   "label": {
+    "en": "Checks passed",
+    "zh-TW": "通過的檢查"
+   },
+   "type": "check",
+   "outcome": "success"
+  },
+  {
+   "label": {
+    "en": "Review rounds",
+    "zh-TW": "審查輪數"
+   },
+   "type": "review"
+  },
+  {
+   "label": {
+    "en": "Rounds with findings",
+    "zh-TW": "有發現的輪次"
+   },
+   "type": "review",
+   "outcome": "findings"
+  }
+ ],
+ "caption": {
+  "text": {
+   "en": "From GitHub Issues, pull requests, check runs and Codex reviews of Askr.",
+   "zh-TW": "資料來自 Askr 在 GitHub 上的 Issue、PR、檢查與 Codex 審查。"
+  },
+  "url": "https://github.com/arfiligol/askr/issues/120"
+ }
+}

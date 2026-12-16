@@ -13,6 +13,16 @@ description: 瀏覽旗艦動畫簡報與科學教材，並比較 Reveal.js 配�
 [下載單檔](assets/ramsey-portable.html){.btn .askr-slides-action download=""}
 :::
 
+## 一輪 Agent 工作，縮時回放 {#agent-round}
+
+一輪 Agent 工作做了什麼、花了多久、有沒有用？這份旗艦範例用這個 repo 一輪工作的真實紀錄做成縮時回放：Issue、PR、檢查與 Codex 審查，一個問題一行，播放頭一分鐘掃過十八小時。接著加總時間花在哪裡、看審查擋下了什麼、列出還剩什麼，並說明任何 Agent 都能怎麼做出這樣一份。它用上 Askr 的縮時時間軸、步驟舞台與腳本圖形；每個事件都連到它的 GitHub 紀錄，講者備忘錄說明每個數字怎麼估。
+
+::: {.askr-slides-actions role="group" aria-label="Agent 一輪簡報操作"}
+[開啟簡報](agent-round/index.html){.btn .askr-slides-action .askr-slides-action-primary}
+[試用縮時回放](agent-round/index.html#/replay){.btn .askr-slides-action}
+[下載單檔](assets/agent-round-portable.html){.btn .askr-slides-action download=""}
+:::
+
 ## 浮動式 2Q1C {#floating-2q1c}
 
 只知道電路頻率，能推知多少局部電場資訊？本範例從兩個超導量子位元與一個可調耦合器的電路模型出發，介紹如何比較場分布。文章與簡報共用圖、公式與 Plotly 互動示範。

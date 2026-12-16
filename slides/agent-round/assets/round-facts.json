@@ -1,0 +1,319 @@
+{
+ "schema": "agent-round-facts/1",
+ "generated": "2026-12-16T07:11:19Z",
+ "usage": {
+  "source": "https://github.com/arfiligol/askr/issues/120#issuecomment-7761633189",
+  "rows": [
+   {
+    "problems": [],
+    "label": {
+     "en": "Survey of slide features",
+     "zh-TW": "盤點投影片能力"
+    },
+    "model": "Sonnet",
+    "tokens": 94607,
+    "as_written": "盤點投影片能力"
+   },
+   {
+    "problems": [],
+    "label": {
+     "en": "Physics conventions from the SCQ Design docs",
+     "zh-TW": "整理 SCQ Design 文件站的物理慣例"
+    },
+    "model": "Sonnet",
+    "tokens": 89948,
+    "as_written": "整理 SCQ Design 文件站的物理慣例"
+   },
+   {
+    "problems": [
+     "titles"
+    ],
+    "label": null,
+    "model": "Sonnet",
+    "tokens": 48401,
+    "as_written": "#119 單檔標題（PR #122）"
+   },
+   {
+    "problems": [
+     "differences"
+    ],
+    "label": null,
+    "model": "Sonnet",
+    "tokens": 74398,
+    "as_written": "#114、#116 差異標示（PR #123）"
+   },
+   {
+    "problems": [
+     "opening-look"
+    ],
+    "label": null,
+    "model": "Sonnet",
+    "tokens": 87345,
+    "as_written": "#118 單檔開場配色（PR #124）"
+   },
+   {
+    "problems": [
+     "quarto-example"
+    ],
+    "label": null,
+    "model": "Sonnet",
+    "tokens": 105228,
+    "as_written": "#115 Quarto 參考範例（PR #125）"
+   },
+   {
+    "problems": [
+     "images"
+    ],
+    "label": null,
+    "model": "Opus",
+    "tokens": 215022,
+    "as_written": "#117 圖片高度的調查與修正（PR #126）"
+   },
+   {
+    "problems": [
+     "prototype",
+     "motion"
+    ],
+    "label": null,
+    "model": "Opus",
+    "tokens": 507361,
+    "as_written": "MOT-1 原型與 MOT-2 動畫能力第 1–5 輪（PR #127、#130）"
+   },
+   {
+    "problems": [
+     "motion"
+    ],
+    "label": null,
+    "model": "Sonnet",
+    "tokens": 70358,
+    "as_written": "MOT-2 第 6 輪修正（PR #130）"
+   },
+   {
+    "problems": [
+     "ramsey"
+    ],
+    "label": null,
+    "model": "Opus",
+    "tokens": 642113,
+    "as_written": "MOT-3 Ramsey 範例的英文、繁中與交付（PR #131）"
+   },
+   {
+    "problems": [
+     "ramsey"
+    ],
+    "label": null,
+    "model": "Sonnet",
+    "tokens": 74330,
+    "as_written": "MOT-3 rebase 與審查修正（PR #131）"
+   },
+   {
+    "problems": [
+     "sliders"
+    ],
+    "label": null,
+    "model": "Sonnet",
+    "tokens": 110470,
+    "as_written": "MOT-6 滑桿不觸發翻頁（PR #134）"
+   },
+   {
+    "problems": [
+     "preview-math"
+    ],
+    "label": null,
+    "model": "Sonnet",
+    "tokens": 85754,
+    "as_written": "#132 講者預覽的公式（PR #135）"
+   }
+  ],
+  "models": {
+   "totalMillion": 2.2,
+   "opusMillion": 1.36,
+   "sonnetMillion": 0.84
+  }
+ },
+ "findings": [
+  {
+   "id": 4931224322,
+   "pull": 130,
+   "problem": "motion",
+   "priority": "P1",
+   "category": "resting",
+   "created": "2026-12-15T14:43:10Z",
+   "url": "https://github.com/arfiligol/askr/pull/130#discussion_r4931224322"
+  },
+  {
+   "id": 4931224338,
+   "pull": 130,
+   "problem": "motion",
+   "priority": "P1",
+   "category": "validation",
+   "created": "2026-12-15T14:43:10Z",
+   "url": "https://github.com/arfiligol/askr/pull/130#discussion_r4931224338"
+  },
+  {
+   "id": 4931873465,
+   "pull": 130,
+   "problem": "motion",
+   "priority": "P1",
+   "category": "resting",
+   "created": "2026-12-15T15:24:28Z",
+   "url": "https://github.com/arfiligol/askr/pull/130#discussion_r4931873465"
+  },
+  {
+   "id": 4931873485,
+   "pull": 130,
+   "problem": "motion",
+   "priority": "P1",
+   "category": "controls",
+   "created": "2026-12-15T15:24:28Z",
+   "url": "https://github.com/arfiligol/askr/pull/130#discussion_r4931873485"
+  },
+  {
+   "id": 4932034602,
+   "pull": 130,
+   "problem": "motion",
+   "priority": "P1",
+   "category": "controls",
+   "created": "2026-12-15T15:34:37Z",
+   "url": "https://github.com/arfiligol/askr/pull/130#discussion_r4932034602"
+  },
+  {
+   "id": 4934728256,
+   "pull": 130,
+   "problem": "motion",
+   "priority": "P1",
+   "category": "copies",
+   "created": "2026-12-15T18:35:06Z",
+   "url": "https://github.com/arfiligol/askr/pull/130#discussion_r4934728256"
+  },
+  {
+   "id": 4936189657,
+   "pull": 130,
+   "problem": "motion",
+   "priority": "P1",
+   "category": "copies",
+   "created": "2026-12-15T20:21:05Z",
+   "url": "https://github.com/arfiligol/askr/pull/130#discussion_r4936189657"
+  },
+  {
+   "id": 4937702016,
+   "pull": 130,
+   "problem": "motion",
+   "priority": "P1",
+   "category": "copies",
+   "created": "2026-12-15T22:18:08Z",
+   "url": "https://github.com/arfiligol/askr/pull/130#discussion_r4937702016"
+  },
+  {
+   "id": 4938172245,
+   "pull": 134,
+   "problem": "sliders",
+   "priority": "P2",
+   "category": "scripts",
+   "created": "2026-12-15T23:00:46Z",
+   "url": "https://github.com/arfiligol/askr/pull/134#discussion_r4938172245"
+  },
+  {
+   "id": 4938351792,
+   "pull": 134,
+   "problem": "sliders",
+   "priority": "P2",
+   "category": "scripts",
+   "created": "2026-12-15T23:18:22Z",
+   "url": "https://github.com/arfiligol/askr/pull/134#discussion_r4938351792"
+  },
+  {
+   "id": 4938732358,
+   "pull": 131,
+   "problem": "ramsey",
+   "priority": "P1",
+   "category": "figures",
+   "created": "2026-12-15T23:58:37Z",
+   "url": "https://github.com/arfiligol/askr/pull/131#discussion_r4938732358"
+  },
+  {
+   "id": 4938732365,
+   "pull": 131,
+   "problem": "ramsey",
+   "priority": "P1",
+   "category": "figures",
+   "created": "2026-12-15T23:58:37Z",
+   "url": "https://github.com/arfiligol/askr/pull/131#discussion_r4938732365"
+  }
+ ],
+ "categories": [
+  {
+   "id": "copies",
+   "label": {
+    "en": "Reveal's copies of a slide",
+    "zh-TW": "Reveal 複製出來的頁面"
+   },
+   "about": {
+    "en": "Print pages and scroll view copied figures the runtime had built.",
+    "zh-TW": "列印頁與捲動檢視複製了已建好的圖形。"
+   }
+  },
+  {
+   "id": "controls",
+   "label": {
+    "en": "Controls and touch",
+    "zh-TW": "控制項與觸控"
+   },
+   "about": {
+    "en": "A touch drag changed the slide; a list scroll was undone.",
+    "zh-TW": "觸控拖曳會翻頁；清單捲動被復原。"
+   }
+  },
+  {
+   "id": "resting",
+   "label": {
+    "en": "Still frames and palette changes",
+    "zh-TW": "靜止畫面與換配色"
+   },
+   "about": {
+    "en": "A figure was built with the wrong still flag or kept old colours.",
+    "zh-TW": "圖形建立時拿到錯的靜止旗標，或換配色後沿用舊色。"
+   }
+  },
+  {
+   "id": "validation",
+   "label": {
+    "en": "Checking the record",
+    "zh-TW": "檢查資料"
+   },
+   "about": {
+    "en": "A record with no time zone was accepted.",
+    "zh-TW": "缺少時區的資料也被接受。"
+   }
+  },
+  {
+   "id": "figures",
+   "label": {
+    "en": "Figures in the example deck",
+    "zh-TW": "範例裡的圖形"
+   },
+   "about": {
+    "en": "A replay stayed frozen; an arrow flipped halfway through.",
+    "zh-TW": "重播卡住；箭頭在半途反轉。"
+   }
+  },
+  {
+   "id": "scripts",
+   "label": {
+    "en": "Check scripts",
+    "zh-TW": "檢查腳本"
+   },
+   "about": {
+    "en": "The browser check assumed files that a render does not make.",
+    "zh-TW": "瀏覽器檢查假設了 render 不會產生的檔案。"
+   }
+  }
+ ],
+ "directionChecks": {
+  "problem": "motion",
+  "afterRound": [
+   3,
+   5
+  ]
+ }
+}

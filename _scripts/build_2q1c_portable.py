@@ -4,7 +4,7 @@
 This is an explicit preview command. The regular Gallery build does not call
 it or fetch packages. It uses the already-rendered `_site` for Reveal.js and
 prepares exact hash-pinned build assets. For each deck in `DECKS` (the 2Q1C
-lesson and the Ramsey flagship deck) it renders temporary self-contained
+lesson and the two flagship motion decks) it renders temporary self-contained
 copies of the two language sources, packages each starting locale, and
 refreshes the hosted slide pages with their export links. It also builds the
 HTML starter zip and its packaged example.
@@ -75,6 +75,9 @@ DECKS = (
         "floating-2q1c-portable-preview.html",
     ),
     PortableDeck("ramsey", "ramsey", "index.html", "ramsey-portable.html"),
+    PortableDeck(
+        "agent-round", "agent-round", "index.html", "agent-round-portable.html"
+    ),
 )
 
 

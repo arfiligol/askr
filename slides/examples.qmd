@@ -13,6 +13,16 @@ How can a measurement that only ever reads 0 or 1 tell us a qubit's frequency, a
 [Download the single file](assets/ramsey-portable.html){.btn .askr-slides-action download=""}
 :::
 
+## One agent round, replayed {#agent-round}
+
+What did a round of agent work do, how long did it take, and did it work? This flagship deck replays the real record of one round of this repository's work as a time-lapse: Issues, pull requests, check runs and Codex reviews, one row per problem, with a playhead that sweeps eighteen hours in a minute. It then adds up where the time went, shows what the reviews caught, lists what is left, and shows how any agent can make a deck like it. It uses Askr's time-lapse timeline, step stages and scripted figures; every event links to its GitHub record, and speaker notes say how each number is estimated.
+
+::: {.askr-slides-actions role="group" aria-label="Agent round deck actions"}
+[Open the slides](agent-round/index.html){.btn .askr-slides-action .askr-slides-action-primary}
+[Try the replay](agent-round/index.html#/replay){.btn .askr-slides-action}
+[Download the single file](assets/agent-round-portable.html){.btn .askr-slides-action download=""}
+:::
+
 ## Floating 2Q1C {#floating-2q1c}
 
 How much can a circuit's frequencies tell us about its local electric fields? This example follows two superconducting qubits and a tunable coupler from the circuit model to the quantities used to compare field distributions. The article and slides share figures, equations, and a Plotly demonstration.
