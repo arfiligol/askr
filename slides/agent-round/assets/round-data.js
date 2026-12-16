@@ -40,7 +40,7 @@
       refs: problem.refs ?? [],
       time,
       total: time.build + time.wait + time.fix,
-      delivered: events.some((event) => event.type === "merge"),
+      delivered: events.some((event) => event.type === "merge" || event.type === "release"),
       reviews: events.filter((event) => event.type === "review")
     };
   });

@@ -37,14 +37,14 @@ Agent 在 <span data-round="hours"></span> 小時內解決了 <span data-round="
 
 ```{=html}
 <div class="ar-stats">
-  <div class="ar-stat"><span class="ar-stat-value"><span data-round="delivered"></span><small> / <span data-round="problems"></span></small></span><span class="ar-stat-name">解決的問題</span><span class="ar-stat-note">一個原型與一個修正尚未合併</span></div>
+  <div class="ar-stat"><span class="ar-stat-value"><span data-round="delivered"></span><small> / <span data-round="problems"></span></small></span><span class="ar-stat-name">解決的問題</span><span class="ar-stat-note"><span data-round="merged"></span> 個由合併的 PR，一個由決定</span></div>
   <div class="ar-stat"><span class="ar-stat-value" data-round="merged"></span><span class="ar-stat-name">合併的 PR</span><span class="ar-stat-note">都有檢查與審查</span></div>
   <div class="ar-stat"><span class="ar-stat-value" data-round="rounds"></span><span class="ar-stat-name">審查輪數</span><span class="ar-stat-note">其中 <span data-round="roundsFound"></span> 輪有要修的地方</span></div>
   <div class="ar-stat"><span class="ar-stat-value"><span data-round="hours"></span><small> 小時</small></span><span class="ar-stat-name">經過時間</span><span class="ar-stat-note">從開出 Topic 到現在</span></div>
   <div class="ar-stat"><span class="ar-stat-value">≈<span data-round="tokens"></span></span><span class="ar-stat-name">用掉的 token</span><span class="ar-stat-note">僅含 subagent；Opus <span data-round="opus"></span>、Sonnet <span data-round="sonnet"></span></span></div>
 </div>
 <ol class="ar-points">
-  <li data-askr-from="0"><p><b data-round="problems"></b> 個問題中有 <b data-round="delivered"></b> 個已解決並合併。其餘是一個留作草稿的原型，以及一個還在做的修正。</p></li>
+  <li data-askr-from="0"><p><b data-round="problems"></b> 個問題中有 <b data-round="delivered"></b> 個已解決。其中 <b data-round="merged"></b> 個由合併的 PR；原型則由它要判斷的方向決定解決，草稿 PR 未合併就關閉。</p></li>
   <li data-askr-from="1"><p>Codex 在 <b data-round="rounds"></b> 輪審查中的 <b data-round="roundsFound"></b> 輪有發現。動畫能力用了 <b data-round="motionRounds"></b> 輪，還換過一次做法。</p></li>
   <li data-askr-from="2"><p>問題花的時間中，約 <b data-round="waitShare"></b>% 在等檢查、審查或決定；<b data-round="workShare"></b>% 在做事，<b data-round="fixShare"></b>% 在修正。<small>這是估計值，第 3 頁說明算法。</small></p></li>
 </ol>
@@ -59,7 +59,7 @@ Agent 在 <span data-round="hours"></span> 小時內解決了 <span data-round="
 :::
 
 ::: ar-source
-[紀錄]{.ar-tag} 數字都由縮時自己的事件算出。[用量](https://github.com/arfiligol/askr/issues/120#issuecomment-7761633189)引用自 Topic 的歷程；Lead 自己的 session 沒有計量。
+[紀錄]{.ar-tag} 數字都由縮時自己的事件算出。用量引用自 Topic 的歷程（[紀錄](https://github.com/arfiligol/askr/issues/120#issuecomment-7761633189)、[補充](https://github.com/arfiligol/askr/issues/120#issuecomment-7762815517)）；Lead 自己的 session 沒有計量。
 :::
 
 ::: footer
@@ -67,12 +67,12 @@ Agent 在 <span data-round="hours"></span> 小時內解決了 <span data-round="
 :::
 
 ::: notes
-先給答案，再放縮時。五個數字都由下一頁播放的同一份資料算出：十一個問題、九張合併的 PR、二十輪 Codex 審查、Topic 開出後約十八小時、subagent 用掉約 2.2M tokens。
+先給答案，再放縮時。五個數字都由下一頁播放的同一份資料算出：十一個問題、十張合併的 PR、二十一輪 Codex 審查、Topic 開出後約十八個半小時、subagent 用掉約 2.6M tokens。
 
 第一點一開始就在；點兩下加上另外兩點：
 
-1. 十一個問題中解決了九個。其餘兩個是原型（草稿 PR 留作參考）與「檢查結果一致」的修正（產生資料時還在做）。
-2. Codex 審查在二十輪中的九輪有發現。動畫能力的七輪中有六輪有發現，第 4 頁會看到。
+1. 十一個問題都已解決。其中十個由合併的 PR 解決。原型由它要判斷的方向決定解決：I-LI 在 2026-12-15 確認方向，草稿 PR 未合併就關閉。
+2. Codex 審查在二十一輪中的九輪有發現。動畫能力的七輪中有六輪有發現，第 4 頁會看到。
 3. 時間比例是估計，不是量測。「做事」從 Lead 開出 Issue 算起，所以包含 Issue 在有人動手之前等待的時間；第 3 頁說明。
 
 轉場：「現在看它怎麼發生。」
@@ -99,7 +99,7 @@ Agent 在 <span data-round="hours"></span> 小時內解決了 <span data-round="
 
 按播放，或在圖上拖曳來拉時間；點右邊的里程碑可以跳過去。右側的計數器數已完成的事件。
 
-可以指的地方：前一個半小時內合併的五個小問題；動畫能力那一行，一整天都被七輪審查佔著；Ramsey 課那一行，淺色居多，而且在動畫能力合併後立刻被 rebase；最後一行，產生資料時還在做。
+可以指的地方：前一個半小時內合併的五個小問題；動畫能力那一行，一整天都被七輪審查佔著；Ramsey 課那一行，淺色居多，而且在動畫能力合併後立刻被 rebase；最後一行是「檢查結果一致」的修正，在產生資料前不久才合併。
 
 轉場：「長長的淺色條才是重點，我們把它們加起來。」
 
@@ -177,20 +177,18 @@ Codex 審查留下十二項行內發現，依內容分類。每個方塊連到 G
 ### 還剩什麼 {#left data-askr-header='["下一步"]'}
 
 ::: ar-claim
-一個修正還在做、一個相依需要決定，而發布在等這兩份簡報。
+一個相依需要決定，而發布在等這份簡報。
 :::
 
 ```{=html}
 <ul class="ar-left">
-  <li><span class="ar-state">進行中</span><h4>每次結果一致的檢查</h4><p>動畫 runtime 的瀏覽器檢查偶爾因為與改動無關的原因失敗：CDN，以及兩次可能相等的播放頭讀值。<a href="https://github.com/arfiligol/askr/issues/136">#136</a> 還開著。</p></li>
   <li><span class="ar-state ar-decide">需要決定</span><h4>把瀏覽器檢查放進 CI</h4><p>這會新增相依 Playwright。Lead 的歷程寫明，會記到 Codebase Architecture Topic，當下一輪的候選（<a href="https://github.com/arfiligol/askr/issues/128#issuecomment-7745560195">歷程</a>）。</p></li>
-  <li><span class="ar-state">仍開著</span><h4>原型的草稿 PR</h4><p><a href="https://github.com/arfiligol/askr/pull/127">#127</a> 還開著，是草稿。它的 commit 已是動畫能力 <a href="https://github.com/arfiligol/askr/pull/130">#130</a> 的一部分。</p></li>
-  <li><span class="ar-state">已授權</span><h4>把這一輪發布為 v0.20.0</h4><p>I-LI 同意在 #136 與這份簡報合併後發布（<a href="https://github.com/arfiligol/askr/issues/120#issuecomment-7761671071">歷程</a>）。升版 PR、升到 main、tag 與部署都還沒做。</p></li>
+  <li><span class="ar-state">已授權</span><h4>把這一輪發布為 v0.20.0</h4><p>I-LI 同意在 #136 與這份簡報合併後發布。#136 已合併（<a href="https://github.com/arfiligol/askr/pull/138">#138</a>），只剩這份簡報（<a href="https://github.com/arfiligol/askr/issues/120#issuecomment-7761671071">歷程</a>）。升版 PR、升到 main、tag 與部署都還沒做。</p></li>
 </ul>
 ```
 
 ::: ar-done
-不在剩下的事裡：以「解決什麼問題」命名 Issue 的想法，同一天提給了工作流程的 repo，並已在那邊[採納](https://github.com/OrcaLovePenguin/Agent-Workflow-Harness/issues/122)。
+不在剩下的事裡：檢查結果一致的修正已合併（[#138](https://github.com/arfiligol/askr/pull/138)）；原型的目標由方向決定達成，[#127](https://github.com/arfiligol/askr/pull/127) 未合併就關閉；以「解決什麼問題」命名 Issue 的想法，已被工作流程 repo [採納](https://github.com/OrcaLovePenguin/Agent-Workflow-Harness/issues/122)。
 :::
 
 ::: footer
@@ -198,14 +196,12 @@ Codex 審查留下十二項行內發現，依內容分類。每個方塊連到 G
 :::
 
 ::: notes
-四項，每項連到它的紀錄。
+兩項，每項連到它的紀錄。
 
-1. 檢查結果一致的修正（#136）還在做，就是縮時的最後一行，產生資料時還在進行。
-2. 選項 C。動畫 runtime 需要的 headless 檢查可以放進 CI，但這會新增 Playwright 這個相依。這是 Codebase Architecture 流程要決定的事，不該在這一輪順手放進去。Lead 在動畫能力 Issue 的歷程寫明，會記到該 Topic 當下一輪的候選。
-3. 原型的草稿 PR 還開著，它的 commit 已是合併的動畫能力的一部分。
-4. 發布。I-LI 在 2026-12-16 明確同意：#136 與這份簡報合併後發布 v0.20.0。步驟依 repo 的 AGENTS.md：升版 PR 進 develop、用 merge commit 的升版 PR 進 main、tag 與 GitHub Release，然後 Pages 部署。這個授權不包括上層 repo 的釘選。
+1. 選項 C。動畫 runtime 需要的 headless 檢查可以放進 CI，但這會新增 Playwright 這個相依。這是 Codebase Architecture 流程要決定的事，不該在這一輪順手放進去。Lead 在動畫能力 Issue 的歷程寫明，會記到該 Topic 當下一輪的候選。
+2. 發布。I-LI 在 2026-12-16 明確同意：#136 與這份簡報合併後發布 v0.20.0；#136 已合併。步驟依 repo 的 AGENTS.md：升版 PR 進 develop、用 merge commit 的升版 PR 進 main、tag 與 GitHub Release，然後 Pages 部署。這個授權不包括上層 repo 的釘選。
 
-不在剩下的事裡：把 Issue 標題寫成「解決什麼問題」的提議，同一天送到 Agent-Workflow-Harness，已被採納並關閉。
+不在剩下的事裡：檢查結果一致的修正已合併。原型已完成：它的目標是方向決定，2026-12-15 達成，草稿 PR 未合併就關閉。把 Issue 標題寫成「解決什麼問題」的提議，同一天送到 Agent-Workflow-Harness，已被採納並關閉。
 
 轉場：「你也可以為自己的工作做一份。」
 :::

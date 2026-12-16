@@ -54,7 +54,7 @@ REPOSITORY = "arfiligol/askr"
 TOPIC = 120
 CODEX_LOGIN = "chatgpt-codex-connector"  # GraphQL drops the "[bot]" suffix.
 HARNESS_PROPOSAL = ("OrcaLovePenguin/Agent-Workflow-Harness", 122)
-USAGE_COMMENT = 7761633189
+USAGE_COMMENTS = (7761633189, 7762815517)  # the usage record, then its supplement
 ASSETS = Path(__file__).resolve().parent / "assets"
 PLAYBACK_SECONDS = 60
 
@@ -76,6 +76,9 @@ class Problem:
     issues: tuple[int, ...]
     pull: int | None
     start_issue: int  # the Issue whose first Lead history comment starts the work
+    goal_comment: int | None = (
+        None  # a history comment that records the goal met without a merge
+    )
 
 
 # The Issue #137 labels table, in its order. Labels are written for people; the
@@ -128,6 +131,7 @@ PROBLEMS = (
         (121,),
         127,
         121,
+        DIRECTION_CONFIRMED_COMMENT,
     ),
     Problem(
         "motion",
@@ -161,7 +165,7 @@ PROBLEMS = (
         "Checks that give the same answer every run",
         "每次結果一致的檢查",
         (136,),
-        None,
+        138,
         136,
     ),
 )
@@ -172,6 +176,10 @@ UNASSIGNED_USAGE = {
     "整理 SCQ Design 文件站的物理慣例": (
         "Physics conventions from the SCQ Design docs",
         "整理 SCQ Design 文件站的物理慣例",
+    ),
+    "MOT-4 Agent 縮時的第一版（PR #139）": (
+        "This deck's first pass",
+        "這份簡報的第一版",
     ),
 }
 
@@ -494,6 +502,18 @@ def events_of_problem(
                     review["url"] if review else pull["html_url"],
                 )
             )
+    if problem.goal_comment:
+        goal = gh(f"repos/{REPOSITORY}/issues/comments/{problem.goal_comment}")
+        events.append(
+            point(
+                problem.id,
+                "release",
+                parse_time(goal["created_at"]),
+                label("Goal met: direction confirmed", "目標達成：方向確認"),
+                goal["html_url"],
+                milestone=True,
+            )
+        )
     if merged:
         events.append(
             point(
@@ -720,43 +740,52 @@ def round_facts(
 
 
 def usage_from_history() -> dict[str, Any]:
-    """The token table of the "本輪用量紀錄" comment, row by row, as written.
+    """The token tables of the "本輪用量紀錄" comments, row by row, as written.
 
     A row's problems come from the `PR #n` it names; a row that names none is
     matched by its text in `UNASSIGNED_USAGE`. Nothing is summed except by the
-    slides, and the model totals are the comment's own words.
+    slides, and the model totals are the last comment's own words.
     """
-    comment = gh(f"repos/{REPOSITORY}/issues/comments/{USAGE_COMMENT}")
+    comments = [
+        gh(f"repos/{REPOSITORY}/issues/comments/{comment_id}")
+        for comment_id in USAGE_COMMENTS
+    ]
     by_pull = {p.pull: p.id for p in PROBLEMS if p.pull}
     rows = []
-    for line in comment["body"].splitlines():
-        cells = [c.strip() for c in line.strip("|").split("|")]
-        if len(cells) != 3 or not cells[2].replace(",", "").isdigit():
-            continue
-        work, model, tokens = cells
-        pulls = (
-            [int(n) for n in re.findall(r"#(\d+)", work.split("（", 1)[-1])]
-            if "PR" in work
-            else []
-        )
-        problems = sorted(
-            {by_pull[n] for n in pulls if n in by_pull},
-            key=[p.id for p in PROBLEMS].index,
-        )
-        words = UNASSIGNED_USAGE.get(work)
-        rows.append(
-            {
-                "problems": problems,
-                "label": label(*words) if words else None,
-                "model": model,
-                "tokens": int(tokens.replace(",", "")),
-                "as_written": work,
-            }
-        )
+    for comment in comments:
+        for line in comment["body"].splitlines():
+            row = usage_row(line, by_pull)
+            if row:
+                rows.append(row)
     return {
-        "source": comment["html_url"],
+        "sources": [c["html_url"] for c in comments],
         "rows": rows,
-        "models": models_total(comment["body"]),
+        "models": models_total(comments[-1]["body"]),
+    }
+
+
+def usage_row(line: str, by_pull: dict[int, str]) -> dict[str, Any] | None:
+    """One row of a usage table, or None for any other line."""
+    cells = [c.strip() for c in line.strip("|").split("|")]
+    if len(cells) != 3 or not cells[2].replace(",", "").isdigit():
+        return None
+    work, model, tokens = cells
+    pulls = (
+        [int(n) for n in re.findall(r"#(\d+)", work.split("（", 1)[-1])]
+        if "PR" in work
+        else []
+    )
+    problems = sorted(
+        {by_pull[n] for n in pulls if n in by_pull},
+        key=[p.id for p in PROBLEMS].index,
+    )
+    words = UNASSIGNED_USAGE.get(work)
+    return {
+        "problems": problems,
+        "label": label(*words) if words else None,
+        "model": model,
+        "tokens": int(tokens.replace(",", "")),
+        "as_written": work,
     }
 
 

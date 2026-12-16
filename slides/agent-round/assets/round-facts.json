@@ -1,8 +1,11 @@
 {
  "schema": "agent-round-facts/1",
- "generated": "2026-12-16T07:11:19Z",
+ "generated": "2026-12-16T07:31:08Z",
  "usage": {
-  "source": "https://github.com/arfiligol/askr/issues/120#issuecomment-7761633189",
+  "sources": [
+   "https://github.com/arfiligol/askr/issues/120#issuecomment-7761633189",
+   "https://github.com/arfiligol/askr/issues/120#issuecomment-7762815517"
+  ],
   "rows": [
    {
     "problems": [],
@@ -123,12 +126,31 @@
     "model": "Sonnet",
     "tokens": 85754,
     "as_written": "#132 講者預覽的公式（PR #135）"
+   },
+   {
+    "problems": [
+     "stable-checks"
+    ],
+    "label": null,
+    "model": "Sonnet",
+    "tokens": 104554,
+    "as_written": "MOT-7 檢查腳本穩定（PR #138）"
+   },
+   {
+    "problems": [],
+    "label": {
+     "en": "This deck's first pass",
+     "zh-TW": "這份簡報的第一版"
+    },
+    "model": "Sonnet",
+    "tokens": 333982,
+    "as_written": "MOT-4 Agent 縮時的第一版（PR #139）"
    }
   ],
   "models": {
-   "totalMillion": 2.2,
+   "totalMillion": 2.6,
    "opusMillion": 1.36,
-   "sonnetMillion": 0.84
+   "sonnetMillion": 1.28
   }
  },
  "findings": [

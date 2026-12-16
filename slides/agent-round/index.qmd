@@ -37,14 +37,14 @@ Agents solved <span data-round="delivered"></span> of <span data-round="problems
 
 ```{=html}
 <div class="ar-stats">
-  <div class="ar-stat"><span class="ar-stat-value"><span data-round="delivered"></span><small> of <span data-round="problems"></span></small></span><span class="ar-stat-name">Problems solved</span><span class="ar-stat-note">A prototype and one fix are not merged</span></div>
+  <div class="ar-stat"><span class="ar-stat-value"><span data-round="delivered"></span><small> of <span data-round="problems"></span></small></span><span class="ar-stat-name">Problems solved</span><span class="ar-stat-note"><span data-round="merged"></span> by merged PRs, one by a decision</span></div>
   <div class="ar-stat"><span class="ar-stat-value" data-round="merged"></span><span class="ar-stat-name">Pull requests merged</span><span class="ar-stat-note">Each with checks and a review</span></div>
   <div class="ar-stat"><span class="ar-stat-value" data-round="rounds"></span><span class="ar-stat-name">Review rounds</span><span class="ar-stat-note"><span data-round="roundsFound"></span> found something to fix</span></div>
   <div class="ar-stat"><span class="ar-stat-value"><span data-round="hours"></span><small> h</small></span><span class="ar-stat-name">Elapsed</span><span class="ar-stat-note">From opening the Topic to now</span></div>
   <div class="ar-stat"><span class="ar-stat-value">≈<span data-round="tokens"></span></span><span class="ar-stat-name">Tokens used</span><span class="ar-stat-note">Subagents only; Opus <span data-round="opus"></span>, Sonnet <span data-round="sonnet"></span></span></div>
 </div>
 <ol class="ar-points">
-  <li data-askr-from="0"><p><b data-round="delivered"></b> of <b data-round="problems"></b> problems are solved and merged. The rest is a prototype kept as a draft and one fix still in progress.</p></li>
+  <li data-askr-from="0"><p><b data-round="delivered"></b> of <b data-round="problems"></b> problems are solved. <b data-round="merged"></b> by a merged PR; the prototype by the direction decision it was built for, and its draft PR was closed unmerged.</p></li>
   <li data-askr-from="1"><p>Codex found something in <b data-round="roundsFound"></b> of <b data-round="rounds"></b> review rounds. The motion runtime took <b data-round="motionRounds"></b> rounds and one change of approach.</p></li>
   <li data-askr-from="2"><p>About <b data-round="waitShare"></b>% of the problem time was waiting on checks, review or a decision; <b data-round="workShare"></b>% was working and <b data-round="fixShare"></b>% fixing.<small>Estimates: slide 3 says how.</small></p></li>
 </ol>
@@ -59,7 +59,7 @@ Agents solved <span data-round="delivered"></span> of <span data-round="problems
 :::
 
 ::: ar-source
-[Record]{.ar-tag} Counts come from the replay's own events. [Usage](https://github.com/arfiligol/askr/issues/120#issuecomment-7761633189) is quoted from the Topic's history; the Lead's own session is not metered.
+[Record]{.ar-tag} Counts come from the replay's own events. Usage is quoted from the Topic's history ([record](https://github.com/arfiligol/askr/issues/120#issuecomment-7761633189), [supplement](https://github.com/arfiligol/askr/issues/120#issuecomment-7762815517)); the Lead's own session is not metered.
 :::
 
 ::: footer
@@ -67,12 +67,12 @@ What did this round deliver?
 :::
 
 ::: notes
-Give the answer before the replay. Five numbers, all computed from the same data file that the next slide plays: eleven problems, nine merged pull requests, twenty Codex review rounds, about eighteen hours since the Topic opened, and about 2.2 million tokens used by subagents.
+Give the answer before the replay. Five numbers, all computed from the same data file that the next slide plays: eleven problems, ten merged pull requests, twenty-one Codex review rounds, about eighteen and a half hours since the Topic opened, and about 2.6 million tokens used by subagents.
 
 The first point is there at the start; two clicks add the other two:
 
-1. Nine of eleven problems are solved. The other two are the prototype, whose draft pull request stays open as a reference, and the check-stability fix, still in progress when the data was generated.
-2. Codex review found something in nine of twenty rounds. Six of the seven rounds on the motion runtime had findings; slide 4 shows them.
+1. All eleven problems are solved. Ten by a merged pull request. The prototype was solved by the direction decision it was built for: I-LI confirmed the direction on 2026-12-15 and its draft pull request was closed unmerged.
+2. Codex review found something in nine of twenty-one rounds. Six of the seven rounds on the motion runtime had findings; slide 4 shows them.
 3. The time split is an estimate, not a measurement. "Working" starts when the Lead opened the Issue, so it includes time an Issue waited before anyone started; slide 3 explains.
 
 Transition: "Now watch it happen."
@@ -99,7 +99,7 @@ This is the whole round at about 1,000 times speed: eighteen hours in one minute
 
 Press Play, or drag across the plot to scrub. Pick a milestone in the list to jump to it. The counters on the right count finished events.
 
-Things to point at: five small problems that merged within the first hour and a half; the motion row that fills most of the day with seven review rounds; the Ramsey lesson, whose bar is mostly light and which was rebased right after the motion runtime merged; the last row, still working when the data was generated.
+Things to point at: five small problems that merged within the first hour and a half; the motion row that fills most of the day with seven review rounds; the Ramsey lesson, whose bar is mostly light and which was rebased right after the motion runtime merged; the last row, the check-stability fix, which merged shortly before the data was generated.
 
 Transition: "The long light bars are the story. Let's add them up."
 
@@ -177,20 +177,18 @@ Common misconception: a finding is not a failure. Codex found real problems the 
 ### What is left {#left data-askr-header='["Next"]'}
 
 ::: ar-claim
-One fix is in progress, one dependency needs a decision, and the release waits for these two decks.
+One dependency needs a decision, and the release waits for this deck.
 :::
 
 ```{=html}
 <ul class="ar-left">
-  <li><span class="ar-state">In progress</span><h4>Checks that give the same answer every run</h4><p>The browser check of the motion runtime failed now and then for reasons unrelated to the change: a CDN and two playhead readings that could tie. <a href="https://github.com/arfiligol/askr/issues/136">#136</a> is open.</p></li>
   <li><span class="ar-state ar-decide">Needs a decision</span><h4>Run the browser checks in CI</h4><p>This adds a dependency, Playwright. The Lead's history says it goes to the Codebase Architecture Topic as a candidate for the next round (<a href="https://github.com/arfiligol/askr/issues/128#issuecomment-7745560195">history</a>).</p></li>
-  <li><span class="ar-state">Still open</span><h4>The prototype's draft pull request</h4><p><a href="https://github.com/arfiligol/askr/pull/127">#127</a> is still open as a draft. Its commits are part of the motion change, <a href="https://github.com/arfiligol/askr/pull/130">#130</a>.</p></li>
-  <li><span class="ar-state">Authorised</span><h4>Publish the round as v0.20.0</h4><p>I-LI approved it once #136 and this deck merge (<a href="https://github.com/arfiligol/askr/issues/120#issuecomment-7761671071">history</a>). The version PR, promotion to main, tag and deploy are still to do.</p></li>
+  <li><span class="ar-state">Authorised</span><h4>Publish the round as v0.20.0</h4><p>I-LI approved it once #136 and this deck merge. #136 is merged (<a href="https://github.com/arfiligol/askr/pull/138">#138</a>); this deck is the last one (<a href="https://github.com/arfiligol/askr/issues/120#issuecomment-7761671071">history</a>). The version PR, promotion to main, tag and deploy are still to do.</p></li>
 </ul>
 ```
 
 ::: ar-done
-Not left: the idea of naming Issues by the problem they solve was sent to the workflow repository on the same day and [adopted there](https://github.com/OrcaLovePenguin/Agent-Workflow-Harness/issues/122).
+Not left: the check-stability fix is merged ([#138](https://github.com/arfiligol/askr/pull/138)); the prototype's goal was met by the direction decision and [#127](https://github.com/arfiligol/askr/pull/127) was closed unmerged; the idea of naming Issues by the problem they solve was [adopted](https://github.com/OrcaLovePenguin/Agent-Workflow-Harness/issues/122) by the workflow repository.
 :::
 
 ::: footer
@@ -198,14 +196,12 @@ What is left?
 :::
 
 ::: notes
-Four items, each linked to its record.
+Two items, each linked to its record.
 
-1. The check-stability fix (#136) is still in progress. It is the last row of the replay, still working when the data was generated.
-2. Option C. The headless checks that the motion runtime needs could run in CI, but that adds Playwright, a new dependency. That is a decision for the Codebase Architecture process, not something this round should slip in. The Lead's history on the motion Issue says it goes to that Topic as a candidate for the next round.
-3. The prototype's draft pull request is still open. Its commits are part of the merged motion change.
-4. The release. The Human gave an explicit go-ahead on 2026-12-16 for v0.20.0 once #136 and this deck merge. The steps follow the repository's AGENTS.md: a version pull request into develop, a promotion pull request into main with a merge commit, a tag and a release, and the Pages deploy. The authorisation does not cover the parent repository's pinned pointer.
+1. Option C. The headless checks that the motion runtime needs could run in CI, but that adds Playwright, a new dependency. That is a decision for the Codebase Architecture process, not something this round should slip in. The Lead's history on the motion Issue says it goes to that Topic as a candidate for the next round.
+2. The release. The Human gave an explicit go-ahead on 2026-12-16 for v0.20.0 once #136 and this deck merge; #136 has merged. The steps follow the repository's AGENTS.md: a version pull request into develop, a promotion pull request into main with a merge commit, a tag and a release, and the Pages deploy. The authorisation does not cover the parent repository's pinned pointer.
 
-Not left: the proposal to write Issue titles as the problem they solve went to Agent-Workflow-Harness on the same day, where it was accepted and closed.
+Not left: the check-stability fix is merged. The prototype is done: its goal was the direction decision, met on 2026-12-15, and its draft pull request was closed unmerged. The proposal to write Issue titles as the problem they solve went to Agent-Workflow-Harness on the same day, where it was accepted and closed.
 
 Transition: "You can do the same for your own work."
 :::

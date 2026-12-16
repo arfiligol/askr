@@ -7,7 +7,7 @@
  "timezone": "Asia/Taipei",
  "interval": {
   "start": "2026-12-15T12:50:39Z",
-  "end": "2026-12-16T07:11:19Z"
+  "end": "2026-12-16T07:31:08Z"
  },
  "playback": 60,
  "coordination": {
@@ -223,6 +223,11 @@
      "kind": "issue",
      "number": 136,
      "url": "https://github.com/arfiligol/askr/issues/136"
+    },
+    {
+     "kind": "pr",
+     "number": 138,
+     "url": "https://github.com/arfiligol/askr/pull/138"
     }
    ]
   }
@@ -705,6 +710,17 @@
    "label": {
     "en": "Direction confirmed",
     "zh-TW": "I-LI 確認方向"
+   },
+   "url": "https://github.com/arfiligol/askr/issues/120#issuecomment-7737668857",
+   "milestone": true
+  },
+  {
+   "problem": "prototype",
+   "type": "release",
+   "start": "2026-12-15T14:07:06Z",
+   "label": {
+    "en": "Goal met: direction confirmed",
+    "zh-TW": "目標達成：方向確認"
    },
    "url": "https://github.com/arfiligol/askr/issues/120#issuecomment-7737668857",
    "milestone": true
@@ -1451,12 +1467,12 @@
    "problem": "stable-checks",
    "type": "work",
    "start": "2026-12-15T23:51:36Z",
-   "end": "2026-12-16T07:11:19Z",
+   "end": "2026-12-16T06:56:41Z",
    "label": {
     "en": "Working",
     "zh-TW": "進行中"
    },
-   "url": "https://github.com/arfiligol/askr/issues/136"
+   "url": "https://github.com/arfiligol/askr/pull/138"
   },
   {
    "problem": "sliders",
@@ -1593,6 +1609,62 @@
     "zh-TW": "已合併"
    },
    "url": "https://github.com/arfiligol/askr/pull/131",
+   "milestone": true
+  },
+  {
+   "problem": "stable-checks",
+   "type": "open",
+   "start": "2026-12-16T06:56:41Z",
+   "label": {
+    "en": "Pull request opened",
+    "zh-TW": "開出 PR"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/138"
+  },
+  {
+   "problem": "stable-checks",
+   "type": "wait",
+   "start": "2026-12-16T06:56:41Z",
+   "end": "2026-12-16T07:01:14Z",
+   "label": {
+    "en": "Waiting",
+    "zh-TW": "等待"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/138"
+  },
+  {
+   "problem": "stable-checks",
+   "type": "check",
+   "start": "2026-12-16T06:56:47Z",
+   "end": "2026-12-16T07:00:16Z",
+   "label": {
+    "en": "Checks passed",
+    "zh-TW": "檢查通過"
+   },
+   "url": "https://github.com/arfiligol/askr/actions/runs/49739260528/job/153223763800",
+   "outcome": "success"
+  },
+  {
+   "problem": "stable-checks",
+   "type": "review",
+   "start": "2026-12-16T06:56:50Z",
+   "end": "2026-12-16T06:58:48Z",
+   "label": {
+    "en": "Codex review: nothing to fix",
+    "zh-TW": "Codex 審查：沒有要修的"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/138#issuecomment-7762101456",
+   "outcome": "clean"
+  },
+  {
+   "problem": "stable-checks",
+   "type": "merge",
+   "start": "2026-12-16T07:01:14Z",
+   "label": {
+    "en": "Merged",
+    "zh-TW": "已合併"
+   },
+   "url": "https://github.com/arfiligol/askr/pull/138",
    "milestone": true
   }
  ],
