@@ -1,93 +1,40 @@
 ---
 title: Claude 成品版
-description: 把 Askr 簡報發布成 Claude 成品。頁面只含你的投影片，函式庫從 CDN 以固定版本載入。
+description: 直接為 Claude 成品集撰寫簡報。
 ---
 
-Askr 簡報要發布成 Claude 成品，HTML 檔必須小到能讀完，且所有函式庫都從 CDN 載入。成品版就是這樣的檔案。可以從 HTML 樣板做，也可以把 Quarto 輸出的簡報轉換；兩條路的結果都是一個檔案，除了 CDN 連結，內容只有你自己的簡報。
+## 什麼時候使用 {#when}
 
-## 什麼時候用 {#when}
+觀眾有網路，且會在 Claude 成品集觀看簡報時，選擇這個版本。撰寫前先確認 需要哪些成品。Quarto 文章與簡報、離線 HTML 和 Claude 成品可以一起交付。
 
-簡報要放進沙箱檢視器（例如 Claude 成品集）顯示，而且觀眾有網路時，用成品版。
+## 直接撰寫成品 {#make}
 
-Claude 的成品工具規定：Agent 發布自己沒寫的檔案前，必須讀完整個檔案。[離線單檔](authoring-advanced.qmd#quarto-portable)內嵌 MathJax 與 Reveal.js，約 14 MB，沒有 Agent 讀得完。成品版把這些函式庫移出檔案：Reveal.js、MathJax 與 Askr runtime 從 `cdn.jsdelivr.net/npm` 以固定版本載入，檔案裡只有投影片。
+1. 下載對應 Askr 版本的樣板。以下範例固定使用 0.19.0。
 
-| 你要的 | 用 |
-| --- | --- |
-| 在 Claude 成品或類似的沙箱檢視器顯示簡報 | **本頁** |
-| 沒有網路也能放映，或要用講者檢視 | [離線單檔](authoring-advanced.qmd#quarto-portable) |
-| 放在自己架的網站上 | [Quarto](authoring-quarto.qmd) 原本的輸出 |
+   ```bash
+   curl -fsSL -o talk-claude.html https://cdn.jsdelivr.net/npm/askr-slides@0.19.0/dist/artifact-template.html
+   ```
 
-## 怎麼做 {#make}
+2. 讀完樣板，更新 `<title>`，再把 `.reveal .slides` 中的四個 `<section>` 換成自己的投影片，保留穩定的 ID、頁首路徑、頁尾問題與講者備註。投影片語法參考[獨立 HTML 教學](authoring-html.qmd)，動畫參考[動態與時間軸](authoring-motion.qmd)。需要 Plotly 時，啟用固定版本的腳本。
+3. Reveal.js、MathJax 與 Askr runtime 維持固定版本的 CDN 網址。依各自的教學另外撰寫 Quarto 與離線來源，再依[離線流程](authoring-html.qmd)封裝。
+4. 比較各版本的投影片順序、標題、公式、圖表、備註與主題設定。在各自支援的檢視器測試互動。
 
-Askr 的 runtime 與主題是 npm 套件 [`askr-slides`](https://www.npmjs.com/package/askr-slides)，版本號跟隨 Askr 的發行版：Askr `X.Y.Z` 對應 `askr-slides@X.Y.Z`。下面的範例都固定在 `0.19.0`，請換成你使用的 Askr 版本。
+## 用 Claude 成品工具發布 {#publish}
 
-### HTML 路線 {#html-path}
+1. 檢查檔案大小與 CDN 引用。樣板約 7 KB，確認 npm 上已有指定版本。
+2. 發布前用 Read 工具讀完整個 HTML。成品工具要求 Agent 讀過自己沒有撰寫的每個發布檔案。
+3. 先呼叫成品工具的 `guide`，再發布 HTML 成品並提供連結。成品預設為私人。
+4. 開啟成品，檢查版面、換頁、公式、動畫與時間軸，回報檢視器的限制。
 
-下載樣板，再把四張範例投影片換成你的內容。
+## 給 Agent 的範例指令
 
-```bash
-curl -fsSL -o deck.html https://cdn.jsdelivr.net/npm/askr-slides@0.19.0/dist/artifact-template.html
-```
+> 請為同一堂課交付 Quarto 文章與簡報、離線 HTML，以及 Claude 成品。依各自的 Askr 教學撰寫來源，維持投影片 ID、內容、公式與視覺角色一致。在各自的檢視器檢查，並回報差異。
 
-樣板約 7 KB，從頭讀一遍就是整個檔案。依序有：
-
-- `<head>`：Reveal.js 與 Askr 主題的樣式表、MathJax、主題初始化 script，每一項都來自固定版本的 CDN 網址；
-- `<body>`：投影片，是 `.reveal .slides` 裡的 `<section>`；
-- 結尾的三個 script：Reveal.js、Reveal 設定、Askr runtime；最後是範例圖形自己的 script。
-
-修改 `<title>` 與各個 `<section>`。投影片的寫法與[獨立 HTML 教學](authoring-html.qmd)相同：固定的 `id`、`data-askr-header`、`.footer` 問句與講者備註。動畫（步驟舞台、腳本圖形、時間軸）與[動畫與縮時回放](authoring-motion.qmd)相同；圖形的 `<script>` 要放在 Askr runtime script 之後，樣板就是這樣放。投影片若用 Plotly，取消 `<head>` 裡 Plotly 那一行的註解，它會從同一個 CDN 載入固定版本的 basic 套件（瀏覽器檢查沒有涵蓋 Plotly 簡報）。
-
-### Quarto 路線 {#quarto-path}
-
-用 `askr-revealjs` 格式渲染簡報（不要加 `embed-resources`），再轉換輸出的頁面。
-
-```bash
-quarto render deck.qmd --to askr-revealjs
-curl -fsSL -o build_artifact_html.py https://cdn.jsdelivr.net/npm/askr-slides@0.19.0/dist/tools/build_artifact_html.py
-python3 build_artifact_html.py deck.html -o deck-artifact.html
-```
-
-轉換腳本到專案的 Askr 擴充（`_extensions/askr/`）讀出要載入的版本，只需要 Python 3.12。它改寫頁面：
-
-- Reveal.js、它的搜尋與縮放外掛、MathJax、Askr runtime 與主題，都改從固定版本的 CDN 網址載入。Quarto 自己的外掛（選單、行標示、支援、PDF 匯出）改從 `askr-slides` 套件載入，套件裡有這些檔案。
-- 你自己的 script、樣式表與圖片都內嵌，所以結果是一個檔案。
-- 講者備註外掛、剪貼簿與提示卡函式庫，以及指向另一種語言版本的連結，都會移除。
-
-同一條規則涵蓋頁面裡的每一種參照（屬性、`style` 屬性、CSS 的 `url()`、`@import`、`image-set()`、`srcset`、SVG）：簡報旁邊的檔案會內嵌，`data:` 網址、`#錨點`與固定版本的 `cdn.jsdelivr.net/npm` 網址保留，其他一律（例如遠端的圖片或字型）停止建置並指出網址。腳本會印出檔案載入的每個網址；有函式庫沒有 CDN，或簡報用了頁籤與程式碼複製按鈕，就會停止。腳本也在 Askr 原始碼庫的 `_scripts/build_artifact_html.py`。
-
-### 用 Claude 的成品工具發布 {#publish}
-
-以下是 Agent 的步驟。順序很重要：先檢查檔案再發布，因為成品工具要求 Agent 讀過檔案。
-
-1. **建置**：用上面的 HTML 路線或 Quarto 路線產生檔案，命名為 `deck-artifact.html`（HTML 路線用 `deck.html`）。
-2. **確認檔案只含它自己的簡報。**
-   - 執行 `wc -c deck-artifact.html`。樣板約 7 KB；Quarto 簡報的大小就是它自己圖形 script 的大小（旗艦的 Ramsey 簡報約 230 KB）。
-   - 列出檔案載入的來源：`grep -oE '(src|href)="https?://[^"]*"' deck-artifact.html | sort -u`。每一行都必須以 `https://cdn.jsdelivr.net/npm/` 開頭，並帶有 `@5.1.0` 這樣的版本。轉換腳本已經拒絕其他來源。
-   - 用 Read 工具讀完整個檔案。剩下的是作者自己的投影片、樣式與圖形 script。沒讀過的檔案不要發布，也不要發布離線單檔。
-3. **發布**：用成品工具。先呼叫它的 `guide`，再把檔案發布成 HTML 成品，並把連結交給使用者。成品一開始是私人的，要不要分享由使用者決定。
-4. **確認**：依下一節檢查，並回報你看到的結果。
+也可以另外要求 ChatGPT 作品集版本。先確認可用的發布工具與目前限制，再選擇範本並驗證相容性。
 
 ## 限制 {#limits}
 
-- **需要網路。** 頁面開啟時才從 jsDelivr 載入 Reveal.js、MathJax、主題與 runtime。離線時頁面沒有樣式、也看不到投影片。網址裡的版本必須已發布在 npm，沒發布的版本會回 404。
-- **沒有講者檢視。** 工具列的講者檢視按鈕會隱藏。Reveal 的講者頁面無法從 jsDelivr 載入（jsDelivr 以純文字回應 HTML），成品檢視器也擋彈出視窗。講者備註仍在檔案裡，但不會顯示。要帶備註放映，請用[離線單檔](authoring-advanced.qmd#quarto-portable)。
-- **MathJax 的語音與點字關閉。** 它們在 Worker 裡從 CDN 取規則，只允許連回自己網域的檢視器會擋掉。公式照常排版，`\class` 強調色可用，只是沒有語音描述。
-- **一個檔案一種語言。** 指向另一種語言版本的連結會移除。每種語言各發布成一個成品。
-- **Quarto 的功能若需要被移除的函式庫，建置會停止：** 頁籤與程式碼複製按鈕。註腳與引用的提示卡不會出現。
-- **不支援本機背景影片。** 影片檔太大，無法內嵌；Reveal 又用逗號切開背景影片清單，`data:` 網址行不通。除非每一項都是固定版本的 `cdn.jsdelivr.net/npm` 網址，否則轉換腳本遇到 `data-background-video` 就會停止。有影片的簡報請用[離線單檔](authoring-advanced.qmd#quarto-portable)。
-- **單檔最多 16 MiB。** 超過時轉換腳本會停止。圖片以 `data:` 網址內嵌，大圖片會佔用這個額度。
-- **它符合的規則。** 成品工具要求 Agent 讀完自己沒寫、但要發布的每個檔案。函式庫不是被發布的檔案：它們留在 CDN，用版本固定，也能在套件網址讀到。被發布的是簡報，是 Agent 自己寫或轉換、並且讀過的檔案。
-
-## 怎麼確認做對了 {#check}
-
-打開成品，或用有網路的瀏覽器打開檔案：
-
-1. 投影片有樣式：標題頁、頁首、頁尾，以及頂端的工具列（目錄、上一張與下一張、主題選單、深色模式與全螢幕）。
-2. 方向鍵可以換頁。
-3. 公式已排版，不是原始 TeX。`\class{askr-hl-1}{…}` 的部分有強調色。
-4. 腳本圖形會動，時間軸會播放。
-5. 主題選單能換配色，深色模式按鈕能換亮暗。
-
-投影片沒有樣式或公式顯示成原始 TeX 時，打開瀏覽器主控台：`askr-slides@…` 出現 404，表示該版本還沒發布；請求被擋，表示檢視器的政策不允許那個來源。
-
-在 Askr 原始碼庫，`check_slide_motion.py --portable` 會在沙箱框架裡開啟樣板與轉換後的 Ramsey 簡報，框架的內容安全政策與 Claude 的相近（script、樣式與字型只能來自 jsDelivr npm；只能連回頁面自己的網域；擋彈出視窗）。它用本機副本回應 CDN 請求，不需要網路；出現主控台錯誤、政策違規或對其他來源的請求時就會失敗。
+- 成品需要網路，才能從 jsDelivr 載入固定版本的函式庫。尚未發布的版本會回傳 404。
+- 成品檢視器擋住彈出視窗，因此隱藏講者檢視。備註仍保留在來源檔。需要講者檢視時請用[離線檔](authoring-html.qmd)。
+- MathJax 語音與點字需要 Worker 請求，檢視器會擋住。公式與 `\class` 強調色仍可使用。
+- 每種語言分別發布。成品工具的單檔上限為 16 MiB。

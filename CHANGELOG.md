@@ -7,16 +7,11 @@ derive from these entries; an Unreleased entry is not a published release.
 
 ### Added
 
-- Publish a deck as a Claude artifact. The new npm package `askr-slides` (built
-  from `packages/askr-slides/`; first published by hand, then by GitHub Release
-  through npm Trusted Publishing) carries Askr's slide theme, runtime and Quarto's
-  Reveal plugins, so a deck loads them, Reveal.js and MathJax from jsDelivr at
-  pinned versions and its HTML holds only its own slides. `dist/artifact-template.html`
-  is the HTML-authoring page; `_scripts/build_artifact_html.py` (also in the
-  package) converts a rendered `askr-revealjs` deck the same way. The new guide
-  `slides/delivery-artifact.qmd` (with a Traditional Chinese twin) covers when to
-  use it, how an agent publishes it, and its limits: it needs the network, has no
-  Presenter View, turns off MathJax speech and braille, and is one language per file.
+- Author a Claude artifact directly from `askr-slides`’ HTML template. The
+  template loads the shared Askr theme and runtime, Reveal.js and MathJax from
+  pinned jsDelivr URLs. The bilingual guide explains how to plan separate
+  deliverables and compare them slide by slide. Claude artifacts require a
+  network connection and omit Presenter View and MathJax speech and braille.
 - Make slides move when motion explains a change. `askr-revealjs` and the
   standalone starter gain step stages (`data-askr-steps`, `data-askr-from` and
   empty `.askr-cue` fragments), scripted figures through

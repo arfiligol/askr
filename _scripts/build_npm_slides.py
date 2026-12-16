@@ -12,10 +12,7 @@ second runtime:
 - `askr-slides.js` is the eight `slides-*.html` fragments the HTML starter
   pastes into a page (markup, styles and scripts), in the same order.
 - `askr-theme-init.js` is `slides-theme-init.html`, which runs in the head.
-- `quarto/` holds the Quarto Reveal plugins a rendered `askr-revealjs` deck
-  loads and npm does not carry.
 - `artifact-template.html` is the HTML-authoring page, with the versions filled in.
-- `tools/build_artifact_html.py` turns a rendered Quarto deck into the same form.
 
 `dist/` is not committed: it is built from sources that are, so a copy in git
 could only go stale. The publish workflow and the browser check build it.
@@ -44,7 +41,6 @@ from askr_build import (
     PLOTLY_VERSION,
     QUARTO_VERSION,
     REVEAL_VERSION,
-    ROOT,
     SLIDE_FRAGMENTS,
     SLIDES_PACKAGE,
     THEME_INIT_FRAGMENT,
@@ -56,25 +52,12 @@ from prepare_slides_assets import npm_archive, validate_package
 
 DEFAULT_OUT = SLIDES_PACKAGE / "dist"
 TEMPLATE = SLIDES_PACKAGE / "src/artifact-template.html"
-CONVERTER = ROOT / "_scripts/build_artifact_html.py"
-
-# What a rendered `askr-revealjs` deck loads from Quarto's own Reveal plugins, which
-# npm does not carry. Source folder (in the rendered libs) -> files copied.
-QUARTO_PLUGINS = {
-    "quarto-line-highlight": ("line-highlight.js", "line-highlight.css"),
-    "reveal-menu": ("menu.js", "quarto-menu.js", "menu.css", "quarto-menu.css"),
-    "quarto-support": ("support.js", "footer.css"),
-    "pdf-export": ("pdfexport.js",),
-}
-
 # Licenses shipped with `dist/`, from files the repository already keeps; the
 # Reveal text comes from the pinned npm archive, like the HTML starter's.
 DIST_LICENSES = {
     "askr-mit.txt": LICENSE_NOTICE_SOURCES["askr-mit.txt"],
     "quarto-mit.txt": LICENSE_NOTICE_SOURCES["quarto-mit.txt"],
     "source-sans-ofl.txt": LICENSE_NOTICE_SOURCES["source-sans-ofl.txt"],
-    "reveal-menu-mit.txt": LICENSE_NOTICE_SOURCES["reveal-menu-mit.txt"],
-    "reveal-pdfexport-mit.txt": LICENSE_NOTICE_SOURCES["reveal-pdfexport-mit.txt"],
 }
 
 SCRIPT = re.compile(r"<script>(.*?)</script>", re.DOTALL)
@@ -100,10 +83,8 @@ def main() -> None:
         libs = render_quarto_libs(Path(work))
         write_theme(libs, out)
         write_runtime(out)
-        write_quarto_plugins(libs, out)
         write_licenses(out, args.npm_cache, Path(work))
         write_template(out, version)
-        write_tools(out)
     verify(out, version)
     print_listing(out, version)
 
@@ -134,7 +115,7 @@ def require_empty(out: Path) -> None:
     out.mkdir(parents=True, exist_ok=True)
 
 
-# ---- Quarto's own output: the theme and its plugins ----
+# ---- Quarto's own output: the theme ----
 
 
 def render_quarto_libs(work: Path) -> Path:
@@ -191,14 +172,6 @@ def write_theme(libs: Path, out: Path) -> None:
             copy_required(source, out / "theme/fonts/source-sans-pro" / source.name)
 
 
-def write_quarto_plugins(libs: Path, out: Path) -> None:
-    for plugin, names in QUARTO_PLUGINS.items():
-        for name in names:
-            copy_required(
-                libs / "plugin" / plugin / name, out / "quarto" / plugin / name
-            )
-
-
 # ---- Askr's runtime: the fragments, unchanged ----
 
 
@@ -238,7 +211,7 @@ def write_runtime(out: Path) -> None:
     )
 
 
-# ---- The page, the converter and the notices ----
+# ---- The page and notices ----
 
 
 def write_template(out: Path, version: str) -> None:
@@ -254,11 +227,6 @@ def write_template(out: Path, version: str) -> None:
     for token, value in values.items():
         text = text.replace("{{" + token + "}}", value)
     (out / "artifact-template.html").write_text(text, encoding="utf-8")
-
-
-def write_tools(out: Path) -> None:
-    """Ship the converter, so a Quarto author fetches it at the version of the runtime it targets."""
-    copy_required(CONVERTER, out / "tools/build_artifact_html.py")
 
 
 def write_licenses(out: Path, npm_cache: Path | None, work: Path) -> None:
@@ -285,14 +253,9 @@ pinned versions, from their own npm packages and under their own licenses.
 
 | Material in `dist/` | License | Notice | Source |
 | --- | --- | --- | --- |
-| Askr runtime, theme and tools (`askr-slides.js`, `askr-theme-init.js`, `theme/askr-slides.css`, `tools/`) | MIT | `licenses/askr-mit.txt` | https://github.com/arfiligol/askr |
+| Askr runtime and theme (`askr-slides.js`, `askr-theme-init.js`, `theme/askr-slides.css`) | MIT | `licenses/askr-mit.txt` | https://github.com/arfiligol/askr |
 | Theme CSS compiled by Quarto from Askr's SCSS on top of Reveal.js {reveal}'s `simple` theme | MIT (Quarto, Reveal.js) | `licenses/quarto-mit.txt`, `licenses/reveal-mit.txt` | https://github.com/quarto-dev/quarto-cli, https://github.com/hakimel/reveal.js |
 | Source Sans Pro fonts (`theme/fonts/source-sans-pro/`, woff files and CSS from Reveal.js) | SIL OFL 1.1 | `licenses/source-sans-ofl.txt`, `theme/fonts/source-sans-pro/LICENSE` | https://github.com/adobe-fonts/source-sans |
-| `quarto/reveal-menu/menu.js`, `menu.css` (reveal.js-menu, Greg Denehy) | MIT | `licenses/reveal-menu-mit.txt` | https://github.com/denehyg/reveal.js-menu (LICENSE) |
-| `quarto/reveal-menu/quarto-menu.*`, `quarto/quarto-support/`, `quarto/quarto-line-highlight/` (Quarto's own; line highlight is adapted from Reveal.js's highlight plugin) | MIT (Quarto, Reveal.js) | `licenses/quarto-mit.txt`, `licenses/reveal-mit.txt` | https://github.com/quarto-dev/quarto-cli |
-| `quarto/pdf-export/pdfexport.js` (reveal-pdfexport, Sören Weber, as shipped by Quarto) | MIT | `licenses/reveal-pdfexport-mit.txt` | https://github.com/McShelby/reveal-pdfexport (LICENSE) |
-
-The Quarto plugins are copied unmodified from the pinned Quarto's output.
 
 Loaded from the CDN, not redistributed: Reveal.js {reveal} (MIT), MathJax {mathjax}
 and its New Computer Modern font package (Apache-2.0), and, when a deck uses
@@ -311,14 +274,8 @@ def verify(out: Path, version: str) -> None:
         "artifact-template.html",
         "theme/askr-slides.css",
         "theme/fonts/source-sans-pro/source-sans-pro.css",
-        "tools/build_artifact_html.py",
         "NOTICES.md",
         "licenses/reveal-mit.txt",
-        *(
-            f"quarto/{plugin}/{name}"
-            for plugin, names in QUARTO_PLUGINS.items()
-            for name in names
-        ),
     )
     missing = [name for name in required if not (out / name).is_file()]
     if missing:

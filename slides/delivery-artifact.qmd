@@ -1,93 +1,40 @@
 ---
 title: Claude artifact build
-description: Publish an Askr deck as a Claude artifact. The page holds only your slides; the libraries load from a CDN at pinned versions.
+description: Write a slide deck directly for Claude's artifact gallery.
 ---
-
-An Askr deck can be published as a Claude artifact when its HTML file is small enough to read and loads every library from a CDN. This build is that file. Make it from the HTML template or from a rendered Quarto deck; both end in one file whose only content, besides CDN links, is your own deck.
 
 ## When to use it {#when}
 
-Use the artifact build when the deck will be shown in a viewer that runs a web page in a sandbox, such as Claude's artifact gallery, and the audience has network access.
+Choose this output when an audience will view the slides in Claude's artifact gallery with network access. Confirm the [requested deliverables](authoring.qmd) before writing.
 
-Claude's artifact tool asks an agent to read every file it publishes that it did not write. The [offline single file](authoring-advanced.qmd#quarto-portable) embeds MathJax and Reveal.js and is about 14 MB, so no agent can read it. The artifact build leaves those libraries out: Reveal.js, MathJax and the Askr runtime load from `cdn.jsdelivr.net/npm` at fixed versions, and the file holds the slides.
+## Write the artifact directly {#make}
 
-| You want | Use |
-| --- | --- |
-| A deck in a Claude artifact or a similar sandboxed viewer | **This page** |
-| A deck that plays with no network, or with Presenter View | The [offline single file](authoring-advanced.qmd#quarto-portable) |
-| A deck on a website you host | The [Quarto](authoring-quarto.qmd) deck as rendered |
+1. Fetch the template for the Askr version you are using. The example pins 0.19.0.
 
-## How to make it {#make}
+   ```bash
+   curl -fsSL -o talk-claude.html https://cdn.jsdelivr.net/npm/askr-slides@0.19.0/dist/artifact-template.html
+   ```
 
-The Askr runtime and theme are the npm package [`askr-slides`](https://www.npmjs.com/package/askr-slides). Its version follows the Askr release: the package for Askr `X.Y.Z` is `askr-slides@X.Y.Z`. Every example below pins `0.19.0`; use the version of the Askr you work with.
+2. Read the template. Update `<title>` and replace the four `<section>` elements inside `.reveal .slides` with your content, keeping stable IDs, header paths, footer questions and speaker notes. Follow the [standalone HTML tutorial](authoring-html.qmd) for slide markup and [Motion and time-lapse](authoring-motion.qmd) for animation. Uncomment the pinned Plotly script if needed.
+3. Keep Reveal.js, MathJax and Askr runtime references pinned to their CDN versions. Write the requested Quarto and offline sources separately using their respective tutorials. Package the offline source using the [offline workflow](authoring-html.qmd).
+4. Compare slide order, headings, equations, figures, notes and theme settings across the requested outputs. Test interactions in each supported viewer.
 
-### HTML path {#html-path}
+## Publish with Claude's artifact tool {#publish}
 
-Fetch the template, then replace its four example slides with yours.
+1. Check the file size and CDN references. The template is about 7 KB. Verify the pinned package version exists on npm.
+2. Read the whole HTML file with the Read tool before publishing. The artifact tool requires agents to read every file they publish that they did not write.
+3. Call the artifact tool's `guide`, publish the HTML artifact and give the user its link. The artifact starts private.
+4. Open the artifact and verify layout, navigation, formulas, animation and timeline. Report any viewer limitations.
 
-```bash
-curl -fsSL -o deck.html https://cdn.jsdelivr.net/npm/askr-slides@0.19.0/dist/artifact-template.html
-```
+## Example agent request
 
-The template is about 7 KB. Read it once from top to bottom: it is the whole file. It has, in order:
+> Produce a Quarto article and deck, an offline HTML playback file and a Claude artifact for the same lesson. Write each source using the relevant Askr tutorial. Keep slide IDs, content, equations and visual roles consistent. Check every output in its intended viewer and report differences.
 
-- the `<head>`: Reveal.js and the Askr theme as stylesheets, MathJax, and the theme script, each from a pinned CDN URL;
-- the `<body>`: the slides, as `<section>` elements inside `.reveal .slides`;
-- three scripts at the end: Reveal.js, Reveal's configuration, and the Askr runtime; then the example figure's own script.
-
-Edit the `<title>` and the `<section>` elements. Slide markup is the same as in the [standalone HTML tutorial](authoring-html.qmd): a stable `id`, `data-askr-header`, a `.footer` question and speaker notes. Motion (step stages, scripted figures, the timeline) is the same as in [Motion and time-lapse](authoring-motion.qmd); put a figure's `<script>` after the Askr runtime script, as the template does. If a slide uses Plotly, uncomment the Plotly line in the `<head>`; it loads the pinned basic bundle from the same CDN (the browser check does not cover a Plotly deck).
-
-### Quarto path {#quarto-path}
-
-Render the deck in the `askr-revealjs` format without `embed-resources`, then convert the rendered page.
-
-```bash
-quarto render deck.qmd --to askr-revealjs
-curl -fsSL -o build_artifact_html.py https://cdn.jsdelivr.net/npm/askr-slides@0.19.0/dist/tools/build_artifact_html.py
-python3 build_artifact_html.py deck.html -o deck-artifact.html
-```
-
-The converter reads the Askr extension in your project (`_extensions/askr/`) for the version to load, and it needs only Python 3.12. It rewrites the page:
-
-- Reveal.js, its search and zoom plugins, MathJax and the Askr runtime and theme load from pinned CDN URLs. Quarto's own plugins (menu, line highlight, support, PDF export) load from the `askr-slides` package, which carries them.
-- Your own scripts, stylesheets and images are inlined, so the result is one file.
-- The Notes plugin, the clipboard and hover-card libraries, and the link to a counterpart language are dropped.
-
-One rule covers every reference in the page (attributes, `style` attributes, CSS `url()`, `@import` and `image-set()`, `srcset`, SVG): a file next to the deck is inlined, a `data:` URI, an `#anchor` and a pinned `cdn.jsdelivr.net/npm` URL are kept, and anything else, such as a remote image or font, stops the build with its URL named. It prints every URL the file loads, and also stops if a library has no CDN, or if the deck uses a tabset or a code copy button. The converter is also in the Askr repository as `_scripts/build_artifact_html.py`.
-
-### Publishing with Claude's artifact tool {#publish}
-
-These are the steps for an agent. The order matters: the file is checked before it is published, because the artifact tool requires the agent to have read it.
-
-1. **Build** the file with the HTML path or the Quarto path above. Name it `deck-artifact.html` (or `deck.html` for the HTML path).
-2. **Make sure it contains only its own deck.**
-   - Run `wc -c deck-artifact.html`. The template is about 7 KB; a Quarto deck is the size of its own figure scripts (the Ramsey flagship deck is about 230 KB).
-   - List what the file loads: `grep -oE '(src|href)="https?://[^"]*"' deck-artifact.html | sort -u`. Every line must start with `https://cdn.jsdelivr.net/npm/` and name a version such as `@5.1.0`. The converter has already refused any other.
-   - Read the whole file with the Read tool. What is left is the author's own slides, styles and figure scripts. Do not publish a file you did not read, and do not publish the offline single file.
-3. **Publish** it with the artifact tool: call the tool's `guide` first, then publish the file as an HTML artifact and give the user the link. An artifact starts private; sharing it is the user's decision.
-4. **Check** it as the next section says, and report what you saw.
+A ChatGPT gallery version can be requested separately. Verify the available publishing tool and its current restrictions before choosing its template and claiming compatibility.
 
 ## Limits {#limits}
 
-- **It needs the network.** Reveal.js, MathJax, the theme and the runtime load from jsDelivr when the page opens. Offline, the page is unstyled and has no slides. The version in the URL must exist on npm: a version that is not published returns 404.
-- **No Presenter View.** The toolbar's Presenter View button is hidden. Reveal's speaker page cannot load from jsDelivr (it serves HTML as plain text), and an artifact viewer blocks pop-up windows. Speaker notes stay in the file but do not show. To present with notes, use the [offline single file](authoring-advanced.qmd#quarto-portable).
-- **MathJax speech and braille are off.** They fetch rules from the CDN in a worker, which a viewer that allows connections to its own origin only refuses. Math is typeset, `\class` highlights work, and there is no spoken description.
-- **One language per file.** The link to a counterpart deck is dropped. Publish each language as its own artifact.
-- **Quarto features that need a dropped library stop the build:** tabsets and code copy buttons. Footnote and citation hover cards do not appear.
-- **No local background videos.** A video file is too large to inline, and Reveal splits a background video list on commas, so a `data:` URI does not work. The converter stops on `data-background-video` unless every entry is a pinned `cdn.jsdelivr.net/npm` URL. For a deck with a video, use the [offline single file](authoring-advanced.qmd#quarto-portable).
-- **A file is at most 16 MiB.** The converter stops over that size. Images are inlined as `data:` URIs, so large images count against it.
-- **The rule it satisfies.** The artifact tool requires an agent to read every file it publishes that it did not write. The libraries are not published files: they stay on the CDN, where they are fixed by version and readable at their package URLs. The published file is the deck, which the agent wrote or converted and has read.
-
-## How to check it worked {#check}
-
-Open the artifact, or the file in a browser with network access:
-
-1. The slides are styled: a title slide, a header band, a footer, and the toolbar at the top with Contents, Prev and Next, a theme selector, a dark-mode button and Fullscreen.
-2. The arrow keys move between slides.
-3. Math is typeset, not raw TeX. `\class{askr-hl-1}{…}` terms show a highlight colour.
-4. A scripted figure moves, and a timeline plays.
-5. The theme selector changes the palette and the dark-mode button changes the mode.
-
-If the slides are unstyled or show raw TeX, open the browser console: a 404 on `askr-slides@…` means the version is not published, and a blocked request means the viewer's policy refuses that source.
-
-In the Askr repository, `check_slide_motion.py --portable` opens the template and the converted Ramsey deck in a sandboxed frame with a content security policy like Claude's (scripts, styles and fonts only from jsDelivr npm; connections to the page's own origin only; pop-ups blocked). It answers the CDN requests from local copies, so it does not need the network, and it fails on a console error, a policy violation or a request to any other source.
+- The artifact needs network access to load pinned libraries from jsDelivr. An unpublished package version returns 404.
+- Presenter View is hidden because the artifact viewer blocks popups. Notes remain in the source. Use the [offline file](authoring-html.qmd) for Presenter View.
+- MathJax speech and braille require worker requests that the viewer blocks. Formulas and `\class` highlighting remain available.
+- Publish each language separately. The artifact tool has a 16 MiB per-file limit.

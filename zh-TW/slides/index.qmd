@@ -3,7 +3,7 @@ title: 簡報總覽
 description: 使用 Quarto 或 HTML 編寫 Askr 簡報，也可以帶到另一台電腦播放。
 ---
 
-請依網站的建置方式選擇簡報流程。
+先確認[需要哪些成品](authoring.qmd)。可以同時交付 Quarto 原始檔、離線 HTML 和 [Claude 成品](delivery-artifact.qmd)。共用逐頁大綱，再用各自的範本分別撰寫。
 
 :::: {.askr-grid}
 ::::: {.askr-card}

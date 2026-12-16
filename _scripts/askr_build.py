@@ -206,9 +206,6 @@ SCRIPT_LICENSES = ROOT / "_scripts/slides-licenses"
 LICENSE_NOTICE_SOURCES = {
     "plotly-mit.txt": SCRIPT_LICENSES / "plotly-mit.txt",
     "quarto-mit.txt": SCRIPT_LICENSES / "quarto-mit.txt",
-    # Fetched from the upstream repositories' LICENSE files (see dist/NOTICES.md).
-    "reveal-menu-mit.txt": SCRIPT_LICENSES / "reveal-menu-mit.txt",
-    "reveal-pdfexport-mit.txt": SCRIPT_LICENSES / "reveal-pdfexport-mit.txt",
     "askr-mit.txt": EXTENSION_LICENSES / "Askr-MIT.txt",
     "source-sans-ofl.txt": EXTENSION_LICENSES / "Source-Sans-OFL.txt",
     "ibm-plex-ofl.txt": EXTENSION_LICENSES / "IBM-Plex-OFL.txt",

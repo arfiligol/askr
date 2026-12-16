@@ -15,9 +15,8 @@ offline commands (Quarto and npm needed) and opens it from `file://`. It then
 rebuilds the Gallery's 2Q1C and Ramsey single files and opens each one twice:
 from `file://`, and inside a sandboxed iframe on a second origin with a CSP and
 a pop-up block that approximate Claude's artifact gallery.
-It also builds the `askr-slides` npm package and opens two artifact-build decks
-(the HTML template and Ramsey converted by `build_artifact_html.py`) in a sandboxed
-frame whose CSP allows only jsDelivr npm for scripts, styles and fonts.
+It also builds the `askr-slides` npm package and opens the HTML artifact template in a sandboxed
+frame with the gallery CSP and a stricter jsDelivr-only request audit.
 The decks load MathJax from a CDN; the script answers those requests from the
 pinned npm packages (`npm pack` once per run) and sends nothing off the machine,
 so the result does not depend on the network.
@@ -43,7 +42,6 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from askr_build import NPM_PACKAGES, ROOT, askr_version, npm_integrity
-from build_artifact_html import check_sources, convert
 from playwright.sync_api import (
     Browser,
     BrowserContext,
@@ -220,7 +218,7 @@ def main() -> None:
         checks = [run(browser, base) for run in SCENARIOS]
         if args.portable:
             checks.append(check_portable_offline(browser, site))
-            checks.extend(check_artifact_viewer(browser, site))
+            checks.append(check_artifact_viewer(browser))
             if site.name == "_site":
                 checks.append(check_slider_swipe_portable(browser, site))
                 checks.extend(check_sandboxed_viewer(browser, site))
@@ -1412,125 +1410,43 @@ CDN_PACKAGE = re.compile(rf"^{re.escape(CDN)}((?:@[^/]+/)?[^/]+)/")
 SPRING_GLASS_LIGHT_BG = "#FBFFFB"
 # The only requests an artifact may make: the viewer, its frame, pinned jsDelivr npm files,
 # data: or blob: URLs. Every jsDelivr request must name a version. Anything else is a
-# reference the converter or the template missed.
+# reference the template missed.
 ALLOWED_REQUEST = re.compile(
     rf"^(?:{re.escape(VIEWER_HOST)}|{re.escape(FRAME_HOST)}/deck\.html|"
     rf"{re.escape(CDN)}(?:@[\w.-]+/)?[\w.-]+@\d+\.\d+\.\d+/|data:|blob:)"
 )
 # Text that only the Reveal.js, tippy or Quarto theme files contain; none may be in an artifact.
 LIBRARY_MARKERS = ("reveal.js 5.", "Reveal.initialize = ", "@popperjs", "tippy.js")
-ARTIFACT_DECKS = (
-    {
-        "name": "Artifact template",
-        "build": "template",
-        "math_slide": "energy",
-        "figure": ("phasor", "phasor"),
-        "timeline": "timeline",
-    },
-    {
-        "name": "Ramsey converted from a rendered website",
-        "build": "website",
-        "math_slide": "energy-sloshing",
-        "figure": ("energy-sloshing", "lc-energy"),
-        "timeline": None,
-        "no_library_code": True,
-    },
-    {
-        "name": "Ramsey with every kind of local reference inlined",
-        "build": "kinds",
-        "math_slide": "energy-sloshing",
-        "figure": ("energy-sloshing", "lc-energy"),
-        "timeline": None,
-    },
-    {
-        "name": "Ramsey converted by build_artifact_html.py",
-        "build": "ramsey",
-        "math_slide": "energy-sloshing",
-        "figure": ("energy-sloshing", "lc-energy"),
-        "timeline": None,
-    },
-)
 
 
-def build_artifact_decks(work: Path, site: Path) -> dict[str, Path]:
-    """Build the npm package, then the template deck and the converted Ramsey deck."""
+def build_artifact_template(work: Path) -> Path:
+    """Build the npm package and use its directly authored HTML template."""
     dist = work / "dist"
-    run_quietly(
-        [sys.executable, str(ROOT / "_scripts/build_npm_slides.py"), "--out", str(dist)]
-    )
-    project = work / "ramsey-project"
-    (project / "_extensions").mkdir(parents=True)
-    (project / "_extensions/askr").symlink_to(
-        ROOT / "_extensions/askr", target_is_directory=True
-    )
-    (project / "_quarto.yml").write_text(
-        "project:\n  type: default\n", encoding="utf-8"
-    )
-    shutil.copytree(ROOT / "slides/ramsey", project / "slides/ramsey")
-    run_quietly(
+    result = subprocess.run(
         [
-            "quarto",
-            "render",
-            "slides/ramsey/index.qmd",
-            "--to",
-            "askr-revealjs",
-            "--no-execute",
+            sys.executable,
+            str(ROOT / "_scripts/build_npm_slides.py"),
+            "--out",
+            str(dist),
         ],
-        cwd=project,
+        capture_output=True,
+        text=True,
     )
-    ramsey = work / "ramsey-artifact.html"
-    # The converter that ships in the package, as a Quarto author fetches it.
-    run_quietly(
-        [
-            sys.executable,
-            str(dist / "tools/build_artifact_html.py"),
-            str(project / "slides/ramsey/index.html"),
-            "-o",
-            str(ramsey),
-        ]
-    )
-    # The same deck as a Quarto website renders it: libraries in `site_libs/` above the page.
-    website = work / "ramsey-website-artifact.html"
-    run_quietly(
-        [
-            sys.executable,
-            str(dist / "tools/build_artifact_html.py"),
-            str(site / "slides/ramsey/index.html"),
-            "-o",
-            str(website),
-        ]
-    )
-    kinds = with_fixtures(
-        project / "slides/ramsey/index.html",
-        "kinds.html",
-        "".join(markup for _, markup, _, _ in INLINED),
-    )
-    kinds_out = work / "kinds-artifact.html"
-    run_quietly(
-        [
-            sys.executable,
-            str(dist / "tools/build_artifact_html.py"),
-            str(kinds),
-            "-o",
-            str(kinds_out),
-        ]
-    )
-    return {
-        "kinds": kinds_out,
-        "dist": dist,
-        "template": dist / "artifact-template.html",
-        "ramsey": ramsey,
-        "website": website,
-        "rendered": project / "slides/ramsey/index.html",
-    }
-
-
-def run_quietly(command: list[str], cwd: Path | None = None) -> None:
-    result = subprocess.run(command, cwd=cwd, capture_output=True, text=True)
     if result.returncode:
-        raise SystemExit(
-            f"{' '.join(command[:3])} failed:\n{result.stdout}{result.stderr}"
-        )
+        raise SystemExit(f"npm package build failed:\n{result.stdout}{result.stderr}")
+    return dist / "artifact-template.html"
+
+
+def artifact_sources(page: Path) -> list[str]:
+    """Require every external script or stylesheet URL to use a pinned CDN version."""
+    html = page.read_text(encoding="utf-8")
+    sources = re.findall(r"""(?:src|href)=["'](https?://[^"']+)["']""", html)
+    for url in sources:
+        if not re.match(rf"^{re.escape(CDN)}(?:@[\w.-]+/)?[\w.-]+@\d+\.\d+\.\d+/", url):
+            raise SystemExit(f"Unpinned artifact source: {url}")
+    if not sources:
+        raise SystemExit("Artifact template has no CDN sources")
+    return sources
 
 
 def serve_artifact_viewer(
@@ -1571,7 +1487,7 @@ def serve_artifact_viewer(
     context.route(re.compile(r"^https?://"), answer)
 
 
-def judge_artifact_deck(frame: Frame, spec: dict) -> dict:
+def judge_artifact_deck(frame: Frame) -> dict:
     """What an artifact deck shows: styled slides, Reveal, math with `\\class`, motion, timeline."""
     seen: dict = {"reveal ready": settled(frame, READY)}
     seen["slides"] = frame.evaluate("Reveal.getSlides().length")
@@ -1597,21 +1513,18 @@ def judge_artifact_deck(frame: Frame, spec: dict) -> dict:
         "document.getElementById('askr-slides-speaker').hidden"
     )
     go_to = "Reveal.slide(Reveal.getIndices(document.getElementById('{}')).h, 0, 99)"
-    frame.evaluate(go_to.format(spec["math_slide"]))
+    frame.evaluate(go_to.format("energy"))
     seen["class math typeset"] = poll_until(
         frame, "document.querySelector('mjx-container .askr-hl-1')"
     )
     seen["math errors"] = frame.evaluate(
         "document.querySelectorAll('mjx-merror, [data-mjx-error]').length"
     )
-    slide, figure = spec["figure"]
+    slide, figure = "phasor", "phasor"
     frame.evaluate(go_to.format(slide))
     seen["figure running"] = poll_until(frame, figure_is(figure, "running"))
-    if spec["timeline"]:
-        frame.evaluate(go_to.format(spec["timeline"]))
-        seen["timeline running"] = poll_until(
-            frame, figure_is("askr-timeline", "running")
-        )
+    frame.evaluate(go_to.format("timeline"))
+    seen["timeline running"] = poll_until(frame, figure_is("askr-timeline", "running"))
     # The toolbar's theme controls recolour the deck, as in a hosted one.
     frame.select_option("#askr-slides-palette", "coffee-terminal")
     seen["palette switch recolours"] = poll_until(
@@ -1622,7 +1535,7 @@ def judge_artifact_deck(frame: Frame, spec: dict) -> dict:
     return seen
 
 
-def artifact_deck_passes(seen: dict, spec: dict) -> bool:
+def artifact_deck_passes(seen: dict) -> bool:
     return bool(
         seen["reveal ready"]
         and seen["theme variables"].upper() == SPRING_GLASS_LIGHT_BG
@@ -1634,7 +1547,7 @@ def artifact_deck_passes(seen: dict, spec: dict) -> bool:
         and seen["class math typeset"]
         and seen["math errors"] == 0
         and seen["figure running"]
-        and (seen["timeline running"] if spec["timeline"] else True)
+        and seen["timeline running"]
         and seen["palette switch recolours"]
         and not seen["console and page errors"]
         and not seen["stray requests"]
@@ -1642,418 +1555,58 @@ def artifact_deck_passes(seen: dict, spec: dict) -> bool:
     )
 
 
-def check_artifact_viewer(browser: Browser, site: Path) -> list[Check]:
-    """Each artifact deck works in a sandboxed viewer whose CSP allows jsDelivr npm only."""
-    checks = []
+def check_artifact_viewer(browser: Browser) -> Check:
+    """Run the directly authored template under the gallery CSP and audit all requests."""
     with tempfile.TemporaryDirectory(prefix="askr-artifact-") as work:
-        built = build_artifact_decks(Path(work), site)
-        for spec in ARTIFACT_DECKS:
-            page = built[spec["build"]]
-            sources = sorted(set(check_sources(page, page.read_text(encoding="utf-8"))))
-            context = browser.new_context(viewport=VIEWPORT)
-            seen: dict = {
-                "html bytes": page.stat().st_size,
-                "html loads from": len(sources),
-                "stray requests": [],
-                "loaded from": set(),
-            }
-            problems: list[str] = []
-            context.add_init_script(BLOCK_POPUPS)
-            context.add_init_script(REPORT_VIOLATIONS)
-            serve_artifact_viewer(context, page, built["dist"], seen)
-            browser_page = context.new_page()
-            browser_page.on(
-                "console",
-                lambda message, problems=problems: (
-                    problems.append(message.text[:160])
-                    if message.type == "error"
-                    else None
-                ),
-            )
-            browser_page.on(
-                "pageerror",
-                lambda error, problems=problems: problems.append(str(error)[:160]),
-            )
-            requests: list[str] = []
-            browser_page.on(
-                "request",
-                lambda request, seen_urls=requests: seen_urls.append(request.url),
-            )
-            browser_page.goto(VIEWER_HOST)
-            frame = ready_frame(browser_page)
-            seen |= judge_artifact_deck(frame, spec)
-            context.close()
-            seen["console and page errors"] = problems
-            seen["requests"] = len(requests)
-            seen["requests outside the allowlist"] = [
-                url for url in requests if not ALLOWED_REQUEST.match(url)
-            ]
-            seen["loaded from"] = sorted(seen["loaded from"])
-            if spec.get("no_library_code"):
-                # Reveal.js and the theme must load from the CDN, not sit in the file.
-                html = page.read_text(encoding="utf-8")
-                seen["library code inlined"] = [
-                    marker for marker in LIBRARY_MARKERS if marker in html
-                ]
-                seen["size under 400 kB"] = page.stat().st_size < 400_000
-            passed = artifact_deck_passes(seen, spec) and not seen.get(
-                "library code inlined"
-            )
-            checks.append(
-                Check(
-                    f"{spec['name']} in a sandboxed viewer (CSP: jsDelivr npm only)",
-                    bool(passed) and seen.get("size under 400 kB", True),
-                    seen,
-                )
-            )
-        checks.append(check_converter_references(built["rendered"]))
-    return checks
-
-
-# Every kind of reference a deck can carry, each with what the converter must do. A kind
-# the converter misses fails here, not in review.
-PIXEL = bytes.fromhex(
-    "89504e470d0a1a0a0000000d49484452000000010000000100000000376ef9240000000a"
-    "49444154789c6360000000020001e221bc330000000049454e44ae426082"
-)
-REMOTE = "https://example.com/a.png"
-INLINED = (  # (name, markup added to the body, text that must be gone, text that must appear)
-    (
-        "CSS url(), local",
-        "<style>.k1{background:url(assets/dot.png)}</style>",
-        "assets/dot.png",
-        "base64,",
-    ),
-    (
-        "CSS @import, local",
-        '<style>@import "assets/extra.css";</style>',
-        "assets/extra.css",
-        ".fixture-import",
-    ),
-    (
-        "CSS image-set(), local",
-        '<style>.k2{background:image-set("assets/dot.png" 1x)}</style>',
-        'image-set("assets',
-        "base64,",
-    ),
-    (
-        "style attribute, local",
-        '<div style="background:url(assets/dot.png)"></div>',
-        "url(assets/dot.png)",
-        "base64,",
-    ),
-    (
-        "data-background-image, local",
-        '<section data-background-image="assets/dot.png"></section>',
-        'data-background-image="assets',
-        "base64,",
-    ),
-    (
-        "srcset, local",
-        '<img srcset="assets/dot.png 1x, assets/dot.png 2x" alt="">',
-        'srcset="assets',
-        "base64,",
-    ),
-    (
-        "img src, local",
-        '<img src="assets/dot.png" alt="">',
-        'src="assets/dot.png"',
-        "base64,",
-    ),
-    (
-        "SVG image href, local",
-        '<svg><image href="assets/dot.png"/></svg>',
-        'href="assets/dot.png"',
-        "base64,",
-    ),
-    (
-        "SVG xlink:href, local",
-        '<svg><image xlink:href="assets/dot.png"/></svg>',
-        'xlink:href="assets/dot.png"',
-        "base64,",
-    ),
-    (
-        "other data-* attribute, local",
-        '<div data-fixture="assets/dot.png"></div>',
-        'data-fixture="assets',
-        "base64,",
-    ),
-    # Parsing edge cases: each is a way a reference can be written.
-    (
-        "linked stylesheet keeps its media",
-        '<link rel="stylesheet" media="print" href="assets/print.css">',
-        'href="assets/print.css"',
-        '<style media="print">',
-    ),
-    (
-        "CSS url(), quoted with parentheses",
-        '<style>.k3{background:url("assets/plot(1).png")}</style>',
-        "plot(1).png",
-        "base64,",
-    ),
-    (
-        "CSS url(), newlines inside",
-        "<style>.k4{background:url(\n  assets/dot.png\n)}</style>",
-        "assets/dot.png",
-        "base64,",
-    ),
-    (
-        "CSS url(), quoted with spaces around",
-        '<style>.k5{background:url( "assets/my image.png" )}</style>',
-        "my image.png",
-        "base64,",
-    ),
-    (
-        "CSS url(), escaped space",
-        "<style>.k6{background:url(assets/my\\ image.png)}</style>",
-        "my\\ image",
-        "base64,",
-    ),
-    (
-        "CSS URL() in capitals",
-        "<style>.k7{background:URL(assets/dot.png)}</style>",
-        "assets/dot.png",
-        "base64,",
-    ),
-    (
-        "CSS @import url() with media",
-        "<style>@import url(assets/extra.css) screen;</style>",
-        "assets/extra.css",
-        "@media screen",
-    ),
-    (
-        "CSS @import string with a media query",
-        '<style>@import "assets/extra.css" (min-width: 1px);</style>',
-        "assets/extra.css",
-        "@media (min-width: 1px)",
-    ),
-    (
-        "CSS @IMPORT in capitals",
-        '<style>@IMPORT "assets/extra.css";</style>',
-        "assets/extra.css",
-        ".fixture-import",
-    ),
-    (
-        "CSS image-set() url() with type()",
-        '<style>.k8{background:image-set(url(assets/dot.png) 1x type("image/png"))}</style>',
-        "assets/dot.png",
-        'type("image/png")',
-    ),
-    (
-        "CSS image-set() string with type()",
-        '<style>.k9{background:image-set("assets/dot.png" 1x type("image/png"))}</style>',
-        "assets/dot.png",
-        'type("image/png")',
-    ),
-    (
-        "srcset with a data: candidate",
-        '<img srcset="data:image/gif;base64,R0lGODlhAQABAAAAACw= 1x, assets/dot.png 2x" alt="">',
-        "assets/dot.png",
-        "R0lGODlhAQABAAAAACw=",
-    ),
-    (
-        "srcset with sizes",
-        '<img srcset="assets/dot.png 480w, assets/dot.png 800w" sizes="(max-width: 600px) 480px, 800px" alt="">',
-        'srcset="assets',
-        'sizes="(max-width: 600px) 480px, 800px"',
-    ),
-    (
-        "unquoted attribute value",
-        '<img src=assets/dot.png alt="">',
-        "src=assets/dot.png",
-        "base64,",
-    ),
-    (
-        "single-quoted attribute value",
-        "<img src='assets/dot.png' alt=''>",
-        "'assets/dot.png'",
-        "base64,",
-    ),
-    (
-        "capital tag and attribute names",
-        '<IMG SRC="assets/dot.png" ALT="">',
-        "assets/dot.png",
-        "base64,",
-    ),
-    (
-        "entity-quoted url() in a style attribute",
-        '<div style="background:url(&quot;assets/dot.png&quot;)"></div>',
-        "assets/dot.png",
-        "base64,",
-    ),
-    (
-        "numeric entity in a path",
-        '<img src="assets/dot&#46;png" alt="">',
-        "dot&#46;png",
-        "base64,",
-    ),
-    (
-        "query and &amp; after a local path",
-        '<img src="assets/dot.png?v=1&amp;w=2" alt="">',
-        "assets/dot.png",
-        "base64,",
-    ),
-)
-REFUSED = (  # (name, markup added to the body, what the error must name)
-    ("CSS url(), remote", f'<style>.x{{background:url("{REMOTE}")}}</style>', REMOTE),
-    ("CSS @import, remote", f'<style>@import url("{REMOTE}");</style>', REMOTE),
-    (
-        "CSS image-set(), remote",
-        f'<style>.x{{background:image-set("{REMOTE}" 1x)}}</style>',
-        REMOTE,
-    ),
-    (
-        "style attribute, remote",
-        f'<div style="background:url({REMOTE})"></div>',
-        REMOTE,
-    ),
-    (
-        "data-background-image, remote",
-        f'<section data-background-image="{REMOTE}"></section>',
-        REMOTE,
-    ),
-    ("srcset, remote", f'<img srcset="{REMOTE} 1x" alt="">', REMOTE),
-    ("img src, remote", f'<img src="{REMOTE}" alt="">', REMOTE),
-    ("SVG image href, remote", f'<svg><image href="{REMOTE}"/></svg>', REMOTE),
-    ("other data-* attribute, remote", f'<div data-fixture="{REMOTE}"></div>', REMOTE),
-    ("script src, remote", f'<script src="{REMOTE}"></script>', REMOTE),
-    (
-        "local file that does not exist",
-        '<img src="assets/missing.png" alt="">',
-        "assets/missing.png",
-    ),
-    (
-        "CDN URL without a pinned version",
-        '<img src="https://cdn.jsdelivr.net/npm/pkg/a.png" alt="">',
-        "https://cdn.jsdelivr.net/npm/pkg/a.png",
-    ),
-    (
-        "local background video",
-        '<section data-background-video="assets/clip.mp4"></section>',
-        "assets/clip.mp4",
-    ),
-    (
-        "data: URI as a background video",
-        '<section data-background-video="data:video/mp4;base64,AAAA"></section>',
-        "data:video/mp4;base64",
-    ),
-    (
-        "srcset: remote beside a data: candidate",
-        f'<img srcset="data:image/gif;base64,R0lGODlhAQABAAAAACw= 1x, {REMOTE} 2x" alt="">',
-        REMOTE,
-    ),
-    (
-        "remote URL with &amp; in a query",
-        '<img src="https://example.com/a.png?x=1&amp;y=2" alt="">',
-        "https://example.com/a.png?x=1&y=2",
-    ),
-    (
-        "CSS URL() in capitals, remote",
-        f"<style>.x{{background:URL({REMOTE})}}</style>",
-        REMOTE,
-    ),
-    (
-        "CSS @import string with media, remote",
-        f'<style>@import "{REMOTE}" screen;</style>',
-        REMOTE,
-    ),
-    ("CSS @IMPORT url(), remote", f"<style>@IMPORT url({REMOTE});</style>", REMOTE),
-    (
-        "CSS url(), quoted with parentheses, remote",
-        '<style>.x{background:url("https://example.com/plot(1).png")}</style>',
-        "https://example.com/plot(1).png",
-    ),
-    (
-        "preload link, remote",
-        f'<link rel="preload" href="{REMOTE}" as="image">',
-        REMOTE,
-    ),
-)
-KEPT = (  # (name, markup, text that must remain)
-    (
-        "pinned jsDelivr npm URL",
-        '<img src="https://cdn.jsdelivr.net/npm/pkg@1.0.0/a.png" alt="">',
-        "https://cdn.jsdelivr.net/npm/pkg@1.0.0/a.png",
-    ),
-    (
-        "data: URI",
-        '<img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="">',
-        "data:image/gif",
-    ),
-    (
-        "link to another site",
-        '<a href="https://example.com/page">x</a>',
-        "https://example.com/page",
-    ),
-    ("SVG anchor reference", '<svg><use href="#shape"/></svg>', 'href="#shape"'),
-    (
-        "pinned background videos",
-        '<section data-background-video="https://cdn.jsdelivr.net/npm/pkg@1.0.0/a.mp4,https://cdn.jsdelivr.net/npm/pkg@1.0.0/b.webm"></section>',
-        "pkg@1.0.0/a.mp4,https://cdn.jsdelivr.net/npm/pkg@1.0.0/b.webm",
-    ),
-    (
-        "URL text inside a CSS comment",
-        "<style>/* url(https://example.com/x.png) */.k{}</style>",
-        "https://example.com/x.png",
-    ),
-    (
-        "URL text inside a CSS string",
-        '<style>.k{content:"url(https://example.com/x.png)"}</style>',
-        "https://example.com/x.png",
-    ),
-)
-
-
-def with_fixtures(rendered: Path, name: str, markup: str) -> Path:
-    """Copy a rendered deck beside itself with `markup` added to its body, and the files it names."""
-    (rendered.parent / "assets/dot.png").write_bytes(PIXEL)
-    (rendered.parent / "assets/extra.css").write_text(".fixture-import{color:red}\n")
-    (rendered.parent / "assets/print.css").write_text(".fixture-print{color:red}\n")
-    (rendered.parent / "assets/plot(1).png").write_bytes(PIXEL)
-    (rendered.parent / "assets/my image.png").write_bytes(PIXEL)
-    page = rendered.with_name(name)
-    html = rendered.read_text(encoding="utf-8")
-    page.write_text(html.replace("</body>", markup + "</body>", 1), encoding="utf-8")
-    return page
-
-
-def convert_outcome(page: Path) -> tuple[str, str]:
-    """Convert and audit a page: ('converted', text) or ('refused', the error)."""
-    try:
-        text, _ = convert(page, None, None)
-        check_sources(page, text)
-    except SystemExit as stop:
-        return "refused", str(stop)
-    return "converted", text
-
-
-def check_converter_references(rendered: Path) -> Check:
-    """The converter inlines, keeps or refuses each kind of reference as the rule says."""
-    seen: dict = {}
-    for index, (name, markup, gone, present) in enumerate(INLINED):
-        outcome, text = convert_outcome(
-            with_fixtures(rendered, f"k{index}.html", markup)
+        page = build_artifact_template(Path(work))
+        sources = sorted(set(artifact_sources(page)))
+        context = browser.new_context(viewport=VIEWPORT)
+        seen: dict = {
+            "html bytes": page.stat().st_size,
+            "html loads from": len(sources),
+            "stray requests": [],
+            "loaded from": set(),
+        }
+        problems: list[str] = []
+        context.add_init_script(BLOCK_POPUPS)
+        context.add_init_script(REPORT_VIOLATIONS)
+        serve_artifact_viewer(context, page, page.parent, seen)
+        browser_page = context.new_page()
+        browser_page.on(
+            "console",
+            lambda message, problems=problems: (
+                problems.append(message.text[:160]) if message.type == "error" else None
+            ),
         )
-        ok = outcome == "converted" and gone not in text and present in text
-        seen[name] = "inlined" if ok else f"WRONG: {outcome}: {text[:160]}"
-    for index, (name, markup, named) in enumerate(REFUSED):
-        outcome, text = convert_outcome(
-            with_fixtures(rendered, f"r{index}.html", markup)
+        browser_page.on(
+            "pageerror",
+            lambda error, problems=problems: problems.append(str(error)[:160]),
         )
-        ok = outcome == "refused" and named in text
-        seen[name] = (
-            "refused, names the URL" if ok else f"WRONG: {outcome}: {text[:160]}"
+        requests: list[str] = []
+        browser_page.on(
+            "request",
+            lambda request, seen_urls=requests: seen_urls.append(request.url),
         )
-    for index, (name, markup, remains) in enumerate(KEPT):
-        outcome, text = convert_outcome(
-            with_fixtures(rendered, f"p{index}.html", markup)
+        browser_page.goto(VIEWER_HOST)
+        frame = ready_frame(browser_page)
+        seen |= judge_artifact_deck(frame)
+        context.close()
+        seen["console and page errors"] = problems
+        seen["requests"] = len(requests)
+        seen["requests outside the allowlist"] = [
+            url for url in requests if not ALLOWED_REQUEST.match(url)
+        ]
+        seen["loaded from"] = sorted(seen["loaded from"])
+        html = page.read_text(encoding="utf-8")
+        seen["library code inlined"] = [
+            marker for marker in LIBRARY_MARKERS if marker in html
+        ]
+        passed = (
+            artifact_deck_passes(seen)
+            and not seen["library code inlined"]
+            and seen["html bytes"] <= 16 * 2**20
         )
-        ok = outcome == "converted" and remains in text
-        seen[name] = "kept" if ok else f"WRONG: {outcome}: {text[:160]}"
-    passed = all(not value.startswith("WRONG") for value in seen.values())
-    return Check(
-        "converter inlines, keeps or refuses each kind of reference", passed, seen
-    )
+        return Check("Artifact template in a sandboxed viewer", passed, seen)
 
 
 def check_portable_offline(browser: Browser, site: Path) -> Check:
