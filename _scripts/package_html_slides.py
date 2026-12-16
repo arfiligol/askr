@@ -23,6 +23,7 @@ from package_slides import (
     DEFAULT_PALETTE,
     MODES,
     PALETTES,
+    blob_script_url,
     parse_tags,
     render_tag,
     replace_spans,
@@ -187,7 +188,8 @@ def normalize(
         raise ValueError(
             f"{source_path}: NewCM dynamic module is not the pinned {NEWCM_VERSION} asset"
         )
-    module_data = data_uri(dynamic_module)
+    # A blob: URL made at run time: sandboxed viewers block data: script sources.
+    module_url = blob_script_url(dynamic_module.read_text(encoding="utf-8"))
     ss_font = (allowed_root / "mathjax-fonts/chtml/woff2/mjx-ncm-ss.woff2").resolve()
     if allowed_root not in ss_font.parents or not ss_font.is_file():
         raise ValueError(
@@ -208,7 +210,7 @@ def normalize(
         lambda match: (
             match.group(0)
             + ' loader: { source: { "[mathjax-newcm]/chtml/dynamic/sans-serif.js": '
-            + repr(module_data)
+            + module_url
             + " } },"
         ),
         source,

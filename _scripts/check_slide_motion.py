@@ -11,7 +11,10 @@ points. It does not run in CI; run it by hand after `quarto render`:
     uv run --with playwright==1.57.0 python _scripts/check_slide_motion.py
 
 `--portable` also packages the bilingual examples deck with the documented
-offline commands (Quarto and npm needed) and opens it from `file://`.
+offline commands (Quarto and npm needed) and opens it from `file://`. It then
+rebuilds the Gallery's 2Q1C and Ramsey single files and opens each one twice:
+from `file://`, and inside a sandboxed iframe on a second origin with a CSP and
+a pop-up block that approximate Claude's artifact gallery.
 The decks load MathJax from a CDN; the script answers those requests from the
 pinned npm packages (`npm pack` once per run) and sends nothing off the machine,
 so the result does not depend on the network.
@@ -66,6 +69,57 @@ CDN_PACKAGES = ("mathjax", "newcm")
 FONT_STYLESHEETS = "https://fonts.googleapis.com/css"
 # Any request that does not stay on this machine is answered here, never sent out.
 OFF_MACHINE = re.compile(r"^https?://(?!(127\.0\.0\.1|localhost)[:/])")
+
+# The single files the Gallery build writes under `_site/slides/assets/`, and what
+# each is checked for in a sandboxed viewer: a slide with typeset math (and the
+# term that proves MathJax's `html` or `boldsymbol` extension loaded) and a
+# scripted figure that must run.
+VIEWER_DECKS = (
+    {
+        "name": "Ramsey",
+        "file": "slides/assets/ramsey-portable.html",
+        "math_slide": "energy-sloshing",
+        "math_term": "mjx-container .askr-hl-1",
+        "figure": ("energy-sloshing", "lc-energy"),
+    },
+    {
+        "name": "2Q1C",
+        "file": SLIDER_PORTABLE,
+        "math_slide": "normal-modes",
+        "math_term": 'mjx-container mjx-math[data-latex*="boldsymbol"]',
+        "figure": ("regional-participation", None),
+    },
+)
+# Claude's artifact gallery frames a page like this: a sandboxed iframe on its own
+# origin, a CSP that allows blob: scripts and inline styles but not data: ones,
+# and no pop-ups. These approximate it for the check.
+VIEWER_SANDBOX = (
+    "allow-scripts allow-same-origin allow-forms allow-pointer-lock allow-popups"
+)
+VIEWER_CSP = (
+    "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob:; "
+    "style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; "
+    "connect-src 'self'; worker-src 'self' blob:"
+)
+# The strictest viewer a deck may meet: no blob: scripts, no eval, no workers.
+STRICT_CSP = (
+    "default-src 'self'; script-src 'self' 'unsafe-inline'; "
+    "style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; "
+    "connect-src 'self'; worker-src 'none'"
+)
+VIEWER_HOST = "http://viewer.test"
+FRAME_HOST = "http://frame.test"
+# The viewer's pop-up block: window.open returns null.
+BLOCK_POPUPS = "window.open = () => null;"
+# MathJax asks the CDN for NewCM font files the file does not embed (only the base
+# set is pinned and embedded); a viewer's `font-src` refuses them, as does an
+# offline machine, and the math keeps its fallback fonts. Known, not a regression.
+NOT_EMBEDDED_FONT = "mathjax-newcm-font/chtml/woff2/"
+# Chromium reports a CSP violation as a console error; this makes each one findable.
+REPORT_VIOLATIONS = """
+document.addEventListener("securitypolicyviolation", (event) =>
+  console.error("CSPVIOLATION " + event.violatedDirective + " " + event.blockedURI.slice(0, 60)));
+"""
 
 # Counts requestAnimationFrame calls, so a check can tell a running loop (about
 # one call per frame) from a still figure (none).
@@ -146,10 +200,12 @@ def main() -> None:
             checks.append(check_portable_offline(browser, site))
             if site.name == "_site":
                 checks.append(check_slider_swipe_portable(browser, site))
+                checks.extend(check_sandboxed_viewer(browser, site))
             else:
                 print(
                     f"SKIP  portable slider check: {site} is not a checkout's _site, "
-                    "so the 2Q1C file cannot be rebuilt next to it"
+                    "so the 2Q1C file cannot be rebuilt next to it, and the "
+                    "sandboxed-viewer check is skipped"
                 )
         browser.close()
     report(checks)
@@ -1091,6 +1147,196 @@ def check_language_switch(browser: Browser, base: str) -> Check:
         passed,
         seen | {"errors": errors},
     )
+
+
+def build_gallery_portables(site: Path) -> None:
+    """Build the Gallery's single files (2Q1C and Ramsey) next to the given `_site`."""
+    subprocess.run(
+        [
+            sys.executable,
+            str(ROOT / "_scripts/build_2q1c_portable.py"),
+            "--root",
+            str(site.parent),
+        ],
+        check=True,
+        capture_output=True,
+    )
+
+
+def serve_viewer(context: BrowserContext, portable: Path, seen: dict, csp: str) -> None:
+    """Answer a viewer page and the single file inside its sandboxed iframe, with the viewer's CSP.
+
+    Every other request is aborted and recorded: a single file needs nothing else.
+    """
+    host_page = (
+        f'<!doctype html><title>viewer</title><iframe src="{FRAME_HOST}/deck.html" '
+        f'sandbox="{VIEWER_SANDBOX}" style="position:fixed;inset:0;width:100%;'
+        'height:100%;border:0"></iframe>'
+    )
+
+    def answer(route: Route) -> None:
+        url = route.request.url
+        if url.rstrip("/") == VIEWER_HOST:
+            route.fulfill(body=host_page, content_type="text/html")
+        elif url == f"{FRAME_HOST}/deck.html":
+            route.fulfill(
+                body=portable.read_bytes(),
+                content_type="text/html; charset=utf-8",
+                headers={"content-security-policy": csp},
+            )
+        elif url.startswith("data:") or url.startswith("blob:"):
+            route.continue_()
+        else:
+            seen["stray requests"].append(url[:120])
+            route.abort()
+
+    context.route(re.compile(r"^https?://"), answer)
+
+
+def poll_until(frame: Frame, expression: str, timeout: int = PATIENCE) -> bool:
+    """Like `wait_until`, but asks with `evaluate`: Playwright's own wait evaluates a string in
+    the page, which a CSP without 'unsafe-eval' refuses."""
+    for _ in range(timeout // 100):
+        if settled(frame, f"!!({expression})"):
+            return True
+        frame.page.wait_for_timeout(100)
+    return False
+
+
+def judge_sandboxed_deck(frame: Frame, spec: dict, *, strict: bool) -> dict:
+    """What a single file shows once its layout, math and figure have loaded."""
+    slide, figure = spec["figure"]
+    seen: dict = {"reveal ready": settled(frame, READY)}
+    seen["slides"] = frame.evaluate("Reveal.getSlides().length")
+    go_to = "Reveal.slide(Reveal.getIndices(document.getElementById('{}')).h, 0, 99)"
+    frame.evaluate(go_to.format(spec["math_slide"]))
+    seen["math typeset"] = poll_until(
+        frame, f"!!document.querySelector({json.dumps(spec['math_term'])})"
+    )
+    # The speech worker runs on a script it imports from a blob: URL.
+    seen["speech worker"] = poll_until(
+        frame,
+        "!!document.querySelector('mjx-container[data-speech-attached]')",
+        timeout=8_000 if strict else PATIENCE,
+    )
+    seen["math errors"] = frame.evaluate(
+        "document.querySelectorAll('mjx-merror, [data-mjx-error]').length"
+    )
+    seen["footer position"] = frame.evaluate(
+        "getComputedStyle(document.querySelector('.reveal .askr-slide-footer') "
+        "|| document.body).position"
+    )
+    seen["header band"] = frame.evaluate(
+        "!!document.querySelector('.askr-slide-chapter')"
+    )
+    frame.evaluate(go_to.format(slide))
+    if figure:
+        seen["figure running"] = poll_until(frame, figure_is(figure, "running"))
+    else:
+        seen["plotly figure"] = poll_until(
+            frame, "!!document.querySelector('.js-plotly-plot .main-svg')"
+        )
+    return seen
+
+
+def judge_presenter_button(page: Page, frame: Frame, *, popups: bool) -> dict:
+    """Presenter View opens a window where pop-ups work, and shows the notice where they do not."""
+    if popups:
+        with page.expect_popup() as opened:
+            frame.click("#askr-slides-speaker")
+        popup = opened.value
+        popup.wait_for_load_state()
+        wait_until(popup, "document.querySelector('#current-slide iframe')")
+        return {"presenter window": bool(popup.query_selector("#current-slide iframe"))}
+    frame.click("#askr-slides-speaker")
+    notice = "#askr-slides-presenter-notice[open]"
+    return {
+        "notice shown": poll_until(frame, f"!!document.querySelector('{notice}')"),
+        "notice languages": frame.evaluate(
+            "[...document.querySelectorAll('#askr-slides-presenter-notice p')]"
+            ".map(p => p.lang)"
+        ),
+    }
+
+
+def check_sandboxed_viewer(browser: Browser, site: Path) -> list[Check]:
+    """Each Gallery single file works in a sandboxed viewer frame and, unchanged, from file://."""
+    build_gallery_portables(site)
+    checks = []
+    for spec in VIEWER_DECKS:
+        portable = site / spec["file"]
+        for profile in ("claude", "strict", "file"):
+            viewer = profile != "file"
+            strict = profile == "strict"
+            context = browser.new_context(viewport=VIEWPORT)
+            seen: dict = {
+                "stray requests": [],
+                "size MiB": round(portable.stat().st_size / 2**20, 2),
+            }
+            problems: list[str] = []
+            if viewer:
+                context.add_init_script(BLOCK_POPUPS)
+                serve_viewer(
+                    context, portable, seen, STRICT_CSP if strict else VIEWER_CSP
+                )
+            context.add_init_script(REPORT_VIOLATIONS)
+            page = context.new_page()
+            page.on(
+                "console",
+                lambda message, problems=problems: (
+                    problems.append(message.text[:160])
+                    if message.type == "error"
+                    else None
+                ),
+            )
+            page.on(
+                "pageerror",
+                lambda error, problems=problems: problems.append(str(error)[:160]),
+            )
+            page.goto(VIEWER_HOST if viewer else portable.as_uri())
+            frame = ready_frame(page)
+            seen |= judge_sandboxed_deck(frame, spec, strict=strict)
+            seen |= judge_presenter_button(page, frame, popups=not viewer)
+            lazy_fonts = [p for p in problems if NOT_EMBEDDED_FONT in p]
+            problems = [p for p in problems if p not in lazy_fonts]
+            seen["console and page errors"] = problems
+            seen["NewCM fonts the file does not embed (refused)"] = len(lazy_fonts)
+            context.close()
+            # The strict profile has no worker and no blob: scripts, so speech may be
+            # missing and its refusals are expected; the deck itself must still work.
+            degradable = ("speech worker", "figure running", "plotly figure")
+            if strict:
+                seen["degraded under the strict profile"] = [
+                    name for name in degradable if seen.get(name) is False
+                ]
+                seen["refusals under the strict profile"] = len(problems)
+                problems = []
+            passed = (
+                seen["reveal ready"]
+                and seen["math typeset"]
+                and (strict or seen["speech worker"])
+                and seen["math errors"] == 0
+                and seen["footer position"] == "absolute"
+                and seen["header band"]
+                and (strict or seen.get("figure running") or seen.get("plotly figure"))
+                and not problems
+                and not seen["stray requests"]
+                and (
+                    seen.get("notice shown")
+                    and seen["notice languages"] == ["en", "zh-TW"]
+                    if viewer
+                    else seen.get("presenter window")
+                )
+            )
+            where = {
+                "claude": "sandboxed viewer (CSP, no pop-ups)",
+                "strict": "strict sandboxed viewer (no blob:, eval or workers)",
+                "file": "file://",
+            }[profile]
+            checks.append(
+                Check(f"{spec['name']} single file in {where}", bool(passed), seen)
+            )
+    return checks
 
 
 def check_portable_offline(browser: Browser, site: Path) -> Check:

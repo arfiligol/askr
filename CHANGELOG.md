@@ -65,6 +65,15 @@ derive from these entries; an Unreleased entry is not a published release.
 
 ### Fixed
 
+- Open the portable single-file presentation inside sandboxed viewers such as
+  Claude's artifact gallery as well as standalone. The packager writes each
+  stylesheet as an inline `<style>` and loads the MathJax extensions and speech
+  worker from `blob:` URLs, so layout, `\boldsymbol` and `\class` highlights
+  and the speech worker work where `data:` stylesheets and scripts are blocked.
+  Where pop-ups are blocked, Presenter View shows a notice in both languages
+  and the deck stays usable. The packager fails if the output still loads a
+  `data:` or `blob:` stylesheet or a `data:` script, and warns when the file is
+  over 16 MiB, the viewer's per-file limit.
 - Show typeset math in the presenter previews when the presenter view opens
   on any slide but the first. MathJax also typeset Reveal's `aria-status`
   text copy of the slide, Reveal rewrote it mid-typeset, and the first pass
