@@ -134,6 +134,8 @@ website:
               href: slides/examples/agent-round.qmd
             - text: "A notch where the qubit lives"
               href: slides/examples/purcell-filter.qmd
+            - text: "Reading a resonance"
+              href: slides/examples/s21-linewidth.qmd
             - text: "Floating 2Q1C"
               href: slides/examples/floating-2q1c.qmd
             - text: "Academic talk"

@@ -54,6 +54,22 @@ css: assets/examples.css
 ::::
 :::::
 
+::::: {#s21-linewidth .askr-card .askr-example-card}
+::: {.askr-example-thumb}
+![](assets/examples/s21-linewidth-slide-zh-TW-light.webp){.light-content alt=""}![](assets/examples/s21-linewidth-slide-zh-TW-dark.webp){.dark-content alt=""}
+:::
+
+:::: {.askr-card-body}
+### [讀懂一個共振](examples/s21-linewidth.qmd) {.askr-card-title .unlisted}
+
+VNA 掃一次頻，怎麼讀出共振器的頻率、線寬，以及損耗是從內部還是從耦合來的？
+
+::: {.askr-example-features}
+[步驟舞台]{.askr-label .askr-label-teal} [腳本圖形]{.askr-label .askr-label-periwinkle} [強調色]{.askr-label .askr-label-amber} [雙語]{.askr-label .askr-label-sage} [單檔]{.askr-label .askr-label-stone}
+:::
+::::
+:::::
+
 ::::: {#floating-2q1c .askr-card .askr-example-card}
 ::: {.askr-example-thumb}
 ![](assets/examples/floating-2q1c-slide-zh-TW-light.webp){.light-content alt=""}![](assets/examples/floating-2q1c-slide-zh-TW-dark.webp){.dark-content alt=""}

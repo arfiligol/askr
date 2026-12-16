@@ -84,6 +84,9 @@ DECKS = (
     PortableDeck(
         "purcell-filter", "purcell-filter", "index.html", "purcell-filter-portable.html"
     ),
+    PortableDeck(
+        "s21-linewidth", "s21-linewidth", "index.html", "s21-linewidth-portable.html"
+    ),
 )
 
 

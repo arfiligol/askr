@@ -45,60 +45,6 @@
 }
 .reveal .pf-head .rf-equation { justify-content: flex-start; }
 
-/* ---- Predict, then reveal ---- */
-.reveal .pf-ask {
-  border-left: 3px solid var(--askr-slide-accent);
-  color: var(--askr-slide-text);
-  font-size: 21px;
-  line-height: 1.35;
-  margin: 0 0 12px;
-  padding: 2px 0 2px 14px;
-}
-.reveal .pf-ask p { margin: 0; }
-.reveal .pf-answer {
-  border-left: 3px solid var(--askr-slide-line);
-  color: var(--askr-slide-text);
-  display: block;
-  font-size: 19px;
-  line-height: 1.38;
-  margin-top: 12px;
-  padding-left: 12px;
-}
-.reveal .pf-answer p { margin: 0 0 6px; }
-/* Each control is one row of a fixed grid (name, slider, value) that never grows
-   past its column, so the value cannot run into the figure beside it. */
-.reveal .pf-controls { display: grid; gap: 12px; margin-top: 4px; }
-.reveal .pf-controls label {
-  display: grid;
-  gap: 10px;
-  grid-template-columns: 6.6em minmax(0, 1fr) 4.6em;
-  width: 100%;
-}
-.reveal .pf-controls label > span:first-child { white-space: nowrap; }
-.reveal .pf-controls input[type="range"] { min-width: 0; width: 100%; }
-.reveal .pf-controls output { min-width: 0; white-space: nowrap; }
-/* The question and its controls in a first column of 380 px, the figure beside it. */
-.reveal .pf-ask-split { --rf-figure-width: 380px; }
-.reveal .pf-ask-panel { min-width: 0; }
-.reveal .pf-ask-panel mjx-container[display="true"] { margin: 6px 0 !important; }
-.reveal .pf-readouts { display: flex; font-size: 19px; gap: 22px; margin: 10px 0 0; }
-.reveal .pf-readouts b { font-variant-numeric: tabular-nums; }
-
-/* ---- Which band keeps transmission: one three-stop slider per frequency ---- */
-.reveal .pf-bands { display: grid; gap: 14px; margin-top: 6px; }
-.reveal .pf-bands label { display: grid; gap: 4px 12px; grid-template-columns: 4.2em auto; }
-.reveal .pf-bands input[type="range"] { accent-color: var(--askr-slide-accent-ink); width: 150px; }
-.reveal .pf-bands input[type="range"]:focus-visible { outline: 3px solid var(--askr-slide-accent-ink); outline-offset: 2px; }
-.reveal .pf-bands .pf-band-scale {
-  color: var(--askr-slide-muted);
-  display: flex;
-  font-size: 15px;
-  grid-column: 2;
-  justify-content: space-between;
-  width: 150px;
-}
-.reveal .pf-bands output { font-weight: 650; grid-column: 2; min-width: 0; }
-
 /* ---- Backup derivation: equations that a step reveals ---- */
 .reveal .pf-derivation .rf-step { font-size: 19px; margin-bottom: 10px; }
 .reveal .pf-derivation mjx-container[display="true"] { margin: 2px 0 !important; }

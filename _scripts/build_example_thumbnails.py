@@ -81,6 +81,7 @@ EXAMPLES = (
     ExampleDeck("ramsey", "slides/ramsey/index.html", "phase-becomes-population"),
     ExampleDeck("agent-round", "slides/agent-round/index.html", "replay"),
     ExampleDeck("purcell-filter", "slides/purcell-filter/index.html", "zero-on-qubit"),
+    ExampleDeck("s21-linewidth", "slides/s21-linewidth/index.html", "guess-cable"),
     ExampleDeck(
         "floating-2q1c", "slides/floating-2q1c/slides.html", "regional-participation"
     ),
