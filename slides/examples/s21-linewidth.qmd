@@ -3,7 +3,7 @@ title: Reading a resonance
 description: How can one VNA sweep tell us a resonator's frequency, its linewidth, and whether its loss is its own or the coupling's?
 ---
 
-A lab-meeting talk of 18 slides and one backup, in English and Traditional Chinese. Seven slides ask the room before they answer, every data point is synthetic, and the derivations are in the speaker notes.
+A lab-meeting talk of 19 slides and one backup, in English and Traditional Chinese. Seven slides ask the room before they answer, every data point is synthetic, and the derivations are in the speaker notes.
 
 ::: {.askr-example-preview}
 [![](../assets/examples/s21-linewidth-cover-en-light.webp){.light-content alt=""}![](../assets/examples/s21-linewidth-cover-en-dark.webp){.dark-content alt=""}](../s21-linewidth/index.html "Play the preview"){.askr-example-play}

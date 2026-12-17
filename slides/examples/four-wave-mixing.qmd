@@ -3,7 +3,7 @@ title: Borrowing from the pump
 description: How does a Josephson junction let a strong pump amplify a weak signal, and why can the gain stay small when energy is conserved?
 ---
 
-A lab-meeting talk of 17 slides and one backup, in English and Traditional Chinese. Six slides ask the room before they answer, every number is illustrative, and the derivations, with the equation numbers of their papers, are in the speaker notes.
+A lab-meeting talk of 18 slides and one backup, in English and Traditional Chinese. Six slides ask the room before they answer, every number is illustrative, and the derivations, with the equation numbers of their papers, are in the speaker notes.
 
 ::: {.askr-example-preview}
 [![](../assets/examples/four-wave-mixing-cover-en-light.webp){.light-content alt=""}![](../assets/examples/four-wave-mixing-cover-en-dark.webp){.dark-content alt=""}](../four-wave-mixing/index.html "Play the preview"){.askr-example-play}

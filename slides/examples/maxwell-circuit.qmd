@@ -3,7 +3,7 @@ title: From fields to a circuit
 description: How does a chip layout become the capacitances, frequencies and S-parameters of a circuit, and which solver gives which?
 ---
 
-A lab-meeting talk of 18 slides and one backup, in English and Traditional Chinese. Its fields and capacitances are solved on the slides by the deck's own small 2D field solver; four slides ask the room before they answer, and the derivations are in the speaker notes.
+A lab-meeting talk of 19 slides and one backup, in English and Traditional Chinese. Its fields and capacitances are solved on the slides by the deck's own small 2D field solver; four slides ask the room before they answer, and the derivations are in the speaker notes.
 
 ::: {.askr-example-preview}
 [![](../assets/examples/maxwell-circuit-cover-en-light.webp){.light-content alt=""}![](../assets/examples/maxwell-circuit-cover-en-dark.webp){.dark-content alt=""}](../maxwell-circuit/index.html "Play the preview"){.askr-example-play}
