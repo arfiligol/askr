@@ -15,6 +15,8 @@
     line: { en: "line", "zh-TW": "傳輸線" },
     resonator: { en: "resonator + junction", "zh-TW": "共振器 + junction" },
     kappa: { en: "*κ*/2π = 200 MHz", "zh-TW": "*κ*/2π = 200 MHz" },
+    // The width readout when the peak is below 3 dB: no half-maximum crossing.
+    noWidth: { en: "none (peak < 3 dB)", "zh-TW": "無（峰值 < 3 dB）" },
     bandwidthAria: {
       en: "Left: reflection gain curves for peak gains of 10, 15, 20 and 25 dB: the taller the peak, the narrower the curve. Right: the full width at half maximum divided by kappa, against the peak gain; the points lie on one over the square root of the peak gain.",
       "zh-TW": "左：峰值增益 10、15、20、25 dB 的反射增益曲線：峰越高，曲線越窄。右：半高全寬除以 κ，對峰值增益作圖；各點落在 1/√G₀ 上。"
@@ -83,13 +85,20 @@
       const g = (f) => model.dB(model.jpaGain((2 * f) / KAPPA, rho));
       kit.set(curve, { d: model.trace(plot, g, -SPAN, SPAN, 801) });
       const peak = model.jpaPeak(rho);
-      const half = (model.jpaWidth(rho) * KAPPA) / 2; // MHz either side
+      const half = (model.jpaWidth(rho) * KAPPA) / 2; // MHz either side; NaN when there is no half maximum
       const level = model.dB(peak / 2);
-      kit.set(widthBar, { x1: plot.px(-half), x2: plot.px(half), y1: plot.py(level), y2: plot.py(level) });
-      kit.set(widthText, { x: plot.px(half) + 8, y: plot.py(level) + 6 });
+      const shown = Number.isFinite(half);
+      // The bar stays inside the plot when the width is wider than its span.
+      const edge = Math.min(half, SPAN);
+      kit.set(width, { opacity: shown ? 1 : 0 });
+      if (shown) {
+        kit.set(widthBar, { x1: plot.px(-edge), x2: plot.px(edge), y1: plot.py(level), y2: plot.py(level) });
+        const inside = edge < SPAN;
+        kit.set(widthText, { x: plot.px(edge) + (inside ? 8 : -8), y: plot.py(level) + 6, "text-anchor": inside ? "start" : "end" });
+      }
       if (output) output.textContent = rho.toFixed(3);
       if (peakOut) peakOut.textContent = `${model.dB(peak).toFixed(1)} dB`;
-      if (widthOut) widthOut.textContent = `${Math.round(2 * half)} MHz`;
+      if (widthOut) widthOut.textContent = shown ? `${Math.round(2 * half)} MHz` : say(ctx, "noWidth");
     };
     const timer = kit.timed(ctx, (step, seconds) => {
       let rho = read();

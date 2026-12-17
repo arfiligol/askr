@@ -36,7 +36,7 @@
 .reveal .fw-derivation mjx-container[display="true"] { margin: 2px 0 !important; }
 
 /* The pump frequency carries three decimals: a wider value column on that
-   slide only, so "5.974 GHz" stays inside its own box. */
+   slide only, so "5.973 GHz" stays inside its own box. */
 .reveal #fixing-mismatch .rf-control-grid label { grid-template-columns: 6.6em minmax(0, 1fr) 5.6em; }
 
 /* A two-stop switch: the same vote grid as rf-vote, with its two ends named. */

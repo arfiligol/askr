@@ -506,7 +506,7 @@ Along a line of junctions the gain builds up in one pass, and no resonator limit
 ::::
 
 ::: rf-source
-O'Brien et al. 2014: their unit cell (Fig. 1) and coupled-mode model, Eqs. (1)–(3), (26)–(27), in the KB's $e^{-i\omega t}$ convention (backup slide). [Illustrative]{.rf-tag} 2000 cells with resonators, $\class{askr-hl-1}{I_p}=0.53\,I_c$, $\class{askr-hl-1}{f_p}=5.974$ GHz; resonant curve: $\kappa/2\pi=200$ MHz at 20 dB.
+O'Brien et al. 2014: their unit cell (Fig. 1) and coupled-mode model, Eqs. (1)–(3), (26)–(27), in the KB's $e^{-i\omega t}$ convention (backup slide). [Illustrative]{.rf-tag} 2000 cells with resonators, $\class{askr-hl-1}{I_p}=0.53\,I_c$, $\class{askr-hl-1}{f_p}=5.973$ GHz; resonant curve: $\kappa/2\pi=200$ MHz at 20 dB.
 :::
 
 ::: {.fragment .askr-cue}
@@ -519,13 +519,13 @@ Can we do without the cavity?
 ::: notes
 Step 0: the line. Each cell is a junction in series and a capacitor to ground; 2000 of them make a transmission line about 28 pump wavelengths long. The pump (orange) and a small signal (blue) go in at the left and travel together. In every cell the junction's quartic does what the last slides showed: it turns a little pump into signal–idler pairs. The signal's and idler's heights follow the coupled-mode model of this line: by the far end the signal's amplitude is about 9.6 times larger, 19.6 dB in power, and the idler (purple) has grown alongside.
 
-Click: the payoff. Gain against signal frequency. The line gives about 20 dB from 3.9 to 8.1 GHz, apart from a notch near 6 GHz where its resonators sit (slide "Fixing the mismatch"). A resonant amplifier with the same 20 dB peak and $\kappa/2\pi=200$ MHz covers about 19 MHz: the needle at 5 GHz.
+Click: the payoff. Gain against signal frequency. The line gives about 20 dB from 3.9 to 8.0 GHz, apart from a notch near 6 GHz where its resonators sit (slide "Fixing the mismatch"). A resonant amplifier with the same 20 dB peak and $\kappa/2\pi=200$ MHz covers about 19 MHz: the needle at 5 GHz.
 
 Transition: "One pass only works if what each cell adds piles up. Does it?"
 
 Common misconception: "more junctions, more gain, simply". The gain grows with length only while the waves stay in step; the next four slides are about that condition.
 
-Derivation and parameters. The line is O'Brien et al.'s unit cell (their Fig. 1 caption): $L=100$ pH per junction ($I_c=3.29\ \mu$A), $C_J=329$ fF, shunt $C=39$ fF, and an LC resonator ($C_r=7.036$ pF, $L_r=100$ pH, resonance 6.000 GHz) coupled by $C_c=10$ fF. Its wave number comes from the Bloch condition of the cell, $\cos ka=1-\omega^2LC_{\mathrm{eff}}/[2(1-\omega^2LC_J)]$, derived from their Eqs. (28)–(31). The gain at each signal frequency is $G=1+\gamma^2\sinh^2(\lambda\ell)/\lambda^2$ (slide "Same pump, two endings"), with our simplified coefficients: $\gamma=\varepsilon\sqrt{k_sk_i}$, $\Delta k_{\mathrm{NL}}=-2\varepsilon k_p$, $\varepsilon=(I_p/I_c)^2/16$. We picked $I_p=0.53\,I_c$ so that the line gives about 20 dB; at their $0.5\,I_c$ our model gives 16.8 dB where their full model gives 21 dB, because we drop dispersion in the nonlinear coefficients, as their main text does for $\Delta k$. Resonant curve: Roy & Devoret Eq. (58) as before.
+Derivation and parameters. The line is O'Brien et al.'s unit cell (their Fig. 1 caption): $L=100$ pH per junction ($I_c=3.29\ \mu$A), $C_J=329$ fF, shunt $C=39$ fF, and an LC resonator ($C_r=7.036$ pF, $L_r=100$ pH, resonance 6.000 GHz) coupled by $C_c=10$ fF. Its wave number comes from the Bloch condition of the cell, $\cos ka=1-\omega^2LC_{\mathrm{eff}}/[2(1-\omega^2LC_J)]$, derived from their Eqs. (28)–(31). The gain at each signal frequency is $G=1+\gamma^2\sinh^2(\lambda\ell)/\lambda^2$ (slide "Same pump, two endings"), with our simplified coefficients: $\gamma=\varepsilon\sqrt{k_sk_i}$ and $\Delta k_{\mathrm{NL}}=2\alpha_p-\alpha_s-\alpha_i$, $\alpha_p=\varepsilon k_p$, $\alpha_{s,i}=2\varepsilon k_{s,i}$, $\varepsilon=(I_p/I_c)^2/16$ (slide "Phase matching"). We picked $I_p=0.53\,I_c$ so that the line gives about 20 dB; at their $0.5\,I_c$ our model gives 16.8 dB where their full model gives 21 dB, because we keep the line's wave numbers but drop dispersion in the nonlinear coefficients, as their main text does. Resonant curve: Roy & Devoret Eq. (58) as before.
 :::
 
 ### Amplitudes add along the line {#phasor-chain data-askr-header='["Traveling wave","Phasor chain"]'}
@@ -586,7 +586,7 @@ Predict first: raise the pump current. Does the mismatch shrink or grow, and whi
 
 $$\class{askr-hl-4}{\Delta k}=2\class{askr-hl-1}{k_p}-\class{askr-hl-2}{k_s}-\class{askr-hl-3}{k_i}+\class{askr-hl-4}{\Delta k_{\mathrm{NL}}}$$
 
-$$\class{askr-hl-4}{\Delta k_{\mathrm{NL}}}\approx-\frac{\class{askr-hl-1}{k_p}}{8}\Bigl(\frac{\class{askr-hl-1}{I_p}}{I_c}\Bigr)^2$$
+$$\class{askr-hl-4}{\Delta k_{\mathrm{NL}}}=-\frac{\class{askr-hl-2}{k_s}+\class{askr-hl-3}{k_i}-\class{askr-hl-1}{k_p}}{8}\Bigl(\frac{\class{askr-hl-1}{I_p}}{I_c}\Bigr)^2$$
 
 ```{=html}
 <div class="rf-controls rf-control-grid">
@@ -610,7 +610,7 @@ $$\class{askr-hl-4}{\Delta k_{\mathrm{NL}}}\approx-\frac{\class{askr-hl-1}{k_p}}
 ::::
 
 ::: rf-source
-O'Brien et al. 2014, Eq. (26) and p. 2; their $\Delta k_L=2k_p-k_s-k_i$. $k$ wave numbers, $\class{askr-hl-1}{I_p}$ the pump current, $\ell$ the line's length. The line here has no resonators. [Illustrative]{.rf-tag} 2000 cells, signal 5 GHz, pump 5.974 GHz.
+O'Brien et al. 2014, Eq. (26) and p. 2; their $\Delta k_L=2k_p-k_s-k_i$. $k$ wave numbers, $\class{askr-hl-1}{I_p}$ the pump current, $\ell$ the line's length. The line here has no resonators. [Illustrative]{.rf-tag} 2000 cells, signal 5 GHz, pump 5.973 GHz.
 :::
 
 ::: {.fragment .askr-cue}
@@ -635,7 +635,7 @@ Transition: "What does sitting at the edge cost?"
 
 Common misconception: "phase matching is about the frequencies". The frequencies are already fixed by energy; phase matching is the extra condition on the wave numbers, and a dispersion-free line does not meet it once the pump is on.
 
-Derivation (O'Brien et al. 2014). Their Eq. (26): $\Delta k=\Delta k_L+2\alpha_p-\alpha_s-\alpha_i$, with the self- and cross-phase shifts $\alpha$ of their Eqs. (16)–(18). Without dispersion in the coefficients (their p. 2) $\alpha_p=\varepsilon k_p$, $\alpha_{s,i}=2\varepsilon k_{s,i}$ and $\varepsilon=(I_p/I_c)^2/16$, from their Eq. (21) with $Z_{\mathrm{char}}^2=L/C$ and $ka=\omega\sqrt{LC}$ (ours). Then $2\alpha_p-\alpha_s-\alpha_i=-2\varepsilon k_p=-(k_p/8)(I_p/I_c)^2$, their "$-2k_p\kappa$". The coupling of their Eqs. (16)–(17) becomes $\gamma=\varepsilon\sqrt{k_sk_i}$, so $|\Delta k_{\mathrm{NL}}|/2\gamma=k_p/\sqrt{k_sk_i}\ge1$: the Kerr mismatch alone already equals or beats the coupling. Numbers at $0.53\,I_c$: linear $-0.70$ rad, Kerr $-5.98$ rad, $2\gamma\ell=5.90$ rad. They write $I_0$ for $I_c$ and use $e^{i(kx+\omega t)}$; the KB's $e^{-i\omega t}$ with waves along $+x$ conjugates and mirrors their amplitudes and leaves these equations' form.
+Derivation (O'Brien et al. 2014). Their Eq. (26): $\Delta k=\Delta k_L+2\alpha_p-\alpha_s-\alpha_i$, with the self- and cross-phase shifts $\alpha$ of their Eqs. (16)–(18). Without dispersion in the coefficients (their p. 2) $\alpha_p=\varepsilon k_p$, $\alpha_{s,i}=2\varepsilon k_{s,i}$ and $\varepsilon=(I_p/I_c)^2/16$, from their Eq. (21) with $Z_{\mathrm{char}}^2=L/C$ and $ka=\omega\sqrt{LC}$ (ours). Then $\Delta k_{\mathrm{NL}}=2\alpha_p-\alpha_s-\alpha_i=-2\varepsilon(k_s+k_i-k_p)=-\tfrac{k_s+k_i-k_p}{8}(I_p/I_c)^2$, with the line's own wave numbers; every slide uses this one form, for the plotted points and for the gain. Without dispersion $k_s+k_i=2k_p$ and it is $-2\varepsilon k_p$, their "$-2k_p\kappa$" on p. 2. The coupling of their Eqs. (16)–(17) becomes $\gamma=\varepsilon\sqrt{k_sk_i}$, so $|\Delta k_{\mathrm{NL}}|/2\gamma=(k_s+k_i-k_p)/\sqrt{k_sk_i}\ge1$ whenever $2k_p\le k_s+k_i$, as on this line: the Kerr mismatch alone already equals or beats the coupling. Numbers at $0.53\,I_c$: linear $-0.70$ rad, Kerr $-6.00$ rad, $2\gamma\ell=5.90$ rad. They write $I_0$ for $I_c$ and use $e^{i(kx+\omega t)}$; the KB's $e^{-i\omega t}$ with waves along $+x$ conjugates and mirrors their amplitudes and leaves these equations' form.
 :::
 
 ### Same pump, two endings {#two-endings data-askr-header='["Traveling wave","Two endings"]'}
@@ -666,7 +666,7 @@ $$\class{askr-hl-2}{G}=1+\class{rf-accent}{\gamma}^2\,\frac{\sinh^2\lambda x}{\l
 ```
 
 ::: {.rf-ask-answer data-askr-from="1"}
-**6.6 dB, its peak.** Past 2000 cells it gives the power back, to 0 dB by 4000; matched would reach 45 dB.
+**6.5 dB, its peak.** Past 2000 cells it gives the power back, to 0 dB by 4000; matched would reach 45 dB.
 :::
 
 :::
@@ -677,7 +677,7 @@ $$\class{askr-hl-2}{G}=1+\class{rf-accent}{\gamma}^2\,\frac{\sinh^2\lambda x}{\l
 ::::
 
 ::: rf-source
-O'Brien et al. 2014, Eqs. (3) and (27), in the KB's convention; $\class{askr-hl-2}{G}$ the signal's power gain, $\lambda^2=\class{rf-accent}{\gamma}^2-(\class{askr-hl-4}{\Delta k}/2)^2$ the growth rate squared. Matched: $\class{askr-hl-4}{\Delta k}=0$. Mismatched: the same cells without resonators, $\class{askr-hl-4}{\Delta k}=-2.26\class{rf-accent}{\gamma}$. [Illustrative]{.rf-tag} $\class{rf-accent}{\gamma}\ell=2.95$ over 2000 cells.
+O'Brien et al. 2014, Eqs. (3) and (27), in the KB's convention; $\class{askr-hl-2}{G}$ the signal's power gain, $\lambda^2=\class{rf-accent}{\gamma}^2-(\class{askr-hl-4}{\Delta k}/2)^2$ the growth rate squared. Matched: $\class{askr-hl-4}{\Delta k}=0$. Mismatched: the same cells without resonators, $\class{askr-hl-4}{\Delta k}=-2.27\class{rf-accent}{\gamma}$. [Illustrative]{.rf-tag} $\class{rf-accent}{\gamma}\ell=2.95$ over 2000 cells.
 :::
 
 ::: {.fragment .askr-cue}
@@ -688,11 +688,11 @@ How much do matched and mismatched differ?
 :::
 
 ::: notes
-An audience exercise, the toggle of the talk. Same pump current, same signal at 5 GHz, same 2000 cells. Matched means $\Delta k=0$; how we get it is the next slide. Mismatched is the same line without that fix, with the Kerr mismatch of the last slide, $\Delta k=-2.26\gamma$.
+An audience exercise, the toggle of the talk. Same pump current, same signal at 5 GHz, same 2000 cells. Matched means $\Delta k=0$; how we get it is the next slide. Mismatched is the same line without that fix, with the Kerr mismatch of the last slide, $\Delta k=-2.27\gamma$.
 
 Ask before toggling: matched gives about 20 dB at the end of the line; how much does mismatched give: 20, 10, or less? And if the line went on? The switch is mirrored in the presenter view; each toggle draws its curve along the line.
 
-Click: both curves and the answer. Matched (solid) grows exponentially: 19.6 dB at 2000 cells, 45 dB if the line were twice as long. Mismatched (dashed) climbs to 6.6 dB, which happens to be its peak, then gives its power back to the idler and is at 0 dB again by 4000 cells. The shaded part right of 2000 cells is a longer line we do not have; it shows where each curve is heading.
+Click: both curves and the answer. Matched (solid) grows exponentially: 19.6 dB at 2000 cells, 45 dB if the line were twice as long. Mismatched (dashed) climbs to 6.5 dB, which happens to be its peak (at 1976 cells), then gives its power back to the idler and is at 0 dB again by 4000 cells. The shaded part right of 2000 cells is a longer line we do not have; it shows where each curve is heading.
 
 Why: the formula. $\lambda^2=\gamma^2-(\Delta k/2)^2$. Matched, $\lambda=\gamma$ and $\sinh^2$ grows as $e^{2\gamma x}/4$. Mismatched by more than $2\gamma$, $\lambda$ is imaginary, $\sinh$ becomes $\sin$, and the gain oscillates: the phasor chain's loop, seen as power.
 
@@ -700,7 +700,7 @@ Transition: "So the Kerr effect must be cancelled. How?"
 
 Common misconception: "a longer line always gives more gain". Only a matched one. A mismatched line has an optimal length, half the oscillation period; past it, more line means less gain.
 
-Derivation (ours, from O'Brien et al. 2014, Eq. 3, and Eq. 27 for their $g$, which we call $\lambda$ to keep $g$ for the pair rate). With $a_i(0)=0$, $a_s(x)=[\cosh\lambda x-i(\Delta k/2\lambda)\sinh\lambda x]\,e^{i\Delta kx/2}$, so $G=|a_s|^2=\cosh^2\lambda x+(\Delta k/2\lambda)^2\sinh^2\lambda x=1+\gamma^2\sinh^2(\lambda x)/\lambda^2$, using $\cosh^2-\sinh^2=1$; for imaginary $\lambda=i\mu$, $G=1+(\gamma/\mu)^2\sin^2\mu x$, between 1 and $1+(\gamma/\mu)^2$. They note that for poor matching the gain scales quadratically, not exponentially. Numbers: matched $\gamma\ell=2.95$, $G=\cosh^2(2.95)$, 19.6 dB; mismatched $\mu=0.53\gamma$, peak $1+1/0.28=4.6$, 6.6 dB, at 2007 cells, zero at 4015.
+Derivation (ours, from O'Brien et al. 2014, Eq. 3, and Eq. 27 for their $g$, which we call $\lambda$ to keep $g$ for the pair rate). With $a_i(0)=0$, $a_s(x)=[\cosh\lambda x-i(\Delta k/2\lambda)\sinh\lambda x]\,e^{i\Delta kx/2}$, so $G=|a_s|^2=\cosh^2\lambda x+(\Delta k/2\lambda)^2\sinh^2\lambda x=1+\gamma^2\sinh^2(\lambda x)/\lambda^2$, using $\cosh^2-\sinh^2=1$; for imaginary $\lambda=i\mu$, $G=1+(\gamma/\mu)^2\sin^2\mu x$, between 1 and $1+(\gamma/\mu)^2$. They note that for poor matching the gain scales quadratically, not exponentially. Numbers: matched $\gamma\ell=2.95$, $G=\cosh^2(2.95)$, 19.6 dB; mismatched $\mu=0.54\gamma$, peak $1+1/0.29=4.4$, 6.5 dB, at 1976 cells, zero at 3952.
 :::
 
 ### Fixing the mismatch {#fixing-mismatch data-askr-header='["Traveling wave","Resonant phase matching"]'}
@@ -730,7 +730,7 @@ $$2\class{askr-hl-1}{k_p}-\class{askr-hl-2}{k_s}-\class{askr-hl-3}{k_i}=-\class{
 ```
 
 ::: {.rf-ask-answer data-askr-from="1"}
-**Just below the pole**, at 5.974 GHz: there the resonators raise $\class{askr-hl-1}{k_p}$ by exactly what the Kerr effect took, $\class{askr-hl-4}{\Delta k}=0$, and the gain is 19.6 dB.
+**Just below the pole**, at 5.973 GHz: there the resonators raise $\class{askr-hl-1}{k_p}$ by exactly what the Kerr effect took, $\class{askr-hl-4}{\Delta k}=0$, and the gain is 19.6 dB.
 :::
 
 :::
@@ -756,15 +756,15 @@ An audience exercise. The fix of O'Brien et al.: on every cell, couple a small L
 
 The figure is the bend of the last two slides, now for the line with resonators (the dotted curve is the line without). The points carry the Kerr lifts of the deck's pump, $0.53\,I_c$.
 
-Ask: where should the pump sit? Then drag $f_p$; mirrored in the presenter view. At 5.90 GHz the resonators barely help: $\Delta k\ell=-5.0$ rad and 12.7 dB. Moving up, the pump's point climbs to meet the chord's middle.
+Ask: where should the pump sit? Then drag $f_p$; mirrored in the presenter view. At 5.90 GHz the resonators barely help: $\Delta k\ell=-4.9$ rad and 12.8 dB. Moving up, the pump's point climbs to meet the chord's middle.
 
-Click: $f_p$ glides to 5.974 GHz. The bar closes, $\Delta k=0$, and the gain is 19.6 dB; the marker sits in the middle of the exponential band. This is the matched curve of the last slide.
+Click: $f_p$ glides to 5.973 GHz. The bar closes, $\Delta k=0$, and the gain is 19.6 dB; the marker sits in the middle of the exponential band. This is the matched curve of the last slide.
 
 Transition: "So energy and phase both have to hold. How bad is it when only energy does?"
 
 Common misconception: "the resonators make a resonant amplifier again". The gain still builds in one pass along the line; the resonators only shape $k(\omega)$ near the pump, so the signal band stays several gigahertz wide, with a notch only near the resonators.
 
-Derivation (O'Brien et al. 2014, Appendix 2). Their cell: series $Z_1=L\parallel C_J$ (Eq. 28), shunt $Z_2=C\parallel Z_{\mathrm{res}}$ (Eq. 29), $Z_{\mathrm{res}}=C_c$ in series with $C_r\parallel L_r$ (Eq. 30). In the KB's convention the shunt is $C_{\mathrm{eff}}(\omega)=C+C_c(1-\omega^2/\omega_r^2)/(1-\omega^2/\omega_0^2)$ with $\omega_r=1/\sqrt{L_rC_r}$ (6.000 GHz) and $\omega_0=1/\sqrt{L_r(C_r+C_c)}$ (5.996 GHz), and the Bloch condition $\cos ka=(A+D)/2$ for their ABCD matrix gives $\cos ka=1-\omega^2LC_{\mathrm{eff}}/[2(1-\omega^2LC_J)]$ (ours; their Eq. 31 prints $(A+B)/2$, which we read as the usual $(A+D)/2$). Matching: $2k_p-k_s-k_i=+6.10$ rad over the line cancels $\Delta k_{\mathrm{NL}}\ell=-6.10$ rad at $f_p=5.974$ GHz; they find 5.970 GHz at $0.5\,I_c$ with their full model, our model gives 5.972 GHz there.
+Derivation (O'Brien et al. 2014, Appendix 2). Their cell: series $Z_1=L\parallel C_J$ (Eq. 28), shunt $Z_2=C\parallel Z_{\mathrm{res}}$ (Eq. 29), $Z_{\mathrm{res}}=C_c$ in series with $C_r\parallel L_r$ (Eq. 30). In the KB's convention the shunt is $C_{\mathrm{eff}}(\omega)=C+C_c(1-\omega^2/\omega_r^2)/(1-\omega^2/\omega_0^2)$ with $\omega_r=1/\sqrt{L_rC_r}$ (6.000 GHz) and $\omega_0=1/\sqrt{L_r(C_r+C_c)}$ (5.996 GHz), and the Bloch condition $\cos ka=(A+D)/2$ for their ABCD matrix gives $\cos ka=1-\omega^2LC_{\mathrm{eff}}/[2(1-\omega^2LC_J)]$ (ours; their Eq. 31 prints $(A+B)/2$, which we read as the usual $(A+D)/2$). Matching: $2k_p-k_s-k_i=+5.88$ rad over the line cancels $\Delta k_{\mathrm{NL}}\ell=-5.88$ rad at $f_p=5.973$ GHz; they find 5.970 GHz at $0.5\,I_c$ with their full model, our model gives 5.971 GHz there.
 :::
 
 ### Energy conserved, gain still small {#gain-still-small data-askr-header='["Design","Mismatch"]'}
@@ -820,7 +820,7 @@ An audience exercise; this answers the second question of the talk. Fix the pump
 
 Ask: what gain at $\Delta k=2\gamma$? At $4\gamma$? Let people drag the mismatch; each position they try leaves a dot. Mirrored in the presenter view.
 
-Click: the whole curve. 19.6 dB at $\Delta k=0$. 9.9 dB at $|\Delta k|=2\gamma$, the edge, where the growth is only quadratic. 1.1 dB at $4\gamma$, the drift of the phasor-chain slide. The line without resonators sits at $-2.26\gamma$: 6.6 dB. Beyond the band the gain only wiggles, never above a few dB.
+Click: the whole curve. 19.6 dB at $\Delta k=0$. 9.9 dB at $|\Delta k|=2\gamma$, the edge, where the growth is only quadratic. 1.1 dB at $4\gamma$, the drift of the phasor-chain slide. The line without resonators sits at $-2.27\gamma$: 6.5 dB. Beyond the band the gain only wiggles, never above a few dB.
 
 The answer to "why can the gain be small": energy conservation picks the frequencies; it says nothing about whether the arrows from different parts of the line add up. That needs $|\Delta k|<2\gamma$, and since the Kerr effect alone puts a plain junction line at $|\Delta k|\approx2\gamma$, it has to be designed in.
 
@@ -865,8 +865,8 @@ Derivation (ours, from O'Brien et al. 2014, Eqs. 3 and 27): $G(\ell)=1+(\gamma\e
 ::: notes
 Pose each question and let the room answer before the hint.
 
-1. The second question of the talk. Energy conservation decides which frequencies take part; gain needs the contributions from different stretches of line to add in phase, $|\Delta k|<2\gamma$ (slides "Amplitudes add along the line" and "Energy conserved, gain still small"). On a line of junctions with little dispersion the Kerr mismatch alone gives $|\Delta k_{\mathrm{NL}}|/2\gamma=k_p/\sqrt{k_sk_i}\ge1$ (slide "Phase matching"), so without a fix the gain is quadratic at best.
-2. The resonators supply a fixed rise of $k_p$ at a given pump frequency; the Kerr mismatch grows as $I_p^2$. Doubling the pump power at the old frequency leaves $\Delta k\ell=-6.1$ rad: the gain still rises, to 39 dB in our model, but retuning to 5.985 GHz restores $\Delta k=0$ and gives 45 dB. O'Brien et al. find 5.920, 5.970 and 5.983 GHz for 0.3, 0.5 and 0.7 $I_c$ (their Fig. 2c).
+1. The second question of the talk. Energy conservation decides which frequencies take part; gain needs the contributions from different stretches of line to add in phase, $|\Delta k|<2\gamma$ (slides "Amplitudes add along the line" and "Energy conserved, gain still small"). On a line of junctions, where $2k_p\le k_s+k_i$, the Kerr mismatch alone gives $|\Delta k_{\mathrm{NL}}|/2\gamma=(k_s+k_i-k_p)/\sqrt{k_sk_i}\ge1$ (slide "Phase matching"), so without a fix the gain is quadratic at best.
+2. The resonators supply a fixed rise of $k_p$ at a given pump frequency; the Kerr mismatch grows as $I_p^2$. Doubling the pump power at the old frequency leaves $\Delta k\ell=-5.9$ rad: the gain still rises, to 40 dB in our model, but retuning to 5.984 GHz restores $\Delta k=0$ and gives 45 dB. O'Brien et al. find 5.920, 5.970 and 5.983 GHz for 0.3, 0.5 and 0.7 $I_c$ (their Fig. 2c).
 3. $\sqrt{G_0}B\approx\kappa$ (slide "Gain costs bandwidth"): at 20 dB, $B\approx\kappa/10$. Pumping harder raises $G_0$ and narrows $B$. For 100 MHz at 20 dB you need $\kappa/2\pi\approx1$ GHz, and then $\rho=2g/\kappa=0.9$ needs a five times larger pair rate, so a stronger pump and a junction that tolerates it. Impedance engineering bends the trade-off (T. Roy et al. 2015); a traveling-wave amplifier avoids it.
 
 Transition: "Here is what to keep."
@@ -939,7 +939,7 @@ No derivation on this slide.
 ::: notes
 Every physics statement in the talk traces to one of these. The knowledge base fixes the conventions: the time factor $e^{-i\omega t}$, so waves along $+x$ are $e^{i(kx-\omega t)}$; the junction phase, which it writes $\delta$ and we write $\varphi$; the critical current $I_c$, which O'Brien et al. write $I_0$.
 
-What is ours, and the notes of each slide say so: the pair-creation Hamiltonian derived from the KB's quartic (its form is Roy & Devoret's Eqs. 55 and 87–89); the gain–bandwidth product from Roy & Devoret's Eq. (58); the power-gain formula and the phasor chain from O'Brien et al.'s Eq. (3); the simplified coefficients $\gamma=\varepsilon\sqrt{k_sk_i}$ and $\Delta k_{\mathrm{NL}}=-2\varepsilon k_p$; the Bloch condition of their cell. Macklin et al. appear only through their abstract. Friis gives the cascade in noise figure; we use it in photons. T. Roy et al. (2015) is cited only for the existence of designs that stretch the gain–bandwidth product.
+What is ours, and the notes of each slide say so: the pair-creation Hamiltonian derived from the KB's quartic (its form is Roy & Devoret's Eqs. 55 and 87–89); the gain–bandwidth product from Roy & Devoret's Eq. (58); the power-gain formula and the phasor chain from O'Brien et al.'s Eq. (3); the simplified coefficients $\gamma=\varepsilon\sqrt{k_sk_i}$, $\alpha_p=\varepsilon k_p$ and $\alpha_{s,i}=2\varepsilon k_{s,i}$; the Bloch condition of their cell. Macklin et al. appear only through their abstract. Friis gives the cascade in noise figure; we use it in photons. T. Roy et al. (2015) is cited only for the existence of designs that stretch the gain–bandwidth product.
 
 Transition: "Questions; the backup slide derives the gain formula if someone asks."
 
@@ -961,7 +961,7 @@ The cubic current, three waves and slow envelopes give two coupled equations; th
 
 ::: rf-steps
 
-[**The line.** $C_0\ddot\Phi-\tfrac{a^2}{L}\Phi''-C_Ja^2\ddot\Phi''=\tfrac{a^4}{2I_c^2L^3}\,\Phi''(\Phi')^2$: the right side is the junction's cubic current.]{.rf-step data-askr-from="0"}
+[**The line.** $C_0\ddot\Phi-\tfrac{a^2}{L}\Phi''-C_Ja^2\ddot\Phi''=-\tfrac{a^4}{2I_c^2L^3}\,\Phi''(\Phi')^2$: the right side is the junction's cubic current.]{.rf-step data-askr-from="0"}
 
 [**Three waves.** $\Phi=\tfrac12\sum_mA_m(x)e^{i(k_mx-\omega_mt)}+\mathrm{c.c.}$, $m=\class{askr-hl-1}{p},\class{askr-hl-2}{s},\class{askr-hl-3}{i}$; slow envelopes, a stiff pump.]{.rf-step data-askr-from="1"}
 
@@ -974,7 +974,7 @@ The cubic current, three waves and slow envelopes give two coupled equations; th
 ::::
 
 ::: rf-source
-O'Brien et al. 2014: Eq. (5) (from Yaakobi et al. 2013), the ansatz Eq. (6), Eqs. (9)–(18), (1)–(3), (26)–(27); rewritten in the KB's $e^{-i\omega t}$ convention. $\Phi(x,t)$ node flux, $a$ the cell length, $C_0$ the shunt capacitance per cell, $'$ and $\dot{}$ derivatives in $x$ and $t$, $\alpha_m$ self- and cross-phase shifts (not the KB's anharmonicity).
+O'Brien et al. 2014: Eq. (5) (from Yaakobi et al. 2013; sign of its right side corrected, see notes), the ansatz Eq. (6), Eqs. (9)–(18), (1)–(3), (26)–(27); rewritten in the KB's $e^{-i\omega t}$ convention. $\Phi(x,t)$ node flux, $a$ the cell length, $C_0$ the shunt capacitance per cell, $'$ and $\dot{}$ derivatives in $x$ and $t$, $\alpha_m$ self- and cross-phase shifts (not the KB's anharmonicity).
 :::
 
 ::: {.fragment .askr-cue}
@@ -993,7 +993,7 @@ Where does the gain formula come from?
 ::: notes
 Backup. Derivation, step by step (O'Brien et al. 2014, Eqs. 5–27, in the KB's convention).
 
-Step 0, the line. $\Phi(x,t)$ is the node flux along a line of cells of length $a$: series inductance $L$ with junction capacitance $C_J$, shunt $C_0$. The left side is the linear wave equation with the junctions' capacitance; the right side comes from the junction's current $I_c\sin(2\pi\Phi_J/\Phi_0)$ expanded to third order, the $-\tfrac{I_c}{6}\xi^3$ term of the KB's eq-mixing, with $\Phi_J\approx-a\Phi'$ across one cell (O'Brien et al. 2014, Eq. 5, taken from Yaakobi et al. 2013).
+Step 0, the line. $\Phi(x,t)$ is the node flux along a line of cells of length $a$: series inductance $L$ with junction capacitance $C_J$, shunt $C_0$. The left side is the linear wave equation with the junctions' capacitance; the right side comes from the junction's current $I_c\sin(2\pi\Phi_J/\Phi_0)$ expanded to third order, the $-\tfrac{I_c}{6}\xi^3$ term of the KB's eq-mixing, with $\Phi_J\approx-a\Phi'$ across one cell (O'Brien et al. 2014, Eq. 5, taken from Yaakobi et al. 2013). The sign: Kirchhoff's current law at a node, with $I=I_c\sin(2\pi\Phi_J/\Phi_0)\approx\Phi_J/L-\Phi_J^3/(6I_c^2L^3)$ and $\Phi_J\approx-a\Phi'$, gives $-\tfrac{a^4}{2I_c^2L^3}\Phi''(\Phi')^2$ on the right. The minus is the junction's softening, the same sign as the $-\tfrac{I_c}{6}\xi^3$ term. arXiv v1 of O'Brien et al. prints "+" in Eq. (5); with their Eq. (8) as printed, "+" would give $A_p\propto e^{-i\alpha x}$, against their Eqs. (9) and (12), where $\alpha_p>0$, and against the negative $\Delta k_{\mathrm{NL}}$ of slide "Phase matching". We read it as a sign typo and write "−".
 
 Click 1, three waves. Pump, signal and idler, each a carrier $e^{i(k_mx-\omega_mt)}$ (the KB's time factor, along $+x$) times a slowly varying envelope: $|A_m''|\ll|k_mA_m'|$. The pump is strong and stays undepleted. Put this into the cubic term and keep only products at $\omega_s$ and $\omega_i$ (their Eq. 6 and the steps to Eqs. 9–11).
 
@@ -1005,5 +1005,5 @@ Transition: back to questions.
 
 Common misconception: "the coupled-mode equations are exact". They assume slow envelopes, an undepleted pump, and only three waves; harmonics of the pump and further sidebands (the KB's harmonic balance keeps them) and pump depletion near saturation are outside them.
 
-Convention: O'Brien et al. write $e^{i(kx+\omega t)}$. With the KB's $e^{-i\omega t}$ and waves along $+x$, each amplitude is their amplitude conjugated with $x\to-x$; the equations keep their form, with $i\kappa_s^*$ for their $i\kappa_s$, real in the dispersion-free limit we use.
+Convention: O'Brien et al. write $e^{i(kx+\omega t)}$. With the KB's $e^{-i\omega t}$ and waves along $+x$, each amplitude is their amplitude conjugated with $x\to-x$; the equations keep their form, with $i\kappa_s^*$ for their $i\kappa_s$, real because we drop dispersion in the coefficients.
 :::

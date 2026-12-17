@@ -18,10 +18,13 @@
 //
 //   da_s/dx = iγ a_i* e^{iΔk x},  da_i/dx = iγ a_s* e^{iΔk x},
 //
-// with Δk = 2k_p − k_s − k_i + Δk_NL (their Eq. 26) and, dropping dispersion in
-// the nonlinear coefficients as they do on p. 2, Δk_NL = −2εk_p and
-// γ = ε√(k_s k_i), ε = (I_p/I_c)²/16 (their Eqs. 16–18 and 21). For a_s(0) = 1,
-// a_i(0) = 0 the solution (their Eq. 3) is
+// with Δk = 2k_p − k_s − k_i + Δk_NL, Δk_NL = 2α_p − α_s − α_i (their Eq. 26).
+// The self- and cross-phase shifts and the coupling keep the line's own wave
+// numbers but drop dispersion in their coefficients (their Eqs. 16–18 and 21):
+// α_p = εk_p, α_s = 2εk_s, α_i = 2εk_i, γ = ε√(k_s k_i), ε = (I_p/I_c)²/16. In a
+// dispersion-free line Δk_NL is then −2εk_p, their p. 2. Every slide uses this
+// one Δk, for its plotted budget and its gain alike. For a_s(0) = 1, a_i(0) = 0
+// the solution (their Eq. 3) is
 //
 //   a_s = [C(x) − i(Δk/2)S(x)] e^{iΔk x/2},  a_i = iγ S(x) e^{iΔk x/2},
 //   C = cosh gx, S = sinh(gx)/g, g² = γ² − (Δk/2)²  (their Eq. 27),
@@ -51,10 +54,16 @@ window.FwmKit = (() => {
     return Math.sqrt((s - 1) / (s + 1));
   };
   // Full width at half maximum of G(δ) over κ: the half-width in u = 2δ/κ.
+  // G falls from G₀ towards 1 far from the pump, so a half-maximum crossing
+  // exists only when G₀ > 2 (a peak above 3 dB); below that, or if no crossing
+  // is bracketed, the width is NaN: there is no half-maximum width.
   const jpaWidth = (rho) => {
     const half = jpaPeak(rho) / 2;
+    if (!(half > 1)) return NaN;
     let lo = 0;
     let hi = 4;
+    while (jpaGain(hi, rho) > half && hi < 1e6) hi *= 2;
+    if (jpaGain(hi, rho) > half) return NaN;
     for (let i = 0; i < 80; i += 1) {
       const mid = (lo + hi) / 2;
       if (jpaGain(mid, rho) > half) lo = mid; else hi = mid;
@@ -91,16 +100,18 @@ window.FwmKit = (() => {
   const bend = (f, resonators = true) => wave(f, resonators) - SLOPE * f;
 
   // The phase-matching budget of one signal frequency for a pump at fp (GHz)
-  // and current ratio I_p/I_c, per cell.
+  // and current ratio I_p/I_c, per cell: the Kerr part is 2α_p − α_s − α_i of
+  // the per-wave shifts in `shift`, the same lifts the bend plots draw.
   const budget = (fs, fp, ratio = PUMP, resonators = true) => {
     const fi = 2 * fp - fs;
     const ks = wave(fs, resonators);
     const kp = wave(fp, resonators);
     const ki = wave(fi, resonators);
     const eps = (ratio * ratio) / 16;
+    const shift = { p: eps * kp, s: 2 * eps * ks, i: 2 * eps * ki };
     const linear = 2 * kp - ks - ki;
-    const kerr = -2 * eps * kp;
-    return { fs, fp, fi, ks, kp, ki, eps, linear, kerr, dk: linear + kerr, gamma: eps * Math.sqrt(ks * ki), shift: { p: eps * kp, s: 2 * eps * ks, i: 2 * eps * ki } };
+    const kerr = 2 * shift.p - shift.s - shift.i;
+    return { fs, fp, fi, ks, kp, ki, eps, linear, kerr, dk: linear + kerr, gamma: eps * Math.sqrt(ks * ki), shift };
   };
 
   // C(x) and S(x) of the solution, for real, zero or imaginary g.

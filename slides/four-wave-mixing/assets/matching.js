@@ -28,8 +28,8 @@
     bare: { en: "line without resonators", "zh-TW": "沒有共振元件的線" },
     noResonators: { en: "no resonators", "zh-TW": "沒有共振元件" },
     endingsAria: {
-      en: "The signal's gain in dB along the line, from 0 to 4000 cells; the line of this deck ends at 2000 cells. Matched, the gain grows exponentially, past 19 dB at 2000 cells. Mismatched by the bare line's own Kerr effect, the gain rises to about 6.6 dB at 2000 cells and falls back to 0 dB at 4000 cells: the signal hands its power back to the idler.",
-      "zh-TW": "訊號增益（dB）沿線的變化，從 0 到 4000 個單元；本場的傳輸線在 2000 個單元處結束。匹配時增益指數成長，在 2000 個單元處超過 19 dB。被這條線自己的 Kerr 效應弄成失配時，增益在 2000 個單元處只升到約 6.6 dB，到 4000 個單元又回到 0 dB：訊號把功率還給了 idler。"
+      en: "The signal's gain in dB along the line, from 0 to 4000 cells; the line of this deck ends at 2000 cells. Matched, the gain grows exponentially, past 19 dB at 2000 cells. Mismatched by the bare line's own Kerr effect, the gain rises to about 6.5 dB near 2000 cells and falls back to 0 dB before 4000 cells: the signal hands its power back to the idler.",
+      "zh-TW": "訊號增益（dB）沿線的變化，從 0 到 4000 個單元；本場的傳輸線在 2000 個單元處結束。匹配時增益指數成長，在 2000 個單元處超過 19 dB。被這條線自己的 Kerr 效應弄成失配時，增益在 2000 個單元附近只升到約 6.5 dB，不到 4000 個單元又回到 0 dB：訊號把功率還給了 idler。"
     },
     cells: { en: "position along the line (cells)", "zh-TW": "沿線位置（單元數）" },
     gain: { en: "*G* (dB)", "zh-TW": "*G*（dB）" },
@@ -38,8 +38,8 @@
     matched: { en: "matched", "zh-TW": "匹配" },
     mismatched: { en: "mismatched", "zh-TW": "失配" },
     rpmAria: {
-      en: "The bend of the dispersion of the line with resonators. Near the resonators' pole just below 6 GHz the wave number rises steeply, and between the pole and 6 GHz no wave travels. The pump sits just below the pole, so its wave number is raised; with the Kerr lifts of the deck's pump, moving the pump toward the pole closes the gap between the pump's point and the chord's middle. At about 5.974 GHz the mismatch is zero and the gain is about 20 dB.",
-      "zh-TW": "加上共振元件的傳輸線，色散扣掉直線部分以後的彎曲。在 6 GHz 下方一點的共振極點附近，波數急遽上升；極點到 6 GHz 之間沒有波能前進。pump 放在極點下方一點，它的波數就被抬高；加上本場 pump 的 Kerr 抬升，把 pump 往極點移，pump 的點與弦中點之間的距離就縮小。約在 5.974 GHz 時失配是零，增益約 20 dB。"
+      en: "The bend of the dispersion of the line with resonators. Near the resonators' pole just below 6 GHz the wave number rises steeply, and between the pole and 6 GHz no wave travels. The pump sits just below the pole, so its wave number is raised; with the Kerr lifts of the deck's pump, moving the pump toward the pole closes the gap between the pump's point and the chord's middle. At about 5.973 GHz the mismatch is zero and the gain is about 20 dB.",
+      "zh-TW": "加上共振元件的傳輸線，色散扣掉直線部分以後的彎曲。在 6 GHz 下方一點的共振極點附近，波數急遽上升；極點到 6 GHz 之間沒有波能前進。pump 放在極點下方一點，它的波數就被抬高；加上本場 pump 的 Kerr 抬升，把 pump 往極點移，pump 的點與弦中點之間的距離就縮小。約在 5.973 GHz 時失配是零，增益約 20 dB。"
     },
     stop: { en: "no wave", "zh-TW": "波不能走" },
     cell: { en: "one cell", "zh-TW": "一個單元" },
@@ -50,12 +50,14 @@
     mismatch: { en: "Δ*k*/*γ*", "zh-TW": "Δ*k*/*γ*" },
     exponential: { en: "exponential", "zh-TW": "指數成長" },
     oscillating: { en: "oscillating", "zh-TW": "來回振盪" },
-    chainMark: { en: "chain slide", "zh-TW": "相量鏈那頁" }
+    chainMark: { en: "Δ*k* = 4*γ*", "zh-TW": "Δ*k* = 4*γ*" }
   };
   const say = (ctx, key) => kit.say(ctx, LABELS[key]);
 
   // The three points of a budget on a bend plot, lifted by u × their Kerr
-  // shifts, with the chord and the half-mismatch bar.
+  // shifts, with the chord and the half-mismatch bar. At u = 1 the bar is half
+  // of b.dk: 2 bend_p − bend_s − bend_i is the linear part, since f_i = 2f_p − f_s
+  // cancels the straight part, and the lifts are the per-wave shifts of b.kerr.
   const bendPoints = (root, plot, ctx, side = 1) => {
     const group = kit.svg("g", {}, root);
     const chord = kit.line(group, 0, 0, 0, 0, { class: "rf-stroke rf-muted", "stroke-width": 1.8, "stroke-dasharray": "6 5" });
@@ -94,7 +96,6 @@
       kit.set(mid, { cx: plot.px(f.p), cy: plot.py(middle) });
       kit.set(gapLine, { x1: plot.px(f.p) + 16 * side, x2: plot.px(f.p) + 16 * side, y1: plot.py(middle), y2: plot.py(y.p) });
       kit.set(gapText, { x: plot.px(f.p) + 26 * side, y: (plot.py(middle) + plot.py(y.p)) / 2 + 30, "text-anchor": side < 0 ? "end" : "start" });
-      return (2 * y.p - y.s - y.i); // Δk·ℓ
     };
   };
 
@@ -177,7 +178,8 @@
     return glider(ctx, slider, model.PUMP, 1.6, 3, (ratio) => {
       const b = model.budget(model.SIGNAL, model.MATCHED, ratio, false);
       // Plot the lifts of this current: ratio² against the kit's own ε.
-      const dkl = points(b, bendOf, 1);
+      points(b, bendOf, 1);
+      const dkl = b.dk * N;
       line(dkl, 2 * b.gamma * N);
       if (output) output.textContent = ratio.toFixed(2);
       if (dkOut) dkOut.textContent = `${model.fixed(dkl, 1)} rad`;
@@ -308,7 +310,9 @@
     const line = budgetLine(root, ctx, { left: 170, right: 730, bottom: 392 }, 12);
     return glider(ctx, slider, model.MATCHED, 1.8, 4, (fp) => {
       const b = model.budget(model.SIGNAL, fp);
-      const dkl = points(b, bendOf, 1);
+      points(b, bendOf, 1);
+      // The readout, the marker and the gain all use the same Δk.
+      const dkl = b.dk * N;
       line(dkl, 2 * b.gamma * N);
       if (output) output.textContent = `${fp.toFixed(3)} GHz`;
       if (dkOut) dkOut.textContent = `${model.fixed(dkl, 1)} rad`;
