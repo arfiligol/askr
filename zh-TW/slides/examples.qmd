@@ -86,6 +86,22 @@ Josephson junction 怎麼讓很強的 pump 放大很弱的訊號？能量守恆�
 ::::
 :::::
 
+::::: {#maxwell-circuit .askr-card .askr-example-card}
+::: {.askr-example-thumb}
+![](assets/examples/maxwell-circuit-slide-zh-TW-light.webp){.light-content alt=""}![](assets/examples/maxwell-circuit-slide-zh-TW-dark.webp){.dark-content alt=""}
+:::
+
+:::: {.askr-card-body}
+### [從場到電路](examples/maxwell-circuit.qmd) {.askr-card-title .unlisted}
+
+一張晶片佈局怎麼變成電路的電容、頻率與 S 參數？哪一種 solver 給哪一個？
+
+::: {.askr-example-features}
+[步驟舞台]{.askr-label .askr-label-teal} [腳本圖形]{.askr-label .askr-label-periwinkle} [強調色]{.askr-label .askr-label-amber} [雙語]{.askr-label .askr-label-sage} [單檔]{.askr-label .askr-label-stone}
+:::
+::::
+:::::
+
 ::::: {#floating-2q1c .askr-card .askr-example-card}
 ::: {.askr-example-thumb}
 ![](assets/examples/floating-2q1c-slide-zh-TW-light.webp){.light-content alt=""}![](assets/examples/floating-2q1c-slide-zh-TW-dark.webp){.dark-content alt=""}

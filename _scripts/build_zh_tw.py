@@ -174,6 +174,7 @@ def main() -> None:
         Path("slides/purcell-filter/assets"),
         Path("slides/s21-linewidth/assets"),
         Path("slides/four-wave-mixing/assets"),
+        Path("slides/maxwell-circuit/assets"),
     ):
         copy_required(ROOT / slide_assets, child / slide_assets)
     subprocess.run(["quarto", "render", str(child)], cwd=ROOT, check=True)

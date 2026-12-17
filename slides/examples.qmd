@@ -86,6 +86,22 @@ How does a Josephson junction let a strong pump amplify a weak signal, and why c
 ::::
 :::::
 
+::::: {#maxwell-circuit .askr-card .askr-example-card}
+::: {.askr-example-thumb}
+![](assets/examples/maxwell-circuit-slide-en-light.webp){.light-content alt=""}![](assets/examples/maxwell-circuit-slide-en-dark.webp){.dark-content alt=""}
+:::
+
+:::: {.askr-card-body}
+### [From fields to a circuit](examples/maxwell-circuit.qmd) {.askr-card-title .unlisted}
+
+How does a chip layout become the capacitances, frequencies and S-parameters of a circuit, and which solver gives which?
+
+::: {.askr-example-features}
+[Step stages]{.askr-label .askr-label-teal} [Scripted figures]{.askr-label .askr-label-periwinkle} [Highlight colours]{.askr-label .askr-label-amber} [Bilingual]{.askr-label .askr-label-sage} [Single file]{.askr-label .askr-label-stone}
+:::
+::::
+:::::
+
 ::::: {#floating-2q1c .askr-card .askr-example-card}
 ::: {.askr-example-thumb}
 ![](assets/examples/floating-2q1c-slide-en-light.webp){.light-content alt=""}![](assets/examples/floating-2q1c-slide-en-dark.webp){.dark-content alt=""}

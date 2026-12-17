@@ -1,0 +1,974 @@
+---
+title: "From fields to a circuit"
+subtitle: "How a chip layout becomes capacitances, frequencies and S-parameters"
+author: "I-LI CHIU"
+date: 2026-12-17
+date-format: iso
+lang: en
+format:
+  askr-revealjs:
+    slide-level: 3
+    slide-number: c
+    title-slide-attributes:
+      data-askr-header: '`[&quot;Lab meeting&quot;]`{=html}'
+    css:
+      - ../deck-kit/deck.css
+      - assets/maxwell-deck.css
+    include-in-header:
+      - text: |
+          <link rel="alternate" hreflang="zh-TW" href="../../zh-TW/slides/maxwell-circuit/index.html">
+    include-after-body:
+      - text: |
+          <aside class="notes" data-mx-notes-for="title-slide">
+          <p>Open with the question in the subtitle. A layout is a drawing of metal on a substrate; a circuit model needs numbers: capacitances, frequencies, S-parameters. This talk is about the step between them, and about which solver to ask for which number.</p>
+          <p>The faint picture behind the title is computed, not drawn: the field of two coplanar pads, solved on this page by the small solver we use all talk. The field lines gather into the capacitor symbol: that is the whole talk in one motion.</p>
+          <p>Transition: "One layout gives three different answers. Here they are first."</p>
+          <p>Common misconception: "the circuit model is a simplification of the field". It is exact for what it describes: the capacitance matrix holds the field's stored energy exactly, as long as the conductors are much smaller than a wavelength.</p>
+          </aside>
+          <script src="../deck-kit/figure-kit.js"></script>
+          <script src="assets/field-solver.js"></script>
+          <script src="assets/maxwell-model.js"></script>
+          <script src="assets/maxwell-kit.js"></script>
+          <script src="assets/cover.js"></script>
+          <script src="assets/motivation.js"></script>
+          <script src="assets/intuition.js"></script>
+          <script src="assets/theory.js"></script>
+          <script src="assets/method.js"></script>
+          <script src="assets/solvers.js"></script>
+          <script src="assets/glyphs.js"></script>
+          <script src="assets/backup.js"></script>
+---
+
+### One layout, three answers {#three-answers data-askr-header='["Motivation"]'}
+
+::: rf-claim
+The same layout answers three different questions: what it stores, where it rings, and what its ports see. Each answer comes from its own kind of solver.
+:::
+
+:::: {.rf-stage data-askr-steps=""}
+
+::: {.rf-figure data-askr-motion="mx-three-answers"}
+:::
+
+::::
+
+::: rf-source
+Solver classes after the Palace user guide, [Problem types](https://awslabs.github.io/palace/stable/guide/problem/): electrostatic, eigenmode and driven. [Illustrative]{.rf-tag} the layout is a sketch, not a real chip.
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+What can one layout give us?
+:::
+
+::: notes
+Give the answer first. On the left is a sketch of a layout seen from above: a qubit made of two metal pads, a quarter-wave readout resonator, and a feedline with a port at each end. A circuit model of this chip needs numbers, and there are three kinds.
+
+Click 1: **the capacitance matrix.** Put potentials on the pieces of metal and ask what charge each one holds. That is an electrostatic problem; it gives the capacitances of the circuit. Most of this talk is about this path.
+
+Click 2: **modes.** Ask at which frequencies the layout rings by itself, how fast each ringing dies out, and what field it has. That is an eigenmode problem; it gives complex frequencies and field patterns.
+
+Click 3: **S-parameters.** Drive a port at one frequency after another and ask what comes out of every port. That is a driven problem.
+
+Transition: "Before any solver: why can't we just use the formula we all learned, C = εA/d?"
+
+Common misconception: "a full-wave solver gives everything, so use it always". It does, at a cost, and its answer to "what is the coupling capacitance" is buried in a frequency response. Ask the question the circuit needs.
+
+No derivation on this slide. The three classes are Palace's own problem types (AWS Labs, Palace user guide, Problem types); other solvers name them differently.
+:::
+
+### Why not Q = CV with εA/d? {#why-not-parallel-plate data-askr-header='["Motivation"]'}
+
+::: rf-claim
+For two pads side by side, εA/d sees only their facing edges. The field goes around them, through air and through the substrate: the solver finds over a thousand times more.
+:::
+
+:::: {.rf-stage data-askr-steps=""}
+
+::: {.rf-figure data-askr-motion="mx-why-not"}
+:::
+
+::::
+
+::: rf-source
+Computed on this page by the deck's 2D field solver (notes of "Finite elements"). [Illustrative]{.rf-tag} pads 120 µm wide, 20 µm apart, 0.2 µm thick, on silicon with $\class{askr-hl-3}{\varepsilon_r}=11.7$; per mm of length.
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+What does the parallel-plate formula miss?
+:::
+
+::: notes
+Two thin metal pads lie side by side on a chip, 20 µm apart. Treat them as a parallel-plate capacitor and the plates are their facing edges: an area $A$ of metal thickness times length, a separation $d$ equal to the gap. The capacitance $C$ is the charge a conductor holds per volt, $Q=CV$.
+
+Step 0: $\varepsilon A/d$ for 0.2 µm of metal across a 20 µm gap is $\varepsilon_0\times0.2/20$, about 0.09 fF per mm of length. The bar is too thin to see.
+
+Click 1: the solver, with the pads in vacuum. Field lines leave the whole top and bottom of each pad and arc over to the other one. The capacitance is about 23 fF/mm, some 260 times the estimate. Almost all of it comes from field that the formula does not see.
+
+Click 2: put silicon under the pads. The capacitance grows by another factor of 6.35, to about 147 fF/mm. The parallel-plate estimate is now 0.06 % of the answer.
+
+Transition: "So where does εA/d hold? Start where it is exact."
+
+Common misconception: "then the formula is just a rough estimate". It is a limit: it holds when the plates face each other and are much wider than their gap. Coplanar pads are the opposite case.
+
+Derivation: in units of $\varepsilon_0$ per unit length the estimate is $t/s=0.2/20=0.01$, so $8.854\times0.01\approx0.089$ fF/mm. The solver treats the 0.2 µm film as a sheet of zero thickness: its facing edges add about $\varepsilon_0 t/s$, the estimate itself, which is far below the solver's error. The factor 6.35 is derived on slide "A dielectric pulls the field in". The absolute values here come from a quick mesh that reads about 4 % high: refined, the silicon value is 141 fF/mm (check_solver.mjs); the factor 6.35 is exact on this mesh.
+:::
+
+### The parallel plate {#parallel-plate data-askr-header='["Intuition","Parallel plate"]'}
+
+::: rf-claim
+Between two wide plates the solver finds a uniform field, and C follows εA/d: halve the gap and C nearly doubles.
+:::
+
+:::: {.rf-stage .rf-split .rf-ask-split data-askr-steps=""}
+
+::: rf-ask-panel
+
+::: rf-ask
+Predict first: halve the gap $d$. What happens to $\class{rf-accent}{C}$?
+:::
+
+$$\class{rf-accent}{C}\approx\frac{\class{askr-hl-3}{\varepsilon}A}{d}$$
+
+```{=html}
+<div class="rf-controls rf-control-grid">
+  <label for="plate-gap"><span>gap <i>d</i></span>
+    <input id="plate-gap" type="range" min="20" max="60" step="5" value="50" data-askr-presenter-sync>
+    <output id="plate-gap-value" for="plate-gap">50 µm</output>
+  </label>
+</div>
+<p class="rf-readouts"><span><i>εA</i>/<i>d</i> <b id="plate-estimate">106 fF/mm</b></span> <span class="rf-accent">solver <i>C</i> <b id="plate-solver">124 fF/mm</b></span></p>
+```
+
+::: {.rf-ask-answer data-askr-from="1"}
+**$C\propto1/d$.** From 50 to 25 µm, $\varepsilon A/d$ doubles and the solver's $C$ grows ×1.89: the edges add a little extra, less of it as the plates get wider relative to the gap.
+:::
+
+:::
+
+::: {.rf-figure data-askr-motion="mx-parallel-plate"}
+:::
+
+::::
+
+::: rf-source
+Solved live on this slide: 1 V on the top plate, 0 V on the bottom plate, open outer walls. $\class{askr-hl-3}{\varepsilon}=\varepsilon_0$ (vacuum); $A$ = plate width × 1 mm of length. [Illustrative]{.rf-tag} plates 600 µm wide.
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+What does the simplest capacitor look like?
+:::
+
+::: notes
+An audience exercise. Two plates 600 µm wide, long in the third direction, one at 1 V and one at 0 V. The tint is the computed potential: dark near the 1 V plate, fading to the background at 0 V. The lines are field lines, drawn so that each pair of neighbours carries the same flux: where they crowd, the field is strong.
+
+Ask the room before touching the slider: halve the gap, what happens to $C$? The slider is mirrored in the presenter view.
+
+- At 50 µm: $\varepsilon A/d\approx106$ fF/mm, solver 124 fF/mm.
+- Drag to 25 µm: $\varepsilon A/d\approx213$ fF/mm, solver 233 fF/mm, ×1.89.
+- Between the plates the lines are straight, evenly spaced and do not change spacing with $d$ in the middle; near the edges they bow outward.
+
+Click: the answer. The slider moves to 25 µm if it is not there.
+
+Transition: "That little extra at the edges: how big can it get?"
+
+Common misconception: "the field between the plates is stronger when the gap is smaller, so the charge stays the same". At fixed voltage the field $V/d$ doubles, and so does the surface charge $\varepsilon E$: that is why $C$ doubles.
+
+Derivation: between wide plates $\phi$ depends only on the height, so $\phi''=0$ and $\phi$ falls linearly from $V$ to 0: $E=V/d$. Gauss's law at the plate gives a surface charge $\sigma=\varepsilon E$, and $Q=\sigma A=(\varepsilon A/d)V$. Per mm of length, $\varepsilon_0\,w/d=8.854\times w/d$ fF/mm.
+:::
+
+### Fields leak at the edges {#fringing data-askr-header='["Intuition","Fringing"]'}
+
+::: rf-claim
+Make the plates narrow next to their gap and the field bulges out at the edges. Each edge adds a nearly fixed charge, so its share grows as $w/d$ shrinks.
+:::
+
+:::: {.rf-stage data-askr-steps=""}
+
+::: {.rf-figure data-askr-motion="mx-fringing"}
+:::
+
+::::
+
+::: rf-source
+Solved on this slide, one solve per point: plates $w=160$ µm wide, gap $d$ from 10 to 320 µm, open outer walls. $\class{rf-accent}{C}$ the solver's capacitance, $\class{askr-hl-3}{\varepsilon}A/d$ the parallel-plate estimate. [Illustrative]{.rf-tag}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+How much do the edges matter?
+:::
+
+::: notes
+The same two plates, now 160 µm wide, with the gap growing from 10 to 320 µm. The plot on the right is the ratio of the solver's $C$ to $\varepsilon A/d$, against the width-to-gap ratio $w/d$ on a logarithmic axis. The dashed line at 1 is the parallel-plate formula.
+
+Step 0: $w/d=16$. The ratio is about 1.13: the formula is 13 % low.
+
+Click: the plates narrow, one solve per point. Watch the lines leave the outer faces and wrap round the edges. At $w/d=1$ the ratio is about 2.2: the fringe carries more than the overlap. At $w/d=0.5$ it is 3.1.
+
+Transition: "On a chip the space around the pads is not empty. What does the substrate add?"
+
+Common misconception: "fringing is a correction for small plates only". It is a charge per edge that changes only slowly with the width; what falls as the plates widen is its share. On a chip every pad edge has it, and coplanar pads are all edge.
+
+Derivation (check on the solver; numbers in check_solver.mjs): the excess $(C/(\varepsilon A/d)-1)\cdot w/d$ is the fringe charge of both edges in units of $\varepsilon_0$. On fine adaptive meshes it is 1.1 at $w/d=1$ and rises only to 2.4 by $w/d=100$, about 0.2 for each doubling of $w/d$: a slow, logarithmic growth. So $C/(\varepsilon A/d)\to1$ as $w/d\to\infty$: at $w/d=100$ the solver is 2.4 % above the formula, at $w/d=10$ 17 %. The slide's meshes are coarser, so that each point solves in a fraction of a second, and read 2–4 % high (2.19 instead of 2.11 at $w/d=1$); check_solver.mjs records both.
+:::
+
+### A dielectric pulls the field in {#dielectric data-askr-header='["Intuition","Dielectric"]'}
+
+::: rf-claim
+Put silicon under the pads: the flux crowds into it, C grows by $(\varepsilon_r+1)/2$, and the substrate ends up holding nearly all the field's energy.
+:::
+
+:::: {.rf-stage .rf-split .rf-ask-split data-askr-steps=""}
+
+::: rf-ask-panel
+
+::: rf-ask
+Predict first: silicon has $\class{askr-hl-3}{\varepsilon_r}=11.7$. How many times larger does $\class{rf-accent}{C}$ get?
+:::
+
+```{=html}
+<div class="rf-controls rf-control-grid">
+  <label for="substrate-eps"><span class="askr-hl-3">substrate <i>ε</i><sub>r</sub></span>
+    <input id="substrate-eps" type="range" min="1" max="13" step="0.1" value="1" data-askr-presenter-sync>
+    <output id="substrate-eps-value" for="substrate-eps">1.0</output>
+  </label>
+</div>
+<p class="rf-readouts"><span class="rf-accent"><i>C</i> <b id="substrate-c">23.2 fF/mm</b></span> <span class="rf-accent">× <b id="substrate-factor">1.00</b></span></p>
+<p class="rf-readouts"><span class="askr-hl-3">energy in the substrate <b id="substrate-share">50 %</b></span></p>
+```
+
+::: {.rf-ask-answer data-askr-from="1"}
+**×6.35, not ×11.7.** Half the space is still vacuum, so $C$ grows by $(\varepsilon_r+1)/2$. Yet the substrate holds $\varepsilon_r/(\varepsilon_r+1)=92$ % of the energy.
+:::
+
+:::
+
+::: {.rf-figure data-askr-motion="mx-dielectric"}
+:::
+
+::::
+
+::: rf-source
+Solved live on this slide. The lines are flux lines of $\mathbf D=\class{askr-hl-3}{\varepsilon}\mathbf E$, equal flux between neighbours. $\class{askr-hl-3}{\varepsilon_r}=11.7$ for silicon, as in SCQ Design KB · coplanar-waveguide. [Illustrative]{.rf-tag} the substrate fills the lower half of the box.
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+What does the substrate change?
+:::
+
+::: notes
+An audience exercise. The two pads of "Why not Q = CV", pad 1 at 1 V, pad 2 at 0 V, and below the surface a substrate whose relative permittivity $\varepsilon_r$ the slider sets. The lines now follow the electric flux $\mathbf D=\varepsilon\mathbf E$: each pair of neighbours carries the same charge's worth of flux.
+
+Ask: with silicon, $\varepsilon_r=11.7$, how much larger is $C$? Most people say 11.7. Then drag the slider and watch the readouts. It is mirrored in the presenter view.
+
+- $\varepsilon_r=1$: 23.2 fF/mm, the lines split evenly above and below, and so does the energy: 50 %.
+- $\varepsilon_r=11.7$: 147 fF/mm, ×6.35; 92 % of the flux, 26 of the 28 drawn lines, runs through the substrate.
+
+Click: the answer; the slider moves to 11.7.
+
+Transition: "What exactly did the solver solve to get these numbers?"
+
+Common misconception: "the substrate multiplies everything by $\varepsilon_r$". Only the half of the space it fills. That is also why a coplanar waveguide on silicon has $\varepsilon_{\mathrm{eff}}\approx(\varepsilon_r+1)/2$ (SCQ Design, coplanar-waveguide).
+
+Derivation: the pads are thin and lie in the surface, and the box is symmetric about it. In vacuum the potential is then mirror-symmetric, so its normal derivative vanishes on the surface beside the pads. That same potential also satisfies the interface condition $\varepsilon_1\partial_n\phi=\varepsilon_2\partial_n\phi$ there, whatever $\varepsilon_r$: the potential does not change. The charge on each pad is the flux through its top face times $\varepsilon_0$ plus through its bottom face times $\varepsilon_r\varepsilon_0$, and the two faces carry equal flux, so $Q$ grows by $(1+\varepsilon_r)/2$. The energy density $\tfrac12\varepsilon|\nabla\phi|^2$ is $\varepsilon_r$ times larger below, so the substrate holds $\varepsilon_r/(1+\varepsilon_r)$ of it. The solver reproduces both to six digits (check_solver.mjs). A thin substrate on a ground plane breaks the symmetry and gives a smaller factor. $\varepsilon_r=11.7$ is the KB's value for silicon; Göppl et al. (2008) used 11.6 (SCQ Design, coplanar-waveguide, validity).
+:::
+
+### Back to Maxwell {#back-to-maxwell data-askr-header='["Theory","Field equation"]'}
+
+::: rf-claim
+The solver solves one equation in the space between the conductors, with the potential fixed on every conductor and a condition on the outer boundary. Gauss's law then reads off the charges.
+:::
+
+:::: {.rf-stage .rf-split .mx-maxwell data-askr-steps="" style="--rf-figure-width: 560px"}
+
+::: {.rf-figure data-askr-motion="mx-maxwell"}
+:::
+
+::: rf-steps
+
+[**Between the conductors.** No free charge, and the chip is much smaller than a wavelength, so $\mathbf E=-\nabla\phi$ and $\nabla\cdot(\class{askr-hl-3}{\varepsilon}\nabla\phi)=0$.]{.rf-step data-askr-from="0"}
+
+[**On the conductors.** Each is one potential: $\phi=\class{askr-hl-1}{V_m}$ on conductor $m$, $\phi=\class{rf-muted}{0}$ on ground.]{.rf-step data-askr-from="1"}
+
+[**On the outer boundary.** Open walls: no flux crosses them, $\class{askr-hl-3}{\varepsilon}\,\partial\phi/\partial n=0$.]{.rf-step data-askr-from="2"}
+
+[**Charges.** Gauss's law around conductor $m$: $Q_m=-\oint_{S_m}\class{askr-hl-3}{\varepsilon}\nabla\phi\cdot d\mathbf S$.]{.rf-step data-askr-from="3"}
+
+:::
+
+::::
+
+::: rf-source
+SCQ Design KB · maxwell-capacitance-matrix, step 1 and its math details. Boundary conditions as in the Palace user guide, [Boundary conditions](https://awslabs.github.io/palace/stable/guide/boundaries/): Ground ($\phi=0$) and ZeroCharge ($\partial\phi/\partial n=0$). [Illustrative]{.rf-tag} the chip of the next three slides.
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+What does the solver actually solve?
+:::
+
+::: notes
+The chip of the next three slides, in cross-section: two pads of different widths on silicon, a ground plane on each side and a grounded back side. Each statement on the right lights its region in the same colour.
+
+Step 0: the space between the conductors. With no free charge there, Gauss's law is $\nabla\cdot\mathbf D=0$; with the chip much smaller than a wavelength, the field is static, $\mathbf E=-\nabla\phi$. Together, with $\mathbf D=\varepsilon\mathbf E$: $\nabla\cdot(\varepsilon\nabla\phi)=0$. Vacuum above, silicon below: $\varepsilon$ changes, the equation does not.
+
+Click 1: every conductor is one equipotential. Pad 1 here is at 1 V; everything named ground is at 0 V.
+
+Click 2: the outer walls of the box. Ours are open: no flux crosses them. A grounded wall ($\phi=0$) is the other choice, and then it counts as ground.
+
+Click 3: Gauss's law around a conductor gives its charge from the field, the dashed loop around pad 1.
+
+Transition: "Put 1 V on one conductor, 0 V on the rest, and see what one solve gives."
+
+Common misconception: "the outer boundary is a detail". With grounded walls, part of every conductor's field ends on the box, and the box's share lands in the capacitance to ground. Choose walls far away, or open, or name the real ground conductors (SCQ Design, maxwell-capacitance-matrix, validity).
+
+Derivation (SCQ Design, maxwell-capacitance-matrix, step 1, math details): outside the conductors there is no free charge, so $\phi$ satisfies $\nabla\cdot(\varepsilon\nabla\phi)=0$ with $\phi=V_m$ on conductor $m$ and $\phi=0$ on ground. The problem is linear, and it has one solution for given potentials (a Dirichlet problem). The charge is $Q_m=-\oint_{S_m}\varepsilon\nabla\phi\cdot d\mathbf S$ with the normal pointing out of the conductor. Palace calls the two outer conditions Ground and ZeroCharge; the second is the natural condition, the same as stating nothing (Palace user guide, Boundary conditions).
+:::
+
+### One conductor at 1 V {#one-conductor data-askr-header='["Theory","Capacitance matrix"]'}
+
+::: rf-claim
+Put 1 V on one conductor and 0 V on all the others, solve, and read the charge on each: that is one column of the capacitance matrix. One solve per conductor fills it.
+:::
+
+:::: {.rf-stage data-askr-steps=""}
+
+::: {.rf-figure data-askr-motion="mx-one-conductor"}
+:::
+
+::::
+
+::: rf-source
+SCQ Design KB · maxwell-capacitance-matrix, step 1: $\mathbf Q=\mathbf C_{\mathrm{Maxwell}}\mathbf V$, one column per solve, as Palace's electrostatic solver does. Solved on this slide. [Illustrative]{.rf-tag} pads 160 and 120 µm wide on silicon; per mm of length.
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+What does one simulation give?
+:::
+
+::: notes
+Two pads and a ground. The ground is both coplanar planes and the back side, all one conductor at 0 V.
+
+Step 0: the empty matrix. Its rows and columns are pad 1 and pad 2; ground is not a row, because its potential is fixed at zero.
+
+Click 1: pad 1 at 1 V, pad 2 and ground at 0 V. The solver finds the field, then the charge on each conductor: pad 1 holds +205 fC per mm of length, pad 2 −38 and ground −167. The charges add up to zero: every line that leaves pad 1 ends on another conductor. With 1 V applied, the charges per volt are the first column: $C_{11}=205$ and $C_{21}=-38$ fF/mm.
+
+Click 2: pad 2 at 1 V. The second column: $C_{12}=-38$ and $C_{22}=168$ fF/mm. The two off-diagonal entries agree to six digits, although they came from different solves.
+
+Transition: "Now read the four numbers as circuit capacitors."
+
+Common misconception: "a simulation with both pads at 1 V gives the coupling". With both at 1 V nothing flows between them; that solve gives the sum of a row of the matrix, the capacitance to ground. The coupling needs the columns.
+
+Derivation (SCQ Design, maxwell-capacitance-matrix, step 1): by linearity, the potential for any $\mathbf V$ is $\phi=\sum_nV_n\psi_n$, where $\psi_n$ solves the problem with conductor $n$ at 1 V and the rest at 0 V. The charge on conductor $m$ is then $Q_m=\sum_n[\mathbf C_{\mathrm{Maxwell}}]_{mn}V_n$, with $[\mathbf C_{\mathrm{Maxwell}}]_{mn}$ the charge on $m$ in the solve $\psi_n$. Palace's electrostatic solver runs exactly these solves, one per terminal, and writes the matrix to terminal-C.csv (Palace user guide, Problem types). Our solver adds up the charges as $\sum_{i\in m}(K\phi)_i$, Gauss's law in the finite-element form.
+:::
+
+### Reading the matrix {#reading-matrix data-askr-header='["Theory","Capacitance matrix"]'}
+
+::: rf-claim
+Each off-diagonal entry, with its sign flipped, is the capacitor between two conductors; each row sum is a conductor's capacitor to ground.
+:::
+
+:::: {.rf-stage .rf-split .mx-reading data-askr-steps="" style="--rf-figure-width: 700px"}
+
+::: {.rf-figure data-askr-motion="mx-reading-matrix"}
+:::
+
+::: rf-steps
+
+[**The matrix.** $\mathbf Q=\mathbf C_{\mathrm{Maxwell}}\mathbf V$: the diagonal is positive, the off-diagonals are negative or zero.]{.rf-step data-askr-from="0"}
+
+[**Between two conductors.** $\class{rf-accent}{C_{12}}=-[\mathbf C_{\mathrm{Maxwell}}]_{12}$.]{.rf-step data-askr-from="1"}
+
+[**To ground.** $\class{askr-hl-2}{C_1}=\sum_n[\mathbf C_{\mathrm{Maxwell}}]_{1n}$, the row sum.]{.rf-step data-askr-from="2"}
+
+:::
+
+::::
+
+::: rf-source
+SCQ Design KB · maxwell-capacitance-matrix, eq. (branches) and eq. (two-pads). The numbers are the last slide's solves. [Illustrative]{.rf-tag} per mm of length.
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+Which capacitor is each entry of the matrix?
+:::
+
+::: notes
+The matrix from the last slide and, beside it, the circuit it stands for: node 1 and node 2 for the pads, each with a capacitor to ground, and one capacitor between them.
+
+Step 0: the matrix. Diagonal entries are positive: a conductor at 1 V holds positive charge. Off-diagonal ones are negative: a conductor held at 0 V near it picks up negative charge.
+
+Click 1: between the pads. Flip the sign of the off-diagonal entry: $C_{12}=38$ fF/mm.
+
+Click 2: to ground. Add up a row: $C_1=205-38=167$ fF/mm, $C_2=168-38=130$ fF/mm. That row sum is what pad 1 would hold with both pads at 1 V.
+
+Transition: "Every piece of metal so far was a node. What if one is not connected to anything?"
+
+Common misconception: taking the diagonal as the capacitance to ground. The diagonal already contains the coupling. Put a 205 fF/mm capacitor to ground on node 1 and a 38 fF/mm one between the nodes, and node 1 ends up with 243, counting the coupling twice (SCQ Design, maxwell-capacitance-matrix, self-test 2). Palace's terminal-Cm.csv lists $C_m$ on the diagonal and positive $C_{mn}$ off it: it is this table, not the matrix of the energy (KB, "In other words").
+
+Derivation (SCQ Design, maxwell-capacitance-matrix, step 3): the energy of a set of branch capacitors is $\tfrac12\sum_mC_mV_m^2+\tfrac12\sum_{m<n}C_{mn}(V_m-V_n)^2$. Expanding and matching coefficients with $\tfrac12\mathbf V^\top\mathbf C_{\mathrm{Maxwell}}\mathbf V$ gives $[\mathbf C]_{mn}=-C_{mn}$ and $[\mathbf C]_{mm}=C_m+\sum_{n\ne m}C_{mn}$, so $C_m$ is the row sum. The maximum principle makes every branch capacitor non-negative: in the solve with conductor $n$ at 1 V the potential lies between 0 and 1 everywhere, so a conductor at 0 V sits at the minimum and holds negative charge.
+:::
+
+### Floating metal {#floating-metal data-askr-header='["Theory","Floating metal"]'}
+
+::: rf-claim
+A piece of metal connected to nothing has zero total charge. Eliminate it with that condition and the matrix shrinks by one; delete its row and column instead and you have grounded it.
+:::
+
+:::: {.rf-stage data-askr-steps=""}
+
+::: {.rf-figure data-askr-motion="mx-floating"}
+:::
+
+::::
+
+::: rf-source
+SCQ Design KB · maxwell-capacitance-matrix, eq. (floating) and validity; kron-reduction, the Schur complement. Solved on this slide: three solves, then the island floats at the potential the formula gives. [Illustrative]{.rf-tag} a 50 µm island between the pads.
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+What about metal that connects to nothing?
+:::
+
+::: notes
+The same chip with a small island of metal between the pads, connected to nothing: a leftover piece of a ground plane, a test structure, a floating shield.
+
+Step 0: the solver treats the island as one more conductor, so three solves give a 3×3 matrix. The figure shows pad 1 at 1 V with the island floating: it settles at about 0.40 V, the potential at which its total charge is zero.
+
+Click 1: Kron reduction. The island is not a node of the circuit; its charge is fixed at zero. Use that row of $\mathbf Q=\mathbf C\mathbf V$ to eliminate its potential, and what is left is a 2×2 matrix for the two pads: the Schur complement. Through the island the pads now couple more strongly: 41 fF/mm instead of 16 directly.
+
+Click 2: the wrong way. Deleting the island's row and column sets its potential to zero: that grounds it. The coupling falls to 16 fF/mm and the island shows up as extra capacitance to ground. Two different circuits.
+
+Transition: "All these numbers came from a solver. How does a computer solve a continuous field?"
+
+Common misconception: "an island that floats does not matter". It is polarized by the pads and passes coupling between them, here more than doubling it. Another one: a qubit island connected through a junction is not floating in this sense; its charge changes, so it stays a node (KB, validity).
+
+Derivation (SCQ Design, maxwell-capacitance-matrix, step 3 math details, and kron-reduction): order the kept nodes k first and the island e last. $\mathbf Q_e=\mathbf C_{ek}\mathbf V_k+\mathbf C_{ee}\mathbf V_e=0$ gives $\mathbf V_e=-\mathbf C_{ee}^{-1}\mathbf C_{ek}\mathbf V_k$; substituting into $\mathbf Q_k$ gives $\mathbf C_{\mathrm{eff}}=\mathbf C_{kk}-\mathbf C_{ke}\mathbf C_{ee}^{-1}\mathbf C_{ek}$. It is again a Maxwell matrix: symmetric, negative off-diagonals, positive row sums (Dörfler and Bullo 2013, Lemma 2.1). The solver confirms it: superposing the solves with the island at $V_e$ leaves zero charge on it and gives charges on the pads equal to $\mathbf C_{\mathrm{eff}}$ (check_solver.mjs).
+:::
+
+### Finite elements {#finite-elements data-askr-header='["Method","Finite elements"]'}
+
+::: rf-claim
+Cut the space into triangles and let the potential be linear in each, fixed by its values at the corners. Refine the triangles, and C converges.
+:::
+
+:::: {.rf-stage data-askr-steps=""}
+
+::: {.rf-figure data-askr-motion="mx-finite-elements"}
+:::
+
+::::
+
+::: rf-source
+Linear triangular elements: J.-M. Jin, [*The Finite Element Method in Electromagnetics*](https://www.wiley.com/en-us/The+Finite+Element+Method+in+Electromagnetics%2C+3rd+Edition-p-9781118571361), 3rd ed. (Wiley-IEEE, 2014). Solved on this slide; each refinement halves every edge. [Illustrative]{.rf-tag} the pads of "Why not Q = CV" on silicon, in a smaller open box, 600 × 400 µm, whose walls cut off the outer field: C converges lower than there.
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+How does a computer solve a continuous field?
+:::
+
+::: notes
+The solver behind every figure so far. On the left the box around the two pads, cut into triangles; the shade of each triangle is its average potential. On the right the capacitance against the number of unknowns, the node potentials the solver has to find, on a logarithmic axis.
+
+Step 0: the starting mesh, 80 triangles and 49 unknowns. Its $C$ is about 343 fF/mm, far too high. Why below the 147 fF/mm of "Why not Q = CV"? Mostly the box. Its walls let no flux through, so the field cannot spread past 300 µm sideways or 200 µm up and down. $C=2W_E/V^2$ is the smallest field energy of any potential that holds the pads at 1 V and 0 V. The large box's own field, cut off at the small box's walls, is one such potential and keeps only the energy inside; the small box's minimum can only be lower still. Checked with the solver on adaptive meshes (check_solver.mjs): the same pads converge to 131 fF/mm in this box and 141 fF/mm in the 2800 × 2200 µm box of that slide, which keeps 3 % of its energy outside 600 × 400 µm. The rest of the gap is that slide's quick mesh, which reads 147 instead of 141, 4 % high.
+
+Click: refine. Each step halves every edge, so the number of unknowns grows about four times. $C$ falls: 201, 155, 140, 135 fF/mm at 17 145 unknowns. The dashed line is the finest adaptive mesh of the next slide, 131.6 fF/mm. The uniform mesh is still 2.7 % above it.
+
+Transition: "Most of these triangles were wasted. Where did the error actually sit?"
+
+Common misconception: "a converged-looking number is a correct number". Each uniform step here still moves $C$ by a few per cent; check convergence by refining, not by eye.
+
+Derivation (what the deck's solver does; Jin 2014 for the method). The potential is $\phi\approx\sum_i\phi_iN_i$, where $N_i$ is 1 at node $i$, 0 at the others, and linear in each triangle. Requiring the equation to hold against every $N_j$ (Galerkin) turns $\nabla\cdot(\varepsilon\nabla\phi)=0$ into $K\boldsymbol\phi=0$ at the free nodes, with $K_{ij}=\int\varepsilon\nabla N_i\cdot\nabla N_j\,dA$, which needs only the corners of each triangle. Conductor nodes keep their potentials. The solver solves the system with conjugate gradients and a diagonal preconditioner, then sums $(K\boldsymbol\phi)_i$ over each conductor's nodes for its charge. With fixed potentials the finite-element field always stores too much energy, so $C=2W_E/V^2$ falls toward the answer as the mesh is refined. Checks (check_solver.mjs): wall-to-wall plates give $\varepsilon A/d$ to 15 digits; a CPW matches the KB's conformal-mapping capacitance $4\varepsilon_0K(k_0)/K(k_0')$ to 0.15 % (SCQ Design, coplanar-waveguide).
+:::
+
+### Where the mesh must be fine {#adaptive-mesh data-askr-header='["Method","Adaptive mesh"]'}
+
+::: rf-claim
+The error sits at the pad edges, where the field is strongest. Refine only there and C converges with a fraction of the unknowns.
+:::
+
+:::: {.rf-stage .rf-split .rf-ask-split data-askr-steps=""}
+
+::: rf-ask-panel
+
+::: rf-ask
+Predict first: the coarse mesh lights up where its error is largest. Where will the solver put its new triangles?
+:::
+
+::: {.rf-ask-answer data-askr-from="1"}
+**At the four pad edges.** Next to the edge of a thin conductor the field grows without bound, so a linear triangle fits it worst there. Adaptive refinement reaches the finest uniform $C$ with about one twenty-sixth of the unknowns.
+:::
+
+:::
+
+::: {.rf-figure data-askr-motion="mx-adaptive"}
+:::
+
+::::
+
+::: rf-source
+Error indicator: the jump of $\class{askr-hl-3}{\varepsilon}\,\partial\phi/\partial n$ across each edge (R. Verfürth, [*A Posteriori Error Estimation Techniques for Finite Element Methods*](https://doi.org/10.1093/acprof:oso/9780199679423.001.0001), 2013); refine the triangles holding half of it (W. Dörfler, [SIAM J. Numer. Anal. 33, 1106 (1996)](https://doi.org/10.1137/0733054)) by longest-edge bisection (M.-C. Rivara, [Int. J. Numer. Meth. Eng. 20, 745 (1984)](https://doi.org/10.1002/nme.1620200412)). Solved on this slide, in the 600 × 400 µm box of "Finite elements", whose walls lower C.
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+Where must the mesh be fine?
+:::
+
+::: notes
+Same pads, same box, same start. The shade of each triangle is now its error indicator, in hl-4, on a logarithmic scale.
+
+Ask: where will the solver refine? Let the room point.
+
+Click: adaptive refinement, round by round. Each round the solver solves, estimates the error of every triangle, marks the fewest triangles that hold half of the total, and splits them along their longest edge, plus whatever neighbours need splitting to keep the mesh whole. The triangles pile up at the four pad edges. On the right, the adaptive points (solid) reach 135 fF/mm, the finest uniform value, with 664 unknowns instead of 17 145, and go on to 131.6 fF/mm at about 5 600.
+
+Transition: "That was one kind of solver. There are two more."
+
+Common misconception: "refine where the field is large". Refine where the field is badly represented: near an edge the field is both large and curved, but a large uniform field, as between plates, needs no refinement at all.
+
+Derivation: next to the edge of a thin conductor the potential goes as $\sqrt r$, so the field goes as $1/\sqrt r$, which no linear triangle follows. For P1 elements the error indicator is $\eta_T^2=\tfrac12\sum_{E\subset\partial T}|E|^2[\varepsilon\,\partial\phi/\partial n]_E^2$, the squared jumps of the normal flux across the triangle's edges, which is zero for the exact field (Verfürth 2013). Marking is Dörfler's bulk criterion with $\theta=0.5$, splitting is Rivara's longest-edge bisection with conforming closure. Uniform refinement here converges as about $N^{-1/2}$ in the unknowns $N$; adaptive, as $N^{-1}$. Real solvers such as Palace do the same with higher-order elements in 3D.
+:::
+
+### Three questions, three solvers {#three-solvers data-askr-header='["Solvers","Problem types"]'}
+
+::: rf-claim
+An electrostatic solver gives the capacitance matrix, an eigenmode solver the layout's complex frequencies and fields, a driven solver what each port sees.
+:::
+
+:::: {.rf-stage data-askr-steps=""}
+
+```{=html}
+<ol class="mx-cards">
+  <li class="mx-card" data-mx-card="1">
+    <div class="mx-card-face mx-card-front"><span class="mx-card-kind">Electrostatic</span><p>What charge does each conductor hold?</p></div>
+    <div class="mx-card-face mx-card-back"><span class="mx-card-kind">Electrostatic</span>
+      <p><b>Input</b> a potential on each conductor: one at 1 V, the rest at 0 V</p>
+      <p><b>Answer</b> the capacitance matrix <span class="rf-accent"><b>C</b></span></p>
+      <p class="mx-card-file">terminal-C.csv</p></div>
+  </li>
+  <li class="mx-card" data-mx-card="2">
+    <div class="mx-card-face mx-card-front"><span class="mx-card-kind">Eigenmode</span><p>At which frequencies does the layout ring by itself?</p></div>
+    <div class="mx-card-face mx-card-back"><span class="mx-card-kind">Eigenmode</span>
+      <p><b>Input</b> geometry, materials and boundaries; no source</p>
+      <p><b>Answer</b> complex frequencies, each mode's field and its <i>Q</i></p>
+      <p class="mx-card-file">eig.csv</p></div>
+  </li>
+  <li class="mx-card" data-mx-card="3">
+    <div class="mx-card-face mx-card-front"><span class="mx-card-kind">Driven</span><p>What comes out of each port when one is driven?</p></div>
+    <div class="mx-card-face mx-card-back"><span class="mx-card-kind">Driven</span>
+      <p><b>Input</b> ports, and a drive at each frequency of a sweep</p>
+      <p><b>Answer</b> S, Y or Z parameters</p>
+      <p class="mx-card-file">port-S.csv</p></div>
+  </li>
+</ol>
+```
+
+::::
+
+::: rf-source
+Palace user guide, [Problem types](https://awslabs.github.io/palace/stable/guide/problem/): Electrostatic (terminal-C.csv), Eigenmode (eig.csv, with each mode's quality factor) and Driven (port-S.csv). SCQ Design KB · network-parameter-views for S, Y and Z.
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+Which problem needs which solver?
+:::
+
+::: notes
+Three cards, three questions; each click turns one over to show what you give the solver and what it gives back. The file names are Palace's.
+
+Click 1: electrostatic. Input: a potential on each conductor, one solve per conductor. Answer: the capacitance matrix, everything we have done so far. No frequency appears anywhere.
+
+Click 2: eigenmode. Input: the geometry, the materials and the boundaries, with nothing driving them. Answer: the frequencies at which the structure rings by itself, as complex numbers whose real part is the frequency and whose imaginary part is the decay rate, plus the field pattern of each mode and its quality factor $Q$.
+
+Click 3: driven. Input: ports, and a drive at one frequency after another. Answer: the network parameters, S, Y or Z, at each frequency.
+
+Transition: "What does a mode look like? A quarter-wave resonator."
+
+Common misconception: "the eigenmode solver also gives the coupling capacitance". It gives frequencies and fields; a capacitance has to be inferred from them, and only in a model. If the circuit needs a capacitance, ask the electrostatic solver.
+
+Derivation (Palace user guide, Problem types): an electrostatic problem gives each terminal a unit voltage in turn with the others and the ground at zero, and writes the Maxwell capacitance matrix; an eigenmode problem searches for eigenfrequencies above a target and writes them with their quality factors; a driven problem excites one port and writes the column of S for it. Z, Y and S describe the same linear network and convert exactly into each other; they differ in whether the other ports are open, shorted or matched (SCQ Design, network-parameter-views).
+:::
+
+### The circuit's own tones {#eigenmode data-askr-header='["Solvers","Eigenmode"]'}
+
+::: rf-claim
+An eigenmode solver finds the frequencies at which the layout rings by itself: a complex number, whose real part is the frequency and whose imaginary part says how fast the ringing dies.
+:::
+
+:::: {.rf-stage data-askr-steps=""}
+
+::: rf-equation
+$$\tilde\omega=\omega_0-i\frac{\kappa}{2},\qquad Q=\frac{\omega_0}{\kappa},\qquad f_0=\frac{v_p}{4\ell}$$
+:::
+
+::: {.rf-figure data-askr-motion="mx-eigenmode"}
+:::
+
+::::
+
+::: rf-source
+SCQ Design KB · quarter-wave-resonator, eq. (quarter-wave), and quality-factor: a free mode rings at its pole $\tilde\omega_0=\omega_0-i\kappa/2$ ($e^{-i\omega t}$). [Illustrative]{.rf-tag} a sketch of the mode, not a field solve: KB example $\ell=5$ mm, $v_p=1.2\times10^8$ m/s; $Q=30$ so the decay is visible.
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+What does an eigenmode solver give?
+:::
+
+::: notes
+A quarter-wave resonator: a length $\ell$ of coplanar waveguide, shorted to ground at the left end and open at the right, where a small capacitor couples it to a feedline. This picture is a sketch from the knowledge base's model, not a field solve.
+
+Step 0: the mode. The voltage along the line is a quarter of a sine wave: zero at the short, largest at the open end. It oscillates in time at $f_0=v_p/4\ell$, 6 GHz for the KB's example, and every point of the line swings together.
+
+Click: let it ring down. The trace on the right is the voltage at the open end. Energy leaks out, here mostly through the coupling capacitor, so the amplitude falls as $e^{-\kappa t/2}$. The solver reports this as one complex frequency: its real part is $\omega_0$, its imaginary part $-\kappa/2$, and $Q=\omega_0/\kappa$. A real readout resonator has $Q$ in the thousands; this one has 30 so you can see the decay.
+
+Transition: "An eigenmode solver lets the layout ring alone. A driven solver pushes on it through a port."
+
+Common misconception: "the eigenmode solver gives the loaded $Q$ only if you add the feedline". Yes: the mode loses energy only through what is in the model. Leave the port out and $Q$ is the internal $Q$ alone (SCQ Design, quality-factor).
+
+Derivation (SCQ Design, quarter-wave-resonator, step 2): the short forces $V=0$ at $z=0$, the open end forces $I=0$ at $z=\ell$; the lowest standing wave that fits is $V\propto\sin(\pi z/2\ell)$, a quarter wavelength, so $f_0=v_p/4\ell=1.2\times10^8/(4\times5\ \mathrm{mm})=6$ GHz. Near $f_0$ the open end looks like a parallel LC with $C_r=\pi/(4\omega_0Z_0)\approx0.42$ pF and $L_r\approx1.7$ nH at $Z_0=50\ \Omega$. A free, lossy mode oscillates as $e^{-i\tilde\omega_0t}$ with $\tilde\omega_0=\omega_0-i\kappa/2$ in the KB's $e^{-i\omega t}$ convention: the amplitude decays at $\kappa/2$, the energy at $\kappa$ (SCQ Design, quality-factor, step 1). With $Q=30$, $\kappa/2\pi=200$ MHz and the energy decays in about 0.8 ns.
+:::
+
+### What the port sees {#driven data-askr-header='["Solvers","Driven"]'}
+
+::: rf-claim
+A driven solver pushes on the layout through a port, one frequency at a time, and records what comes out. Swept across the resonator, S₂₁ grows a dip whose width is the linewidth.
+:::
+
+:::: {.rf-stage data-askr-steps=""}
+
+::: rf-equation
+$$S_{21}(\omega)=1-\frac{\kappa_{\mathrm{ext}}/2}{\kappa/2-i(\omega-\omega_0)},\qquad\kappa=\kappa_{\mathrm{int}}+\kappa_{\mathrm{ext}}$$
+:::
+
+::: {.rf-figure data-askr-motion="mx-driven"}
+:::
+
+::::
+
+::: rf-source
+SCQ Design KB · transmission-zero (notch resonator) and network-parameter-views. [Illustrative]{.rf-tag} the KB's notch model, not a field solve: $\omega_0/2\pi=6$ GHz, $\kappa_{\mathrm{int}}/2\pi=0.5$ MHz, $\kappa_{\mathrm{ext}}/2\pi=1.5$ MHz. More in the example [Reading a resonance](../s21-linewidth/index.html).
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+What does a driven solver give?
+:::
+
+::: notes
+The same resonator, now hanging off a feedline between port 1 and port 2. A driven solver puts a wave into port 1 at one frequency, solves the fields, and records the wave that comes out at port 2: one value of $S_{21}$. Then the next frequency.
+
+Step 0: the setup and the first few frequencies, far below resonance: $|S_{21}|\approx1$, the wave passes.
+
+Click: the sweep. Point by point, the dip appears at 6 GHz. At the bottom, the wave through the resonator cancels most of the direct one; what is left, here $\kappa_{\mathrm{int}}/\kappa=0.25$, is set by the internal loss. The full width of the dip is the linewidth $\kappa$, 2 MHz.
+
+Transition: "Three kinds of solver. Your turn to choose."
+
+Common misconception: "a dip in $S_{21}$ means the resonator absorbs the power". Without internal loss nothing is absorbed: the power is reflected back toward port 1 (SCQ Design, transmission-zero).
+
+Derivation (SCQ Design, transmission-zero, notch resonator): the wave from port 1 to port 2 has two paths, straight along the line and into the resonator and back. The second is $-(\kappa_{\mathrm{ext}}/2)/(\kappa/2-i(\omega-\omega_0))$; at $\omega_0$ it is $-\kappa_{\mathrm{ext}}/\kappa$, so $S_{21}(\omega_0)=\kappa_{\mathrm{int}}/\kappa$. Reading $\kappa_{\mathrm{int}}$ and $\kappa_{\mathrm{ext}}$ off a measured or simulated dip is the topic of the example "Reading a resonance". A field solver gives the same curve from the layout; here the curve is the KB's model, to show what a driven sweep returns.
+:::
+
+### Pick a solver {#pick-a-solver data-askr-header='["Choice"]'}
+
+::: rf-claim
+Before the reveal, choose a solver for each design question.
+:::
+
+:::: {.rf-stage .rf-split .rf-ask-split data-askr-steps=""}
+
+::: rf-ask-panel
+
+::: rf-ask
+Vote: electrostatic, eigenmode or driven?
+:::
+
+```{=html}
+<div class="mx-picks">
+  <label for="pick-coupling"><span class="mx-pick-question">1 · qubit–resonator coupling capacitance</span>
+    <input id="pick-coupling" type="range" min="0" max="3" step="1" value="0" data-askr-presenter-sync>
+    <span class="mx-pick-scale" aria-hidden="true"><span>?</span><span>static</span><span>mode</span><span>driven</span></span>
+  </label>
+  <label for="pick-readout"><span class="mx-pick-question">2 · readout resonator's frequency and <i>Q</i></span>
+    <input id="pick-readout" type="range" min="0" max="3" step="1" value="0" data-askr-presenter-sync>
+    <span class="mx-pick-scale" aria-hidden="true"><span>?</span><span>static</span><span>mode</span><span>driven</span></span>
+  </label>
+  <label for="pick-isolation"><span class="mx-pick-question">3 · isolation between two ports</span>
+    <input id="pick-isolation" type="range" min="0" max="3" step="1" value="0" data-askr-presenter-sync>
+    <span class="mx-pick-scale" aria-hidden="true"><span>?</span><span>static</span><span>mode</span><span>driven</span></span>
+  </label>
+</div>
+```
+
+:::
+
+::: {.rf-figure data-askr-motion="mx-pick"}
+:::
+
+::::
+
+::: rf-source
+Solver classes as in the Palace user guide, [Problem types](https://awslabs.github.io/palace/stable/guide/problem/); validity of the electrostatic picture from SCQ Design KB · maxwell-capacitance-matrix. [Illustrative]{.rf-tag} the layout of "One layout, three answers".
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+Which one would you pick?
+:::
+
+::: notes
+An audience exercise. Three design questions about the layout of "One layout, three answers", each marked on it. For each, take a vote and set its slider: static, mode or driven. The sliders are mirrored in the presenter view.
+
+Click: the answers and why.
+
+1. The coupling capacitance between the qubit and the readout resonator: **electrostatic**. It is stored energy between two pieces of metal much smaller than a wavelength; one solve per conductor gives it.
+2. The readout resonator's frequency and $Q$: **eigenmode**. Its frequency is a mode of the whole structure; a quarter-wave line is as long as the wavelength, so no static picture holds, and with the feedline in the model the mode's imaginary part gives the loaded $Q$.
+3. The isolation between two ports: **driven**. Isolation is $|S_{21}|$ between the two ports, a response to a drive at each frequency.
+
+Transition: "Three questions to take home."
+
+Common misconception: "an eigenmode solve also gives isolation". It gives the modes; how much of each reaches a port depends on the drive and the matching, which only a driven solve includes.
+
+Derivation: none new. The rule of thumb is the KB's validity card: the electrostatic matrix describes only stored electric energy of conductors much smaller than a wavelength; for loss, linewidth or port scattering, the frequency-domain problem is needed (SCQ Design, maxwell-capacitance-matrix, validity).
+:::
+
+### Three questions {#discussion data-askr-header='["Discussion"]'}
+
+:::: {.rf-stage data-askr-steps=""}
+
+::: {.rf-questions}
+
+1. [Your simulation box has grounded walls. Which numbers in your capacitance matrix do they change?]{.rf-question}
+
+   [**Hint.** Mostly the row sums: field that ends on a wall counts as capacitance to ground. Move the walls or make them open and watch $C_m$.]{.rf-hint data-askr-from="1"}
+
+1. [$C$ has converged to 0.1 % on the mesh. Is the coupling now known to 0.1 %?]{.rf-question}
+
+   [**Hint.** Only the numerics. Metal thickness, the substrate's $\varepsilon_r$ and the etched gap enter too, and the mesh says nothing about them.]{.rf-hint data-askr-from="2"}
+
+1. [A feedline 5 mm long carries 7 GHz. Can it be one node of the capacitance matrix?]{.rf-question}
+
+   [**Hint.** No: on silicon the wavelength at 7 GHz is about 1.7 cm, and 5 mm is nearly a third of it, so the line is not one potential. Use a capacitance per unit length and a transmission line.]{.rf-hint data-askr-from="3"}
+
+:::
+
+::::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: notes
+Pose each question and let the room answer before the hint.
+
+1. Ground is every conductor and boundary held at 0 V. Field that ends on a grounded wall lands in the row sums $C_m$, although the real package may have no metal there. The off-diagonal couplings change less. Make the solver list a named ground conductor, and split each row sum into the capacitance to that ground and the rest (SCQ Design, maxwell-capacitance-matrix, validity).
+2. Mesh convergence controls one error. The model's inputs, the metal's thickness and edges, the substrate's permittivity at low temperature, the gap after etching, each move $C$ by more than 0.1 %. And a coupling $g$ also depends on the other capacitances in the circuit.
+3. The wavelength on a CPW on silicon is $v_p/f\approx1.2\times10^8/7\times10^9\approx17$ mm; 5 mm is nearly a third of it, so the potential along the line is not one value. Use the capacitance per unit length $\mathbf C'$ in a transmission-line model, or cut the line into short sections (SCQ Design, maxwell-capacitance-matrix, self-test 5).
+
+Transition: "Here is what to keep."
+
+Common misconception: "a finer mesh fixes everything". It fixes the discretization error only.
+
+No new derivation; each hint points back to a slide.
+:::
+
+### What to remember {#takeaways data-askr-header='["Summary"]'}
+
+```{=html}
+<ol class="rf-takeaways">
+  <li><div class="rf-glyph" data-askr-motion="mx-glyph" data-glyph="column"></div>
+    <p>Put <span class="askr-hl-1">1 V</span> on one conductor and 0 V on the rest: the charges are one column of the capacitance matrix.<small>One conductor at 1 V</small></p></li>
+  <li><div class="rf-glyph" data-askr-motion="mx-glyph" data-glyph="read"></div>
+    <p>Flip the sign of an off-diagonal entry for the <span class="rf-accent">capacitor between</span> two conductors; add up a row for the <span class="askr-hl-2">capacitor to ground</span>.<small>Reading the matrix · Floating metal</small></p></li>
+  <li><div class="rf-glyph" data-askr-motion="mx-glyph" data-glyph="fringe"></div>
+    <p>On a chip, edges and the <span class="askr-hl-3">substrate</span> make most of the capacitance; εA/d sees almost none of it.<small>Why not Q = CV · Fields leak at the edges · A dielectric pulls the field in</small></p></li>
+  <li><div class="rf-glyph" data-askr-motion="mx-glyph" data-glyph="mesh"></div>
+    <p>Refine the <span class="askr-hl-4">mesh</span> where the error is, at the edges, and ask the solver the circuit's question.<small>Where the mesh must be fine · Three questions, three solvers</small></p></li>
+</ol>
+```
+
+::: notes
+Four lines, one per idea. Each icon is the motion of the slide it came from, named under the line.
+
+1. One solve per conductor: 1 V on it, 0 V on the rest; the charges per volt are a column of the Maxwell capacitance matrix.
+2. Off-diagonal entries with the sign flipped are the capacitors between conductors; row sums are the capacitors to ground. Floating metal is eliminated with zero charge, never deleted.
+3. Coplanar metal is all edge: fringing and the substrate make the capacitance, and εA/d misses almost all of it.
+4. Put the unknowns where the error is, and choose the solver by the question: stored energy, ringing, or ports.
+
+Transition: "The sources for every slide follow; the backup slide shows why the matrix is symmetric."
+
+Common misconception: "the solver's matrix can be pasted into the circuit as branch capacitors". Read it first: diagonal entries are not capacitors to ground.
+
+No derivation on this slide.
+:::
+
+### Sources {#references data-askr-header='["References"]'}
+
+::: rf-sources
+
+::: rf-source-kb
+[SCQ Design knowledge base]{.rf-kicker}
+
+- maxwell-capacitance-matrix: one column per solve, branch capacitors, energy and symmetry, floating metal, validity, self-tests
+- kron-reduction and node-flux-circuit: the Schur complement, the capacitance matrix of a circuit
+- coplanar-waveguide: $\varepsilon_r=11.7$ for silicon, $\varepsilon_{\mathrm{eff}}\approx(\varepsilon_r+1)/2$, the CPW check
+- quarter-wave-resonator, quality-factor, transmission-zero, network-parameter-views: the mode, the pole, the notch, S, Y and Z
+
+[Pages of `OrcaLovePenguin/SCQ-Design` at `d7c233e`, `docs/knowledge/`. Not in them: the finite-element method and its refinement, from the books and papers on the right.]{.rf-muted-note}
+:::
+
+::: rf-source-papers
+[Solvers, method and papers]{.rf-kicker}
+
+- AWS Labs, Palace user guide: [Problem types](https://awslabs.github.io/palace/stable/guide/problem/) and [Boundary conditions](https://awslabs.github.io/palace/stable/guide/boundaries/)
+- J.-M. Jin, *The Finite Element Method in Electromagnetics*, 3rd ed. ([Wiley-IEEE, 2014](https://www.wiley.com/en-us/The+Finite+Element+Method+in+Electromagnetics%2C+3rd+Edition-p-9781118571361))
+- R. Verfürth, *A Posteriori Error Estimation Techniques for Finite Element Methods* ([Oxford, 2013](https://doi.org/10.1093/acprof:oso/9780199679423.001.0001))
+- W. Dörfler, [SIAM J. Numer. Anal. 33, 1106 (1996)](https://doi.org/10.1137/0733054)
+- M.-C. Rivara, [Int. J. Numer. Meth. Eng. 20, 745 (1984)](https://doi.org/10.1002/nme.1620200412)
+- A. Reibiger, [Adv. Radio Sci. 1, 63 (2003)](https://doi.org/10.5194/ars-1-63-2003)
+- F. Dörfler and F. Bullo, [IEEE Trans. Circuits Syst. I 60, 150 (2013)](https://arxiv.org/abs/1102.2950)
+- M. Göppl et al., [J. Appl. Phys. 104, 113904 (2008)](https://doi.org/10.1063/1.3010859)
+
+[Every number in the talk is illustrative. The capacitances are computed on the slides by the deck's own 2D solver (slides/maxwell-circuit/assets/field-solver.js), per mm of length; the mode and the S₂₁ sweep are the KB's models, not field solves.]{.rf-muted-note}
+:::
+
+:::
+
+::: notes
+Every physics statement in the talk traces to one of these. The knowledge base fixes the conventions: the Maxwell capacitance matrix with its columns from one solve per conductor, branch capacitors read with a sign flip and row sums, and $e^{-i\omega t}$ for the modes and the notch.
+
+What is ours: the 2D solver on the slides, with linear triangles, conjugate gradients, the edge-jump indicator, Dörfler marking and Rivara bisection, from the method sources; its checks are in slides/maxwell-circuit/check_solver.mjs. The CPW check compares it with the KB's conformal-mapping formula.
+
+Transition: "Questions; the backup slide is there if someone asks why the matrix is symmetric."
+
+Common misconception: "a 2D cross-section gives a chip's capacitance". It gives capacitance per unit length of long conductors; finite pads need a 3D solve, which is what Palace is for.
+
+No derivation on this slide.
+:::
+
+### The energy view {#energy-view data-askr-header='["Backup","Energy"]'}
+
+::: rf-claim
+The field's energy is a quadratic form in the potentials, and the matrix in it is the capacitance matrix. Energy does not care about the order of charging: the matrix is symmetric.
+:::
+
+:::: {.rf-stage .rf-split .mx-energy data-askr-steps="" style="--rf-figure-width: 560px"}
+
+::: {.rf-figure data-askr-motion="mx-energy"}
+:::
+
+::: rf-steps
+
+[**Energy.** Charge the conductors together from zero: $W_E=\tfrac12\mathbf V^\top\mathbf C_{\mathrm{Maxwell}}\mathbf V$.]{.rf-step data-askr-from="0"}
+
+[**Symmetric.** Charge $m$ then $n$, or $n$ then $m$: the cross term is $C_{mn}V_mV_n$ or $C_{nm}V_nV_m$, and the energy is the same: $C_{mn}=C_{nm}$.]{.rf-step data-askr-from="1"}
+
+[**From energies.** $W_E(1,1)=\tfrac12(C_{11}+2C_{12}+C_{22})$: two solves' energies give $C_{12}$.]{.rf-step data-askr-from="2"}
+
+:::
+
+::::
+
+::: rf-source
+SCQ Design KB · maxwell-capacitance-matrix, step 2 and its math details; Palace reads off-diagonal entries from field energies (Palace reference, Electrostatic simulations). Solved on this slide: the chip of "One conductor at 1 V".
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+Why is the capacitance matrix symmetric?
+:::
+
+::: notes
+Backup, for the question "why is the matrix symmetric?".
+
+Step 0. Raise all potentials together, $\mathbf V(s)=s\mathbf V$ with $s$ from 0 to 1. The work is $\int\mathbf V^\top d\mathbf Q=\int_0^1s\,\mathbf V^\top\mathbf C\mathbf V\,ds=\tfrac12\mathbf V^\top\mathbf C\mathbf V$. The figure shows the three energies the solver computes for the chip: pad 1 alone at 1 V, pad 2 alone, and both.
+
+Click 1. Charge conductor $m$ first: $\tfrac12C_{mm}V_m^2$. Then $n$ from 0 to $V_n$: $\tfrac12C_{nn}V_n^2$, plus $C_{mn}V_mV_n$ of work to hold $m$ at $V_m$ while its charge changes. In the other order the cross term is $C_{nm}V_nV_m$. Both orders end in the same field, and the field's energy depends only on the field, so $C_{mn}=C_{nm}$.
+
+Click 2. Both pads at 1 V: $W_E(1,1)=\tfrac12(C_{11}+2C_{12}+C_{22})$, so $C_{12}=W_E(1,1)-W_E(1,0)-W_E(0,1)$ in units of 1 V². The figure does this subtraction with the solver's energies and gets the same $-38$ fF/mm as the charges did. Palace computes its off-diagonal entries this way.
+
+Transition: back to questions.
+
+Common misconception: "symmetry needs a symmetric layout". The pads here have different widths; the matrix is symmetric anyway, because energy is.
+
+Positive definite, too: $W_E=\tfrac12\int\varepsilon|\nabla\phi|^2dV>0$ whenever any $V_m\neq0$ (SCQ Design, maxwell-capacitance-matrix, step 2, math details; Reibiger 2003 uses Green's theorem for the symmetry).
+:::

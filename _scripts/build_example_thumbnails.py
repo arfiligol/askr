@@ -82,6 +82,7 @@ EXAMPLES = (
     ExampleDeck("agent-round", "slides/agent-round/index.html", "replay"),
     ExampleDeck("purcell-filter", "slides/purcell-filter/index.html", "zero-on-qubit"),
     ExampleDeck("s21-linewidth", "slides/s21-linewidth/index.html", "guess-cable"),
+    ExampleDeck("maxwell-circuit", "slides/maxwell-circuit/index.html", "dielectric"),
     ExampleDeck(
         "four-wave-mixing", "slides/four-wave-mixing/index.html", "two-endings"
     ),

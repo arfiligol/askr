@@ -1,7 +1,7 @@
 // Shared helpers for the figures of the Gallery's flagship motion decks
 // (slides/ramsey/, slides/purcell-filter/, slides/s21-linewidth/,
-// slides/four-wave-mixing/). Load it before a deck's figure scripts; it
-// defines window.FigureKit.
+// slides/four-wave-mixing/, slides/maxwell-circuit/). Load it before a deck's
+// figure scripts; it defines window.FigureKit.
 //
 // Colours come from classes that set `color` (rf-text, rf-muted, rf-line,
 // rf-accent, rf-surface in deck.css, and Askr's askr-hl-1..4); shapes paint

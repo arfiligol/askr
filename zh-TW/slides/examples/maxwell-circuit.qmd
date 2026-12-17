@@ -1,0 +1,51 @@
+---
+title: 從場到電路
+description: 一張晶片佈局怎麼變成電路的電容、頻率與 S 參數？哪一種 solver 給哪一個？
+---
+
+一場實驗室會議的報告：18 張投影片加一張備用，有英文與繁中兩版。場與電容由簡報自己的小型 2D 場 solver 在投影片上算出；四張投影片先讓聽眾猜再揭曉，推導寫在講者備忘錄裡。
+
+::: {.askr-example-preview}
+[![](../assets/examples/maxwell-circuit-cover-zh-TW-light.webp){.light-content alt=""}![](../assets/examples/maxwell-circuit-cover-zh-TW-dark.webp){.dark-content alt=""}](../maxwell-circuit/index.html "播放預覽"){.askr-example-play}
+:::
+
+::: {.askr-slides-actions role="group" aria-label="從場到電路 簡報操作"}
+[開啟簡報](../maxwell-circuit/index.html){.btn .askr-slides-action .askr-slides-action-primary}
+[下載單檔](../assets/maxwell-circuit-portable.html){.btn .askr-slides-action download=""}
+[試用基板拉桿](../maxwell-circuit/index.html#/dielectric){.btn .askr-slides-action}
+:::
+
+## 故事線
+
+1. **動機**：一張佈局，三種答案 · 為什麼不用 εA/d 算 Q = CV？
+2. **直覺**：平行板 · 邊緣場 · 介電質
+3. **理論**：場方程 · 電容矩陣 · 浮接金屬
+4. **方法**：有限元素 · 自適應網格
+5. **求解器**：問題類型 · Eigenmode · Driven
+6. **選擇**：選一個 solver
+7. **討論**：三個問題
+8. **總結**：要記住的事
+9. **參考資料**：參考資料
+10. **備用**：能量
+
+## 用到的 Askr 能力
+
+- [步驟舞台](../authoring-motion.qmd#step-stage)：每按一下，填上矩陣的下一行、把網格再加密一次，或翻開下一張 solver 卡。
+- [腳本圖形](../authoring-motion.qmd#scripted-figure)：電位、電力線、網格與電容都由頁面裡的小型有限元素 solver 算出，讀數跟著拉桿變。
+- [強調色](../authoring-motion.qmd#tokens)：電位、對地電容、介電質與網格在公式與圖上各用一個顏色，每種配色都一樣。
+- [同步拉桿](../controls.qmd#presenter-view)：三張投影片用拉桿讓聽眾先預測再揭曉，拉桿在觀眾視窗與講者檢視的預覽之間保持同步。
+- [靜止畫面](../authoring-motion.qmd#still-frames)：列印、PDF 與減少動態效果時，每張圖都停在終點畫面，也就是該頁的答案。
+- [頁首路徑與頁尾](../authoring-quarto.qmd#headers-footers)：頁首標出段落，頁尾放當頁回答的問題。
+- [雙語](../authoring-bilingual.qmd#paired-languages)：兩種語言共用投影片 ID，切換語言時停在同一頁。
+- [單檔](../delivery-portable.qmd#quarto-portable)：兩種語言放在一個檔案裡，離線也能播放。
+
+## 配色與亮暗
+
+每個連結都用該配色與亮暗開啟簡報。播放時也可以從簡報的工具列切換。
+
+| 配色 | 淺色 | 深色 |
+|---|---|---|
+| Spring Glass | [淺色](../maxwell-circuit/index.html?theme=spring-glass&mode=light){aria-label="Spring Glass 淺色"} | [深色](../maxwell-circuit/index.html?theme=spring-glass&mode=dark){aria-label="Spring Glass 深色"} |
+| Tech Slate | [淺色](../maxwell-circuit/index.html?theme=tech-slate&mode=light){aria-label="Tech Slate 淺色"} | [深色](../maxwell-circuit/index.html?theme=tech-slate&mode=dark){aria-label="Tech Slate 深色"} |
+| Nordic Calm | [淺色](../maxwell-circuit/index.html?theme=nordic-calm&mode=light){aria-label="Nordic Calm 淺色"} | [深色](../maxwell-circuit/index.html?theme=nordic-calm&mode=dark){aria-label="Nordic Calm 深色"} |
+| Coffee Terminal | [淺色](../maxwell-circuit/index.html?theme=coffee-terminal&mode=light){aria-label="Coffee Terminal 淺色"} | [深色](../maxwell-circuit/index.html?theme=coffee-terminal&mode=dark){aria-label="Coffee Terminal 深色"} |

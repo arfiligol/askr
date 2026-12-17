@@ -125,6 +125,8 @@ website:
               href: slides/examples/s21-linewidth.qmd
             - text: 向 pump 借能量
               href: slides/examples/four-wave-mixing.qmd
+            - text: 從場到電路
+              href: slides/examples/maxwell-circuit.qmd
             - text: 浮接式 2Q1C
               href: slides/examples/floating-2q1c.qmd
             - text: 學術簡報
