@@ -5,6 +5,8 @@ derive from these entries; an Unreleased entry is not a published release.
 
 ## Unreleased
 
+## 0.21.0 — 2026-12-17
+
 ### Added
 
 - Add the Gallery's third flagship motion deck "A notch where the qubit lives",
@@ -20,7 +22,7 @@ derive from these entries; an Unreleased entry is not a published release.
   example page in the Examples group of the Page List, in both languages, with
   thumbnails of its cover and of "Put the zero on ω_q". (#151)
 - Add the Gallery's fourth flagship motion deck "Reading a resonance", in
-  English and Traditional Chinese (`slides/s21-linewidth/`). Its 18 slides and
+  English and Traditional Chinese (`slides/s21-linewidth/`). Its 19 slides and
   one backup read one VNA sweep of a superconducting resonator: what S₂₁
   compares, how a cable delay winds the data, how the normalised circle gives
   the resonance, the linewidth and the split into coupling and internal loss,
@@ -35,7 +37,7 @@ derive from these entries; an Unreleased entry is not a published release.
   Examples group of the Page List, in both languages, with thumbnails of its
   cover and of "Guess the cable". (#161)
 - Add the Gallery's fifth flagship motion deck "Borrowing from the pump", in
-  English and Traditional Chinese (`slides/four-wave-mixing/`). Its 17 slides
+  English and Traditional Chinese (`slides/four-wave-mixing/`). Its 18 slides
   and one backup explain Josephson parametric amplification by four-wave
   mixing: why the first amplifier sets a readout chain's noise, how the
   junction's negative quartic turns two pump photons into a signal–idler pair,
@@ -52,7 +54,7 @@ derive from these entries; an Unreleased entry is not a published release.
   Examples group of the Page List, in both languages, with thumbnails of its
   cover and of "Same pump, two endings". (#165)
 - Add the Gallery's sixth flagship motion deck "From fields to a circuit",
-  in English and Traditional Chinese (`slides/maxwell-circuit/`). Its 18
+  in English and Traditional Chinese (`slides/maxwell-circuit/`). Its 19
   slides and one backup follow a chip layout from Maxwell's equations to
   circuit parameters: why εA/d misses almost all of a coplanar pad's
   capacitance, how fringing fields and the substrate add to it, how one solve

@@ -3,7 +3,7 @@ title: 向 pump 借能量
 description: Josephson junction 怎麼讓很強的 pump 放大很弱的訊號？能量守恆時，增益為什麼還可能很小？
 ---
 
-一場實驗室會議的報告：17 張投影片加一張備用，有英文與繁中兩版。六張投影片先讓聽眾猜再揭曉，每個數字都是示意值，推導連同論文的式號寫在講者備忘錄裡。
+一場實驗室會議的報告：18 張投影片加一張備用，有英文與繁中兩版。六張投影片先讓聽眾猜再揭曉，每個數字都是示意值，推導連同論文的式號寫在講者備忘錄裡。
 
 ::: {.askr-example-preview}
 [![](../assets/examples/four-wave-mixing-cover-zh-TW-light.webp){.light-content alt=""}![](../assets/examples/four-wave-mixing-cover-zh-TW-dark.webp){.dark-content alt=""}](../four-wave-mixing/index.html "播放預覽"){.askr-example-play}

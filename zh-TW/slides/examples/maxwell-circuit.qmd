@@ -3,7 +3,7 @@ title: 從場到電路
 description: 一張晶片佈局怎麼變成電路的電容、頻率與 S 參數？哪一種 solver 給哪一個？
 ---
 
-一場實驗室會議的報告：18 張投影片加一張備用，有英文與繁中兩版。場與電容由簡報自己的小型 2D 場 solver 在投影片上算出；四張投影片先讓聽眾猜再揭曉，推導寫在講者備忘錄裡。
+一場實驗室會議的報告：19 張投影片加一張備用，有英文與繁中兩版。場與電容由簡報自己的小型 2D 場 solver 在投影片上算出；四張投影片先讓聽眾猜再揭曉，推導寫在講者備忘錄裡。
 
 ::: {.askr-example-preview}
 [![](../assets/examples/maxwell-circuit-cover-zh-TW-light.webp){.light-content alt=""}![](../assets/examples/maxwell-circuit-cover-zh-TW-dark.webp){.dark-content alt=""}](../maxwell-circuit/index.html "播放預覽"){.askr-example-play}
