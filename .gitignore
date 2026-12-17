@@ -2,6 +2,13 @@ _site/
 .quarto/
 *.quarto_ipynb
 
+# Rendering one page of a Quarto website (`quarto render <file>`, as
+# build_2q1c_portable.py does for each hosted deck) stages the site's shared
+# libraries at the project root for a moment, then moves them into _site/.
+# Anchored, so the frozen archives/v*/site_libs/ stay tracked.
+/site_libs/
+/zh-TW/site_libs/
+
 /.quarto/
 **/*.quarto_ipynb
 /zh-TW/_extensions/askr/

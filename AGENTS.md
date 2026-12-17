@@ -177,6 +177,7 @@ jsDelivr serves a version only after it is published, so publish before announci
 
 - `develop` is the integration branch and the default branch. Each Issue gets one branch and one PR into `develop`.
 - A release is a version-bump PR into `develop`, then a `develop` to `main` promotion PR, then the tag `vX.Y.Z`, the GitHub Release, and the Pages deploy from `main` (`publish-pages.yml`). The promotion PR carries only changes already merged and is exempt from the Issue-link rule (P-1). Merge it with a merge commit, never squash: a squashed promotion leaves `main` with a commit `develop` does not contain, and the next promotion conflicts on every file both releases touched.
+- Codex reviews a PR when it is marked ready, so a later rebase or force-push can leave the review on a head that no longer exists (#159, #166). After rebasing or force-pushing an open PR, set it to draft and back to ready (`gh pr ready <N> --undo`, then `gh pr ready <N>`), and merge only once the Codex review names the current head.
 - Promotion to `main`, tags and releases are the Human's decisions unless the Human explicitly authorizes otherwise.
 - Work follows Agent-Workflow-Harness `github-flow`: Issues in Traditional Chinese; PRs, commits and reviews in English.
 
