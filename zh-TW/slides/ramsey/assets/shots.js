@@ -6,7 +6,7 @@
 // band is p ± √(p(1 − p)/N), the binomial standard error (standard
 // statistics, not an SCQ Design result).
 (() => {
-  const kit = window.RamseyKit;
+  const kit = window.FigureKit;
   const P = 0.3;
   const TOTAL = 1000;
   const SLOW = 14; // shots shown one by one in step 0

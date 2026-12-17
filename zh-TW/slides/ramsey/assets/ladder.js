@@ -10,7 +10,7 @@
 // well E_J(1 − cos φ) uses the exact levels of H = 4E_C n² − E_J cos φ
 // (n_g = 0), found below by diagonalizing H in the charge basis.
 (() => {
-  const kit = window.RamseyKit;
+  const kit = window.FigureKit;
   const EJ = 50;
   const OMEGA_P = Math.sqrt(8 * EJ);
   const LEVELS = [0, 1, 2, 3, 4];

@@ -5,7 +5,7 @@
 // <aside class="notes" data-rf-notes-for="title-slide">, and the figure host.
 // Both run before AskrMotion.define, so the runtime finds the figure.
 (() => {
-  const kit = window.RamseyKit;
+  const kit = window.FigureKit;
   const slide = document.getElementById("title-slide");
   if (!slide) return;
   const notes = document.querySelector('aside.notes[data-rf-notes-for="title-slide"]');

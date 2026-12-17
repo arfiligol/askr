@@ -8,7 +8,7 @@
 // f ≈ N/2T (Carr–Purcell 1954; Meiboom–Gill 1958; used as a noise
 // spectrometer by Bylander et al. 2011). Illustrative: arbitrary units.
 (() => {
-  const kit = window.RamseyKit;
+  const kit = window.FigureKit;
   const NS = [1, 2, 4, 8];
   const F_MAX = 6; // in units of 1/T
 

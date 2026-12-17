@@ -12,7 +12,7 @@
 // point by point. The sweep is a time-lapse: the sphere speeds up, but it
 // still turns through the full angle Δ_qd τ.
 (() => {
-  const kit = window.RamseyKit;
+  const kit = window.FigureKit;
   const TAU_MAX = 2.0; // µs
   const SWEEP = Array.from({ length: 25 }, (_, i) => (i * TAU_MAX) / 24);
   const TAU_SINGLE = 0.375; // µs: Δτ = 135° at the default Δ_qd/2π = 1 MHz
