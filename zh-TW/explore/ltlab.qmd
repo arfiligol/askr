@@ -2,7 +2,6 @@
 title: "低溫物理實驗室：從晶片元件到開源工具"
 description: "沿著關係，看實驗室的開源工具怎麼把超導晶片上的元件，接到設計需要知道的物理量。"
 toc: false
-sidebar: false
 bibliography: references.bib
 css: assets/explore.css
 include-after-body: assets/explore.html

@@ -6,9 +6,19 @@
 // map's edges. `.askr-explore-routes` lists questions, each followed by the
 // concepts that answer it, in order.
 //
-// This script reads that article and, on a page wide enough, lays it out as a
-// map beside a reading pane. Without it the article reads top to bottom with
-// its links, prints and is searched as usual.
+// This script reads that article and lays the page out by window width:
+//
+// - wide (1200px and up): a workspace as wide as the window, the page title
+//   over a map that takes the free width, beside a reading pane that keeps the
+//   article's reading measure;
+// - medium (768px to 1199px): the reading pane alone in the reading measure;
+//   the map opens as a drawer from a button in the header;
+// - narrow (below 768px): the reading pane alone, with a notice that the map
+//   needs a wider screen; questions and relation links still work.
+//
+// The intro paragraphs open the pane. The Page List is a drawer at every width.
+// Without the script the article reads top to bottom with its links, prints
+// and is searched as usual.
 (() => {
   const root = document.querySelector('.askr-explore');
   if (!root) return;
@@ -28,6 +38,9 @@
         prev: '上一站',
         next: '下一站',
         exit: '結束這條路線',
+        openMap: '打開地圖',
+        orOpen: ['或', '，任選一個概念。'],
+        narrow: '互動地圖需要更寬的螢幕，請用平板或電腦閱覽。在這裡仍可以從問題開始，沿著每個概念下方的連結閱讀。',
       }
     : {
         map: 'Concept map',
@@ -42,6 +55,9 @@
         prev: 'Previous',
         next: 'Next',
         exit: 'Leave this route',
+        openMap: 'open the map',
+        orOpen: ['Or ', ' and choose any concept.'],
+        narrow: 'The interactive map needs a wider screen; open this page on a tablet or computer to use it. Here you can still start from a question and follow the links under each concept.',
       };
 
   const el = (tag, className, text) => {
@@ -123,7 +139,24 @@
   // ---- Build the map and the pane ---------------------------------------
 
   const shell = el('div', 'askr-x');
+
+  // The page title heads the map; the paragraphs before the explore block
+  // become the pane's opening text.
+  const head = el('div', 'askr-x-head');
+  const titleBlock = document.querySelector('#title-block-header');
+  if (titleBlock && titleBlock.parentElement === root.parentElement) head.append(titleBlock);
+  const intro = el('div', 'askr-x-intro');
+  const before = [];
+  for (let n = root.previousElementSibling; n && n !== titleBlock; n = n.previousElementSibling) {
+    if (!n.matches('script, style, link')) before.unshift(n);
+  }
+  intro.append(...before);
+
+  const notice = el('p', 'askr-x-notice', T.narrow);
+  head.append(notice);
+
   const map = el('nav', 'askr-x-map');
+  map.id = 'askr-x-map';
   map.setAttribute('aria-label', T.map);
   const lanesBox = el('div', 'askr-x-lanes');
   lanesBox.style.setProperty('--askr-x-lanes', lanes.length);
@@ -170,6 +203,7 @@
 
   // The start view: the questions, as buttons that walk their route.
   const start = el('div', 'askr-x-start');
+  if (intro.childElementCount) start.append(intro);
   start.append(el('h2', 'askr-x-start-title', T.start));
   const routeList = el('ol', 'askr-x-routes');
   routes.forEach((route, index) => {
@@ -183,7 +217,13 @@
     routeList.append(item);
   });
   start.append(routeList);
-  start.append(el('p', 'askr-x-or', T.or));
+  start.append(el('p', 'askr-x-or askr-x-or-map', T.or));
+  // Where the map is a drawer, the same sentence opens it.
+  const orOpen = el('p', 'askr-x-or askr-x-or-drawer');
+  const orButton = el('button', 'askr-x-link-button', T.openMap);
+  orButton.type = 'button';
+  orOpen.append(T.orOpen[0], orButton, T.orOpen[1]);
+  start.append(orOpen);
   pane.append(start);
 
   // The route bar sits above the concept while a route is walked.
@@ -242,9 +282,33 @@
 
   if (routesBlock) routesBlock.remove();
   for (const lane of lanes) pane.append(lane.section);
-  shell.append(map, pane);
-  root.append(shell);
+  // References and other appendix matter close the pane, where they are read.
+  const appendix = document.querySelector('#quarto-appendix');
+  if (appendix && appendix.parentElement === root.parentElement) pane.append(appendix);
+  // The map drawer (medium width): a header button, a backdrop, the map.
+  const glass = el('div', 'askr-x-glass');
+  const mapButton = el('button', 'askr-x-map-toggle');
+  mapButton.type = 'button';
+  mapButton.setAttribute('aria-label', T.map);
+  mapButton.setAttribute('aria-controls', map.id);
+  mapButton.setAttribute('aria-expanded', 'false');
+  mapButton.title = T.map;
+  mapButton.innerHTML = '<i class="bi bi-diagram-3" aria-hidden="true"></i>';
+
+  shell.append(head, map, pane);
+  root.append(shell, glass);
   root.classList.add('is-live');
+  document.documentElement.classList.add('askr-explore-page');
+
+  // Askr's header settles its own tools first; the map button joins after, so
+  // the header's adaptive layout never moves it into the Areas panel.
+  const mountMapButton = () => {
+    const tools = document.querySelector('#quarto-header .quarto-navbar-tools');
+    const container = document.querySelector('#quarto-header .navbar-container');
+    (tools || container)?.append(mapButton);
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => setTimeout(mountMapButton));
+  else mountMapButton();
 
   // ---- Edges --------------------------------------------------------------
 
@@ -273,7 +337,7 @@
   }
 
   const drawEdges = () => {
-    if (shell.classList.contains('is-stacked')) return;
+    if (tier === 'narrow') return;
     const box = lanesBox.getBoundingClientRect();
     svg.setAttribute('width', box.width);
     svg.setAttribute('height', box.height);
@@ -305,6 +369,8 @@
   // ---- State --------------------------------------------------------------
 
   let current = null;
+  let tier = null;
+  let mapOpen = false;
   let route = null; // { index, step }
 
   const reach = (from, direction) => {
@@ -413,16 +479,23 @@
 
   const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const bringPaneIntoView = () => {
-    const top = pane.getBoundingClientRect().top;
+    const behavior = reduceMotion() ? 'auto' : 'smooth';
     const header = document.querySelector('#quarto-header')?.getBoundingClientRect().bottom ?? 0;
-    if (top < header || shell.classList.contains('is-stacked')) {
-      window.scrollBy({ top: top - header - 16, behavior: reduceMotion() ? 'auto' : 'smooth' });
+    // Side by side, the pane scrolls on its own: start each concept at its top.
+    if (tier === 'wide') {
+      pane.scrollTo({ top: 0, behavior });
+      const top = shell.getBoundingClientRect().top;
+      if (top < header) window.scrollBy({ top: top - header - 12, behavior });
+      return;
     }
+    const top = pane.getBoundingClientRect().top;
+    window.scrollBy({ top: top - header - 16, behavior });
   };
 
   const select = (id, { push = true, keepRoute = false } = {}) => {
     const node = id ? nodes.get(id) : null;
     if (id && !node) return false;
+    if (mapOpen) setMap(false, { restoreFocus: false });
     if (!keepRoute) route = null;
     current = node;
     if (push) {
@@ -476,23 +549,70 @@
   });
   window.addEventListener('popstate', () => select(hashId(window.location.hash), { push: false }));
   document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && mapOpen) {
+      event.preventDefault();
+      setMap(false);
+      return;
+    }
     if (event.key !== 'Escape' || !current) return;
     if (document.querySelector('.modal.show, dialog[open]')) return;
     route = null;
     select(null);
   });
 
+  // ---- Map drawer -----------------------------------------------------------
+
+  function setMap(open, { restoreFocus = true } = {}) {
+    if (open && tier !== 'medium') return;
+    mapOpen = open;
+    map.classList.toggle('is-open', open);
+    glass.classList.toggle('is-open', open);
+    mapButton.setAttribute('aria-expanded', String(open));
+    if (open) {
+      // One drawer at a time: close the Page List first.
+      if (document.querySelector('#quarto-sidebar.qdk-open')) {
+        document.querySelector('#quarto-header .quarto-btn-toggle')?.click();
+      }
+      drawEdges();
+      (chips.get(current?.id) || map.querySelector('.askr-x-node'))?.focus({ preventScroll: true });
+    } else if (restoreFocus && map.contains(document.activeElement)) {
+      mapButton.focus();
+    }
+  }
+  mapButton.addEventListener('click', () => setMap(!mapOpen));
+  orButton.addEventListener('click', () => setMap(true));
+  glass.addEventListener('click', () => setMap(false));
+  document.querySelector('#quarto-sidebar')?.addEventListener('show.bs.collapse', () => setMap(false, { restoreFocus: false }));
+
   // ---- Layout -------------------------------------------------------------
 
+  const tierOf = () => {
+    if (window.matchMedia('(min-width: 1200px)').matches) return 'wide';
+    if (window.matchMedia('(min-width: 768px)').matches) return 'medium';
+    return 'narrow';
+  };
   const layout = () => {
-    const stacked = shell.getBoundingClientRect().width < 880;
-    shell.classList.toggle('is-stacked', stacked);
+    const next = tierOf();
+    if (next !== tier && mapOpen) setMap(false, { restoreFocus: false });
+    tier = next;
+    shell.dataset.tier = tier;
+    document.documentElement.dataset.askrExplore = tier;
+    // The wide workspace fills the window below its own top edge.
+    const top = shell.getBoundingClientRect().top + window.scrollY;
+    shell.style.setProperty('--askr-x-top', `${Math.round(top)}px`);
     drawEdges();
   };
   new ResizeObserver(layout).observe(shell);
+  new ResizeObserver(drawEdges).observe(lanesBox);
+  window.addEventListener('resize', layout);
   if (document.fonts?.ready) document.fonts.ready.then(layout);
 
   if (!select(hashId(window.location.hash), { push: false })) select(null, { push: false });
   window.scrollTo(0, 0);
   layout();
+  // The browser scrolls to a concept named in the URL once the page loads;
+  // the workspace already shows it, so keep the page at its top.
+  window.addEventListener('load', () => {
+    if (tier === 'wide') window.scrollTo(0, 0);
+  }, { once: true });
 })();

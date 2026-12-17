@@ -1,7 +1,18 @@
 /* Askr interactive document prototype (askr#171).
    Without the script (or in print) `.askr-explore` stays an article in the
-   reading measure. With it, `.is-live` widens to the right of the Page List
-   and holds the map and the reading pane. Colors come from Askr's tokens, so
+   reading measure. With it, `.is-live` takes one of three layouts, set by the
+   script as `data-tier` on `.askr-x` and `data-askr-explore` on <html>:
+
+   - wide: a workspace as wide as the window and as tall as the space below
+     the navbar. The page title sits over a map that takes the free width; the
+     reading pane beside it keeps Askr's reading measure and scrolls on its own.
+   - medium: the reading pane alone, in the reading measure. The map is a
+     drawer from the right, opened from the header.
+   - narrow: the reading pane alone, with a notice that the map needs a wider
+     screen.
+
+   The Page List is a drawer from the left at every width; the map takes the
+   Section List's place, so the page has none. Colors come from Askr's tokens, so
    both themes follow; each color has one meaning on the map and in the pane:
    selected (ink), comes from (tertiary), leads to (important). */
 
@@ -12,7 +23,9 @@
   --askr-x-edge: color-mix(in srgb, var(--qdk-text) 24%, transparent);
   --askr-x-chip-bg: var(--qdk-canvas);
   --askr-x-radius: 8px;
-  --askr-x-sticky: calc(var(--qdk-nav-height, 3.5rem) + 1.25rem);
+  /* The pane is the article's reading measure plus its padding, but never
+     more than half the workspace. */
+  --askr-x-pane: min(calc(var(--qdk-body, 630px) * var(--_qdk-body-scale, 1) + 3.5rem), 50%);
 }
 
 /* Article reading (no script, print): the relation lists read as "next" links. */
@@ -37,60 +50,140 @@
 /* ---- Live layout --------------------------------------------------------- */
 
 .askr-explore.is-live {
-  justify-self: center;
   width: 100%;
-  max-width: 74rem;
-  margin-block-start: 1.75rem;
+  margin-block: .5rem 0;
 }
-.askr-x {
+.askr-x[data-tier="wide"] {
   display: grid;
-  grid-template-columns: minmax(28rem, 1fr) minmax(0, 37rem);
-  gap: clamp(1.5rem, 3vw, 3rem);
-  align-items: start;
+  grid-template-columns: minmax(0, 1fr) var(--askr-x-pane);
+  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-areas:
+    "head pane"
+    "map  pane";
+  column-gap: clamp(1.5rem, 2.6vw, 3.25rem);
+  height: max(34rem, calc(100dvh - var(--askr-x-top, 6rem) - 1rem));
 }
-.askr-x.is-stacked {
-  grid-template-columns: minmax(0, 1fr);
+.askr-x:is([data-tier="medium"], [data-tier="narrow"]) {
+  max-width: calc(var(--qdk-body, 630px) * var(--_qdk-body-scale, 1));
+  margin-inline: auto;
+}
+
+/* ---- Head: the page title over the map ----------------------------------- */
+
+.askr-x-head {
+  grid-area: head;
+  min-width: 0;
+  padding-block-end: .85rem;
+}
+.askr-x-head #title-block-header {
+  margin: 0;
+}
+.askr-x-head .quarto-title-breadcrumbs {
+  margin-block-end: .3rem;
+}
+.askr-x-head .quarto-title .title {
+  margin: 0;
+  font-size: clamp(1.2rem, 1.55vw, 1.6rem);
+  line-height: 1.25;
+}
+.askr-x-head .quarto-title-meta,
+.askr-x-head .description {
+  display: none;
+}
+.askr-x:not([data-tier="wide"]) .askr-x-head {
+  padding-block-end: 1.25rem;
+}
+
+/* Narrow: the map does not fit, so say so once, where the reader starts. */
+.askr-x-notice {
+  display: none;
+  margin: .85rem 0 0;
+  padding: .7rem .85rem;
+  border: 1px solid var(--qdk-border);
+  border-inline-start: 3px solid var(--qdk-muted);
+  border-radius: 0;
+  background: color-mix(in srgb, var(--qdk-text) 3%, var(--qdk-canvas));
+  color: var(--qdk-text);
+  font-size: .84rem;
+  line-height: 1.5;
+}
+.askr-x[data-tier="narrow"] .askr-x-notice {
+  display: block;
 }
 
 /* ---- Map ----------------------------------------------------------------- */
 
 .askr-x-map {
-  position: sticky;
-  top: var(--askr-x-sticky);
-  max-height: calc(100vh - var(--askr-x-sticky) - 1rem);
+  grid-area: map;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
   overflow: auto;
   overscroll-behavior: contain;
-  padding: 1.1rem 1.1rem .85rem;
+  padding: 1.25rem clamp(1.1rem, 2vw, 2.25rem) 1rem;
   border: 1px solid var(--qdk-border);
   border-radius: calc(var(--askr-x-radius) + 4px);
   background: color-mix(in srgb, var(--qdk-text) 2.5%, var(--qdk-canvas));
 }
-.askr-x.is-stacked .askr-x-map {
-  position: static;
-  max-height: none;
+.askr-x[data-tier="narrow"] .askr-x-map {
+  display: none;
 }
+/* Medium: the map is a drawer from the right, under the header. */
+.askr-x[data-tier="medium"] .askr-x-map {
+  position: fixed;
+  top: var(--askr-header-height, var(--qdk-nav-height));
+  right: 0;
+  bottom: 0;
+  z-index: 1020;
+  width: min(46rem, calc(100vw - 3rem));
+  border-width: 0 0 0 1px;
+  border-radius: 0;
+  background: var(--qdk-canvas);
+  transform: translateX(100%);
+  visibility: hidden;
+  transition: transform .35s ease, visibility 0s linear .35s;
+}
+.askr-x[data-tier="medium"] .askr-x-map.is-open {
+  transform: none;
+  visibility: visible;
+  transition: transform .35s ease;
+}
+.askr-x-glass {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  background: #000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .35s ease;
+}
+.askr-x-glass.is-open {
+  opacity: .32;
+  pointer-events: auto;
+}
+/* Lanes keep a chip's width; extra width goes to the gaps, where the edges
+   run, and extra height centers each lane's concepts. */
 .askr-x-lanes {
   position: relative;
+  flex: 1 0 auto;
   display: grid;
-  grid-template-columns: repeat(var(--askr-x-lanes, 3), minmax(0, 1fr));
+  grid-template-columns: repeat(var(--askr-x-lanes, 3), minmax(0, 15rem));
+  justify-content: space-between;
   column-gap: 2.6rem;
 }
-.askr-x.is-stacked .askr-x-lanes {
-  grid-template-columns: minmax(0, 1fr);
-  row-gap: .9rem;
-}
+
 .askr-x-edges {
   position: absolute;
   inset: 0;
   overflow: visible;
   pointer-events: none;
 }
-.askr-x.is-stacked .askr-x-edges {
-  display: none;
-}
+
 .askr-x-lane {
   position: relative;
   z-index: 1;
+  display: flex;
+  flex-direction: column;
   min-width: 0;
 }
 .askr-x-lane-title {
@@ -104,15 +197,12 @@
 .askr-x-lane-list {
   display: flex;
   flex-direction: column;
-  gap: .55rem;
-  margin: 0;
+  gap: clamp(.55rem, 2.2vh, 1.35rem);
+  margin: auto 0;
   padding: 0;
   list-style: none;
 }
-.askr-x.is-stacked .askr-x-lane-list {
-  flex-flow: row wrap;
-  gap: .4rem;
-}
+
 .askr-x-lane-list > li {
   margin: 0;
 }
@@ -130,7 +220,7 @@
   background: var(--askr-x-chip-bg);
   color: var(--qdk-heading);
   font-family: var(--qdk-heading-font);
-  font-size: .76rem;
+  font-size: .8rem;
   font-weight: 600;
   line-height: 1.25;
   text-decoration: none;
@@ -241,12 +331,33 @@
 /* ---- Pane ---------------------------------------------------------------- */
 
 .askr-x-pane {
+  grid-area: pane;
   min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  padding-inline-end: .75rem;
+  padding-block-end: 2rem;
 }
-/* Stacked, the pane comes first: the questions, then the concept being read;
-   the map follows as the overview. */
-.askr-x.is-stacked .askr-x-pane {
-  order: -1;
+/* Medium and narrow: the pane is the page and scrolls with it. */
+.askr-x:not([data-tier="wide"]) .askr-x-pane {
+  overflow: visible;
+  padding: 0;
+}
+.askr-x-intro > :first-child { margin-block-start: 0; }
+.askr-x-pane > #quarto-appendix {
+  margin-block-start: 2.5rem;
+  padding-inline: 0;
+}
+/* The start view has no citations; references follow a concept. */
+.askr-x:not(.has-current) .askr-x-pane > #quarto-appendix {
+  display: none;
+}
+.askr-x-intro {
+  margin-block-end: 1.75rem;
+  padding-block-end: 1.25rem;
+  border-block-end: 1px solid var(--qdk-divider-content);
 }
 .askr-x-pane > section.level2 > h2,
 .askr-x-pane > section.level2 > p,
@@ -304,7 +415,7 @@
   padding-block-start: 1rem;
   border-block-start: 1px solid var(--qdk-divider-content);
 }
-.askr-x.is-stacked .askr-x-relations,
+.askr-x[data-tier="narrow"] .askr-x-relations,
 .askr-x-pane .askr-x-relations:has(.askr-x-rel:only-child) {
   grid-template-columns: minmax(0, 1fr);
 }
@@ -417,6 +528,20 @@
   color: var(--qdk-muted);
 }
 .askr-x-start[hidden] { display: none; }
+.askr-x:not([data-tier="wide"]) .askr-x-or-map,
+.askr-x:not([data-tier="medium"]) .askr-x-or-drawer {
+  display: none;
+}
+.askr-x-link-button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--qdk-link);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: .15em;
+  cursor: pointer;
+}
 
 /* Route bar. */
 .askr-x-bar {
@@ -484,10 +609,134 @@
   cursor: default;
 }
 
+/* ---- Header: Page List drawer at every width, map button at medium ------- */
+
+/* The map button, after Askr's own tools. */
+.askr-x-map-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--qdk-control-size) * var(--qdk-ui) * var(--_qdk-ui-scale));
+  height: calc(var(--qdk-control-size) * var(--qdk-ui) * var(--_qdk-ui-scale));
+  margin-inline-start: var(--qdk-nav-gap, .5rem);
+  padding: 0;
+  border: 1px solid var(--qdk-control-border);
+  border-radius: var(--qdk-control-radius);
+  background: transparent;
+  color: var(--qdk-control-color);
+  line-height: 1;
+}
+.askr-x-map-toggle:hover,
+.askr-x-map-toggle[aria-expanded="true"] { border-color: var(--qdk-control-hover); color: var(--qdk-control-hover); }
+html[data-askr-explore="medium"] .askr-x-map-toggle { display: inline-flex; }
+
+/* Below 992px Askr already shows the Page List as a drawer. On wider windows
+   this page keeps it that way: the same button at the header's left edge, the
+   same drawer, narrower than the window. */
+@media (min-width: 992px) {
+  html.askr-explore-page #quarto-content.page-columns { --_qdk-sidebar-scale: 0; }
+  html.askr-explore-page #quarto-header .quarto-secondary-nav {
+    position: absolute;
+    top: var(--askr-navbar-top, 0px);
+    left: .75rem;
+    z-index: 2;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    width: calc(var(--qdk-control-size) * var(--qdk-ui) * var(--_qdk-ui-scale));
+    height: var(--qdk-nav-height);
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background: transparent;
+    border: 0;
+  }
+  html.askr-explore-page #quarto-header .quarto-secondary-nav .container-fluid { align-items: center; height: var(--qdk-nav-height); padding: 0; }
+  html.askr-explore-page #quarto-header .quarto-secondary-nav .quarto-page-breadcrumbs,
+  html.askr-explore-page #quarto-header .quarto-secondary-nav-title { display: none; }
+  html.askr-explore-page #quarto-header .quarto-btn-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: calc(var(--qdk-control-size) * var(--qdk-ui) * var(--_qdk-ui-scale));
+    height: calc(var(--qdk-control-size) * var(--qdk-ui) * var(--_qdk-ui-scale));
+    margin: 0;
+    padding: 0 !important;
+    color: var(--qdk-control-color);
+    background: transparent;
+    border: 1px solid var(--qdk-control-border);
+    border-radius: var(--qdk-control-radius);
+    box-shadow: none;
+  }
+  html.askr-explore-page #quarto-header .quarto-btn-toggle:hover { border-color: var(--qdk-control-hover); color: var(--qdk-control-hover); }
+  html.askr-explore-page #quarto-header .quarto-btn-toggle .bi { font-size: calc(var(--qdk-version-size) * var(--qdk-ui) * var(--_qdk-ui-scale)); line-height: 1; }
+  html.askr-explore-page #quarto-header .navbar-brand-container {
+    margin-left: calc(var(--qdk-control-size) * var(--qdk-ui) * var(--_qdk-ui-scale) + .6rem) !important;
+  }
+
+  html.askr-explore-page #quarto-sidebar-glass {
+    position: fixed;
+    inset: 0;
+    display: block !important;
+    height: auto !important;
+    overflow: visible !important;
+    background-color: #000 !important;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .35s ease !important;
+  }
+  html.askr-explore-page #quarto-sidebar-glass.qdk-glass-in { opacity: .32; pointer-events: auto; z-index: 999; }
+  html.askr-explore-page .sidebar.sidebar-navigation:is(.collapse, .collapsing, .show) {
+    position: fixed;
+    top: var(--askr-header-height, var(--qdk-nav-height));
+    bottom: 0;
+    left: 0;
+    z-index: 1020 !important;
+    display: block !important;
+    width: min(22rem, 85vw) !important;
+    height: auto !important;
+    min-height: 0 !important;
+    padding: 1rem .75rem;
+    overflow-x: hidden;
+    overflow-y: auto;
+    background: var(--qdk-canvas);
+    border-right: 1px solid var(--qdk-divider-layout);
+    transform: translateX(-100%);
+    visibility: hidden;
+    transition: transform .35s ease, visibility 0s linear .35s !important;
+  }
+  /* Quarto hides a docked Page List that wide content overlaps (inline
+     opacity 0). In the drawer nothing overlaps it, so it stays visible. */
+  html.askr-explore-page #quarto-sidebar .sidebar-menu-container {
+    opacity: 1 !important;
+    overflow: visible !important;
+    pointer-events: auto !important;
+  }
+  html.askr-explore-page .sidebar.sidebar-navigation.qdk-open {
+    transform: none;
+    visibility: visible;
+    transition: transform .35s ease !important;
+  }
+}
+/* Between 992px and 1279px Askr puts search at the header's left edge too. */
+@media (min-width: 992px) and (max-width: 1279.98px) {
+  html.askr-explore-page #quarto-header #quarto-search {
+    left: calc(.75rem + var(--qdk-control-size) * var(--qdk-ui) * var(--_qdk-ui-scale) + var(--qdk-nav-gap, .5rem));
+  }
+  html.askr-explore-page #quarto-header .navbar-brand-container {
+    margin-left: calc(2 * var(--qdk-control-size) * var(--qdk-ui) * var(--_qdk-ui-scale) + var(--qdk-nav-gap, .5rem) + .6rem) !important;
+  }
+}
+
 /* ---- Print: the article, in order, without the map. ---------------------- */
 @media print {
-  .askr-x { display: block; }
-  .askr-x-map, .askr-x-start, .askr-x-bar, .askr-x-back, .askr-x-eyebrow { display: none !important; }
+  .askr-x { display: block; height: auto; max-width: none; }
+  .askr-x-notice, .askr-x-glass { display: none !important; }
+  .askr-x-pane { overflow: visible; padding: 0; }
+  .askr-x-pane > #quarto-appendix { display: block !important; }
+  .askr-x-start { display: block !important; }
+  .askr-x-map, .askr-x-start-title, .askr-x-routes, .askr-x-or,
+  .askr-x-bar, .askr-x-back, .askr-x-eyebrow { display: none !important; }
   .askr-x-pane > section.level2 > h2,
   .askr-x-pane > section.level2 > p,
   .askr-x-pane > section.level2 > section.level3 { display: block !important; animation: none; }
