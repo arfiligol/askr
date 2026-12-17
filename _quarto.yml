@@ -7,6 +7,7 @@ project:
     - "components/*.qmd"
     - "gallery/**/*.qmd"
     - "slides/**/*.qmd"
+    - "explore/*.qmd"
     - "usage/*.qmd"
     - "notebooks/*.ipynb"
     - "!README.md"
@@ -63,6 +64,8 @@ website:
         text: Components
       - href: slides/index.qmd
         text: Slides
+      - href: explore/ltlab.qmd
+        text: Explore
       - href: usage/add-askr.qmd
         text: Usage
       - href: credits.qmd
@@ -118,6 +121,15 @@ website:
               href: components/chart-viewer.qmd
         - text: "Saved notebook output"
           href: notebook-output.qmd
+    - id: explore
+      title: "Pages"
+      style: docked
+      collapse-level: 1
+      contents:
+        - section: "Examples"
+          contents:
+            - text: "Low Temperature Physics Lab"
+              href: explore/ltlab.qmd
     - id: slides
       title: "Pages"
       style: docked
