@@ -7,7 +7,7 @@
 (() => {
   const kit = window.FigureKit;
   const model = window.FwmKit;
-  const { abs, subtract, complex } = kit;
+  const { abs, complex } = kit;
 
   const LABELS = {
     lineAria: {

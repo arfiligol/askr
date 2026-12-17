@@ -202,7 +202,7 @@
     pump.at(F_PUMP);
     const mirror = kit.svg("g", { class: "rf-muted", "data-askr-from": 1 }, root);
     const arc = kit.svg("path", { class: "rf-stroke", "stroke-width": 1.6, "stroke-dasharray": "4 5" }, mirror);
-    const mirrorText = kit.text(mirror, axis.px(F_PUMP), AXIS.bottom + 76, say(ctx, "mirror"), { class: "rf-label rf-small", "text-anchor": "middle" });
+    kit.text(mirror, axis.px(F_PUMP), AXIS.bottom + 76, say(ctx, "mirror"), { class: "rf-label rf-small", "text-anchor": "middle" });
 
     // Energy bars on the axis's own scale: ħω is proportional to f, so two pump
     // photons laid end to end reach 12 GHz, and so do the signal and the idler.
