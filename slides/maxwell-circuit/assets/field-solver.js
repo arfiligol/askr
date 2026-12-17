@@ -312,11 +312,14 @@
     return kphi;
   };
 
-  // W_E = ½ φᵀ K φ, in units of ε₀·V², and the share stored in each material.
-  const energy = (prob, phi) => {
+  // W_E = ½ φᵀ K φ, in units of ε₀·V², summed triangle by triangle. `region`
+  // (x, y) → boolean, when given, also sums the triangles whose centroid lies
+  // in it: the share stored in a region is a matter of position, whatever
+  // its permittivity.
+  const energy = (prob, phi, region = null) => {
     const { mesh, eps } = prob;
     let total = 0;
-    const byMaterial = new Map();
+    let inside = 0;
     for (let t = 0; t < mesh.tri.length / 3; t += 1) {
       const s = shape(mesh, t);
       let gx = 0;
@@ -327,9 +330,12 @@
       }
       const w = 0.5 * eps[t] * s.area * (gx * gx + gy * gy);
       total += w;
-      byMaterial.set(eps[t], (byMaterial.get(eps[t]) ?? 0) + w);
+      if (region) {
+        const [a, b, c] = s.nodes;
+        if (region((mesh.x[a] + mesh.x[b] + mesh.x[c]) / 3, (mesh.y[a] + mesh.y[b] + mesh.y[c]) / 3)) inside += w;
+      }
     }
-    return { total, byMaterial };
+    return { total, inside };
   };
 
   // The Maxwell capacitance matrix of conductors 1..N (ground removed), one

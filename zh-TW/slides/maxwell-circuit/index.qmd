@@ -125,7 +125,7 @@ solver 的分類依 Palace 使用手冊的 [Problem types](https://awslabs.githu
 
 常見誤解：「那這個公式只是粗略估計」。它是一個極限：兩板相對、而且比間距寬很多時才成立。共平面的 pad 正好是相反的情況。
 
-推導：以每單位長度、$\varepsilon_0$ 為單位，估計值是 $t/s=0.2/20=0.01$，所以是 $8.854\times0.01\approx0.089$ fF/mm。solver 把 0.2 µm 的金屬膜當成零厚度的薄片：互相面對的邊大約多出 $\varepsilon_0 t/s$，也就是估計值本身，遠小於 solver 的誤差。6.35 這個倍數在「介電質把場拉進去」那一頁推導。
+推導：以每單位長度、$\varepsilon_0$ 為單位，估計值是 $t/s=0.2/20=0.01$，所以是 $8.854\times0.01\approx0.089$ fF/mm。solver 把 0.2 µm 的金屬膜當成零厚度的薄片：互相面對的邊大約多出 $\varepsilon_0 t/s$，也就是估計值本身，遠小於 solver 的誤差。6.35 這個倍數在「介電質把場拉進去」那一頁推導。這裡的絕對數值來自快速網格，大約高了 4 %：加密後矽上的值是 141 fF/mm（check_solver.mjs）；6.35 這個倍數在這個網格上是精確的。
 :::
 
 ### 平行板 {#parallel-plate data-askr-header='["直覺","平行板"]'}
@@ -254,7 +254,7 @@ $$\class{rf-accent}{C}\approx\frac{\class{askr-hl-3}{\varepsilon}A}{d}$$
   </label>
 </div>
 <p class="rf-readouts"><span class="rf-accent"><i>C</i> <b id="substrate-c">23.2 fF/mm</b></span> <span class="rf-accent">× <b id="substrate-factor">1.00</b></span></p>
-<p class="rf-readouts"><span class="askr-hl-3">基板裡的能量 <b id="substrate-share">0 %</b></span></p>
+<p class="rf-readouts"><span class="askr-hl-3">基板裡的能量 <b id="substrate-share">50 %</b></span></p>
 ```
 
 ::: {.rf-ask-answer data-askr-from="1"}
@@ -284,7 +284,7 @@ $$\class{rf-accent}{C}\approx\frac{\class{askr-hl-3}{\varepsilon}A}{d}$$
 
 先問：換成矽，$\varepsilon_r=11.7$，$C$ 會大幾倍？多數人會說 11.7。然後拉滑桿，看讀數。滑桿在講者畫面裡同步。
 
-- $\varepsilon_r=1$：23.2 fF/mm，線在上下平分。
+- $\varepsilon_r=1$：23.2 fF/mm，線在上下平分，能量也是：50 %。
 - $\varepsilon_r=11.7$：147 fF/mm，乘 6.35；92 % 的通量，也就是畫出來的 28 條線中的 26 條，走在基板裡。
 
 點一下：答案；滑桿移到 11.7。
@@ -509,7 +509,7 @@ SCQ Design 文件站 · maxwell-capacitance-matrix，式 (floating) 與適用條
 ::::
 
 ::: rf-source
-線性三角形元素：J.-M. Jin，[*The Finite Element Method in Electromagnetics*](https://www.wiley.com/en-us/The+Finite+Element+Method+in+Electromagnetics%2C+3rd+Edition-p-9781118571361)，第 3 版（Wiley-IEEE，2014）。在這一頁求解；每次加密把每條邊對半切。[示意]{.rf-tag} 「為什麼不用 εA/d」那兩塊 pad 放在矽上，外面是較小的開放方框，600 × 400 µm。
+線性三角形元素：J.-M. Jin，[*The Finite Element Method in Electromagnetics*](https://www.wiley.com/en-us/The+Finite+Element+Method+in+Electromagnetics%2C+3rd+Edition-p-9781118571361)，第 3 版（Wiley-IEEE，2014）。在這一頁求解；每次加密把每條邊對半切。[示意]{.rf-tag} 「為什麼不用 εA/d」那兩塊 pad 放在矽上，外面是較小的開放方框，600 × 400 µm；外牆截掉外圍的場，所以 C 收斂得比那頁低。
 :::
 
 ::: {.fragment .askr-cue}
@@ -522,7 +522,7 @@ SCQ Design 文件站 · maxwell-capacitance-matrix，式 (floating) 與適用條
 ::: notes
 到目前為止每張圖背後的 solver。左邊是兩塊 pad 周圍的方框，切成三角形；每個三角形的底色是它的平均電位。右邊是電容對未知數個數作圖，未知數就是 solver 要找的節點電位，橫軸取對數。
 
-第 0 步：起始網格，80 個三角形、49 個未知數。它的 $C$ 約 343 fF/mm，高太多了。（方框比「介電質把場拉進去」那頁小，外牆截掉了一部分遠處的場，所以收斂後的 $C$ 低於那頁的 147 fF/mm。）
+第 0 步：起始網格，80 個三角形、49 個未知數。它的 $C$ 約 343 fF/mm，高太多了。為什麼比「為什麼不用 εA/d」的 147 fF/mm 低？主要是方框。它的外牆不讓通量穿過，場在橫向不能超過 300 µm、上下不能超過 200 µm。$C=2W_E/V^2$ 是所有讓 pad 維持 1 V 與 0 V 的電位中最小的場能量。大方框自己的場在小方框的外牆截斷，就是這樣一個電位，只留下牆內的能量；小方框的最小值只會更低。用 solver 在自適應網格上驗證過（check_solver.mjs）：同樣的 pad 在這個方框收斂到 131 fF/mm，在那頁 2800 × 2200 µm 的方框收斂到 141 fF/mm，而那個大方框有 3 % 的能量在 600 × 400 µm 之外。其餘的差距來自那頁的快速網格，它讀出 147 而不是 141，高了 4 %。
 
 點一下：加密。每一步把每條邊對半切，未知數個數大約變成四倍。$C$ 往下降：201、155、140，到 17 145 個未知數時是 135 fF/mm。虛線是下一頁最細的自適應網格，131.6 fF/mm。均勻網格仍比它高 2.7 %。
 
@@ -559,7 +559,7 @@ SCQ Design 文件站 · maxwell-capacitance-matrix，式 (floating) 與適用條
 ::::
 
 ::: rf-source
-誤差指標：每條邊上 $\class{askr-hl-3}{\varepsilon}\,\partial\phi/\partial n$ 的跳躍（R. Verfürth，[*A Posteriori Error Estimation Techniques for Finite Element Methods*](https://doi.org/10.1093/acprof:oso/9780199679423.001.0001)，2013）；加密占總量一半的三角形（W. Dörfler，[SIAM J. Numer. Anal. 33, 1106 (1996)](https://doi.org/10.1137/0733054)），沿最長邊對分（M.-C. Rivara，[Int. J. Numer. Meth. Eng. 20, 745 (1984)](https://doi.org/10.1002/nme.1620200412)）。在這一頁求解。
+誤差指標：每條邊上 $\class{askr-hl-3}{\varepsilon}\,\partial\phi/\partial n$ 的跳躍（R. Verfürth，[*A Posteriori Error Estimation Techniques for Finite Element Methods*](https://doi.org/10.1093/acprof:oso/9780199679423.001.0001)，2013）；加密占總量一半的三角形（W. Dörfler，[SIAM J. Numer. Anal. 33, 1106 (1996)](https://doi.org/10.1137/0733054)），沿最長邊對分（M.-C. Rivara，[Int. J. Numer. Meth. Eng. 20, 745 (1984)](https://doi.org/10.1002/nme.1620200412)）。在這一頁求解，用「有限元素」那個 600 × 400 µm 的方框，外牆讓 C 變低。
 :::
 
 ::: {.fragment .askr-cue}

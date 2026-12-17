@@ -138,12 +138,12 @@
 
     // Bars on the right.
     const BARS = { left: 760, right: 1170, top: 50, bottom: 330 };
-    const plot = mx.axes(fig.root, BARS, { x: [0, 3], y: [0, 160], yTicks: [0, 40, 80, 120, 160], xTicks: [] });
+    const plot = mx.axes(fig.root, BARS, { x: [0, 3], y: [0, 200], yTicks: [0, 50, 100, 150, 200], xTicks: [] });
     kit.text(fig.root, BARS.left - 10, BARS.top - 24, say(ctx, "perMm"), { class: "rf-label rf-small rf-text" });
     const bar = (index, value, className, key, from) => {
       const group = kit.svg("g", { class: className, ...(from ? { "data-askr-from": from } : {}) }, fig.root);
       const x = plot.px(index + 0.5);
-      const top = plot.py(value);
+      const top = plot.py(model.fF(value)); // the axis is in fF/mm, the solver in ε₀
       kit.svg("rect", { x: x - 40, y: top, width: 80, height: Math.max(0.6, BARS.bottom - top), class: "rf-fill" }, group);
       kit.text(group, x, top - 12, mx.capacitance(value), { class: "rf-label rf-small rf-strong", "text-anchor": "middle" });
       kit.text(group, x, BARS.bottom + 28, say(ctx, key), { class: "rf-label rf-small", "text-anchor": "middle" });
@@ -160,7 +160,7 @@
     };
     factor(first, second, `×${Math.round(vacuum.capacitance / estimate)}`, "fringe", 1);
     factor(second, third, `×${(silicon.capacitance / vacuum.capacitance).toFixed(2)}`, "substrate", 2);
-    kit.text(fig.root, first.x - 40, BARS.top + 6, `*εA*/*d* = ${(100 * estimate / silicon.capacitance).toFixed(2)} % ${say(ctx, "share")}`, { class: "rf-label rf-small rf-muted", "data-askr-from": 2 });
+    kit.text(fig.root, first.x - 40, BARS.bottom + 54, `*εA*/*d* = ${(100 * estimate / silicon.capacitance).toFixed(2)} % ${say(ctx, "share")}`, { class: "rf-label rf-small rf-muted", "data-askr-from": 2 });
 
     let drawn = -1;
     const show = (step) => {

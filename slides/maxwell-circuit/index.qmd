@@ -125,7 +125,7 @@ Transition: "So where does εA/d hold? Start where it is exact."
 
 Common misconception: "then the formula is just a rough estimate". It is a limit: it holds when the plates face each other and are much wider than their gap. Coplanar pads are the opposite case.
 
-Derivation: in units of $\varepsilon_0$ per unit length the estimate is $t/s=0.2/20=0.01$, so $8.854\times0.01\approx0.089$ fF/mm. The solver treats the 0.2 µm film as a sheet of zero thickness: its facing edges add about $\varepsilon_0 t/s$, the estimate itself, which is far below the solver's error. The factor 6.35 is derived on slide "A dielectric pulls the field in".
+Derivation: in units of $\varepsilon_0$ per unit length the estimate is $t/s=0.2/20=0.01$, so $8.854\times0.01\approx0.089$ fF/mm. The solver treats the 0.2 µm film as a sheet of zero thickness: its facing edges add about $\varepsilon_0 t/s$, the estimate itself, which is far below the solver's error. The factor 6.35 is derived on slide "A dielectric pulls the field in". The absolute values here come from a quick mesh that reads about 4 % high: refined, the silicon value is 141 fF/mm (check_solver.mjs); the factor 6.35 is exact on this mesh.
 :::
 
 ### The parallel plate {#parallel-plate data-askr-header='["Intuition","Parallel plate"]'}
@@ -254,7 +254,7 @@ Predict first: silicon has $\class{askr-hl-3}{\varepsilon_r}=11.7$. How many tim
   </label>
 </div>
 <p class="rf-readouts"><span class="rf-accent"><i>C</i> <b id="substrate-c">23.2 fF/mm</b></span> <span class="rf-accent">× <b id="substrate-factor">1.00</b></span></p>
-<p class="rf-readouts"><span class="askr-hl-3">energy in the substrate <b id="substrate-share">0 %</b></span></p>
+<p class="rf-readouts"><span class="askr-hl-3">energy in the substrate <b id="substrate-share">50 %</b></span></p>
 ```
 
 ::: {.rf-ask-answer data-askr-from="1"}
@@ -284,7 +284,7 @@ An audience exercise. The two pads of "Why not Q = CV", pad 1 at 1 V, pad 2 at 0
 
 Ask: with silicon, $\varepsilon_r=11.7$, how much larger is $C$? Most people say 11.7. Then drag the slider and watch the readouts. It is mirrored in the presenter view.
 
-- $\varepsilon_r=1$: 23.2 fF/mm, the lines split evenly above and below.
+- $\varepsilon_r=1$: 23.2 fF/mm, the lines split evenly above and below, and so does the energy: 50 %.
 - $\varepsilon_r=11.7$: 147 fF/mm, ×6.35; 92 % of the flux, 26 of the 28 drawn lines, runs through the substrate.
 
 Click: the answer; the slider moves to 11.7.
@@ -509,7 +509,7 @@ Cut the space into triangles and let the potential be linear in each, fixed by i
 ::::
 
 ::: rf-source
-Linear triangular elements: J.-M. Jin, [*The Finite Element Method in Electromagnetics*](https://www.wiley.com/en-us/The+Finite+Element+Method+in+Electromagnetics%2C+3rd+Edition-p-9781118571361), 3rd ed. (Wiley-IEEE, 2014). Solved on this slide; each refinement halves every edge. [Illustrative]{.rf-tag} the pads of "Why not Q = CV" on silicon, in a smaller open box, 600 × 400 µm.
+Linear triangular elements: J.-M. Jin, [*The Finite Element Method in Electromagnetics*](https://www.wiley.com/en-us/The+Finite+Element+Method+in+Electromagnetics%2C+3rd+Edition-p-9781118571361), 3rd ed. (Wiley-IEEE, 2014). Solved on this slide; each refinement halves every edge. [Illustrative]{.rf-tag} the pads of "Why not Q = CV" on silicon, in a smaller open box, 600 × 400 µm, whose walls cut off the outer field: C converges lower than there.
 :::
 
 ::: {.fragment .askr-cue}
@@ -522,7 +522,7 @@ How does a computer solve a continuous field?
 ::: notes
 The solver behind every figure so far. On the left the box around the two pads, cut into triangles; the shade of each triangle is its average potential. On the right the capacitance against the number of unknowns, the node potentials the solver has to find, on a logarithmic axis.
 
-Step 0: the starting mesh, 80 triangles and 49 unknowns. Its $C$ is about 343 fF/mm, far too high. (The box is smaller than on "A dielectric pulls the field in", so its walls cut off part of the far field and the converged $C$ is below that slide's 147 fF/mm.)
+Step 0: the starting mesh, 80 triangles and 49 unknowns. Its $C$ is about 343 fF/mm, far too high. Why below the 147 fF/mm of "Why not Q = CV"? Mostly the box. Its walls let no flux through, so the field cannot spread past 300 µm sideways or 200 µm up and down. $C=2W_E/V^2$ is the smallest field energy of any potential that holds the pads at 1 V and 0 V. The large box's own field, cut off at the small box's walls, is one such potential and keeps only the energy inside; the small box's minimum can only be lower still. Checked with the solver on adaptive meshes (check_solver.mjs): the same pads converge to 131 fF/mm in this box and 141 fF/mm in the 2800 × 2200 µm box of that slide, which keeps 3 % of its energy outside 600 × 400 µm. The rest of the gap is that slide's quick mesh, which reads 147 instead of 141, 4 % high.
 
 Click: refine. Each step halves every edge, so the number of unknowns grows about four times. $C$ falls: 201, 155, 140, 135 fF/mm at 17 145 unknowns. The dashed line is the finest adaptive mesh of the next slide, 131.6 fF/mm. The uniform mesh is still 2.7 % above it.
 
@@ -559,7 +559,7 @@ Predict first: the coarse mesh lights up where its error is largest. Where will 
 ::::
 
 ::: rf-source
-Error indicator: the jump of $\class{askr-hl-3}{\varepsilon}\,\partial\phi/\partial n$ across each edge (R. Verfürth, [*A Posteriori Error Estimation Techniques for Finite Element Methods*](https://doi.org/10.1093/acprof:oso/9780199679423.001.0001), 2013); refine the triangles holding half of it (W. Dörfler, [SIAM J. Numer. Anal. 33, 1106 (1996)](https://doi.org/10.1137/0733054)) by longest-edge bisection (M.-C. Rivara, [Int. J. Numer. Meth. Eng. 20, 745 (1984)](https://doi.org/10.1002/nme.1620200412)). Solved on this slide.
+Error indicator: the jump of $\class{askr-hl-3}{\varepsilon}\,\partial\phi/\partial n$ across each edge (R. Verfürth, [*A Posteriori Error Estimation Techniques for Finite Element Methods*](https://doi.org/10.1093/acprof:oso/9780199679423.001.0001), 2013); refine the triangles holding half of it (W. Dörfler, [SIAM J. Numer. Anal. 33, 1106 (1996)](https://doi.org/10.1137/0733054)) by longest-edge bisection (M.-C. Rivara, [Int. J. Numer. Meth. Eng. 20, 745 (1984)](https://doi.org/10.1002/nme.1620200412)). Solved on this slide, in the 600 × 400 µm box of "Finite elements", whose walls lower C.
 :::
 
 ::: {.fragment .askr-cue}

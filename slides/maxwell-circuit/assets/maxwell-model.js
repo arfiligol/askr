@@ -78,8 +78,9 @@
     const problem = solver.problem(padMesh(coarse), geometry);
     const solution = solver.solve(problem, [0, 1], { initial });
     const capacitance = solver.charges(problem, solution.phi)[1];
-    const energy = solver.energy(problem, solution.phi);
-    const substrate = epsR === 1 ? 0 : (energy.byMaterial.get(epsR) ?? 0) / energy.total;
+    // The substrate is the region below the surface, at ε_r = 1 as at any other.
+    const energy = solver.energy(problem, solution.phi, (x, y) => y < 0);
+    const substrate = energy.inside / energy.total;
     return { geometry, problem, solution, capacitance, substrate };
   };
   // Vacuum and silicon are kept; a slider's other values are solved live.

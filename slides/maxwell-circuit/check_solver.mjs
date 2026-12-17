@@ -118,6 +118,8 @@ const finePlates = (width, gap) => {
   check("substrate factor (ε_r + 1)/2", Math.abs(ratio / expected - 1) < 1e-6, `C_Si/C_vac = ${fixed(ratio, 6)}, (ε_r + 1)/2 = ${expected}`);
   const share = model.SILICON / (model.SILICON + 1);
   check("energy share in the substrate", Math.abs(silicon.substrate - share) < 1e-6, `${fixed(silicon.substrate, 6)} against ε_r/(ε_r + 1) = ${fixed(share, 6)}`);
+  // ε_r = 1 is the slider's first stop: the same symmetric field, half below.
+  check("energy share below the surface in vacuum", Math.abs(vacuum.substrate - 0.5) < 1e-6, `${fixed(vacuum.substrate, 6)} against 1/2`);
   check("parallel-plate estimate of the pads", model.padEstimate < 0.01 * vacuum.capacitance, `εA/d = ${fixed(model.padEstimate, 3)} ε₀, vacuum solve ${fixed(vacuum.capacitance, 3)} ε₀, silicon ${fixed(silicon.capacitance, 3)} ε₀ (${fixed(model.fF(silicon.capacitance), 1)} fF/mm)`);
 }
 
@@ -198,6 +200,39 @@ const finePlates = (width, gap) => {
   const finest = uniform[uniform.length - 1];
   const match = adaptive.find((round) => round.capacitance <= finest.capacitance);
   check("adaptive needs fewer unknowns", match && match.dof < finest.dof / 4, `adaptive reaches the finest uniform C with ${match?.dof} unknowns, uniform needs ${finest.dof}`);
+}
+
+// 9. Why "Finite elements" converges below "Why not Q = CV": the same pads on
+//    silicon, refined adaptively in each slide's open box. C is the minimum
+//    field energy over potentials that hold the pads at 1 V and 0 V, so a box
+//    whose zero-flux walls take space away can only lower it; the big box's
+//    field outside the small one is what is lost. The pad slides' quick mesh
+//    reads a few per cent high on top.
+{
+  const converged = (box) => {
+    const geometry = { ...model.padGeometry(model.SILICON), box };
+    let mesh = solver.meshFor(geometry, { hMin: 10, hMax: (box.x1 - box.x0) / 6, growth: 0.4 });
+    let initial = null;
+    for (;;) {
+      const problem = solver.problem(mesh, geometry);
+      const solution = solver.solve(problem, [0, 1], { initial, tolerance: 1e-10 });
+      if (mesh.x.length >= 30000) {
+        const window = model.FEM_BOX;
+        const energy = solver.energy(problem, solution.phi, (x, y) => x < window.x0 || x > window.x1 || y < window.y0 || y > window.y1);
+        return { c: solver.charges(problem, solution.phi)[1], outside: energy.inside / energy.total };
+      }
+      const next = solver.refine(mesh, solver.mark(solver.indicators(problem, solution.phi), 0.5));
+      mesh = next.mesh;
+      initial = next.prolong(solution.phi);
+    }
+  };
+  const small = converged(model.FEM_BOX);
+  const large = converged(model.PAD_BOX);
+  const quick = model.pads(model.SILICON).capacitance;
+  check("smaller open box, smaller C", small.c < large.c * (1 - large.outside) && small.c < large.c,
+    `same pads on silicon, refined: ${fixed(model.fF(small.c), 1)} fF/mm in the ${model.FEM_BOX.x1 * 2} × ${model.FEM_BOX.y1 * 2} µm box, ${fixed(model.fF(large.c), 1)} fF/mm in the ${model.PAD_BOX.x1 * 2} × ${model.PAD_BOX.y1 * 2} µm box, which keeps ${fixed(100 * large.outside, 1)} % of its energy outside the small one`);
+  check("pad slides' quick mesh against the refined solve", quick > large.c && quick < 1.05 * large.c,
+    `${fixed(model.fF(quick), 1)} fF/mm on the slides' mesh, ${fixed(100 * (quick / large.c - 1), 1)} % above ${fixed(model.fF(large.c), 1)} fF/mm`);
 }
 
 console.log(failed ? `${failed} check(s) failed` : "all checks passed");
