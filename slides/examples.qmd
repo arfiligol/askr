@@ -70,6 +70,22 @@ How can one VNA sweep tell us a resonator's frequency, its linewidth, and whethe
 ::::
 :::::
 
+::::: {#four-wave-mixing .askr-card .askr-example-card}
+::: {.askr-example-thumb}
+![](assets/examples/four-wave-mixing-slide-en-light.webp){.light-content alt=""}![](assets/examples/four-wave-mixing-slide-en-dark.webp){.dark-content alt=""}
+:::
+
+:::: {.askr-card-body}
+### [Borrowing from the pump](examples/four-wave-mixing.qmd) {.askr-card-title .unlisted}
+
+How does a Josephson junction let a strong pump amplify a weak signal, and why can the gain stay small when energy is conserved?
+
+::: {.askr-example-features}
+[Step stages]{.askr-label .askr-label-teal} [Scripted figures]{.askr-label .askr-label-periwinkle} [Highlight colours]{.askr-label .askr-label-amber} [Bilingual]{.askr-label .askr-label-sage} [Single file]{.askr-label .askr-label-stone}
+:::
+::::
+:::::
+
 ::::: {#floating-2q1c .askr-card .askr-example-card}
 ::: {.askr-example-thumb}
 ![](assets/examples/floating-2q1c-slide-en-light.webp){.light-content alt=""}![](assets/examples/floating-2q1c-slide-en-dark.webp){.dark-content alt=""}

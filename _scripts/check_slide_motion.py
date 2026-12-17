@@ -99,6 +99,13 @@ VIEWER_DECKS = (
         "figure": ("guess-cable", "sl-guess-cable"),
     },
     {
+        "name": "Four-wave mixing",
+        "file": "slides/assets/four-wave-mixing-portable.html",
+        "math_slide": "phasor-chain",
+        "math_term": "mjx-container .askr-hl-3",
+        "figure": ("two-endings", "fw-endings"),
+    },
+    {
         "name": "Agent round",
         "file": "slides/assets/agent-round-portable.html",
         "math_slide": None,

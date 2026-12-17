@@ -83,6 +83,9 @@ EXAMPLES = (
     ExampleDeck("purcell-filter", "slides/purcell-filter/index.html", "zero-on-qubit"),
     ExampleDeck("s21-linewidth", "slides/s21-linewidth/index.html", "guess-cable"),
     ExampleDeck(
+        "four-wave-mixing", "slides/four-wave-mixing/index.html", "two-endings"
+    ),
+    ExampleDeck(
         "floating-2q1c", "slides/floating-2q1c/slides.html", "regional-participation"
     ),
     # The academic talk is hosted only as the HTML starter's packaged single
