@@ -1,0 +1,1009 @@
+---
+title: "向 pump 借能量"
+subtitle: "四波混頻與增益的累積"
+author: "I-LI CHIU"
+date: 2026-12-17
+date-format: iso
+lang: zh-TW
+format:
+  askr-revealjs:
+    slide-level: 3
+    slide-number: c
+    title-slide-attributes:
+      data-askr-header: '`[&quot;實驗室會議&quot;]`{=html}'
+    css:
+      - ../deck-kit/deck.css
+      - assets/fw-deck.css
+    include-in-header:
+      - text: |
+          <link rel="alternate" hreflang="en" href="../../../slides/four-wave-mixing/index.html">
+    include-after-body:
+      - text: |
+          <aside class="notes" data-fw-notes-for="title-slide">
+          <p>先丟出這場報告的兩個問題。Josephson junction 的非線性，怎麼讓很強的 pump 把能量交給很弱的訊號？頻率明明滿足能量守恆，增益為什麼還可能很小？</p>
+          <p>標題後方，兩個 pump 光子相遇，離開時變成一個訊號光子和一個 idler 光子；下面是訊號增益沿著一條 junction 傳輸線長大的曲線。兩者都由這場報告的模型算出。先不要解釋，下一頁先說為什麼我們在乎。</p>
+          <p>轉場：「讀出鏈為什麼需要這個？」</p>
+          <p>常見誤解：放大器憑空產生能量。這裡每個訊號光子都是 pump 付的：兩個 pump 光子變成一個訊號光子和一個 idler 光子。</p>
+          <p>報告裡的每個數字都是示意值，每一頁的備忘錄寫明怎麼選的。約定跟 SCQ Design 文件站一致：時間因子 e^{−iωt}、junction 相位 φ、臨界電流 I_c。封面沒有推導。</p>
+          </aside>
+          <script src="../deck-kit/figure-kit.js"></script>
+          <script src="assets/fw-kit.js"></script>
+          <script src="assets/cover.js"></script>
+          <script src="assets/motivation.js"></script>
+          <script src="assets/theory.js"></script>
+          <script src="assets/resonant.js"></script>
+          <script src="assets/traveling.js"></script>
+          <script src="assets/matching.js"></script>
+          <script src="assets/glyphs.js"></script>
+          <script src="assets/backup.js"></script>
+---
+
+### 第一級放大器決定雜訊 {#first-amplifier data-askr-header='["動機"]'}
+
+::: rf-claim
+第一級之後加進來的雜訊都會被它的增益除掉，所以第一級要放接近量子極限的放大器。
+:::
+
+:::: {.rf-stage data-askr-steps=""}
+
+::: rf-equation
+$$n_{\mathrm{sys}}=\tfrac12+n_1+\frac{n_2}{\class{askr-hl-2}{G_1}}+\frac{n_3}{\class{askr-hl-2}{G_1}G_2}+\cdots$$
+:::
+
+::: {.rf-figure data-askr-motion="fw-noise-chain"}
+:::
+
+::::
+
+::: rf-source
+Friis 1944，以輸入端的光子數表示：$n_j$ 第 $j$ 級加入的雜訊，$\class{askr-hl-2}{G_1}$ 第一級的功率增益，$\tfrac12$ 是真空。保持相位的放大器至少加入 $\tfrac12$（Caves 1982）。[示意]{.rf-tag} 6 GHz 下 2 K 的 HEMT ≈ 7 個光子；parametric amplifier 20 dB，在量子極限。
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+為什麼讀出需要 parametric amplifier？
+:::
+
+::: notes
+先給答案。qubit 的讀出訊號只有幾個光子，頻率約 6 GHz。讀出鏈上每個放大器都會加雜訊；重要的是換算到輸入端、以光子為單位的雜訊。
+
+第 0 步：沒有 parametric amplifier 的鏈。第一級是 4 K 的 HEMT。它約 2 K 的雜訊溫度，在 6 GHz 約是 7 個光子（$k_BT/\hbar\omega=2\ \mathrm K/0.29\ \mathrm K$）。加上一定存在的半個真空光子，系統看到約 7.5 個光子的雜訊。
+
+下一步：把 20 dB 的 parametric amplifier 放在第一級。它自己加半個光子，這是保持相位的放大器能加的最少量；但 HEMT 的 7 個光子現在被 100 除掉。總共約 1.1 個光子。同一個讀出的訊雜比提高約七倍；換句話說，同樣的保真度只需要短得多的量測時間。
+
+轉場：「人們做這種放大器已經三十五年了。這是那條路。」
+
+常見誤解：「增益最大的放大器最重要」。順序才重要：後面一級的雜訊會被它前面所有的增益除掉，只有第一級自己的雜訊原封不動地到達輸入端。
+
+推導（我們做的；Friis 1944 給的是雜訊指數的串接，$F=F_1+(F_2-1)/G_1+\dots$，用 $T=(F-1)T_0$ 換成雜訊溫度）。把每一級加的雜訊換算到輸入端：第 2 級的雜訊 $n_2$ 碰到的訊號已經被放大 $G_1$ 倍，所以在輸入端只算 $n_2/G_1$；第 3 級算 $n_3/(G_1G_2)$。以光子為單位，$n=k_BT/\hbar\omega$。量子極限：高增益、保持相位的放大器在輸入端至少加入半個光子（Caves 1982；Roy & Devoret 2016，式 74 與其後的文字）。數字：沒有時 $0.5+6.95=7.45$；有時 $0.5+0.5+6.95/100=1.07$。這場報告的放大器在「同一個 pump，兩種結局」那頁給出約 20 dB。
+:::
+
+### 從共振腔到傳輸線 {#prior-work data-askr-header='["動機"]'}
+
+::: rf-claim
+先有共振腔；把 junction 排成一條線換來頻寬，相位匹配讓這條線真正能用。
+:::
+
+:::: {.rf-history .fw-history data-askr-steps=""}
+
+::: rf-history-axis
+:::
+
+::: rf-history-progress
+:::
+
+```{=html}
+<ol class="rf-history-points">
+  <li data-askr-from="0">
+    <span class="rf-history-year">1989</span><span class="rf-history-dot"></span>
+    <div class="rf-history-card">
+      <h4>Yurke et al.</h4>
+      <p>共振器裡被 pump 的 Josephson junction 給出相位敏感的增益，並壓縮 4.2 K 的熱雜訊。</p>
+      <p class="rf-history-ref"><a href="https://doi.org/10.1103/PhysRevA.39.2519">Phys. Rev. A 39, 2519</a></p>
+      <p class="rf-history-here">→ 共振型 JPA</p>
+    </div>
+  </li>
+  <li data-askr-from="1">
+    <span class="rf-history-year">2007</span><span class="rf-history-dot"></span>
+    <div class="rf-history-card">
+      <h4>Castellanos-Beltran &amp; Lehnert</h4>
+      <p>SQUID 陣列做成的共振器，用磁通在 4 到 7.8 GHz 間調；增益最高 28 dB，加入的雜訊不到真空雜訊的兩倍。</p>
+      <p class="rf-history-ref"><a href="https://doi.org/10.1063/1.2773988">Appl. Phys. Lett. 91, 083509</a></p>
+      <p class="rf-history-here">→ 增益要用頻寬換</p>
+    </div>
+  </li>
+  <li data-askr-from="2">
+    <span class="rf-history-year">2013</span><span class="rf-history-dot"></span>
+    <div class="rf-history-card">
+      <h4>Yaakobi et al.</h4>
+      <p>不要共振腔：把 junction 嵌在傳輸線上。理論預測四波混頻在超過 2 GHz 的範圍給出 20 dB 以上。</p>
+      <p class="rf-history-ref"><a href="https://doi.org/10.1103/PhysRevB.87.144301">Phys. Rev. B 87, 144301</a></p>
+      <p class="rf-history-here">→ 把 junction 沿線排開</p>
+    </div>
+  </li>
+  <li data-askr-from="3">
+    <span class="rf-history-year">2014</span><span class="rf-history-dot"></span>
+    <div class="rf-history-card">
+      <h4>O'Brien et al.</h4>
+      <p>Kerr 效應破壞相位匹配；沿線加上共振元件，抬高 pump 的波數，把匹配找回來。</p>
+      <p class="rf-history-ref"><a href="https://doi.org/10.1103/PhysRevLett.113.157001">Phys. Rev. Lett. 113, 157001</a></p>
+      <p class="rf-history-here">→ 補回失配</p>
+    </div>
+  </li>
+  <li data-askr-from="4">
+    <span class="rf-history-year">2015</span><span class="rf-history-dot"></span>
+    <div class="rf-history-card">
+      <h4>Macklin et al.</h4>
+      <p>做出共振相位匹配：好幾 GHz 的增益、接近量子極限，動態範圍足以同時讀出 20 個 qubit。</p>
+      <p class="rf-history-ref"><a href="https://doi.org/10.1126/science.aaa8525">Science 350, 307</a></p>
+      <p class="rf-history-here">→ 第一級放大器決定雜訊</p>
+    </div>
+  </li>
+</ol>
+```
+
+::::
+
+::: rf-source
+每張卡片寫出這場報告用到這個想法的那一頁。時間軸不按比例。卡片內容依據各篇論文的摘要。
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+前人怎麼做？
+:::
+
+::: notes
+從左到右，一下一個點。
+
+- **Yurke et al.（1989）** 在共振器裡做 Josephson parametric amplifier（JPA），四光子與三光子兩種模式都做了。它是相位敏感的：放大一個正交分量、把另一個壓低超過 8 dB，壓縮了 4.2 K 的熱雜訊。
+- **Castellanos-Beltran 與 Lehnert（2007）** 用 SQUID 陣列做共振器，所以能用磁通在 4 到 7.8 GHz 間調。增益最高 28 dB，加入的雜訊不到真空的兩倍。能調，但仍是共振器：增益越高，頻寬越窄。
+- **Yaakobi et al.（2013）** 拿掉共振腔：junction 嵌在傳輸線上，pump 和訊號一起前進。他們的連續模型預測四波混頻在超過 2 GHz 的範圍給出 20 dB 以上的增益。
+- **O'Brien et al.（2014）** 指出 junction 的 Kerr 效應本身就會讓 pump、訊號、idler 的相位失配。他們的解法：每個單元掛一個 LC 共振元件，抬高 pump 的波數。預測：3 GHz 範圍內 20 dB。
+- **Macklin et al.（2015）** 把它做出來：共振相位匹配的 Josephson 行波 parametric amplifier，好幾 GHz 的增益、接近量子極限，動態範圍足以同時讀出 20 個 qubit。
+
+轉場：「這一切都從 junction 的一個事實開始。」
+
+常見誤解：「行波放大器就是很長的 JPA」。它沒有共振腔讓訊號來回；增益在一趟裡累積，而且只有在相位保持匹配時才成立，這是報告的後半段。
+
+這頁沒有推導。關於來源：2015 那張卡片只用了 Macklin et al. 的摘要；報告後面用的數字來自 O'Brien et al. 的設計，不是 Macklin 的元件。
+:::
+
+### 餘弦裡有四次項 {#cosine-quartic data-askr-header='["理論","Josephson 位能"]'}
+
+::: rf-claim
+junction 的餘弦位能在底部像彈簧；相位擺得越大，負的四次項讓它越軟。
+:::
+
+:::: {.rf-stage data-askr-steps=""}
+
+::: rf-equation
+$$-E_J\cos\varphi=-E_J+\frac{E_J}{2}\varphi^2\class{rf-accent}{-\frac{E_J}{24}\varphi^4}+\mathcal O(\varphi^6)$$
+:::
+
+::: {.rf-figure data-askr-motion="fw-cosine"}
+:::
+
+::::
+
+::: rf-source
+SCQ Design 文件站 · josephson-cosine-and-quantum-anharmonicity（展開式）與 josephson-relations（$E_J=\Phi_0I_c/2\pi$）。$\varphi$ junction 兩端的相位差，$E_J$ 它的 Josephson 能量，$I_c$ 它的臨界電流。圖：$U/E_J=1-\cos\varphi$，常數項拿掉。
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+非線性從哪裡來？
+:::
+
+::: notes
+Josephson junction 儲存的能量是 $-E_J\cos\varphi$，$\varphi$ 是它兩端的相位差，$E_J=\Phi_0I_c/2\pi$ 由臨界電流 $I_c$ 決定（文件站 josephson-relations，eq-energy-card）。文件站在 josephson-relations 與 harmonic-balance 把這個相位寫成 $\delta$；我們跟它的 cosine 頁一樣寫 $\varphi$。
+
+第 0 步：左邊是餘弦（強調色）和拋物線 $\varphi^2/2$（虛線），都以 $E_J$ 為單位、拿掉常數。在 $\varphi=0$ 附近兩者重合：小擺動看到的是線性電感 $L_J=\Phi_0/2\pi I_c$，像彈簧。標記往外走，餘弦落到拋物線下方：junction 比彈簧軟。塗色的差距就是非線性。
+
+下一步：右邊是差距對 $\varphi$ 的圖，上面用虛線畫 $\varphi^4/24$。到 1.5 rad 左右兩者幾乎疊在一起：差距就是四次項。
+
+轉場：「很強的 pump 會拿這個四次項做什麼？」
+
+常見誤解：「四次項係數就是非諧性 $\alpha$」。在文件站裡 $\alpha$ 是 qubit 能階的非諧性，是整個量子化電路的性質；這裡的四次項是一個元件的古典係數 $-E_J/24$，它是負的，因為來自餘弦（文件站「Start with the cosine」）。
+
+推導（SCQ Design，josephson-cosine-and-quantum-anharmonicity 第一條式子）：泰勒展開 $\cos\varphi=1-\varphi^2/2+\varphi^4/24-\dots$，乘上 $-E_J$。圖中的差距是 $\varphi^2/2-(1-\cos\varphi)=\varphi^4/24-\varphi^6/720+\dots$，到 $\varphi\approx1.5$ 都和 $\varphi^4/24$ 相差 5 % 以內。
+:::
+
+### 被 pump 的 junction 是會動的電感 {#moving-inductance data-askr-header='["理論","被 pump 的 junction"]'}
+
+::: rf-claim
+pump 讓電感以兩倍頻率呼吸；訊號乘上它，就出現在新的頻率。
+:::
+
+:::: {.rf-stage data-askr-steps=""}
+
+::: rf-equation
+$$\frac{1}{L_J(t)}=\frac{2\pi I_c}{\Phi_0}\cos\class{askr-hl-1}{\varphi(t)},\qquad\omega=\class{askr-hl-2}{\omega_s}+m\,\class{askr-hl-1}{\omega_p}$$
+:::
+
+::: {.rf-figure data-askr-motion="fw-inductance"}
+:::
+
+::::
+
+::: rf-source
+SCQ Design 文件站 · harmonic-balance，eq-pumped-inductance 與 eq-sidebands（它用 $k$ 寫我們的 $m$）。$\class{askr-hl-1}{\varphi(t)}=\class{askr-hl-1}{\varphi_p}\cos\class{askr-hl-1}{\omega_p}t$ 被 pump 的相位，$\class{askr-hl-2}{\omega_s}$ 訊號，$m$ 整數。[示意]{.rf-tag} $\class{askr-hl-1}{\varphi_p}=0.8$ rad，$\class{askr-hl-2}{\omega_s}=\tfrac56\class{askr-hl-1}{\omega_p}$。
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+pump 對訊號做了什麼？
+:::
+
+::: notes
+第 0 步：左上，pump 讓 junction 的相位擺動，$\varphi(t)=\varphi_p\cos\omega_pt$。左下，對擺動上的小訊號而言，junction 的反電感是 $\cos\varphi(t)$（以 $1/L_J$ 為單位）。相位每往外擺一次（不論哪一邊）它就往下掉，所以它以 $2\omega_p$ 呼吸。游標走過兩個 pump 週期。
+
+下一步：右邊，訊號 $\omega_s$ 經過這個呼吸的電感一次以後的樣子。電流是 $(1/L_J(t))\,\varphi_s\cos\omega_st$；乘上週期 $\pi/\omega_p$ 的函數，就在 $\omega_s\pm2\omega_p$、$\omega_s\pm4\omega_p$ 等處出現複本。$2\omega_p-\omega_s$ 那一個就是 idler（紫色）。沒有偏壓時只出現偶數倍：四波混頻。
+
+轉場：「這些新頻率裡哪一個重要？誰來付它的能量？」
+
+常見誤解：「這樣就已經是增益了」。一趟只把一小部分訊號搬到 sideband（這裡振幅是 9 %）。增益需要這個轉換在共振器裡或沿線一再同調地發生，而且 idler 要回頭餵給訊號；報告剩下的部分就在講這什麼時候會發生。
+
+推導（SCQ Design，harmonic-balance，eq-pumped-inductance、eq-sidebands 與推導第 5 步的最後幾段）。小訊號反電感是 $(2\pi I_c/\Phi_0)\cos\varphi(t)$：把文件站 $L_J(\delta_0)$ 的偏壓點換成被 pump 的 $\varphi(t)$。$\varphi(t)=\varphi_p\cos\omega_pt$ 時，Jacobi–Anger 展開給出 $\cos(\varphi_p\cos\omega_pt)=J_0(\varphi_p)-2J_2(\varphi_p)\cos2\omega_pt+2J_4(\varphi_p)\cos4\omega_pt-\dots$（文件站第 4 步正弦展開的餘弦版本）。乘上 $\cos\omega_st$，$|\omega_s\pm2m\omega_p|$ 那條線相對於 $\omega_s$ 的 $J_0$ 高度是 $|J_{2m}|$：這裡 $J_2(0.8)/J_0(0.8)=0.090$，$J_4/J_0=0.001$。文件站把這個整數叫 $k$；我們寫 $m$，因為後面 $k$ 是波數。
+:::
+
+### 兩個 pump 光子進，兩個光子出 {#two-photons data-askr-header='["理論","能量"]'}
+
+::: rf-claim
+兩個 pump 光子變成一個訊號光子和一個 idler 光子，所以兩者的頻率加起來是 pump 的兩倍。
+:::
+
+:::: {.rf-stage .rf-split .rf-ask-split data-askr-steps=""}
+
+::: rf-ask-panel
+
+::: rf-ask
+先猜：把訊號往上移 0.5 GHz，idler 會跑到哪裡？
+:::
+
+$$2\class{askr-hl-1}{\omega_p}=\class{askr-hl-2}{\omega_s}+\class{askr-hl-3}{\omega_i}$$
+
+```{=html}
+<div class="rf-controls rf-control-grid">
+  <label for="energy-signal"><span class="askr-hl-2">訊號 <i>f</i><sub>s</sub></span>
+    <input id="energy-signal" type="range" min="3" max="5.8" step="0.01" value="4" data-askr-presenter-sync>
+    <output id="energy-signal-value" for="energy-signal">4.00 GHz</output>
+  </label>
+</div>
+<p class="rf-readouts"><span class="askr-hl-3">idler <i>f</i><sub>i</sub> <b id="energy-idler">8.00 GHz</b></span></p>
+```
+
+::: {.rf-ask-answer data-askr-from="1"}
+**往下 0.5 GHz**，以 $\class{askr-hl-1}{\omega_p}$ 為中心的鏡像：這一對光子永遠分掉 $2\hbar\class{askr-hl-1}{\omega_p}$。
+:::
+
+:::
+
+::: {.rf-figure data-askr-motion="fw-energy"}
+:::
+
+::::
+
+::: rf-source
+SCQ Design 文件站 · harmonic-balance，eq-sidebands 取 $m=-2$：idler 在 $2\class{askr-hl-1}{\omega_p}-\class{askr-hl-2}{\omega_s}$；eq-mixing：三次方的電流項給出四波混頻。可以拖滑桿，也可以直接拖頻率軸。[示意]{.rf-tag} $\class{askr-hl-1}{\omega_p}/2\pi=6$ GHz。
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+能量怎麼分？
+:::
+
+::: notes
+現場練習。所有 sideband 裡，重要的是 $\omega_i=2\omega_p-\omega_s$ 的 idler：它是唯一一個在 pump 另一邊、靠近訊號的。用光子講：兩個 pump 光子進，一個訊號光子和一個 idler 光子出，$2\hbar\omega_p=\hbar\omega_s+\hbar\omega_i$。
+
+問：訊號往上移 0.5 GHz，idler 去哪裡？然後拖滑桿，或直接沿著頻率軸拖。下面的長條用頻率軸自己的比例（$\hbar\omega\propto f$）把能量首尾相接：上面是兩個 pump 光子，下面是這一對；兩條都到 12 GHz。滑桿和頻率軸在簡報者畫面同步。
+
+下一步：答案出現，訊號滑到 5 GHz，也就是報告其餘部分用的訊號頻率；idler 在 7 GHz。
+
+轉場：「能量決定哪些頻率；它沒告訴我們這一對長得多快。這要看 Hamiltonian。」
+
+常見誤解：「idler 是要濾掉的雜訊」。它是每一對光子的另一半；沒有它就沒有增益（下一頁），而在保持相位的放大器裡，它的真空雜訊就是「第一級放大器決定雜訊」那頁的半個光子。
+
+推導（SCQ Design，harmonic-balance，eq-sidebands 與推導第 5 步）：$m=-2$ 的 sideband 頻率是負的 $\omega_s-2\omega_p$；它的正頻率夥伴（係數取共軛）就是 $2\omega_p-\omega_s$ 的 idler。eq-mixing：電流項 $-\tfrac{I_c\cos\delta_0}{6}\xi^3$ 裡，$\xi$ 取兩次 $\omega_p$、一次 $\omega_s$，就得到 $2\omega_p-\omega_s$，也就是「兩個 pump 光子進來」（文件站推導第 5 步結尾）。
+:::
+
+### 成對產生的 Hamiltonian {#pair-hamiltonian data-askr-header='["理論","成對產生"]'}
+
+::: rf-claim
+透過四次項，pump 成對地產生訊號光子與 idler 光子，所以兩者一起長大。
+:::
+
+:::: {.rf-stage .rf-split .fw-derivation data-askr-steps="" style="--rf-figure-width: 520px"}
+
+::: {.rf-figure data-askr-motion="fw-pair"}
+:::
+
+::: rf-steps
+
+[**pump 加上量子場。** $\varphi=\class{askr-hl-1}{\varphi_p\cos\omega_pt}+\class{askr-hl-2}{\varphi_s(a_s+a_s^\dagger)}+\class{askr-hl-3}{\varphi_i(a_i+a_i^\dagger)}$]{.rf-step data-askr-from="0"}
+
+[**四次項裡的 pump²。** $\class{rf-accent}{-\tfrac{E_J}{24}\varphi^4}\supset-\tfrac{E_J}{4}\class{askr-hl-1}{\varphi_p^2\cos^2\omega_pt}\,(\varphi-\class{askr-hl-1}{\varphi_p\cos\omega_pt})^2$，而 $\cos^2=\tfrac12+\tfrac12\cos2\omega_pt$。]{.rf-step data-askr-from="1"}
+
+[**留下轉得慢的項。** $H_{\mathrm{pair}}=-\hbar\class{rf-accent}{g}\bigl(\class{askr-hl-2}{a_s^\dagger}\class{askr-hl-3}{a_i^\dagger}e^{-2i\class{askr-hl-1}{\omega_p}t}+\mathrm{h.c.}\bigr)$，其中 ${\class{rf-accent}{g}=E_J\class{askr-hl-1}{\varphi_p^2}\class{askr-hl-2}{\varphi_s}\class{askr-hl-3}{\varphi_i}/8\hbar}$。]{.rf-step data-askr-from="2"}
+
+[**解出來。** $\class{askr-hl-2}{a_s}(t)=\class{askr-hl-2}{a_s}\cosh\class{rf-accent}{g}t+i\class{askr-hl-3}{a_i^\dagger}\sinh\class{rf-accent}{g}t$：訊號每多一個光子，idler 也多一個。]{.rf-step data-askr-from="3"}
+
+:::
+
+::::
+
+::: rf-source
+由文件站的四次項（josephson-cosine-and-quantum-anharmonicity）在備忘錄中推導；形式與 Roy & Devoret 2016 式 (55)、(87)–(89) 相同。$\class{askr-hl-1}{\varphi_p}$ pump 的相位振幅，$\class{askr-hl-2}{\varphi_s}$、$\class{askr-hl-3}{\varphi_i}$ 訊號與 idler 模態的零點相位，$\class{rf-accent}{g}$ 成對產生的速率。圖：很強的輸入 $n_0$，idler 一開始是空的。
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+為什麼訊號和 idler 一起長？
+:::
+
+::: notes
+一下一步；推導在投影片上，細節在這裡。
+
+第 0 步，場。junction 兩端的相位是 pump 的古典擺動，加上兩個量子模態：訊號與 idler，各有零點相位 $\varphi_s$ 或 $\varphi_i$ 和升降算符。pump 很「硬」：強到從它拿走光子也不會改變它。
+
+第 1 下，四次項。寫成 $\varphi=P+\hat q$，$P=\varphi_p\cos\omega_pt$。$-\tfrac{E_J}{24}(P+\hat q)^4$ 裡含兩個 $P$、兩個 $\hat q$ 的項有二項式係數 6：$-\tfrac{E_J}{4}P^2\hat q^2$。$P^2$ 一半是常數、一半是 $\cos2\omega_pt$。常數那一半移動模態頻率：這就是 Kerr 效應，在「相位匹配」那頁會回來。$\cos2\omega_pt$ 那一半負責混頻。
+
+第 2 下，留下轉得慢的項。$\hat q^2$ 含有 $2\varphi_s\varphi_i(a_s+a_s^\dagger)(a_i+a_i^\dagger)$。在自由模態的參考系裡 $a_s^\dagger a_i^\dagger$ 以 $e^{i(\omega_s+\omega_i)t}$ 旋轉；$2\omega_p=\omega_s+\omega_i$ 時它抵掉 $e^{-2i\omega_pt}$，在旋轉波近似下留下來，它的共軛也一樣。其餘的項轉得快，平均掉。結果：$H_{\mathrm{pair}}=-\hbar g(a_s^\dagger a_i^\dagger e^{-2i\omega_pt}+\mathrm{h.c.})$，$\hbar g=E_J\varphi_p^2\varphi_s\varphi_i/8$。負號來自四次項。
+
+第 3 下，解出來。在旋轉參考系裡，Heisenberg 方程給出 $\dot a_s=ig\,a_i^\dagger$、$\dot a_i^\dagger=-ig\,a_s$，所以 $a_s(t)=a_s\cosh gt+ia_i^\dagger\sinh gt$。輸入很強的 $n_0$、idler 空的時候，$n_s=n_0\cosh^2gt$、$n_i=n_0\sinh^2gt$：兩者都長大，差一直是 $n_0$。光子成對出現。
+
+轉場：「把它放進共振器、接上一條線：共振型 JPA。」
+
+常見誤解：「訊號自己會長」。$\dot a_s$ 正比於 $a_i^\dagger$：沒有 idler 就不會長；完全沒有輸入時，真空仍然會種出光子對（第一頁的半個光子）。
+
+推導來源。我們由文件站的四次項（josephson-cosine-and-quantum-anharmonicity）和零點相位 $\varphi=\varphi_{\mathrm{ZPF}}(a+a^\dagger)$（Roy & Devoret 2016，式 78）推得。結果的形式就是他們的非簡併放大器 Hamiltonian，式 (55)：$H/\hbar=\omega_aa^\dagger a+\omega_bb^\dagger b+ig_{ab}(ab\,e^{i(\Omega t+\theta)}-\mathrm{h.c.})$，$\Omega=2\omega_p$；單一模態、硬 pump 的四波混頻版本是式 (87)–(89)，$g_{aa}e^{i\theta}=K\alpha^{*2}$，Kerr 常數乘上 pump 振幅平方。$n_s-n_i=n_0$ 就是 Manley–Rowe 關係。
+:::
+
+### 共振型 JPA {#resonant-jpa data-askr-header='["共振型","增益"]'}
+
+::: rf-claim
+在共振器裡，成對產生和光子漏到線上在賽跑；兩者的比例接近 1 時，增益發散。
+:::
+
+:::: {.rf-stage .rf-split .rf-ask-split data-askr-steps=""}
+
+::: rf-ask-panel
+
+::: rf-ask
+先猜：把 pump 推到 $\class{rf-accent}{\rho}\to1$。峰會怎樣？寬度呢？
+:::
+
+$$\class{askr-hl-2}{G_0}=\left(\frac{1+\class{rf-accent}{\rho}^2}{1-\class{rf-accent}{\rho}^2}\right)^2,\quad\class{rf-accent}{\rho}=\frac{2\class{rf-accent}{g}}{\kappa}$$
+
+```{=html}
+<div class="rf-controls rf-control-grid">
+  <label for="jpa-rho"><span class="rf-accent">pump <i>ρ</i></span>
+    <input id="jpa-rho" type="range" min="0" max="0.97" step="0.005" value="0.5" data-askr-presenter-sync>
+    <output id="jpa-rho-value" for="jpa-rho">0.500</output>
+  </label>
+</div>
+<p class="rf-readouts"><span class="askr-hl-2">峰值 <b id="jpa-peak">4.4 dB</b></span> <span>寬度 <b id="jpa-width">?</b></span></p>
+```
+
+::: {.rf-ask-answer data-askr-from="1"}
+**峰值發散**：$\class{rf-accent}{\rho}\to1$ 時共振器自己振盪起來；**寬度縮小**：20 dB 時只剩約 19 MHz。
+:::
+
+:::
+
+::: {.rf-figure data-askr-motion="fw-jpa"}
+:::
+
+::::
+
+::: rf-source
+Roy & Devoret 2016，式 (63) 與 (65)；曲線來自他們的式 (58) 與 (62)。$\kappa$ 線從共振器帶走光子的速率，$\class{rf-accent}{\rho}$ pump 強度，$\class{askr-hl-2}{G_0}$ 峰值功率增益。[示意]{.rf-tag} $\kappa/2\pi=200$ MHz，pump 在共振器中心。
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+共振型放大器的增益怎麼來？
+:::
+
+::: notes
+現場練習。共振型 JPA：裡面有 junction 的共振器，接在一條線的末端。pump 和訊號送進去；反射回來的波裡，訊號被放大，旁邊多一個 idler。兩個速率在競爭。pump 以上一頁的速率 $g$ 產生光子對；線以共振器的線寬 $\kappa$ 把光子帶走。兩者的比例 $\rho=2g/\kappa$ 就是 pump 強度。
+
+問：把 $\rho$ 推向 1，峰會怎樣？寬度呢？然後讓人拖 $\rho$；滑桿在簡報者畫面同步。
+
+應該看到：$\rho=0.5$ 時峰是 4.4 dB；0.9 時 19.6 dB；超過 0.95 就衝上去。虛線標出半高全寬 $B$；峰變高它就變短。
+
+下一步：答案出現；$\rho$ 滑到 0.905，對應 20 dB。
+
+轉場：「這樣的增益要付出多少頻寬？」
+
+常見誤解：「pump 越強，增益就越高，沒有上限」。$\rho=1$ 時產生光子對和線帶走光子一樣快；再往上共振器就自己振盪（Roy & Devoret，式 65 之後），實際上增益早在那之前就飽和。
+
+推導（Roy & Devoret 2016，第 4 節）。Langevin 方程（他們的式 44，輸出 $\sqrt\kappa\,a=a^{\mathrm{in}}+a^{\mathrm{out}}$，式 47）加上成對產生的 Hamiltonian，把 $\omega_s$ 的 $a$ 和 $\omega_i$ 的 $a^\dagger$ 耦合起來。反射係數是他們的式 (58)，其中 $\chi^{-1}(\omega)=1-2i(\omega-\omega_m)/\kappa$（式 62），$\rho=2g/\sqrt{\kappa_a\kappa_b}$（式 63）。共振時 $\sqrt{G_0}=(1+\rho^2)/(1-\rho^2)$（式 65）。兩個 $\kappa$ 相等、pump 在中心、$u=2(\omega_s-\omega_p)/\kappa$ 時，式 (58) 給出 $G(u)=(1+u^2+\rho^2)^2/[(1-u^2-\rho^2)^2+4u^2]$，就是圖上的曲線；這是我們推的，在 $u=0$ 和式 (65) 對過。他們的單一模態四波混頻放大器（式 67）一樣，只是 $\rho_{aa}=4g_{aa}/\kappa$。他們的時間因子也是 $e^{-i\omega t}$（式 12）。
+:::
+
+### 增益要用頻寬換 {#gain-bandwidth data-askr-header='["共振型","頻寬"]'}
+
+::: rf-claim
+振幅增益每多十倍，頻寬就少十倍：在共振器裡，√G₀ 乘上頻寬大約維持 κ。
+:::
+
+:::: {.rf-stage data-askr-steps=""}
+
+::: rf-equation
+$$\sqrt{\class{askr-hl-2}{G_0}}\;B\approx\kappa$$
+:::
+
+::: {.rf-figure data-askr-motion="fw-bandwidth"}
+:::
+
+::::
+
+::: rf-source
+由 Roy & Devoret 2016 式 (58)、(62)、(63)、(65) 在備忘錄中推導。$B$ 功率增益的半高全寬，單位與 $\kappa$ 相同。[示意]{.rf-tag} $\kappa/2\pi=200$ MHz。
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+增益可以無限大嗎？
+:::
+
+::: notes
+第 0 步：同一個共振器的四條增益曲線，峰值分別是 10、15、20、25 dB。越高的越窄。
+
+下一步：右邊，寬度除以 $\kappa$ 對峰值增益作圖。點是四條曲線的精確寬度；線是 $1/\sqrt{G_0}$。10 dB 時寬度是 $0.30\kappa$，20 dB 時 $0.096\kappa$：這裡約 19 MHz。
+
+原因：只有在成對產生幾乎和共振器漏光子一樣快的地方增益才大；$\rho\to1$ 時，這個平衡只在越來越小的失諧範圍內成立。從時間看：高增益的共振型放大器把每個光子留得更久，記憶越長，頻帶越窄。
+
+轉場：「要跳出這個取捨，就把共振器拿掉。」
+
+常見誤解：「把共振器做寬就好」。$\kappa$ 變大，同樣增益下頻帶確實變寬，但同樣的 $\rho$ 需要成比例更大的 $g$，也就是更強的 pump；而且增益變大時頻帶照樣變窄。阻抗工程可以拉開這個取捨（T. Roy et al. 2015）；傳輸線則把它整個拿掉。
+
+推導（我們做的，來自 Roy & Devoret 2016 式 58、62、63、65）。由上一頁，$G(u)=(1+u^2+\rho^2)^2/[(1-u^2-\rho^2)^2+4u^2]$，$u=2\delta/\kappa$，$\delta=\omega_s-\omega_p$。在 $\rho=1$ 附近令 $\epsilon=1-\rho^2$；$u$ 小時分子約 4、分母約 $\epsilon^2+4u^2$，所以 $G\approx G_0/(1+4u^2/\epsilon^2)$，$\sqrt{G_0}\approx2/\epsilon$：一個 Lorentzian。半高在 $u=\epsilon/2$，所以全寬 $B=2\delta=\kappa\epsilon/2=\kappa/\sqrt{G_0}$。精確寬度給出 10 dB 時 $\sqrt{G_0}B/\kappa=0.96$，20 dB 時也是 0.96。
+:::
+
+### 把 junction 沿線排開 {#junction-line data-askr-header='["行波","傳輸線"]'}
+
+::: rf-claim
+沿著一條 junction 傳輸線，增益在一趟裡累積，沒有共振器限制頻帶。
+:::
+
+:::: {.rf-stage data-askr-steps=""}
+
+::: {.rf-figure data-askr-motion="fw-line"}
+:::
+
+::::
+
+::: rf-source
+O'Brien et al. 2014：他們的單元（圖 1）與耦合模態模型，式 (1)–(3)、(26)–(27)，改寫成文件站的 $e^{-i\omega t}$ 約定（見備用頁）。[示意]{.rf-tag} 2000 個帶共振元件的單元，$\class{askr-hl-1}{I_p}=0.53\,I_c$，$\class{askr-hl-1}{f_p}=5.974$ GHz；共振型曲線：$\kappa/2\pi=200$ MHz、20 dB。
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+不用共振腔行不行？
+:::
+
+::: notes
+第 0 步：這條線。每個單元是一顆串聯的 junction 加一個接地電容；2000 個單元組成一條約 28 個 pump 波長的傳輸線。pump（橘色）和一個小訊號（藍色）從左邊進去，一起前進。在每個單元裡，junction 的四次項做的就是前幾頁的事：把一點點 pump 變成訊號–idler 光子對。訊號與 idler 的高度依照這條線的耦合模態模型：到末端時訊號振幅約大 9.6 倍，功率 19.6 dB，idler（紫色）也一起長大。
+
+下一步：收穫。增益對訊號頻率。這條線在 3.9 到 8.1 GHz 給出約 20 dB，只有 6 GHz 附近的共振元件那裡有一個凹口（「補回失配」那頁）。峰值同為 20 dB、$\kappa/2\pi=200$ MHz 的共振型放大器只涵蓋約 19 MHz：5 GHz 那根細針。
+
+轉場：「一趟就成，前提是每個單元加上去的能疊起來。會嗎？」
+
+常見誤解：「junction 越多，增益就越多，就這樣」。只有在波保持同步時增益才隨長度長大；接下來四頁講的就是這個條件。
+
+推導與參數。這條線是 O'Brien et al. 的單元（他們圖 1 的說明）：每顆 junction $L=100$ pH（$I_c=3.29\ \mu$A），$C_J=329$ fF，接地 $C=39$ fF，再用 $C_c=10$ fF 耦合一個 LC 共振元件（$C_r=7.036$ pF，$L_r=100$ pH，共振 6.000 GHz）。波數來自單元的 Bloch 條件 $\cos ka=1-\omega^2LC_{\mathrm{eff}}/[2(1-\omega^2LC_J)]$，由他們的式 (28)–(31) 推得。每個訊號頻率的增益是 $G=1+\gamma^2\sinh^2(\lambda\ell)/\lambda^2$（「同一個 pump，兩種結局」那頁），係數用我們簡化過的：$\gamma=\varepsilon\sqrt{k_sk_i}$、$\Delta k_{\mathrm{NL}}=-2\varepsilon k_p$、$\varepsilon=(I_p/I_c)^2/16$。我們選 $I_p=0.53\,I_c$，讓這條線給出約 20 dB；在他們的 $0.5\,I_c$，我們的模型給 16.8 dB，他們的完整模型給 21 dB，因為我們忽略非線性係數的色散，就像他們正文處理 $\Delta k$ 時一樣。共振型曲線：同樣是 Roy & Devoret 式 (58)。
+:::
+
+### 振幅沿線相加 {#phasor-chain data-askr-header='["行波","相量鏈"]'}
+
+::: rf-claim
+每一段線給 idler 加上一支箭頭：相位一致時箭頭疊起來，相位漂移時它們捲成一圈。
+:::
+
+:::: {.rf-stage data-askr-steps=""}
+
+::: rf-equation
+$$\frac{d\class{askr-hl-3}{a_i}}{dx}=i\class{rf-accent}{\gamma}\,\class{askr-hl-2}{a_s^*}\,e^{i\class{askr-hl-4}{\Delta k}x}$$
+:::
+
+::: {.rf-figure data-askr-motion="fw-chain"}
+:::
+
+::::
+
+::: rf-source
+O'Brien et al. 2014，式 (2)，改寫成文件站的約定。$x$ 沿線位置，$\class{askr-hl-2}{a_s}$、$\class{askr-hl-3}{a_i}$ 訊號與 idler 振幅（輸入端 $\class{askr-hl-2}{a_s}=1$），$\class{rf-accent}{\gamma}$ pump 給的每單位長度耦合，$\class{askr-hl-4}{\Delta k}$ 相位失配。[示意]{.rf-tag} $\class{rf-accent}{\gamma}x$ 到 1.8，22 支箭頭。
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+沿線產生的訊號怎麼加起來？
+:::
+
+::: notes
+這是要帶走的圖。方程說：每一小段 $dx$ 裡，pump 把一些訊號變成 idler，一支箭頭 $i\gamma a_s^*\,dx$，再依它到那裡累積的相位 $\Delta k\,x$ 轉一個角度。末端的 idler 就是這些箭頭首尾相接的總和。我們畫 idler，因為它從零開始，每支箭頭都是新的；訊號的增益跟著它，就像成對產生那頁。
+
+第 0 步，相位一致，$\Delta k=0$。每支箭頭方向相同。而且越來越長：idler 長大時訊號也長大，訊號越大箭頭越大。鏈條拉直，合成很長：$\gamma x=1.8$ 後約是輸入訊號振幅的三倍。
+
+下一步，漂移，$\Delta k=4\gamma$。同樣的 pump、一開始同樣的箭頭，但每一支都比前一支多轉一點。鏈條捲起來，繞完一圈回到零：一段線產生的，後面一段又收回去，因為那時它以相反的相位加上去。
+
+轉場：「那 $\Delta k$ 由什麼決定？」
+
+常見誤解：「失配只是讓增益小一點」。它改變了成長的種類：相位一致時是指數成長，漂移勝過耦合時是有界的振盪。「能量守恆，增益仍然很小」那頁會給出整個範圍。
+
+推導（我們做的，來自 O'Brien et al. 2014 式 2 與 3，改寫成文件站約定）：$a_s(0)=1$、$a_i(0)=0$ 時，$a_i(x)=i\gamma\,\tfrac{\sinh\lambda x}{\lambda}\,e^{i\Delta kx/2}$，$\lambda^2=\gamma^2-(\Delta k/2)^2$。每支箭頭是 $a_i$ 在總長的 $1/22$ 上的精確變化；箭頭加起來就是 $a_i(x)$。相位一致時 $a_i=i\sinh\gamma x$，$|a_i|=\sinh1.81=2.99$。漂移時 $\lambda=i\sqrt3\,\gamma$，所以 $|a_i|=\sin(\sqrt3\gamma x)/\sqrt3\le0.58$，在 $\gamma x=\pi/\sqrt3=1.81$ 回到 0。圖轉過，讓第一支箭頭朝右；只有相對角度有意義。振幅的尺度使 $|a_s|^2-|a_i|^2$ 維持 1（光子通量）。
+:::
+
+### 相位匹配 {#phase-matching data-askr-header='["行波","相位匹配"]'}
+
+::: rf-claim
+波要保持同步，必須 $2k_p=k_s+k_i$；pump 自己的 Kerr 效應打破它，功率越高破得越多。
+:::
+
+:::: {.rf-stage .rf-split .rf-ask-split data-askr-steps=""}
+
+::: rf-ask-panel
+
+::: rf-ask
+先猜：加大 pump 電流，失配會變小還是變大？往哪個方向？
+:::
+
+$$\class{askr-hl-4}{\Delta k}=2\class{askr-hl-1}{k_p}-\class{askr-hl-2}{k_s}-\class{askr-hl-3}{k_i}+\class{askr-hl-4}{\Delta k_{\mathrm{NL}}}$$
+
+$$\class{askr-hl-4}{\Delta k_{\mathrm{NL}}}\approx-\frac{\class{askr-hl-1}{k_p}}{8}\Bigl(\frac{\class{askr-hl-1}{I_p}}{I_c}\Bigr)^2$$
+
+```{=html}
+<div class="rf-controls rf-control-grid">
+  <label for="matching-pump"><span class="askr-hl-1">pump <i>I</i><sub>p</sub>/<i>I</i><sub>c</sub></span>
+    <input id="matching-pump" type="range" min="0" max="0.6" step="0.01" value="0" data-askr-presenter-sync>
+    <output id="matching-pump-value" for="matching-pump">0.00</output>
+  </label>
+</div>
+<p class="rf-readouts"><span class="askr-hl-4">Δ<i>k</i>ℓ <b id="matching-dk">?</b></span> <span class="rf-accent">2<i>γ</i>ℓ <b id="matching-gamma">?</b></span></p>
+```
+
+::: {.rf-ask-answer data-askr-from="1"}
+**它隨 $\class{askr-hl-1}{I_p}^2$ 變大，而且是負的：**pump 把 $\class{askr-hl-2}{k_s}$、$\class{askr-hl-3}{k_i}$ 抬高的量是它自己 $\class{askr-hl-1}{k_p}$ 的兩倍。它還和 $2\class{rf-accent}{\gamma}$ 同步長大：這條線停在邊緣。
+:::
+
+:::
+
+::: {.rf-figure data-askr-motion="fw-matching"}
+:::
+
+::::
+
+::: rf-source
+O'Brien et al. 2014，式 (26) 與第 2 頁；他們的 $\Delta k_L=2k_p-k_s-k_i$。$k$ 波數，$\class{askr-hl-1}{I_p}$ pump 電流，$\ell$ 線的長度。這裡的線沒有共振元件。[示意]{.rf-tag} 2000 個單元，訊號 5 GHz，pump 5.974 GHz。
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+什麼叫相位匹配？
+:::
+
+::: notes
+現場練習。每個波沿線帶著自己的相位 $k_mx$。在 $x$ 產生的 idler 由 pump·pump·訊號* 驅動，相位是 $(2k_p-k_s)x$；已經在走的 idler 相位是 $k_ix$。只有 $\Delta k=2k_p-k_s-k_i=0$ 時兩者才同步。這是能量守恆之外的「動量」守恆。
+
+圖上畫的是這條線的 $k(\omega)$ 乘上長度，再扣掉直線部分：也就是彎曲。為什麼扣掉：$2\omega_p=\omega_s+\omega_i$ 讓直線部分在 $\Delta k$ 裡剛好抵消，只剩彎曲有影響。在圖上，$\Delta k\ell$ 是 pump 的點與「訊號到 idler 的弦」中點之間距離（紫紅色的條）的兩倍。沒有 pump 功率時，這條線本身由 junction 電容造成的彎曲給出 $\Delta k\ell=-0.7$ rad。
+
+問：加大 pump 電流，失配變小還是變大？然後拖 $I_p/I_c$；在簡報者畫面同步。空心圓留在沒有 pump 時的位置。
+
+下一步：答案出現；電流滑到本場用的 $0.53\,I_c$。
+
+應該看到：三個點都往上，訊號與 idler 上升的量是 pump 的兩倍：pump 以自相位調變抬高自己的波數，以強兩倍的交叉相位調變抬高其他兩個。弦升到 pump 的點上方，$\Delta k\ell$ 降到 $-6.7$ rad。下方，能指數放大的範圍 $|\Delta k|<2\gamma$ 以同樣速率變寬：在任何電流下，標記都停在它外面一點。
+
+轉場：「停在邊緣要付出什麼？」
+
+常見誤解：「相位匹配是關於頻率的」。頻率已經被能量定下來；相位匹配是對波數的額外條件，而沒有色散的線一旦打開 pump 就滿足不了它。
+
+推導（O'Brien et al. 2014）。他們的式 (26)：$\Delta k=\Delta k_L+2\alpha_p-\alpha_s-\alpha_i$，自相位與交叉相位位移 $\alpha$ 見式 (16)–(18)。忽略係數的色散（他們第 2 頁）時 $\alpha_p=\varepsilon k_p$、$\alpha_{s,i}=2\varepsilon k_{s,i}$、$\varepsilon=(I_p/I_c)^2/16$，由他們的式 (21) 配合 $Z_{\mathrm{char}}^2=L/C$ 與 $ka=\omega\sqrt{LC}$ 得到（我們做的）。於是 $2\alpha_p-\alpha_s-\alpha_i=-2\varepsilon k_p=-(k_p/8)(I_p/I_c)^2$，也就是他們的「$-2k_p\kappa$」。他們式 (16)–(17) 的耦合變成 $\gamma=\varepsilon\sqrt{k_sk_i}$，所以 $|\Delta k_{\mathrm{NL}}|/2\gamma=k_p/\sqrt{k_sk_i}\ge1$：光是 Kerr 失配就已經等於或勝過耦合。$0.53\,I_c$ 時的數字：線性 $-0.70$ rad，Kerr $-5.98$ rad，$2\gamma\ell=5.90$ rad。他們把 $I_c$ 寫成 $I_0$，並用 $e^{i(kx+\omega t)}$；文件站的 $e^{-i\omega t}$、沿 $+x$ 的波，會把他們的振幅取共軛並鏡像，方程的形式不變。
+:::
+
+### 同一個 pump，兩種結局 {#two-endings data-askr-header='["行波","兩種結局"]'}
+
+::: rf-claim
+同一個 pump：匹配時訊號指數成長；失配時只長幾 dB，接著又還回去。
+:::
+
+:::: {.rf-stage .rf-split .rf-ask-split data-askr-steps=""}
+
+::: rf-ask-panel
+
+::: rf-ask
+先猜：匹配時訊號到末端長了 20 dB。失配時長多少？如果線更長呢？
+:::
+
+$$\class{askr-hl-2}{G}=1+\class{rf-accent}{\gamma}^2\,\frac{\sinh^2\lambda x}{\lambda^2}$$
+
+```{=html}
+<div class="rf-vote fw-switch">
+  <label for="endings-switch"><span>線</span>
+    <input id="endings-switch" type="range" min="0" max="1" step="1" value="0" data-askr-presenter-sync>
+    <span class="rf-vote-scale" aria-hidden="true"><span>匹配</span><span>失配</span></span>
+    <output id="endings-switch-value" for="endings-switch">匹配</output>
+  </label>
+</div>
+<p class="rf-readouts"><span class="askr-hl-2">2000 個單元處 <b id="endings-end">19.6 dB</b></span></p>
+```
+
+::: {.rf-ask-answer data-askr-from="1"}
+**6.6 dB，剛好是它的峰。**過了 2000 個單元它把功率還回去，到 4000 時回到 0 dB；匹配的會到 45 dB。
+:::
+
+:::
+
+::: {.rf-figure data-askr-motion="fw-endings"}
+:::
+
+::::
+
+::: rf-source
+O'Brien et al. 2014，式 (3) 與 (27)，改寫成文件站的約定；$\class{askr-hl-2}{G}$ 訊號的功率增益，$\lambda^2=\class{rf-accent}{\gamma}^2-(\class{askr-hl-4}{\Delta k}/2)^2$ 成長率的平方。匹配：$\class{askr-hl-4}{\Delta k}=0$。失配：同樣的單元但沒有共振元件，$\class{askr-hl-4}{\Delta k}=-2.26\class{rf-accent}{\gamma}$。[示意]{.rf-tag} 2000 個單元上 $\class{rf-accent}{\gamma}\ell=2.95$。
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+匹配與失配差多少？
+:::
+
+::: notes
+現場練習，這場報告的切換鍵。同樣的 pump 電流、同樣 5 GHz 的訊號、同樣 2000 個單元。匹配表示 $\Delta k=0$；怎麼做到是下一頁的事。失配是沒有那個修正的同一條線，帶著上一頁的 Kerr 失配，$\Delta k=-2.26\gamma$。
+
+切換前先問：匹配在線的末端給出約 20 dB；失配給多少：20、10，還是更少？如果線繼續延伸呢？切換鍵在簡報者畫面同步；每切一次，它的曲線就沿線畫一遍。
+
+下一步：兩條曲線和答案。匹配（實線）指數成長：2000 個單元處 19.6 dB，線若長一倍會到 45 dB。失配（虛線）爬到 6.6 dB，剛好是它的峰，接著把功率還給 idler，到 4000 個單元又回到 0 dB。2000 右邊的陰影是我們沒有的更長的線；它只是顯示每條曲線往哪裡去。
+
+為什麼：看公式。$\lambda^2=\gamma^2-(\Delta k/2)^2$。匹配時 $\lambda=\gamma$，$\sinh^2$ 像 $e^{2\gamma x}/4$ 成長。失配超過 $2\gamma$ 時 $\lambda$ 是虛數，$\sinh$ 變成 $\sin$，增益來回振盪：就是相量鏈那個圈，換成功率來看。
+
+轉場：「所以 Kerr 效應必須抵消。怎麼做？」
+
+常見誤解：「線越長增益一定越大」。只有匹配的線才是。失配的線有最佳長度，是振盪週期的一半；超過以後，線越長增益越小。
+
+推導（我們做的，來自 O'Brien et al. 2014 式 3，以及式 27 的 $g$；我們叫它 $\lambda$，把 $g$ 留給成對產生的速率）。$a_i(0)=0$ 時 $a_s(x)=[\cosh\lambda x-i(\Delta k/2\lambda)\sinh\lambda x]\,e^{i\Delta kx/2}$，所以 $G=|a_s|^2=\cosh^2\lambda x+(\Delta k/2\lambda)^2\sinh^2\lambda x=1+\gamma^2\sinh^2(\lambda x)/\lambda^2$，用到 $\cosh^2-\sinh^2=1$；$\lambda=i\mu$ 為虛數時 $G=1+(\gamma/\mu)^2\sin^2\mu x$，介於 1 和 $1+(\gamma/\mu)^2$ 之間。他們也指出匹配不好時增益按平方而不是指數成長。數字：匹配 $\gamma\ell=2.95$，$G=\cosh^2(2.95)$，19.6 dB；失配 $\mu=0.53\gamma$，峰值 $1+1/0.28=4.6$，6.6 dB，在 2007 個單元處，4015 處歸零。
+:::
+
+### 補回失配 {#fixing-mismatch data-askr-header='["行波","共振相位匹配"]'}
+
+::: rf-claim
+每個單元掛一個共振元件，在極點下方抬高 pump 的波數，抵消 Kerr 失配。
+:::
+
+:::: {.rf-stage .rf-split .rf-ask-split data-askr-steps=""}
+
+::: rf-ask-panel
+
+::: rf-ask
+先猜：要抵消失配，pump 應該放在離共振元件極點很遠的下方，還是緊貼在它下方？
+:::
+
+$$2\class{askr-hl-1}{k_p}-\class{askr-hl-2}{k_s}-\class{askr-hl-3}{k_i}=-\class{askr-hl-4}{\Delta k_{\mathrm{NL}}}$$
+
+```{=html}
+<div class="rf-controls rf-control-grid">
+  <label for="rpm-pump"><span class="askr-hl-1">pump <i>f</i><sub>p</sub></span>
+    <input id="rpm-pump" type="range" min="5.9" max="5.99" step="0.0005" value="5.9" data-askr-presenter-sync>
+    <output id="rpm-pump-value" for="rpm-pump">5.900 GHz</output>
+  </label>
+</div>
+<p class="rf-readouts"><span class="askr-hl-4">Δ<i>k</i>ℓ <b id="rpm-dk">?</b></span> <span class="askr-hl-2"><i>G</i> <b id="rpm-gain">?</b></span></p>
+```
+
+::: {.rf-ask-answer data-askr-from="1"}
+**緊貼在極點下方**，5.974 GHz：在那裡共振元件把 $\class{askr-hl-1}{k_p}$ 抬高的量剛好等於 Kerr 效應拿走的，$\class{askr-hl-4}{\Delta k}=0$，增益 19.6 dB。
+:::
+
+:::
+
+::: {.rf-figure data-askr-motion="fw-rpm"}
+:::
+
+::::
+
+::: rf-source
+O'Brien et al. 2014：共振相位匹配，他們的單元與附錄 2，式 (28)–(31)；極點在 5.996 GHz，它和 6.000 GHz 之間沒有行波。虛線：沒有共振元件的線。[示意]{.rf-tag} 他們的單元，$\class{askr-hl-1}{I_p}=0.53\,I_c$，訊號 5 GHz。
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+怎麼把失配補回來？
+:::
+
+::: notes
+現場練習。O'Brien et al. 的解法：每個單元耦合一個小 LC 共振元件到地。離它的頻率遠時沒有影響。緊貼在極點下方時，它像一個很大的額外電容，所以那裡的波很慢、波數很高；極點到 6 GHz 之間根本沒有波能走（陰影）。pump 放在極點下方。5 GHz 的訊號和 7 GHz 附近的 idler 離得很遠，幾乎感覺不到。
+
+圖是前兩頁的那條彎曲，這次是帶共振元件的線（虛線是沒有共振元件的線）。點帶著本場 pump（$0.53\,I_c$）的 Kerr 抬升。
+
+問：pump 應該放哪裡？然後拖 $f_p$；在簡報者畫面同步。在 5.90 GHz 共振元件幾乎幫不上忙：$\Delta k\ell=-5.0$ rad、12.7 dB。往上移，pump 的點爬上去和弦的中點會合。
+
+下一步：$f_p$ 滑到 5.974 GHz。條消失，$\Delta k=0$，增益 19.6 dB；標記落在指數放大範圍的正中間。這就是上一頁那條匹配的曲線。
+
+轉場：「所以能量和相位都要成立。只有能量成立時有多糟？」
+
+常見誤解：「加了共振元件又變回共振型放大器」。增益仍然是沿線一趟累積；共振元件只在 pump 附近改變 $k(\omega)$，所以訊號頻帶仍有好幾 GHz 寬，只在共振元件附近有一個凹口。
+
+推導（O'Brien et al. 2014，附錄 2）。他們的單元：串聯 $Z_1=L\parallel C_J$（式 28），並聯 $Z_2=C\parallel Z_{\mathrm{res}}$（式 29），$Z_{\mathrm{res}}=C_c$ 串上 $C_r\parallel L_r$（式 30）。在文件站的約定下，並聯部分是 $C_{\mathrm{eff}}(\omega)=C+C_c(1-\omega^2/\omega_r^2)/(1-\omega^2/\omega_0^2)$，$\omega_r=1/\sqrt{L_rC_r}$（6.000 GHz），$\omega_0=1/\sqrt{L_r(C_r+C_c)}$（5.996 GHz）；他們 ABCD 矩陣的 Bloch 條件 $\cos ka=(A+D)/2$ 給出 $\cos ka=1-\omega^2LC_{\mathrm{eff}}/[2(1-\omega^2LC_J)]$（我們推的；他們的式 31 印成 $(A+B)/2$，我們把它讀成通常的 $(A+D)/2$）。匹配：在 $f_p=5.974$ GHz，整條線的 $2k_p-k_s-k_i=+6.10$ rad 抵消 $\Delta k_{\mathrm{NL}}\ell=-6.10$ rad；他們用完整模型在 $0.5\,I_c$ 得到 5.970 GHz，我們的模型在那裡給 5.972 GHz。
+:::
+
+### 能量守恆，增益仍然很小 {#gain-still-small data-askr-header='["設計","失配"]'}
+
+::: rf-claim
+這條軸上每一點都滿足能量守恆，但失配超過 2γ 時，增益從 20 dB 掉到 1 dB。
+:::
+
+:::: {.rf-stage .rf-split .rf-ask-split data-askr-steps=""}
+
+::: rf-ask-panel
+
+::: rf-ask
+同一個 pump、同一條線，處處 $2\class{askr-hl-1}{\omega_p}=\class{askr-hl-2}{\omega_s}+\class{askr-hl-3}{\omega_i}$。先猜：$\class{askr-hl-4}{\Delta k}=2\class{rf-accent}{\gamma}$ 時增益多少？$4\class{rf-accent}{\gamma}$ 呢？
+:::
+
+$$\lambda=\sqrt{\class{rf-accent}{\gamma}^2-(\class{askr-hl-4}{\Delta k}/2)^2}$$
+
+```{=html}
+<div class="rf-controls rf-control-grid">
+  <label for="small-dk"><span class="askr-hl-4">失配 Δ<i>k</i>/<i>γ</i></span>
+    <input id="small-dk" type="range" min="-6" max="6" step="0.05" value="0" data-askr-presenter-sync>
+    <output id="small-dk-value" for="small-dk">0.00</output>
+  </label>
+</div>
+<p class="rf-readouts"><span class="askr-hl-2">增益 <b id="small-gain">19.6 dB</b></span></p>
+```
+
+::: {.rf-ask-answer data-askr-from="1"}
+**2γ 約 10 dB，4γ 約 1 dB。**在 $|\class{askr-hl-4}{\Delta k}|<2\class{rf-accent}{\gamma}$ 之內 $\lambda$ 是實數，增益指數成長；之外只會振盪。
+:::
+
+:::
+
+::: {.rf-figure data-askr-motion="fw-small"}
+:::
+
+::::
+
+::: rf-source
+O'Brien et al. 2014，式 (3) 與 (27)，改寫成文件站的約定：線末端的增益。標記：沒有共振元件的線（「同一個 pump，兩種結局」那頁）與「振幅沿線相加」那頁的漂移。[示意]{.rf-tag} $\class{rf-accent}{\gamma}\ell=2.95$。
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+頻率對了，增益為什麼還是小？
+:::
+
+::: notes
+現場練習；這頁回答報告的第二個問題。固定 pump 和線，所以 $\gamma\ell=2.95$。只改 $\Delta k$。軸上每一點的頻率都滿足 $2\omega_p=\omega_s+\omega_i$：能量處處守恆。
+
+問：$\Delta k=2\gamma$ 時增益多少？$4\gamma$ 呢？讓大家拖失配；每試一個位置就留下一個點。在簡報者畫面同步。
+
+下一步：整條曲線。$\Delta k=0$ 時 19.6 dB。$|\Delta k|=2\gamma$，也就是邊緣，9.9 dB，成長只剩平方。$4\gamma$，相量鏈那頁的漂移，1.1 dB。沒有共振元件的線在 $-2.26\gamma$：6.6 dB。範圍之外增益只會起伏，從不超過幾 dB。
+
+「增益為什麼可能很小」的答案：能量守恆挑出頻率；它不管線上不同段產生的箭頭能不能疊起來。那需要 $|\Delta k|<2\gamma$，而光是 Kerr 效應就把普通的 junction 線放在 $|\Delta k|\approx2\gamma$，所以必須用設計把它做出來。
+
+轉場：「帶回去的三個問題。」
+
+常見誤解：「pump 加強就能修好失配」。它提高 $\gamma$，但也以同樣速率提高 $\Delta k$ 的 Kerr 部分；在普通的線上兩者的比例不變。pump 加強只對固定的、線性的失配有幫助。
+
+推導（我們做的，來自 O'Brien et al. 2014 式 3 與 27）：$G(\ell)=1+(\gamma\ell)^2[\sinh(\lambda\ell)/(\lambda\ell)]^2$，$\lambda\ell=\gamma\ell\sqrt{1-(\Delta k/2\gamma)^2}$。$|\Delta k|=2\gamma$ 時 $\lambda=0$，$G=1+(\gamma\ell)^2=9.7$（9.9 dB）。$4\gamma$ 時 $\lambda\ell=i\sqrt3\cdot2.95=5.11i$，$G=1+\sin^2(5.11)/3=1.28$（1.1 dB）。
+:::
+
+### 三個問題 {#discussion data-askr-header='["討論"]'}
+
+:::: {.rf-stage data-askr-steps=""}
+
+::: {.rf-questions}
+
+1. [頻率剛好滿足 $2\class{askr-hl-1}{\omega_p}=\class{askr-hl-2}{\omega_s}+\class{askr-hl-3}{\omega_i}$，增益卻很小。為什麼？]{.rf-question}
+
+   [**提示。** 能量定下頻率，不定下相位。檢查 $|\class{askr-hl-4}{\Delta k}|<2\class{rf-accent}{\gamma}$，Kerr 部分也算進去；普通的 junction 線就停在邊緣。]{.rf-hint data-askr-from="1"}
+
+1. [一個已經匹配的行波放大器改用更強的 pump。它最好的 pump 頻率為什麼會移動？]{.rf-question}
+
+   [**提示。** $\class{askr-hl-4}{\Delta k_{\mathrm{NL}}}\propto\class{askr-hl-1}{I_p}^2$，所以共振元件得把 $\class{askr-hl-1}{k_p}$ 抬得更高：pump 要更靠近極點。]{.rf-hint data-askr-from="2"}
+
+1. [一個共振型 JPA 在 19 MHz 內給出 20 dB。pump 更強能不能在 100 MHz 內給出 20 dB？]{.rf-question}
+
+   [**提示。** 不能：$\sqrt{\class{askr-hl-2}{G_0}}B\approx\kappa$。更寬的頻帶要更大的 $\kappa$，同時要更大的成對產生速率 $\class{rf-accent}{g}$，或乾脆不要共振器。]{.rf-hint data-askr-from="3"}
+
+:::
+
+::::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: notes
+每個問題先讓大家回答，再給提示。
+
+1. 報告的第二個問題。能量守恆決定哪些頻率參與；增益需要線上不同段的貢獻同相位相加，$|\Delta k|<2\gamma$（「振幅沿線相加」與「能量守恆，增益仍然很小」兩頁）。在色散很小的 junction 線上，光是 Kerr 失配就給出 $|\Delta k_{\mathrm{NL}}|/2\gamma=k_p/\sqrt{k_sk_i}\ge1$（「相位匹配」那頁），所以不修正的話增益最多只是平方成長。
+2. 在給定的 pump 頻率，共振元件提供固定的 $k_p$ 抬升；Kerr 失配隨 $I_p^2$ 長大。在舊的頻率把 pump 功率加倍，$\Delta k\ell=-6.1$ rad：增益仍會上升，在我們的模型裡到 39 dB，但重新調到 5.985 GHz 可以恢復 $\Delta k=0$，給出 45 dB。O'Brien et al. 在 0.3、0.5、0.7 $I_c$ 分別得到 5.920、5.970、5.983 GHz（他們的圖 2c）。
+3. $\sqrt{G_0}B\approx\kappa$（「增益要用頻寬換」那頁）：20 dB 時 $B\approx\kappa/10$。pump 加強會提高 $G_0$、縮小 $B$。要在 100 MHz 內有 20 dB，需要 $\kappa/2\pi\approx1$ GHz，那時 $\rho=2g/\kappa=0.9$ 需要五倍大的成對產生速率，也就是更強的 pump 和承受得了它的 junction。阻抗工程可以拉開這個取捨（T. Roy et al. 2015）；行波放大器則避開它。
+
+轉場：「這些是要記住的。」
+
+常見誤解：把「parametric amplifier」當成一種元件。共振型和行波型共用光子對的物理；它們的限制不同：一個受頻寬限制，一個受相位匹配限制。
+
+沒有新的推導；每個提示都指回一頁。
+:::
+
+### 記住這些 {#takeaways data-askr-header='["總結"]'}
+
+```{=html}
+<ol class="rf-takeaways">
+  <li><div class="rf-glyph" data-askr-motion="fw-glyph" data-glyph="pair"></div>
+    <p>餘弦的<span class="rf-accent">負四次項</span>把兩個 <span class="askr-hl-1">pump</span> 光子變成一對<span class="askr-hl-2">訊號</span>–<span class="askr-hl-3">idler</span> 光子；它們一起長大。<small>成對產生的 Hamiltonian</small></p></li>
+  <li><div class="rf-glyph" data-askr-motion="fw-glyph" data-glyph="bandwidth"></div>
+    <p>在共振器裡，<span class="askr-hl-2">增益</span>要用頻寬換：√<i>G</i><sub>0</sub> · <i>B</i> ≈ <i>κ</i>。<small>增益要用頻寬換</small></p></li>
+  <li><div class="rf-glyph" data-askr-motion="fw-glyph" data-glyph="chain"></div>
+    <p>沿線的貢獻像箭頭一樣相加：相位一致時排成一直線、越來越長；有<span class="askr-hl-4">失配</span>時捲起來、哪裡也去不了。<small>振幅沿線相加</small></p></li>
+  <li><div class="rf-glyph" data-askr-motion="fw-glyph" data-glyph="match"></div>
+    <p>能量挑出頻率；增益需要 |<span class="askr-hl-4">Δ<i>k</i></span>| &lt; 2<span class="rf-accent"><i>γ</i></span>。Kerr 破壞它，共振元件把它補回來。<small>相位匹配 · 補回失配</small></p></li>
+</ol>
+```
+
+::: notes
+四行，一行一個想法。每個圖示是下方那一頁的靜止畫面。
+
+1. Josephson 餘弦的負四次項，加上很強的 pump，給出 $H_{\mathrm{pair}}=-\hbar g(a_s^\dagger a_i^\dagger e^{-2i\omega_pt}+\mathrm{h.c.})$：光子成對出現，$2\omega_p=\omega_s+\omega_i$。
+2. 共振器讓訊號來回，少少的 pump 就很有用，但增益只在 $B\approx\kappa/\sqrt{G_0}$ 的頻帶內很高。
+3. 沿線每一段加上一支箭頭 $i\gamma a_s^*e^{i\Delta kx}dx$；匹配時箭頭排成一線，增益指數成長；失配超過 $2\gamma$ 時它們捲起來，增益只會振盪。
+4. Kerr 效應讓 $\Delta k$ 隨 pump 功率長大，和 $\gamma$ 一樣快；每個單元上的共振元件在它們的極點下方抬高 $k_p$，把它抵消。
+
+轉場：「接下來是每一頁的來源；備用頁推導增益公式。」
+
+常見誤解：「放大器就是一個增益數字」。對這些放大器來說，它是一個頻帶上的增益，頻帶由 $\kappa$ 決定，或由整個頻帶上的相位匹配得多好決定。
+
+這頁沒有推導。
+:::
+
+### 參考資料 {#references data-askr-header='["參考資料"]'}
+
+::: rf-sources
+
+::: rf-source-kb
+[SCQ Design 文件站]{.rf-kicker}
+
+- josephson-cosine-and-quantum-anharmonicity：$-E_J\cos\varphi$ 與它的負四次項；$\alpha$ 是能階非諧性，不是四次項
+- josephson-relations：$I=I_c\sin\varphi$、$E_J=\Phi_0I_c/2\pi$、$L_J=\Phi_0/2\pi I_c$
+- harmonic-balance：被 pump 的電感、sideband $\omega_s+m\omega_p$、三波與四波混頻、idler 的共軛、$e^{-i\omega t}$ 約定
+
+[`OrcaLovePenguin/SCQ-Design` 在 `d7c233e` 的 `docs/knowledge/` 頁面。文件站還沒有放大器的頁面：增益、頻寬與相位匹配都來自右邊的論文，推導寫在備忘錄。]{.rf-muted-note}
+:::
+
+::: rf-source-papers
+[原始文獻]{.rf-kicker}
+
+- A. Roy and M. Devoret, [C. R. Physique 17, 740 (2016)](https://doi.org/10.1016/j.crhy.2016.07.012), [arXiv:1605.00539](https://arxiv.org/abs/1605.00539)
+- K. O'Brien et al., [Phys. Rev. Lett. 113, 157001 (2014)](https://doi.org/10.1103/PhysRevLett.113.157001), [arXiv:1406.2346](https://arxiv.org/abs/1406.2346)
+- C. Macklin et al., [Science 350, 307 (2015)](https://doi.org/10.1126/science.aaa8525)
+- O. Yaakobi et al., [Phys. Rev. B 87, 144301 (2013)](https://doi.org/10.1103/PhysRevB.87.144301)
+- B. Yurke et al., [Phys. Rev. A 39, 2519 (1989)](https://doi.org/10.1103/PhysRevA.39.2519); M. A. Castellanos-Beltran and K. W. Lehnert, [Appl. Phys. Lett. 91, 083509 (2007)](https://doi.org/10.1063/1.2773988)
+- H. T. Friis, [Proc. IRE 32, 419 (1944)](https://doi.org/10.1109/JRPROC.1944.232049); C. M. Caves, [Phys. Rev. D 26, 1817 (1982)](https://doi.org/10.1103/PhysRevD.26.1817)
+- T. Roy et al., [Appl. Phys. Lett. 107, 262601 (2015)](https://doi.org/10.1063/1.4939148)
+
+[報告裡的每個數字都是示意值：傳輸線是 O'Brien et al. 的單元，非線性係數經過簡化；共振型放大器、雜訊鏈與 pump 振幅是這裡選的。]{.rf-muted-note}
+:::
+
+:::
+
+::: notes
+報告裡每個物理敘述都能追到其中一篇。文件站定下約定：時間因子 $e^{-i\omega t}$，所以沿 $+x$ 的波是 $e^{i(kx-\omega t)}$；junction 相位，文件站寫 $\delta$，我們寫 $\varphi$；臨界電流 $I_c$，O'Brien et al. 寫 $I_0$。
+
+哪些是我們做的，每一頁的備忘錄都有寫：由文件站四次項推出的成對產生 Hamiltonian（形式與 Roy & Devoret 式 55、87–89 相同）；由 Roy & Devoret 式 (58) 推出的增益–頻寬乘積；由 O'Brien et al. 式 (3) 推出的功率增益公式與相量鏈；簡化的係數 $\gamma=\varepsilon\sqrt{k_sk_i}$ 與 $\Delta k_{\mathrm{NL}}=-2\varepsilon k_p$；他們單元的 Bloch 條件。Macklin et al. 只用到摘要。Friis 給的是雜訊指數的串接；我們用光子數表示。T. Roy et al.（2015）只用來說明有些設計能拉開增益–頻寬乘積。
+
+轉場：「有問題請提；有人問的話，備用頁推導增益公式。」
+
+常見誤解：在論文之間照抄耦合模態方程卻不管約定。O'Brien et al. 用 $e^{i(kx+\omega t)}$；換成文件站的約定，振幅取共軛並鏡像，方程形式不變。
+
+這頁沒有推導。
+:::
+
+### 從四次項到耦合模態方程 {#backup-coupled-modes data-askr-header='["備用","耦合模態"]'}
+
+::: rf-claim
+三次方的電流、三個波與緩變包絡，給出兩條耦合方程；解出來就是增益。
+:::
+
+:::: {.rf-stage .rf-split .fw-derivation data-askr-steps="" style="--rf-figure-width: 470px"}
+
+::: {.rf-figure data-askr-motion="fw-regimes"}
+:::
+
+::: rf-steps
+
+[**傳輸線。** $C_0\ddot\Phi-\tfrac{a^2}{L}\Phi''-C_Ja^2\ddot\Phi''=\tfrac{a^4}{2I_c^2L^3}\,\Phi''(\Phi')^2$：右邊是 junction 的三次方電流。]{.rf-step data-askr-from="0"}
+
+[**三個波。** $\Phi=\tfrac12\sum_mA_m(x)e^{i(k_mx-\omega_mt)}+\mathrm{c.c.}$，$m=\class{askr-hl-1}{p},\class{askr-hl-2}{s},\class{askr-hl-3}{i}$；緩變包絡、硬 pump。]{.rf-step data-askr-from="1"}
+
+[**耦合模態。** $\class{askr-hl-2}{a_s}'=i\class{rf-accent}{\gamma}\class{askr-hl-3}{a_i^*}e^{i\class{askr-hl-4}{\Delta k}x}$，$\class{askr-hl-3}{a_i}'=i\class{rf-accent}{\gamma}\class{askr-hl-2}{a_s^*}e^{i\class{askr-hl-4}{\Delta k}x}$，$\class{askr-hl-4}{\Delta k}=2\class{askr-hl-1}{k_p}-\class{askr-hl-2}{k_s}-\class{askr-hl-3}{k_i}+2\alpha_p-\alpha_s-\alpha_i$]{.rf-step data-askr-from="2"}
+
+[**解出來。** $\class{askr-hl-2}{a_s}=\bigl[\cosh\lambda x-\tfrac{i\class{askr-hl-4}{\Delta k}}{2\lambda}\sinh\lambda x\bigr]e^{i\class{askr-hl-4}{\Delta k}x/2}$，所以 $\class{askr-hl-2}{G}=1+\class{rf-accent}{\gamma}^2\sinh^2(\lambda x)/\lambda^2$。]{.rf-step data-askr-from="3"}
+
+:::
+
+::::
+
+::: rf-source
+O'Brien et al. 2014：式 (5)（取自 Yaakobi et al. 2013）、假設解式 (6)、式 (9)–(18)、(1)–(3)、(26)–(27)；改寫成文件站的 $e^{-i\omega t}$ 約定。$\Phi(x,t)$ 節點磁通，$a$ 單元長度，$C_0$ 每個單元的接地電容，$'$ 與 $\dot{}$ 分別是對 $x$ 與 $t$ 的導數，$\alpha_m$ 自相位與交叉相位位移（不是文件站的非諧性）。
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+增益公式從哪裡來？
+:::
+
+::: notes
+備用頁。推導，一步一步（O'Brien et al. 2014，式 5–27，改寫成文件站的約定）。
+
+第 0 步，傳輸線。$\Phi(x,t)$ 是一條單元長度為 $a$ 的線上的節點磁通：串聯電感 $L$ 並著 junction 電容 $C_J$，接地 $C_0$。左邊是含 junction 電容的線性波動方程；右邊來自 junction 電流 $I_c\sin(2\pi\Phi_J/\Phi_0)$ 展開到三次，也就是文件站 eq-mixing 的 $-\tfrac{I_c}{6}\xi^3$ 項，其中一個單元兩端 $\Phi_J\approx-a\Phi'$（O'Brien et al. 2014 式 5，取自 Yaakobi et al. 2013）。
+
+第 1 下，三個波。pump、訊號、idler，各是一個載波 $e^{i(k_mx-\omega_mt)}$（文件站的時間因子，沿 $+x$）乘上緩變包絡：$|A_m''|\ll|k_mA_m'|$。pump 很強、不被消耗。代進三次項，只留 $\omega_s$ 與 $\omega_i$ 的乘積（他們的式 6，以及到式 9–11 的步驟）。
+
+第 2 下，耦合模態。留下兩種項。像 $|A_p|^2A_s$ 的乘積移動各自的波數：pump 的自相位位移 $\alpha_p$，以及大一倍的交叉相位位移 $\alpha_s$、$\alpha_i$（式 12–18）。像 $A_p^2A_i^*$ 的乘積把訊號耦合到 idler，帶著相位 $e^{i(2k_p-k_i-k_s)x}$。把每個波移動過的載波提出來，就剩下兩條方程，$\Delta k$ 是他們的式 (26)。我們調整包絡的尺度讓兩個耦合相等，用他們的符號是 $\gamma=\sqrt{\kappa_s\kappa_i}$；於是 $|a_s|^2-|a_i|^2$ 守恆。
+
+第 3 下，解出來。寫成 $a_s=u\,e^{i\Delta kx/2}$、$a_i^*=v\,e^{-i\Delta kx/2}$；$(u,v)$ 滿足一個常係數線性方程組，特徵值是 $\pm\lambda$，$\lambda^2=\gamma^2-(\Delta k/2)^2$（他們的式 27，那裡叫 $g$）。加上 $a_i(0)=0$ 就得到他們的式 (3) 與 $G=1+\gamma^2\sinh^2(\lambda x)/\lambda^2$。圖：三種情況，$\Delta k=0$（指數，$x$ 大時 $e^{2\gamma x}/4$）、$|\Delta k|=2\gamma$（平方，$1+(\gamma x)^2$）、$|\Delta k|=4\gamma$（振盪）。
+
+轉場：回到提問。
+
+常見誤解：「耦合模態方程是精確的」。它假設緩變包絡、不被消耗的 pump、只有三個波；pump 的諧波和更多的 sideband（文件站的 harmonic balance 會保留它們），以及接近飽和時的 pump 消耗，都在它之外。
+
+約定：O'Brien et al. 用 $e^{i(kx+\omega t)}$。換成文件站的 $e^{-i\omega t}$、沿 $+x$ 的波，每個振幅都是他們的振幅取共軛、$x\to-x$；方程形式不變，他們的 $i\kappa_s$ 變成 $i\kappa_s^*$，在我們用的無色散極限下是實數。
+:::

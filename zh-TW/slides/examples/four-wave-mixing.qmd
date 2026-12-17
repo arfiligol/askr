@@ -1,0 +1,50 @@
+---
+title: 向 pump 借能量
+description: Josephson junction 怎麼讓很強的 pump 放大很弱的訊號？能量守恆時，增益為什麼還可能很小？
+---
+
+一場實驗室會議的報告：17 張投影片加一張備用，有英文與繁中兩版。六張投影片先讓聽眾猜再揭曉，每個數字都是示意值，推導連同論文的式號寫在講者備忘錄裡。
+
+::: {.askr-example-preview}
+[![](../assets/examples/four-wave-mixing-cover-zh-TW-light.webp){.light-content alt=""}![](../assets/examples/four-wave-mixing-cover-zh-TW-dark.webp){.dark-content alt=""}](../four-wave-mixing/index.html "播放預覽"){.askr-example-play}
+:::
+
+::: {.askr-slides-actions role="group" aria-label="四波混頻簡報操作"}
+[開啟簡報](../four-wave-mixing/index.html){.btn .askr-slides-action .askr-slides-action-primary}
+[下載單檔](../assets/four-wave-mixing-portable.html){.btn .askr-slides-action download=""}
+[試用匹配與失配切換鍵](../four-wave-mixing/index.html#/two-endings){.btn .askr-slides-action}
+:::
+
+## 故事線
+
+1. **動機**：第一級放大器決定雜訊 · 從共振腔到傳輸線
+2. **理論**：Josephson 位能 · 被 pump 的 junction · 能量 · 成對產生
+3. **共振型**：增益 · 頻寬
+4. **行波**：傳輸線 · 相量鏈 · 相位匹配 · 兩種結局 · 共振相位匹配
+5. **設計**：失配
+6. **討論**：三個問題
+7. **總結**：記住這些
+8. **參考資料**：參考資料
+9. **備用**：耦合模態
+
+## 用到的 Askr 能力
+
+- [步驟舞台](../authoring-motion.qmd#step-stage)：每按一下，歷史軸上多一篇論文、推導多一步，或出現答案。
+- [腳本圖形](../authoring-motion.qmd#scripted-figure)：雜訊鏈、共振型增益，以及傳輸線的色散與增益，都由備忘錄裡的模型在瀏覽器中算出；相量鏈把耦合模態的解一支箭頭一支箭頭加起來，封面的增益曲線就是本場的那條線。
+- [強調色](../authoring-motion.qmd#tokens)：pump、訊號、idler 與相位失配在公式與圖上各用一個顏色，每種配色都一樣；junction 的非線性與耦合用強調色。
+- [同步拉桿](../controls.qmd#presenter-view)：六張投影片先讓聽眾預測再揭曉；它們的拉桿、可以拖的頻率軸，以及匹配與失配切換鍵，在觀眾視窗與講者檢視的預覽之間保持同步。
+- [靜止畫面](../authoring-motion.qmd#still-frames)：列印、PDF 與減少動態效果時，每張圖都停在終點畫面，也就是該頁的答案。
+- [頁首路徑與頁尾](../authoring-quarto.qmd#headers-footers)：頁首標出段落，頁尾放當頁回答的問題。
+- [雙語](../authoring-bilingual.qmd#paired-languages)：兩種語言共用投影片 ID，切換語言時停在同一頁。
+- [單檔](../delivery-portable.qmd#quarto-portable)：兩種語言放在一個檔案裡，離線也能播放。
+
+## 配色與亮暗
+
+每個連結都用該配色與亮暗開啟簡報。播放時也可以從簡報的工具列切換。
+
+| 配色 | 淺色 | 深色 |
+|---|---|---|
+| Spring Glass | [淺色](../four-wave-mixing/index.html?theme=spring-glass&mode=light){aria-label="Spring Glass 淺色"} | [深色](../four-wave-mixing/index.html?theme=spring-glass&mode=dark){aria-label="Spring Glass 深色"} |
+| Tech Slate | [淺色](../four-wave-mixing/index.html?theme=tech-slate&mode=light){aria-label="Tech Slate 淺色"} | [深色](../four-wave-mixing/index.html?theme=tech-slate&mode=dark){aria-label="Tech Slate 深色"} |
+| Nordic Calm | [淺色](../four-wave-mixing/index.html?theme=nordic-calm&mode=light){aria-label="Nordic Calm 淺色"} | [深色](../four-wave-mixing/index.html?theme=nordic-calm&mode=dark){aria-label="Nordic Calm 深色"} |
+| Coffee Terminal | [淺色](../four-wave-mixing/index.html?theme=coffee-terminal&mode=light){aria-label="Coffee Terminal 淺色"} | [深色](../four-wave-mixing/index.html?theme=coffee-terminal&mode=dark){aria-label="Coffee Terminal 深色"} |

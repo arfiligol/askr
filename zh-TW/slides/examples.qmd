@@ -70,6 +70,22 @@ VNA 掃一次頻，怎麼讀出共振器的頻率、線寬，以及損耗是從�
 ::::
 :::::
 
+::::: {#four-wave-mixing .askr-card .askr-example-card}
+::: {.askr-example-thumb}
+![](assets/examples/four-wave-mixing-slide-zh-TW-light.webp){.light-content alt=""}![](assets/examples/four-wave-mixing-slide-zh-TW-dark.webp){.dark-content alt=""}
+:::
+
+:::: {.askr-card-body}
+### [向 pump 借能量](examples/four-wave-mixing.qmd) {.askr-card-title .unlisted}
+
+Josephson junction 怎麼讓很強的 pump 放大很弱的訊號？能量守恆時，增益為什麼還可能很小？
+
+::: {.askr-example-features}
+[步驟舞台]{.askr-label .askr-label-teal} [腳本圖形]{.askr-label .askr-label-periwinkle} [強調色]{.askr-label .askr-label-amber} [雙語]{.askr-label .askr-label-sage} [單檔]{.askr-label .askr-label-stone}
+:::
+::::
+:::::
+
 ::::: {#floating-2q1c .askr-card .askr-example-card}
 ::: {.askr-example-thumb}
 ![](assets/examples/floating-2q1c-slide-zh-TW-light.webp){.light-content alt=""}![](assets/examples/floating-2q1c-slide-zh-TW-dark.webp){.dark-content alt=""}

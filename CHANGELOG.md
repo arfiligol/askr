@@ -34,6 +34,23 @@ derive from these entries; an Unreleased entry is not a published release.
   its card on the Slides examples page and its own example page in the
   Examples group of the Page List, in both languages, with thumbnails of its
   cover and of "Guess the cable". (#161)
+- Add the Gallery's fifth flagship motion deck "Borrowing from the pump", in
+  English and Traditional Chinese (`slides/four-wave-mixing/`). Its 17 slides
+  and one backup explain Josephson parametric amplification by four-wave
+  mixing: why the first amplifier sets a readout chain's noise, how the
+  junction's negative quartic turns two pump photons into a signal–idler pair,
+  why a resonant amplifier trades bandwidth for gain, how gain builds up along
+  a line of junctions as a chain of phasors, and why the gain stays small,
+  even with energy conserved, until resonant phase matching cancels the Kerr
+  mismatch. The phasor chain and the matched and mismatched growth are
+  computed from the coupled-mode model; every number is illustrative and every
+  formula outside the SCQ Design knowledge base is traced in the speaker notes
+  to a paper's equation or to a derivation there; six slides take audience
+  input with sliders or a switch; every slide has speaker notes. The hosted
+  deck links its single-file bilingual download, which plays offline. The deck
+  has its card on the Slides examples page and its own example page in the
+  Examples group of the Page List, in both languages, with thumbnails of its
+  cover and of "Same pump, two endings". (#165)
 
 ### Changed
 

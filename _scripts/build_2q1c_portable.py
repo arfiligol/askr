@@ -87,6 +87,12 @@ DECKS = (
     PortableDeck(
         "s21-linewidth", "s21-linewidth", "index.html", "s21-linewidth-portable.html"
     ),
+    PortableDeck(
+        "four-wave-mixing",
+        "four-wave-mixing",
+        "index.html",
+        "four-wave-mixing-portable.html",
+    ),
 )
 
 

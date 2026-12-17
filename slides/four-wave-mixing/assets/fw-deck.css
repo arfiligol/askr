@@ -1,0 +1,65 @@
+/* Four-wave-mixing deck ("Borrowing from the pump"): the styles only this deck
+   uses. The shared layout and figure classes (rf-) are in ../../deck-kit/deck.css,
+   which the deck loads first; this deck's own classes use the fw- prefix.
+
+   The colour of each quantity is fixed for the whole deck:
+     askr-hl-1  the pump: ω_p, k_p, its phase amplitude φ_p and current I_p
+     askr-hl-2  the signal: ω_s, k_s, a_s and the signal's gain G
+     askr-hl-3  the idler: ω_i, k_i, a_i
+     askr-hl-4  phase mismatch: Δk, its linear and Kerr parts, and the
+                resonators' shift that cancels it
+     rf-accent  the junction's nonlinearity and the coupling it gives: the
+                cosine and its quartic, g, ρ and γ */
+
+/* ---- Cover: a pair forms and a gain curve grows, once, behind the title ---- */
+.reveal #title-slide .fw-cover {
+  inset: 70px 3.7% 140px 7.3%;
+  pointer-events: none;
+  position: absolute;
+  z-index: 0;
+}
+.reveal #title-slide .fw-cover svg { height: 100%; width: 100%; }
+.reveal #title-slide > :not(.fw-cover) { position: relative; z-index: 1; }
+.reveal #title-slide > :is(.quarto-title-authors, .date) { position: absolute; }
+
+/* ---- History line: five points ---- */
+.reveal .fw-history .rf-history-progress { width: 10%; }
+.reveal .fw-history[data-askr-step="1"] .rf-history-progress { width: 30%; }
+.reveal .fw-history[data-askr-step="2"] .rf-history-progress { width: 50%; }
+.reveal .fw-history[data-askr-step="3"] .rf-history-progress { width: 70%; }
+.reveal .fw-history[data-askr-step="4"] .rf-history-progress { width: 100%; }
+.reveal .fw-history .rf-history-card { min-height: 286px; }
+.reveal .fw-history .rf-history-card p { font-size: 17px; }
+
+/* ---- Derivations beside a figure ---- */
+.reveal .fw-derivation .rf-step { font-size: 19px; margin-bottom: 10px; }
+.reveal .fw-derivation mjx-container[display="true"] { margin: 2px 0 !important; }
+
+/* The pump frequency carries three decimals: a wider value column on that
+   slide only, so "5.974 GHz" stays inside its own box. */
+.reveal #fixing-mismatch .rf-control-grid label { grid-template-columns: 6.6em minmax(0, 1fr) 5.6em; }
+
+/* A two-stop switch: the same vote grid as rf-vote, with its two ends named. */
+.reveal .fw-switch .rf-vote-scale { width: 150px; }
+.reveal .fw-switch label { grid-template-columns: 4.2em auto; }
+
+/* A transparent range input over a frequency axis (fw-energy in theory.js): the axis itself
+   is the control, so the track and thumb draw nothing and the thumb is 2 px,
+   so the value under the pointer is the frequency under it. Keyboard focus
+   shows as a ring around the axis. */
+.reveal .fw-scrub {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: ew-resize;
+  margin: 0;
+  padding: 0;
+  position: absolute;
+  touch-action: none;
+}
+.reveal .fw-scrub::-webkit-slider-runnable-track { background: transparent; border: 0; height: 100%; }
+.reveal .fw-scrub::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; background: transparent; border: 0; height: 100%; width: 2px; }
+.reveal .fw-scrub::-moz-range-track { background: transparent; border: 0; height: 100%; }
+.reveal .fw-scrub::-moz-range-thumb { background: transparent; border: 0; height: 100%; width: 2px; }
+.reveal .fw-scrub:focus { outline: none; }
+.reveal .fw-scrub:focus-visible { outline: 2px solid var(--askr-slide-accent-ink); outline-offset: 2px; }
