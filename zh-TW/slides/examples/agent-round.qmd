@@ -1,0 +1,44 @@
+---
+title: 一輪 Agent 工作，縮時回放
+description: 一輪 Agent 工作做了什麼、花了多久、有沒有用？
+---
+
+適合實驗室會議或專案回顧的七張投影片，有英文與繁中兩版；每個事件都連到它的 GitHub 紀錄。
+
+::: {.askr-example-preview}
+[![](../assets/examples/agent-round-cover-zh-TW-light.webp){.light-content alt=""}![](../assets/examples/agent-round-cover-zh-TW-dark.webp){.dark-content alt=""}](../agent-round/index.html "播放預覽"){.askr-example-play}
+:::
+
+::: {.askr-slides-actions role="group" aria-label="Agent 一輪簡報操作"}
+[開啟簡報](../agent-round/index.html){.btn .askr-slides-action .askr-slides-action-primary}
+[下載單檔](../assets/agent-round-portable.html){.btn .askr-slides-action download=""}
+[試用縮時回放](../agent-round/index.html#/replay){.btn .askr-slides-action}
+:::
+
+## 故事線
+
+1. **成果**：這一輪交出了什麼
+2. **回放**：一分鐘看完這一輪 · 時間花在哪裡
+3. **審查**：審查擋下了什麼
+4. **下一步**：還剩什麼 · 為自己的工作做一份
+
+## 用到的 Askr 能力
+
+- [縮時時間軸](../authoring-motion.qmd#timeline)：Issue、PR、檢查與審查依真實時間回放，一個問題一行，指標跟著累積。
+- [時間軸紀錄](../authoring-motion.qmd#timeline-fields)：回放讀的是一份 `askr-timeline/1` 紀錄，由 `slides/agent-round/build_timeline.py` 只讀 GitHub 產生。
+- [步驟舞台](../authoring-motion.qmd#step-stage)：這一輪的總數一步一步出現。
+- [腳本圖形](../authoring-motion.qmd#scripted-figure)：封面、時間分配與審查發現都從同一份紀錄畫出。
+- [頁首路徑與頁尾](../authoring-quarto.qmd#headers-footers)：頁首標出段落，頁尾放當頁回答的問題。
+- [雙語](../authoring-bilingual.qmd#paired-languages)：兩種語言共用投影片 ID，切換語言時停在同一頁。
+- [單檔](../delivery-portable.qmd#quarto-portable)：兩種語言放在一個檔案裡，離線也能播放。
+
+## 配色與亮暗
+
+每個連結都用該配色與亮暗開啟簡報。播放時也可以從簡報的工具列切換。
+
+| 配色 | 淺色 | 深色 |
+|---|---|---|
+| Spring Glass | [淺色](../agent-round/index.html?theme=spring-glass&mode=light){aria-label="Spring Glass 淺色"} | [深色](../agent-round/index.html?theme=spring-glass&mode=dark){aria-label="Spring Glass 深色"} |
+| Tech Slate | [淺色](../agent-round/index.html?theme=tech-slate&mode=light){aria-label="Tech Slate 淺色"} | [深色](../agent-round/index.html?theme=tech-slate&mode=dark){aria-label="Tech Slate 深色"} |
+| Nordic Calm | [淺色](../agent-round/index.html?theme=nordic-calm&mode=light){aria-label="Nordic Calm 淺色"} | [深色](../agent-round/index.html?theme=nordic-calm&mode=dark){aria-label="Nordic Calm 深色"} |
+| Coffee Terminal | [淺色](../agent-round/index.html?theme=coffee-terminal&mode=light){aria-label="Coffee Terminal 淺色"} | [深色](../agent-round/index.html?theme=coffee-terminal&mode=dark){aria-label="Coffee Terminal 深色"} |

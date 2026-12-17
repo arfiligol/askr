@@ -1,0 +1,44 @@
+---
+title: One agent round, replayed
+description: What did a round of agent work do, how long did it take, and did it work?
+---
+
+A seven-slide review for a lab meeting or a project check-in, in English and Traditional Chinese; every event links to its GitHub record.
+
+::: {.askr-example-preview}
+[![](../assets/examples/agent-round-cover-en-light.webp){.light-content alt=""}![](../assets/examples/agent-round-cover-en-dark.webp){.dark-content alt=""}](../agent-round/index.html "Play the preview"){.askr-example-play}
+:::
+
+::: {.askr-slides-actions role="group" aria-label="Agent round deck actions"}
+[Open the slides](../agent-round/index.html){.btn .askr-slides-action .askr-slides-action-primary}
+[Download the single file](../assets/agent-round-portable.html){.btn .askr-slides-action download=""}
+[Try the replay](../agent-round/index.html#/replay){.btn .askr-slides-action}
+:::
+
+## Story line
+
+1. **Result**: What this round delivered
+2. **Replay**: The round in one minute · Where the time went
+3. **Review**: What the reviews caught
+4. **Next**: What is left · Make one for your own work
+
+## Askr features
+
+- [Time-lapse timeline](../authoring-motion.qmd#timeline): Issues, pull requests, checks and reviews replay as one row per problem, with live counters.
+- [Timeline record](../authoring-motion.qmd#timeline-fields): the replay reads an `askr-timeline/1` record that `slides/agent-round/build_timeline.py` writes from GitHub alone.
+- [Step stages](../authoring-motion.qmd#step-stage): the round's totals appear one step at a time.
+- [Scripted figures](../authoring-motion.qmd#scripted-figure): the cover, the time breakdown and the review findings are drawn from the same record.
+- [Header paths and footers](../authoring-quarto.qmd#headers-footers): the section sits in the header and the slide's question in the footer.
+- [Bilingual](../authoring-bilingual.qmd#paired-languages): both languages share slide IDs, so switching keeps your place.
+- [Single file](../delivery-portable.qmd#quarto-portable): both languages in one file that plays offline.
+
+## Palettes and modes
+
+Each link opens the deck in that palette and mode. While presenting, change both from the deck's toolbar.
+
+| Palette | Light | Dark |
+|---|---|---|
+| Spring Glass | [Light](../agent-round/index.html?theme=spring-glass&mode=light){aria-label="Spring Glass Light"} | [Dark](../agent-round/index.html?theme=spring-glass&mode=dark){aria-label="Spring Glass Dark"} |
+| Tech Slate | [Light](../agent-round/index.html?theme=tech-slate&mode=light){aria-label="Tech Slate Light"} | [Dark](../agent-round/index.html?theme=tech-slate&mode=dark){aria-label="Tech Slate Dark"} |
+| Nordic Calm | [Light](../agent-round/index.html?theme=nordic-calm&mode=light){aria-label="Nordic Calm Light"} | [Dark](../agent-round/index.html?theme=nordic-calm&mode=dark){aria-label="Nordic Calm Dark"} |
+| Coffee Terminal | [Light](../agent-round/index.html?theme=coffee-terminal&mode=light){aria-label="Coffee Terminal Light"} | [Dark](../agent-round/index.html?theme=coffee-terminal&mode=dark){aria-label="Coffee Terminal Dark"} |

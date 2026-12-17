@@ -1,0 +1,41 @@
+---
+title: Motion examples
+description: What does each of Askr's three motion tools look like on a real slide?
+---
+
+A title and three slides, one per tool, in English and Traditional Chinese; the [Motion and time-lapse](../authoring-motion.qmd) guide embeds each one next to its source.
+
+::: {.askr-example-preview}
+[![](../assets/examples/motion-examples-cover-en-light.webp){.light-content alt=""}![](../assets/examples/motion-examples-cover-en-dark.webp){.dark-content alt=""}](../motion-examples/index.html "Play the preview"){.askr-example-play}
+:::
+
+::: {.askr-slides-actions role="group" aria-label="Motion examples actions"}
+[Open the slides](../motion-examples/index.html){.btn .askr-slides-action .askr-slides-action-primary}
+[Try the scripted figure](../motion-examples/index.html#/scripted-figure){.btn .askr-slides-action}
+[Read the motion guide](../authoring-motion.qmd){.btn .askr-slides-action}
+:::
+
+## Story line
+
+1. **Step stage**: Energy moves between two terms
+2. **Scripted figure**: A phasor and its shadow
+3. **Timeline**: Two problems from one round
+
+## Askr features
+
+- [Step stages](../authoring-motion.qmd#step-stage): two cue fragments reveal the two terms of an energy.
+- [Highlight colours](../authoring-motion.qmd#tokens): each term and its sentence share one colour in every palette.
+- [Scripted figures](../authoring-motion.qmd#scripted-figure): a rotating phasor whose next step adds its shadow.
+- [Time-lapse timeline](../authoring-motion.qmd#timeline): an excerpt of a real `askr-timeline/1` record, inside the slide.
+- [Bilingual](../authoring-bilingual.qmd#paired-languages): both languages share slide IDs, so switching keeps your place.
+
+## Palettes and modes
+
+Each link opens the deck in that palette and mode. While presenting, change both from the deck's toolbar.
+
+| Palette | Light | Dark |
+|---|---|---|
+| Spring Glass | [Light](../motion-examples/index.html?theme=spring-glass&mode=light){aria-label="Spring Glass Light"} | [Dark](../motion-examples/index.html?theme=spring-glass&mode=dark){aria-label="Spring Glass Dark"} |
+| Tech Slate | [Light](../motion-examples/index.html?theme=tech-slate&mode=light){aria-label="Tech Slate Light"} | [Dark](../motion-examples/index.html?theme=tech-slate&mode=dark){aria-label="Tech Slate Dark"} |
+| Nordic Calm | [Light](../motion-examples/index.html?theme=nordic-calm&mode=light){aria-label="Nordic Calm Light"} | [Dark](../motion-examples/index.html?theme=nordic-calm&mode=dark){aria-label="Nordic Calm Dark"} |
+| Coffee Terminal | [Light](../motion-examples/index.html?theme=coffee-terminal&mode=light){aria-label="Coffee Terminal Light"} | [Dark](../motion-examples/index.html?theme=coffee-terminal&mode=dark){aria-label="Coffee Terminal Dark"} |

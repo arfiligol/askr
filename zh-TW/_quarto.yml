@@ -54,7 +54,7 @@ website:
     - id: gallery
       title: 頁面
       style: docked
-      collapse-level: 2
+      collapse-level: 1
       contents:
         - text: 總覽
           href: index.qmd
@@ -108,12 +108,31 @@ website:
     - id: slides
       title: 頁面
       style: docked
-      collapse-level: 2
+      collapse-level: 1
       contents:
         - text: 總覽
           href: slides/index.qmd
-        - text: 範例
+        - section: 範例
           href: slides/examples.qmd
+          contents:
+            - text: 從 LC 能階到 Ramsey 條紋
+              href: slides/examples/ramsey.qmd
+            - text: 一輪 Agent 工作，縮時回放
+              href: slides/examples/agent-round.qmd
+            - text: qubit 住在凹口裡
+              href: slides/examples/purcell-filter.qmd
+            - text: 讀懂一個共振
+              href: slides/examples/s21-linewidth.qmd
+            - text: 向 pump 借能量
+              href: slides/examples/four-wave-mixing.qmd
+            - text: 從場到電路
+              href: slides/examples/maxwell-circuit.qmd
+            - text: 浮接式 2Q1C
+              href: slides/examples/floating-2q1c.qmd
+            - text: 學術簡報
+              href: slides/examples/academic-talk.qmd
+            - text: 動畫範例
+              href: slides/examples/motion-examples.qmd
         - section: 寫作
           href: slides/authoring.qmd
           contents:
@@ -141,7 +160,7 @@ website:
     - id: usage
       title: 頁面
       style: docked
-      collapse-level: 2
+      collapse-level: 1
       contents:
         - text: 安裝 Askr
           href: usage/add-askr.qmd
@@ -170,7 +189,7 @@ website:
     - id: credits
       title: 頁面
       style: docked
-      collapse-level: 2
+      collapse-level: 1
       contents:
         - text: 致謝
           href: credits.qmd

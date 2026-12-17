@@ -11,7 +11,9 @@ format:
     slide-number: c
     title-slide-attributes:
       data-askr-header: '`[&quot;Lab meeting&quot;]`{=html}'
-    css: assets/ramsey-deck.css
+    css:
+      - ../deck-kit/deck.css
+      - assets/ramsey-deck.css
     include-in-header:
       - text: |
           <link rel="alternate" hreflang="zh-TW" href="../../zh-TW/slides/ramsey/index.html">
@@ -23,7 +25,7 @@ format:
           <p>Transition: "Here is the curve we will learn to read."</p>
           <p>Common misconception: a Ramsey experiment is often described as "measuring T2". It measures a detuning, a decay and a contrast at once, and only the shape of the decay tells which noise is at work.</p>
           </aside>
-          <script src="assets/figure-kit.js"></script>
+          <script src="../deck-kit/figure-kit.js"></script>
           <script src="assets/cover.js"></script>
           <script src="assets/answer.js"></script>
           <script src="assets/lc-energy.js"></script>

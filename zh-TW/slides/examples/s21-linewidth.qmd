@@ -1,0 +1,53 @@
+---
+title: 讀懂一個共振
+description: VNA 掃一次頻，怎麼讀出共振器的頻率、線寬，以及損耗是從內部還是從耦合來的？
+---
+
+一場實驗室會議的報告：19 張投影片加一張備用，有英文與繁中兩版。七張投影片先讓聽眾猜再揭曉，每個資料點都是合成的，推導寫在講者備忘錄裡。
+
+::: {.askr-example-preview}
+[![](../assets/examples/s21-linewidth-cover-zh-TW-light.webp){.light-content alt=""}![](../assets/examples/s21-linewidth-cover-zh-TW-dark.webp){.dark-content alt=""}](../s21-linewidth/index.html "播放預覽"){.askr-example-play}
+:::
+
+::: {.askr-slides-actions role="group" aria-label="S21 線寬簡報操作"}
+[開啟簡報](../s21-linewidth/index.html){.btn .askr-slides-action .askr-slides-action-primary}
+[下載單檔](../assets/s21-linewidth-portable.html){.btn .askr-slides-action download=""}
+[試用電纜延遲拉桿](../s21-linewidth/index.html#/guess-cable){.btn .askr-slides-action}
+:::
+
+## 故事線
+
+1. **動機**：一次掃頻，四個數 · 為什麼線寬重要
+2. **量測**：參考面 · IQ 平面 · 電纜延遲
+3. **共振**：歸一化 · 線寬
+4. **損耗**：內部與耦合
+5. **失配**：複數耦合
+6. **擬合**：圓擬合 · 雜訊
+7. **應用**：haloscope
+8. **習慣**：記下來
+9. **討論**：三個問題
+10. **總結**：記住這些
+11. **參考資料**：參考資料
+12. **備用**：相量約定
+
+## 用到的 Askr 能力
+
+- [步驟舞台](../authoring-motion.qmd#step-stage)：每按一下，執行擬合的下一步、出現下一張卡片或答案。
+- [腳本圖形](../authoring-motion.qmd#scripted-figure)：掃頻由文件站的模型加上雜訊產生，在瀏覽器裡擬合；幅度、相位與 IQ 平面跟著同一個頻率游標走，兩張頻率圖都可以拖。
+- [強調色](../authoring-motion.qmd#tokens)：共振、耦合損耗、內部損耗與量測鏈在公式與圖上各用一個顏色，每種配色都一樣。
+- [同步拉桿](../controls.qmd#presenter-view)：七張投影片先讓聽眾預測再揭曉，拉桿在觀眾視窗與講者檢視的預覽之間保持同步。
+- [靜止畫面](../authoring-motion.qmd#still-frames)：列印、PDF 與減少動態效果時，每張圖都停在終點畫面，也就是該頁的答案。
+- [頁首路徑與頁尾](../authoring-quarto.qmd#headers-footers)：頁首標出段落，頁尾放當頁回答的問題。
+- [雙語](../authoring-bilingual.qmd#paired-languages)：兩種語言共用投影片 ID，切換語言時停在同一頁。
+- [單檔](../delivery-portable.qmd#quarto-portable)：兩種語言放在一個檔案裡，離線也能播放。
+
+## 配色與亮暗
+
+每個連結都用該配色與亮暗開啟簡報。播放時也可以從簡報的工具列切換。
+
+| 配色 | 淺色 | 深色 |
+|---|---|---|
+| Spring Glass | [淺色](../s21-linewidth/index.html?theme=spring-glass&mode=light){aria-label="Spring Glass 淺色"} | [深色](../s21-linewidth/index.html?theme=spring-glass&mode=dark){aria-label="Spring Glass 深色"} |
+| Tech Slate | [淺色](../s21-linewidth/index.html?theme=tech-slate&mode=light){aria-label="Tech Slate 淺色"} | [深色](../s21-linewidth/index.html?theme=tech-slate&mode=dark){aria-label="Tech Slate 深色"} |
+| Nordic Calm | [淺色](../s21-linewidth/index.html?theme=nordic-calm&mode=light){aria-label="Nordic Calm 淺色"} | [深色](../s21-linewidth/index.html?theme=nordic-calm&mode=dark){aria-label="Nordic Calm 深色"} |
+| Coffee Terminal | [淺色](../s21-linewidth/index.html?theme=coffee-terminal&mode=light){aria-label="Coffee Terminal 淺色"} | [深色](../s21-linewidth/index.html?theme=coffee-terminal&mode=dark){aria-label="Coffee Terminal 深色"} |

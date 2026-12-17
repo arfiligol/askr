@@ -1,0 +1,1009 @@
+---
+title: "Borrowing from the pump"
+subtitle: "Four-wave mixing and how gain accumulates"
+author: "I-LI CHIU"
+date: 2026-12-17
+date-format: iso
+lang: en
+format:
+  askr-revealjs:
+    slide-level: 3
+    slide-number: c
+    title-slide-attributes:
+      data-askr-header: '`[&quot;Lab meeting&quot;]`{=html}'
+    css:
+      - ../deck-kit/deck.css
+      - assets/fw-deck.css
+    include-in-header:
+      - text: |
+          <link rel="alternate" hreflang="zh-TW" href="../../zh-TW/slides/four-wave-mixing/index.html">
+    include-after-body:
+      - text: |
+          <aside class="notes" data-fw-notes-for="title-slide">
+          <p>Open with the two questions of the talk. How does a Josephson junction's nonlinearity let a strong pump hand its energy to a weak signal? And why can the gain stay small even when the frequencies obey energy conservation?</p>
+          <p>Behind the title, two pump photons meet and leave as a signal photon and an idler photon; underneath, the signal's gain grows along a line of junctions. Both are computed from the models of this talk. Do not explain them yet; the next slide gives the reason we care first.</p>
+          <p>Transition: "Why does a readout chain need this at all?"</p>
+          <p>Common misconception: an amplifier creates energy. Here every signal photon is paid for by the pump: two pump photons become one signal photon and one idler photon.</p>
+          <p>Every number in this talk is illustrative, chosen in the notes of each slide. Conventions follow the SCQ Design knowledge base: time factor e^{−iωt}, junction phase φ, critical current I_c. No derivation on the cover.</p>
+          </aside>
+          <script src="../deck-kit/figure-kit.js"></script>
+          <script src="assets/fw-kit.js"></script>
+          <script src="assets/cover.js"></script>
+          <script src="assets/motivation.js"></script>
+          <script src="assets/theory.js"></script>
+          <script src="assets/resonant.js"></script>
+          <script src="assets/traveling.js"></script>
+          <script src="assets/matching.js"></script>
+          <script src="assets/glyphs.js"></script>
+          <script src="assets/backup.js"></script>
+---
+
+### The first amplifier sets the noise {#first-amplifier data-askr-header='["Motivation"]'}
+
+::: rf-claim
+Noise added after the first amplifier is divided by its gain, so a quantum-limited amplifier goes first.
+:::
+
+:::: {.rf-stage data-askr-steps=""}
+
+::: rf-equation
+$$n_{\mathrm{sys}}=\tfrac12+n_1+\frac{n_2}{\class{askr-hl-2}{G_1}}+\frac{n_3}{\class{askr-hl-2}{G_1}G_2}+\cdots$$
+:::
+
+::: {.rf-figure data-askr-motion="fw-noise-chain"}
+:::
+
+::::
+
+::: rf-source
+Friis 1944, in photons at the input: $n_j$ noise added by stage $j$, $\class{askr-hl-2}{G_1}$ the first stage's power gain, $\tfrac12$ the vacuum. A phase-preserving amplifier adds at least $\tfrac12$ (Caves 1982). [Illustrative]{.rf-tag} HEMT 2 K at 6 GHz ≈ 7 photons; parametric amplifier 20 dB at the quantum limit.
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+Why does readout need a parametric amplifier?
+:::
+
+::: notes
+Give the answer first. A qubit's readout signal is a few photons at about 6 GHz. Every amplifier in the chain adds noise; what matters is the noise referred to the input, in photons.
+
+Step 0: the chain without a parametric amplifier. The first amplifier is a HEMT at 4 K. Its noise temperature of about 2 K is about 7 photons at 6 GHz ($k_BT/\hbar\omega=2\ \mathrm K/0.29\ \mathrm K$). With the half photon of vacuum that is always there, the system sees about 7.5 photons of noise.
+
+Click: put a parametric amplifier of 20 dB first. It adds its own half photon, the least a phase-preserving amplifier can add, but the HEMT's 7 photons are now divided by 100. Total: about 1.1 photons. The signal-to-noise ratio of the same readout rises about sevenfold; equivalently, the same fidelity needs a much shorter measurement.
+
+Transition: "People have built such amplifiers for thirty-five years. Here is the path."
+
+Common misconception: "the amplifier with the most gain matters most". The order matters: a later stage's noise is divided by the gain of everything before it, so only the first stage's own noise reaches the input undivided.
+
+Derivation (ours; Friis 1944 gives the cascade in noise figure, $F=F_1+(F_2-1)/G_1+\dots$, and $T=(F-1)T_0$ turns it into noise temperature). Refer every stage's added noise to the input: stage 2's noise $n_2$ meets the signal after gain $G_1$, so at the input it counts as $n_2/G_1$; stage 3's as $n_3/(G_1G_2)$. In photons, $n=k_BT/\hbar\omega$. The quantum limit: a phase-preserving amplifier of large gain adds at least half a photon at the input (Caves 1982; Roy & Devoret 2016, Eq. 74 and the text after it). Numbers: $0.5+6.95=7.45$ without; $0.5+0.5+6.95/100=1.07$ with. The talk's amplifier, slide "Same pump, two endings", gives about 20 dB.
+:::
+
+### From cavities to lines {#prior-work data-askr-header='["Motivation"]'}
+
+::: rf-claim
+A resonator came first; a line of junctions bought bandwidth, and phase matching made the line work.
+:::
+
+:::: {.rf-history .fw-history data-askr-steps=""}
+
+::: rf-history-axis
+:::
+
+::: rf-history-progress
+:::
+
+```{=html}
+<ol class="rf-history-points">
+  <li data-askr-from="0">
+    <span class="rf-history-year">1989</span><span class="rf-history-dot"></span>
+    <div class="rf-history-card">
+      <h4>Yurke et al.</h4>
+      <p>A pumped Josephson junction in a resonator gives phase-sensitive gain and squeezes 4.2 K thermal noise.</p>
+      <p class="rf-history-ref"><a href="https://doi.org/10.1103/PhysRevA.39.2519">Phys. Rev. A 39, 2519</a></p>
+      <p class="rf-history-here">→ The resonant JPA</p>
+    </div>
+  </li>
+  <li data-askr-from="1">
+    <span class="rf-history-year">2007</span><span class="rf-history-dot"></span>
+    <div class="rf-history-card">
+      <h4>Castellanos-Beltran &amp; Lehnert</h4>
+      <p>A SQUID-array resonator, tunable from 4 to 7.8 GHz by flux; up to 28 dB, adding less than twice the vacuum noise.</p>
+      <p class="rf-history-ref"><a href="https://doi.org/10.1063/1.2773988">Appl. Phys. Lett. 91, 083509</a></p>
+      <p class="rf-history-here">→ Gain costs bandwidth</p>
+    </div>
+  </li>
+  <li data-askr-from="2">
+    <span class="rf-history-year">2013</span><span class="rf-history-dot"></span>
+    <div class="rf-history-card">
+      <h4>Yaakobi et al.</h4>
+      <p>No cavity: junctions in a transmission line. Four-wave mixing predicted to give over 20 dB across more than 2 GHz.</p>
+      <p class="rf-history-ref"><a href="https://doi.org/10.1103/PhysRevB.87.144301">Phys. Rev. B 87, 144301</a></p>
+      <p class="rf-history-here">→ Spread the junctions along a line</p>
+    </div>
+  </li>
+  <li data-askr-from="3">
+    <span class="rf-history-year">2014</span><span class="rf-history-dot"></span>
+    <div class="rf-history-card">
+      <h4>O'Brien et al.</h4>
+      <p>The Kerr effect spoils phase matching; resonators along the line raise the pump's wave number and restore it.</p>
+      <p class="rf-history-ref"><a href="https://doi.org/10.1103/PhysRevLett.113.157001">Phys. Rev. Lett. 113, 157001</a></p>
+      <p class="rf-history-here">→ Fixing the mismatch</p>
+    </div>
+  </li>
+  <li data-askr-from="4">
+    <span class="rf-history-year">2015</span><span class="rf-history-dot"></span>
+    <div class="rf-history-card">
+      <h4>Macklin et al.</h4>
+      <p>Resonant phase matching built: gain over several GHz near the quantum limit, enough range to read out 20 qubits.</p>
+      <p class="rf-history-ref"><a href="https://doi.org/10.1126/science.aaa8525">Science 350, 307</a></p>
+      <p class="rf-history-here">→ The first amplifier sets the noise</p>
+    </div>
+  </li>
+</ol>
+```
+
+::::
+
+::: rf-source
+Each card names the slide of this talk that uses the idea. The time axis is not to scale. Card texts follow each paper's abstract.
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+What did others do before?
+:::
+
+::: notes
+Walk the line left to right, one click per point.
+
+- **Yurke et al. (1989)** ran a Josephson parametric amplifier (JPA) in a resonator, in both four-photon and three-photon modes. It was phase-sensitive: it amplified one quadrature and deamplified the other by more than 8 dB, squeezing the 4.2 K thermal noise.
+- **Castellanos-Beltran and Lehnert (2007)** built the resonator from an array of SQUIDs, so flux tunes it from 4 to 7.8 GHz. Gain up to 28 dB, with less than twice the vacuum noise added. Tunable, but a resonator: its bandwidth shrinks as its gain grows.
+- **Yaakobi et al. (2013)** dropped the cavity: junctions embedded in a transmission line, with pump and signal travelling together. Their continuum model predicts four-wave-mixing gain above 20 dB over more than 2 GHz.
+- **O'Brien et al. (2014)** showed that the junctions' Kerr effect itself mismatches the phases of pump, signal and idler. Their fix: an LC resonator on every cell, which raises the pump's wave number. Predicted: 20 dB over 3 GHz.
+- **Macklin et al. (2015)** built it: a resonantly phase-matched Josephson traveling-wave parametric amplifier with gain over several gigahertz, near the quantum limit, and enough dynamic range to read out 20 qubits at once.
+
+Transition: "All of this starts from one fact about the junction."
+
+Common misconception: "a traveling-wave amplifier is a long JPA". It has no cavity to recirculate the signal; the gain builds up in one pass, and that only works if the phases stay matched, the second half of this talk.
+
+No derivation on this slide. A note on sources: the 2015 card uses only the abstract of Macklin et al.; the numbers used later in this talk come from O'Brien et al.'s design, not from Macklin's device.
+:::
+
+### The cosine has a quartic {#cosine-quartic data-askr-header='["Theory","Josephson potential"]'}
+
+::: rf-claim
+Near its bottom the junction's cosine is a spring; a negative quartic softens it as the phase swings wider.
+:::
+
+:::: {.rf-stage data-askr-steps=""}
+
+::: rf-equation
+$$-E_J\cos\varphi=-E_J+\frac{E_J}{2}\varphi^2\class{rf-accent}{-\frac{E_J}{24}\varphi^4}+\mathcal O(\varphi^6)$$
+:::
+
+::: {.rf-figure data-askr-motion="fw-cosine"}
+:::
+
+::::
+
+::: rf-source
+SCQ Design KB · josephson-cosine-and-quantum-anharmonicity (the expansion) and josephson-relations ($E_J=\Phi_0I_c/2\pi$). $\varphi$ the junction's phase difference, $E_J$ its Josephson energy, $I_c$ its critical current. Plot: $U/E_J=1-\cos\varphi$, the constant dropped.
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+Where does the nonlinearity come from?
+:::
+
+::: notes
+A Josephson junction stores energy $-E_J\cos\varphi$, where $\varphi$ is the phase difference across it and $E_J=\Phi_0I_c/2\pi$ is set by its critical current $I_c$ (KB josephson-relations, eq-energy-card). The knowledge base writes this phase $\delta$ in josephson-relations and harmonic-balance; we use $\varphi$, as in its cosine page.
+
+Step 0: left, the cosine (accent) beside the parabola $\varphi^2/2$ (dashed), both in units of $E_J$ with the constant dropped. Near $\varphi=0$ they agree: a small swing sees a linear inductance $L_J=\Phi_0/2\pi I_c$, a spring. As the marker moves out, the cosine falls below the parabola: the junction is softer than a spring. The shaded gap is the nonlinearity.
+
+Click: right, the gap against $\varphi$, with $\varphi^4/24$ dashed on top. They lie on each other up to about 1.5 rad: the gap is the quartic term.
+
+Transition: "What does a strong pump do with that quartic?"
+
+Common misconception: "the quartic coefficient is the anharmonicity $\alpha$". In the knowledge base $\alpha$ is the qubit's level anharmonicity, a property of the whole quantized circuit; the quartic here is a classical coefficient of one element, $-E_J/24$, and it is negative because it comes from the cosine (KB, "Start with the cosine").
+
+Derivation (SCQ Design, josephson-cosine-and-quantum-anharmonicity, the first equation): Taylor-expand $\cos\varphi=1-\varphi^2/2+\varphi^4/24-\dots$, multiply by $-E_J$. The gap plotted is $\varphi^2/2-(1-\cos\varphi)=\varphi^4/24-\varphi^6/720+\dots$, within 5 % of $\varphi^4/24$ up to $\varphi\approx1.5$.
+:::
+
+### A pumped junction is a moving inductance {#moving-inductance data-askr-header='["Theory","Pumped junction"]'}
+
+::: rf-claim
+A pump makes the inductance breathe at twice its frequency; a signal multiplied by it gains new frequencies.
+:::
+
+:::: {.rf-stage data-askr-steps=""}
+
+::: rf-equation
+$$\frac{1}{L_J(t)}=\frac{2\pi I_c}{\Phi_0}\cos\class{askr-hl-1}{\varphi(t)},\qquad\omega=\class{askr-hl-2}{\omega_s}+m\,\class{askr-hl-1}{\omega_p}$$
+:::
+
+::: {.rf-figure data-askr-motion="fw-inductance"}
+:::
+
+::::
+
+::: rf-source
+SCQ Design KB · harmonic-balance, eq-pumped-inductance and eq-sidebands (it writes $k$ for our $m$). $\class{askr-hl-1}{\varphi(t)}=\class{askr-hl-1}{\varphi_p}\cos\class{askr-hl-1}{\omega_p}t$ the pumped phase, $\class{askr-hl-2}{\omega_s}$ the signal, $m$ an integer. [Illustrative]{.rf-tag} $\class{askr-hl-1}{\varphi_p}=0.8$ rad, $\class{askr-hl-2}{\omega_s}=\tfrac56\class{askr-hl-1}{\omega_p}$.
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+What does the pump do to the signal?
+:::
+
+::: notes
+Step 0: top left, the pump swings the junction's phase, $\varphi(t)=\varphi_p\cos\omega_pt$. Bottom left, the junction's inverse inductance for a small signal on top of that swing: $\cos\varphi(t)$, in units of $1/L_J$. It dips each time the phase swings out, either way, so it breathes at $2\omega_p$. The cursor runs through two pump periods.
+
+Click: right, what one pass through this breathing inductance does to a signal at $\omega_s$. The current is $(1/L_J(t))\,\varphi_s\cos\omega_st$; multiplying by a function of period $\pi/\omega_p$ puts copies at $\omega_s\pm2\omega_p$, $\omega_s\pm4\omega_p$, and so on. The one at $2\omega_p-\omega_s$ is the idler (purple). With no bias, only even multiples appear: four-wave mixing.
+
+Transition: "Which of these new frequencies matters, and what pays for it?"
+
+Common misconception: "this already is the gain". One pass only moves a small part of the signal to the sidebands (9 % in amplitude here). Gain needs that conversion to repeat coherently, in a resonator or along a line, and the idler to feed back into the signal; the rest of the talk is about when that happens.
+
+Derivation (SCQ Design, harmonic-balance, eq-pumped-inductance and eq-sidebands, and derivation step 5, last paragraphs). The small-signal inverse inductance is $(2\pi I_c/\Phi_0)\cos\varphi(t)$: the KB's $L_J(\delta_0)$ with the bias point replaced by the pumped $\varphi(t)$. With $\varphi(t)=\varphi_p\cos\omega_pt$, the Jacobi–Anger expansion gives $\cos(\varphi_p\cos\omega_pt)=J_0(\varphi_p)-2J_2(\varphi_p)\cos2\omega_pt+2J_4(\varphi_p)\cos4\omega_pt-\dots$ (the cosine partner of the sine expansion in KB step 4). Times $\cos\omega_st$, the line at $|\omega_s\pm2m\omega_p|$ has height $|J_{2m}|$ relative to $J_0$ at $\omega_s$: here $J_2(0.8)/J_0(0.8)=0.090$, $J_4/J_0=0.001$. The KB names the integer $k$; we write $m$ because $k$ is a wave number later.
+:::
+
+### Two pump photons in, two out {#two-photons data-askr-header='["Theory","Energy"]'}
+
+::: rf-claim
+Two pump photons become one signal photon and one idler photon, so their frequencies add to twice the pump's.
+:::
+
+:::: {.rf-stage .rf-split .rf-ask-split data-askr-steps=""}
+
+::: rf-ask-panel
+
+::: rf-ask
+Predict first: move the signal up by 0.5 GHz. Where does the idler go?
+:::
+
+$$2\class{askr-hl-1}{\omega_p}=\class{askr-hl-2}{\omega_s}+\class{askr-hl-3}{\omega_i}$$
+
+```{=html}
+<div class="rf-controls rf-control-grid">
+  <label for="energy-signal"><span class="askr-hl-2">signal <i>f</i><sub>s</sub></span>
+    <input id="energy-signal" type="range" min="3" max="5.8" step="0.01" value="4" data-askr-presenter-sync>
+    <output id="energy-signal-value" for="energy-signal">4.00 GHz</output>
+  </label>
+</div>
+<p class="rf-readouts"><span class="askr-hl-3">idler <i>f</i><sub>i</sub> <b id="energy-idler">8.00 GHz</b></span></p>
+```
+
+::: {.rf-ask-answer data-askr-from="1"}
+**Down by 0.5 GHz**, the mirror image about $\class{askr-hl-1}{\omega_p}$: the pair always shares $2\hbar\class{askr-hl-1}{\omega_p}$.
+:::
+
+:::
+
+::: {.rf-figure data-askr-motion="fw-energy"}
+:::
+
+::::
+
+::: rf-source
+SCQ Design KB · harmonic-balance, eq-sidebands with $m=-2$: the idler at $2\class{askr-hl-1}{\omega_p}-\class{askr-hl-2}{\omega_s}$; eq-mixing: the cubic current term gives four-wave mixing. Drag the slider or the frequency axis. [Illustrative]{.rf-tag} $\class{askr-hl-1}{\omega_p}/2\pi=6$ GHz.
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+How is the energy shared?
+:::
+
+::: notes
+An audience exercise. Of all the sidebands, the one that matters is the idler at $\omega_i=2\omega_p-\omega_s$: it is the only one that sits near the signal on the other side of the pump. In photons: two pump photons go in, one signal photon and one idler photon come out, $2\hbar\omega_p=\hbar\omega_s+\hbar\omega_i$.
+
+Ask: move the signal up by 0.5 GHz; where does the idler go? Then drag the slider, or drag along the frequency axis itself. The bars below lay the energies end to end on the axis's own scale ($\hbar\omega\propto f$): two pump photons above, the pair below; both reach 12 GHz. The slider and the axis are mirrored in the presenter view.
+
+Click: the answer, and the signal glides to 5 GHz, the signal frequency of the rest of the talk; the idler sits at 7 GHz.
+
+Transition: "Energy says which frequencies; it does not say how fast the pair grows. For that we need the Hamiltonian."
+
+Common misconception: "the idler is a nuisance to filter out". It is the other half of every photon pair; without it there is no gain (next slide), and in a phase-preserving amplifier its vacuum noise is the half photon of slide "The first amplifier sets the noise".
+
+Derivation (SCQ Design, harmonic-balance, eq-sidebands and derivation step 5): the sideband $m=-2$ has the negative frequency $\omega_s-2\omega_p$; its positive-frequency partner, with the coefficient conjugated, is the idler at $2\omega_p-\omega_s$. Eq-mixing: the current term $-\tfrac{I_c\cos\delta_0}{6}\xi^3$ with $\xi$ holding $\omega_p$ twice and $\omega_s$ once makes $2\omega_p-\omega_s$, "two pump photons in" (KB, end of derivation step 5).
+:::
+
+### The pair-creation Hamiltonian {#pair-hamiltonian data-askr-header='["Theory","Pair creation"]'}
+
+::: rf-claim
+Through the quartic the pump creates signal and idler photons in pairs, so the two grow together.
+:::
+
+:::: {.rf-stage .rf-split .fw-derivation data-askr-steps="" style="--rf-figure-width: 520px"}
+
+::: {.rf-figure data-askr-motion="fw-pair"}
+:::
+
+::: rf-steps
+
+[**Pump plus quantum fields.** $\varphi=\class{askr-hl-1}{\varphi_p\cos\omega_pt}+\class{askr-hl-2}{\varphi_s(a_s+a_s^\dagger)}+\class{askr-hl-3}{\varphi_i(a_i+a_i^\dagger)}$]{.rf-step data-askr-from="0"}
+
+[**Pump² from the quartic.** $\class{rf-accent}{-\tfrac{E_J}{24}\varphi^4}\supset-\tfrac{E_J}{4}\class{askr-hl-1}{\varphi_p^2\cos^2\omega_pt}\,(\varphi-\class{askr-hl-1}{\varphi_p\cos\omega_pt})^2$, and $\cos^2=\tfrac12+\tfrac12\cos2\omega_pt$.]{.rf-step data-askr-from="1"}
+
+[**Keep what turns slowly.** $H_{\mathrm{pair}}=-\hbar\class{rf-accent}{g}\bigl(\class{askr-hl-2}{a_s^\dagger}\class{askr-hl-3}{a_i^\dagger}e^{-2i\class{askr-hl-1}{\omega_p}t}+\mathrm{h.c.}\bigr)$ with ${\class{rf-accent}{g}=E_J\class{askr-hl-1}{\varphi_p^2}\class{askr-hl-2}{\varphi_s}\class{askr-hl-3}{\varphi_i}/8\hbar}$.]{.rf-step data-askr-from="2"}
+
+[**Solve.** $\class{askr-hl-2}{a_s}(t)=\class{askr-hl-2}{a_s}\cosh\class{rf-accent}{g}t+i\class{askr-hl-3}{a_i^\dagger}\sinh\class{rf-accent}{g}t$: each photon the signal gains, the idler gains too.]{.rf-step data-askr-from="3"}
+
+:::
+
+::::
+
+::: rf-source
+Derived in the notes from the KB's quartic (josephson-cosine-and-quantum-anharmonicity); the same form as Roy & Devoret 2016, Eqs. (55) and (87)–(89). $\class{askr-hl-1}{\varphi_p}$ the pump's phase amplitude, $\class{askr-hl-2}{\varphi_s}$, $\class{askr-hl-3}{\varphi_i}$ zero-point phases of the signal and idler modes, $\class{rf-accent}{g}$ the pair-creation rate. Plot: a strong input $n_0$, empty idler.
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+Why do the signal and the idler grow together?
+:::
+
+::: notes
+One move per click; the derivation is on the slide, the details here.
+
+Step 0, the fields. The phase across the junction is the pump's classical swing plus two quantum modes: the signal and the idler, each with its zero-point phase $\varphi_s$ or $\varphi_i$ and its ladder operators. The pump is "stiff": so strong that taking photons from it does not change it.
+
+Click 1, the quartic. Write $\varphi=P+\hat q$ with $P=\varphi_p\cos\omega_pt$. The term with two $P$ and two $\hat q$ in $-\tfrac{E_J}{24}(P+\hat q)^4$ has the binomial factor 6: $-\tfrac{E_J}{4}P^2\hat q^2$. $P^2$ is half constant and half $\cos2\omega_pt$. The constant half shifts the modes' frequencies: that is the Kerr effect, and it returns in slide "Phase matching". The $\cos2\omega_pt$ half mixes.
+
+Click 2, keep what turns slowly. $\hat q^2$ holds $2\varphi_s\varphi_i(a_s+a_s^\dagger)(a_i+a_i^\dagger)$. In the frame of the free modes $a_s^\dagger a_i^\dagger$ turns as $e^{i(\omega_s+\omega_i)t}$; with $2\omega_p=\omega_s+\omega_i$ it cancels $e^{-2i\omega_pt}$ and survives the rotating-wave approximation, as does its conjugate. Everything else turns fast and averages out. Result: $H_{\mathrm{pair}}=-\hbar g(a_s^\dagger a_i^\dagger e^{-2i\omega_pt}+\mathrm{h.c.})$ with $\hbar g=E_J\varphi_p^2\varphi_s\varphi_i/8$. Its minus sign is the quartic's.
+
+Click 3, solve. In the rotating frame, Heisenberg's equations give $\dot a_s=ig\,a_i^\dagger$ and $\dot a_i^\dagger=-ig\,a_s$, so $a_s(t)=a_s\cosh gt+ia_i^\dagger\sinh gt$. For a strong input $n_0$ and an empty idler, $n_s=n_0\cosh^2gt$ and $n_i=n_0\sinh^2gt$: both grow, and their difference stays $n_0$. Photons come in pairs.
+
+Transition: "Put this into a resonator and couple it to a line: the resonant JPA."
+
+Common misconception: "the signal grows by itself". $\dot a_s$ is proportional to $a_i^\dagger$: without an idler there is no growth, and with no input at all the vacuum still seeds pairs (the half photon of the first slide).
+
+Derivation sources. Ours, from the KB's quartic (josephson-cosine-and-quantum-anharmonicity) and its zero-point phase $\varphi=\varphi_{\mathrm{ZPF}}(a+a^\dagger)$ (Roy & Devoret 2016, Eq. 78). The result has the form of their non-degenerate amplifier Hamiltonian, Eq. (55), $H/\hbar=\omega_aa^\dagger a+\omega_bb^\dagger b+ig_{ab}(ab\,e^{i(\Omega t+\theta)}-\mathrm{h.c.})$, with $\Omega=2\omega_p$; their four-wave-mixing version with one mode and a stiff pump is Eqs. (87)–(89), $g_{aa}e^{i\theta}=K\alpha^{*2}$, the Kerr constant times the pump amplitude squared. The ratio $n_s-n_i=n_0$ is the Manley–Rowe relation.
+:::
+
+### The resonant JPA {#resonant-jpa data-askr-header='["Resonant","Gain"]'}
+
+::: rf-claim
+In a resonator, pair creation races the loss of photons to the line; as their ratio nears 1, the gain diverges.
+:::
+
+:::: {.rf-stage .rf-split .rf-ask-split data-askr-steps=""}
+
+::: rf-ask-panel
+
+::: rf-ask
+Predict first: push the pump until $\class{rf-accent}{\rho}\to1$. What happens to the peak, and to its width?
+:::
+
+$$\class{askr-hl-2}{G_0}=\left(\frac{1+\class{rf-accent}{\rho}^2}{1-\class{rf-accent}{\rho}^2}\right)^2,\quad\class{rf-accent}{\rho}=\frac{2\class{rf-accent}{g}}{\kappa}$$
+
+```{=html}
+<div class="rf-controls rf-control-grid">
+  <label for="jpa-rho"><span class="rf-accent">pump <i>ρ</i></span>
+    <input id="jpa-rho" type="range" min="0" max="0.97" step="0.005" value="0.5" data-askr-presenter-sync>
+    <output id="jpa-rho-value" for="jpa-rho">0.500</output>
+  </label>
+</div>
+<p class="rf-readouts"><span class="askr-hl-2">peak <b id="jpa-peak">4.4 dB</b></span> <span>width <b id="jpa-width">?</b></span></p>
+```
+
+::: {.rf-ask-answer data-askr-from="1"}
+**The peak diverges** as $\class{rf-accent}{\rho}\to1$, where the resonator oscillates on its own; **the width shrinks**: at 20 dB only about 19 MHz is left.
+:::
+
+:::
+
+::: {.rf-figure data-askr-motion="fw-jpa"}
+:::
+
+::::
+
+::: rf-source
+Roy & Devoret 2016, Eqs. (63) and (65); the curve from their Eqs. (58) and (62). $\kappa$ the rate the line takes photons from the resonator, $\class{rf-accent}{\rho}$ the pump strength, $\class{askr-hl-2}{G_0}$ the peak power gain. [Illustrative]{.rf-tag} $\kappa/2\pi=200$ MHz, the pump at the resonator's centre.
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+Where does a resonant amplifier's gain come from?
+:::
+
+::: notes
+An audience exercise. The resonant JPA: a resonator containing a junction, at the end of a line. The pump and the signal go in; the reflected wave comes back with the signal amplified and an idler beside it. Two rates compete. The pump creates pairs at the rate $g$ of the last slide; the line takes photons out at $\kappa$, the resonator's linewidth. Their ratio $\rho=2g/\kappa$ is the pump strength.
+
+Ask: push $\rho$ toward 1; what happens to the peak, and to the width? Then let someone drag $\rho$; the slider is mirrored in the presenter view.
+
+What they should see: at $\rho=0.5$ the peak is 4.4 dB; at 0.9 it is 19.6 dB; past 0.95 it shoots up. The dashed bar marks the full width at half maximum, $B$; it shrinks as the peak grows.
+
+Click: the answer; $\rho$ glides to 0.905, which gives 20 dB.
+
+Transition: "How much bandwidth does that gain cost?"
+
+Common misconception: "more pump, more gain, always". At $\rho=1$ pairs are made as fast as the line removes photons; beyond, the resonator oscillates on its own (Roy & Devoret, text after Eq. 65), and in practice gain saturates well before.
+
+Derivation (Roy & Devoret 2016, Sec. 4). The Langevin equation (their Eq. 44, with output $\sqrt\kappa\,a=a^{\mathrm{in}}+a^{\mathrm{out}}$, Eq. 47) with the pair Hamiltonian couples $a$ at $\omega_s$ to $a^\dagger$ at $\omega_i$. The reflection is their Eq. (58), with $\chi^{-1}(\omega)=1-2i(\omega-\omega_m)/\kappa$ (Eq. 62) and $\rho=2g/\sqrt{\kappa_a\kappa_b}$ (Eq. 63). On resonance $\sqrt{G_0}=(1+\rho^2)/(1-\rho^2)$ (Eq. 65). With equal $\kappa$, the pump at the centre and $u=2(\omega_s-\omega_p)/\kappa$, Eq. (58) gives $G(u)=(1+u^2+\rho^2)^2/[(1-u^2-\rho^2)^2+4u^2]$, the plotted curve; our derivation, checked against Eq. (65) at $u=0$. Their single-mode four-wave-mixing amplifier, Eq. (67), is the same with $\rho_{aa}=4g_{aa}/\kappa$. Their time factor is also $e^{-i\omega t}$ (Eq. 12).
+:::
+
+### Gain costs bandwidth {#gain-bandwidth data-askr-header='["Resonant","Bandwidth"]'}
+
+::: rf-claim
+Each tenfold in amplitude gain costs a tenfold in bandwidth: in a resonator, √G₀ times the bandwidth stays about κ.
+:::
+
+:::: {.rf-stage data-askr-steps=""}
+
+::: rf-equation
+$$\sqrt{\class{askr-hl-2}{G_0}}\;B\approx\kappa$$
+:::
+
+::: {.rf-figure data-askr-motion="fw-bandwidth"}
+:::
+
+::::
+
+::: rf-source
+Derived in the notes from Roy & Devoret 2016, Eqs. (58), (62), (63) and (65). $B$ the full width at half maximum of the power gain, in the same units as $\kappa$. [Illustrative]{.rf-tag} $\kappa/2\pi=200$ MHz.
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+Can the gain grow without limit?
+:::
+
+::: notes
+Step 0: four gain curves of the same resonator, for peaks of 10, 15, 20 and 25 dB. Each taller curve is narrower.
+
+Click: right, the width divided by $\kappa$ against the peak gain. The dots are the exact widths of the four curves; the line is $1/\sqrt{G_0}$. At 10 dB the width is $0.30\kappa$, at 20 dB $0.096\kappa$: about 19 MHz here.
+
+The reason: the gain is large only where pairs are made almost as fast as the resonator loses photons, and that balance holds over a smaller and smaller range of detuning as $\rho\to1$. In time: a high-gain resonant amplifier keeps each photon longer, and a longer memory is a narrower band.
+
+Transition: "To escape the trade-off, take the resonator away."
+
+Common misconception: "a wider resonator solves it". A larger $\kappa$ does widen the band at the same gain, but then the same $\rho$ needs a proportionally larger pair rate $g$, so more pump; and the gain still narrows as it grows. Impedance engineering stretches the trade-off (T. Roy et al. 2015); a line removes it.
+
+Derivation (ours, from Roy & Devoret 2016, Eqs. 58, 62, 63, 65). From the last slide, $G(u)=(1+u^2+\rho^2)^2/[(1-u^2-\rho^2)^2+4u^2]$ with $u=2\delta/\kappa$, $\delta=\omega_s-\omega_p$. Near $\rho=1$ write $\epsilon=1-\rho^2$; for small $u$ the numerator is about 4 and the denominator about $\epsilon^2+4u^2$, so $G\approx G_0/(1+4u^2/\epsilon^2)$ with $\sqrt{G_0}\approx2/\epsilon$: a Lorentzian. Half maximum at $u=\epsilon/2$, so the full width is $B=2\delta=\kappa\epsilon/2=\kappa/\sqrt{G_0}$. The exact widths give $\sqrt{G_0}B/\kappa=0.96$ at 10 dB and 0.96 at 20 dB.
+:::
+
+### Spread the junctions along a line {#junction-line data-askr-header='["Traveling wave","Line"]'}
+
+::: rf-claim
+Along a line of junctions the gain builds up in one pass, and no resonator limits the band.
+:::
+
+:::: {.rf-stage data-askr-steps=""}
+
+::: {.rf-figure data-askr-motion="fw-line"}
+:::
+
+::::
+
+::: rf-source
+O'Brien et al. 2014: their unit cell (Fig. 1) and coupled-mode model, Eqs. (1)–(3), (26)–(27), in the KB's $e^{-i\omega t}$ convention (backup slide). [Illustrative]{.rf-tag} 2000 cells with resonators, $\class{askr-hl-1}{I_p}=0.53\,I_c$, $\class{askr-hl-1}{f_p}=5.973$ GHz; resonant curve: $\kappa/2\pi=200$ MHz at 20 dB.
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+Can we do without the cavity?
+:::
+
+::: notes
+Step 0: the line. Each cell is a junction in series and a capacitor to ground; 2000 of them make a transmission line about 28 pump wavelengths long. The pump (orange) and a small signal (blue) go in at the left and travel together. In every cell the junction's quartic does what the last slides showed: it turns a little pump into signal–idler pairs. The signal's and idler's heights follow the coupled-mode model of this line: by the far end the signal's amplitude is about 9.6 times larger, 19.6 dB in power, and the idler (purple) has grown alongside.
+
+Click: the payoff. Gain against signal frequency. The line gives about 20 dB from 3.9 to 8.0 GHz, apart from a notch near 6 GHz where its resonators sit (slide "Fixing the mismatch"). A resonant amplifier with the same 20 dB peak and $\kappa/2\pi=200$ MHz covers about 19 MHz: the needle at 5 GHz.
+
+Transition: "One pass only works if what each cell adds piles up. Does it?"
+
+Common misconception: "more junctions, more gain, simply". The gain grows with length only while the waves stay in step; the next four slides are about that condition.
+
+Derivation and parameters. The line is O'Brien et al.'s unit cell (their Fig. 1 caption): $L=100$ pH per junction ($I_c=3.29\ \mu$A), $C_J=329$ fF, shunt $C=39$ fF, and an LC resonator ($C_r=7.036$ pF, $L_r=100$ pH, resonance 6.000 GHz) coupled by $C_c=10$ fF. Its wave number comes from the Bloch condition of the cell, $\cos ka=1-\omega^2LC_{\mathrm{eff}}/[2(1-\omega^2LC_J)]$, derived from their Eqs. (28)–(31). The gain at each signal frequency is $G=1+\gamma^2\sinh^2(\lambda\ell)/\lambda^2$ (slide "Same pump, two endings"), with our simplified coefficients: $\gamma=\varepsilon\sqrt{k_sk_i}$ and $\Delta k_{\mathrm{NL}}=2\alpha_p-\alpha_s-\alpha_i$, $\alpha_p=\varepsilon k_p$, $\alpha_{s,i}=2\varepsilon k_{s,i}$, $\varepsilon=(I_p/I_c)^2/16$ (slide "Phase matching"). We picked $I_p=0.53\,I_c$ so that the line gives about 20 dB; at their $0.5\,I_c$ our model gives 16.8 dB where their full model gives 21 dB, because we keep the line's wave numbers but drop dispersion in the nonlinear coefficients, as their main text does. Resonant curve: Roy & Devoret Eq. (58) as before.
+:::
+
+### Amplitudes add along the line {#phasor-chain data-askr-header='["Traveling wave","Phasor chain"]'}
+
+::: rf-claim
+Each stretch of line adds an arrow to the idler: in phase the arrows add up, with a phase drift they curl up.
+:::
+
+:::: {.rf-stage data-askr-steps=""}
+
+::: rf-equation
+$$\frac{d\class{askr-hl-3}{a_i}}{dx}=i\class{rf-accent}{\gamma}\,\class{askr-hl-2}{a_s^*}\,e^{i\class{askr-hl-4}{\Delta k}x}$$
+:::
+
+::: {.rf-figure data-askr-motion="fw-chain"}
+:::
+
+::::
+
+::: rf-source
+O'Brien et al. 2014, Eq. (2), in the KB's convention. $x$ position along the line, $\class{askr-hl-2}{a_s}$, $\class{askr-hl-3}{a_i}$ the signal and idler amplitudes ($\class{askr-hl-2}{a_s}=1$ at the input), $\class{rf-accent}{\gamma}$ the coupling the pump gives per unit length, $\class{askr-hl-4}{\Delta k}$ the phase mismatch. [Illustrative]{.rf-tag} $\class{rf-accent}{\gamma}x$ up to 1.8, 22 arrows.
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+How do the signals made along the line add up?
+:::
+
+::: notes
+This is the picture to keep. The equation says: in each short stretch $dx$, the pump turns some signal into idler, an arrow $i\gamma a_s^*\,dx$, turned by the phase $\Delta k\,x$ it has accumulated by then. The idler at the end is all these arrows added head to tail. We draw the idler because it starts from nothing, so every arrow is new; the signal's gain follows from it, as on the pair-creation slide.
+
+Step 0, in phase, $\Delta k=0$. Every arrow points the same way. And they grow: the signal grows as the idler grows, and a bigger signal makes bigger arrows. The chain runs straight, and the resultant is long: about three times the input signal's amplitude after $\gamma x=1.8$.
+
+Click, drifting, $\Delta k=4\gamma$. The same pump, the same arrows to start with, but each one turned a little more than the last. The chain curls, closes its loop, and comes back to zero: whatever one stretch made, a later stretch takes back, because by then it adds in the opposite phase.
+
+Transition: "So what sets $\Delta k$?"
+
+Common misconception: "a mismatch only makes the gain a bit smaller". It changes the kind of growth: exponential in phase, a bounded oscillation when the drift beats the coupling. The slide "Energy conserved, gain still small" shows the whole range.
+
+Derivation (ours, from O'Brien et al. 2014, Eqs. 2 and 3, in the KB's convention): with $a_s(0)=1$, $a_i(0)=0$, $a_i(x)=i\gamma\,\tfrac{\sinh\lambda x}{\lambda}\,e^{i\Delta kx/2}$ and $\lambda^2=\gamma^2-(\Delta k/2)^2$. Each arrow is the exact change of $a_i$ over $1/22$ of the length; the arrows sum to $a_i(x)$. In phase, $a_i=i\sinh\gamma x$, $|a_i|=\sinh1.81=2.99$. Drifting, $\lambda=i\sqrt3\,\gamma$, so $|a_i|=\sin(\sqrt3\gamma x)/\sqrt3\le0.58$, back to 0 at $\gamma x=\pi/\sqrt3=1.81$. The picture is turned so the first arrows point right; only relative angles matter. The amplitudes are scaled so that $|a_s|^2-|a_i|^2$ stays 1 (photon flux).
+:::
+
+### Phase matching {#phase-matching data-askr-header='["Traveling wave","Phase matching"]'}
+
+::: rf-claim
+The waves stay in step only if $2k_p=k_s+k_i$; the pump's own Kerr effect breaks it, more at higher power.
+:::
+
+:::: {.rf-stage .rf-split .rf-ask-split data-askr-steps=""}
+
+::: rf-ask-panel
+
+::: rf-ask
+Predict first: raise the pump current. Does the mismatch shrink or grow, and which way?
+:::
+
+$$\class{askr-hl-4}{\Delta k}=2\class{askr-hl-1}{k_p}-\class{askr-hl-2}{k_s}-\class{askr-hl-3}{k_i}+\class{askr-hl-4}{\Delta k_{\mathrm{NL}}}$$
+
+$$\class{askr-hl-4}{\Delta k_{\mathrm{NL}}}=-\frac{\class{askr-hl-2}{k_s}+\class{askr-hl-3}{k_i}-\class{askr-hl-1}{k_p}}{8}\Bigl(\frac{\class{askr-hl-1}{I_p}}{I_c}\Bigr)^2$$
+
+```{=html}
+<div class="rf-controls rf-control-grid">
+  <label for="matching-pump"><span class="askr-hl-1">pump <i>I</i><sub>p</sub>/<i>I</i><sub>c</sub></span>
+    <input id="matching-pump" type="range" min="0" max="0.6" step="0.01" value="0" data-askr-presenter-sync>
+    <output id="matching-pump-value" for="matching-pump">0.00</output>
+  </label>
+</div>
+<p class="rf-readouts"><span class="askr-hl-4">Δ<i>k</i>ℓ <b id="matching-dk">?</b></span> <span class="rf-accent">2<i>γ</i>ℓ <b id="matching-gamma">?</b></span></p>
+```
+
+::: {.rf-ask-answer data-askr-from="1"}
+**It grows as $\class{askr-hl-1}{I_p}^2$, negative:** the pump raises $\class{askr-hl-2}{k_s}$ and $\class{askr-hl-3}{k_i}$ twice as much as its own $\class{askr-hl-1}{k_p}$. And it keeps pace with $2\class{rf-accent}{\gamma}$: this line sits at the edge.
+:::
+
+:::
+
+::: {.rf-figure data-askr-motion="fw-matching"}
+:::
+
+::::
+
+::: rf-source
+O'Brien et al. 2014, Eq. (26) and p. 2; their $\Delta k_L=2k_p-k_s-k_i$. $k$ wave numbers, $\class{askr-hl-1}{I_p}$ the pump current, $\ell$ the line's length. The line here has no resonators. [Illustrative]{.rf-tag} 2000 cells, signal 5 GHz, pump 5.973 GHz.
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+What is phase matching?
+:::
+
+::: notes
+An audience exercise. Each wave carries its own phase along the line, $k_mx$. The idler made at $x$ is driven by pump·pump·signal*, with phase $(2k_p-k_s)x$; the idler already travelling has $k_ix$. They stay in step only if $\Delta k=2k_p-k_s-k_i=0$. That is "momentum" conservation next to energy conservation.
+
+The figure plots $k(\omega)$ of the line times its length, with the straight part removed: the bend. Why remove it: $2\omega_p=\omega_s+\omega_i$ makes the straight part cancel exactly in $\Delta k$, so only the bend counts. On the plot, $\Delta k\ell$ is twice the gap (purple-red bar) between the pump's point and the middle of the chord from signal to idler. With no pump power the line's own bend, from the junctions' capacitance, gives $\Delta k\ell=-0.7$ rad.
+
+Ask: raise the pump current; does the mismatch shrink or grow? Then drag $I_p/I_c$; mirrored in the presenter view. The hollow rings stay where the points were without pump.
+
+Click: the answer; the current glides to the deck's $0.53\,I_c$.
+
+What they should see: all three points rise, signal and idler by twice as much as the pump: the pump raises its own wave number by self-phase modulation and the others' by cross-phase modulation, which is twice as strong. The chord rises above the pump's point and $\Delta k\ell$ falls to $-6.7$ rad. Below, the band where exponential gain is possible, $|\Delta k|<2\gamma$, grows at the same rate: the marker stays just outside it at every current.
+
+Transition: "What does sitting at the edge cost?"
+
+Common misconception: "phase matching is about the frequencies". The frequencies are already fixed by energy; phase matching is the extra condition on the wave numbers, and a dispersion-free line does not meet it once the pump is on.
+
+Derivation (O'Brien et al. 2014). Their Eq. (26): $\Delta k=\Delta k_L+2\alpha_p-\alpha_s-\alpha_i$, with the self- and cross-phase shifts $\alpha$ of their Eqs. (16)–(18). Without dispersion in the coefficients (their p. 2) $\alpha_p=\varepsilon k_p$, $\alpha_{s,i}=2\varepsilon k_{s,i}$ and $\varepsilon=(I_p/I_c)^2/16$, from their Eq. (21) with $Z_{\mathrm{char}}^2=L/C$ and $ka=\omega\sqrt{LC}$ (ours). Then $\Delta k_{\mathrm{NL}}=2\alpha_p-\alpha_s-\alpha_i=-2\varepsilon(k_s+k_i-k_p)=-\tfrac{k_s+k_i-k_p}{8}(I_p/I_c)^2$, with the line's own wave numbers; every slide uses this one form, for the plotted points and for the gain. Without dispersion $k_s+k_i=2k_p$ and it is $-2\varepsilon k_p$, their "$-2k_p\kappa$" on p. 2. The coupling of their Eqs. (16)–(17) becomes $\gamma=\varepsilon\sqrt{k_sk_i}$, so $|\Delta k_{\mathrm{NL}}|/2\gamma=(k_s+k_i-k_p)/\sqrt{k_sk_i}\ge1$ whenever $2k_p\le k_s+k_i$, as on this line: the Kerr mismatch alone already equals or beats the coupling. Numbers at $0.53\,I_c$: linear $-0.70$ rad, Kerr $-6.00$ rad, $2\gamma\ell=5.90$ rad. They write $I_0$ for $I_c$ and use $e^{i(kx+\omega t)}$; the KB's $e^{-i\omega t}$ with waves along $+x$ conjugates and mirrors their amplitudes and leaves these equations' form.
+:::
+
+### Same pump, two endings {#two-endings data-askr-header='["Traveling wave","Two endings"]'}
+
+::: rf-claim
+Same pump: matched, the signal grows exponentially; mismatched, it gains a few dB, then gives them back.
+:::
+
+:::: {.rf-stage .rf-split .rf-ask-split data-askr-steps=""}
+
+::: rf-ask-panel
+
+::: rf-ask
+Predict first: matched, the signal gains 20 dB by the end. Mismatched, how much? And if the line went on?
+:::
+
+$$\class{askr-hl-2}{G}=1+\class{rf-accent}{\gamma}^2\,\frac{\sinh^2\lambda x}{\lambda^2}$$
+
+```{=html}
+<div class="rf-vote fw-switch">
+  <label for="endings-switch"><span>line</span>
+    <input id="endings-switch" type="range" min="0" max="1" step="1" value="0" data-askr-presenter-sync>
+    <span class="rf-vote-scale" aria-hidden="true"><span>matched</span><span>mismatched</span></span>
+    <output id="endings-switch-value" for="endings-switch">matched</output>
+  </label>
+</div>
+<p class="rf-readouts"><span class="askr-hl-2">at 2000 cells <b id="endings-end">19.6 dB</b></span></p>
+```
+
+::: {.rf-ask-answer data-askr-from="1"}
+**6.5 dB, its peak.** Past 2000 cells it gives the power back, to 0 dB by 4000; matched would reach 45 dB.
+:::
+
+:::
+
+::: {.rf-figure data-askr-motion="fw-endings"}
+:::
+
+::::
+
+::: rf-source
+O'Brien et al. 2014, Eqs. (3) and (27), in the KB's convention; $\class{askr-hl-2}{G}$ the signal's power gain, $\lambda^2=\class{rf-accent}{\gamma}^2-(\class{askr-hl-4}{\Delta k}/2)^2$ the growth rate squared. Matched: $\class{askr-hl-4}{\Delta k}=0$. Mismatched: the same cells without resonators, $\class{askr-hl-4}{\Delta k}=-2.27\class{rf-accent}{\gamma}$. [Illustrative]{.rf-tag} $\class{rf-accent}{\gamma}\ell=2.95$ over 2000 cells.
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+How much do matched and mismatched differ?
+:::
+
+::: notes
+An audience exercise, the toggle of the talk. Same pump current, same signal at 5 GHz, same 2000 cells. Matched means $\Delta k=0$; how we get it is the next slide. Mismatched is the same line without that fix, with the Kerr mismatch of the last slide, $\Delta k=-2.27\gamma$.
+
+Ask before toggling: matched gives about 20 dB at the end of the line; how much does mismatched give: 20, 10, or less? And if the line went on? The switch is mirrored in the presenter view; each toggle draws its curve along the line.
+
+Click: both curves and the answer. Matched (solid) grows exponentially: 19.6 dB at 2000 cells, 45 dB if the line were twice as long. Mismatched (dashed) climbs to 6.5 dB, which happens to be its peak (at 1976 cells), then gives its power back to the idler and is at 0 dB again by 4000 cells. The shaded part right of 2000 cells is a longer line we do not have; it shows where each curve is heading.
+
+Why: the formula. $\lambda^2=\gamma^2-(\Delta k/2)^2$. Matched, $\lambda=\gamma$ and $\sinh^2$ grows as $e^{2\gamma x}/4$. Mismatched by more than $2\gamma$, $\lambda$ is imaginary, $\sinh$ becomes $\sin$, and the gain oscillates: the phasor chain's loop, seen as power.
+
+Transition: "So the Kerr effect must be cancelled. How?"
+
+Common misconception: "a longer line always gives more gain". Only a matched one. A mismatched line has an optimal length, half the oscillation period; past it, more line means less gain.
+
+Derivation (ours, from O'Brien et al. 2014, Eq. 3, and Eq. 27 for their $g$, which we call $\lambda$ to keep $g$ for the pair rate). With $a_i(0)=0$, $a_s(x)=[\cosh\lambda x-i(\Delta k/2\lambda)\sinh\lambda x]\,e^{i\Delta kx/2}$, so $G=|a_s|^2=\cosh^2\lambda x+(\Delta k/2\lambda)^2\sinh^2\lambda x=1+\gamma^2\sinh^2(\lambda x)/\lambda^2$, using $\cosh^2-\sinh^2=1$; for imaginary $\lambda=i\mu$, $G=1+(\gamma/\mu)^2\sin^2\mu x$, between 1 and $1+(\gamma/\mu)^2$. They note that for poor matching the gain scales quadratically, not exponentially. Numbers: matched $\gamma\ell=2.95$, $G=\cosh^2(2.95)$, 19.6 dB; mismatched $\mu=0.54\gamma$, peak $1+1/0.29=4.4$, 6.5 dB, at 1976 cells, zero at 3952.
+:::
+
+### Fixing the mismatch {#fixing-mismatch data-askr-header='["Traveling wave","Resonant phase matching"]'}
+
+::: rf-claim
+Resonators on every cell lift the pump's wave number just below their pole and cancel the Kerr mismatch.
+:::
+
+:::: {.rf-stage .rf-split .rf-ask-split data-askr-steps=""}
+
+::: rf-ask-panel
+
+::: rf-ask
+Predict first: where should the pump sit to cancel the mismatch, far below the resonators' pole or just below it?
+:::
+
+$$2\class{askr-hl-1}{k_p}-\class{askr-hl-2}{k_s}-\class{askr-hl-3}{k_i}=-\class{askr-hl-4}{\Delta k_{\mathrm{NL}}}$$
+
+```{=html}
+<div class="rf-controls rf-control-grid">
+  <label for="rpm-pump"><span class="askr-hl-1">pump <i>f</i><sub>p</sub></span>
+    <input id="rpm-pump" type="range" min="5.9" max="5.99" step="0.0005" value="5.9" data-askr-presenter-sync>
+    <output id="rpm-pump-value" for="rpm-pump">5.900 GHz</output>
+  </label>
+</div>
+<p class="rf-readouts"><span class="askr-hl-4">Δ<i>k</i>ℓ <b id="rpm-dk">?</b></span> <span class="askr-hl-2"><i>G</i> <b id="rpm-gain">?</b></span></p>
+```
+
+::: {.rf-ask-answer data-askr-from="1"}
+**Just below the pole**, at 5.973 GHz: there the resonators raise $\class{askr-hl-1}{k_p}$ by exactly what the Kerr effect took, $\class{askr-hl-4}{\Delta k}=0$, and the gain is 19.6 dB.
+:::
+
+:::
+
+::: {.rf-figure data-askr-motion="fw-rpm"}
+:::
+
+::::
+
+::: rf-source
+O'Brien et al. 2014: resonant phase matching, their unit cell and Appendix 2, Eqs. (28)–(31); pole at 5.996 GHz, no traveling wave between it and 6.000 GHz. Dotted: the line without resonators. [Illustrative]{.rf-tag} their cell, $\class{askr-hl-1}{I_p}=0.53\,I_c$, signal 5 GHz.
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+How do we make up for the mismatch?
+:::
+
+::: notes
+An audience exercise. The fix of O'Brien et al.: on every cell, couple a small LC resonator to ground. Far from its frequency it changes nothing. Just below its pole it acts like a large extra capacitance, so the wave there is slow and its wave number high; between the pole and 6 GHz no wave travels at all (shaded). The pump goes just below the pole. The signal at 5 GHz and the idler near 7 GHz are far away and hardly notice.
+
+The figure is the bend of the last two slides, now for the line with resonators (the dotted curve is the line without). The points carry the Kerr lifts of the deck's pump, $0.53\,I_c$.
+
+Ask: where should the pump sit? Then drag $f_p$; mirrored in the presenter view. At 5.90 GHz the resonators barely help: $\Delta k\ell=-4.9$ rad and 12.8 dB. Moving up, the pump's point climbs to meet the chord's middle.
+
+Click: $f_p$ glides to 5.973 GHz. The bar closes, $\Delta k=0$, and the gain is 19.6 dB; the marker sits in the middle of the exponential band. This is the matched curve of the last slide.
+
+Transition: "So energy and phase both have to hold. How bad is it when only energy does?"
+
+Common misconception: "the resonators make a resonant amplifier again". The gain still builds in one pass along the line; the resonators only shape $k(\omega)$ near the pump, so the signal band stays several gigahertz wide, with a notch only near the resonators.
+
+Derivation (O'Brien et al. 2014, Appendix 2). Their cell: series $Z_1=L\parallel C_J$ (Eq. 28), shunt $Z_2=C\parallel Z_{\mathrm{res}}$ (Eq. 29), $Z_{\mathrm{res}}=C_c$ in series with $C_r\parallel L_r$ (Eq. 30). In the KB's convention the shunt is $C_{\mathrm{eff}}(\omega)=C+C_c(1-\omega^2/\omega_r^2)/(1-\omega^2/\omega_0^2)$ with $\omega_r=1/\sqrt{L_rC_r}$ (6.000 GHz) and $\omega_0=1/\sqrt{L_r(C_r+C_c)}$ (5.996 GHz), and the Bloch condition $\cos ka=(A+D)/2$ for their ABCD matrix gives $\cos ka=1-\omega^2LC_{\mathrm{eff}}/[2(1-\omega^2LC_J)]$ (ours; their Eq. 31 prints $(A+B)/2$, which we read as the usual $(A+D)/2$). Matching: $2k_p-k_s-k_i=+5.88$ rad over the line cancels $\Delta k_{\mathrm{NL}}\ell=-5.88$ rad at $f_p=5.973$ GHz; they find 5.970 GHz at $0.5\,I_c$ with their full model, our model gives 5.971 GHz there.
+:::
+
+### Energy conserved, gain still small {#gain-still-small data-askr-header='["Design","Mismatch"]'}
+
+::: rf-claim
+Every point here conserves energy, yet the gain falls from 20 dB to 1 dB as the mismatch passes 2γ.
+:::
+
+:::: {.rf-stage .rf-split .rf-ask-split data-askr-steps=""}
+
+::: rf-ask-panel
+
+::: rf-ask
+Same pump, same line, $2\class{askr-hl-1}{\omega_p}=\class{askr-hl-2}{\omega_s}+\class{askr-hl-3}{\omega_i}$ everywhere. Predict first: the gain at $\class{askr-hl-4}{\Delta k}=2\class{rf-accent}{\gamma}$, and at $4\class{rf-accent}{\gamma}$?
+:::
+
+$$\lambda=\sqrt{\class{rf-accent}{\gamma}^2-(\class{askr-hl-4}{\Delta k}/2)^2}$$
+
+```{=html}
+<div class="rf-controls rf-control-grid">
+  <label for="small-dk"><span class="askr-hl-4">mismatch Δ<i>k</i>/<i>γ</i></span>
+    <input id="small-dk" type="range" min="-6" max="6" step="0.05" value="0" data-askr-presenter-sync>
+    <output id="small-dk-value" for="small-dk">0.00</output>
+  </label>
+</div>
+<p class="rf-readouts"><span class="askr-hl-2">gain <b id="small-gain">19.6 dB</b></span></p>
+```
+
+::: {.rf-ask-answer data-askr-from="1"}
+**About 10 dB at 2γ and 1 dB at 4γ.** Inside $|\class{askr-hl-4}{\Delta k}|<2\class{rf-accent}{\gamma}$, $\lambda$ is real and the gain grows exponentially; outside, it only oscillates.
+:::
+
+:::
+
+::: {.rf-figure data-askr-motion="fw-small"}
+:::
+
+::::
+
+::: rf-source
+O'Brien et al. 2014, Eqs. (3) and (27), in the KB's convention: the gain at the end of the line. Marks: the line without resonators (slide "Same pump, two endings") and the drift of slide "Amplitudes add along the line". [Illustrative]{.rf-tag} $\class{rf-accent}{\gamma}\ell=2.95$.
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+The frequencies are right; why can the gain still be small?
+:::
+
+::: notes
+An audience exercise; this answers the second question of the talk. Fix the pump and the line, so $\gamma\ell=2.95$. Vary only $\Delta k$. Every point on the axis has frequencies that satisfy $2\omega_p=\omega_s+\omega_i$: energy is conserved everywhere.
+
+Ask: what gain at $\Delta k=2\gamma$? At $4\gamma$? Let people drag the mismatch; each position they try leaves a dot. Mirrored in the presenter view.
+
+Click: the whole curve. 19.6 dB at $\Delta k=0$. 9.9 dB at $|\Delta k|=2\gamma$, the edge, where the growth is only quadratic. 1.1 dB at $4\gamma$, the drift of the phasor-chain slide. The line without resonators sits at $-2.27\gamma$: 6.5 dB. Beyond the band the gain only wiggles, never above a few dB.
+
+The answer to "why can the gain be small": energy conservation picks the frequencies; it says nothing about whether the arrows from different parts of the line add up. That needs $|\Delta k|<2\gamma$, and since the Kerr effect alone puts a plain junction line at $|\Delta k|\approx2\gamma$, it has to be designed in.
+
+Transition: "Three questions to take home."
+
+Common misconception: "a stronger pump fixes a mismatch". It raises $\gamma$, but it raises the Kerr part of $\Delta k$ just as fast; on a plain line their ratio does not change. A stronger pump helps only against a fixed, linear mismatch.
+
+Derivation (ours, from O'Brien et al. 2014, Eqs. 3 and 27): $G(\ell)=1+(\gamma\ell)^2[\sinh(\lambda\ell)/(\lambda\ell)]^2$ with $\lambda\ell=\gamma\ell\sqrt{1-(\Delta k/2\gamma)^2}$. At $|\Delta k|=2\gamma$, $\lambda=0$ and $G=1+(\gamma\ell)^2=9.7$ (9.9 dB). At $4\gamma$, $\lambda\ell=i\sqrt3\cdot2.95=5.11i$, $G=1+\sin^2(5.11)/3=1.28$ (1.1 dB).
+:::
+
+### Three questions {#discussion data-askr-header='["Discussion"]'}
+
+:::: {.rf-stage data-askr-steps=""}
+
+::: {.rf-questions}
+
+1. [The frequencies satisfy $2\class{askr-hl-1}{\omega_p}=\class{askr-hl-2}{\omega_s}+\class{askr-hl-3}{\omega_i}$ exactly, yet the gain is small. Why?]{.rf-question}
+
+   [**Hint.** Energy fixes the frequencies, not the phases. Check $|\class{askr-hl-4}{\Delta k}|<2\class{rf-accent}{\gamma}$, Kerr part included; a plain junction line sits at the edge.]{.rf-hint data-askr-from="1"}
+
+1. [A matched traveling-wave amplifier is turned up to a stronger pump. Why does its best pump frequency move?]{.rf-question}
+
+   [**Hint.** $\class{askr-hl-4}{\Delta k_{\mathrm{NL}}}\propto\class{askr-hl-1}{I_p}^2$, so the resonators must raise $\class{askr-hl-1}{k_p}$ more: the pump moves closer to the pole.]{.rf-hint data-askr-from="2"}
+
+1. [A resonant JPA gives 20 dB over 19 MHz. Can a harder pump give 20 dB over 100 MHz?]{.rf-question}
+
+   [**Hint.** No: $\sqrt{\class{askr-hl-2}{G_0}}B\approx\kappa$. A wider band needs a larger $\kappa$, and with it a larger pair rate $\class{rf-accent}{g}$, or no resonator at all.]{.rf-hint data-askr-from="3"}
+
+:::
+
+::::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: notes
+Pose each question and let the room answer before the hint.
+
+1. The second question of the talk. Energy conservation decides which frequencies take part; gain needs the contributions from different stretches of line to add in phase, $|\Delta k|<2\gamma$ (slides "Amplitudes add along the line" and "Energy conserved, gain still small"). On a line of junctions, where $2k_p\le k_s+k_i$, the Kerr mismatch alone gives $|\Delta k_{\mathrm{NL}}|/2\gamma=(k_s+k_i-k_p)/\sqrt{k_sk_i}\ge1$ (slide "Phase matching"), so without a fix the gain is quadratic at best.
+2. The resonators supply a fixed rise of $k_p$ at a given pump frequency; the Kerr mismatch grows as $I_p^2$. Doubling the pump power at the old frequency leaves $\Delta k\ell=-5.9$ rad: the gain still rises, to 40 dB in our model, but retuning to 5.984 GHz restores $\Delta k=0$ and gives 45 dB. O'Brien et al. find 5.920, 5.970 and 5.983 GHz for 0.3, 0.5 and 0.7 $I_c$ (their Fig. 2c).
+3. $\sqrt{G_0}B\approx\kappa$ (slide "Gain costs bandwidth"): at 20 dB, $B\approx\kappa/10$. Pumping harder raises $G_0$ and narrows $B$. For 100 MHz at 20 dB you need $\kappa/2\pi\approx1$ GHz, and then $\rho=2g/\kappa=0.9$ needs a five times larger pair rate, so a stronger pump and a junction that tolerates it. Impedance engineering bends the trade-off (T. Roy et al. 2015); a traveling-wave amplifier avoids it.
+
+Transition: "Here is what to keep."
+
+Common misconception: treating "parametric amplifier" as one device. The resonant and the traveling-wave versions share the physics of the pair; they differ in what limits them: bandwidth for one, phase matching for the other.
+
+No new derivation; each hint points back to a slide.
+:::
+
+### What to remember {#takeaways data-askr-header='["Summary"]'}
+
+```{=html}
+<ol class="rf-takeaways">
+  <li><div class="rf-glyph" data-askr-motion="fw-glyph" data-glyph="pair"></div>
+    <p>The cosine's <span class="rf-accent">negative quartic</span> turns two <span class="askr-hl-1">pump</span> photons into a <span class="askr-hl-2">signal</span>–<span class="askr-hl-3">idler</span> pair; they grow together.<small>The pair-creation Hamiltonian</small></p></li>
+  <li><div class="rf-glyph" data-askr-motion="fw-glyph" data-glyph="bandwidth"></div>
+    <p>In a resonator, <span class="askr-hl-2">gain</span> costs bandwidth: √<i>G</i><sub>0</sub> · <i>B</i> ≈ <i>κ</i>.<small>Gain costs bandwidth</small></p></li>
+  <li><div class="rf-glyph" data-askr-motion="fw-glyph" data-glyph="chain"></div>
+    <p>Along a line the contributions add as arrows: in phase they line up and grow; with a <span class="askr-hl-4">mismatch</span> they curl and go nowhere.<small>Amplitudes add along the line</small></p></li>
+  <li><div class="rf-glyph" data-askr-motion="fw-glyph" data-glyph="match"></div>
+    <p>Energy picks the frequencies; gain needs |<span class="askr-hl-4">Δ<i>k</i></span>| &lt; 2<span class="rf-accent"><i>γ</i></span>. Kerr breaks it, resonators restore it.<small>Phase matching · Fixing the mismatch</small></p></li>
+</ol>
+```
+
+::: notes
+Four lines, one per idea. Each icon is the resting frame of the slide named under the line.
+
+1. The Josephson cosine's negative quartic, with a strong pump, gives $H_{\mathrm{pair}}=-\hbar g(a_s^\dagger a_i^\dagger e^{-2i\omega_pt}+\mathrm{h.c.})$: photons come in pairs, $2\omega_p=\omega_s+\omega_i$.
+2. A resonator recirculates the signal so little pump goes a long way, but the gain is high only over a band $B\approx\kappa/\sqrt{G_0}$.
+3. Along a line each stretch adds an arrow $i\gamma a_s^*e^{i\Delta kx}dx$; matched, the arrows line up and the gain is exponential, mismatched by more than $2\gamma$, they curl and the gain only oscillates.
+4. The Kerr effect makes $\Delta k$ grow with pump power, as fast as $\gamma$; resonators on every cell raise $k_p$ just below their pole and cancel it.
+
+Transition: "The sources for every slide follow; the backup slide derives the gain formula."
+
+Common misconception: "an amplifier is a gain number". For these amplifiers it is a gain over a band, set either by $\kappa$ or by how well the phases match across the band.
+
+No derivation on this slide.
+:::
+
+### Sources {#references data-askr-header='["References"]'}
+
+::: rf-sources
+
+::: rf-source-kb
+[SCQ Design knowledge base]{.rf-kicker}
+
+- josephson-cosine-and-quantum-anharmonicity: $-E_J\cos\varphi$ and its negative quartic; $\alpha$ is level anharmonicity, not the quartic
+- josephson-relations: $I=I_c\sin\varphi$, $E_J=\Phi_0I_c/2\pi$, $L_J=\Phi_0/2\pi I_c$
+- harmonic-balance: the pumped inductance, the sidebands $\omega_s+m\omega_p$, three- and four-wave mixing, the idler's conjugate, the $e^{-i\omega t}$ convention
+
+[Pages of `OrcaLovePenguin/SCQ-Design` at `d7c233e`, `docs/knowledge/`. The knowledge base has no amplifier page yet: everything about gain, bandwidth and phase matching comes from the papers on the right, with the derivations in the speaker notes.]{.rf-muted-note}
+:::
+
+::: rf-source-papers
+[Original papers]{.rf-kicker}
+
+- A. Roy and M. Devoret, [C. R. Physique 17, 740 (2016)](https://doi.org/10.1016/j.crhy.2016.07.012), [arXiv:1605.00539](https://arxiv.org/abs/1605.00539)
+- K. O'Brien et al., [Phys. Rev. Lett. 113, 157001 (2014)](https://doi.org/10.1103/PhysRevLett.113.157001), [arXiv:1406.2346](https://arxiv.org/abs/1406.2346)
+- C. Macklin et al., [Science 350, 307 (2015)](https://doi.org/10.1126/science.aaa8525)
+- O. Yaakobi et al., [Phys. Rev. B 87, 144301 (2013)](https://doi.org/10.1103/PhysRevB.87.144301)
+- B. Yurke et al., [Phys. Rev. A 39, 2519 (1989)](https://doi.org/10.1103/PhysRevA.39.2519); M. A. Castellanos-Beltran and K. W. Lehnert, [Appl. Phys. Lett. 91, 083509 (2007)](https://doi.org/10.1063/1.2773988)
+- H. T. Friis, [Proc. IRE 32, 419 (1944)](https://doi.org/10.1109/JRPROC.1944.232049); C. M. Caves, [Phys. Rev. D 26, 1817 (1982)](https://doi.org/10.1103/PhysRevD.26.1817)
+- T. Roy et al., [Appl. Phys. Lett. 107, 262601 (2015)](https://doi.org/10.1063/1.4939148)
+
+[Every number in the talk is illustrative: the line is O'Brien et al.'s unit cell with simplified nonlinear coefficients; the resonant amplifier, the noise chain and the pump amplitudes are chosen here.]{.rf-muted-note}
+:::
+
+:::
+
+::: notes
+Every physics statement in the talk traces to one of these. The knowledge base fixes the conventions: the time factor $e^{-i\omega t}$, so waves along $+x$ are $e^{i(kx-\omega t)}$; the junction phase, which it writes $\delta$ and we write $\varphi$; the critical current $I_c$, which O'Brien et al. write $I_0$.
+
+What is ours, and the notes of each slide say so: the pair-creation Hamiltonian derived from the KB's quartic (its form is Roy & Devoret's Eqs. 55 and 87–89); the gain–bandwidth product from Roy & Devoret's Eq. (58); the power-gain formula and the phasor chain from O'Brien et al.'s Eq. (3); the simplified coefficients $\gamma=\varepsilon\sqrt{k_sk_i}$, $\alpha_p=\varepsilon k_p$ and $\alpha_{s,i}=2\varepsilon k_{s,i}$; the Bloch condition of their cell. Macklin et al. appear only through their abstract. Friis gives the cascade in noise figure; we use it in photons. T. Roy et al. (2015) is cited only for the existence of designs that stretch the gain–bandwidth product.
+
+Transition: "Questions; the backup slide derives the gain formula if someone asks."
+
+Common misconception: copying a coupled-mode equation between papers without its convention. O'Brien et al. write $e^{i(kx+\omega t)}$; in the KB's convention the amplitudes are conjugated and mirrored, and the equations keep their form.
+
+No derivation on this slide.
+:::
+
+### From the quartic to coupled modes {#backup-coupled-modes data-askr-header='["Backup","Coupled modes"]'}
+
+::: rf-claim
+The cubic current, three waves and slow envelopes give two coupled equations; they solve to the gain.
+:::
+
+:::: {.rf-stage .rf-split .fw-derivation data-askr-steps="" style="--rf-figure-width: 470px"}
+
+::: {.rf-figure data-askr-motion="fw-regimes"}
+:::
+
+::: rf-steps
+
+[**The line.** $C_0\ddot\Phi-\tfrac{a^2}{L}\Phi''-C_Ja^2\ddot\Phi''=-\tfrac{a^4}{2I_c^2L^3}\,\Phi''(\Phi')^2$: the right side is the junction's cubic current.]{.rf-step data-askr-from="0"}
+
+[**Three waves.** $\Phi=\tfrac12\sum_mA_m(x)e^{i(k_mx-\omega_mt)}+\mathrm{c.c.}$, $m=\class{askr-hl-1}{p},\class{askr-hl-2}{s},\class{askr-hl-3}{i}$; slow envelopes, a stiff pump.]{.rf-step data-askr-from="1"}
+
+[**Coupled modes.** $\class{askr-hl-2}{a_s}'=i\class{rf-accent}{\gamma}\class{askr-hl-3}{a_i^*}e^{i\class{askr-hl-4}{\Delta k}x}$, $\class{askr-hl-3}{a_i}'=i\class{rf-accent}{\gamma}\class{askr-hl-2}{a_s^*}e^{i\class{askr-hl-4}{\Delta k}x}$, $\class{askr-hl-4}{\Delta k}=2\class{askr-hl-1}{k_p}-\class{askr-hl-2}{k_s}-\class{askr-hl-3}{k_i}+2\alpha_p-\alpha_s-\alpha_i$]{.rf-step data-askr-from="2"}
+
+[**Solve.** $\class{askr-hl-2}{a_s}=\bigl[\cosh\lambda x-\tfrac{i\class{askr-hl-4}{\Delta k}}{2\lambda}\sinh\lambda x\bigr]e^{i\class{askr-hl-4}{\Delta k}x/2}$, so $\class{askr-hl-2}{G}=1+\class{rf-accent}{\gamma}^2\sinh^2(\lambda x)/\lambda^2$.]{.rf-step data-askr-from="3"}
+
+:::
+
+::::
+
+::: rf-source
+O'Brien et al. 2014: Eq. (5) (from Yaakobi et al. 2013; sign of its right side corrected, see notes), the ansatz Eq. (6), Eqs. (9)–(18), (1)–(3), (26)–(27); rewritten in the KB's $e^{-i\omega t}$ convention. $\Phi(x,t)$ node flux, $a$ the cell length, $C_0$ the shunt capacitance per cell, $'$ and $\dot{}$ derivatives in $x$ and $t$, $\alpha_m$ self- and cross-phase shifts (not the KB's anharmonicity).
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+Where does the gain formula come from?
+:::
+
+::: notes
+Backup. Derivation, step by step (O'Brien et al. 2014, Eqs. 5–27, in the KB's convention).
+
+Step 0, the line. $\Phi(x,t)$ is the node flux along a line of cells of length $a$: series inductance $L$ with junction capacitance $C_J$, shunt $C_0$. The left side is the linear wave equation with the junctions' capacitance; the right side comes from the junction's current $I_c\sin(2\pi\Phi_J/\Phi_0)$ expanded to third order, the $-\tfrac{I_c}{6}\xi^3$ term of the KB's eq-mixing, with $\Phi_J\approx-a\Phi'$ across one cell (O'Brien et al. 2014, Eq. 5, taken from Yaakobi et al. 2013). The sign: Kirchhoff's current law at a node, with $I=I_c\sin(2\pi\Phi_J/\Phi_0)\approx\Phi_J/L-\Phi_J^3/(6I_c^2L^3)$ and $\Phi_J\approx-a\Phi'$, gives $-\tfrac{a^4}{2I_c^2L^3}\Phi''(\Phi')^2$ on the right. The minus is the junction's softening, the same sign as the $-\tfrac{I_c}{6}\xi^3$ term. arXiv v1 of O'Brien et al. prints "+" in Eq. (5); with their Eq. (8) as printed, "+" would give $A_p\propto e^{-i\alpha x}$, against their Eqs. (9) and (12), where $\alpha_p>0$, and against the negative $\Delta k_{\mathrm{NL}}$ of slide "Phase matching". We read it as a sign typo and write "−".
+
+Click 1, three waves. Pump, signal and idler, each a carrier $e^{i(k_mx-\omega_mt)}$ (the KB's time factor, along $+x$) times a slowly varying envelope: $|A_m''|\ll|k_mA_m'|$. The pump is strong and stays undepleted. Put this into the cubic term and keep only products at $\omega_s$ and $\omega_i$ (their Eq. 6 and the steps to Eqs. 9–11).
+
+Click 2, coupled modes. Two kinds of terms survive. Products like $|A_p|^2A_s$ shift each wave number: the self-phase shift $\alpha_p$ of the pump and the cross-phase shifts $\alpha_s$, $\alpha_i$, twice as large (Eqs. 12–18). Products like $A_p^2A_i^*$ couple the signal to the idler with the phase $e^{i(2k_p-k_i-k_s)x}$. Factoring out each wave's shifted carrier leaves the two equations with $\Delta k$ of their Eq. (26). We scale the envelopes so that the two couplings are equal, $\gamma=\sqrt{\kappa_s\kappa_i}$ in their notation; then $|a_s|^2-|a_i|^2$ is conserved.
+
+Click 3, solve. Write $a_s=u\,e^{i\Delta kx/2}$, $a_i^*=v\,e^{-i\Delta kx/2}$; the pair $(u,v)$ obeys a constant linear system whose eigenvalues are $\pm\lambda$, $\lambda^2=\gamma^2-(\Delta k/2)^2$ (their Eq. 27, where it is called $g$). With $a_i(0)=0$ this gives their Eq. (3) and $G=1+\gamma^2\sinh^2(\lambda x)/\lambda^2$. The figure: the three regimes, $\Delta k=0$ (exponential, $e^{2\gamma x}/4$ for large $x$), $|\Delta k|=2\gamma$ (quadratic, $1+(\gamma x)^2$), $|\Delta k|=4\gamma$ (oscillating).
+
+Transition: back to questions.
+
+Common misconception: "the coupled-mode equations are exact". They assume slow envelopes, an undepleted pump, and only three waves; harmonics of the pump and further sidebands (the KB's harmonic balance keeps them) and pump depletion near saturation are outside them.
+
+Convention: O'Brien et al. write $e^{i(kx+\omega t)}$. With the KB's $e^{-i\omega t}$ and waves along $+x$, each amplitude is their amplitude conjugated with $x\to-x$; the equations keep their form, with $i\kappa_s^*$ for their $i\kappa_s$, real because we drop dispersion in the coefficients.
+:::

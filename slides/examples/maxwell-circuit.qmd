@@ -1,0 +1,51 @@
+---
+title: From fields to a circuit
+description: How does a chip layout become the capacitances, frequencies and S-parameters of a circuit, and which solver gives which?
+---
+
+A lab-meeting talk of 19 slides and one backup, in English and Traditional Chinese. Its fields and capacitances are solved on the slides by the deck's own small 2D field solver; four slides ask the room before they answer, and the derivations are in the speaker notes.
+
+::: {.askr-example-preview}
+[![](../assets/examples/maxwell-circuit-cover-en-light.webp){.light-content alt=""}![](../assets/examples/maxwell-circuit-cover-en-dark.webp){.dark-content alt=""}](../maxwell-circuit/index.html "Play the preview"){.askr-example-play}
+:::
+
+::: {.askr-slides-actions role="group" aria-label="Fields to a circuit deck actions"}
+[Open the slides](../maxwell-circuit/index.html){.btn .askr-slides-action .askr-slides-action-primary}
+[Download the single file](../assets/maxwell-circuit-portable.html){.btn .askr-slides-action download=""}
+[Try the substrate slider](../maxwell-circuit/index.html#/dielectric){.btn .askr-slides-action}
+:::
+
+## Story line
+
+1. **Motivation**: One layout, three answers · Why not Q = CV with εA/d?
+2. **Intuition**: Parallel plate · Fringing · Dielectric
+3. **Theory**: Field equation · Capacitance matrix · Floating metal
+4. **Method**: Finite elements · Adaptive mesh
+5. **Solvers**: Problem types · Eigenmode · Driven
+6. **Choice**: Pick a solver
+7. **Discussion**: Three questions
+8. **Summary**: What to remember
+9. **References**: Sources
+10. **Backup**: Energy
+
+## Askr features
+
+- [Step stages](../authoring-motion.qmd#step-stage): each click fills the next matrix column, refines the mesh or turns over the next solver card.
+- [Scripted figures](../authoring-motion.qmd#scripted-figure): the potentials, field lines, meshes and capacitances are solved in the page by a small finite-element solver, and the readouts follow the sliders.
+- [Highlight colours](../authoring-motion.qmd#tokens): the potential, the capacitance to ground, the dielectric and the mesh each keep one colour in the equations and the figures, in every palette.
+- [Synced sliders](../controls.qmd#presenter-view): three slides let the room predict with a slider before the answer, and their sliders stay in step between the audience window and the presenter's preview.
+- [Still frames](../authoring-motion.qmd#still-frames): print, PDF and reduced motion show each figure's resting frame, which is the slide's answer.
+- [Header paths and footers](../authoring-quarto.qmd#headers-footers): the section sits in the header and the slide's question in the footer.
+- [Bilingual](../authoring-bilingual.qmd#paired-languages): both languages share slide IDs, so switching keeps your place.
+- [Single file](../delivery-portable.qmd#quarto-portable): both languages in one file that plays offline.
+
+## Palettes and modes
+
+Each link opens the deck in that palette and mode. While presenting, change both from the deck's toolbar.
+
+| Palette | Light | Dark |
+|---|---|---|
+| Spring Glass | [Light](../maxwell-circuit/index.html?theme=spring-glass&mode=light){aria-label="Spring Glass Light"} | [Dark](../maxwell-circuit/index.html?theme=spring-glass&mode=dark){aria-label="Spring Glass Dark"} |
+| Tech Slate | [Light](../maxwell-circuit/index.html?theme=tech-slate&mode=light){aria-label="Tech Slate Light"} | [Dark](../maxwell-circuit/index.html?theme=tech-slate&mode=dark){aria-label="Tech Slate Dark"} |
+| Nordic Calm | [Light](../maxwell-circuit/index.html?theme=nordic-calm&mode=light){aria-label="Nordic Calm Light"} | [Dark](../maxwell-circuit/index.html?theme=nordic-calm&mode=dark){aria-label="Nordic Calm Dark"} |
+| Coffee Terminal | [Light](../maxwell-circuit/index.html?theme=coffee-terminal&mode=light){aria-label="Coffee Terminal Light"} | [Dark](../maxwell-circuit/index.html?theme=coffee-terminal&mode=dark){aria-label="Coffee Terminal Dark"} |

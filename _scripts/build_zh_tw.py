@@ -164,10 +164,17 @@ def main() -> None:
         ROOT / "components" / "references.bib", child / "components" / "references.bib"
     )
     for slide_assets in (
+        Path("slides/deck-kit"),
+        # The example pages' styles, preview script and cover thumbnails.
+        Path("slides/assets"),
         Path("slides/floating-2q1c/assets"),
         Path("slides/motion-examples/assets"),
         Path("slides/ramsey/assets"),
         Path("slides/agent-round/assets"),
+        Path("slides/purcell-filter/assets"),
+        Path("slides/s21-linewidth/assets"),
+        Path("slides/four-wave-mixing/assets"),
+        Path("slides/maxwell-circuit/assets"),
     ):
         copy_required(ROOT / slide_assets, child / slide_assets)
     subprocess.run(["quarto", "render", str(child)], cwd=ROOT, check=True)

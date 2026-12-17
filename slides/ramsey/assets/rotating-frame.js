@@ -9,7 +9,7 @@
 // for φ_d = 0, and the state turns about −𝛀 at |𝛀| (SCQ Design,
 // microwave-qubit-drive). Speeds on screen are illustrative.
 (() => {
-  const kit = window.RamseyKit;
+  const kit = window.FigureKit;
   const Z = 0.42;
   const LAB_TURNS = 2.2; // turns per second on screen
   const DRIFT_TURNS = 0.09;

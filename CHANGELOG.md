@@ -5,6 +5,111 @@ derive from these entries; an Unreleased entry is not a published release.
 
 ## Unreleased
 
+## 0.21.0 — 2026-12-17
+
+### Added
+
+- Add the Gallery's third flagship motion deck "A notch where the qubit lives",
+  in English and Traditional Chinese (`slides/purcell-filter/`). Its 18 slides
+  and one backup explain the interferometric Purcell filter: why a faster
+  readout shortens the qubit's T₁, how a bandpass filter reshapes the
+  resonator's loss rate, how two paths make a transmission zero, and when a
+  notch beats a bandpass filter. Every figure is computed from SCQ Design
+  knowledge-base equations or from derivations given in the speaker notes,
+  four slides take audience input with sliders, and every slide has speaker
+  notes. The hosted deck links its single-file bilingual download, which plays
+  offline. The deck has its card on the Slides examples page and its own
+  example page in the Examples group of the Page List, in both languages, with
+  thumbnails of its cover and of "Put the zero on ω_q". (#151)
+- Add the Gallery's fourth flagship motion deck "Reading a resonance", in
+  English and Traditional Chinese (`slides/s21-linewidth/`). Its 19 slides and
+  one backup read one VNA sweep of a superconducting resonator: what S₂₁
+  compares, how a cable delay winds the data, how the normalised circle gives
+  the resonance, the linewidth and the split into coupling and internal loss,
+  why a tilted resonance needs the circle and not the magnitude alone, how
+  much noise a fit tolerates, and how a dark-matter haloscope uses the same
+  measurement. Magnitude, phase and IQ plane follow one shared frequency
+  cursor; every data point is synthetic, generated from the SCQ Design
+  knowledge-base model plus noise and fitted in the browser; seven slides take
+  audience input with sliders; every slide has speaker notes. The hosted deck
+  links its single-file bilingual download, which plays offline. The deck has
+  its card on the Slides examples page and its own example page in the
+  Examples group of the Page List, in both languages, with thumbnails of its
+  cover and of "Guess the cable". (#161)
+- Add the Gallery's fifth flagship motion deck "Borrowing from the pump", in
+  English and Traditional Chinese (`slides/four-wave-mixing/`). Its 18 slides
+  and one backup explain Josephson parametric amplification by four-wave
+  mixing: why the first amplifier sets a readout chain's noise, how the
+  junction's negative quartic turns two pump photons into a signal–idler pair,
+  why a resonant amplifier trades bandwidth for gain, how gain builds up along
+  a line of junctions as a chain of phasors, and why the gain stays small,
+  even with energy conserved, until resonant phase matching cancels the Kerr
+  mismatch. The phasor chain and the matched and mismatched growth are
+  computed from the coupled-mode model; every number is illustrative and every
+  formula outside the SCQ Design knowledge base is traced in the speaker notes
+  to a paper's equation or to a derivation there; six slides take audience
+  input with sliders or a switch; every slide has speaker notes. The hosted
+  deck links its single-file bilingual download, which plays offline. The deck
+  has its card on the Slides examples page and its own example page in the
+  Examples group of the Page List, in both languages, with thumbnails of its
+  cover and of "Same pump, two endings". (#165)
+- Add the Gallery's sixth flagship motion deck "From fields to a circuit",
+  in English and Traditional Chinese (`slides/maxwell-circuit/`). Its 19
+  slides and one backup follow a chip layout from Maxwell's equations to
+  circuit parameters: why εA/d misses almost all of a coplanar pad's
+  capacitance, how fringing fields and the substrate add to it, how one solve
+  per conductor fills the Maxwell capacitance matrix and how to read its
+  branch capacitors, how floating metal is eliminated, how a finite-element
+  mesh converges and where it must be fine, and which of the electrostatic,
+  eigenmode and driven solvers answers which design question. The fields and
+  capacitances on its slides are solved in the page by the deck's own small 2D
+  finite-element solver (`assets/field-solver.js`), with adaptive refinement;
+  `node slides/maxwell-circuit/check_solver.mjs` checks it against εA/d for
+  wide plates, the (ε_r+1)/2 substrate factor, a coplanar-waveguide formula
+  from the SCQ Design knowledge base and mesh convergence. Four slides ask the
+  room before they answer, three of them with sliders, and every slide has
+  speaker notes. The hosted deck links its single-file bilingual download,
+  which plays offline. The deck has its card on the Slides examples page and
+  its own example page in the Examples group of the Page List, in both
+  languages, with thumbnails of its cover and of "A dielectric pulls the field
+  in". (#163)
+
+### Changed
+
+- The Gallery site's page lists now open only the group that holds the current
+  page; every other group starts collapsed, in both languages. (#150)
+- The flagship decks share one figure helper and one stylesheet in
+  `slides/deck-kit/` (`figure-kit.js`, global `FigureKit`, and `deck.css`). The
+  Ramsey deck now loads them from there and looks and behaves as before.
+  `build_zh_tw.py` copies the kit into `zh-TW/`, and `build_2q1c_portable.py`
+  copies it into each portable build. (#151)
+- The Gallery's Slides examples page is a wall of cards, one per deck: a
+  thumbnail of its representative slide that follows light and dark, the
+  question the deck answers, and the Askr features it uses. Each deck (Ramsey,
+  agent round, Floating 2Q1C, the academic talk and the motion examples) has
+  its own page in an Examples group of the Page List, in both languages. A
+  page has a preview that loads the deck only when clicked and follows the
+  site's light or dark mode, the deck's actions, its story line, its features
+  linked to the Write pages, and the palette links that were on the examples
+  page. The old anchors such as `examples.html#ramsey` land on the matching
+  card. `_scripts/build_example_thumbnails.py` screenshots the thumbnails from
+  the rendered decks. (#149)
+- `slides/deck-kit/` gains the helpers a second deck needed: complex numbers,
+  plot axes and planes, dot series, arrows, and the cover's notes. The
+  predict-then-reveal panel moves into `deck.css` as `rf-ask-split`,
+  `rf-ask-panel`, `rf-ask`, `rf-ask-answer`, `rf-control-grid`, `rf-readouts`
+  and `rf-vote`. The Purcell filter deck now uses them and looks and behaves as
+  before. (#161)
+
+### Fixed
+
+- The offline single file now renders every formula in its own font with no
+  network. It embeds every MathJax NewCM font range (pinned and hash-checked)
+  instead of the few ranges it carried before, so rarely used symbols no
+  longer fall back to another font. Files grow by about 5 MB;
+  past 16 MiB the packager only warns, and the gallery needs the Claude
+  artifact build. (#146)
+
 ## 0.20.0 — 2026-12-17
 
 ### Added

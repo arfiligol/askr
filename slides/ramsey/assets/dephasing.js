@@ -22,7 +22,7 @@
 // seeded noise realizations for the noise part; the faint arrows are 24
 // members.
 (() => {
-  const kit = window.RamseyKit;
+  const kit = window.FigureKit;
   const COUNT_FADE = 48;
   const COUNT_ECHO = 24;
   const lorentzian = (gamma, count = COUNT_FADE) => Array.from({ length: count }, (_, k) => gamma * Math.tan(Math.PI * ((k + 0.5) / count - 0.5)));

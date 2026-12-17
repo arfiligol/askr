@@ -1,0 +1,49 @@
+---
+title: From LC levels to Ramsey fringes
+description: How can a measurement that only ever reads 0 or 1 tell us a qubit's frequency, and how long it keeps its phase?
+---
+
+A lab-meeting talk of 18 slides and one backup, in English and Traditional Chinese, with derivations in the speaker notes.
+
+::: {.askr-example-preview}
+[![](../assets/examples/ramsey-cover-en-light.webp){.light-content alt=""}![](../assets/examples/ramsey-cover-en-dark.webp){.dark-content alt=""}](../ramsey/index.html "Play the preview"){.askr-example-play}
+:::
+
+::: {.askr-slides-actions role="group" aria-label="Ramsey deck actions"}
+[Open the slides](../ramsey/index.html){.btn .askr-slides-action .askr-slides-action-primary}
+[Download the single file](../assets/ramsey-portable.html){.btn .askr-slides-action download=""}
+[Try the Ramsey slide](../ramsey/index.html#/phase-becomes-population){.btn .askr-slides-action}
+:::
+
+## Story line
+
+1. **Motivation**: One curve, three readings · Sixty years of the same trick
+2. **Theory**: LC oscillator · Quantization · Anharmonicity · Qubit picture
+3. **Control**: Rotating frame · Rabi
+4. **Measurement**: Single shots · Ramsey
+5. **Noise**: Dephasing · Echo
+6. **Discussion**: Three questions
+7. **Summary**: What to remember
+8. **References**: Sources
+9. **Backup**: CPMG
+
+## Askr features
+
+- [Step stages](../authoring-motion.qmd#step-stage): each fragment moves a figure to its next state.
+- [Scripted figures](../authoring-motion.qmd#scripted-figure): computed figures start with their slide, stop when it leaves and replay when it returns.
+- [Highlight colours](../authoring-motion.qmd#tokens): a term in an equation and its object in the figure share one colour in every palette.
+- [Still frames](../authoring-motion.qmd#still-frames): print, PDF and reduced motion show each figure's resting frame.
+- [Header paths and footers](../authoring-quarto.qmd#headers-footers): the section sits in the header and the slide's question in the footer.
+- [Bilingual](../authoring-bilingual.qmd#paired-languages): both languages share slide IDs, so switching keeps your place.
+- [Single file](../delivery-portable.qmd#quarto-portable): both languages in one file that plays offline.
+
+## Palettes and modes
+
+Each link opens the deck in that palette and mode. While presenting, change both from the deck's toolbar.
+
+| Palette | Light | Dark |
+|---|---|---|
+| Spring Glass | [Light](../ramsey/index.html?theme=spring-glass&mode=light){aria-label="Spring Glass Light"} | [Dark](../ramsey/index.html?theme=spring-glass&mode=dark){aria-label="Spring Glass Dark"} |
+| Tech Slate | [Light](../ramsey/index.html?theme=tech-slate&mode=light){aria-label="Tech Slate Light"} | [Dark](../ramsey/index.html?theme=tech-slate&mode=dark){aria-label="Tech Slate Dark"} |
+| Nordic Calm | [Light](../ramsey/index.html?theme=nordic-calm&mode=light){aria-label="Nordic Calm Light"} | [Dark](../ramsey/index.html?theme=nordic-calm&mode=dark){aria-label="Nordic Calm Dark"} |
+| Coffee Terminal | [Light](../ramsey/index.html?theme=coffee-terminal&mode=light){aria-label="Coffee Terminal Light"} | [Dark](../ramsey/index.html?theme=coffee-terminal&mode=dark){aria-label="Coffee Terminal Dark"} |

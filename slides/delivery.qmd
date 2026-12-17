@@ -8,7 +8,7 @@ Writing and delivering are two separate choices. Writing decides how you edit th
 ::: {#offline-backup .callout-important}
 ## For an important talk, carry an offline backup
 
-Whatever your main delivery is, always carry a fully offline single file as a backup. It needs no network, no CDN and no site, and it opens from a USB stick or the laptop itself. Slides, figures and math work offline; fallback fonts may appear for rare symbols.
+Whatever your main delivery is, always carry the offline single file as a backup. Everything the deck needs is inside the file: slides, figures and every math font. It needs no network, no CDN and no site, and it opens from a USB stick or the laptop itself. It looks the same with or without a connection.
 :::
 
 ## Compare the formats
@@ -24,7 +24,7 @@ Whatever your main delivery is, always carry a fully offline single file as a ba
 
 ## Choose by the situation
 
-- **Default: the [offline single file](delivery-portable.qmd).** It is the most stable path. The bundled versions are pinned and verified by SHA-256, it opens with no network and no npm package or CDN, slides, figures and math work offline (fallback fonts may appear for rare symbols), and it also displays in sandboxed viewers such as Claude's artifact gallery.
+- **Start with the [offline single file](delivery-portable.qmd).** The packager verifies pinned assets by SHA-256 and embeds all MathJax NewCM font ranges. Playback needs no network. For files over 16 MiB, use the [Claude Artifacts template](delivery-artifact.qmd) to write a separate gallery edition for Claude.
 - The deck lives next to an article and the audience can open a URL: use the [site](delivery-site.qmd).
 - An AI agent should publish the deck directly to Claude's artifact gallery: use the [Claude Artifacts](delivery-artifact.qmd). Its file contains no third-party code, so the agent can read and publish it, but viewing needs the network and the CDN. Write it directly from the template; a Quarto deck is not converted into it.
 - For a ChatGPT gallery, [publish the portable file on Sites](delivery-sites.qmd).

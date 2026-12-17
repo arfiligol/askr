@@ -1,0 +1,53 @@
+---
+title: Reading a resonance
+description: How can one VNA sweep tell us a resonator's frequency, its linewidth, and whether its loss is its own or the coupling's?
+---
+
+A lab-meeting talk of 19 slides and one backup, in English and Traditional Chinese. Seven slides ask the room before they answer, every data point is synthetic, and the derivations are in the speaker notes.
+
+::: {.askr-example-preview}
+[![](../assets/examples/s21-linewidth-cover-en-light.webp){.light-content alt=""}![](../assets/examples/s21-linewidth-cover-en-dark.webp){.dark-content alt=""}](../s21-linewidth/index.html "Play the preview"){.askr-example-play}
+:::
+
+::: {.askr-slides-actions role="group" aria-label="S21 linewidth deck actions"}
+[Open the slides](../s21-linewidth/index.html){.btn .askr-slides-action .askr-slides-action-primary}
+[Download the single file](../assets/s21-linewidth-portable.html){.btn .askr-slides-action download=""}
+[Try the cable delay slider](../s21-linewidth/index.html#/guess-cable){.btn .askr-slides-action}
+:::
+
+## Story line
+
+1. **Motivation**: One sweep, four numbers · Why the linewidth matters
+2. **Measurement**: Reference planes · IQ plane · Cable delay
+3. **Resonance**: Normalisation · Linewidth
+4. **Loss**: Internal and coupling
+5. **Mismatch**: Complex coupling
+6. **Fitting**: Circle fit · Noise
+7. **Application**: Haloscope
+8. **Habits**: Write it down
+9. **Discussion**: Three questions
+10. **Summary**: What to remember
+11. **References**: Sources
+12. **Backup**: Phasor convention
+
+## Askr features
+
+- [Step stages](../authoring-motion.qmd#step-stage): each click runs the next move of the fit, the next card or the answer.
+- [Scripted figures](../authoring-motion.qmd#scripted-figure): the sweep is generated from the knowledge base's model plus noise and fitted in the browser; magnitude, phase and the IQ plane follow one frequency cursor, which you can drag on either plot.
+- [Highlight colours](../authoring-motion.qmd#tokens): the resonance, the coupling loss, the internal loss and the measurement chain each keep one colour in the equations and the figures, in every palette.
+- [Synced sliders](../controls.qmd#presenter-view): seven slides let the room predict before the answer, and their sliders stay in step between the audience window and the presenter's preview.
+- [Still frames](../authoring-motion.qmd#still-frames): print, PDF and reduced motion show each figure's resting frame, which is the slide's answer.
+- [Header paths and footers](../authoring-quarto.qmd#headers-footers): the section sits in the header and the slide's question in the footer.
+- [Bilingual](../authoring-bilingual.qmd#paired-languages): both languages share slide IDs, so switching keeps your place.
+- [Single file](../delivery-portable.qmd#quarto-portable): both languages in one file that plays offline.
+
+## Palettes and modes
+
+Each link opens the deck in that palette and mode. While presenting, change both from the deck's toolbar.
+
+| Palette | Light | Dark |
+|---|---|---|
+| Spring Glass | [Light](../s21-linewidth/index.html?theme=spring-glass&mode=light){aria-label="Spring Glass Light"} | [Dark](../s21-linewidth/index.html?theme=spring-glass&mode=dark){aria-label="Spring Glass Dark"} |
+| Tech Slate | [Light](../s21-linewidth/index.html?theme=tech-slate&mode=light){aria-label="Tech Slate Light"} | [Dark](../s21-linewidth/index.html?theme=tech-slate&mode=dark){aria-label="Tech Slate Dark"} |
+| Nordic Calm | [Light](../s21-linewidth/index.html?theme=nordic-calm&mode=light){aria-label="Nordic Calm Light"} | [Dark](../s21-linewidth/index.html?theme=nordic-calm&mode=dark){aria-label="Nordic Calm Dark"} |
+| Coffee Terminal | [Light](../s21-linewidth/index.html?theme=coffee-terminal&mode=light){aria-label="Coffee Terminal Light"} | [Dark](../s21-linewidth/index.html?theme=coffee-terminal&mode=dark){aria-label="Coffee Terminal Dark"} |

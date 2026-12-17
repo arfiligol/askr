@@ -8,7 +8,7 @@ description: 比較 Askr 簡報可以交付到哪裡，並選出適合觀眾的�
 ::: {#offline-backup .callout-important}
 ## 重要的簡報，請隨身備一份離線檔
 
-不論主要用哪種方式交付，都請隨身備一個完全離線的單檔當備案。它不需要網路、不需要 CDN、也不需要網站，從隨身碟或筆電本機就能開啟。投影片、圖與公式都能離線使用；罕見符號可能改用備用字型。
+不論主要用哪種方式交付，都請隨身備一份離線單檔當備案。簡報需要的一切都在檔案裡：投影片、圖，以及每一個數學字型。它不需要網路、不需要 CDN、也不需要網站，從隨身碟或筆電本機就能開啟，有沒有網路顯示都一樣。
 :::
 
 ## 比較交付方式
@@ -24,7 +24,7 @@ description: 比較 Askr 簡報可以交付到哪裡，並選出適合觀眾的�
 
 ## 依情境選擇
 
-- **預設：[離線單檔](delivery-portable.qmd)。** 這是最穩定的方式。內含版本固定並以 SHA-256 驗證，不需要網路，也不依賴任何 npm 套件或 CDN，投影片、圖與公式都能離線使用（罕見符號可能改用備用字型），在沙箱檢視器（例如 Claude 成品集）中同樣能顯示。
+- **預設選用[離線單檔](delivery-portable.qmd)。** 封裝器會驗證固定版本的資源，並內嵌全部 MathJax NewCM 字型。播放時不需要網路。若檔案超過 16 MiB，請用 [Claude Artifacts 範本](delivery-artifact.qmd)另寫成品版。
 - 簡報跟文章放在一起，而且觀眾能開網址：用[網站](delivery-site.qmd)。
 - 要讓 AI Agent 直接把簡報發布到 Claude 成品集：用 [Claude Artifacts](delivery-artifact.qmd)。它的檔案不含第三方程式碼，Agent 讀得完也能發布，但觀看時需要網路與 CDN。請直接從樣板撰寫；Quarto 簡報不會轉換成它。
 - 要在 ChatGPT 作品集展示簡報，請[用 Sites 發布離線檔](delivery-sites.qmd)。

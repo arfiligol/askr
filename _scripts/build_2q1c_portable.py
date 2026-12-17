@@ -4,7 +4,7 @@
 This is an explicit preview command. The regular Gallery build does not call
 it or fetch packages. It uses the already-rendered `_site` for Reveal.js and
 prepares exact hash-pinned build assets. For each deck in `DECKS` (the 2Q1C
-lesson and the two flagship motion decks) it renders temporary self-contained
+lesson and the flagship motion decks) it renders temporary self-contained
 copies of the two language sources, packages each starting locale, and
 refreshes the hosted slide pages with their export links. It also builds the
 HTML starter zip and its packaged example.
@@ -17,6 +17,7 @@ import json
 import os
 import re
 import subprocess
+import sys
 import tempfile
 from dataclasses import dataclass
 from pathlib import Path
@@ -30,6 +31,8 @@ from package_slides import parse_tags, section_ids
 STARTER_ZIP_FILENAME = "askr-slides-html-starter.zip"
 STARTER_EXAMPLE_FILENAME = "askr-slides-html-example.html"
 LOCALES = ("en", "zh-TW")
+# Figure helpers and layout styles that the flagship decks load from `slides/`.
+DECK_KIT = Path("slides/deck-kit")
 
 
 def slides_assets(locale: str) -> Path:
@@ -78,6 +81,24 @@ DECKS = (
     PortableDeck(
         "agent-round", "agent-round", "index.html", "agent-round-portable.html"
     ),
+    PortableDeck(
+        "purcell-filter", "purcell-filter", "index.html", "purcell-filter-portable.html"
+    ),
+    PortableDeck(
+        "s21-linewidth", "s21-linewidth", "index.html", "s21-linewidth-portable.html"
+    ),
+    PortableDeck(
+        "four-wave-mixing",
+        "four-wave-mixing",
+        "index.html",
+        "four-wave-mixing-portable.html",
+    ),
+    PortableDeck(
+        "maxwell-circuit",
+        "maxwell-circuit",
+        "index.html",
+        "maxwell-circuit-portable.html",
+    ),
 )
 
 
@@ -95,6 +116,8 @@ def validate_site(root: Path) -> None:
         root / "_scripts/prepare_slides_assets.py",
         root / "_scripts/package_slides.py",
         root / "_scripts/add_slides_export.lua",
+        root / DECK_KIT / "figure-kit.js",
+        root / DECK_KIT / "deck.css",
     ]
     for path in required:
         if not path.is_file():
@@ -127,6 +150,7 @@ def make_temp_project(
     copied = project / "slides" / deck.folder / "index.qmd"
     copied.parent.mkdir(parents=True)
     copy_required(source.parent / "assets", copied.parent / "assets")
+    copy_required(root / DECK_KIT, project / DECK_KIT)
     qmd_text = source.read_text(encoding="utf-8")
     qmd_text = mark_counterpart_external(qmd_text, locale)
     copied.write_text(qmd_text, encoding="utf-8")
@@ -402,6 +426,8 @@ def package_locale(
         raise SystemExit(
             result.stderr.strip() or f"packager exited {result.returncode}"
         )
+    # A warning (a file over the viewer limit) is on stderr even on success.
+    print(result.stderr, end="", file=sys.stderr, flush=True)
     print(result.stdout, end="", flush=True)
     return json.loads(result.stdout)
 

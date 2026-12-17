@@ -1,0 +1,50 @@
+---
+title: A notch where the qubit lives
+description: How can a readout resonator let its photons out quickly without draining the qubit through the same line?
+---
+
+A lab-meeting talk of 18 slides and one backup, in English and Traditional Chinese. Four slides ask the room before they answer, and the derivations are in the speaker notes.
+
+::: {.askr-example-preview}
+[![](../assets/examples/purcell-filter-cover-en-light.webp){.light-content alt=""}![](../assets/examples/purcell-filter-cover-en-dark.webp){.dark-content alt=""}](../purcell-filter/index.html "Play the preview"){.askr-example-play}
+:::
+
+::: {.askr-slides-actions role="group" aria-label="Purcell filter deck actions"}
+[Open the slides](../purcell-filter/index.html){.btn .askr-slides-action .askr-slides-action-primary}
+[Download the single file](../assets/purcell-filter-portable.html){.btn .askr-slides-action download=""}
+[Try the zero slider](../purcell-filter/index.html#/zero-on-qubit){.btn .askr-slides-action}
+:::
+
+## Story line
+
+1. **Motivation**: Faster readout, shorter T₁ · Fifteen years of filters
+2. **Theory**: Purcell decay · Bandpass filter
+3. **Interference**: Transmission zero · Poles and zeros
+4. **Device**: Intrinsic notch
+5. **Design**: Passbands · Bandpass or notch
+6. **Discussion**: Three questions
+7. **Summary**: What to remember
+8. **References**: Sources
+9. **Backup**: Derivation
+
+## Askr features
+
+- [Step stages](../authoring-motion.qmd#step-stage): each click adds the next probe, path or answer to the figure.
+- [Scripted figures](../authoring-motion.qmd#scripted-figure): every curve is computed from the knowledge base's model, and the readouts follow the sliders.
+- [Highlight colours](../authoring-motion.qmd#tokens): the qubit, the readout resonator, the filter and the notch each keep one colour in the equations and the figures, in every palette.
+- [Synced sliders](../controls.qmd#presenter-view): four slides let the room predict before the answer, and their sliders stay in step between the audience window and the presenter's preview.
+- [Still frames](../authoring-motion.qmd#still-frames): print, PDF and reduced motion show each figure's resting frame, which is the slide's answer.
+- [Header paths and footers](../authoring-quarto.qmd#headers-footers): the section sits in the header and the slide's question in the footer.
+- [Bilingual](../authoring-bilingual.qmd#paired-languages): both languages share slide IDs, so switching keeps your place.
+- [Single file](../delivery-portable.qmd#quarto-portable): both languages in one file that plays offline.
+
+## Palettes and modes
+
+Each link opens the deck in that palette and mode. While presenting, change both from the deck's toolbar.
+
+| Palette | Light | Dark |
+|---|---|---|
+| Spring Glass | [Light](../purcell-filter/index.html?theme=spring-glass&mode=light){aria-label="Spring Glass Light"} | [Dark](../purcell-filter/index.html?theme=spring-glass&mode=dark){aria-label="Spring Glass Dark"} |
+| Tech Slate | [Light](../purcell-filter/index.html?theme=tech-slate&mode=light){aria-label="Tech Slate Light"} | [Dark](../purcell-filter/index.html?theme=tech-slate&mode=dark){aria-label="Tech Slate Dark"} |
+| Nordic Calm | [Light](../purcell-filter/index.html?theme=nordic-calm&mode=light){aria-label="Nordic Calm Light"} | [Dark](../purcell-filter/index.html?theme=nordic-calm&mode=dark){aria-label="Nordic Calm Dark"} |
+| Coffee Terminal | [Light](../purcell-filter/index.html?theme=coffee-terminal&mode=light){aria-label="Coffee Terminal Light"} | [Dark](../purcell-filter/index.html?theme=coffee-terminal&mode=dark){aria-label="Coffee Terminal Dark"} |

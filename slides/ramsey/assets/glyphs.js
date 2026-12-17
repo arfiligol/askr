@@ -3,7 +3,7 @@
 // ramsey, fan or echo. The motion is slow and quiet; still views show the
 // resting icon.
 (() => {
-  const kit = window.RamseyKit;
+  const kit = window.FigureKit;
   const PERIOD = 5; // seconds per loop
 
   const sphere = (root, ctx) => kit.drawBloch(root, ctx, { cx: 44, cy: 48, r: 34, axes: false, poles: false, meridian: false });
