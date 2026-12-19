@@ -4,6 +4,8 @@ subtitle: "Still Quarto's presentation"
 jupyter: python3
 execute:
   echo: true
+resources:
+  - figure-relations.json
 ---
 
 Quarto keeps its native columns, figures and captions. The optional
@@ -198,3 +200,38 @@ uses `.askr-wide-figure` to keep its natural size and scroll horizontally. A
 floating viewer can zoom, but does not replace readable labels or logical
 grouping. Redraw a diagram if its labels or relationships remain hard to
 follow; do not shrink its text to force a poster into a column.
+
+## Concept relationships {#concept-graph}
+
+::: {.callout-note collapse="true"}
+## Related concepts
+
+::: {.askr-graph data-askr-graph-src="figure-relations.json" data-askr-graph-current="figure"}
+Before this topic, read [Prose](prose.qmd). Next, explore the [Figure viewer](#mermaid-viewer).
+:::
+
+::: {.askr-mermaid-view view-label="View diagram"}
+```{mermaid}
+flowchart LR
+  Prose --> Figures --> Viewer[Figure viewer]
+```
+:::
+:::
+
+The graph button loads the language-specific JSON on demand. Set
+`data-askr-graph-src` relative to the HTML page and
+`data-askr-graph-current` to the current node ID. Each node has a unique
+`id`, `title`, string arrays `categories` and `tools`, and an optional
+`href` relative to the JSON file. Omit the URL for concepts without pages.
+Edges use `from` and `to` IDs, from prerequisite to successor. Keep ordinary
+links in the block for readers without JavaScript. Add the JSON file to
+Quarto's `resources` to publish it with the page. See
+[the example data](figure-relations.json).
+
+Place this block in the article or inside a collapsible callout. Serve the JSON and links from the same HTTP or HTTPS origin as the page.
+
+```markdown
+::: {.askr-graph data-askr-graph-src="figure-relations.json" data-askr-graph-current="figure"}
+Before this topic, read [Prose](prose.qmd). Next, explore the [Figure viewer](#mermaid-viewer).
+:::
+```
