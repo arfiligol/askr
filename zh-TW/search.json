@@ -592,7 +592,7 @@
     "href": "slides/delivery-artifact.html#make",
     "title": "Claude Artifacts",
     "section": "直接撰寫成品",
-    "text": "直接撰寫成品\n\n下載對應 Askr 版本的樣板。以下範例固定使用 0.21.0。\ncurl -fsSL -o talk-claude.html https://cdn.jsdelivr.net/npm/askr-slides@0.21.0/dist/artifact-template.html\n讀完樣板，填寫頁面描述並更新 &lt;title&gt;，再把 .reveal .slides 中的四個 &lt;section&gt; 換成自己的投影片，保留穩定的 ID、頁首路徑、頁尾問題與講者備註。投影片語法參考獨立 HTML 教學，動畫參考動態與時間軸。需要 Plotly 時，啟用固定版本的腳本。\nReveal.js、MathJax 與 Askr runtime 維持固定版本的 CDN 網址。依各自的教學另外撰寫 Quarto 與離線來源，再依離線流程封裝。\n比較各版本的投影片順序、標題、公式、圖表、備註與主題設定。在各自支援的檢視器測試互動。",
+    "text": "直接撰寫成品\n\n下載對應 Askr 版本的樣板。以下範例固定使用 0.21.1。\ncurl -fsSL -o talk-claude.html https://cdn.jsdelivr.net/npm/askr-slides@0.21.1/dist/artifact-template.html\n讀完樣板，填寫頁面描述並更新 &lt;title&gt;，再把 .reveal .slides 中的四個 &lt;section&gt; 換成自己的投影片，保留穩定的 ID、頁首路徑、頁尾問題與講者備註。投影片語法參考獨立 HTML 教學，動畫參考動態與時間軸。需要 Plotly 時，啟用固定版本的腳本。\nReveal.js、MathJax 與 Askr runtime 維持固定版本的 CDN 網址。依各自的教學另外撰寫 Quarto 與離線來源，再依離線流程封裝。\n比較各版本的投影片順序、標題、公式、圖表、備註與主題設定。在各自支援的檢視器測試互動。",
     "crumbs": [
       "簡報",
       "交付",
@@ -994,7 +994,7 @@
     "href": "components/prose.html#link-previews",
     "title": "內文",
     "section": "連結預覽",
-    "text": "連結預覽\n將游標移到角頻率、以鍵盤聚焦或用觸控點一下，就能先看公式與摘要。可從卡片開啟完整頁面，或按 Escape、點卡片外關閉。\n作者用 [連結文字](mathematics.qmd){.askr-preview} 啟用預覽，在目標頁用 ::: {.askr-link-summary} 標記一小段摘要。摘要可包含文字、清單和公式。要預覽的公式請直接放在段落或清單項目中。即使目標頁使用 Quarto 的其他公式排版方式，預覽卡片也會用 MathJax 顯示公式。Askr 會沿用目前頁面的 MathJax 設定，需要時才載入 MathJax。如果預覽無法載入，仍可循連結閱讀完整頁面。同站目標未提供摘要時，連結照常開啟，例如標題範例。",
+    "text": "連結預覽\n將游標移到角頻率、以鍵盤聚焦或用觸控點一下，就能先看公式與摘要。可從卡片開啟完整頁面，或按 Escape、點卡片外關閉。\n作者用 [連結文字](mathematics.qmd){.askr-preview} 啟用預覽，在目標頁用 ::: {.askr-link-summary} 標記一小段摘要。摘要可包含文字、清單和公式。要預覽的公式請直接放在段落或清單項目中。即使目標頁使用 Quarto 的其他公式排版方式，預覽卡片也會用 MathJax 顯示公式。Askr 會沿用目前頁面的 MathJax 設定，需要時才載入 MathJax。如果預覽無法載入，仍可循連結閱讀完整頁面。同站目標未提供摘要時，連結照常開啟，例如標題範例。\n\n同頁定義\n在相機影像中，\\(y\\) 往下增加。 在座標圖上，\\(y\\) 往上增加。\n每個定義都要有獨立的 ID。用 [$y$](#image-y){.askr-preview} 連到以 ::: {#image-y .askr-link-summary} 開頭的區塊。停用 JavaScript 時，仍能循連結閱讀定義。\n\n影像列號（垂直像素座標）。原點下方一個像素處，\\(y=1\\)。\n\n\n縱座標（垂直座標）。原點下方一個單位處，\\(y=-1\\)。",
     "crumbs": [
       "元件",
       "正文"
@@ -1824,7 +1824,7 @@
     "href": "slides/authoring-quarto.html#安裝-askr-並準備教材資料夾",
     "title": "Quarto 專案",
     "section": "1. 安裝 Askr 並準備教材資料夾",
-    "text": "1. 安裝 Askr 並準備教材資料夾\n在 Quarto 專案目錄安裝正式版擴充套件，並建立教材與本機圖片資料夾。\nquarto add arfiligol/askr@v0.21.0 --no-prompt\nmkdir -p lesson/assets\n下載浮接電路 SVG 到 lesson/assets/，並命名為 circuit.svg。圖片與教材放在一起，發布文章、簡報及其資源資料夾時就能一併攜帶。",
+    "text": "1. 安裝 Askr 並準備教材資料夾\n在 Quarto 專案目錄安裝正式版擴充套件，並建立教材與本機圖片資料夾。\nquarto add arfiligol/askr@v0.21.1 --no-prompt\nmkdir -p lesson/assets\n下載浮接電路 SVG 到 lesson/assets/，並命名為 circuit.svg。圖片與教材放在一起，發布文章、簡報及其資源資料夾時就能一併攜帶。",
     "crumbs": [
       "簡報",
       "寫作",
@@ -2022,7 +2022,7 @@
     "href": "slides/delivery-portable.html#限制",
     "title": "離線單檔",
     "section": "限制",
-    "text": "限制\n\n穩定優先於大小。 檔案內嵌 MathJax NewCM 的每一個字型範圍，而不只是公式用到的範圍，所以每個公式在任何電腦、有沒有網路都用同一個字型顯示。檔案約增加 5 MB。封裝器發現檔案超過 Claude 成品集 16 MiB 的上限時只會提醒，仍會寫出檔案；要放進成品集，請改用 Claude 成品版。\n是快照。 檔案是封裝當下的建置結果。要修改請改來源檔，再封裝一次。\n只接受雙語成對輸入。 封裝器不接受單語簡報（見上方流程）。單語簡報可以建置並作為一般頁面分享，但不能走這條流程。需要單語封裝請另提功能需求，不要複製假翻譯來湊成對。\n腳本在原始碼庫。 quarto add arfiligol/askr@v0.21.0 安裝的是 extension（兩種格式及其執行環境）。準備與封裝腳本在 Askr 原始碼庫，文件站也是用它們建置下載檔；安裝 extension 並不會取得這些腳本。\n建置環境。 資源準備與封裝目前需要 Quarto 1.11.9，以及 Python 3 與 npm。\n網路。 投影片連往外部網站的連結仍需要網路。\n\n\n在沙箱檢視器中檢視\n同一份檔案也能在沙箱檢視器（例如 Claude 成品集）中開啟。這類檢視器會擋下從 data: 網址載入的樣式表與 script、彈出視窗，以及連到其他網站的請求。因此封裝器把每份樣式表寫成 inline &lt;style&gt;，把 MathJax 的 boldsymbol 與 html 擴充以 inline script 執行並標示為已載入（不再下載任何東西），語音 Worker 則在檔案開啟時改由 blob: 網址啟動。若產出仍有從 data: 或 blob: 網址載入的樣式表或 script，封裝會失敗並說明原因。\n在這類檢視器中，版面、公式（含 \\class 強調色）、動畫，以及語言與主題控制都能使用。若檢視器也禁止 Worker，公式仍會排版，只是沒有語音描述。講者檢視需要彈出視窗，所以按鈕只會顯示提示；要帶講者備註放映，請直接用瀏覽器開啟檔案。檢視器也限制單檔不得超過 16 MiB，輸出超過時封裝器會警告。每個數學字型都以字型記錄內嵌在行內 &lt;style&gt; 裡，MathJax 的字型範圍檔也以行內方式執行，所以在這類檢視器中，公式不需要網路。\n要把簡報發布成 Claude 成品（檔案必須小到 Agent 讀得完），請改用 Claude 成品版：它從 CDN 載入函式庫，不內嵌。",
+    "text": "限制\n\n穩定優先於大小。 檔案內嵌 MathJax NewCM 的每一個字型範圍，而不只是公式用到的範圍，所以每個公式在任何電腦、有沒有網路都用同一個字型顯示。檔案約增加 5 MB。封裝器發現檔案超過 Claude 成品集 16 MiB 的上限時只會提醒，仍會寫出檔案；要放進成品集，請改用 Claude 成品版。\n是快照。 檔案是封裝當下的建置結果。要修改請改來源檔，再封裝一次。\n只接受雙語成對輸入。 封裝器不接受單語簡報（見上方流程）。單語簡報可以建置並作為一般頁面分享，但不能走這條流程。需要單語封裝請另提功能需求，不要複製假翻譯來湊成對。\n腳本在原始碼庫。 quarto add arfiligol/askr@v0.21.1 安裝的是 extension（兩種格式及其執行環境）。準備與封裝腳本在 Askr 原始碼庫，文件站也是用它們建置下載檔；安裝 extension 並不會取得這些腳本。\n建置環境。 資源準備與封裝目前需要 Quarto 1.11.9，以及 Python 3 與 npm。\n網路。 投影片連往外部網站的連結仍需要網路。\n\n\n在沙箱檢視器中檢視\n同一份檔案也能在沙箱檢視器（例如 Claude 成品集）中開啟。這類檢視器會擋下從 data: 網址載入的樣式表與 script、彈出視窗，以及連到其他網站的請求。因此封裝器把每份樣式表寫成 inline &lt;style&gt;，把 MathJax 的 boldsymbol 與 html 擴充以 inline script 執行並標示為已載入（不再下載任何東西），語音 Worker 則在檔案開啟時改由 blob: 網址啟動。若產出仍有從 data: 或 blob: 網址載入的樣式表或 script，封裝會失敗並說明原因。\n在這類檢視器中，版面、公式（含 \\class 強調色）、動畫，以及語言與主題控制都能使用。若檢視器也禁止 Worker，公式仍會排版，只是沒有語音描述。講者檢視需要彈出視窗，所以按鈕只會顯示提示；要帶講者備註放映，請直接用瀏覽器開啟檔案。檢視器也限制單檔不得超過 16 MiB，輸出超過時封裝器會警告。每個數學字型都以字型記錄內嵌在行內 &lt;style&gt; 裡，MathJax 的字型範圍檔也以行內方式執行，所以在這類檢視器中，公式不需要網路。\n要把簡報發布成 Claude 成品（檔案必須小到 Agent 讀得完），請改用 Claude 成品版：它從 CDN 載入函式庫，不內嵌。",
     "crumbs": [
       "簡報",
       "交付",
@@ -2439,7 +2439,7 @@
     "href": "usage/add-askr.html",
     "title": "安裝 Askr",
     "section": "",
-    "text": "目前版本為 0.21.0。文件使用 askr-html，簡報使用 askr-revealjs。\n安裝後的擴充套件位於 _extensions/arfiligol/askr。Askr 不會從 CDN 載入字型、圖示或樣式。\n若要升級，請安裝較新的標籤版本，並重新建置專案。將更新後的 _extensions 複本提交至專案。請重新安裝經審查的標籤版本，不要直接編輯 _extensions/arfiligol/askr 內的檔案。",
+    "text": "目前版本為 0.21.1。文件使用 askr-html，簡報使用 askr-revealjs。\n安裝後的擴充套件位於 _extensions/arfiligol/askr。Askr 不會從 CDN 載入字型、圖示或樣式。\n若要升級，請安裝較新的標籤版本，並重新建置專案。將更新後的 _extensions 複本提交至專案。請重新安裝經審查的標籤版本，不要直接編輯 _extensions/arfiligol/askr 內的檔案。",
     "crumbs": [
       "使用",
       "安裝 Askr"
@@ -2450,7 +2450,7 @@
     "href": "usage/add-askr.html#quarto-相容性",
     "title": "安裝 Askr",
     "section": "Quarto 相容性",
-    "text": "Quarto 相容性\nAskr 0.21.0 支援穩定版 Quarto &gt;=1.9.38 &lt;1.12。圖集與發布流程使用 Quarto 1.11.9。\n既有專案可先安裝 Quarto 1.11.9，用 quarto --version 確認版本。Mac 上的 Quarto 1.11 需要 macOS 12 或更新版本。接著執行上方的 Askr 安裝指令，再用 quarto preview 檢查網站。你也可以沿用支援範圍內的 Quarto 版本來更新 Askr。\n設定 respect-user-color-scheme: true 可依照讀者的系統偏好選擇配色。若使用 RequireJS 相容設定，請設定 smooth-scroll: false。這些是由使用專案選擇的選項；Askr 格式預設值不變。\n選用的 Logout 與圖片檢視器仍保留原有設定方式。設定與權責範圍請見受保護文件與登出及圖片檢視器。",
+    "text": "Quarto 相容性\nAskr 0.21.1 支援穩定版 Quarto &gt;=1.9.38 &lt;1.12。圖集與發布流程使用 Quarto 1.11.9。\n既有專案可先安裝 Quarto 1.11.9，用 quarto --version 確認版本。Mac 上的 Quarto 1.11 需要 macOS 12 或更新版本。接著執行上方的 Askr 安裝指令，再用 quarto preview 檢查網站。你也可以沿用支援範圍內的 Quarto 版本來更新 Askr。\n設定 respect-user-color-scheme: true 可依照讀者的系統偏好選擇配色。若使用 RequireJS 相容設定，請設定 smooth-scroll: false。這些是由使用專案選擇的選項；Askr 格式預設值不變。\n選用的 Logout 與圖片檢視器仍保留原有設定方式。設定與權責範圍請見受保護文件與登出及圖片檢視器。",
     "crumbs": [
       "使用",
       "安裝 Askr"

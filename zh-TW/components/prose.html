@@ -48,9 +48,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-235be74f11d152e066c30ad4f5d8a79b.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-d8965c1eb5701818a3de9d390a798c71.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-b335c46bc70d95ed1db97c8d5c2c5b4e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-d8965c1eb5701818a3de9d390a798c71.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-74a6f636c3eb9b316f52d2b687c0fcf1.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-efd58a66fe30e830f4ccf0070c9eba61.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-74a6f636c3eb9b316f52d2b687c0fcf1.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script src="../site_libs/quarto-contrib/askr-image-viewer-1/image-viewer.js"></script>
 <link href="../site_libs/quarto-contrib/askr-image-viewer-1/image-viewer.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/askr-reading-0.9.0/reading.js"></script>
@@ -1203,11 +1203,27 @@ ul.task-list li input[type="checkbox"] {
     window.MathJax?.typesetClear?.([card]);
   }
 
+  function samePage(url) {
+    const path = value => value.replace(/\/index\.html$/, '/');
+    return url.origin === location.origin && path(url.pathname) === path(location.pathname);
+  }
+
+  function localSummary(url) {
+    if (!url.hash || !samePage(url) || url.search !== location.search) return null;
+    try {
+      const target = document.getElementById(decodeURIComponent(url.hash.slice(1)));
+      return target?.matches('#quarto-document-content .askr-link-summary') ? target : null;
+    } catch {
+      return null;
+    }
+  }
+
   function destination(link) {
     if (!link || !HTMLElement.prototype.showPopover) return null;
-    const url = new URL(link.href);
+    const raw = link.getAttribute('href')?.trim();
+    const url = new URL(raw?.startsWith('#') ? raw : link.href, location.href);
     if (!['http:', 'https:'].includes(url.protocol) || url.origin !== location.origin ||
-        url.pathname === location.pathname || link.hasAttribute('download') ||
+        (samePage(url) && !localSummary(url)) || link.hasAttribute('download') ||
         (link.target && link.target !== '_self')) return null;
     return url;
   }
@@ -1246,7 +1262,10 @@ ul.task-list li input[type="checkbox"] {
     const data = source.dataset.askrMathTex;
     if (!data) return true;
     const formulas = JSON.parse(data);
-    const rendered = source.querySelectorAll('span.math, math, img.math, eq');
+    // A live KaTeX span also contains assistive MathML for the same formula.
+    const selector = 'span.math, math, img.math, eq';
+    const rendered = [...source.querySelectorAll(selector)].filter(node =>
+      !node.parentElement.closest(selector));
     if (!Array.isArray(formulas) || rendered.length !== formulas.length) return false;
 
     // Replace the rendered math in the inert document before running the allowlist.
@@ -1259,7 +1278,27 @@ ul.task-list li input[type="checkbox"] {
     return true;
   }
 
+  function prepareSummary(source, key) {
+    if (!source || !restoreSummaryMath(source)) return null;
+    const summary = document.createDocumentFragment();
+    for (const child of source.childNodes) {
+      const safe = copySummary(child, key);
+      if (safe) summary.append(safe);
+    }
+    const mathCount = Number(source.dataset.askrMathCount);
+    if (mathCount && summary.querySelectorAll('span.math').length !== mathCount) return null;
+    return summary.textContent.trim() ? summary : null;
+  }
+
   function loadSummary(url) {
+    const local = localSummary(url);
+    if (local) {
+      try {
+        return prepareSummary(local.cloneNode(true), location.href);
+      } catch {
+        return null;
+      }
+    }
     const resource = new URL(url);
     resource.hash = '';
     const key = resource.href;
@@ -1269,15 +1308,7 @@ ul.task-list li input[type="checkbox"] {
         const template = document.createElement('template');
         template.innerHTML = await response.text();
         const source = template.content.querySelector('#quarto-document-content .askr-link-summary');
-        if (!source || !restoreSummaryMath(source)) return null;
-        const summary = document.createDocumentFragment();
-        for (const child of source.childNodes) {
-          const safe = copySummary(child, key);
-          if (safe) summary.append(safe);
-        }
-        const mathCount = Number(source.dataset.askrMathCount);
-        if (mathCount && summary.querySelectorAll('span.math').length !== mathCount) return null;
-        return summary.textContent.trim() ? summary : null;
+        return prepareSummary(source, key);
       }).catch(() => null));
     }
     return cache.get(key);
@@ -1328,10 +1359,16 @@ ul.task-list li input[type="checkbox"] {
     card.setAttribute('aria-label', chinese ? '連結摘要' : 'Link preview');
     const title = document.createElement('p');
     title.className = 'askr-preview-card-title';
-    title.textContent = link.textContent.trim();
+    // A typeset trigger can contain both visible and assistive math.
+    const local = samePage(url);
+    title.textContent = local && link.querySelector('.math, math, mjx-container')
+      ? (link.getAttribute('aria-label') || (chinese ? '定義' : 'Definition'))
+      : link.textContent.trim();
     const more = document.createElement('a');
     more.href = url.href;
-    more.textContent = chinese ? '開啟完整頁面 →' : 'Open full page →';
+    more.textContent = local
+      ? (chinese ? '前往定義 →' : 'Go to definition →')
+      : chinese ? '開啟完整頁面 →' : 'Open full page →';
     card.append(title, summary.cloneNode(true), more);
     link.after(card);
     link.setAttribute('aria-expanded', 'true');
@@ -1413,6 +1450,35 @@ ul.task-list li input[type="checkbox"] {
 </script>
 <meta name="askr-mathjax-url" content="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js">
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 </head>
 
@@ -1760,7 +1826,10 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">當頁章節</h2>
    
   <ul>
-  <li><a href="#link-previews" id="toc-link-previews" class="nav-link active" data-scroll-target="#link-previews">連結預覽</a></li>
+  <li><a href="#link-previews" id="toc-link-previews" class="nav-link active" data-scroll-target="#link-previews">連結預覽</a>
+  <ul class="collapse">
+  <li><a href="#同頁定義" id="toc-同頁定義" class="nav-link" data-scroll-target="#同頁定義">同頁定義</a></li>
+  </ul></li>
   <li><a href="#清單" id="toc-清單" class="nav-link" data-scroll-target="#清單">清單</a>
   <ul class="collapse">
   <li><a href="#無序清單" id="toc-無序清單" class="nav-link" data-scroll-target="#無序清單">無序清單</a></li>
@@ -1803,6 +1872,17 @@ ul.task-list li input[type="checkbox"] {
 <h2 class="anchored" data-anchor-id="link-previews">連結預覽</h2>
 <p>將游標移到<a href="../components/mathematics.html#def-angular-frequency" class="askr-preview">角頻率</a>、以鍵盤聚焦或用觸控點一下，就能先看公式與摘要。可從卡片開啟完整頁面，或按 Escape、點卡片外關閉。</p>
 <p>作者用 <code>[連結文字](mathematics.qmd){.askr-preview}</code> 啟用預覽，在目標頁用 <code>::: {.askr-link-summary}</code> 標記一小段摘要。摘要可包含文字、清單和公式。要預覽的公式請直接放在段落或清單項目中。即使目標頁使用 Quarto 的其他公式排版方式，預覽卡片也會用 MathJax 顯示公式。Askr 會沿用目前頁面的 MathJax 設定，需要時才載入 MathJax。如果預覽無法載入，仍可循連結閱讀完整頁面。同站目標未提供摘要時，連結照常開啟，例如<a href="../components/headings.html" class="askr-preview">標題範例</a>。</p>
+<section id="同頁定義" class="level3">
+<h3 class="anchored" data-anchor-id="同頁定義">同頁定義</h3>
+<p>在相機影像中，<a href="#image-y" class="askr-preview"><span class="math inline">\(y\)</span></a> 往下增加。 在座標圖上，<a href="#graph-y" class="askr-preview"><span class="math inline">\(y\)</span></a> 往上增加。</p>
+<p>每個定義都要有獨立的 ID。用 <code>[$y$](#image-y){.askr-preview}</code> 連到以 <code>::: {#image-y .askr-link-summary}</code> 開頭的區塊。停用 JavaScript 時，仍能循連結閱讀定義。</p>
+<div id="image-y" class="askr-link-summary" data-askr-math-count="1" data-askr-math-tex="[{&quot;display&quot;:false,&quot;tex&quot;:&quot;y=1&quot;}]">
+<p><strong>影像列號</strong>（垂直像素座標）。原點下方一個像素處，<span class="math inline">\(y=1\)</span>。</p>
+</div>
+<div id="graph-y" class="askr-link-summary" data-askr-math-count="1" data-askr-math-tex="[{&quot;display&quot;:false,&quot;tex&quot;:&quot;y=-1&quot;}]">
+<p><strong>縱座標</strong>（垂直座標）。原點下方一個單位處，<span class="math inline">\(y=-1\)</span>。</p>
+</div>
+</section>
 </section>
 <section id="清單" class="level2">
 <h2 class="anchored" data-anchor-id="清單">清單</h2>
@@ -2822,7 +2902,7 @@ document.addEventListener('DOMContentLoaded', function () {
     </div>
   </div>
 </footer>
-<template id="askr-footer-credit"><span class="askr-footer-credit">Powered by <a href="https://arfiligol.github.io/askr/">Askr</a><span aria-hidden="true">·</span><a href="https://github.com/arfiligol/askr/releases/tag/v0.21.0" aria-label="Askr version 0.21.0">0.21.0</a></span></template>
+<template id="askr-footer-credit"><span class="askr-footer-credit">Powered by <a href="https://arfiligol.github.io/askr/">Askr</a><span aria-hidden="true">·</span><a href="https://github.com/arfiligol/askr/releases/tag/v0.21.1" aria-label="Askr version 0.21.1">0.21.1</a></span></template>
 <template id="askr-viewer-config" data-loop="true"></template>
 <template id="askr-language-config"><div class="askr-language-selector dropdown"><button class="askr-language-toggle dropdown-toggle" type="button" id="askr-language-toggle" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Language: 繁體中文" title="Language: 繁體中文"><svg aria-hidden="true" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg></button><ul class="dropdown-menu dropdown-menu-end askr-language-menu" aria-labelledby="askr-language-toggle" aria-label="Available languages"><li><a class="dropdown-item" data-askr-language-pair="same-path" href="/askr/" lang="en" hreflang="en"><span class="askr-language-label">English</span><span class="askr-language-marker"></span></a></li><li><a class="dropdown-item active" aria-current="true" data-askr-language-pair="same-path" href="/askr/zh-TW/" lang="zh-TW" hreflang="zh-TW"><span class="askr-language-label">繁體中文</span><span class="askr-language-marker"><span class="askr-language-check" aria-hidden="true">✓</span><span class="visually-hidden">Current</span></span></a></li></ul></div></template>
 <template id="askr-version-config" data-up="0"></template>
@@ -2831,7 +2911,7 @@ document.addEventListener('DOMContentLoaded', function () {
   "longTitle": "Interferometric Purcell Filter",
   "versions": [
     {
-      "label": "0.21.0",
+      "label": "0.21.1",
       "root": "./",
       "latest": true
     },

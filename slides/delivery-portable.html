@@ -84,9 +84,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-235be74f11d152e066c30ad4f5d8a79b.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-d8965c1eb5701818a3de9d390a798c71.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-b335c46bc70d95ed1db97c8d5c2c5b4e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-d8965c1eb5701818a3de9d390a798c71.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-74a6f636c3eb9b316f52d2b687c0fcf1.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-efd58a66fe30e830f4ccf0070c9eba61.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-74a6f636c3eb9b316f52d2b687c0fcf1.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script src="../site_libs/quarto-contrib/askr-image-viewer-1/image-viewer.js"></script>
 <link href="../site_libs/quarto-contrib/askr-image-viewer-1/image-viewer.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/askr-reading-0.9.0/reading.js"></script>
@@ -1239,11 +1239,27 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     window.MathJax?.typesetClear?.([card]);
   }
 
+  function samePage(url) {
+    const path = value => value.replace(/\/index\.html$/, '/');
+    return url.origin === location.origin && path(url.pathname) === path(location.pathname);
+  }
+
+  function localSummary(url) {
+    if (!url.hash || !samePage(url) || url.search !== location.search) return null;
+    try {
+      const target = document.getElementById(decodeURIComponent(url.hash.slice(1)));
+      return target?.matches('#quarto-document-content .askr-link-summary') ? target : null;
+    } catch {
+      return null;
+    }
+  }
+
   function destination(link) {
     if (!link || !HTMLElement.prototype.showPopover) return null;
-    const url = new URL(link.href);
+    const raw = link.getAttribute('href')?.trim();
+    const url = new URL(raw?.startsWith('#') ? raw : link.href, location.href);
     if (!['http:', 'https:'].includes(url.protocol) || url.origin !== location.origin ||
-        url.pathname === location.pathname || link.hasAttribute('download') ||
+        (samePage(url) && !localSummary(url)) || link.hasAttribute('download') ||
         (link.target && link.target !== '_self')) return null;
     return url;
   }
@@ -1282,7 +1298,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     const data = source.dataset.askrMathTex;
     if (!data) return true;
     const formulas = JSON.parse(data);
-    const rendered = source.querySelectorAll('span.math, math, img.math, eq');
+    // A live KaTeX span also contains assistive MathML for the same formula.
+    const selector = 'span.math, math, img.math, eq';
+    const rendered = [...source.querySelectorAll(selector)].filter(node =>
+      !node.parentElement.closest(selector));
     if (!Array.isArray(formulas) || rendered.length !== formulas.length) return false;
 
     // Replace the rendered math in the inert document before running the allowlist.
@@ -1295,7 +1314,27 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     return true;
   }
 
+  function prepareSummary(source, key) {
+    if (!source || !restoreSummaryMath(source)) return null;
+    const summary = document.createDocumentFragment();
+    for (const child of source.childNodes) {
+      const safe = copySummary(child, key);
+      if (safe) summary.append(safe);
+    }
+    const mathCount = Number(source.dataset.askrMathCount);
+    if (mathCount && summary.querySelectorAll('span.math').length !== mathCount) return null;
+    return summary.textContent.trim() ? summary : null;
+  }
+
   function loadSummary(url) {
+    const local = localSummary(url);
+    if (local) {
+      try {
+        return prepareSummary(local.cloneNode(true), location.href);
+      } catch {
+        return null;
+      }
+    }
     const resource = new URL(url);
     resource.hash = '';
     const key = resource.href;
@@ -1305,15 +1344,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         const template = document.createElement('template');
         template.innerHTML = await response.text();
         const source = template.content.querySelector('#quarto-document-content .askr-link-summary');
-        if (!source || !restoreSummaryMath(source)) return null;
-        const summary = document.createDocumentFragment();
-        for (const child of source.childNodes) {
-          const safe = copySummary(child, key);
-          if (safe) summary.append(safe);
-        }
-        const mathCount = Number(source.dataset.askrMathCount);
-        if (mathCount && summary.querySelectorAll('span.math').length !== mathCount) return null;
-        return summary.textContent.trim() ? summary : null;
+        return prepareSummary(source, key);
       }).catch(() => null));
     }
     return cache.get(key);
@@ -1364,10 +1395,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     card.setAttribute('aria-label', chinese ? '連結摘要' : 'Link preview');
     const title = document.createElement('p');
     title.className = 'askr-preview-card-title';
-    title.textContent = link.textContent.trim();
+    // A typeset trigger can contain both visible and assistive math.
+    const local = samePage(url);
+    title.textContent = local && link.querySelector('.math, math, mjx-container')
+      ? (link.getAttribute('aria-label') || (chinese ? '定義' : 'Definition'))
+      : link.textContent.trim();
     const more = document.createElement('a');
     more.href = url.href;
-    more.textContent = chinese ? '開啟完整頁面 →' : 'Open full page →';
+    more.textContent = local
+      ? (chinese ? '前往定義 →' : 'Go to definition →')
+      : chinese ? '開啟完整頁面 →' : 'Open full page →';
     card.append(title, summary.cloneNode(true), more);
     link.after(card);
     link.setAttribute('aria-expanded', 'true');
@@ -1975,7 +2012,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><strong>Stability over size.</strong> The file carries every MathJax NewCM font range, not only the ranges your formulas use, so each formula renders in the same font on any computer, with or without a network. That adds about 5 MB to the file. When the packager reports a file over the 16 MiB limit of Claude’s artifact gallery, it only warns and still writes the file; for the gallery use the <a href="../slides/delivery-artifact.html">Claude artifact build</a>.</li>
 <li><strong>A snapshot.</strong> The file is the rendered source at packaging time. Edit the source and package again.</li>
 <li><strong>Bilingual pair only.</strong> The packager takes a bilingual pair, not a single-language deck (see the chain above). A single-language deck can be rendered and shared as an ordinary page, but it does not go through this chain. Request single-language packaging as a new feature rather than copying a placeholder translation.</li>
-<li><strong>Scripts live in a source checkout.</strong> <code>quarto add arfiligol/askr@v0.21.0</code> installs the extension (the two formats and their runtime). The prepare and package scripts live in an Askr source checkout, which is also where the Gallery builds its downloads; installing the extension does not give you them.</li>
+<li><strong>Scripts live in a source checkout.</strong> <code>quarto add arfiligol/askr@v0.21.1</code> installs the extension (the two formats and their runtime). The prepare and package scripts live in an Askr source checkout, which is also where the Gallery builds its downloads; installing the extension does not give you them.</li>
 <li><strong>Build machine.</strong> Asset preparation and packaging currently require Quarto 1.11.9 on the build machine, plus Python 3 and npm.</li>
 <li><strong>Network.</strong> Links from the slides to external websites still need an internet connection.</li>
 </ul>
@@ -2934,7 +2971,7 @@ document.addEventListener('DOMContentLoaded', function () {
     </div>
   </div>
 </footer>
-<template id="askr-footer-credit"><span class="askr-footer-credit">Powered by <a href="https://arfiligol.github.io/askr/">Askr</a><span aria-hidden="true">·</span><a href="https://github.com/arfiligol/askr/releases/tag/v0.21.0" aria-label="Askr version 0.21.0">0.21.0</a></span></template>
+<template id="askr-footer-credit"><span class="askr-footer-credit">Powered by <a href="https://arfiligol.github.io/askr/">Askr</a><span aria-hidden="true">·</span><a href="https://github.com/arfiligol/askr/releases/tag/v0.21.1" aria-label="Askr version 0.21.1">0.21.1</a></span></template>
 <template id="askr-viewer-config" data-loop="true"></template>
 <template id="askr-language-config"><div class="askr-language-selector dropdown"><button class="askr-language-toggle dropdown-toggle" type="button" id="askr-language-toggle" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Language: English" title="Language: English"><svg aria-hidden="true" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg></button><ul class="dropdown-menu dropdown-menu-end askr-language-menu" aria-labelledby="askr-language-toggle" aria-label="Available languages"><li><a class="dropdown-item active" aria-current="true" data-askr-language-pair="same-path" href="/askr/" lang="en" hreflang="en"><span class="askr-language-label">English</span><span class="askr-language-marker"><span class="askr-language-check" aria-hidden="true">✓</span><span class="visually-hidden">Current</span></span></a></li><li><a class="dropdown-item" data-askr-language-pair="same-path" href="/askr/zh-TW/" lang="zh-TW" hreflang="zh-TW"><span class="askr-language-label">繁體中文</span><span class="askr-language-marker"></span></a></li></ul></div></template>
 <template id="askr-version-config" data-up="0"></template>
@@ -2943,7 +2980,7 @@ document.addEventListener('DOMContentLoaded', function () {
   "longTitle": "Interferometric Purcell Filter",
   "versions": [
     {
-      "label": "0.21.0",
+      "label": "0.21.1",
       "root": "/",
       "latest": true
     },
