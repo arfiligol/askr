@@ -6,6 +6,7 @@ project:
     - "components/*.qmd"
     - "gallery/*.qmd"
     - "slides/**/*.qmd"
+    - "explore/*.qmd"
     - "usage/*.qmd"
   resources:
     - askr-versions.json
@@ -46,6 +47,8 @@ website:
         href: components.qmd
       - text: 簡報
         href: slides/index.qmd
+      - text: 探索
+        href: explore/ltlab.qmd
       - text: 使用
         href: usage/add-askr.qmd
       - text: 致謝
@@ -105,6 +108,15 @@ website:
               href: components/chart-viewer.qmd
         - text: 儲存的 Notebook 輸出
           href: notebook-output.qmd
+    - id: explore
+      title: 頁面
+      style: docked
+      collapse-level: 1
+      contents:
+        - section: 範例
+          contents:
+            - text: 低溫物理實驗室
+              href: explore/ltlab.qmd
     - id: slides
       title: 頁面
       style: docked

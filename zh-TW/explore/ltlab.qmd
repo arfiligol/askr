@@ -1,0 +1,179 @@
+---
+title: "低溫物理實驗室：從晶片元件到開源工具"
+description: "沿著關係，看實驗室的開源工具怎麼把超導晶片上的元件，接到設計需要知道的物理量。"
+toc: false
+bibliography: references.bib
+css: assets/explore.css
+include-after-body: assets/explore.html
+resources:
+  - assets/explore.js
+---
+
+國立中央大學物理學系的[低溫物理實驗室](https://www.phy.ncu.edu.tw/faculty/%E9%99%B3%E6%B0%B8%E5%AF%8C-yung-fu-chen/)由陳永富教授主持，在
+GitHub 組織 [NCUPHY-LTLab](https://github.com/NCUPHY-LTLab)
+公開設計與模擬超導電路的工具。這一頁把每個工具放回它要回答的問題旁邊：左邊是晶片上的元件，右邊是工具，中間是兩邊相遇的物理量。
+
+這個範例由 Askr 依實驗室的公開頁面與程式庫撰寫，不是實驗室的官方網站。
+
+::: {.askr-explore .column-screen-inset}
+
+::: {.askr-explore-routes}
+從一個問題開始：
+
+- 一個電容墊有多少電容？ [電容墊](#pad) → [電容矩陣](#capmatrix) → [SCGSim](#scgsim) → [Palace](#palace)
+- 共振器的頻率和 Q 從哪裡來？ [共振器](#resonator) → [共振模態](#modes) → [SCGSim](#scgsim) → [Ansys AEDT](#aedt)
+- 從版圖到量子閘，這條路現在走到哪裡？ [OrcaPen SC PDK](#orcapen) → [SCGSim](#scgsim) → [電容矩陣](#capmatrix) → [電路響應](#circuit) → [SCNSim](#scnsim) → [SCQSim](#scqsim) → [哈密頓量與量子閘](#hamiltonian)
+:::
+
+## 晶片上的元件 {#lane-elements}
+
+畫在晶片上的東西。
+
+### 電容墊 {#pad}
+
+電容墊是晶片上的一塊金屬。它和接地面、周圍的其他導體之間能儲存電荷，所以有電容。transmon 的電容墊決定它的總電容 $C_\Sigma$，也就決定充電能 $E_C = e^2/2C_\Sigma$ [@koch2007]：電容墊越大，$E_C$ 越小。
+
+::: {.askr-next}
+- 它的電容是[電容矩陣](#capmatrix)的一項。
+:::
+
+### 超導量子位元 {#qubit}
+
+transmon 是並聯一個大電容的約瑟夫森接面。它的哈密頓量是
+
+$$
+H = 4E_C\,(\hat n - n_g)^2 - E_J \cos\hat\varphi .
+$$
+
+當 $E_J/E_C$ 在數十左右，能階幾乎不隨偏移電荷 $n_g$ 改變，能階間距卻仍不相等，足以一次只驅動一個躍遷 [@koch2007]。
+
+::: {.askr-next}
+- 它的電容墊透過[電容矩陣](#capmatrix)決定 $E_C$。
+- 一個模態有多少能量落在它的接面，來自[共振模態](#modes)。
+- 它的能階與量子閘，由[哈密頓量](#hamiltonian)決定。
+:::
+
+### 共振器 {#resonator}
+
+共振器是一段傳輸線，或一個集總 LC 電路，在一個頻率儲存能量。長度為 $\ell$ 的半波長共平面共振器，共振頻率是 $f_0 = v_p/2\ell$，$v_p$ 是線上的相速度 [@goppl2008]。共振器用來讀取量子位元，也替周圍的線路濾波。
+
+::: {.askr-next}
+- 它的頻率、Q 與場分布是[共振模態](#modes)。
+- 量測透過 [S 參數](#sparams)看到它。
+:::
+
+### 傳輸線 {#line}
+
+共平面波導在晶片上傳送微波：中心導體夾在同一表面的兩片接地面之間。饋線經過各個讀取共振器，把它們的訊號送出晶片。截面形狀決定線的阻抗與相速度。
+
+::: {.askr-next}
+- 它的截面給出[單位長度參數](#lineparams)。
+- 傳到另一端的訊號是 [S 參數](#sparams)。
+:::
+
+### 約瑟夫森接面 {#junction}
+
+兩片超導體中間夾一層薄絕緣層。超電流與跨接面的相位差有關：$I = I_c \sin\varphi$，所以接面像一個隨電流改變的電感。這個非線性讓量子位元的能階間距不相等 [@krantz2019]。
+
+::: {.askr-next}
+- 在電路網路裡，它是[電路模型](#circuit)中的電感。
+- 它為[哈密頓量](#hamiltonian)貢獻 $-E_J\cos\hat\varphi$。
+:::
+
+## 物理量 {#lane-quantities}
+
+設計需要知道的量。
+
+### 電容矩陣 {#capmatrix}
+
+有多個導體時，電荷與電位的關係是 $Q_i = \sum_j C_{ij} V_j$。對角項是導體的總電容；非對角項是兩個導體之間互電容的負值。SCGSim 的第一個範例用 Palace 計算 20 µm 間隙中的 200 µm 方形電容墊，印出 112.54 fF。
+
+::: {.askr-next}
+- 它的各項成為[電路模型](#circuit)的電容。
+:::
+
+簡報：[從場到電路](../slides/examples/maxwell-circuit.qmd)一次一個導體，填出電容矩陣。
+
+### 共振模態 {#modes}
+
+本徵模解列出結構的各個模態：每個模態的頻率、品質因子 Q，以及能量在晶片各部分的分配。落在每個接面的比例稱為能量參與率，是能量參與量子化的輸入 [@minev2021]。
+
+::: {.askr-next}
+- 它的參與率通往[哈密頓量](#hamiltonian)。
+:::
+
+### S 參數 {#sparams}
+
+S 參數描述從一個埠送進去的波，有多少反射回來（$S_{11}$）、有多少到達另一個埠（$S_{21}$）。經過耦合在饋線上的共振器時，$|S_{21}|$ 在共振頻率出現凹陷，凹陷的寬度代表共振器損失能量的速度 [@probst2015]。
+
+簡報：[讀懂一個共振](../slides/examples/s21-linewidth.qmd)一步一步讀這樣的掃頻。
+
+### 單位長度參數 {#lineparams}
+
+傳輸線截面每單位長度的電容、電感、電導與電阻。無損耗時，它們給出特性阻抗 $Z_0 = \sqrt{L/C}$ 與相速度 $v_p = 1/\sqrt{LC}$ [@pozar2012]。
+
+### 電路響應 {#circuit}
+
+電路模型把晶片寫成由電容、電感、接面與埠連成的網路。從它可以求 S、Y 或 Z 響應、網路的特徵頻率，以及它們隨每個參數的變化。
+
+::: {.askr-next}
+- 量子化之後，它成為[哈密頓量](#hamiltonian)。
+:::
+
+### 哈密頓量與量子閘 {#hamiltonian}
+
+把電路量子化，得到它的哈密頓量。本徵值就是能階；用微波脈衝驅動它並追蹤動力學，得到量子閘以及它們的表現。
+
+簡報：[從 LC 能階到 Ramsey 條紋](../slides/examples/ramsey.qmd)從這些能階走到一次量測。
+
+## 工具 {#lane-tools}
+
+用什麼算。除了 Ansys AEDT，都是開源軟體。
+
+### OrcaPen SC PDK {#orcapen}
+
+[GDSFactory](https://gdsfactory.github.io/gdsfactory/) 的製程設計套件（PDK）：製程層、層疊與各層在製程上的意義、可重用的版圖元件（例如共振器），以及 SCGSim 用來建立 3D 模型的介面。MIT 授權。[程式庫](https://github.com/NCUPHY-LTLab/orcapen-sc-pdk) · [文件](https://ncuphy-ltlab.github.io/orcapen-sc-pdk/)
+
+::: {.askr-next}
+- 它的版圖與層疊交給 [SCGSim](#scgsim)。
+:::
+
+### SCGSim {#scgsim}
+
+SCGSim 把版圖、層疊與材料，以及你指定的導體，變成一個 3D 模型。它寫出你選擇的求解器的輸入，並帶著單位讀回結果。Apache-2.0 授權。[程式庫](https://github.com/NCUPHY-LTLab/scgsim) · [文件](https://ncuphy-ltlab.github.io/scgsim/)
+
+::: {.askr-next}
+- 它用 [Palace](#palace) 或 [Ansys AEDT](#aedt) 求解。
+- 它算出[電容矩陣](#capmatrix)。
+- 它算出[共振模態](#modes)。
+- 它算出 [S 參數](#sparams)。
+- 它算出[單位長度參數](#lineparams)，只限 AEDT Q2D。
+:::
+
+### Palace {#palace}
+
+AWS Labs 開源的平行有限元素 3D 電磁求解器。可以計算含能量參與率的本徵模、頻域驅動響應、時域暫態，以及電容與電感矩陣。實驗室的組織維護它的一個 fork。[上游](https://github.com/awslabs/palace) · [fork](https://github.com/NCUPHY-LTLab/palace)
+
+### Ansys AEDT [需要授權]{.askr-label .askr-label-stone} {#aedt}
+
+商用電磁模擬軟體。SCGSim 使用其中三個求解器：HFSS 計算本徵模與驅動 S 參數，Q3D 計算電容，Q2D 計算傳輸線截面。
+
+### SCNSim [開發中]{.askr-label .askr-label-amber} {#scnsim}
+
+超導電路網路的 Python 套件。用 `CircuitPlan` 描述電路，用 `View` 選擇要觀察的部分，再向 `CircuitRun` 要響應、特徵頻率、靈敏度或最佳化結果。約瑟夫森接面目前是線性化的；非線性的工作流程還在設計中。Apache-2.0 授權。[程式庫](https://github.com/NCUPHY-LTLab/scnsim) · [文件](https://ncuphy-ltlab.github.io/scnsim/)
+
+::: {.askr-next}
+- 它算出[電路響應](#circuit)。
+- 它給出電路模型的 [S 參數](#sparams)。
+- 它之後會把電路交給 [SCQSim](#scqsim)。
+:::
+
+### SCQSim [開發中]{.askr-label .askr-label-amber} {#scqsim}
+
+在任意多個子系統的超導電路上研究量子閘的框架：哈密頓量、數值希爾伯特空間、邏輯編碼、封閉系統的脈衝動力學與量子閘指標。目前還沒有穩定版；第一個可以執行的版本，要等 SCNSim 的交接完成。Apache-2.0 授權。[程式庫](https://github.com/NCUPHY-LTLab/scqsim)
+
+::: {.askr-next}
+- 它建構並模擬[哈密頓量與量子閘](#hamiltonian)。
+:::
+
+:::

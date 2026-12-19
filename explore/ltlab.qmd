@@ -1,0 +1,247 @@
+---
+title: "Low Temperature Physics Lab: from chip elements to open tools"
+description: "Follow how the lab's open-source tools connect the elements on a superconducting chip to the quantities a design needs."
+toc: false
+bibliography: references.bib
+css: assets/explore.css
+include-after-body: assets/explore.html
+resources:
+  - assets/explore.js
+---
+
+The [Low Temperature Physics Laboratory](https://www.phy.ncu.edu.tw/faculty/%E9%99%B3%E6%B0%B8%E5%AF%8C-yung-fu-chen/)
+in the Department of Physics at National Central University, led by Prof.
+Yung-Fu Chen, publishes its tools for designing and simulating superconducting
+circuits in the GitHub organization
+[NCUPHY-LTLab](https://github.com/NCUPHY-LTLab). This page places each tool
+next to the questions it answers: the elements on a chip on the left, the tools
+on the right, and the quantities where they meet in the middle.
+
+This example was written for Askr from the lab's public pages and repositories;
+it is not the laboratory's official website.
+
+::: {.askr-explore .column-screen-inset}
+
+::: {.askr-explore-routes}
+Start from a question:
+
+- How much capacitance does a pad have? [Pad](#pad) → [Capacitance matrix](#capmatrix) → [SCGSim](#scgsim) → [Palace](#palace)
+- Where do a resonator's frequency and Q come from? [Resonator](#resonator) → [Resonant modes](#modes) → [SCGSim](#scgsim) → [Ansys AEDT](#aedt)
+- How far does the chain from layout to quantum gates reach today? [OrcaPen SC PDK](#orcapen) → [SCGSim](#scgsim) → [Capacitance matrix](#capmatrix) → [Circuit response](#circuit) → [SCNSim](#scnsim) → [SCQSim](#scqsim) → [Hamiltonian and gates](#hamiltonian)
+:::
+
+## Chip elements {#lane-elements}
+
+What is drawn on the chip.
+
+### Pad {#pad}
+
+A pad is a patch of metal on the chip. With the ground plane and the other
+conductors around it, it holds charge, so it has capacitance. A transmon's pads
+set its total capacitance $C_\Sigma$ and with it the charging energy
+$E_C = e^2/2C_\Sigma$ [@koch2007]: larger pads give a smaller $E_C$.
+
+::: {.askr-next}
+- Its capacitance is an entry of [the capacitance matrix](#capmatrix).
+:::
+
+### Transmon qubit {#qubit}
+
+A transmon is a Josephson junction shunted by a large capacitance. Its
+Hamiltonian is
+
+$$
+H = 4E_C\,(\hat n - n_g)^2 - E_J \cos\hat\varphi .
+$$
+
+With $E_J/E_C$ in the tens, its levels hardly move with the offset charge
+$n_g$, while the spacing between them stays unequal enough to drive one
+transition at a time [@koch2007].
+
+::: {.askr-next}
+- Its pads set $E_C$ through [the capacitance matrix](#capmatrix).
+- The share of a mode's energy in its junction comes from [the resonant modes](#modes).
+- Its levels and gates follow from [the Hamiltonian](#hamiltonian).
+:::
+
+### Resonator {#resonator}
+
+A resonator is a length of transmission line, or a lumped LC circuit, that
+stores energy at one frequency. A half-wave coplanar resonator of length
+$\ell$ resonates at $f_0 = v_p/2\ell$, where $v_p$ is the phase velocity on
+the line [@goppl2008]. Resonators read out qubits and filter the lines around
+them.
+
+::: {.askr-next}
+- Its frequency, Q and fields are [resonant modes](#modes).
+- A measurement sees it through [the S-parameters](#sparams).
+:::
+
+### Transmission line {#line}
+
+A coplanar waveguide carries microwaves across the chip: a center conductor
+between two ground planes on the same surface. A feedline passes the readout
+resonators and carries their signals off the chip. Its cross-section sets the
+line's impedance and phase velocity.
+
+::: {.askr-next}
+- Its cross-section gives [the line parameters](#lineparams).
+- What reaches the far end is [an S-parameter](#sparams).
+:::
+
+### Josephson junction {#junction}
+
+Two superconductors separated by a thin insulator. The supercurrent depends on
+the phase difference across it as $I = I_c \sin\varphi$, so the junction acts
+as an inductance that changes with the current through it. That nonlinearity
+makes a qubit's level spacings unequal [@krantz2019].
+
+::: {.askr-next}
+- In a network it is an inductor of [the circuit model](#circuit).
+- It contributes $-E_J\cos\hat\varphi$ to [the Hamiltonian](#hamiltonian).
+:::
+
+## Quantities {#lane-quantities}
+
+What a design needs to know.
+
+### Capacitance matrix {#capmatrix}
+
+For several conductors, charges and potentials are related by
+$Q_i = \sum_j C_{ij} V_j$. A diagonal entry is a conductor's total capacitance;
+an off-diagonal entry is minus the mutual capacitance between two conductors.
+SCGSim's first example solves a 200 µm square pad in a 20 µm gap with Palace
+and prints 112.54 fF.
+
+::: {.askr-next}
+- Its entries become the capacitors of [a circuit model](#circuit).
+:::
+
+In the slides: [From fields to a circuit](../slides/examples/maxwell-circuit.qmd)
+fills a capacitance matrix one conductor at a time.
+
+### Resonant modes {#modes}
+
+An eigenmode solution lists the modes of a structure: each one's frequency,
+quality factor Q, and how its energy is shared among the parts of the chip.
+The share held in each junction, the energy-participation ratio, is the input
+of energy-participation quantization [@minev2021].
+
+::: {.askr-next}
+- Its participation ratios lead to [the Hamiltonian](#hamiltonian).
+:::
+
+### S-parameters {#sparams}
+
+S-parameters say how much of a wave sent into one port comes back ($S_{11}$)
+and how much reaches another ($S_{21}$). Past a resonator coupled to a
+feedline, $|S_{21}|$ dips at the resonance, and the width of the dip measures
+how fast the resonator loses energy [@probst2015].
+
+In the slides: [Reading a resonance](../slides/examples/s21-linewidth.qmd)
+reads one such sweep step by step.
+
+### Line parameters {#lineparams}
+
+The capacitance, inductance, conductance and resistance per unit length of a
+line's cross-section. For a lossless line they give the characteristic
+impedance $Z_0 = \sqrt{L/C}$ and the phase velocity $v_p = 1/\sqrt{LC}$
+[@pozar2012].
+
+### Circuit response {#circuit}
+
+A circuit model writes the chip as capacitors, inductors, junctions and ports
+connected in a network. From it you can ask for the S, Y or Z response, the
+network's characteristic frequencies, and how they change with each
+parameter.
+
+::: {.askr-next}
+- Quantized, it becomes [a Hamiltonian](#hamiltonian).
+:::
+
+### Hamiltonian and gates {#hamiltonian}
+
+Quantizing a circuit gives its Hamiltonian. Its eigenvalues are the energy
+levels; driving it with microwave pulses and following the dynamics gives the
+quantum gates and how well they work.
+
+In the slides: [From LC levels to Ramsey fringes](../slides/examples/ramsey.qmd)
+goes from those levels to one measurement.
+
+## Tools {#lane-tools}
+
+What computes it. All are open source except Ansys AEDT.
+
+### OrcaPen SC PDK {#orcapen}
+
+A process design kit for [GDSFactory](https://gdsfactory.github.io/gdsfactory/):
+the process layers, the layer stack and what each layer means in fabrication,
+reusable layout cells such as a resonator, and the hooks SCGSim uses to build
+3D models from them. MIT license.
+[Repository](https://github.com/NCUPHY-LTLab/orcapen-sc-pdk) ·
+[documentation](https://ncuphy-ltlab.github.io/orcapen-sc-pdk/)
+
+::: {.askr-next}
+- Its layouts and stack go to [SCGSim](#scgsim).
+:::
+
+### SCGSim {#scgsim}
+
+SCGSim turns a layout, its layer stack and materials, and the conductors you
+name into a 3D model. It writes the input of the solver you choose and reads
+the results back with their units. Apache-2.0 license.
+[Repository](https://github.com/NCUPHY-LTLab/scgsim) ·
+[documentation](https://ncuphy-ltlab.github.io/scgsim/)
+
+::: {.askr-next}
+- It solves with [Palace](#palace) or [Ansys AEDT](#aedt).
+- It computes [capacitance matrices](#capmatrix).
+- It computes [resonant modes](#modes).
+- It computes [S-parameters](#sparams).
+- It computes [line parameters](#lineparams), with AEDT Q2D only.
+:::
+
+### Palace {#palace}
+
+An open-source, parallel finite-element solver for 3D electromagnetics from AWS
+Labs. It computes eigenmodes with energy-participation ratios, driven frequency
+responses, transients, and capacitance and inductance matrices. The lab's
+organization keeps a fork of it.
+[Upstream](https://github.com/awslabs/palace) ·
+[fork](https://github.com/NCUPHY-LTLab/palace)
+
+### Ansys AEDT [License]{.askr-label .askr-label-stone} {#aedt}
+
+A commercial electromagnetics suite. SCGSim drives three of its solvers: HFSS
+for eigenmodes and driven S-parameters, Q3D for capacitance, and Q2D for a
+line's cross-section.
+
+### SCNSim [In development]{.askr-label .askr-label-amber} {#scnsim}
+
+A Python package for superconducting circuit networks. You describe a circuit
+as a `CircuitPlan`, choose what to observe with a `View`, and ask `CircuitRun`
+for responses, characteristic frequencies, sensitivities or an optimization.
+Its Josephson junction is linearized for now; a nonlinear workflow is being
+designed. Apache-2.0 license.
+[Repository](https://github.com/NCUPHY-LTLab/scnsim) ·
+[documentation](https://ncuphy-ltlab.github.io/scnsim/)
+
+::: {.askr-next}
+- It computes [circuit responses](#circuit).
+- It gives the [S-parameters](#sparams) of a circuit model.
+- It will hand its circuits to [SCQSim](#scqsim).
+:::
+
+### SCQSim [In development]{.askr-label .askr-label-amber} {#scqsim}
+
+A framework for quantum gates on superconducting circuits with any number of
+subsystems: the Hamiltonian, its numerical Hilbert space, logical encoding,
+pulse dynamics in a closed system, and gate metrics. It has no stable release
+yet; its first runnable version waits for the handoff from SCNSim. Apache-2.0
+license. [Repository](https://github.com/NCUPHY-LTLab/scqsim)
+
+::: {.askr-next}
+- It builds and simulates [the Hamiltonian and gates](#hamiltonian).
+:::
+
+:::

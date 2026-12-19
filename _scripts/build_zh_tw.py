@@ -163,6 +163,11 @@ def main() -> None:
     copy_required(
         ROOT / "components" / "references.bib", child / "components" / "references.bib"
     )
+    # The interactive document prototype (askr#171): its script, styles and sources.
+    copy_required(ROOT / "explore" / "assets", child / "explore" / "assets")
+    copy_required(
+        ROOT / "explore" / "references.bib", child / "explore" / "references.bib"
+    )
     for slide_assets in (
         Path("slides/deck-kit"),
         # The example pages' styles, preview script and cover thumbnails.
