@@ -1,0 +1,50 @@
+/* Purcell filter deck: the styles only this deck uses. The shared layout and
+   figure classes (rf-) are in ../../deck-kit/deck.css, which the deck loads
+   first; this deck's own classes use the pf- prefix.
+
+   The colour of each quantity is fixed for the whole deck:
+     askr-hl-1  the qubit: ω_q, its share (g/Δ)² in the resonator, Γ_P and T₁
+     askr-hl-2  the readout resonator: ω_r, κ_r and the loss rate κ(ω)
+     askr-hl-3  the bandpass filter: ω_f, κ_f and its Lorentzian
+     askr-hl-4  the notch: the path that cancels and the zero ω_z it makes
+     rf-accent  the sum or response we measure: S₂₁, Z₂₁, the combined κ(ω) */
+
+/* ---- Cover: a filter response that draws itself once under the title ---- */
+.reveal #title-slide .pf-cover-notch {
+  inset: 340px 3.7% 140px 7.3%;
+  pointer-events: none;
+  position: absolute;
+  z-index: 0;
+}
+.reveal #title-slide .pf-cover-notch svg { height: 100%; width: 100%; }
+.reveal #title-slide > :not(.pf-cover-notch) { position: relative; z-index: 1; }
+.reveal #title-slide > :is(.quarto-title-authors, .date) { position: absolute; }
+
+/* ---- History line: six points ---- */
+.reveal .pf-history { --rf-history-count: 6; }
+.reveal .pf-history .rf-history-progress { width: 8.3%; }
+.reveal .pf-history[data-askr-step="1"] .rf-history-progress { width: 25%; }
+.reveal .pf-history[data-askr-step="2"] .rf-history-progress { width: 41.7%; }
+.reveal .pf-history[data-askr-step="3"] .rf-history-progress { width: 58.3%; }
+.reveal .pf-history[data-askr-step="4"] .rf-history-progress { width: 75%; }
+.reveal .pf-history[data-askr-step="5"] .rf-history-progress { width: 100%; }
+.reveal .pf-history .rf-history-points { gap: 12px; }
+.reveal .pf-history .rf-history-card { min-height: 282px; padding: 10px 12px; }
+.reveal .pf-history .rf-history-card h4 { font-size: 19px; }
+.reveal .pf-history .rf-history-card p { font-size: 16px; line-height: 1.32; }
+.reveal .pf-history .rf-history-card .rf-history-ref,
+.reveal .pf-history .rf-history-card .rf-history-here { font-size: 15px; }
+
+/* ---- Equation beside the figure's controls ---- */
+.reveal .pf-head {
+  align-items: center;
+  display: flex;
+  gap: 24px;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+.reveal .pf-head .rf-equation { justify-content: flex-start; }
+
+/* ---- Backup derivation: equations that a step reveals ---- */
+.reveal .pf-derivation .rf-step { font-size: 19px; margin-bottom: 10px; }
+.reveal .pf-derivation mjx-container[display="true"] { margin: 2px 0 !important; }
