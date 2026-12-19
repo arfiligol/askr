@@ -83,9 +83,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-235be74f11d152e066c30ad4f5d8a79b.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-74a6f636c3eb9b316f52d2b687c0fcf1.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-efd58a66fe30e830f4ccf0070c9eba61.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-74a6f636c3eb9b316f52d2b687c0fcf1.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-76313210e3e67a55d2a930af80260839.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-82128f901d471a8a8325133d41b7df39.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-76313210e3e67a55d2a930af80260839.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script src="../site_libs/quarto-contrib/askr-image-viewer-1/image-viewer.js"></script>
 <link href="../site_libs/quarto-contrib/askr-image-viewer-1/image-viewer.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/askr-reading-0.9.0/reading.js"></script>
@@ -1845,6 +1845,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#diagram" id="toc-diagram" class="nav-link" data-scroll-target="#diagram">Diagram</a></li>
   <li><a href="#mermaid-viewer" id="toc-mermaid-viewer" class="nav-link" data-scroll-target="#mermaid-viewer">Mermaid viewer</a></li>
   <li><a href="#limits" id="toc-limits" class="nav-link" data-scroll-target="#limits">Limits</a></li>
+  <li><a href="#concept-graph" id="toc-concept-graph" class="nav-link" data-scroll-target="#concept-graph">Concept relationships</a></li>
   </ul>
 </nav>
     </div>
@@ -1958,7 +1959,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="image" class="level2">
 <h2 class="anchored" data-anchor-id="image">Image</h2>
 <p>Images in this document come from Embla. The chart below is its bars-and-markers figure, saved here as a static image. Quarto’s folded cell keeps the embed source behind Source and shows the image underneath.</p>
-<div id="3ba3593a" class="cell" data-execution_count="1">
+<div id="114c65fe" class="cell" data-execution_count="1">
 <details class="code-fold">
 <summary>Source</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> IPython.display <span class="im">import</span> Image</span>
@@ -2000,7 +2001,7 @@ Figure&nbsp;1: A tall public documentation flow showing how one authored source 
 <h2 class="anchored" data-anchor-id="theme-toggle">Theme toggle</h2>
 <p>Quarto keeps two outputs from one cell and shows one of them. <code>body.quarto-dark</code> hides <code>.light-content</code>; <code>body.quarto-light</code> hides <code>.dark-content</code>. Askr’s dark stylesheet is marked <code>data-mode="dark"</code>, so the header toggle adds and removes <code>quarto-dark</code> with the stylesheet.</p>
 <p>Emit the light output first, then the dark output:</p>
-<div id="a127e254" class="cell" data-renderings="[&quot;light&quot;,&quot;dark&quot;]" data-execution_count="2">
+<div id="1f462daf" class="cell" data-renderings="[&quot;light&quot;,&quot;dark&quot;]" data-execution_count="2">
 <details class="code-fold">
 <summary>Source</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> IPython.display <span class="im">import</span> HTML, display</span>
@@ -2124,6 +2125,50 @@ Figure&nbsp;1: A tall public documentation flow showing how one authored source 
 <section id="limits" class="level2">
 <h2 class="anchored" data-anchor-id="limits">Limits</h2>
 <p>Standard columns, the opt-in <code>.askr-grid</code>, tabset and simple diagram fit the article width. The wider flow uses <code>.askr-wide-figure</code> to keep its natural size and scroll horizontally. A floating viewer can zoom, but does not replace readable labels or logical grouping. Redraw a diagram if its labels or relationships remain hard to follow; do not shrink its text to force a poster into a column.</p>
+</section>
+<section id="concept-graph" class="level2">
+<h2 class="anchored" data-anchor-id="concept-graph">Concept relationships</h2>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Related concepts
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="askr-graph" data-askr-graph-src="figure-relations.json" data-askr-graph-current="figure">
+<p>Before this topic, read <a href="../components/prose.html">Prose</a>. Next, explore the <a href="#mermaid-viewer">Figure viewer</a>.</p>
+</div>
+<div class="askr-mermaid-view" data-view-label="View diagram" data-askr-mermaid-view="true" data-askr-mermaid-label="View diagram">
+<div class="cell" data-layout-align="default">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>flowchart LR</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  Prose --&gt; Figures --&gt; Viewer[Figure viewer]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<p></p><figure class="figure"><p></p>
+<div>
+
+<pre class="mermaid mermaid-js">flowchart LR
+  Prose --&gt; Figures --&gt; Viewer[Figure viewer]
+</pre>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<p>The graph button loads the language-specific JSON on demand. Set <code>data-askr-graph-src</code> relative to the HTML page and <code>data-askr-graph-current</code> to the current node ID. Each node has a unique <code>id</code>, <code>title</code>, string arrays <code>categories</code> and <code>tools</code>, and an optional <code>href</code> relative to the JSON file. Omit the URL for concepts without pages. Edges use <code>from</code> and <code>to</code> IDs, from prerequisite to successor. Keep ordinary links in the block for readers without JavaScript. Add the JSON file to Quarto’s <code>resources</code> to publish it with the page. See <a href="figure-relations.json">the example data</a>.</p>
+<p>Place this block in the article or inside a collapsible callout. Serve the JSON and links from the same HTTP or HTTPS origin as the page.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>::: {.askr-graph data-askr-graph-src="figure-relations.json" data-askr-graph-current="figure"}</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>Before this topic, read <span class="co">[</span><span class="ot">Prose</span><span class="co">](prose.qmd)</span>. Next, explore the <span class="co">[</span><span class="ot">Figure viewer</span><span class="co">](#mermaid-viewer)</span>.</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 
 
 </section>
@@ -2405,6 +2450,197 @@ Figure&nbsp;1: A tall public documentation flow showing how one authored source 
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', setup, {once: true});
   else setup();
+})();
+</script>
+<style>
+@media (scripting: none) {
+  .callout-collapse.collapse:not(.show):has(.askr-graph) {
+    display: block;
+    visibility: visible;
+    height: auto;
+  }
+}
+.askr-graph-open,.askr-graph-dialog button,.askr-graph-dialog select {font:inherit;color:inherit;background:transparent;border:1px solid var(--qdk-border,#aaa);border-radius:.45rem;padding:.35rem .7rem}
+.askr-graph-open {margin:.5rem 0;cursor:pointer}
+.askr-graph-dialog {color:var(--qdk-text,#333);background:var(--qdk-canvas,#fff);border:1px solid var(--qdk-border,#aaa);border-radius:1rem;width:min(62rem,94vw);max-height:90dvh;overflow:auto;padding:1.5rem}
+.askr-graph-dialog::backdrop {background:rgb(0 0 0 / .48)}
+.askr-graph-head,.askr-graph-filters {display:flex;align-items:center;justify-content:space-between;gap:.7rem;flex-wrap:wrap}
+.askr-graph-head h2 {margin:0;font-size:1.5rem}
+.askr-graph-filters {justify-content:flex-start;margin:1rem 0}
+.askr-graph-filters label {display:grid;gap:.2rem}
+.askr-graph-dialog select option {background:var(--qdk-canvas,#fff);color:var(--qdk-text,#333)}
+@media(max-width:650px){.askr-graph-dialog{padding:1rem}}
+.askr-graph-empty {grid-column:3}
+.askr-graph-dialog {overflow-wrap:anywhere}
+.askr-graph-filters label,.askr-graph-filters select {max-width:100%;min-width:0}
+.askr-graph-head {position:sticky;top:0;background:var(--qdk-canvas,#fff);z-index:1;padding-block:.4rem}
+.askr-graph-relations {display:grid;gap:.6rem;overflow-wrap:anywhere}
+.askr-graph-relations h3 {font-size:1.15rem;margin:.65rem 0 .25rem}
+.askr-graph-nearby {border:1px solid var(--qdk-border,#aaa);border-radius:.6rem;padding:.75rem}
+.askr-graph-nearby > div,.askr-graph-targets {display:flex;gap:.5rem;flex-wrap:wrap;align-items:baseline}
+.askr-graph-nearby > div {margin:.35rem 0}
+.askr-graph-diagram {display:grid}
+.askr-graph-edge {display:grid;grid-template-columns:minmax(0,1fr) 2rem minmax(0,1fr);align-items:center;gap:.5rem;padding:.65rem .25rem;border-bottom:1px solid var(--qdk-border,#aaa)}
+.askr-graph-node {display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:.3rem}
+.askr-graph-node small,.askr-graph-empty {opacity:.8;font-size:.8em}
+.askr-graph-arrow {text-align:center}
+@media(max-width:450px){.askr-graph-edge{grid-template-columns:minmax(0,1fr) 1.5rem minmax(0,1fr)}}
+</style>
+<script>
+(() => {
+  const zh = document.documentElement.lang.toLowerCase().startsWith('zh');
+  const t = (en, cn) => zh ? cn : en;
+  const cache = new Map();
+  function el(tag, text, cls) {
+    const n = document.createElement(tag);
+    if (text != null) n.textContent = text;
+    if (cls) n.className = cls;
+    return n;
+  }
+  function safeUrl(value, base) {
+    if (typeof value !== 'string' || !value.trim()) return null;
+    try {
+      const u = new URL(value, base);
+      return ['http:', 'https:'].includes(u.protocol) && !u.username && !u.password && u.origin === location.origin ? u.href : null;
+    } catch { return null; }
+  }
+  function parse(data, base) {
+    if (!Array.isArray(data?.nodes) || !Array.isArray(data?.edges)) throw Error('Invalid graph');
+    const nodes = new Map();
+    for (const n of data.nodes) {
+      if (!n || typeof n.id !== 'string' || !n.id.trim() || typeof n.title !== 'string' || !n.title.trim() || nodes.has(n.id)) throw Error('Invalid node');
+      const strings = a => {
+        if (!Array.isArray(a) || !a.every(v => typeof v === 'string')) throw Error('Invalid labels');
+        return a.filter(Boolean);
+      };
+      nodes.set(n.id, {id:n.id,title:n.title,categories:strings(n.categories),tools:strings(n.tools),href:safeUrl(n.href,base)});
+    }
+    if (data.edges.some(e => !e || !nodes.has(e.from) || !nodes.has(e.to))) throw Error('Invalid edge');
+    const edges = data.edges.filter(e => e.from !== e.to);
+    return {nodes,edges};
+  }
+  function mount(root) {
+    const src = safeUrl(root.dataset.askrGraphSrc,location.href);
+    const current = root.dataset.askrGraphCurrent;
+    if (!src || !current) return;
+    const button = el('button',t('Explore full graph','探索完整關係圖'),'askr-graph-open');
+    button.type = 'button';
+    root.append(button);
+    const status = el('span');
+    status.setAttribute('role','status');
+    root.append(status);
+    let dialog;
+    button.addEventListener('click',async () => {
+      if (button.hasAttribute('aria-busy')) return;
+      button.setAttribute('aria-busy','true');
+      status.textContent = t('Loading…','載入中…');
+      try {
+        if (!cache.has(src)) cache.set(src,fetch(src,{redirect:'error'}).then(r => {
+          if (!r.ok) throw Error('Fetch failed');
+          return r.json();
+        }).then(d => parse(d,src)).catch(e => {cache.delete(src);throw e;}));
+        const graph = await cache.get(src);
+        if (!graph.nodes.has(current)) throw Error('Missing current node');
+        status.textContent = '';
+        if (!dialog) dialog = createDialog(graph,current);
+        if (!button.getClientRects().length) return;
+        button.focus({preventScroll:true});
+        dialog.showModal();
+      } catch {
+        status.textContent = t('Graph unavailable. The links above remain available.','無法載入關係圖，仍可使用上方連結。');
+      } finally {button.removeAttribute('aria-busy');}
+    });
+  }
+  function createDialog({nodes,edges},current) {
+    const dialog = el('dialog',null,'askr-graph-dialog');
+    const head = el('div',null,'askr-graph-head');
+    const title = el('h2',t('Concept graph','概念關係圖'));
+    title.id = 'askr-graph-title-' + document.querySelectorAll('.askr-graph-dialog').length;
+    dialog.setAttribute('aria-labelledby',title.id);
+    const close = el('button',t('Close','關閉'));
+    close.type = 'button'; close.dataset.graphClose = '';
+    close.onclick = () => dialog.close();
+    head.append(title,close);
+    const filters = el('div',null,'askr-graph-filters');
+    const selects = {};
+    for (const [key,label] of [['categories',t('Category','分類')],['tools',t('Tool','工具')]]) {
+      const wrap = el('label',label);
+      const select = el('select');
+      select.dataset.filter = key;
+      select.append(new Option(t('All','全部'),''));
+      const values = new Set([...nodes.values()].flatMap(n => n[key]));
+      for (const value of [...values].sort()) select.append(new Option(value,value));
+      selects[key] = select;
+      wrap.append(select);filters.append(wrap);
+    }
+    const reset = el('button',t('Clear filters','清除篩選'));
+    reset.type='button';reset.dataset.graphReset='';
+    filters.append(reset);
+    const context = el('p',t('Current: ','目前位置：')+nodes.get(current).title);
+    const count = el('p');
+    count.setAttribute('role','status');
+    const layout = el('div',null,'askr-graph-relations');
+    const nodeLabel = n => {
+      const wrap = el('span',null,'askr-graph-node');
+      if (n.href) {
+        const a = el('a',n.title); a.href=n.href; wrap.append(a);
+      } else {
+        wrap.append(el('span',n.title),el('small',t('No page','無獨立頁面')));
+      }
+      if (n.id === current) wrap.append(el('small',t('Current','目前')));
+      return wrap;
+    };
+    function render() {
+      const visible = [...nodes.values()].filter(n => Object.keys(selects).every(k => !selects[k].value || n[k].includes(selects[k].value)));
+      const ids = new Set(visible.map(n => n.id));
+      const links = edges.filter(e => ids.has(e.from) && ids.has(e.to));
+      count.textContent = t('Concepts: ','概念數：')+visible.length+t(' · Relations: ',' · 關係數：')+links.length;
+      layout.replaceChildren();
+      const predecessors = edges.filter(e => e.to === current).map(e => nodes.get(e.from));
+      const successors = edges.filter(e => e.from === current).map(e => nodes.get(e.to));
+      const nearby = el('section',null,'askr-graph-nearby');
+      nearby.append(el('h3',t('Direct relations','直接關係')));
+      for (const [label,items] of [[t('Predecessors','前置概念'),predecessors],[t('Successors','後續概念'),successors]]) {
+        const row=el('div');row.append(el('strong',label));
+        if (!items.length) row.append(el('span',t('None','無')));
+        for (const n of items) row.append(nodeLabel(n));
+        nearby.append(row);
+      }
+      layout.append(nearby,el('h3',t('Full graph','完整關係圖')));
+      const diagram = el('div',null,'askr-graph-diagram');
+      diagram.setAttribute('aria-label',t('Directed relationships','有方向的關係'));
+      const outgoing = new Map(visible.map(n => [n.id, []]));
+      for (const e of links) outgoing.get(e.from).push(nodes.get(e.to));
+      for (const n of visible) {
+        const targets = outgoing.get(n.id);
+        const row = el('div',null,'askr-graph-edge');
+        row.append(nodeLabel(n));
+        if (targets.length) {
+          const arrow = el('span','→','askr-graph-arrow');
+          arrow.setAttribute('aria-label',t('leads to','前導至'));
+          row.append(arrow);
+          const destinations=el('div',null,'askr-graph-targets');
+          for (const target of targets) destinations.append(nodeLabel(target));
+          row.append(destinations);
+        } else {
+          row.append(el('span',t('No outgoing relations in this view','此範圍內無後續關係'),'askr-graph-empty'));
+        }
+        diagram.append(row);
+      }
+      if (!visible.length) diagram.append(el('p',t('No matching concepts.','沒有符合條件的概念。')));
+      layout.append(diagram);
+    }
+    for (const s of Object.values(selects)) s.onchange=render;
+    reset.onclick=()=>{for (const s of Object.values(selects)) s.value='';render();};
+    dialog.append(head,context,filters,count,layout);
+    document.body.append(dialog);
+    dialog.addEventListener('click',event=>{
+      if (event.target.closest('a[href]') && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) dialog.close();
+    });
+    render();
+    return dialog;
+  }
+  document.querySelectorAll('.askr-graph[data-askr-graph-src][data-askr-graph-current]').forEach(mount);
 })();
 </script>
 <script>
@@ -3064,7 +3300,7 @@ document.addEventListener('DOMContentLoaded', function () {
     </div>
   </div>
 </footer>
-<template id="askr-footer-credit"><span class="askr-footer-credit">Powered by <a href="https://arfiligol.github.io/askr/">Askr</a><span aria-hidden="true">·</span><a href="https://github.com/arfiligol/askr/releases/tag/v0.21.1" aria-label="Askr version 0.21.1">0.21.1</a></span></template>
+<template id="askr-footer-credit"><span class="askr-footer-credit">Powered by <a href="https://arfiligol.github.io/askr/">Askr</a><span aria-hidden="true">·</span><a href="https://github.com/arfiligol/askr/releases/tag/v0.22.0" aria-label="Askr version 0.22.0">0.22.0</a></span></template>
 <template id="askr-viewer-config" data-loop="true"></template>
 <template id="askr-language-config"><div class="askr-language-selector dropdown"><button class="askr-language-toggle dropdown-toggle" type="button" id="askr-language-toggle" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Language: English" title="Language: English"><svg aria-hidden="true" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg></button><ul class="dropdown-menu dropdown-menu-end askr-language-menu" aria-labelledby="askr-language-toggle" aria-label="Available languages"><li><a class="dropdown-item active" aria-current="true" data-askr-language-pair="same-path" href="/askr/" lang="en" hreflang="en"><span class="askr-language-label">English</span><span class="askr-language-marker"><span class="askr-language-check" aria-hidden="true">✓</span><span class="visually-hidden">Current</span></span></a></li><li><a class="dropdown-item" data-askr-language-pair="same-path" href="/askr/zh-TW/" lang="zh-TW" hreflang="zh-TW"><span class="askr-language-label">繁體中文</span><span class="askr-language-marker"></span></a></li></ul></div></template>
 <template id="askr-version-config" data-up="0"></template>
@@ -3073,9 +3309,13 @@ document.addEventListener('DOMContentLoaded', function () {
   "longTitle": "Interferometric Purcell Filter",
   "versions": [
     {
-      "label": "0.21.1",
+      "label": "0.22.0",
       "root": "/",
       "latest": true
+    },
+    {
+      "label": "0.21.1",
+      "root": "/v0.21.1/"
     },
     {
       "label": "0.20.0",
