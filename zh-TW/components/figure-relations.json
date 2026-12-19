@@ -1,0 +1,59 @@
+{
+  "nodes": [
+    {
+      "id": "figure",
+      "title": "圖表",
+      "categories": [
+        "呈現"
+      ],
+      "tools": [
+        "Quarto"
+      ],
+      "href": "figures.html#concept-graph"
+    },
+    {
+      "id": "viewer",
+      "title": "圖表檢視器",
+      "categories": [
+        "呈現"
+      ],
+      "tools": [
+        "Askr"
+      ],
+      "href": "figures.html#mermaid-viewer"
+    },
+    {
+      "id": "prose",
+      "title": "內文",
+      "categories": [
+        "文件"
+      ],
+      "tools": [
+        "Quarto"
+      ],
+      "href": "prose.html"
+    },
+    {
+      "id": "legibility",
+      "title": "圖中文字的可讀性",
+      "categories": [
+        "呈現"
+      ],
+      "tools": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "figure",
+      "to": "viewer"
+    },
+    {
+      "from": "prose",
+      "to": "figure"
+    },
+    {
+      "from": "viewer",
+      "to": "legibility"
+    }
+  ]
+}

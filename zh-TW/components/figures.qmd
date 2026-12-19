@@ -4,6 +4,8 @@ subtitle: "仍由 Quarto 呈現"
 jupyter: python3
 execute:
   echo: true
+resources:
+  - figure-relations.json
 ---
 
 Quarto 仍負責原生欄位、圖形與標題。選用的 `.askr-grid` 與
@@ -176,3 +178,37 @@ flowchart LR
 ## 限制
 
 欄、分頁組與簡單圖表都符合文章寬度。較寬的流程圖以 `.askr-wide-figure` 保留自然尺寸，並可水平捲動。浮動檢視器可縮放圖表，但不能取代清楚的標籤與合理的分組；若標籤或關係仍不易理解，請重新編排圖表，不要為了把海報塞入欄中而縮小文字。
+
+## 概念關係 {#concept-graph}
+
+::: {.callout-note collapse="true"}
+## 相關概念
+
+::: {.askr-graph data-askr-graph-src="figure-relations.json" data-askr-graph-current="figure"}
+前置閱讀 [內文](prose.qmd)，接著查看[圖表檢視器](#mermaid-viewer)。
+:::
+
+::: {.askr-mermaid-view view-label="檢視圖表"}
+```{mermaid}
+flowchart LR
+  Prose[內文] --> Figures[圖表] --> Viewer[圖表檢視器]
+```
+:::
+:::
+
+全圖按鈕會在需要時載入該語言的 JSON。
+`data-askr-graph-src` 相對於 HTML 頁面，
+`data-askr-graph-current` 指向目前節點的 ID。
+每個節點包含唯一的 `id`、`title`、字串陣列 `categories` 與 `tools`，
+以及選填的 `href`。網址相對於 JSON 檔，沒有頁面的概念可省略網址。
+連線以 `from`、`to` 的 ID 表示前置到後續。保留區塊內的一般連結，
+讓停用 JavaScript 的讀者仍可閱讀。在 Quarto 的 `resources` 加入 JSON
+以隨頁面發布。參考[範例資料](figure-relations.json)。
+
+把下列區塊放在一般段落或可收合的提示框中。資料檔與連結須和網頁同源，請使用 HTTP 或 HTTPS。
+
+```markdown
+::: {.askr-graph data-askr-graph-src="figure-relations.json" data-askr-graph-current="figure"}
+前置閱讀 [內文](prose.qmd)，接著查看[圖表檢視器](#mermaid-viewer)。
+:::
+```
