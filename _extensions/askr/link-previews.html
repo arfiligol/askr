@@ -227,7 +227,10 @@
     const data = source.dataset.askrMathTex;
     if (!data) return true;
     const formulas = JSON.parse(data);
-    const rendered = source.querySelectorAll('span.math, math, img.math, eq');
+    // A live KaTeX span also contains assistive MathML for the same formula.
+    const selector = 'span.math, math, img.math, eq';
+    const rendered = [...source.querySelectorAll(selector)].filter(node =>
+      !node.parentElement.closest(selector));
     if (!Array.isArray(formulas) || rendered.length !== formulas.length) return false;
 
     // Replace the rendered math in the inert document before running the allowlist.
