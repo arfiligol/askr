@@ -1662,3 +1662,18 @@ body.quarto-dark .askr-label {
   --askr-label-dark: #d5a8c0;
   --askr-label-tint: #a87093;
 }
+
+// Mermaid measures node labels before a collapsed callout is opened.
+.callout-collapse.collapse:not(.show):has(.askr-mermaid-view) {
+  display: block;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+}
+@media (scripting: none) {
+  .callout-collapse.collapse:not(.show):has(.askr-mermaid-view) {
+    height: auto;
+    visibility: visible;
+    .askr-mermaid-view pre.mermaid-js { display: block; visibility: visible; }
+  }
+}

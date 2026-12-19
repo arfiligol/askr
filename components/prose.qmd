@@ -15,6 +15,21 @@ Hover, focus or tap [angular frequency](mathematics.qmd#def-angular-frequency){.
 
 Use `[link text](mathematics.qmd){.askr-preview}` to opt in. Mark a short summary on the target page with `::: {.askr-link-summary}`. The card can show text, lists and equations. Put preview equations directly in paragraphs or list items. Preview cards typeset equations with MathJax, including when the target page uses another Quarto math method. Askr reuses the open page’s MathJax setup when available and loads MathJax on demand otherwise. If the preview cannot load, the link opens the full page. A same-site link to a page without a summary, such as [the headings example](headings.qmd){.askr-preview}, opens as usual.
 
+### Local definitions
+
+In a camera image, [$y$](#image-y){.askr-preview} increases downward.
+On a graph, [$y$](#graph-y){.askr-preview} increases upward.
+
+Give each definition a unique ID. Link to it with `[$y$](#image-y){.askr-preview}` and start its block with `::: {#image-y .askr-link-summary}`. The definitions remain readable without JavaScript.
+
+::: {#image-y .askr-link-summary}
+**Image row** (vertical pixel coordinate). One pixel below the origin, $y=1$.
+:::
+
+::: {#graph-y .askr-link-summary}
+**Graph ordinate** (vertical coordinate). One unit below the origin, $y=-1$.
+:::
+
 ## Lists
 
 Markers use the tertiary color.

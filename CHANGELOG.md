@@ -5,6 +5,17 @@ derive from these entries; an Unreleased entry is not a published release.
 
 ## Unreleased
 
+## 0.21.1 — 2026-12-19
+
+### Fixed
+
+- Preview the definition selected by a same-page link, including equations.
+  Authors can link the same symbol to different definitions by giving each
+  `.askr-link-summary` its own ID and using `.askr-preview` on the link (#175).
+- Render Mermaid diagrams inside initially collapsed callouts at their full
+  size. Expanding the callout or opening the diagram in the Viewer now shows
+  the diagram. With scripting disabled, readers can inspect the source (#176).
+
 ## 0.21.0 — 2026-12-17
 
 ### Added
