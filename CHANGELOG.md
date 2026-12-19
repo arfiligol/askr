@@ -5,6 +5,15 @@ derive from these entries; an Unreleased entry is not a published release.
 
 ## Unreleased
 
+## 0.22.0 — 2026-12-19
+
+### Added
+
+- Explore concept relationships from an article (#177). Start with direct
+  prerequisites and follow-ups, then open the full graph to filter by category
+  and tool. The browser loads site-provided JSON only when requested. The
+  English and Traditional Chinese Figures pages include working examples.
+
 ## 0.21.1 — 2026-12-19
 
 ### Fixed
