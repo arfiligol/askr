@@ -14,7 +14,7 @@ contributes:
         dark: [default, qdk.scss, qdk-dark.scss]
       theme-toggle: true
       include-in-header: [theme-color.html, link-previews.html]
-      include-after-body: [copy-controls.html, viewer-controls.html, footer-links.html, language-controls.html]
+      include-after-body: [copy-controls.html, viewer-controls.html, graph-view.html, footer-links.html, language-controls.html]
       filters:
         - path: mermaid-view.lua
           at: pre-ast
