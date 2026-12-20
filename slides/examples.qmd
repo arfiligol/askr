@@ -4,11 +4,23 @@ description: Each card is one deck, with the question it answers and the Askr fe
 css: assets/examples.css
 ---
 
-## Two waves meet
-
-[Open the animated deck](waves/slides.html#/motion) · [Interactive story](../stories/waves.qmd) · [Technical article](../documents/waves.qmd) · [Download source](../documents/waves.zip)
-
 :::::: {.askr-grid .askr-example-wall}
+
+::::: {#waves .askr-card .askr-example-card}
+::: {.askr-example-thumb}
+![](assets/examples/waves-slide-en-light.webp){.light-content alt=""}![](assets/examples/waves-slide-en-dark.webp){.dark-content alt=""}
+:::
+
+:::: {.askr-card-body}
+### [Two waves meet](examples/waves.qmd) {.askr-card-title .unlisted}
+
+How can two waves keep oscillating while their sum stays at zero?
+
+::: {.askr-example-features}
+[Step stages]{.askr-label .askr-label-teal} [Scripted figures]{.askr-label .askr-label-periwinkle} [Bilingual]{.askr-label .askr-label-sage}
+:::
+::::
+:::::
 
 ::::: {#ramsey .askr-card .askr-example-card}
 ::: {.askr-example-thumb}
