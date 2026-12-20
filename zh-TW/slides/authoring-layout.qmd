@@ -1,0 +1,68 @@
+---
+title: 版型與主題
+description: 用 Askr 的頁首、頁尾與配色整理投影片。
+---
+
+先完成 [Quarto](authoring-quarto.qmd) 或 [HTML](authoring-html.qmd) 入門範例。接著開啟簡報，從工具列切換四套主題與亮暗模式。
+
+## 設定頁首與頁尾
+
+在 Quarto 投影片標題加入固定 ID 與頁首路徑，並用 `.footer` 設定頁尾。
+
+第一個練習使用 `slide-level: 2`，所以用二級標題分頁。若使用雙格式教材的 `slide-level: 3`，請把下方標題改成三級。
+
+```markdown
+## 觀察合成波 {#sum data-askr-header='["波動","干涉"]'}
+
+當兩道波反相時，合成振幅是多少？
+
+::: {.footer}
+兩道波如何抵消？
+:::
+```
+
+獨立 HTML 在投影片的 `section` 設定相同屬性。
+
+```html
+<section id="sum" data-askr-header='["波動","干涉"]'>
+  <h2>觀察合成波</h2>
+  <p>當兩道波反相時，合成振幅是多少？</p>
+  <div class="footer">兩道波如何抵消？</div>
+</section>
+```
+
+## 讓圖和結論並排
+
+先把圖片存成簡報旁的 `assets/circuit.svg`。可以沿用 [Quarto 教學](authoring-quarto.qmd)的電路圖。把下列內容放在投影片標題下方，左欄保留給細節較多的圖，右欄只放一句結論。
+
+```markdown
+:::: {.columns}
+::: {.column width="60%"}
+![浮接電路](assets/circuit.svg)
+:::
+::: {.column width="40%"}
+把每座浮島當成一個節點。
+:::
+::::
+```
+
+```html
+<div class="columns">
+  <div class="column" style="width:60%">
+    <img src="assets/circuit.svg" alt="浮接電路">
+  </div>
+  <div class="column" style="width:40%">
+    <p>把每座浮島當成一個節點。</p>
+  </div>
+</div>
+```
+
+## 選擇配色
+
+在工具列選擇 Spring Glass、Tech Slate、Nordic Calm 或 Coffee Terminal，再切換亮暗模式。也可用網址指定開場設定，例如 `slides.html?theme=spring-glass&mode=dark`。檢查文字、圖例與強調色是否清楚。
+
+## 檢查版面
+
+圖片與說明可在 Quarto 使用 `.columns` 與 `.column` 並排。比較表格可使用 `.askr-row-guides`，需要強調的文字使用 `mark`。在實際播放尺寸檢查圖說和頁尾，再用講者檢視確認下一頁與備忘錄。
+
+下一步可加入[動畫](authoring-motion.qmd)、[雙語版本](authoring-bilingual.qmd)或[互動圖表](authoring-charts.qmd)。

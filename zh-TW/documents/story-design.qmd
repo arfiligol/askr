@@ -1,0 +1,30 @@
+---
+title: 設計開場與分鏡
+---
+
+## 1. 建立開場
+
+用一句問題搭配可操作的圖解。Askr 首頁以同一個問題引導讀者看文章、故事和簡報。在教材根目錄建立 `index.qmd`，貼上下列內容。
+
+```markdown
+---
+title: 兩道波，何時相消？
+format: askr-html
+---
+
+移動相位，看看波峰和波谷如何相遇。
+
+[開始故事](zh-TW/stories/waves.qmd#research)
+```
+
+在 `_quarto.yml` 找到 `render: [`，改成 `render: ["index.qmd", `，保留後方原有的三個項目。執行 `quarto render`，開啟本機 `_site/index.html`，點連結進入故事。換主題時先改問題，再更新圖解和連結。
+
+## 2. 安排分鏡
+
+在 `zh-TW/stories/waves.qmd` 找到 `#research`、`#talk`、`#read`、`#explore`。它們依序提供推導、揭曉、閱讀與探索。為每幕寫一句問題，決定圖解要呈現的狀態。
+
+## 3. 修改文字
+
+在 `zh-TW/stories/assets/story.js` 的 `chapters` 修改中文標題與說明。英文文字由同檔的 `words` 覆寫，修改英文時也要更新該清單。重新建置後比對文字與圖解。
+
+接著[設定播放](story-playback.qmd)。

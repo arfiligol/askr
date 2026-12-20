@@ -7,6 +7,7 @@ import subprocess
 from pathlib import Path
 
 from askr_build import ROOT, copy_required
+from build_waves import build_waves
 
 
 PUBLIC_SITE_PREFIX = "/askr/"
@@ -163,6 +164,8 @@ def main() -> None:
     copy_required(
         ROOT / "components" / "references.bib", child / "components" / "references.bib"
     )
+    for resource in ("home.js", "home-opening.js", "home.css", "stories/assets"):
+        copy_required(ROOT / resource, child / resource)
     for slide_assets in (
         Path("slides/deck-kit"),
         # The example pages' styles, preview script and cover thumbnails.
@@ -178,6 +181,7 @@ def main() -> None:
     ):
         copy_required(ROOT / slide_assets, child / slide_assets)
     subprocess.run(["quarto", "render", str(child)], cwd=ROOT, check=True)
+    build_waves()
 
 
 if __name__ == "__main__":

@@ -3,23 +3,24 @@ project:
   output-dir: ../_site/zh-TW
   render:
     - "*.qmd"
+    - "documents/*.qmd"
+    - "stories/*.qmd"
     - "components/*.qmd"
     - "gallery/*.qmd"
     - "slides/**/*.qmd"
+    - "!slides/waves/"
     - "usage/*.qmd"
   resources:
     - askr-versions.json
+    - home.css
+    - home.js
+    - home-opening.js
+    - stories/assets/
     - slides/floating-2q1c/assets/plotly.LICENSE.txt
 
 lang: zh-TW
 
 website:
-  announcement:
-    content: "展示公告：這是預覽文件，功能可能在正式發佈前調整。"
-    icon: info-circle
-    type: warning
-    dismissable: false
-    position: above-navbar
   title: Askr
   site-url: https://arfiligol.github.io/askr/zh-TW/
   search:
@@ -31,6 +32,8 @@ website:
         aria-label: GitHub 原始碼
         href: https://github.com/arfiligol/askr
     center:
+      - text: 致謝
+        href: credits.qmd
       - text: Maintenance guide (English)
         href: https://github.com/arfiligol/askr/blob/main/README.md
       - text: '<i class="bi bi-file-earmark-text" aria-hidden="true"></i> 授權條款'
@@ -40,71 +43,146 @@ website:
   navbar:
     tools-collapse: true
     left:
-      - text: 展示
+      - text: "首頁"
         href: index.qmd
-      - text: 元件
-        href: components.qmd
-      - text: 簡報
+      - text: "文件"
+        href: documents/index.qmd
+      - text: "互動故事"
+        href: stories/index.qmd
+      - text: "簡報"
         href: slides/index.qmd
-      - text: 使用
-        href: usage/add-askr.qmd
-      - text: 致謝
-        href: credits.qmd
   sidebar:
-    - id: gallery
+    - id: documents
       title: 頁面
       style: docked
       collapse-level: 1
       contents:
-        - text: 總覽
-          href: index.qmd
-        - section: 展示
+        - text: "開始使用"
+          href: documents/index.qmd
+        - section: "撰寫技術文件"
+          href: documents/writing.qmd
           contents:
-            - text: 版面
-              href: gallery/layout.qmd
-            - text: 節奏
-              href: gallery/rhythm.qmd
-            - text: 提示區塊
-              href: gallery/callout.qmd
-            - text: 長清單
-              href: gallery/long-list.qmd
-    - id: components
+            - section: "網站設定"
+              contents:
+                - text: 安裝 Askr
+                  href: usage/add-askr.qmd
+                - text: Areas、頁面清單與章節
+                  href: usage/navigation.qmd
+                - text: 公告列
+                  href: usage/announcements.qmd
+                - text: 版本管理
+                  href: usage/versions.qmd
+                - text: 搜尋
+                  href: usage/search.qmd
+                - text: 樣式變數
+                  href: usage/tokens.qmd
+                - text: 隨章節切換的圖片
+                  href: usage/figures.qmd
+                - text: 圖片檢視器
+                  href: usage/image-viewer.qmd
+                - text: 圖表檢視器
+                  href: usage/chart-viewer.qmd
+                - text: 受保護文件與登出
+                  href: usage/protected-docs.qmd
+                - text: 頁首與頁尾連結
+                  href: usage/header-footer.qmd
+                - text: 語言選擇器
+                  href: usage/languages.qmd
+            - section: "元件"
+              href: components.qmd
+              contents:
+                - text: 標題
+                  href: components/headings.qmd
+                - text: 正文
+                  href: components/prose.qmd
+                - text: 提示區塊
+                  href: components/callouts.qmd
+                - text: 卡片
+                  href: components/cards.qmd
+                - text: 標籤
+                  href: components/labels.qmd
+                - text: 程式碼
+                  href: components/code.qmd
+                - text: 表格
+                  href: components/tables.qmd
+                - text: 數學
+                  href: components/mathematics.qmd
+                - text: 參考文獻
+                  href: components/references.qmd
+                - text: 圖片與分組
+                  href: components/figures.qmd
+                - section: 檢視器
+                  contents:
+                    - text: 靜態圖片檢視器
+                      href: components/image-viewer.qmd
+                    - text: 互動圖表檢視器
+                      href: components/chart-viewer.qmd
+                - text: 儲存的 Notebook 輸出
+                  href: notebook-output.qmd
+            - section: "版面範例"
+              contents:
+                - text: "閱讀範例"
+                  href: documents/reading.qmd
+                - text: "版面"
+                  href: gallery/layout.qmd
+                - text: "節奏"
+                  href: gallery/rhythm.qmd
+                - text: "提示區塊"
+                  href: gallery/callout.qmd
+                - text: "長清單"
+                  href: gallery/long-list.qmd
+                - text: "完整文章範例"
+                  href: documents/waves.qmd
+        - section: "製作互動故事"
+          href: documents/stories.qmd
+          contents:
+            - text: "設計開場與分鏡"
+              href: documents/story-design.qmd
+            - text: "設定捲動與播放"
+              href: documents/story-playback.qmd
+            - text: "加入互動圖解"
+              href: documents/story-diagrams.qmd
+        - section: "製作簡報"
+          href: slides/authoring.qmd
+          contents:
+            - section: "撰寫簡報"
+              contents:
+                - text: "使用 Quarto"
+                  href: slides/authoring-quarto.qmd
+                - text: "使用獨立 HTML"
+                  href: slides/authoring-html.qmd
+            - section: "設計與互動"
+              contents:
+                - text: "版型與主題"
+                  href: slides/authoring-layout.qmd
+                - text: "動畫與縮時回放"
+                  href: slides/authoring-motion.qmd
+                - text: "雙語簡報"
+                  href: slides/authoring-bilingual.qmd
+                - text: "互動圖表"
+                  href: slides/authoring-charts.qmd
+            - section: "成品與發布"
+              href: slides/delivery.qmd
+              contents:
+                - text: HTML 離線單檔
+                  href: slides/delivery-portable.qmd
+                - text: Quarto 網站
+                  href: slides/delivery-site.qmd
+                - text: Claude Artifacts
+                  href: slides/delivery-artifact.qmd
+                - text: ChatGPT Sites
+                  href: slides/delivery-sites.qmd
+    - id: stories
       title: 頁面
       style: docked
       collapse-level: 1
       contents:
-        - text: 元件總覽
-          href: components.qmd
-        - section: 元件
-          contents:
-            - text: 標題
-              href: components/headings.qmd
-            - text: 正文
-              href: components/prose.qmd
-            - text: 提示區塊
-              href: components/callouts.qmd
-            - text: 卡片
-              href: components/cards.qmd
-            - text: 標籤
-              href: components/labels.qmd
-            - text: 程式碼
-              href: components/code.qmd
-            - text: 表格
-              href: components/tables.qmd
-            - text: 數學
-              href: components/mathematics.qmd
-            - text: 參考文獻
-              href: components/references.qmd
-            - text: 圖片與分組
-              href: components/figures.qmd
-        - section: 檢視器
-          contents:
-            - text: 靜態圖片檢視器
-              href: components/image-viewer.qmd
-            - text: 互動圖表檢視器
-              href: components/chart-viewer.qmd
-        - text: 儲存的 Notebook 輸出
-          href: notebook-output.qmd
+        - text: "總覽"
+          href: stories/index.qmd
+        - text: "兩道波相遇時"
+          href: stories/waves.qmd
+        - text: "製作互動故事"
+          href: documents/stories.qmd
     - id: slides
       title: 頁面
       style: docked
@@ -115,6 +193,8 @@ website:
         - section: 範例
           href: slides/examples.qmd
           contents:
+            - text: "兩道波相遇時"
+              href: slides/examples/waves.qmd
             - text: 從 LC 能階到 Ramsey 條紋
               href: slides/examples/ramsey.qmd
             - text: 一輪 Agent 工作，縮時回放
@@ -133,59 +213,12 @@ website:
               href: slides/examples/academic-talk.qmd
             - text: 動畫範例
               href: slides/examples/motion-examples.qmd
-        - section: 寫作
+        - text: "製作簡報"
           href: slides/authoring.qmd
-          contents:
-            - text: Quarto
-              href: slides/authoring-quarto.qmd
-            - text: 獨立 HTML 與 Reveal.js
-              href: slides/authoring-html.qmd
-            - text: 動畫與縮時回放
-              href: slides/authoring-motion.qmd
-            - text: 雙語簡報與互動圖表
-              href: slides/authoring-bilingual.qmd
-        - section: 交付
+        - text: "成品與發布"
           href: slides/delivery.qmd
-          contents:
-            - text: 離線單檔（建議）
-              href: slides/delivery-portable.qmd
-            - text: 放在 Quarto 網站
-              href: slides/delivery-site.qmd
-            - text: Claude Artifacts
-              href: slides/delivery-artifact.qmd
-            - text: ChatGPT Sites
-              href: slides/delivery-sites.qmd
         - text: 呈現
           href: slides/controls.qmd
-    - id: usage
-      title: 頁面
-      style: docked
-      collapse-level: 1
-      contents:
-        - text: 安裝 Askr
-          href: usage/add-askr.qmd
-        - text: Areas、頁面清單與章節
-          href: usage/navigation.qmd
-        - text: 公告列
-          href: usage/announcements.qmd
-        - text: 版本管理
-          href: usage/versions.qmd
-        - text: 搜尋
-          href: usage/search.qmd
-        - text: 樣式變數
-          href: usage/tokens.qmd
-        - text: 隨章節切換的圖片
-          href: usage/figures.qmd
-        - text: 圖片檢視器
-          href: usage/image-viewer.qmd
-        - text: 圖表檢視器
-          href: usage/chart-viewer.qmd
-        - text: 受保護文件與登出
-          href: usage/protected-docs.qmd
-        - text: 頁首與頁尾連結
-          href: usage/header-footer.qmd
-        - text: 語言選擇器
-          href: usage/languages.qmd
     - id: credits
       title: 頁面
       style: docked

@@ -5,6 +5,24 @@ derive from these entries; an Unreleased entry is not a published release.
 
 ## Unreleased
 
+## 0.23.0 — 2026-12-20
+
+### Added
+
+- Follow one question about wave interference from the bilingual homepage
+  to a technical article, an interactive story and a playable slide deck.
+  Download the source project to adapt all three examples (#183).
+- Learn to plan a story, choose between reading before playback and
+  automatic playback, and connect an interactive diagram to the text.
+
+### Changed
+
+- The Documents sidebar now starts with four tasks. Slide tutorials group
+  writing, design and interaction, and publishing. Choose an offline HTML
+  file, a Quarto site, Claude Artifacts or ChatGPT Sites before writing.
+- Keep the v0.22.0 documentation available in the version selector.
+  The askr-slides package follows the release version with no runtime changes.
+
 ## 0.22.0 — 2026-12-19
 
 ### Added

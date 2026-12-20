@@ -5,12 +5,48 @@ description: 以同一份 Quarto 教材建置 Askr 文章與簡報。
 
 建立一份 `.qmd` 教材，建置文章與投影片兩種格式。公式、圖片與講者備註都放在同一份可編輯來源。
 
-## 1. 安裝 Askr 並準備教材資料夾
+## 先播放第一份簡報
 
-在 Quarto 專案目錄安裝正式版擴充套件，並建立教材與本機圖片資料夾。
+在空資料夾開啟終端機，安裝 Askr。後面的練習也沿用這個資料夾。
 
 ```bash
-quarto add arfiligol/askr@v0.22.0 --no-prompt
+quarto add arfiligol/askr@v0.23.0 --no-prompt
+```
+
+在同一層建立 `_quarto.yml`，讓 Quarto 在建置子目錄裡的教材時也能找到 Askr。已有 Quarto 專案時，沿用原有設定。
+
+```yaml
+project:
+  type: default
+```
+
+在同一層建立 `index.qmd`，內容如下。
+
+```markdown
+---
+title: 兩道波相遇時
+format:
+  askr-revealjs:
+    output-file: slides.html
+    slide-level: 2
+---
+
+## 兩道波何時相消？
+
+先請觀眾預測，再揭曉答案。
+
+## 相位差
+
+相位相差半個週期時，等振幅的兩道波會相消。
+```
+
+執行 `quarto render index.qmd`，開啟 `slides.html`。確認封面和兩張內容頁都能正常切換。把 `title` 換成自己的問題，再建置一次。
+
+## 1. 準備文章與簡報共用的教材
+
+接著練習讓一份來源同時產生文章和簡報。在剛才的資料夾執行下列指令，為第二份教材建立獨立目錄。
+
+```bash
 mkdir -p lesson/assets
 ```
 
@@ -45,7 +81,7 @@ format:
 [開啟簡報](slides.html){.btn .btn-outline-secondary}
 :::
 
-## 電路模型 {.askr-section data-askr-header='["理論基礎"]'}
+## 電路模型 {#model-section .askr-section data-askr-header='["理論基礎"]'}
 
 ### 將每個島視為節點 {#circuit-model data-askr-header='["理論基礎","電路拓樸"]'}
 
@@ -132,6 +168,8 @@ $$ {#eq-normal-mode}
 quarto render lesson/index.qmd --to all
 ```
 
+使用本頁的預設專案設定時，開啟 `lesson/index.html` 與 `lesson/slides.html`。
+
 Quarto 會在專案設定的輸出目錄中，將兩份 HTML 放在同一個位置。一般網站專案若設定 `output-dir: _site`，輸出路徑會是 `_site/lesson/index.html` 與 `_site/lesson/slides.html`。簡報工具列的**返回文章**會開啟旁邊的 `index.html`。部署時請發布整個輸出目錄（通常是 `_site/`），不要只發布 `lesson/`：教材資源以及 Reveal.js、Bootstrap 等共用程式庫可能分別放在網站輸出目錄的不同位置，例如 `site_libs/`。
 
 ## 4. 預覽並檢查結果
@@ -179,7 +217,7 @@ Quarto 會在專案設定的輸出目錄中，將兩份 HTML 放在同一個位�
 |---|---|---|
 | Askr 契約 | 投影片標題上的 `data-askr-header`（一到三個字串的 JSON 陣列）；作為投影片直接子元素的 `.footer` 區塊，會取代全份簡報的 `footer`；以 `slide-number: c` 顯示原生頁碼；以 `title-slide-attributes` 設定封面的頁首路徑 | 本頁 |
 | 可選的呈現慣例 | 一到兩級頁首（需要時才用第三級）；以問句作為頁尾標籤；`.askr-section` 章節頁；只用全份簡報的 `footer`；靜態圖片；概念式標題 | 每份簡報自行選擇，皆非必要；範例只展示其中一種一致的組合 |
-| 需額外整合 | 互動式 Plotly 圖表；翻譯版本；離線交付 | [雙語簡報與互動圖表](authoring-bilingual.qmd)；[交付](delivery.qmd) |
+| 需額外整合 | 互動式 Plotly 圖表；翻譯版本；離線交付 | [雙語版本](authoring-bilingual.qmd)與[互動圖表](authoring-charts.qmd)；[交付](delivery.qmd) |
 
 目錄會以第一級標籤歸納連續投影片，再列出各頁標題供跳轉。沒有 `data-askr-header` 的投影片，沿用前一張有設定路徑的 `.askr-section` 章節頁路徑；章節頁沒有設定時，則沿用該章節頁標題。沒有 `.footer` 的投影片會顯示全份簡報的 `footer`（若有設定），頁碼則兩種情況都會顯示。[獨立 HTML 範例](authoring-html.qmd)展示如何用這套方式組織沒有分隔頁的雙語簡報。
 
@@ -191,6 +229,8 @@ format:
     title-slide-attributes:
       data-askr-header: '`[&quot;導論&quot;]`{=html}'
 ```
+
+完成第一份簡報後，依需要加入[版型與主題](authoring-layout.qmd)、[動畫](authoring-motion.qmd)、[雙語版本](authoring-bilingual.qmd)與[互動圖表](authoring-charts.qmd)。
 
 ## 交付簡報 {#offline-delivery}
 

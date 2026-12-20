@@ -1,0 +1,56 @@
+---
+title: "兩道波相遇時"
+subtitle: "從相位差推導干涉振幅"
+---
+
+兩道波各自持續振盪，相加後卻可能完全消失。當兩者振幅相等、相位相差半個週期時，就會發生這種情況。以下從波動方程式推導結果，再看振幅不等時會如何改變。
+
+[探索動畫故事](../stories/waves.qmd#research) · [開啟簡報](../slides/waves/slides.html#/motion)
+
+## 定義兩道波
+
+考慮沿相同方向傳播、具有相同角頻率與波數的兩道正弦波。令 $u=kx-\omega t$，以 [$\theta$](#phase-difference){.askr-preview} 表示相位差。先假設兩道波的振幅皆為 $A$。
+
+$$
+\psi_1=A\sin u,\qquad \psi_2=A\sin(u+\theta).
+$$ {#eq-waves}
+
+::: {#phase-difference .askr-link-summary}
+**相位差**是兩個振盪相位之間的偏移量。相差 $\pi$ 弧度等於相差半個週期。
+:::
+
+## 將兩道波相加 {#phase}
+
+利用和差化積公式可得
+
+$$
+\psi=\psi_1+\psi_2=2A\cos(\theta/2)\sin(u+\theta/2).
+$$ {#eq-sum}
+
+正弦項描述振盪，前面的係數可能為負，因此振幅為其絕對值 $2A|\cos(\theta/2)|$。合成波的頻率保持不變。
+
+| 相位差 | 合成振幅 | 現象 |
+|---|---|---|
+| $0$ | $2A$ | 波峰重疊 |
+| $\pi/2$ | $\sqrt{2}A$ | 相差四分之一週期 |
+| $\pi$ | $0$ | 波峰遇上波谷 |
+
+在[互動故事](../stories/waves.qmd#research)中對照 @eq-sum 的向量圖，也可以在[簡報](../slides/waves/slides.html#/motion)逐步觀察三種相位差。
+
+## 振幅不等時呢？
+
+令第二道波的振幅為 $B$。兩支相量的夾角為 $\theta$，依餘弦定理可求得合成振幅
+
+$$
+R=\sqrt{A^2+B^2+2AB\cos\theta}.
+$$ {#eq-unequal}
+
+當 $\theta=\pi$ 時，振幅為 $|A-B|$。要完全抵消，兩道波必須振幅相等且相位相反。
+
+::: {.callout-note collapse="true" title="思考與解答"}
+如果 $B=A/2$ 且 $\theta=\pi$，合成振幅是多少？改變相位差能讓它歸零嗎？
+
+當 $\cos\theta=-1$ 時振幅最小。由 @eq-unequal 得 $R=|A-B|=A/2$。振幅不等時，任何相位差都無法讓兩道波完全抵消。可到[自由探索](../stories/waves.qmd#explore)調整振幅驗證。
+:::
+
+{{< include _wave-links.qmd >}}

@@ -1,9 +1,9 @@
 ---
-title: 選擇交付方式
+title: 成品與發布
 description: 比較 Askr 簡報可以交付到哪裡，並選出適合觀眾的方式。
 ---
 
-寫作與交付是兩個獨立的選擇。寫作決定你怎麼編輯簡報（[Quarto](authoring-quarto.qmd) 或 [HTML](authoring-html.qmd)）；交付決定觀眾在哪裡看到它。交付方式在這裡選；[總覽](index.qmd#matrix)列出每一種交付方式支援哪些寫法。
+已有簡報，想換台電腦播放？先做一份 [HTML 離線單檔](delivery-portable.qmd)。若要讓觀眾透過網址觀看，請比較下表的播放環境。還沒動筆時，可先看[各種成品適用的寫法](index.qmd#matrix)。
 
 ::: {#offline-backup .callout-important}
 ## 重要的簡報，請隨身備一份離線檔
@@ -31,6 +31,19 @@ description: 比較 Askr 簡報可以交付到哪裡，並選出適合觀眾的�
 - 同時需要 Quarto 網站與離線檔時，發布網站，並從網站連結一個打包檔，讓講者檢視的**匯出 HTML** 下載它。
 
 每個交付頁的段落順序都一樣：什麼時候用、怎麼做、限制、怎麼確認做對了。
+
+## 同時交付多種版本 {#multiple-editions}
+
+先共用一份逐頁大綱。以下三份檔案就能交付到四個目的地，其中 Claude 版直接從專用範本撰寫。
+
+| 交付檔案範例 | 寫作起點 | 如何驗收 |
+|---|---|---|
+| `talk.qmd` | [Quarto 教學](authoring-quarto.qmd) | 建置後檢查文章與簡報 |
+| `talk-offline.html` | [獨立 HTML 範本](authoring-html.qmd) | 封裝後移至空資料夾，斷網開啟並測試講者檢視 |
+| `talk-claude.html` | [Claude 成品樣板](delivery-artifact.qmd) | 在成品集確認公式、動畫與時間軸 |
+| ChatGPT Sites 網址 | [直接發布同一份 `talk-offline.html`](delivery-sites.qmd) | 開啟部署網址，確認圖表互動與講者同步翻頁 |
+
+**逐頁比對**　用相同的投影片 ID 對照各版，檢查標題、圖表資料、公式、配色和動畫順序。例如第二步醒目標示電感能量時，每份簡報都應標示同一項。把平台限制與尚未驗證的功能列在交付說明中。
 
 ## 其他 AI 作品區
 

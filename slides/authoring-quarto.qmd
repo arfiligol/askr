@@ -5,12 +5,48 @@ description: Build an Askr article and slide deck from one Quarto lesson.
 
 Create one lesson in `.qmd` and render it as both an article and a presentation. This route keeps equations, figures, and speaker notes in the same editable source.
 
-## 1. Install Askr and prepare the lesson folder
+## Play your first deck
 
-From your Quarto project directory, install the released extension and create a folder for the lesson and its local figure.
+Open a terminal in an empty folder and install Askr. Keep this folder for the longer lesson below.
 
 ```bash
-quarto add arfiligol/askr@v0.22.0 --no-prompt
+quarto add arfiligol/askr@v0.23.0 --no-prompt
+```
+
+Create `_quarto.yml` alongside the installed extension folder so that Quarto can find Askr in the nested lesson too. If you already have a Quarto project, keep its existing configuration.
+
+```yaml
+project:
+  type: default
+```
+
+Save the following as `index.qmd` beside `_quarto.yml`.
+
+```markdown
+---
+title: When two waves meet
+format:
+  askr-revealjs:
+    output-file: slides.html
+    slide-level: 2
+---
+
+## When do waves cancel?
+
+Ask the audience to predict the answer.
+
+## Phase difference
+
+Equal waves cancel when their phases differ by half a cycle.
+```
+
+Run `quarto render index.qmd` and open `slides.html`. Check that you can advance from the cover through two content slides. Change the `title` to your own question and render again.
+
+## 1. Prepare a lesson for both formats
+
+Now produce an article and a deck from the same source. In the same folder, create a separate directory for the second lesson.
+
+```bash
 mkdir -p lesson/assets
 ```
 
@@ -45,7 +81,7 @@ format:
 [Open the slides](slides.html){.btn .btn-outline-secondary}
 :::
 
-## Circuit model {.askr-section data-askr-header='["Theory"]'}
+## Circuit model {#model-section .askr-section data-askr-header='["Theory"]'}
 
 ### Treat each island as a node {#circuit-model data-askr-header='["Theory","Circuit topology"]'}
 
@@ -132,6 +168,8 @@ Every heading that becomes a slide has a stable `id` (`{#circuit-model}`). A tra
 quarto render lesson/index.qmd --to all
 ```
 
+With the default project above, open `lesson/index.html` and `lesson/slides.html`.
+
 Quarto writes the two HTML files beside each other under the project's configured output directory. In a typical website project with `output-dir: _site`, they are `_site/lesson/index.html` and `_site/lesson/slides.html`. The presentation toolbar's **Return to article** action opens the neighboring `index.html`. Deploy the entire output directory (often `_site/`), not just `lesson/`: generated lesson assets and shared libraries such as `site_libs/` may be stored in different parts of the site.
 
 ## 4. Preview and check the result
@@ -179,7 +217,7 @@ The copyable example above already uses the per-slide pattern; the [floating 2Q1
 |---|---|---|
 | Askr contract | `data-askr-header` on a slide heading (a JSON array of one to three strings); a `.footer` block that is a direct child of the slide, which replaces the deck-wide `footer`; `slide-number: c` for the native page number; `title-slide-attributes` for the cover's header path | This page |
 | Optional convention | One or two header levels (use a third only when a slide needs it); a question as each footer label; `.askr-section` dividers; a deck-wide `footer` alone; static figures; conceptual slide titles | Your choice per deck. None is required; the example shows one consistent combination |
-| Needs extra integration | Interactive Plotly charts; a translated deck; offline delivery | [Bilingual decks and interactive charts](authoring-bilingual.qmd); [Delivery](delivery.qmd) |
+| Needs extra integration | Interactive Plotly charts; a translated deck; offline delivery | [bilingual editions](authoring-bilingual.qmd) and [interactive charts](authoring-charts.qmd); [Delivery](delivery.qmd) |
 
 Contents groups consecutive slides by the first header level and links to each slide title. A slide without `data-askr-header` inherits the path of the preceding `.askr-section` divider that has one, otherwise that divider's title. A slide without a `.footer` shows the deck-wide `footer` if one is set, and the page number appears either way. The [standalone HTML example](authoring-html.qmd) organizes a bilingual deck this way without divider slides.
 
@@ -191,6 +229,8 @@ format:
     title-slide-attributes:
       data-askr-header: '`[&quot;Introduction&quot;]`{=html}'
 ```
+
+After your first deck, explore [layout and themes](authoring-layout.qmd), [animation](authoring-motion.qmd), [bilingual editions](authoring-bilingual.qmd) and [interactive charts](authoring-charts.qmd).
 
 ## Deliver the deck {#offline-delivery}
 

@@ -1,0 +1,27 @@
+---
+title: Set scrolling and playback
+---
+
+## Where should the reader stop?
+
+Each entry in `chapters` creates a step. The first two scenes have three steps each. Scroll once past the speaker’s cancellation step to align the reading section below the header. The article then scrolls freely. Choose these stops before deciding when the diagram should move.
+
+## Choose timing {#autoplay}
+
+In the project root, find this in `stories/assets/story.js`
+
+```javascript
+const playback = [[false,true,true],[false,false,false]]
+```
+
+The first row controls the in-phase, out-of-phase and cancellation derivation. The second controls the speaker's prediction, reveal and cancellation. `true` waits for another action. `false` plays after settling.
+
+## Change a scene {#points}
+
+Set the first row to `[false,false,true]`. Run `quarto render` and open the local `_site/stories/waves.html#research`. Step two should rotate to 90° after settling. Step three still waits for a scroll or click.
+
+## Check reading
+
+Scroll into the reading section and confirm that text scrolls naturally. On touch screens tap the current step to play. Check keyboard buttons and reduced motion. When adding scenes, update `chapters` and the corresponding playback values.
+
+Continue to [interactive diagrams](story-diagrams.qmd).

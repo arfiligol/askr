@@ -3,9 +3,13 @@ title: 簡報總覽
 description: Askr 簡報是什麼、怎麼寫，以及怎麼交付。
 ---
 
-Askr 簡報是 Reveal.js 簡報，內建四套配色（各有淺色與深色）、目錄面板、含備註與備忘錄的講者檢視，也可加入動畫。兩個選擇決定你的工作：**怎麼寫**簡報，以及**怎麼交付**。兩者互相獨立，下表列出 Askr 支援哪些組合。
+Askr 簡報是 Reveal.js 簡報，內建四套配色（各有淺色與深色）、目錄面板、含備註與備忘錄的講者檢視，也可加入動畫。兩個選擇決定你的工作：**怎麼寫**簡報，以及**怎麼交付**。下表列出各種成品適用的寫法。
 
 先確認[需要哪些成品](authoring.qmd)。[ChatGPT Sites](delivery-sites.qmd) 可直接發布離線 HTML。[Claude Artifacts](delivery-artifact.qmd) 則使用專用範本。
+
+## 同一個案例的三種呈現
+
+[兩道波相遇的動畫簡報](waves/slides.html#/motion)可逐步揭曉結果。搭配[互動故事](../stories/waves.qmd)與[技術文章](../documents/waves.qmd)比較。
 
 ## 怎麼寫 × 怎麼交付 {#matrix}
 
@@ -36,7 +40,7 @@ Askr 簡報是 Reveal.js 簡報，內建四套配色（各有淺色與深色）�
 :::::
 ::::
 
-要讓投影片動起來，請看[動畫與縮時回放](authoring-motion.qmd)。內容包含步驟舞台、腳本圖形、強調色，以及回放工作紀錄的時間軸。要配對語言與使用互動圖表，請看[雙語簡報與互動圖表](authoring-bilingual.qmd)。
+要讓投影片動起來，請看[動畫與縮時回放](authoring-motion.qmd)。內容包含步驟舞台、腳本圖形、強調色，以及回放工作紀錄的時間軸。要配對語言與使用互動圖表，請看[雙語簡報](authoring-bilingual.qmd)與[互動圖表](authoring-charts.qmd)。
 
 ## 交付
 

@@ -6,6 +6,22 @@ css: assets/examples.css
 
 :::::: {.askr-grid .askr-example-wall}
 
+::::: {#waves .askr-card .askr-example-card}
+::: {.askr-example-thumb}
+![](assets/examples/waves-slide-en-light.webp){.light-content alt=""}![](assets/examples/waves-slide-en-dark.webp){.dark-content alt=""}
+:::
+
+:::: {.askr-card-body}
+### [Two waves meet](examples/waves.qmd) {.askr-card-title .unlisted}
+
+How can two waves keep oscillating while their sum stays at zero?
+
+::: {.askr-example-features}
+[Step stages]{.askr-label .askr-label-teal} [Scripted figures]{.askr-label .askr-label-periwinkle} [Bilingual]{.askr-label .askr-label-sage}
+:::
+::::
+:::::
+
 ::::: {#ramsey .askr-card .askr-example-card}
 ::: {.askr-example-thumb}
 ![](assets/examples/ramsey-slide-en-light.webp){.light-content alt=""}![](assets/examples/ramsey-slide-en-dark.webp){.dark-content alt=""}

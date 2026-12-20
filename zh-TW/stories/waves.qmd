@@ -1,0 +1,41 @@
+---
+title: "兩道波相遇時"
+page-layout: full
+sidebar: false
+toc: false
+---
+
+從兩道等振幅的波出發，觀察相位差如何改變合成結果。先讀推導、看講者演示，或自行調整條件。
+
+[推導](#research) · [講者演示](#talk) · [閱讀](#read) · [探索](#explore)
+
+
+
+```{=html}
+<div id="wave-story" data-language="zh">
+<div class=track id=research><div class=stage><div class=tag><span class=num>01</span> 研究者　 /　 把推導畫出來</div>
+<div class=stagebody><div class=copy><h2></h2><p></p><div class=formula></div></div><div class=panel><div class=row><strong>兩支向量，兩道波</strong><small>相量圖與波形</small></div><div id=diagram></div><div class=caption><span>藍線從綠線的末端出發。</span><span>橘色表示兩者之和。</span></div></div></div>
+<div class=ctrl><div class=ticks></div><a href="#talk">看講者演示 ↓</a></div></div></div>
+<div class="track night" id=talk><div class=stage><div class=tag><span class=num>02</span> 講者　 /　 用動畫帶著觀眾推理</div><div class=stagebody><div class=copy><h2></h2><p></p><a href="../slides/waves/slides.html#/motion">開啟 Askr 動畫簡報 ↗</a></div>
+<div class=panel><div class=row><strong>兩道波，何時會一起消失？</strong><button id=motion>暫停動畫</button></div><div class=frame></div><div class=caption><span>Askr Slides　 /　 分步演示</span><span id=count></span></div></div></div>
+<div class=ctrl><div class=ticks></div><a href="#read">閱讀 ↓</a></div></div></div>
+<article id=read><div class=row><div class=tag><span class=num>03</span> 讀者　 /　 回到文字</div><div class=sizes><button aria-label="縮小字級">文 −</button><button aria-label="放大字級">文 ＋</button></div></div>
+<h2>當波峰遇上波谷</h2><small>波的干涉　 ·　 約 1 分鐘閱讀</small>
+<p>想像一條拉緊的繩子。某個瞬間，一道波要把繩上的一點往上抬一公分，另一道波卻要把同一點往下拉一公分。這一點會在哪裡？</p>
+<p>它剛好回到原來的位置。我們看到的位移，是兩道波在這一點各自造成的位移總和。</p>
+<figure><div class=sample><div><small>同相　｜　波峰疊上波峰</small><div id=together></div></div><div><small>反相　｜　波峰遇上波谷</small><div id=apart></div></div></div>
+<figcaption>圖 02　綠線和藍色虛線是原來的兩道波。橘線是相加後的位移。兩道波反相時，橘線落在水平軸上。</figcaption></figure>
+<h3>一個點，到整條繩子</h3><p>如果兩道波朝同一個方向前進，頻率、波長和振幅都相同，只差半個週期，那麼每一個波峰都恰好遇上一個波谷。此時整條繩子的合成位移都是零。這就是完全相消干涉。</p>
+<details><summary>展開數學推導</summary><p>令 u = kx − ωt，兩道波的振幅都是 A。把兩個正弦項相加，用和差化積公式整理：</p><div class=formula>ψ = A sin u + A sin(u + θ)<br>　= 2A cos(θ/2) sin(u + θ/2)</div><p>取係數的絕對值，合成振幅就是 2A |cos(θ/2)|。當 θ = π，這個係數等於零。</p><a href="../documents/waves.html#phase">開啟完整 Quarto 文件 ↗</a></details>
+<p>這裡有個容易漏掉的條件。剛才的兩道波一樣高。如果其中一道只有另一道的一半高，它們還能完全抵消嗎？</p><a href="#explore">動手試試這個問題 ↓</a></article>
+<section id=explore><div class=tag>探索　 /　 選擇你想驗證的問題</div><h2>改一個條件，答案還成立嗎？</h2>
+<div class=cases><button>振幅不同，還能抵消嗎？</button><button>何時會放大兩倍？</button><button>合成波能和原來一樣高嗎？</button></div>
+<div class=experiment><div id=lab></div><div><div class=row><label for=angle>相位差 θ</label><output id=degrees></output></div><input id=angle type=range max=360 value=180><div class=row><label for=ratio>波 B 的振幅</label><output id=level></output></div><input id=ratio type=range max=100 value=50><p id=conclusion aria-live=polite></p><button id=reset>重設這一題 ↺</button>　<a href="#read">回到文章 ↑</a></div></div></section>
+
+</div>
+<link rel="stylesheet" href="assets/story.css">
+<script src="assets/interference.js"></script>
+<script defer src="assets/story.js"></script>
+```
+
+{{< include _wave-links.qmd >}}

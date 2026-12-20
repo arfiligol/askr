@@ -1,0 +1,41 @@
+---
+title: "When two waves meet"
+page-layout: full
+sidebar: false
+toc: false
+---
+
+Start with two waves of equal amplitude and see how phase changes their sum. Read the derivation, watch a demonstration, or change the conditions yourself.
+
+[Derivation](#research) · [Speaker demonstration](#talk) · [Read](#read) · [Explore](#explore)
+
+
+
+```{=html}
+<div id="wave-story" data-language="en">
+<div class=track id=research><div class=stage><div class=tag><span class=num>01</span> Researcher / Draw the derivation</div>
+<div class=stagebody><div class=copy><h2></h2><p></p><div class=formula></div></div><div class=panel><div class=row><strong>Two vectors, two waves</strong><small>Phasors and waveforms</small></div><div id=diagram></div><div class=caption><span>Blue starts at the end of green.</span><span>Orange shows their sum.</span></div></div></div>
+<div class=ctrl><div class=ticks></div><a href="#talk">Speaker demonstration ↓</a></div></div></div>
+<div class="track night" id=talk><div class=stage><div class=tag><span class=num>02</span> Speaker / Guide the audience with animation</div><div class=stagebody><div class=copy><h2></h2><p></p><a href="../slides/waves/slides.html#/motion">Open Askr animated slides ↗</a></div>
+<div class=panel><div class=row><strong>When do two waves cancel?</strong><button id=motion>Pause animation</button></div><div class=frame></div><div class=caption><span>Askr Slides　 /　 Step by step</span><span id=count></span></div></div></div>
+<div class=ctrl><div class=ticks></div><a href="#read">Read ↓</a></div></div></div>
+<article id=read><div class=row><div class=tag><span class=num>03</span> Reader　 /　 Return to text</div><div class=sizes><button aria-label="Decrease text size">A −</button><button aria-label="Increase text size">A +</button></div></div>
+<h2>When a crest meets a trough</h2><small>Wave interference · 1 minute read</small>
+<p>Imagine a taut rope. One wave raises a point by one centimeter while the other lowers it by one centimeter. Where does the point go?</p>
+<p>It returns to its original position. The displacement is the sum of the two individual displacements.</p>
+<figure><div class=sample><div><small>In phase | Crest meets crest</small><div id=together></div></div><div><small>Opposite phase | Crest meets trough</small><div id=apart></div></div></div>
+<figcaption>Figure 02. Green and dashed blue are the original waves. Orange shows their sum, which lies on the axis in opposite phase.</figcaption></figure>
+<h3>From one point to the whole rope</h3><p>For waves traveling in the same direction with equal frequency, wavelength and amplitude, a half period offset makes every crest meet a trough. The combined displacement is zero everywhere. This is complete destructive interference.</p>
+<details><summary>Expand the derivation</summary><p>Let u = kx − ωt and both amplitudes be A. Add the two sine terms and apply the sum identity.</p><div class=formula>ψ = A sin u + A sin(u + θ)<br>　= 2A cos(θ/2) sin(u + θ/2)</div><p>The magnitude of the coefficient gives the amplitude 2A |cos(θ/2)|. At θ = π it is zero.</p><a href="../documents/waves.html#phase">Open the full Quarto document ↗</a></details>
+<p>One condition matters. The waves were equally tall. Can they still cancel if one is half as tall?</p><a href="#explore">Try this question ↓</a></article>
+<section id=explore><div class=tag>Explore / Choose a question</div><h2>Does the answer hold if you change a condition?</h2>
+<div class=cases><button>Can unequal amplitudes cancel?</button><button>When does the amplitude double?</button><button>Can the sum be as tall as one wave?</button></div>
+<div class=experiment><div id=lab></div><div><div class=row><label for=angle>Phase difference θ</label><output id=degrees></output></div><input id=angle type=range max=360 value=180><div class=row><label for=ratio>Amplitude of wave B</label><output id=level></output></div><input id=ratio type=range max=100 value=50><p id=conclusion aria-live=polite></p><button id=reset>Reset this question ↺</button>　<a href="#read">Back to the article ↑</a></div></div></section>
+
+</div>
+<link rel="stylesheet" href="assets/story.css">
+<script src="assets/interference.js"></script>
+<script defer src="assets/story.js"></script>
+```
+
+{{< include _wave-links.qmd >}}

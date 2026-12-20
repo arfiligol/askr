@@ -1,6 +1,6 @@
 {
   "name": "askr-slides",
-  "version": "0.22.0",
+  "version": "0.23.0",
   "description": "Askr slide runtime and theme for Reveal.js decks that load from a CDN, such as Claude artifacts.",
   "license": "MIT",
   "author": "arfiligol",

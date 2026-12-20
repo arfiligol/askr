@@ -4,9 +4,12 @@ project:
   render:
     - "*.qmd"
     - "*.md"
+    - "documents/*.qmd"
+    - "stories/*.qmd"
     - "components/*.qmd"
     - "gallery/**/*.qmd"
     - "slides/**/*.qmd"
+    - "!slides/waves/"
     - "usage/*.qmd"
     - "notebooks/*.ipynb"
     - "!README.md"
@@ -16,6 +19,10 @@ project:
   post-render: python3 _scripts/build_zh_tw.py
   resources:
     - askr-versions.json
+    - home.css
+    - home.js
+    - home-opening.js
+    - stories/assets/
     - LICENSE
     - slides/floating-2q1c/assets/plotly.LICENSE.txt
     - "!archives/**"
@@ -24,12 +31,6 @@ project:
 lang: en
 
 website:
-  announcement:
-    content: "Gallery demo: preview documentation — features may change before release."
-    icon: info-circle
-    type: warning
-    dismissable: false
-    position: above-navbar
   title: Askr
   site-url: https://arfiligol.github.io/askr/
   page-footer:
@@ -38,6 +39,8 @@ website:
         aria-label: GitHub repository
         href: https://github.com/arfiligol/askr
     center:
+      - text: Credits
+        href: credits.qmd
       - text: '<i class="bi bi-book" aria-hidden="true"></i> Usage guide'
         href: usage/add-askr.qmd
       - text: '<i class="bi bi-wrench" aria-hidden="true"></i> Maintenance guide'
@@ -57,69 +60,148 @@ website:
         text: GitHub repository
         aria-label: GitHub repository
     left:
-      - href: index.qmd
-        text: Gallery
-      - href: components.qmd
-        text: Components
-      - href: slides/index.qmd
-        text: Slides
-      - href: usage/add-askr.qmd
-        text: Usage
-      - href: credits.qmd
-        text: Credits
-      - href: gallery/long-list.qmd
-        text: Long list
+      - text: "Home"
+        href: index.qmd
+      - text: "Documents"
+        href: documents/index.qmd
+      - text: "Stories"
+        href: stories/index.qmd
+      - text: "Slides"
+        href: slides/index.qmd
   sidebar:
-    - id: gallery
-      title: "Pages"
+    - id: documents
+      title: Pages
       style: docked
       collapse-level: 1
       contents:
-        - text: "Overview"
-          href: index.qmd
-        - text: "Layout"
-          href: gallery/layout.qmd
-        - text: "Rhythm"
-          href: gallery/rhythm.qmd
-        - text: "Callout target"
-          href: gallery/callout.qmd
-    - id: components
-      title: "Pages"
-      style: docked
-      collapse-level: 1
-      contents:
-        - text: "Overview"
-          href: components.qmd
-        - text: "Headings"
-          href: components/headings.qmd
-        - text: "Prose"
-          href: components/prose.qmd
-        - text: "Callouts"
-          href: components/callouts.qmd
-        - text: "Cards"
-          href: components/cards.qmd
-        - text: "Labels"
-          href: components/labels.qmd
-        - text: "Code"
-          href: components/code.qmd
-        - text: "Tables"
-          href: components/tables.qmd
-        - text: "Mathematics"
-          href: components/mathematics.qmd
-        - text: "References"
-          href: components/references.qmd
-        - text: "Figures and groups"
-          href: components/figures.qmd
-        - section: "Viewers"
+        - text: "Get started"
+          href: documents/index.qmd
+        - section: "Write a document"
+          href: documents/writing.qmd
           contents:
-            - text: "Image viewer"
-              href: components/image-viewer.qmd
-            - text: "Chart viewer"
-              href: components/chart-viewer.qmd
-        - text: "Saved notebook output"
-          href: notebook-output.qmd
+            - section: "Site settings"
+              contents:
+                - text: "Add Askr"
+                  href: usage/add-askr.qmd
+                - text: "Areas, the Page List, and Sections"
+                  href: usage/navigation.qmd
+                - text: "Announcements"
+                  href: usage/announcements.qmd
+                - text: "Versioning Docs"
+                  href: usage/versions.qmd
+                - text: "Search"
+                  href: usage/search.qmd
+                - text: "Tokens"
+                  href: usage/tokens.qmd
+                - text: "Figures that follow the toggle"
+                  href: usage/figures.qmd
+                - text: "Image viewer"
+                  href: usage/image-viewer.qmd
+                - text: "Chart viewer"
+                  href: usage/chart-viewer.qmd
+                - text: "Protected docs and logout"
+                  href: usage/protected-docs.qmd
+                - text: "Header and footer links"
+                  href: usage/header-footer.qmd
+                - text: "Language selector"
+                  href: usage/languages.qmd
+            - section: "Components"
+              href: components.qmd
+              contents:
+                - text: "Headings"
+                  href: components/headings.qmd
+                - text: "Prose"
+                  href: components/prose.qmd
+                - text: "Callouts"
+                  href: components/callouts.qmd
+                - text: "Cards"
+                  href: components/cards.qmd
+                - text: "Labels"
+                  href: components/labels.qmd
+                - text: "Code"
+                  href: components/code.qmd
+                - text: "Tables"
+                  href: components/tables.qmd
+                - text: "Mathematics"
+                  href: components/mathematics.qmd
+                - text: "References"
+                  href: components/references.qmd
+                - text: "Figures and groups"
+                  href: components/figures.qmd
+                - section: "Viewers"
+                  contents:
+                    - text: "Image viewer"
+                      href: components/image-viewer.qmd
+                    - text: "Chart viewer"
+                      href: components/chart-viewer.qmd
+                - text: "Saved notebook output"
+                  href: notebook-output.qmd
+            - section: "Layout examples"
+              contents:
+                - text: "Reading sample"
+                  href: documents/reading.qmd
+                - text: "Layout"
+                  href: gallery/layout.qmd
+                - text: "Rhythm"
+                  href: gallery/rhythm.qmd
+                - text: "Callout target"
+                  href: gallery/callout.qmd
+                - text: "Long list"
+                  href: gallery/long-list.qmd
+                - text: "Complete article"
+                  href: documents/waves.qmd
+        - section: "Create a story"
+          href: documents/stories.qmd
+          contents:
+            - text: "Plan the opening and scenes"
+              href: documents/story-design.qmd
+            - text: "Scrolling and playback"
+              href: documents/story-playback.qmd
+            - text: "Interactive diagrams"
+              href: documents/story-diagrams.qmd
+        - section: "Create slides"
+          href: slides/authoring.qmd
+          contents:
+            - section: "Write slides"
+              contents:
+                - text: "Create with Quarto"
+                  href: slides/authoring-quarto.qmd
+                - text: "Create with standalone HTML"
+                  href: slides/authoring-html.qmd
+            - section: "Design and interaction"
+              contents:
+                - text: "Layouts and themes"
+                  href: slides/authoring-layout.qmd
+                - text: "Motion and time-lapse"
+                  href: slides/authoring-motion.qmd
+                - text: "Bilingual slides"
+                  href: slides/authoring-bilingual.qmd
+                - text: "Interactive charts"
+                  href: slides/authoring-charts.qmd
+            - section: "Formats and publishing"
+              href: slides/delivery.qmd
+              contents:
+                - text: "Offline HTML file"
+                  href: slides/delivery-portable.qmd
+                - text: "Quarto site"
+                  href: slides/delivery-site.qmd
+                - text: Claude Artifacts
+                  href: slides/delivery-artifact.qmd
+                - text: ChatGPT Sites
+                  href: slides/delivery-sites.qmd
+    - id: stories
+      title: Pages
+      style: docked
+      collapse-level: 1
+      contents:
+        - text: "Overview"
+          href: stories/index.qmd
+        - text: "Two waves meet"
+          href: stories/waves.qmd
+        - text: "Create a story"
+          href: documents/stories.qmd
     - id: slides
-      title: "Pages"
+      title: Pages
       style: docked
       collapse-level: 1
       contents:
@@ -128,6 +210,8 @@ website:
         - section: "Examples"
           href: slides/examples.qmd
           contents:
+            - text: "Two waves meet"
+              href: slides/examples/waves.qmd
             - text: "From LC levels to Ramsey fringes"
               href: slides/examples/ramsey.qmd
             - text: "One agent round, replayed"
@@ -146,61 +230,14 @@ website:
               href: slides/examples/academic-talk.qmd
             - text: "Motion examples"
               href: slides/examples/motion-examples.qmd
-        - section: "Write"
+        - text: "Create slides"
           href: slides/authoring.qmd
-          contents:
-            - text: "Quarto"
-              href: slides/authoring-quarto.qmd
-            - text: "Standalone HTML + Reveal.js"
-              href: slides/authoring-html.qmd
-            - text: "Motion and time-lapse"
-              href: slides/authoring-motion.qmd
-            - text: "Bilingual decks and interactive charts"
-              href: slides/authoring-bilingual.qmd
-        - section: "Deliver"
+        - text: "Formats and publishing"
           href: slides/delivery.qmd
-          contents:
-            - text: "Offline single file (recommended)"
-              href: slides/delivery-portable.qmd
-            - text: "On a Quarto site"
-              href: slides/delivery-site.qmd
-            - text: Claude Artifacts
-              href: slides/delivery-artifact.qmd
-            - text: ChatGPT Sites
-              href: slides/delivery-sites.qmd
         - text: "Present"
           href: slides/controls.qmd
-    - id: usage
-      title: "Pages"
-      style: docked
-      collapse-level: 1
-      contents:
-        - text: "Add Askr"
-          href: usage/add-askr.qmd
-        - text: "Areas, the Page List, and Sections"
-          href: usage/navigation.qmd
-        - text: "Announcements"
-          href: usage/announcements.qmd
-        - text: "Versioning Docs"
-          href: usage/versions.qmd
-        - text: "Search"
-          href: usage/search.qmd
-        - text: "Tokens"
-          href: usage/tokens.qmd
-        - text: "Figures that follow the toggle"
-          href: usage/figures.qmd
-        - text: "Image viewer"
-          href: usage/image-viewer.qmd
-        - text: "Chart viewer"
-          href: usage/chart-viewer.qmd
-        - text: "Protected docs and logout"
-          href: usage/protected-docs.qmd
-        - text: "Header and footer links"
-          href: usage/header-footer.qmd
-        - text: "Language selector"
-          href: usage/languages.qmd
     - id: long-list
-      title: "Pages"
+      title: Pages
       style: docked
       collapse-level: 1
       contents:
@@ -411,7 +448,7 @@ website:
                 - text: "Handoff 03"
                   href: gallery/long-list/g6-s4-03.qmd
     - id: credits
-      title: "Pages"
+      title: Pages
       style: docked
       collapse-level: 1
       contents:

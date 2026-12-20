@@ -19,6 +19,8 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 Open `http://127.0.0.1:8000/en/index.html` or `http://127.0.0.1:8000/zh-TW/index.html`.
 
+**First edit.** In `en/index.html`, change only the text inside `<h1 class="title">`. Reload the page and check that the new title appears and the right arrow advances the deck.
+
 ## 2. Edit the language pages and keep slide IDs aligned
 
 Edit `en/index.html` and `zh-TW/index.html`. Each direct child `<section>` inside `.reveal .slides` is one slide. Give corresponding slides the same stable `id` and matching category structure in both files. The ID keeps the current slide and its presenter memo when switching languages. Keep the existing controls, language link, and presenter bridge in each page.
@@ -101,6 +103,8 @@ Pair every mark with words or a symbol, as the table does with "▲ changed", or
 
 With the local server running, visit both language pages. Open Contents and try a category or slide link. Follow the highlight as you move by keyboard and check that the current slide stays selected when you switch languages. Inspect the header, title, footer, and page number in light and dark modes. Check the MathJax equations, notes, figures, and Plotly chart, including the slider and hover interactions in the presentation and Speaker View. Publish the complete extracted folder to a static host to preserve local runtimes and fonts.
 
+After your first deck, explore [layout and themes](authoring-layout.qmd), [animation](authoring-motion.qmd), [bilingual editions](authoring-bilingual.qmd) and [interactive charts](authoring-charts.qmd).
+
 ## 6. Deliver the finished deck
 
 The extracted starter remains the editable multi-file project. Publish the complete folder to a static host, or package one playback file for people who may be offline. [Choose a delivery format](delivery.qmd), or go straight to [packaging a standalone HTML deck](delivery-portable.qmd#html-portable). After editing the source, rebuild the one-file playback copy.
@@ -118,4 +122,4 @@ python3 _scripts/build_html_starter.py --deps /tmp/askr-starter-assets --out /tm
 
 Ask the agent to edit only the intended language HTML and local assets, preserve matching section IDs and dependency paths, and report the results of the browser checks. After editing the source, rebuild the one-file playback copy.
 
-For additional charts and language pairs, see [bilingual decks and interactive charts](authoring-bilingual.qmd). See [two-display controls and keyboard shortcuts](controls.qmd) for presenter operation.
+For additional charts and language pairs, see [bilingual slides](authoring-bilingual.qmd) and [interactive charts](authoring-charts.qmd). See [two-display controls and keyboard shortcuts](controls.qmd) for presenter operation.

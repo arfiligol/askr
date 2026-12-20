@@ -6,6 +6,22 @@ css: assets/examples.css
 
 :::::: {.askr-grid .askr-example-wall}
 
+::::: {#waves .askr-card .askr-example-card}
+::: {.askr-example-thumb}
+![](assets/examples/waves-slide-zh-TW-light.webp){.light-content alt=""}![](assets/examples/waves-slide-zh-TW-dark.webp){.dark-content alt=""}
+:::
+
+:::: {.askr-card-body}
+### [兩道波相遇時](examples/waves.qmd) {.askr-card-title .unlisted}
+
+兩道波都在振動，為什麼相加後卻能完全抵消？
+
+::: {.askr-example-features}
+[步驟舞台]{.askr-label .askr-label-teal} [腳本圖形]{.askr-label .askr-label-periwinkle} [雙語]{.askr-label .askr-label-sage}
+:::
+::::
+:::::
+
 ::::: {#ramsey .askr-card .askr-example-card}
 ::: {.askr-example-thumb}
 ![](assets/examples/ramsey-slide-zh-TW-light.webp){.light-content alt=""}![](assets/examples/ramsey-slide-zh-TW-dark.webp){.dark-content alt=""}

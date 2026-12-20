@@ -1,3 +1,50 @@
 /* Source gallery uses the unnamespaced extension tree in this repository. */
 /*-- scss:defaults --*/
 $qdk-assets-root: "_extensions/askr/assets";
+
+/*-- scss:rules --*/
+#quarto-document-content .askr-grid.learning-paths {
+  grid-template-columns: minmax(0,1fr);
+  gap: .8rem;
+  counter-reset: path;
+}
+#quarto-document-content .learning-paths .askr-card {
+  display: grid;
+  grid-template-columns: 3rem minmax(0,1fr);
+  align-items: center;
+  counter-increment: path;
+  padding-left: 1rem;
+  border: none;
+  background: var(--qdk-link-background);
+}
+#quarto-document-content .learning-paths .askr-card::before {
+  content: counter(path, decimal-leading-zero);
+  font: 600 1.3rem monospace;
+  color: var(--qdk-link);
+  text-align: center;
+}
+
+// Reserve the same chevron column for linked sections and toggle-only headings.
+#quarto-sidebar {
+  --askr-toggle-width: 1.75rem;
+}
+@media (max-width: 991.98px) {
+  #quarto-sidebar { --askr-toggle-width: 48px; }
+}
+#quarto-sidebar .sidebar-item-container > button.sidebar-item-toggle:not(.sidebar-item-text),
+#quarto-sidebar .sidebar-item button.sidebar-item-toggle.sidebar-item-text > i.bi {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 var(--askr-toggle-width);
+  padding: 0;
+}
+#quarto-sidebar .sidebar-item button.sidebar-item-toggle.sidebar-item-text {
+  padding-inline-end: 0;
+  gap: 0;
+}
+#quarto-sidebar .sidebar-item-toggle > i.bi {
+  margin: 0 !important;
+  padding: 0;
+  line-height: 1;
+}

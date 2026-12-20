@@ -9,15 +9,15 @@ Use it through jsDelivr, at a pinned version (this package is released with Askr
 version is Askr's):
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/askr-slides@0.22.0/dist/theme/askr-slides.css">
-<script src="https://cdn.jsdelivr.net/npm/askr-slides@0.22.0/dist/askr-theme-init.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/askr-slides@0.22.0/dist/askr-slides.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/askr-slides@0.23.0/dist/theme/askr-slides.css">
+<script src="https://cdn.jsdelivr.net/npm/askr-slides@0.23.0/dist/askr-theme-init.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/askr-slides@0.23.0/dist/askr-slides.js"></script>
 ```
 
 Write the Claude artifact directly from this template. If the same talk also needs a Quarto source or an offline file, author each from the same slide plan using its own starter.
 
 Download the template from
-`https://cdn.jsdelivr.net/npm/askr-slides@0.22.0/dist/artifact-template.html`. It loads
+`https://cdn.jsdelivr.net/npm/askr-slides@0.23.0/dist/artifact-template.html`. It loads
 Reveal.js and MathJax from jsDelivr at pinned versions too, and holds four example slides to replace.
 
 What is in `dist/`:

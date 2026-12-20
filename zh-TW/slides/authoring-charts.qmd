@@ -1,0 +1,65 @@
+---
+title: 互動圖表
+description: 在簡報加入隨主題與講者檢視更新的 Plotly 圖表。
+---
+
+## 讓 Plotly 圖表配合主題與講者檢視 {#plotly-integration}
+
+固定的科學圖像（例如電路示意圖或已量測的圖表）用靜態圖（SVG 或圖片）；需要讓觀眾停在圖上讀值、縮放或調整參數時才用 Plotly。[浮接式 2Q1C 教材](floating-2q1c/index.qmd)各用了一個。Askr 不內建 Plotly；請像該教材一樣，在自己的 `include-in-header` 載入固定版本。
+
+重繪互動式圖表時，可從文件根元素讀取 `data-askr-theme` 並監聽 `askr:theme-change`。圖表背景、文字和座標軸可使用 Askr 的配色變數。 [Askr 圖表配色變數](../usage/tokens.qmd)。
+
+若要從講者視窗的目前投影片預覽同步 Plotly 懸停提示，請為傳入 `Plotly.newPlot` 的元素設定固定 `id` 並加上 `data-askr-presenter-hover`。中英文頁應維持相同的資料序列與資料點順序。這項功能僅支援使用 `closest` 模式的直角座標長條圖與散佈圖；其他圖表類型不會同步。
+
+## 加入第一張圖
+
+在簡報旁建立 `assets/` 資料夾，將 [Plotly 3.1.0](floating-2q1c/assets/plotly-basic-3.1.0.min.js) 和[授權檔](floating-2q1c/assets/plotly.LICENSE.txt)另存到這裡，保留原檔名。把下列設定加在 `format.askr-revealjs` 下。若已有相同欄位，把腳本加到原本的清單。
+
+```yaml
+include-in-header:
+  - text: |
+      <script defer src="assets/plotly-basic-3.1.0.min.js"></script>
+include-after-body:
+  - text: |
+      <script src="assets/weights.js" defer></script>
+```
+
+在投影片中加入容器，並將下方程式存成 `assets/weights.js`。
+
+```html
+<div id="weights" data-askr-presenter-hover></div>
+```
+
+圖表會讀取 Askr 配色變數，並在主題切換時更新背景、文字與座標軸。
+
+```javascript
+window.addEventListener("load", async () => {
+  const host = document.getElementById("weights");
+  if (!host || !window.Plotly) return;
+  const palette = () => {
+    const css = getComputedStyle(document.documentElement);
+    const token = name => css.getPropertyValue(name).trim();
+    return {
+      paper_bgcolor: token("--askr-chart-paper"),
+      plot_bgcolor: token("--askr-chart-plot"),
+      "font.color": token("--askr-chart-text"),
+      "xaxis.color": token("--askr-chart-muted"),
+      "yaxis.color": token("--askr-chart-muted"),
+      "xaxis.gridcolor": token("--askr-chart-grid"),
+      "yaxis.gridcolor": token("--askr-chart-grid")
+    };
+  };
+  await Plotly.newPlot(host, [
+    { type: "bar", x: ["A", "B"], y: [0.75, 0.25] }
+  ], { hovermode: "closest" }, { responsive: true });
+  const update = () => Plotly.relayout(host, palette());
+  await update();
+  document.addEventListener("askr:theme-change", update);
+});
+```
+
+## 實作與檢查
+
+先確認 A 與 B 的長條分別顯示 0.75 和 0.25。請保持 `weights` 在整份簡報中唯一。若要更換資料，先只改 `x` 和 `y` 陣列，再檢查標籤與數值。
+
+建置後切換亮暗模式，確認背景與座標軸可讀。開啟講者檢視，在目前投影片預覽上懸停資料點，確認觀眾畫面顯示同一個提示。若提供兩種語言，切換後再檢查資料順序。
