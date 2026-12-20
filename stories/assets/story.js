@@ -65,11 +65,19 @@ function draw(tr){
 }
 function animate(tr,duration){
  cancelAnimationFrame(tr.raf)
- const start=performance.now(),before=tr.angle,goal=tr.rows[tr.index][4],clock=tr.clock
+ tr.resume=null
+ let start=performance.now(),elapsed=0
+ const before=tr.angle,goal=tr.rows[tr.index][4],clock=tr.clock
  if(!duration){tr.angle=goal;draw(tr);if(tr.n)replay.textContent=trText('播放動畫');return}
  if(tr.n)replay.textContent=trText('暫停動畫')
+ tr.resume=()=>{
+ start=performance.now()-elapsed
+ replay.textContent=trText('暫停動畫')
+ tr.raf=requestAnimationFrame(frame)
+ }
  function frame(now){
- const p=clamp((now-start)/duration),a=clamp(p*1.6)
+ elapsed=Math.max(0,now-start)
+ const p=clamp(elapsed/duration),a=clamp(p*1.6)
  tr.angle=before+(goal-before)*a*a*(3-2*a)
  if(tr.n)tr.clock=clock-2*Math.PI*(p*p*(3-2*p))
  draw(tr)
@@ -81,6 +89,7 @@ function animate(tr,duration){
 replay.onclick=()=>{
  const tr=tracks[1]
  if(replay.textContent===trText('暫停動畫')){cancelAnimationFrame(tr.raf);replay.textContent=trText('繼續動畫')}
+ else if(replay.textContent===trText('繼續動畫')&&tr.resume)tr.resume()
  else animate(tr,3000)
 }
 function select(tr,i,visible){
@@ -95,6 +104,8 @@ function select(tr,i,visible){
  tr.waiting = visible && playback[tr.n][i] && !reduced.matches
  if(tr.waiting){
  cancelAnimationFrame(tr.raf)
+ tr.resume=null
+ if(tr.n)replay.textContent=trText('播放動畫')
  tr.angle= i ? tr.rows[i-1][4] : tr.rows[i][4]
  draw(tr)
  } else animate(tr,visible&&!reduced.matches?(tr.n?2450:620):0)
