@@ -1,0 +1,65 @@
+---
+title: 撰寫技術文件
+description: 從問題與證據出發，建立易讀的 Quarto 文章。
+---
+
+## 1. 建立專案
+
+安裝 Quarto，建立資料夾後，在資料夾中執行下列指令。
+
+```bash
+quarto create-project . --type website
+quarto add arfiligol/askr@v0.22.0 --no-prompt
+```
+
+在 `_quarto.yml` 將 HTML 格式設為 `askr-html`。網站導覽放在這個檔案，文章則寫在 `index.qmd`。
+
+```yaml
+project:
+  type: website
+format: askr-html
+```
+
+## 2. 提出讀者的問題
+
+先寫標題、簡短問題與模型。使用符號前先定義，將推導放進獨立公式，再解釋結果如何改變。
+
+```markdown
+---
+title: 兩道波相遇時
+---
+
+振幅相同的兩道波何時相消？
+
+## 模型
+
+令 $u=kx-\omega t$，以 $A$ 表示每道波的振幅。相位差為 $\theta$ 時，合成波為
+
+$$
+\psi=2A\cos(\theta/2)\sin(u+\theta/2)
+$$
+
+當 $\theta=\pi$，振幅為零。
+```
+
+## 3. 加入定義與證據
+
+為每個定義指定固定 ID。Askr 預覽可連到定義，停用 JavaScript 時連結仍可使用。
+
+```markdown
+[相位差](#phase-difference){.askr-preview} 決定合成結果。
+
+::: {#phase-difference .askr-link-summary}
+**相位差**是兩道波之間的相位偏移，單位為弧度。
+:::
+```
+
+在提出論點時標明來源。參考書目設定請見[參考文獻](../components/references.qmd)。重要假設可放在提示框，便於比較的結果可放在表格。
+
+## 4. 建置並檢查
+
+執行 `quarto render`，開啟 `_site/index.html`。檢查公式、定義連結、鍵盤操作與窄螢幕閱讀。可對照[完整的波動文章](waves.qmd)。
+
+## 5. 連結其他呈現方式
+
+在文章中加入[互動故事](../stories/waves.qmd)與[簡報](../slides/waves/slides.html#/motion)的連結。製作方式請見[互動故事教學](stories.qmd)與[簡報教學](../slides/authoring.qmd)。也可下載[原始教材](waves.zip)一起查看各檔案。

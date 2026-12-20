@@ -4,6 +4,10 @@ description: Each card is one deck, with the question it answers and the Askr fe
 css: assets/examples.css
 ---
 
+## Two waves meet
+
+[Open the animated deck](waves/slides.html#/motion) · [Interactive story](../stories/waves.qmd) · [Technical article](../documents/waves.qmd) · [Download source](../documents/waves.zip)
+
 :::::: {.askr-grid .askr-example-wall}
 
 ::::: {#ramsey .askr-card .askr-example-card}

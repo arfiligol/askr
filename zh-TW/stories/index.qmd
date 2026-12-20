@@ -1,0 +1,23 @@
+---
+title: 互動故事
+description: 用圖解與動畫引導讀者從問題走向實驗。
+---
+
+互動故事讓讀者掌握解說節奏。在[兩道波相遇](waves.qmd)中，看看同一個概念如何用三種方式呈現。
+
+![兩道波與合成波](assets/waves-overview.svg){width=55%}
+
+| 先讀再播 | 停穩自動播放 | 自由探索 |
+|---|---|---|
+| 讀完推導，再觸發圖解。 | 每幕停穩後觀看波形變化。 | 自己調整相位與振幅。 |
+| [研究者](waves.qmd#research) | [講者](waves.qmd#talk) | [讀者實驗](waves.qmd#explore) |
+
+## 從問題走到實驗
+
+**問題 → 圖解 → 解說 → 實驗**
+
+[閱讀技術文章](../documents/waves.qmd)查看公式，或[開啟動畫簡報](../slides/waves/slides.html#/motion)進行現場演示。
+
+## 製作互動故事
+
+[撰寫互動故事](../documents/stories.qmd)說明如何選擇停靠點與播放時機。可[下載原始檔](../documents/waves.zip)跟著範例製作。

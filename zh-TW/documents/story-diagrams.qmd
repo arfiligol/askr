@@ -1,0 +1,21 @@
+---
+title: 加入互動圖解
+---
+
+## 1. 找到控制與圖解
+
+在 `zh-TW/stories/waves.qmd` 找到 `#angle`、`#ratio` 和 `#conclusion`。`zh-TW/stories/assets/story.js` 讀取滑桿，呼叫 `zh-TW/stories/assets/interference.js` 的 `interference` 繪圖。
+
+## 2. 改一組案例
+
+在 `story.js` 的 `preset` 找到
+
+```javascript
+const [d,r] = [[180,50],[0,100],[120,100]][i]
+```
+
+三組分別對應反相且振幅不同、同相放大、三角形向量。每組依序是角度與振幅百分比。把第一組改成 `[180,100]`，執行 `quarto render`，開啟本機 `_site/zh-TW/stories/waves.html#explore`。第一組應完全相消。把波 B 降至 0.5 A，確認文字顯示剩下 0.5 A。按重設應回到第一組的預設值。
+
+## 3. 換成自己的圖解
+
+在頁面定義控制欄位與結果區，於 `story.js` 的 `experiment` 更新圖與文字。中文結果在該函式內，英文由同檔覆寫。用鍵盤調整滑桿，確認結果隨之更新。

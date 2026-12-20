@@ -1,58 +1,51 @@
 ---
-title: "Askr"
-subtitle: "A warm, native reading theme"
+title: Askr
+title-block-style: none
+page-layout: full
+sidebar: false
+toc: false
+title-block-banner: false
+format:
+  askr-html:
+    include-after-body:
+      - text: |
+          <link rel="stylesheet" href="home.css">
+          <script src="home-opening.js" defer></script>
+          <script src="stories/assets/interference.js" defer></script>
+          <script src="home.js" defer></script>
 ---
 
-Askr is the reading page: measure, type, citations, and callouts. It is a
-local `askr-html` extension for complete, long-form reading. It leaves Quarto's
-navigation, TOC, callout collapse, highlighting, math, and execution features
-intact while supplying a restrained typographic and panel system. Quiet Quartz
-remains the name of this visual theme. How this site arranges Areas, the Page
-List, and the Section List is recorded on the [Layout](gallery/layout.qmd) page.
-
-> This candidate puts a clear information hierarchy and long-form reading first. Content and data stay with the project that uses the extension.
-
-## Reading rhythm
-
-The body face is Source Sans 3, code uses IBM Plex Mono, and CJK text follows
-the local system fallback sequence. A thin teal link and a lavender quote rule
-are deliberately quieter than the document itself.
-
-::: {.callout-note title="Native Quarto, not a replacement runtime"}
-Askr is presentation only. A consumer continues to own site structure,
-notebook execution, mathematics, viewer integrations, access control, and data.
-:::
-
-## Mobile callout inspection target
-
-This section is deliberately concise and narrow-screen friendly. Review it at
-mobile width to check the header, icon, nested panel, keyboard focus, and local
-horizontal overflow boundaries. Its stable fragment is
-`#mobile-callout-inspection-target`.
-
-::: {.callout-tip #mobile-callout-inspection-target title="A teal tip keeps its meaning at every depth" collapse="true"}
-Open this native collapsible tip on desktop and mobile. The type—not nesting
-depth—owns the teal color.
-
-::: {.callout-important title="A nested lavender important callout"}
-This important notice remains lavender inside a teal tip. Its sentence is
-intentionally long enough to demonstrate natural wrapping without a page-wide
-overflow boundary on a compact reading screen.
-:::
-:::
-
-## A reading sample
-
-### Keep the page quiet
-
-A design system for documents should make dense evidence easier to read without
-asking every author to become a frontend specialist. The useful unit is not a
-hero banner but a paragraph, a source cell, a careful note, and the space
-between them.
-
-The English and Traditional Chinese editions demonstrate typography throughout
-the documentation. See [Language selector](usage/languages.qmd) to configure
-the same bilingual structure for your site.
-
-See [Components](components.qmd) for authoring source and edge cases, then
-[Usage](usage/add-askr.qmd) for how a project sets up Askr.
+```{=html}
+<div class="askr-home">
+<div class="front-intro">
+<div><div class="signature"><svg width="42" height="36" viewBox="0 0 42 36" aria-hidden="true"><path fill="#2bb7a6" d="M1 2L20 10V35L1 27Z"/><path fill="#00867d" d="M41 2L22 10V35L41 27Z"/></svg>Askr</div>
+<h1>One idea.<br><em>Three ways to<br> make it clear.</em></h1>
+<p>“How can two waves add up to nothing?” Follow a question from a notebook into an article, an interactive story and a live talk with Askr.</p>
+<div class="ways"><a href="#article">Follow the notebook ↓</a><a href="documents/">Start creating ↗</a></div></div>
+<div id="askr-opening" role="img" aria-label="A note unfolds into an article, story and deck"></div>
+</div>
+<div class="front-journey">
+<nav class="front-path" aria-label="Story progress"><a href="#article"><b>01</b> Documents</a><a href="#story"><b>02</b> Interactive stories</a><a href="#talk"><b>03</b> Slides</a></nav>
+<section class="front-scene" id="article">
+<div class="front-copy"><div class="front-label">01　/　Documents</div><h2>Put the reasoning on paper.</h2><p>When do waves cancel? Keep the assumptions beside the equation. Readers can look up a symbol without losing their place.</p>
+<div class="ways"><a href="documents/waves.html">Read the article ↗</a><a href="documents/writing.html">Write a document →</a></div></div>
+<div class="front-visual manuscript"><div class="folio">01　/　Wave interference</div>
+<h3>When two waves meet</h3>
+<p>Two waves of amplitude A travel in the same direction at the same frequency. Their phase difference θ determines the resulting amplitude.</p>
+<div class="equation"><i>R</i> = 2<i>A</i> |cos(θ / 2)|</div>
+<details><summary>θ　What is a phase difference?</summary><p>The offset between two oscillations. Half a cycle apart (π radians), the crest of one wave meets the trough of the other.</p></details></div></section>
+<section class="front-scene" id="story">
+<div class="front-copy"><div class="front-label">02　/　Interactive stories</div><h2>Let readers test the idea.</h2><p>The equation gives an answer. What does it look like? Drag the phase from 0° to 180° and watch the arrows meet. In the story, pause at each step and scroll to see the result.</p>
+<div class="ways"><a href="stories/waves.html#research">Explore the story ↗</a><a href="documents/stories.html">Build a story →</a></div></div>
+<div class="front-visual lab"><h3>What if crest meets trough?</h3><div id="home-wave"></div>
+<label for="home-phase">Phase difference <output id="home-value">0°</output></label>
+<input id="home-phase" type="range" min="0" max="180" value="0" step="1">
+<div class="degrees"><span>0°</span><span>90°</span><span>180°</span></div></div></section>
+<section class="front-scene" id="talk">
+<div class="front-copy"><div class="front-label">03　/　Slides</div><h2>Choose when to reveal the answer.</h2><p>On stage, give the audience time to predict the sum. Reveal it, then change the phase one step at a time. In the full deck, keep notes and the upcoming slide in a separate presenter window.</p>
+<div class="ways"><a href="slides/waves/slides.html#/motion">Play slides ↗</a><a href="slides/authoring.html">Make slides →</a></div></div>
+<div class="front-visual theater"><div class="folio">ASKR　/　Slide demo</div><h3>How large is the sum?</h3>
+<div id="demo-wave"></div><div class="cue"><output id="cue-status" aria-live="polite">01 / 04</output><button type="button" id="reveal-sum">Reveal →</button></div></div></section></div>
+<div class="front-end"><h2>What’s in your notebook?</h2>
+<div class="ways"><a href="documents/">Start with a tutorial →</a><a href="documents/waves.zip">Download all three examples ↓</a></div></div></div>
+```

@@ -1,39 +1,42 @@
 ---
-title: Write slides
-description: Choose how to write an Askr deck, with Quarto or with HTML, then add motion, translations and charts.
+title: Create slides
+description: Put your own title on a working deck, then add layouts, animation or interactive charts.
 ---
 
-Writing is one of two choices. Here you decide how you edit the deck. Where the audience sees it is a separate choice: see [Delivery](delivery.qmd).
+## 1. Choose the output
 
-Ask which outputs the reader needs. They can choose any combination of Quarto source, offline playback, Claude Artifacts and ChatGPT Sites.
+Where will your audience open the slides? If you need several versions, [list the files first](delivery.qmd#multiple-editions) and use the same slide outline for each.
 
-Plan each slide once. The example below covers all four destinations with three files. Write the Claude edition directly from its template.
+| Goal | Where to start |
+|---|---|
+| Present offline on another computer | Write in Quarto or HTML, then package a [single offline HTML file](delivery-portable.qmd). |
+| Let readers open the deck from an article | Write both in one Quarto source and publish them on a [Quarto site](delivery-site.qmd). |
+| Share in Claude’s artifact gallery | Start with the [Claude Artifacts template](delivery-artifact.qmd#make). Skip the two routes below. |
+| Share a portfolio on ChatGPT | Publish the same offline file to [ChatGPT Sites](delivery-sites.qmd). No extra edition is needed. |
 
-| Example deliverable | Start here | How to check it |
-|---|---|---|
-| `talk.qmd` | [Quarto tutorial](authoring-quarto.qmd) | Render and inspect both the article and the slides |
-| `talk-offline.html` | [Standalone HTML starter](authoring-html.qmd) | Package it, move it to an empty folder and test Presenter View offline |
-| `talk-claude.html` | [Claude artifact template](delivery-artifact.qmd) | Check equations, animation and the timeline in the gallery |
-| ChatGPT Sites URL | [Publish the same `talk-offline.html`](delivery-sites.qmd) | Open the deployed URL and test chart controls and synchronized navigation |
+## 2. Write slides
 
-**Compare by slide ID.** Check headings, chart data, equations, palette and animation order. For example, if step two highlights the inductor energy, every edition should highlight the same term. Report platform limits and any behavior you could not verify.
+Pick one tutorial. Both include the Askr toolbar, themes and Presenter View.
 
-## Quarto project {#quarto-workflow}
+### Write an article and a deck together {#quarto-workflow}
 
-Use Quarto when you want one `.qmd` file to produce an article and a slide deck. The tutorial starts with a complete lesson and builds both formats together. [Follow the Quarto tutorial](authoring-quarto.qmd).
+[Create with Quarto](authoring-quarto.qmd). Start with a cover and two content slides in `index.qmd`. To share a written version too, use the second exercise to produce an article and a deck from `lesson/index.qmd`.
 
-## Standalone HTML {#html-workflow}
+### Edit a web page directly {#html-workflow}
 
-Use the HTML starter when you want to edit Reveal.js slides directly. Preview the editable files over local HTTP, then package a single playback file when you are ready to share. [Follow the standalone HTML tutorial](authoring-html.qmd).
+[Create with standalone HTML](authoring-html.qmd). You can skip installing Quarto. Unzip the starter and start the local preview as shown in the tutorial. Replace the text inside `<h1 class="title">` in `en/index.html` with your question. Keep the tags and slide IDs intact and reload the page.
 
-## Motion and time-lapse
+### Rehearse the opening
 
-Make a slide move with step stages, scripted figures and a timeline that replays a record of work. [Add motion](authoring-motion.qmd).
+Check that the title slide asks your question. Press the right arrow to advance and switch between light and dark modes on the toolbar. Press **S** for Presenter View. The audience should see the current slide while only the presenter sees the upcoming preview. If the window stays closed, check whether the browser blocked a pop-up. See [presentation controls](controls.qmd).
 
-## Bilingual decks and interactive charts
+## 3. Add the features your talk needs
 
-Pair language editions and synchronize interactive charts with the palette and presenter. [See bilingual decks and interactive charts](authoring-bilingual.qmd).
+- Need more room? [Choose a layout and theme](authoring-layout.qmd) and put a figure beside one takeaway.
+- Want to ask a question before revealing the answer? [Add motion or time-lapse](authoring-motion.qmd) one step at a time.
+- Presenting in two languages? [Pair bilingual slides](authoring-bilingual.qmd) so changing languages keeps your place.
+- Reading values or zooming live? [Add interactive charts](authoring-charts.qmd) and compare the presenter and audience views.
 
-## Then deliver it
+## 4. Formats and publishing
 
-When the deck is written, [choose a delivery format](delivery.qmd): an offline single file, a Quarto site, Claude Artifacts or ChatGPT Sites.
+Check network and Presenter View requirements in [Formats and publishing](delivery.qmd). Follow the checks for your format using the exact file or link your audience will receive.

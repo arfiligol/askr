@@ -1,0 +1,23 @@
+---
+title: Interactive stories
+description: Guide readers from a question to an experiment with diagrams and motion.
+---
+
+A story lets readers control the pace of an explanation. Explore [Two waves meet](waves.qmd) to see the same idea presented in three ways.
+
+![Two waves and their sum](assets/waves-overview.svg){width=55%}
+
+| Read, then play | Play on arrival | Explore freely |
+|---|---|---|
+| Read a derivation, then trigger the diagram. | Watch the waves move as each scene settles. | Change phase and amplitude yourself. |
+| [Researcher](waves.qmd#research) | [Speaker](waves.qmd#talk) | [Reader experiment](waves.qmd#explore) |
+
+## Follow the idea
+
+**Question → Diagram → Explanation → Experiment**
+
+[Read the technical article](../documents/waves.qmd) for the equations, or [open the animated deck](../slides/waves/slides.html#/motion) for a live presentation.
+
+## Make a story
+
+[Write an interactive story](../documents/stories.qmd) explains how to choose the stopping points and playback timing. [Download the source](../documents/waves.zip) to work through the example.

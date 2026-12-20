@@ -1,6 +1,6 @@
 ---
-title: 雙語簡報與互動圖表
-description: 配對中英文投影片，並讓互動式 Plotly 圖表配合主題與講者檢視。
+title: 雙語簡報
+description: 配對中英文投影片並驗證語言切換。
 aliases:
   - authoring-advanced.html
 ---
@@ -23,13 +23,13 @@ format:
 
 在英文簡報設定 `hreflang="zh-TW"`，並連回繁中 `slides.html`。直接編輯 HTML 時，將同樣的連結放在兩份文件的 `<head>`，並使用實際檔名，例如 `index.html`。
 
-## 讓 Plotly 圖表配合主題與講者檢視 {#plotly-integration}
+## 互動圖表 {#plotly-integration}
 
-固定的科學圖像（例如電路示意圖或已量測的圖表）用靜態圖（SVG 或圖片）；需要讓觀眾停在圖上讀值、縮放或調整參數時才用 Plotly。[浮接式 2Q1C 教材](floating-2q1c/index.qmd)各用了一個。Askr 不內建 Plotly；請像該教材一樣，在自己的 `include-in-header` 載入固定版本。
+圖表設定與測試請見[互動圖表](authoring-charts.qmd#plotly-integration)。
 
-重繪互動式圖表時，可從文件根元素讀取 `data-askr-theme` 並監聽 `askr:theme-change`。圖表背景、文字和座標軸可使用 Askr 的配色變數。 [Askr 圖表配色變數](../usage/tokens.qmd)。
+## 檢查語言切換
 
-若要從講者視窗的目前投影片預覽同步 Plotly 懸停提示，請為傳入 `Plotly.newPlot` 的元素設定固定 `id` 並加上 `data-askr-presenter-hover`。中英文頁應維持相同的資料序列與資料點順序。這項功能僅支援使用 `closest` 模式的直角座標長條圖與散佈圖；其他圖表類型不會同步。
+為兩張對應投影片設定相同 ID。建置後在第二張切換語言，確認頁碼、主題與亮暗模式保持一致。開啟講者檢視，修改備忘錄後再切換語言確認內容。
 
 ## 封裝與離線播放 {#quarto-portable}
 

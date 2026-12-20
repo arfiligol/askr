@@ -1,0 +1,56 @@
+---
+title: "Two waves meet"
+subtitle: "From phase difference to the amplitude of interference"
+---
+
+Two waves can each carry a clear oscillation while their sum stays at zero. This happens when their amplitudes match and their phases differ by half a period. Here we derive the result and examine what changes when the amplitudes differ.
+
+[Explore the animated story](../stories/waves.qmd#research) · [Open the slides](../slides/waves/slides.html#/motion)
+
+## Define the waves
+
+Consider two sinusoidal waves travelling in the same direction with the same angular frequency and wave number. Let $u=kx-\omega t$ and let [$\theta$](#phase-difference){.askr-preview} be the phase difference. Initially both waves have amplitude $A$.
+
+$$
+\psi_1=A\sin u,\qquad \psi_2=A\sin(u+\theta).
+$$ {#eq-waves}
+
+::: {#phase-difference .askr-link-summary}
+**Phase difference** is the offset between the phases of two oscillations. A difference of $\pi$ radians corresponds to half a period.
+:::
+
+## Add the waves {#phase}
+
+Using the sum-to-product identity gives
+
+$$
+\psi=\psi_1+\psi_2=2A\cos(\theta/2)\sin(u+\theta/2).
+$$ {#eq-sum}
+
+The sine factor describes the oscillation. Its coefficient can be negative, so the amplitude is the magnitude $2A|\cos(\theta/2)|$. The frequency remains unchanged.
+
+| Phase difference | Resultant amplitude | Interpretation |
+|---|---|---|
+| $0$ | $2A$ | Crests coincide |
+| $\pi/2$ | $\sqrt{2}A$ | Quarter-period shift |
+| $\pi$ | $0$ | Crest meets trough |
+
+Compare @eq-sum with the vector diagram in the [story](../stories/waves.qmd#research). In the [presentation](../slides/waves/slides.html#/motion), advance through the same three phase differences.
+
+## What if the amplitudes differ?
+
+Let the second amplitude be $B$. The two phasors form an angle $\theta$, so the length of their sum follows the cosine rule.
+
+$$
+R=\sqrt{A^2+B^2+2AB\cos\theta}.
+$$ {#eq-unequal}
+
+At $\theta=\pi$, the result is $|A-B|$. Complete cancellation therefore requires equal amplitudes as well as opposite phases.
+
+::: {.callout-note collapse="true" title="Check your reasoning"}
+If $B=A/2$ and $\theta=\pi$, what is the resultant amplitude? Can another phase difference make it zero?
+
+The minimum occurs at $\cos\theta=-1$. Equation @eq-unequal gives $R=|A-B|=A/2$. No phase difference can cancel unequal amplitudes completely. Try the amplitude control in the [exploration](../stories/waves.qmd#explore).
+:::
+
+{{< include _wave-links.qmd >}}

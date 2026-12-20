@@ -1,0 +1,68 @@
+---
+title: Layout and themes
+description: Arrange slide headers, footers and palettes with Askr.
+---
+
+Complete the [Quarto](authoring-quarto.qmd) or [HTML](authoring-html.qmd) starter, then open the deck and try the toolbar palettes and light and dark modes.
+
+## Set the header and footer
+
+Give the Quarto slide a stable ID and header path, and add a footer.
+
+The first deck uses `slide-level: 2`, so a level-two heading starts a slide. In the dual-format lesson with `slide-level: 3`, use a level-three heading instead.
+
+```markdown
+## Observe the sum {#sum data-askr-header='["Waves","Interference"]'}
+
+What is the amplitude when the waves are in opposite phase?
+
+::: {.footer}
+How do two waves cancel?
+:::
+```
+
+In standalone HTML, put the same attributes on the slide section.
+
+```html
+<section id="sum" data-askr-header='["Waves","Interference"]'>
+  <h2>Observe the sum</h2>
+  <p>What is the amplitude when the waves are in opposite phase?</p>
+  <div class="footer">How do two waves cancel?</div>
+</section>
+```
+
+## Put the figure beside the takeaway
+
+Save a figure as `assets/circuit.svg` beside your deck. The circuit diagram from the [Quarto tutorial](authoring-quarto.qmd) works here. Paste the following under a slide heading. Give the diagram the wider column and keep the other column to one takeaway.
+
+```markdown
+:::: {.columns}
+::: {.column width="60%"}
+![Floating circuit](assets/circuit.svg)
+:::
+::: {.column width="40%"}
+Treat each floating island as a node.
+:::
+::::
+```
+
+```html
+<div class="columns">
+  <div class="column" style="width:60%">
+    <img src="assets/circuit.svg" alt="Floating circuit">
+  </div>
+  <div class="column" style="width:40%">
+    <p>Treat each floating island as a node.</p>
+  </div>
+</div>
+```
+
+## Choose a palette
+
+Select Spring Glass, Tech Slate, Nordic Calm or Coffee Terminal in the toolbar, then switch between light and dark modes. A URL can set the opening appearance, for example `slides.html?theme=spring-glass&mode=dark`. Check the contrast of text, legends and highlights.
+
+## Check the layout
+
+Use Quarto's `.columns` and `.column` to place a figure beside its explanation. Use `.askr-row-guides` for comparison tables and `mark` for emphasis. Check captions and footers at presentation size, then inspect the upcoming slide and notes in Presenter View.
+
+Continue with [animation](authoring-motion.qmd), [bilingual editions](authoring-bilingual.qmd) or [interactive charts](authoring-charts.qmd).

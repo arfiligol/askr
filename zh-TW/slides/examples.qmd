@@ -4,6 +4,10 @@ description: 每張卡片是一份簡報，寫著它要回答的問題與用到�
 css: assets/examples.css
 ---
 
+## 兩道波相遇
+
+[開啟動畫簡報](waves/slides.html#/motion) · [互動故事](../stories/waves.qmd) · [技術文章](../documents/waves.qmd) · [下載原始檔](../documents/waves.zip)
+
 :::::: {.askr-grid .askr-example-wall}
 
 ::::: {#ramsey .askr-card .askr-example-card}

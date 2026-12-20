@@ -1,0 +1,27 @@
+---
+title: 設定捲動與播放
+---
+
+## 停靠點放在哪裡？
+
+範例用 `chapters` 的每一筆資料建立一個步驟。前兩幕各有三步。從講者的「相消」再往下捲一次，最後一個停靠點會把「讀者」對齊頁首下方，之後恢復自然捲動。先決定要讓讀者在哪裡停下來，再設定圖解何時播放。
+
+## 選擇播放時機 {#autoplay}
+
+在教材的 `zh-TW/stories/assets/story.js` 找到
+
+```javascript
+const playback = [[false,true,true],[false,false,false]]
+```
+
+第一列對應推導的同相、錯開、相消，第二列對應講者的先猜、揭曉、相消。`true` 會等待下一次操作，`false` 在畫面停穩後播放。
+
+## 改一幕 {#points}
+
+將第一列改成 `[false,false,true]`，執行 `quarto render`，開啟本機 `_site/zh-TW/stories/waves.html#research`。第二步應在停穩後轉到 90°，第三步仍等待捲動或點選。
+
+## 檢查閱讀
+
+往下捲至閱讀區，確認文字自然捲動。手機可點選目前步驟播放。檢查鍵盤按鈕及減少動畫設定。若增減分鏡，請同步調整 `chapters` 和每列播放設定。
+
+接著[加入互動圖解](story-diagrams.qmd)。

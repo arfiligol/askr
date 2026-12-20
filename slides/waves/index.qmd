@@ -1,0 +1,72 @@
+---
+title: Two waves meet
+subtitle: Interference through phase difference
+lang: en
+format:
+  askr-revealjs:
+    output-file: slides.html
+    slide-level: 3
+    slide-number: c
+    include-in-header:
+      - text: |
+          <link rel="alternate" hreflang="zh-TW" href="../../zh-TW/slides/waves/slides.html">
+    include-after-body:
+      - text: |
+          <script src="interference.js"></script>
+          <script>
+          document.addEventListener("DOMContentLoaded", () => {
+            document.getElementById("askr-slides-return").href = "../../documents/waves.html";
+          });
+          </script>
+---
+
+::: {.content-visible when-format="revealjs"}
+
+### When do two waves cancel? {#motion data-askr-header='["Waves","Phase difference"]'}
+
+::: {data-askr-steps=""}
+::: {data-askr-motion="interference"}
+:::
+:::
+
+::: {.fragment .askr-cue}
+:::
+::: {.fragment .askr-cue}
+:::
+::: {.fragment .askr-cue}
+:::
+
+::: {.notes}
+Ask the audience to predict the result. Advance to reveal the sum, then compare quarter- and half-period shifts.
+:::
+
+:::
+
+### One frequency, different amplitudes {#phase data-askr-header='["Waves","Phase difference"]'}
+
+Two waves with equal amplitude and frequency travel in the same direction with phase difference $\theta$. What happens when a crest meets a trough?
+
+Let $u=kx-\omega t$. Adding the waves gives
+
+$$
+\psi=A\sin u+A\sin(u+\theta)
+=2A\cos(\theta/2)\sin(u+\theta/2).
+$$
+
+::: {.notes}
+Ask for a prediction, then point out that the frequency is unchanged.
+:::
+
+### Can two waves cancel completely? {#cancel data-askr-header='["Waves","Interference"]'}
+
+The resultant amplitude is  $2A|\cos(\theta/2)|$. As the phase difference increases from zero to half a cycle, the amplitude falls to zero.
+
+| Phase difference | Resultant amplitude | Effect |
+|---|---|---|
+| $0$ | $2A$ | In phase |
+| $\pi/2$ | $\sqrt{2}A$ | Quarter-period shift |
+| $\pi$ | $0$ | Complete cancellation |
+
+::: {.notes}
+With unequal amplitudes, opposite phases leave the difference in amplitudes.
+:::
