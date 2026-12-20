@@ -1,0 +1,65 @@
+---
+title: Write a technical document
+description: Build a readable Quarto article from a question and its evidence.
+---
+
+## 1. Start a project
+
+Install Quarto, create a folder and run the following commands in it.
+
+```bash
+quarto create-project . --type website
+quarto add arfiligol/askr@v0.22.0 --no-prompt
+```
+
+In `_quarto.yml`, set the HTML format to `askr-html`. Keep the site navigation in this file and write the article in `index.qmd`.
+
+```yaml
+project:
+  type: website
+format: askr-html
+```
+
+## 2. Give the reader a question
+
+Write a title, a short question and a section for the model. Introduce symbols before using them. Put a derivation in a display equation and explain what changes in the result.
+
+```markdown
+---
+title: Two waves meet
+---
+
+When do equal waves cancel?
+
+## Model
+
+For phase difference $\theta$, the sum is
+
+$$
+\psi=2A\cos(\theta/2)\sin(u+\theta/2).
+$$
+
+At $\theta=\pi$, the amplitude is zero.
+```
+
+## 3. Add a definition and evidence
+
+Give each definition a stable ID. An Askr preview can point to it while the link remains usable without JavaScript.
+
+```markdown
+The [phase difference](#phase-difference){.askr-preview} controls the sum.
+
+::: {#phase-difference .askr-link-summary}
+**Phase difference** is the offset between the two waves, measured in radians.
+:::
+```
+
+Cite sources where the claim is introduced. For a bibliography, see [References](../components/references.qmd). Use a callout for an important assumption and a table for comparable results.
+
+## 4. Render and check
+
+Run `quarto render` and open `_site/index.html`. Check the equation, the definition link, keyboard navigation and narrow-screen reading. Compare the result with the [complete wave article](waves.qmd).
+
+## 5. Add other presentations
+
+Link the article to the [interactive story](../stories/waves.qmd) and [slides](../slides/waves/slides.html#/motion). Follow [Create an interactive story](stories.qmd) or [Write slides](../slides/authoring.qmd) to build them. Download the [source package](waves.zip) to inspect the files together.

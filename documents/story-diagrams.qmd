@@ -1,0 +1,21 @@
+---
+title: Add interactive diagrams
+---
+
+## 1. Find the controls and diagram
+
+In `stories/waves.qmd` find `#angle`, `#ratio` and `#conclusion`. The shared `stories/assets/story.js` reads the sliders and calls `interference` in `stories/assets/interference.js`.
+
+## 2. Change a case
+
+Find this in `preset` in `story.js`
+
+```javascript
+const [d,r] = [[180,50],[0,100],[120,100]][i]
+```
+
+The cases show opposite phase with unequal amplitudes, in-phase doubling, and a triangle of vectors. Each pair gives degrees and amplitude percentage. Change the first pair to `[180,100]`. Run `quarto render` and open the local `_site/stories/waves.html#explore`. The waves should cancel. Lower wave B to 0.5 A and check that 0.5 A remains. Reset should restore the first pair.
+
+## 3. Adapt the diagram
+
+Define controls and a result area in the page. In `experiment` in `story.js` update the diagram and text together. English result messages override the Chinese text in the same file. Use the keyboard to change a slider and check the result.

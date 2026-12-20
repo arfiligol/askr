@@ -1,0 +1,1 @@
+[Technical document](../documents/waves.qmd) · [Create a story](../documents/stories.qmd#points) · [Autoplay](../documents/stories.qmd#autoplay) · [Source](../documents/waves.zip)

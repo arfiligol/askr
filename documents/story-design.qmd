@@ -1,0 +1,30 @@
+---
+title: Design the opening and scenes
+---
+
+## 1. Create an opening
+
+Pair a question with an interactive diagram. The Askr homepage leads from one question to an article, story and slides. Create `index.qmd` in the project root with the following content.
+
+```markdown
+---
+title: When do two waves cancel?
+format: askr-html
+---
+
+Move the phase to see crests and troughs meet.
+
+[Start the story](stories/waves.qmd#research)
+```
+
+In `_quarto.yml`, replace `render: [` with `render: ["index.qmd", `, leaving the three existing entries in place. Run `quarto render`, open the local `_site/index.html` and follow the link. For another topic, change the question, diagram and destination.
+
+## 2. Plan the scenes
+
+Find `#research`, `#talk`, `#read` and `#explore` in `stories/waves.qmd`. They provide derivation, reveal, reading and exploration. Write a question for each and choose what the diagram should show.
+
+## 3. Edit the text
+
+Edit the English entries in `words` in `stories/assets/story.js`. The base Chinese text lives in `chapters`. Render and compare the text with the diagram.
+
+Continue to [playback](story-playback.qmd).

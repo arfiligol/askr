@@ -1,0 +1,65 @@
+---
+title: Interactive charts
+description: Add Plotly charts that follow the slide palette and presenter view.
+---
+
+## Integrate Plotly with the palette and presenter {#plotly-integration}
+
+Use a static figure (SVG or an image) for a fixed scientific picture such as a circuit sketch or a measured plot. Use Plotly when the audience should hover for values, zoom, or change a parameter. The [floating 2Q1C lesson](floating-2q1c/index.qmd) uses one of each. Askr does not bundle Plotly; load a pinned copy in your own `include-in-header`, as that lesson does.
+
+Read `data-askr-theme` on the document root and listen for `askr:theme-change` when redrawing a custom chart. Use Askr's chart tokens for the chart background, text, and axes. [Askr chart color tokens](../usage/tokens.qmd).
+
+To mirror a Plotly hover label from the current-slide preview, put a stable `id` and `data-askr-presenter-hover` on the element passed to `Plotly.newPlot`. Keep the trace and point order the same between the two language editions. Hover mirroring supports Cartesian bar and scatter charts with `closest` hover mode only; other chart types are not mirrored.
+
+## Add the first chart
+
+Create `assets/` beside the deck. Save [Plotly 3.1.0](floating-2q1c/assets/plotly-basic-3.1.0.min.js) and its [license](floating-2q1c/assets/plotly.LICENSE.txt) there under their original filenames. Add this under `format.askr-revealjs`. Append to any existing include lists.
+
+```yaml
+include-in-header:
+  - text: |
+      <script defer src="assets/plotly-basic-3.1.0.min.js"></script>
+include-after-body:
+  - text: |
+      <script src="assets/weights.js" defer></script>
+```
+
+Add the container to a slide and save the JavaScript below as `assets/weights.js`.
+
+```html
+<div id="weights" data-askr-presenter-hover></div>
+```
+
+The chart reads Askr color tokens and updates its background, text and axes when the theme changes.
+
+```javascript
+window.addEventListener("load", async () => {
+  const host = document.getElementById("weights");
+  if (!host || !window.Plotly) return;
+  const palette = () => {
+    const css = getComputedStyle(document.documentElement);
+    const token = name => css.getPropertyValue(name).trim();
+    return {
+      paper_bgcolor: token("--askr-chart-paper"),
+      plot_bgcolor: token("--askr-chart-plot"),
+      "font.color": token("--askr-chart-text"),
+      "xaxis.color": token("--askr-chart-muted"),
+      "yaxis.color": token("--askr-chart-muted"),
+      "xaxis.gridcolor": token("--askr-chart-grid"),
+      "yaxis.gridcolor": token("--askr-chart-grid")
+    };
+  };
+  await Plotly.newPlot(host, [
+    { type: "bar", x: ["A", "B"], y: [0.75, 0.25] }
+  ], { hovermode: "closest" }, { responsive: true });
+  const update = () => Plotly.relayout(host, palette());
+  await update();
+  document.addEventListener("askr:theme-change", update);
+});
+```
+
+## Build and check
+
+Check for bars A and B with values 0.75 and 0.25. Keep `weights` unique across the deck. To try your own data, change just the `x` and `y` arrays and check the labels and values.
+
+Render and switch between light and dark mode. Check the background and axes for readability. Open Presenter View and hover over a point in the current-slide preview. Confirm the audience slide shows the same label. For translated decks, switch languages and check the data order again.

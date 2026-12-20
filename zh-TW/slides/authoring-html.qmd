@@ -19,6 +19,8 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 開啟 `http://127.0.0.1:8000/en/index.html` 或 `http://127.0.0.1:8000/zh-TW/index.html`。
 
+**第一次修改**　在 `zh-TW/index.html` 找到 `<h1 class="title">`，只改標籤裡的文字。重新整理，確認封面已更新，右方向鍵仍能翻頁。
+
 ## 2. 編輯語言頁面並維持投影片 ID 一致
 
 編輯 `en/index.html` 與 `zh-TW/index.html`。`.reveal .slides` 裡的每個直屬 `<section>` 就是一張投影片。中英文的對應投影片請使用相同且固定的 `id`，並維持對應的分類層級。切換語言時，Askr 依 `id` 保留目前的投影片及其講者備忘錄。請在兩個語言頁面保留既有工具列、語言連結和講者檢視橋接程式。
@@ -101,6 +103,8 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 保持本機伺服器運作，分別檢查兩個語言頁面。開啟目錄並點選分類或投影片連結，確認用鍵盤翻頁時目前頁面的醒目提示會跟著更新，切換語言也會留在對應投影片。在亮暗模式下查看頁首、標題、頁尾和頁碼。檢查 MathJax 公式、講者備註、圖片與 Plotly 圖表，並在簡報和講者檢視中試用滑桿及懸停提示。部署到靜態網站時，請發布整個解壓縮資料夾，讓本機執行環境與字體都能載入。
 
+完成第一份簡報後，依需要加入[版型與主題](authoring-layout.qmd)、[動畫](authoring-motion.qmd)、[雙語版本](authoring-bilingual.qmd)與[互動圖表](authoring-charts.qmd)。
+
 ## 6. 交付完成的簡報
 
 解壓縮後的入門範例仍是可編輯的多檔案專案。你可以把完整資料夾發布到靜態主機，也可以為可能離線的觀眾封裝成單一播放檔。請[選擇交付方式](delivery.qmd)，或直接看[封裝獨立 HTML 簡報](delivery-portable.qmd#html-portable)。修改來源檔後，再重新封裝單一播放檔。
@@ -118,4 +122,4 @@ python3 _scripts/build_html_starter.py --deps /tmp/askr-starter-assets --out /tm
 
 請 Agent 只修改指定語言的 HTML 與本機資源，保留對應投影片 ID 及依賴檔路徑，並回報瀏覽器檢查結果。修改來源檔後，再重新封裝單一播放檔。
 
-新增圖表或配對語言版本時，可參考[雙語簡報與互動圖表](authoring-bilingual.qmd)。講者檢視的操作方式見[雙螢幕控制與快捷鍵](controls.qmd)。
+新增圖表或配對語言版本時，可參考[雙語版本](authoring-bilingual.qmd)與[互動圖表](authoring-charts.qmd)。講者檢視的操作方式見[雙螢幕控制與快捷鍵](controls.qmd)。

@@ -1,0 +1,30 @@
+---
+title: Create an interactive story
+---
+
+Turn a technical question into a story with diagrams, text and scrolling.
+
+## 1. Open the example
+
+Download and extract the [source project](waves.zip). Run these commands in the folder containing `_quarto.yml`.
+
+```bash
+quarto add arfiligol/askr@v0.22.0 --no-prompt
+quarto render
+```
+
+Open the local `_site/stories/waves.html`. Compare [derivation](../stories/waves.qmd#research), [speaker demo](../stories/waves.qmd#talk), [reading](../stories/waves.qmd#read) and [exploration](../stories/waves.qmd#explore).
+
+## 2. Make the story your own
+
+Askr supplies the page layout. The sample includes the JavaScript and CSS for scrolling, playback and diagrams. Edit one scene at a time. English files live in `stories/` and Traditional Chinese files in `zh-TW/stories/`.
+
+1. [Plan the opening and scenes](story-design.qmd). Ask a question readers can predict and lead them to the first scene.
+2. [Set scrolling and playback](story-playback.qmd). Give readers a chance to think before the diagram moves.
+3. [Add interactive diagrams](story-diagrams.qmd). Change a preset and check that the controls, diagram and text agree.
+
+## 3. Choose a reading pace {#points}
+
+**Read before playing** when the audience needs time to reason. Pause at the second research step, then scroll again to turn the vector.
+
+<span id="autoplay"></span>**Play after settling** when the motion itself explains the idea. Stop at the speaker demonstration and watch it start. Both behaviors use the [same playback settings](story-playback.qmd#autoplay).

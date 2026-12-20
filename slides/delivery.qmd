@@ -1,9 +1,9 @@
 ---
-title: Choose a delivery format
+title: Formats and publishing
 description: Compare where an Askr deck can be delivered, and pick the one that fits your audience.
 ---
 
-Writing and delivering are two separate choices. Writing decides how you edit the deck ([Quarto](authoring-quarto.qmd) or [HTML](authoring-html.qmd)). Delivery decides where the audience sees it. Pick the delivery here; the [overview](index.qmd#matrix) shows which ways of writing each route supports.
+Taking a deck to another computer? Start with a [single offline HTML file](delivery-portable.qmd). To share a link, compare the viewing environments below. If you have yet to write the slides, [check which source formats work for each destination](index.qmd#matrix).
 
 ::: {#offline-backup .callout-important}
 ## For an important talk, carry an offline backup
@@ -31,6 +31,19 @@ Whatever your main delivery is, always carry the offline single file as a backup
 - For both Quarto and offline playback, publish the site and link a packaged file from it, so that **Export HTML** in Presenter View downloads it.
 
 Every delivery page has the same four parts: when to use it, how to make it, its limits, and how to check it worked.
+
+## Deliver multiple editions {#multiple-editions}
+
+Plan each slide once. The example below covers all four destinations with three files. Write the Claude edition directly from its template.
+
+| Example deliverable | Start here | How to check it |
+|---|---|---|
+| `talk.qmd` | [Quarto tutorial](authoring-quarto.qmd) | Render and inspect both the article and the slides |
+| `talk-offline.html` | [Standalone HTML starter](authoring-html.qmd) | Package it, move it to an empty folder and test Presenter View offline |
+| `talk-claude.html` | [Claude artifact template](delivery-artifact.qmd) | Check equations, animation and the timeline in the gallery |
+| ChatGPT Sites URL | [Publish the same `talk-offline.html`](delivery-sites.qmd) | Open the deployed URL and test chart controls and synchronized navigation |
+
+**Compare by slide ID.** Check headings, chart data, equations, palette and animation order. For example, if step two highlights the inductor energy, every edition should highlight the same term. Report platform limits and any behavior you could not verify.
 
 ## Other AI work areas
 

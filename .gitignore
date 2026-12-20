@@ -29,3 +29,7 @@ __pycache__/
 
 # The npm package askr-slides: its dist/ is built by _scripts/build_npm_slides.py.
 /packages/askr-slides/dist/
+/zh-TW/home.css
+/zh-TW/home.js
+/zh-TW/stories/assets/
+/zh-TW/home-opening.js

@@ -1,0 +1,33 @@
+---
+title: 文件
+description: 撰寫技術文件、互動故事與簡報。
+---
+
+先找出讀者想回答的問題。相同素材可以用三種方式呈現，各有適合的閱讀節奏。
+
+::: {.askr-grid .learning-paths}
+::: {.askr-card}
+::: {.askr-card-body}
+### [撰寫技術文件](writing.qmd) {.askr-card-title}
+用公式、參考資料與定義建立清楚的論述。
+:::
+:::
+::: {.askr-card}
+::: {.askr-card-body}
+### [製作互動故事](stories.qmd) {.askr-card-title}
+用動畫圖解引導閱讀，並讓讀者自行探索。
+:::
+:::
+::: {.askr-card}
+::: {.askr-card-body}
+### [製作簡報](../slides/authoring.qmd) {.askr-card-title}
+選擇 Quarto 或獨立 HTML，準備現場演示。
+:::
+:::
+:::
+
+## 比較同一個範例
+
+[閱讀推導](waves.qmd) · [探索故事](../stories/waves.qmd) · [開啟簡報](../slides/waves/slides.html#/motion)
+
+個別元件請見[元件](../components.qmd)。網站設定請見[加入 Askr](../usage/add-askr.qmd)與[區域和頁面清單](../usage/navigation.qmd)。

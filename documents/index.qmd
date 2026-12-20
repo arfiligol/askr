@@ -1,0 +1,33 @@
+---
+title: Documents
+description: Write a technical document, an interactive story or a slide deck.
+---
+
+Start with the question your reader needs answered. Use the same material in three forms, each with its own reading rhythm.
+
+::: {.askr-grid .learning-paths}
+::: {.askr-card}
+::: {.askr-card-body}
+### [Write a technical document](writing.qmd) {.askr-card-title}
+Build a readable argument with equations, references and definitions.
+:::
+:::
+::: {.askr-card}
+::: {.askr-card-body}
+### [Create an interactive story](stories.qmd) {.askr-card-title}
+Guide readers through an animated diagram and let them explore.
+:::
+:::
+::: {.askr-card}
+::: {.askr-card-body}
+### [Create slides](../slides/authoring.qmd) {.askr-card-title}
+Choose Quarto or standalone HTML, then prepare a presentation.
+:::
+:::
+:::
+
+## Compare the same example
+
+[Read the derivation](waves.qmd) · [Explore the story](../stories/waves.qmd) · [Open the slides](../slides/waves/slides.html#/motion)
+
+For individual elements, see [Components](../components.qmd). For site setup, see [Add Askr](../usage/add-askr.qmd) and [Areas and page lists](../usage/navigation.qmd).

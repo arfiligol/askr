@@ -1,0 +1,72 @@
+---
+title: 兩道波相遇時
+subtitle: 從相位差看干涉
+lang: zh-TW
+format:
+  askr-revealjs:
+    output-file: slides.html
+    slide-level: 3
+    slide-number: c
+    include-in-header:
+      - text: |
+          <link rel="alternate" hreflang="en" href="../../../slides/waves/slides.html">
+    include-after-body:
+      - text: |
+          <script src="interference.js"></script>
+          <script>
+          document.addEventListener("DOMContentLoaded", () => {
+            document.getElementById("askr-slides-return").href = "../../documents/waves.html";
+          });
+          </script>
+---
+
+::: {.content-visible when-format="revealjs"}
+
+### 兩道波，何時會一起消失？ {#motion data-askr-header='["波動","相位差"]'}
+
+::: {data-askr-steps=""}
+::: {data-askr-motion="interference"}
+:::
+:::
+
+::: {.fragment .askr-cue}
+:::
+::: {.fragment .askr-cue}
+:::
+::: {.fragment .askr-cue}
+:::
+
+::: {.notes}
+先讓觀眾預測。按右鍵顯示合成波，再按兩次觀察四分之一週期和半週期的差異。
+:::
+
+:::
+
+### 相同的頻率，不同的振幅 {#phase data-askr-header='["波動","相位差"]'}
+
+兩道等振幅、同頻率的波沿相同方向傳播，相位差為 $\theta$。當一個波峰遇上另一個波谷，合成的振幅會是多少？
+
+令 $u=kx-\omega t$，兩道波相加得到
+
+$$
+\psi=A\sin u+A\sin(u+\theta)
+=2A\cos(\theta/2)\sin(u+\theta/2).
+$$
+
+::: {.notes}
+先請聽眾預測結果，再指出合成波的頻率沒有改變。
+:::
+
+### 兩道波可以完全抵消嗎？ {#cancel data-askr-header='["波動","干涉"]'}
+
+合成振幅為 $2A|\cos(\theta/2)|$。相位差從零增加到半個週期時，振幅逐漸降至零。
+
+| 相位差 | 合成振幅 | 現象 |
+|---|---|---|
+| $0$ | $2A$ | 同相疊加 |
+| $\pi/2$ | $\sqrt{2}A$ | 相差四分之一週期 |
+| $\pi$ | $0$ | 完全抵消 |
+
+::: {.notes}
+若兩道波振幅不同，即使反相，仍會留下兩者的振幅差。
+:::

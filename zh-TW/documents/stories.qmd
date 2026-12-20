@@ -1,0 +1,30 @@
+---
+title: 製作互動故事
+---
+
+用圖解、文字與捲動節奏，把技術問題變成可操作的故事。
+
+## 1. 開啟範例
+
+下載並解壓縮[原始教材](waves.zip)，在包含 `_quarto.yml` 的資料夾執行以下指令。
+
+```bash
+quarto add arfiligol/askr@v0.22.0 --no-prompt
+quarto render
+```
+
+開啟本機 `_site/zh-TW/stories/waves.html`，依序比較[推導](../stories/waves.qmd#research)、[講者演示](../stories/waves.qmd#talk)、[閱讀](../stories/waves.qmd#read)與[探索](../stories/waves.qmd#explore)。
+
+## 2. 讓故事說明你的問題
+
+這份教材用 Askr 排版，捲動、播放和繪圖由教材內的 JavaScript 與 CSS 提供。先改其中一幕，熟悉每個檔案的用途。中文版的檔案放在 `zh-TW/stories/`，英文版則在 `stories/`。
+
+1. [設計開場與分鏡](story-design.qmd)。寫一個讀者能預測答案的問題，把它接到第一幕。
+2. [設定捲動與播放](story-playback.qmd)。比較先讀再播與停穩自播，讓讀者有時間看懂圖。
+3. [加入互動圖解](story-diagrams.qmd)。改動一個預設值，檢查控制項、圖解和文字是否一致。
+
+## 3. 選擇閱讀節奏 {#points}
+
+**先讀再播**適合需要推理的段落。在研究者第二步停下來讀完文字，再捲一次才讓向量轉動。
+
+<span id="autoplay"></span>**停穩自播**適合讓讀者直接看變化。在講者段落停留，動畫會自行開始。兩種方式都可以用[同一份播放設定](story-playback.qmd#autoplay)調整。

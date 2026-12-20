@@ -1,0 +1,3 @@
+## Use this example
+
+[Write a technical document](writing.qmd) · [Download source](waves.zip) · [Create motion slides](../slides/authoring-motion.qmd)
