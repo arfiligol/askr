@@ -9,7 +9,7 @@ Install Quarto, create a folder and run the following commands in it.
 
 ```bash
 quarto create-project . --type website
-quarto add arfiligol/askr@v0.22.0 --no-prompt
+quarto add arfiligol/askr@v0.23.0 --no-prompt
 ```
 
 In `_quarto.yml`, set the HTML format to `askr-html`. Keep the site navigation in this file and write the article in `index.qmd`.
