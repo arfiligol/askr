@@ -6,9 +6,9 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="description" content="選擇怎麼寫 Askr 簡報（Quarto 或 HTML），再加入動畫、翻譯與圖表。">
+<meta name="description" content="用自己的標題做出第一份能播放的簡報，再加入版型、動畫或互動圖表。">
 
-<title>寫簡報 – Askr</title>
+<title>製作簡報 – Askr</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -49,9 +49,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-235be74f11d152e066c30ad4f5d8a79b.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-76313210e3e67a55d2a930af80260839.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-82128f901d471a8a8325133d41b7df39.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-76313210e3e67a55d2a930af80260839.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-f804519f94a05879eb7ce9d6a4f3070b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-a965f6f721a91160525894e946d19610.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-f804519f94a05879eb7ce9d6a4f3070b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script src="../site_libs/quarto-contrib/askr-image-viewer-1/image-viewer.js"></script>
 <link href="../site_libs/quarto-contrib/askr-image-viewer-1/image-viewer.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/askr-reading-0.9.0/reading.js"></script>
@@ -1628,9 +1628,6 @@ ul.task-list li input[type="checkbox"] {
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <div id="quarto-announcement" data-announcement-id="dcf605a6dc1abfe846e450e6cc60c339" class="alert alert-warning hidden"><i class="bi bi-info-circle quarto-announcement-icon"></i><div class="quarto-announcement-content">
-<p>展示公告：這是預覽文件，功能可能在正式發佈前調整。</p>
-</div></div>
     <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="網站">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
@@ -1645,23 +1642,19 @@ ul.task-list li input[type="checkbox"] {
             <ul class="navbar-nav navbar-nav-scroll me-auto">
   <li class="nav-item">
     <a class="nav-link" href="../index.html"> 
-<span class="menu-text">展示</span></a>
+<span class="menu-text">首頁</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../components.html"> 
-<span class="menu-text">元件</span></a>
+    <a class="nav-link active" href="../documents/index.html" aria-current="page"> 
+<span class="menu-text">文件</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link active" href="../slides/index.html" aria-current="page"> 
+    <a class="nav-link" href="../stories/index.html"> 
+<span class="menu-text">互動故事</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../slides/index.html"> 
 <span class="menu-text">簡報</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="../usage/add-askr.html"> 
-<span class="menu-text">使用</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="../credits.html"> 
-<span class="menu-text">致謝</span></a>
   </li>  
 </ul>
               <div class="quarto-navbar-tools">
@@ -1676,7 +1669,7 @@ ul.task-list li input[type="checkbox"] {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="切換側邊欄導航" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="路徑"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../slides/authoring.html">寫作</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="路徑"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../slides/authoring.html">製作簡報</a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
@@ -1690,71 +1683,267 @@ ul.task-list li input[type="checkbox"] {
     <ul class="list-unstyled mt-1">
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../slides/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">總覽</span></a>
+  <a href="../documents/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">開始使用</span></a>
   </div>
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a href="../slides/examples.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text" id="quarto-sidebar-section-1-label">範例</span></a>
-            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="false" aria-label="切換區段: 範例">
+            <a href="../documents/writing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">撰寫技術文件</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="false" aria-label="切換區段: 撰寫技術文件">
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
       <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">網站設定</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth2 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../slides/examples/ramsey.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">從 LC 能階到 Ramsey 條紋</span></a>
+  <a href="../usage/add-askr.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">安裝 Askr</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../slides/examples/agent-round.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">一輪 Agent 工作，縮時回放</span></a>
+  <a href="../usage/navigation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Areas、頁面清單與章節</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../slides/examples/purcell-filter.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">qubit 住在凹口裡</span></a>
+  <a href="../usage/announcements.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">公告列</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../slides/examples/s21-linewidth.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">讀懂一個共振</span></a>
+  <a href="../usage/versions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">版本管理</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../slides/examples/four-wave-mixing.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">向 pump 借能量</span></a>
+  <a href="../usage/search.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">搜尋</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../slides/examples/maxwell-circuit.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">從場到電路</span></a>
+  <a href="../usage/tokens.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">樣式變數</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../slides/examples/floating-2q1c.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">浮接式 2Q1C</span></a>
+  <a href="../usage/figures.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">隨章節切換的圖片</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../slides/examples/academic-talk.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">學術簡報</span></a>
+  <a href="../usage/image-viewer.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">圖片檢視器</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../slides/examples/motion-examples.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">動畫範例</span></a>
+  <a href="../usage/chart-viewer.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">圖表檢視器</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../usage/protected-docs.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">受保護文件與登出</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../usage/header-footer.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">頁首與頁尾連結</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../usage/languages.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">語言選擇器</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../components.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">元件</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="false" aria-label="切換區段: 元件">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../components/headings.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">標題</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../components/prose.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">正文</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../components/callouts.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">提示區塊</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../components/cards.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">卡片</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../components/labels.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">標籤</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../components/code.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">程式碼</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../components/tables.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">表格</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../components/mathematics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">數學</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../components/references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">參考文獻</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../components/figures.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">圖片與分組</span></a>
+  </div>
+</li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">檢視器</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth3 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../components/image-viewer.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">靜態圖片檢視器</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../components/chart-viewer.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">互動圖表檢視器</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notebook-output.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">儲存的 Notebook 輸出</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">版面範例</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../documents/reading.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">閱讀範例</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../gallery/layout.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">版面</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../gallery/rhythm.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">節奏</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../gallery/callout.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">提示區塊</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../gallery/long-list.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">長清單</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../documents/waves.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">完整文章範例</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../documents/stories.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">製作互動故事</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="false" aria-label="切換區段: 製作互動故事">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../documents/story-design.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">設計開場與分鏡</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../documents/story-playback.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">設定捲動與播放</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../documents/story-diagrams.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">加入互動圖解</span></a>
   </div>
 </li>
       </ul>
@@ -1762,22 +1951,42 @@ ul.task-list li input[type="checkbox"] {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="../slides/authoring.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text" id="quarto-sidebar-section-2-label">寫作</span></a>
-            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true" aria-label="切換區段: 寫作">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">製作簡報</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="true" aria-label="切換區段: 製作簡報">
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-8-label">撰寫簡報</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth2 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../slides/authoring-quarto.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Quarto</span></a>
+ <span class="menu-text">使用 Quarto</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../slides/authoring-html.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">獨立 HTML 與 Reveal.js</span></a>
+ <span class="menu-text">使用獨立 HTML</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" aria-controls="quarto-sidebar-section-9" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-9-label">設計與互動</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-9" aria-labelledby="quarto-sidebar-section-9-label" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../slides/authoring-layout.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">版型與主題</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -1789,30 +1998,36 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../slides/authoring-bilingual.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">雙語簡報與互動圖表</span></a>
+ <span class="menu-text">雙語簡報</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../slides/authoring-charts.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">互動圖表</span></a>
   </div>
 </li>
       </ul>
   </li>
-        <li class="sidebar-item sidebar-item-section">
+          <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="../slides/delivery.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text" id="quarto-sidebar-section-3-label">交付</span></a>
-            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="false" aria-label="切換區段: 交付">
+ <span class="menu-text" id="quarto-sidebar-section-10-label">成品與發布</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-10" aria-controls="quarto-sidebar-section-10" aria-expanded="false" aria-label="切換區段: 成品與發布">
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-10" aria-labelledby="quarto-sidebar-section-10-label" class="collapse list-unstyled sidebar-section depth2 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../slides/delivery-portable.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">離線單檔（建議）</span></a>
+ <span class="menu-text">HTML 離線單檔</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../slides/delivery-site.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">放在 Quarto 網站</span></a>
+ <span class="menu-text">Quarto 網站</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -1829,12 +2044,8 @@ ul.task-list li input[type="checkbox"] {
 </li>
       </ul>
   </li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../slides/controls.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">呈現</span></a>
-  </div>
-</li>
+      </ul>
+  </li>
     </ul>
     </div>
 </nav>
@@ -1845,11 +2056,15 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">當頁章節</h2>
    
   <ul>
-  <li><a href="#quarto-workflow" id="toc-quarto-workflow" class="nav-link active" data-scroll-target="#quarto-workflow">Quarto 專案</a></li>
-  <li><a href="#html-workflow" id="toc-html-workflow" class="nav-link" data-scroll-target="#html-workflow">獨立 HTML</a></li>
-  <li><a href="#動畫與縮時回放" id="toc-動畫與縮時回放" class="nav-link" data-scroll-target="#動畫與縮時回放">動畫與縮時回放</a></li>
-  <li><a href="#雙語簡報與互動圖表" id="toc-雙語簡報與互動圖表" class="nav-link" data-scroll-target="#雙語簡報與互動圖表">雙語簡報與互動圖表</a></li>
-  <li><a href="#寫好之後交付" id="toc-寫好之後交付" class="nav-link" data-scroll-target="#寫好之後交付">寫好之後交付</a></li>
+  <li><a href="#選擇成品" id="toc-選擇成品" class="nav-link active" data-scroll-target="#選擇成品">1. 選擇成品</a></li>
+  <li><a href="#撰寫簡報" id="toc-撰寫簡報" class="nav-link" data-scroll-target="#撰寫簡報">2. 撰寫簡報</a>
+  <ul class="collapse">
+  <li><a href="#quarto-workflow" id="toc-quarto-workflow" class="nav-link" data-scroll-target="#quarto-workflow">同時寫文章和投影片</a></li>
+  <li><a href="#html-workflow" id="toc-html-workflow" class="nav-link" data-scroll-target="#html-workflow">直接編輯網頁</a></li>
+  <li><a href="#試講第一頁" id="toc-試講第一頁" class="nav-link" data-scroll-target="#試講第一頁">試講第一頁</a></li>
+  </ul></li>
+  <li><a href="#依演講需求加入功能" id="toc-依演講需求加入功能" class="nav-link" data-scroll-target="#依演講需求加入功能">3. 依演講需求加入功能</a></li>
+  <li><a href="#成品與發布" id="toc-成品與發布" class="nav-link" data-scroll-target="#成品與發布">4. 成品與發布</a></li>
   </ul>
 </nav>
     </div>
@@ -1859,12 +2074,12 @@ ul.task-list li input[type="checkbox"] {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">寫簡報</h1>
+<h1 class="title">製作簡報</h1>
 </div>
 
 <div>
   <div class="description">
-    選擇怎麼寫 Askr 簡報（Quarto 或 HTML），再加入動畫、翻譯與圖表。
+    用自己的標題做出第一份能播放的簡報，再加入版型、動畫或互動圖表。
   </div>
 </div>
 
@@ -1881,60 +2096,64 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>寫作是兩個選擇之一。在這裡決定你怎麼編輯簡報；觀眾在哪裡看到它是另一個選擇，請看<a href="../slides/delivery.html">交付</a>。</p>
-<p>先確認需要哪些成品。Quarto 原始檔、離線播放檔、Claude Artifacts 和 ChatGPT Sites 可以複選。</p>
-<p>先共用一份逐頁大綱。以下三份檔案就能交付到四個目的地，其中 Claude 版直接從專用範本撰寫。</p>
+<section id="選擇成品" class="level2">
+<h2 class="anchored" data-anchor-id="選擇成品">1. 選擇成品</h2>
+<p>先想觀眾會在哪裡開啟簡報。若要交付多種版本，先<a href="../slides/delivery.html#multiple-editions">列出需要的檔案</a>，再共用同一份逐頁大綱。</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
-<th>交付檔案範例</th>
-<th>寫作起點</th>
-<th>如何驗收</th>
+<th>想做什麼</th>
+<th>從哪裡開始</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td><code>talk.qmd</code></td>
-<td><a href="../slides/authoring-quarto.html">Quarto 教學</a></td>
-<td>建置後檢查文章與簡報</td>
+<td>換台電腦也能離線演講</td>
+<td>用 Quarto 或 HTML 撰寫，再打包成 <a href="../slides/delivery-portable.html">HTML 離線單檔</a>。</td>
 </tr>
 <tr class="even">
-<td><code>talk-offline.html</code></td>
-<td><a href="../slides/authoring-html.html">獨立 HTML 範本</a></td>
-<td>封裝後移至空資料夾，斷網開啟並測試講者檢視</td>
+<td>讓讀者從文章開啟簡報</td>
+<td>用 Quarto 共用一份原稿，將文章與投影片發布到 <a href="../slides/delivery-site.html">Quarto 網站</a>。</td>
 </tr>
 <tr class="odd">
-<td><code>talk-claude.html</code></td>
-<td><a href="../slides/delivery-artifact.html">Claude 成品樣板</a></td>
-<td>在成品集確認公式、動畫與時間軸</td>
+<td>在 Claude 成品集展示</td>
+<td>直接從 <a href="../slides/delivery-artifact.html#make">Claude Artifacts 專用範本</a> 開始。可跳過下方兩條路線。</td>
 </tr>
 <tr class="even">
-<td>ChatGPT Sites 網址</td>
-<td><a href="../slides/delivery-sites.html">直接發布同一份 <code>talk-offline.html</code></a></td>
-<td>開啟部署網址，確認圖表互動與講者同步翻頁</td>
+<td>在 ChatGPT 作品集分享</td>
+<td>把同一份離線檔發布到 <a href="../slides/delivery-sites.html">ChatGPT Sites</a>，不用另寫一份。</td>
 </tr>
 </tbody>
 </table>
-<p><strong>逐頁比對</strong>　用相同的投影片 ID 對照各版，檢查標題、圖表資料、公式、配色和動畫順序。例如第二步醒目標示電感能量時，每份簡報都應標示同一項。把平台限制與尚未驗證的功能列在交付說明中。</p>
-<section id="quarto-workflow" class="level2">
-<h2 class="anchored" data-anchor-id="quarto-workflow">Quarto 專案</h2>
-<p>如果你想用同一份 <code>.qmd</code> 產生文章和簡報，從這條路線開始。教學提供完整教材範例，並帶你建置兩種格式。<a href="../slides/authoring-quarto.html">前往 Quarto 教學</a>。</p>
 </section>
-<section id="html-workflow" class="level2">
-<h2 class="anchored" data-anchor-id="html-workflow">獨立 HTML</h2>
-<p>如果你想直接編輯 Reveal.js 投影片，從 HTML 入門範本開始。編輯期間透過本機 HTTP 預覽，分享前再封裝成單一播放檔。<a href="../slides/authoring-html.html">前往獨立 HTML 教學</a>。</p>
+<section id="撰寫簡報" class="level2">
+<h2 class="anchored" data-anchor-id="撰寫簡報">2. 撰寫簡報</h2>
+<p>以下兩條路線擇一即可。兩者都能使用 Askr 工具列、主題與講者檢視。</p>
+<section id="quarto-workflow" class="level3">
+<h3 class="anchored" data-anchor-id="quarto-workflow">同時寫文章和投影片</h3>
+<p><a href="../slides/authoring-quarto.html">用 Quarto 製作</a>。先用 <code>index.qmd</code> 做出封面和兩張內容頁。想把講稿也放上網，再用第二個練習的 <code>lesson/index.qmd</code> 同時產生文章和簡報。</p>
 </section>
-<section id="動畫與縮時回放" class="level2">
-<h2 class="anchored" data-anchor-id="動畫與縮時回放">動畫與縮時回放</h2>
-<p>用步驟舞台、腳本圖形，以及回放工作紀錄的時間軸，讓投影片動起來。<a href="../slides/authoring-motion.html">加入動畫</a>。</p>
+<section id="html-workflow" class="level3">
+<h3 class="anchored" data-anchor-id="html-workflow">直接編輯網頁</h3>
+<p><a href="../slides/authoring-html.html">用獨立 HTML 製作</a>。不需要安裝 Quarto。解壓縮範本，依教學啟動本機預覽。把 <code>zh-TW/index.html</code> 中 <code>&lt;h1 class="title"&gt;</code> 的文字換成你的問題，保留標籤與投影片 ID，再重新整理瀏覽器。</p>
 </section>
-<section id="雙語簡報與互動圖表" class="level2">
-<h2 class="anchored" data-anchor-id="雙語簡報與互動圖表">雙語簡報與互動圖表</h2>
-<p>配對不同語言的簡報，並讓互動圖表配合主題與講者檢視。<a href="../slides/authoring-bilingual.html">查看雙語簡報與互動圖表</a>。</p>
+<section id="試講第一頁" class="level3">
+<h3 class="anchored" data-anchor-id="試講第一頁">試講第一頁</h3>
+<p>開啟簡報，確認封面已顯示你的問題。按右方向鍵前進，再從工具列切換亮暗模式。按 <strong>S</strong> 開啟講者檢視，確認觀眾看到的是目前投影片，只有講者看得到下一頁。若視窗沒有開啟，請檢查瀏覽器是否阻擋彈出式視窗。詳見<a href="../slides/controls.html">簡報操作</a>。</p>
 </section>
-<section id="寫好之後交付" class="level2">
-<h2 class="anchored" data-anchor-id="寫好之後交付">寫好之後交付</h2>
-<p>簡報寫好後，<a href="../slides/delivery.html">選擇交付方式</a>：離線單檔、Quarto 網站、Claude Artifacts 或 ChatGPT Sites。</p>
+</section>
+<section id="依演講需求加入功能" class="level2">
+<h2 class="anchored" data-anchor-id="依演講需求加入功能">3. 依演講需求加入功能</h2>
+<ul>
+<li>圖和文字放不下？<a href="../slides/authoring-layout.html">選擇版型與主題</a>，先試著讓一張圖和一句結論並排。</li>
+<li>想先問問題再揭曉答案？<a href="../slides/authoring-motion.html">加入動畫與縮時回放</a>，讓每次按鍵只推進一步。</li>
+<li>需要中英文切換？<a href="../slides/authoring-bilingual.html">配對雙語簡報</a>，換語言時留在同一張投影片。</li>
+<li>需要現場讀值或縮放？<a href="../slides/authoring-charts.html">加入互動圖表</a>，在講者預覽和主畫面核對結果。</li>
+</ul>
+</section>
+<section id="成品與發布" class="level2">
+<h2 class="anchored" data-anchor-id="成品與發布">4. 成品與發布</h2>
+<p>到<a href="../slides/delivery.html">成品與發布</a>確認網路需求與講者檢視支援，再依各頁的檢查步驟，從觀眾拿到的檔案或網址試播。</p>
 
 
 </section>
@@ -3040,6 +3259,11 @@ document.addEventListener('DOMContentLoaded', function () {
     <div class="nav-footer-center">
       <ul class="footer-items list-unstyled">
     <li class="nav-item">
+    <a class="nav-link" href="../credits.html">
+<p>致謝</p>
+</a>
+  </li>  
+    <li class="nav-item">
     <a class="nav-link" href="https://github.com/arfiligol/askr/blob/main/README.md">
 <p>Maintenance guide (English)</p>
 </a>
@@ -3061,7 +3285,7 @@ document.addEventListener('DOMContentLoaded', function () {
     </div>
   </div>
 </footer>
-<template id="askr-footer-credit"><span class="askr-footer-credit">Powered by <a href="https://arfiligol.github.io/askr/">Askr</a><span aria-hidden="true">·</span><a href="https://github.com/arfiligol/askr/releases/tag/v0.22.0" aria-label="Askr version 0.22.0">0.22.0</a></span></template>
+<template id="askr-footer-credit"><span class="askr-footer-credit">Powered by <a href="https://arfiligol.github.io/askr/">Askr</a><span aria-hidden="true">·</span><a href="https://github.com/arfiligol/askr/releases/tag/v0.23.0" aria-label="Askr version 0.23.0">0.23.0</a></span></template>
 <template id="askr-viewer-config" data-loop="true"></template>
 <template id="askr-language-config"><div class="askr-language-selector dropdown"><button class="askr-language-toggle dropdown-toggle" type="button" id="askr-language-toggle" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Language: 繁體中文" title="Language: 繁體中文"><svg aria-hidden="true" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg></button><ul class="dropdown-menu dropdown-menu-end askr-language-menu" aria-labelledby="askr-language-toggle" aria-label="Available languages"><li><a class="dropdown-item" data-askr-language-pair="same-path" href="/askr/" lang="en" hreflang="en"><span class="askr-language-label">English</span><span class="askr-language-marker"></span></a></li><li><a class="dropdown-item active" aria-current="true" data-askr-language-pair="same-path" href="/askr/zh-TW/" lang="zh-TW" hreflang="zh-TW"><span class="askr-language-label">繁體中文</span><span class="askr-language-marker"><span class="askr-language-check" aria-hidden="true">✓</span><span class="visually-hidden">Current</span></span></a></li></ul></div></template>
 <template id="askr-version-config" data-up="0"></template>
@@ -3070,9 +3294,13 @@ document.addEventListener('DOMContentLoaded', function () {
   "longTitle": "Interferometric Purcell Filter",
   "versions": [
     {
-      "label": "0.22.0",
+      "label": "0.23.0",
       "root": "./",
       "latest": true
+    },
+    {
+      "label": "0.22.0",
+      "root": "../v0.22.0/zh-TW/"
     },
     {
       "label": "0.21.1",

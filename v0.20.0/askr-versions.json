@@ -3,9 +3,13 @@
   "longTitle": "Interferometric Purcell Filter",
   "versions": [
     {
-      "label": "0.22.0",
+      "label": "0.23.0",
       "latest": true,
       "href": "../"
+    },
+    {
+      "label": "0.22.0",
+      "href": "../v0.22.0/"
     },
     {
       "label": "0.21.1",

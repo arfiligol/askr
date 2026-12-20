@@ -84,9 +84,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-235be74f11d152e066c30ad4f5d8a79b.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-76313210e3e67a55d2a930af80260839.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-82128f901d471a8a8325133d41b7df39.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-76313210e3e67a55d2a930af80260839.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-f804519f94a05879eb7ce9d6a4f3070b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-a965f6f721a91160525894e946d19610.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-f804519f94a05879eb7ce9d6a4f3070b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script src="../site_libs/quarto-contrib/askr-image-viewer-1/image-viewer.js"></script>
 <link href="../site_libs/quarto-contrib/askr-image-viewer-1/image-viewer.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/askr-reading-0.9.0/reading.js"></script>
@@ -1663,9 +1663,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <div id="quarto-announcement" data-announcement-id="dcf605a6dc1abfe846e450e6cc60c339" class="alert alert-warning hidden"><i class="bi bi-info-circle quarto-announcement-icon"></i><div class="quarto-announcement-content">
-<p>展示公告：這是預覽文件，功能可能在正式發佈前調整。</p>
-</div></div>
     <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="網站">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
@@ -1680,23 +1677,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
             <ul class="navbar-nav navbar-nav-scroll me-auto">
   <li class="nav-item">
     <a class="nav-link" href="../index.html"> 
-<span class="menu-text">展示</span></a>
+<span class="menu-text">首頁</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../components.html"> 
-<span class="menu-text">元件</span></a>
+    <a class="nav-link active" href="../documents/index.html" aria-current="page"> 
+<span class="menu-text">文件</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link active" href="../slides/index.html" aria-current="page"> 
+    <a class="nav-link" href="../stories/index.html"> 
+<span class="menu-text">互動故事</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../slides/index.html"> 
 <span class="menu-text">簡報</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="../usage/add-askr.html"> 
-<span class="menu-text">使用</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="../credits.html"> 
-<span class="menu-text">致謝</span></a>
   </li>  
 </ul>
               <div class="quarto-navbar-tools">
@@ -1711,7 +1704,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="切換側邊欄導航" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="路徑"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../slides/authoring.html">寫作</a></li><li class="breadcrumb-item"><a href="../slides/authoring-quarto.html">Quarto</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="路徑"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../slides/authoring.html">製作簡報</a></li><li class="breadcrumb-item"><a href="../slides/authoring-quarto.html">撰寫簡報</a></li><li class="breadcrumb-item"><a href="../slides/authoring-quarto.html">使用 Quarto</a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
@@ -1725,71 +1718,267 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <ul class="list-unstyled mt-1">
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../slides/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">總覽</span></a>
+  <a href="../documents/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">開始使用</span></a>
   </div>
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a href="../slides/examples.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text" id="quarto-sidebar-section-1-label">範例</span></a>
-            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="false" aria-label="切換區段: 範例">
+            <a href="../documents/writing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">撰寫技術文件</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="false" aria-label="切換區段: 撰寫技術文件">
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
       <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">網站設定</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth2 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../slides/examples/ramsey.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">從 LC 能階到 Ramsey 條紋</span></a>
+  <a href="../usage/add-askr.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">安裝 Askr</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../slides/examples/agent-round.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">一輪 Agent 工作，縮時回放</span></a>
+  <a href="../usage/navigation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Areas、頁面清單與章節</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../slides/examples/purcell-filter.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">qubit 住在凹口裡</span></a>
+  <a href="../usage/announcements.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">公告列</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../slides/examples/s21-linewidth.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">讀懂一個共振</span></a>
+  <a href="../usage/versions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">版本管理</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../slides/examples/four-wave-mixing.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">向 pump 借能量</span></a>
+  <a href="../usage/search.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">搜尋</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../slides/examples/maxwell-circuit.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">從場到電路</span></a>
+  <a href="../usage/tokens.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">樣式變數</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../slides/examples/floating-2q1c.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">浮接式 2Q1C</span></a>
+  <a href="../usage/figures.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">隨章節切換的圖片</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../slides/examples/academic-talk.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">學術簡報</span></a>
+  <a href="../usage/image-viewer.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">圖片檢視器</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../slides/examples/motion-examples.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">動畫範例</span></a>
+  <a href="../usage/chart-viewer.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">圖表檢視器</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../usage/protected-docs.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">受保護文件與登出</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../usage/header-footer.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">頁首與頁尾連結</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../usage/languages.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">語言選擇器</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../components.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">元件</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="false" aria-label="切換區段: 元件">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../components/headings.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">標題</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../components/prose.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">正文</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../components/callouts.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">提示區塊</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../components/cards.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">卡片</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../components/labels.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">標籤</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../components/code.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">程式碼</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../components/tables.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">表格</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../components/mathematics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">數學</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../components/references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">參考文獻</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../components/figures.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">圖片與分組</span></a>
+  </div>
+</li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">檢視器</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth3 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../components/image-viewer.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">靜態圖片檢視器</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../components/chart-viewer.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">互動圖表檢視器</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notebook-output.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">儲存的 Notebook 輸出</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">版面範例</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../documents/reading.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">閱讀範例</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../gallery/layout.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">版面</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../gallery/rhythm.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">節奏</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../gallery/callout.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">提示區塊</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../gallery/long-list.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">長清單</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../documents/waves.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">完整文章範例</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../documents/stories.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">製作互動故事</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="false" aria-label="切換區段: 製作互動故事">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../documents/story-design.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">設計開場與分鏡</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../documents/story-playback.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">設定捲動與播放</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../documents/story-diagrams.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">加入互動圖解</span></a>
   </div>
 </li>
       </ul>
@@ -1797,22 +1986,42 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="../slides/authoring.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text" id="quarto-sidebar-section-2-label">寫作</span></a>
-            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true" aria-label="切換區段: 寫作">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">製作簡報</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="true" aria-label="切換區段: 製作簡報">
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-8-label">撰寫簡報</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth2 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../slides/authoring-quarto.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">Quarto</span></a>
+ <span class="menu-text">使用 Quarto</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../slides/authoring-html.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">獨立 HTML 與 Reveal.js</span></a>
+ <span class="menu-text">使用獨立 HTML</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" aria-controls="quarto-sidebar-section-9" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-9-label">設計與互動</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-9" aria-labelledby="quarto-sidebar-section-9-label" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../slides/authoring-layout.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">版型與主題</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -1824,30 +2033,36 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../slides/authoring-bilingual.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">雙語簡報與互動圖表</span></a>
+ <span class="menu-text">雙語簡報</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../slides/authoring-charts.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">互動圖表</span></a>
   </div>
 </li>
       </ul>
   </li>
-        <li class="sidebar-item sidebar-item-section">
+          <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="../slides/delivery.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text" id="quarto-sidebar-section-3-label">交付</span></a>
-            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="false" aria-label="切換區段: 交付">
+ <span class="menu-text" id="quarto-sidebar-section-10-label">成品與發布</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-10" aria-controls="quarto-sidebar-section-10" aria-expanded="false" aria-label="切換區段: 成品與發布">
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-10" aria-labelledby="quarto-sidebar-section-10-label" class="collapse list-unstyled sidebar-section depth2 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../slides/delivery-portable.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">離線單檔（建議）</span></a>
+ <span class="menu-text">HTML 離線單檔</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../slides/delivery-site.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">放在 Quarto 網站</span></a>
+ <span class="menu-text">Quarto 網站</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -1864,12 +2079,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
       </ul>
   </li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../slides/controls.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">呈現</span></a>
-  </div>
-</li>
+      </ul>
+  </li>
     </ul>
     </div>
 </nav>
@@ -1880,7 +2091,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">當頁章節</h2>
    
   <ul>
-  <li><a href="#安裝-askr-並準備教材資料夾" id="toc-安裝-askr-並準備教材資料夾" class="nav-link active" data-scroll-target="#安裝-askr-並準備教材資料夾">1. 安裝 Askr 並準備教材資料夾</a></li>
+  <li><a href="#先播放第一份簡報" id="toc-先播放第一份簡報" class="nav-link active" data-scroll-target="#先播放第一份簡報">先播放第一份簡報</a></li>
+  <li><a href="#準備文章與簡報共用的教材" id="toc-準備文章與簡報共用的教材" class="nav-link" data-scroll-target="#準備文章與簡報共用的教材">1. 準備文章與簡報共用的教材</a></li>
   <li><a href="#建立-lessonindex.qmd" id="toc-建立-lessonindex.qmd" class="nav-link" data-scroll-target="#建立-lessonindex.qmd">2. 建立 <code>lesson/index.qmd</code></a></li>
   <li><a href="#從同一份來源建置兩種格式" id="toc-從同一份來源建置兩種格式" class="nav-link" data-scroll-target="#從同一份來源建置兩種格式">3. 從同一份來源建置兩種格式</a></li>
   <li><a href="#預覽並檢查結果" id="toc-預覽並檢查結果" class="nav-link" data-scroll-target="#預覽並檢查結果">4. 預覽並檢查結果</a></li>
@@ -1898,7 +2110,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <main class="content" id="quarto-document-content" tabindex="-1">
 
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="路徑"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../slides/authoring.html">寫作</a></li><li class="breadcrumb-item"><a href="../slides/authoring-quarto.html">Quarto</a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="路徑"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../slides/authoring.html">製作簡報</a></li><li class="breadcrumb-item"><a href="../slides/authoring-quarto.html">撰寫簡報</a></li><li class="breadcrumb-item"><a href="../slides/authoring-quarto.html">使用 Quarto</a></li></ol></nav>
 <div class="quarto-title">
 <h1 class="title">Quarto 專案</h1>
 </div>
@@ -1923,122 +2135,147 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <p>建立一份 <code>.qmd</code> 教材，建置文章與投影片兩種格式。公式、圖片與講者備註都放在同一份可編輯來源。</p>
-<section id="安裝-askr-並準備教材資料夾" class="level2">
-<h2 class="anchored" data-anchor-id="安裝-askr-並準備教材資料夾">1. 安裝 Askr 並準備教材資料夾</h2>
-<p>在 Quarto 專案目錄安裝正式版擴充套件，並建立教材與本機圖片資料夾。</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> add arfiligol/askr@v0.22.0 <span class="at">--no-prompt</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> lesson/assets</span></code></pre></div><button title="複製到剪貼簿" class="code-copy-button"><i class="bi"></i></button></div>
+<section id="先播放第一份簡報" class="level2">
+<h2 class="anchored" data-anchor-id="先播放第一份簡報">先播放第一份簡報</h2>
+<p>在空資料夾開啟終端機，安裝 Askr。後面的練習也沿用這個資料夾。</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> add arfiligol/askr@v0.23.0 <span class="at">--no-prompt</span></span></code></pre></div><button title="複製到剪貼簿" class="code-copy-button"><i class="bi"></i></button></div>
+<p>在同一層建立 <code>_quarto.yml</code>，讓 Quarto 在建置子目錄裡的教材時也能找到 Askr。已有 Quarto 專案時，沿用原有設定。</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">project</span><span class="kw">:</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">type</span><span class="kw">:</span><span class="at"> default</span></span></code></pre></div><button title="複製到剪貼簿" class="code-copy-button"><i class="bi"></i></button></div>
+<p>在同一層建立 <code>index.qmd</code>，內容如下。</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> 兩道波相遇時</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="an">format:</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="co">  askr-revealjs:</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="co">    output-file: slides.html</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="co">    slide-level: 2</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="fu">## 兩道波何時相消？</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>先請觀眾預測，再揭曉答案。</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="fu">## 相位差</span></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>相位相差半個週期時，等振幅的兩道波會相消。</span></code></pre></div><button title="複製到剪貼簿" class="code-copy-button"><i class="bi"></i></button></div>
+<p>執行 <code>quarto render index.qmd</code>，開啟 <code>slides.html</code>。確認封面和兩張內容頁都能正常切換。把 <code>title</code> 換成自己的問題，再建置一次。</p>
+</section>
+<section id="準備文章與簡報共用的教材" class="level2">
+<h2 class="anchored" data-anchor-id="準備文章與簡報共用的教材">1. 準備文章與簡報共用的教材</h2>
+<p>接著練習讓一份來源同時產生文章和簡報。在剛才的資料夾執行下列指令，為第二份教材建立獨立目錄。</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> lesson/assets</span></code></pre></div><button title="複製到剪貼簿" class="code-copy-button"><i class="bi"></i></button></div>
 <p>下載<a href="../../slides/floating-2q1c/assets/floating-topology.svg">浮接電路 SVG</a> 到 <code>lesson/assets/</code>，並命名為 <code>circuit.svg</code>。圖片與教材放在一起，發布文章、簡報及其資源資料夾時就能一併攜帶。</p>
 </section>
 <section id="建立-lessonindex.qmd" class="level2">
 <h2 class="anchored" data-anchor-id="建立-lessonindex.qmd">2. 建立 <code>lesson/index.qmd</code></h2>
 <p>將以下範例複製到該檔案。YAML 宣告兩種輸出格式與封面分類；內文為每張投影片設定各自的頁首路徑與頁尾標籤，並使用圖與圖說搭配表格、短推導、講者備註與比較表。較完整的<a href="../slides/floating-2q1c/index.html">浮接式 2Q1C 教材</a>採用相同寫法，並加入互動圖表。</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "浮接電路的正常模態"</span></span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="an">subtitle:</span><span class="co"> "雙量子位元與單一耦合器的小訊號模型"</span></span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="an">author:</span><span class="co"> "作者姓名"</span></span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="an">date:</span><span class="co"> "2026-12-08"</span></span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="an">lang:</span><span class="co"> zh-TW</span></span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="an">format:</span></span>
-<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="co">  askr-html:</span></span>
-<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="co">    format-links: false</span></span>
-<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="co">    html-math-method:</span></span>
-<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="co">      method: mathjax</span></span>
-<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="co">      url: https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js</span></span>
-<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="co">  askr-revealjs:</span></span>
-<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a><span class="co">    output-file: slides.html</span></span>
-<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a><span class="co">    slide-level: 3</span></span>
-<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a><span class="co">    slide-number: c</span></span>
-<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a><span class="co">    title-slide-attributes:</span></span>
-<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a><span class="co">      data-askr-header: '`[&amp;quot;導論&amp;quot;]`{=html}'</span></span>
-<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>::: {.content-hidden when-format="revealjs"}</span>
-<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">開啟簡報</span><span class="co">](slides.html)</span>{.btn .btn-outline-secondary}</span>
-<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a><span class="fu">## 電路模型 {.askr-section data-askr-header='["理論基礎"]'}</span></span>
-<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a><span class="fu">### 將每個島視為節點 {#circuit-model data-askr-header='["理論基礎","電路拓樸"]'}</span></span>
-<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a>:::: {.columns}</span>
-<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a>::: {.column width="56%"}</span>
-<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a><span class="al">![浮接電路的概念拓撲圖。](assets/circuit.svg)</span>{fig-alt="兩個量子位元島透過耦合器連接；各島以電容耦合至焊墊與參考環境。"}</span>
-<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a>::: {.column width="42%"}</span>
-<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a>縮約電路之前，先保留每個浮接島及其對參考端的電容。縮約座標必須根據完整網路及電荷約束推導。</span>
-<span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a>::: {.askr-row-guides}</span>
-<span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-40"><a href="#cb2-40" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 電路部分 <span class="pp">|</span> 作用 <span class="pp">|</span></span>
-<span id="cb2-41"><a href="#cb2-41" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span>:--<span class="pp">|</span>:--<span class="pp">|</span></span>
-<span id="cb2-42"><a href="#cb2-42" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 量子位元支路 <span class="pp">|</span> 提供非線性電感與並聯電容 <span class="pp">|</span></span>
-<span id="cb2-43"><a href="#cb2-43" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 耦合器焊墊 <span class="pp">|</span> 以電容耦合兩個量子位元 <span class="pp">|</span></span>
-<span id="cb2-44"><a href="#cb2-44" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 參考端 <span class="pp">|</span> 完成電容模型 <span class="pp">|</span></span>
-<span id="cb2-45"><a href="#cb2-45" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-46"><a href="#cb2-46" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb2-47"><a href="#cb2-47" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb2-48"><a href="#cb2-48" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-49"><a href="#cb2-49" aria-hidden="true" tabindex="-1"></a>::::</span>
-<span id="cb2-50"><a href="#cb2-50" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-51"><a href="#cb2-51" aria-hidden="true" tabindex="-1"></a>:::: {.content-visible when-format="revealjs"}</span>
-<span id="cb2-52"><a href="#cb2-52" aria-hidden="true" tabindex="-1"></a>::: {.footer}</span>
-<span id="cb2-53"><a href="#cb2-53" aria-hidden="true" tabindex="-1"></a>為什麼要保留每個浮接島？</span>
-<span id="cb2-54"><a href="#cb2-54" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb2-55"><a href="#cb2-55" aria-hidden="true" tabindex="-1"></a>::::</span>
-<span id="cb2-56"><a href="#cb2-56" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-57"><a href="#cb2-57" aria-hidden="true" tabindex="-1"></a><span class="fu">### 在穩定工作點附近線性化 {#linearization data-askr-header='["理論基礎","線性化電路"]'}</span></span>
-<span id="cb2-58"><a href="#cb2-58" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-59"><a href="#cb2-59" aria-hidden="true" tabindex="-1"></a>對小訊號磁通偏差 $\boldsymbol\Phi$，無損線性化電路滿足</span>
-<span id="cb2-60"><a href="#cb2-60" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-61"><a href="#cb2-61" aria-hidden="true" tabindex="-1"></a>::: {.askr-derivation}</span>
-<span id="cb2-62"><a href="#cb2-62" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-63"><a href="#cb2-63" aria-hidden="true" tabindex="-1"></a>$$</span>
-<span id="cb2-64"><a href="#cb2-64" aria-hidden="true" tabindex="-1"></a>\mathbf C\ddot{\boldsymbol\Phi}+\mathbf K\boldsymbol\Phi=0。</span>
-<span id="cb2-65"><a href="#cb2-65" aria-hidden="true" tabindex="-1"></a>$$ {#eq-circuit-motion}</span>
-<span id="cb2-66"><a href="#cb2-66" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-67"><a href="#cb2-67" aria-hidden="true" tabindex="-1"></a>其中 $\mathbf C$ 是電容矩陣，$\mathbf K$ 是位能對磁通的 Hessian。代入諧振模態 $\boldsymbol\Phi(t)=\mathbf v_m e^{i\omega_m t}$，可得</span>
-<span id="cb2-68"><a href="#cb2-68" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-69"><a href="#cb2-69" aria-hidden="true" tabindex="-1"></a>$$</span>
-<span id="cb2-70"><a href="#cb2-70" aria-hidden="true" tabindex="-1"></a>\mathbf K\mathbf v_m=\omega_m^2\mathbf C\mathbf v_m。</span>
-<span id="cb2-71"><a href="#cb2-71" aria-hidden="true" tabindex="-1"></a>$$ {#eq-normal-mode}</span>
-<span id="cb2-72"><a href="#cb2-72" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-73"><a href="#cb2-73" aria-hidden="true" tabindex="-1"></a>將諧振形式代入 @eq-circuit-motion，即得到廣義本徵值問題 @eq-normal-mode。其本徵值給出候選角頻率與各島的相對分布；單靠頻率無法決定局部電場。</span>
-<span id="cb2-74"><a href="#cb2-74" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-75"><a href="#cb2-75" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb2-76"><a href="#cb2-76" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-77"><a href="#cb2-77" aria-hidden="true" tabindex="-1"></a>::: {.notes}</span>
-<span id="cb2-78"><a href="#cb2-78" aria-hidden="true" tabindex="-1"></a>解讀模態前，先說明工作點與座標慣例。這裡採用無損小訊號模型，不用來預測器件壽命。</span>
-<span id="cb2-79"><a href="#cb2-79" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb2-80"><a href="#cb2-80" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-81"><a href="#cb2-81" aria-hidden="true" tabindex="-1"></a>:::: {.content-visible when-format="revealjs"}</span>
-<span id="cb2-82"><a href="#cb2-82" aria-hidden="true" tabindex="-1"></a>::: {.footer}</span>
-<span id="cb2-83"><a href="#cb2-83" aria-hidden="true" tabindex="-1"></a>模態頻率如何由模型得出？</span>
-<span id="cb2-84"><a href="#cb2-84" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb2-85"><a href="#cb2-85" aria-hidden="true" tabindex="-1"></a>::::</span>
-<span id="cb2-86"><a href="#cb2-86" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-87"><a href="#cb2-87" aria-hidden="true" tabindex="-1"></a><span class="fu">## 用適當的模型解讀模態 {#field-and-energy .askr-section data-askr-header='["驗證"]'}</span></span>
-<span id="cb2-88"><a href="#cb2-88" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-89"><a href="#cb2-89" aria-hidden="true" tabindex="-1"></a><span class="fu">### 區分頻率與局部電場 {#frequency-vs-field data-askr-header='["驗證","頻率與電場"]'}</span></span>
-<span id="cb2-90"><a href="#cb2-90" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-91"><a href="#cb2-91" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 階段 <span class="pp">|</span> 結果 <span class="pp">|</span> 還需要什麼 <span class="pp">|</span></span>
-<span id="cb2-92"><a href="#cb2-92" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span>:--<span class="pp">|</span>:--<span class="pp">|</span>:--<span class="pp">|</span></span>
-<span id="cb2-93"><a href="#cb2-93" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 電路模型 <span class="pp">|</span> 候選頻率與模態形狀 <span class="pp">|</span> 靜電場解 <span class="pp">|</span></span>
-<span id="cb2-94"><a href="#cb2-94" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 場重建 <span class="pp">|</span> 由端點響應組合出的空間電場 <span class="pp">|</span> 明確定義的材料區域 <span class="pp">|</span></span>
-<span id="cb2-95"><a href="#cb2-95" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 區域電能 <span class="pp">|</span> 指定區域內的參與率 <span class="pp">|</span> 用於估算壽命的損耗參數 <span class="pp">|</span></span>
-<span id="cb2-96"><a href="#cb2-96" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-97"><a href="#cb2-97" aria-hidden="true" tabindex="-1"></a>:::: {.content-visible when-format="revealjs"}</span>
-<span id="cb2-98"><a href="#cb2-98" aria-hidden="true" tabindex="-1"></a>::: {.footer}</span>
-<span id="cb2-99"><a href="#cb2-99" aria-hidden="true" tabindex="-1"></a>頻率無法告訴我們什麼？</span>
-<span id="cb2-100"><a href="#cb2-100" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb2-101"><a href="#cb2-101" aria-hidden="true" tabindex="-1"></a>::::</span></code></pre></div><button title="複製到剪貼簿" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "浮接電路的正常模態"</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="an">subtitle:</span><span class="co"> "雙量子位元與單一耦合器的小訊號模型"</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="an">author:</span><span class="co"> "作者姓名"</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="an">date:</span><span class="co"> "2026-12-08"</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="an">lang:</span><span class="co"> zh-TW</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="an">format:</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="co">  askr-html:</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="co">    format-links: false</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="co">    html-math-method:</span></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a><span class="co">      method: mathjax</span></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a><span class="co">      url: https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js</span></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a><span class="co">  askr-revealjs:</span></span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a><span class="co">    output-file: slides.html</span></span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a><span class="co">    slide-level: 3</span></span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a><span class="co">    slide-number: c</span></span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a><span class="co">    title-slide-attributes:</span></span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a><span class="co">      data-askr-header: '`[&amp;quot;導論&amp;quot;]`{=html}'</span></span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a>::: {.content-hidden when-format="revealjs"}</span>
+<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">開啟簡報</span><span class="co">](slides.html)</span>{.btn .btn-outline-secondary}</span>
+<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a><span class="fu">## 電路模型 {#model-section .askr-section data-askr-header='["理論基礎"]'}</span></span>
+<span id="cb5-26"><a href="#cb5-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-27"><a href="#cb5-27" aria-hidden="true" tabindex="-1"></a><span class="fu">### 將每個島視為節點 {#circuit-model data-askr-header='["理論基礎","電路拓樸"]'}</span></span>
+<span id="cb5-28"><a href="#cb5-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-29"><a href="#cb5-29" aria-hidden="true" tabindex="-1"></a>:::: {.columns}</span>
+<span id="cb5-30"><a href="#cb5-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-31"><a href="#cb5-31" aria-hidden="true" tabindex="-1"></a>::: {.column width="56%"}</span>
+<span id="cb5-32"><a href="#cb5-32" aria-hidden="true" tabindex="-1"></a><span class="al">![浮接電路的概念拓撲圖。](assets/circuit.svg)</span>{fig-alt="兩個量子位元島透過耦合器連接；各島以電容耦合至焊墊與參考環境。"}</span>
+<span id="cb5-33"><a href="#cb5-33" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb5-34"><a href="#cb5-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-35"><a href="#cb5-35" aria-hidden="true" tabindex="-1"></a>::: {.column width="42%"}</span>
+<span id="cb5-36"><a href="#cb5-36" aria-hidden="true" tabindex="-1"></a>縮約電路之前，先保留每個浮接島及其對參考端的電容。縮約座標必須根據完整網路及電荷約束推導。</span>
+<span id="cb5-37"><a href="#cb5-37" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-38"><a href="#cb5-38" aria-hidden="true" tabindex="-1"></a>::: {.askr-row-guides}</span>
+<span id="cb5-39"><a href="#cb5-39" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-40"><a href="#cb5-40" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 電路部分 <span class="pp">|</span> 作用 <span class="pp">|</span></span>
+<span id="cb5-41"><a href="#cb5-41" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span>:--<span class="pp">|</span>:--<span class="pp">|</span></span>
+<span id="cb5-42"><a href="#cb5-42" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 量子位元支路 <span class="pp">|</span> 提供非線性電感與並聯電容 <span class="pp">|</span></span>
+<span id="cb5-43"><a href="#cb5-43" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 耦合器焊墊 <span class="pp">|</span> 以電容耦合兩個量子位元 <span class="pp">|</span></span>
+<span id="cb5-44"><a href="#cb5-44" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 參考端 <span class="pp">|</span> 完成電容模型 <span class="pp">|</span></span>
+<span id="cb5-45"><a href="#cb5-45" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-46"><a href="#cb5-46" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb5-47"><a href="#cb5-47" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb5-48"><a href="#cb5-48" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-49"><a href="#cb5-49" aria-hidden="true" tabindex="-1"></a>::::</span>
+<span id="cb5-50"><a href="#cb5-50" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-51"><a href="#cb5-51" aria-hidden="true" tabindex="-1"></a>:::: {.content-visible when-format="revealjs"}</span>
+<span id="cb5-52"><a href="#cb5-52" aria-hidden="true" tabindex="-1"></a>::: {.footer}</span>
+<span id="cb5-53"><a href="#cb5-53" aria-hidden="true" tabindex="-1"></a>為什麼要保留每個浮接島？</span>
+<span id="cb5-54"><a href="#cb5-54" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb5-55"><a href="#cb5-55" aria-hidden="true" tabindex="-1"></a>::::</span>
+<span id="cb5-56"><a href="#cb5-56" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-57"><a href="#cb5-57" aria-hidden="true" tabindex="-1"></a><span class="fu">### 在穩定工作點附近線性化 {#linearization data-askr-header='["理論基礎","線性化電路"]'}</span></span>
+<span id="cb5-58"><a href="#cb5-58" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-59"><a href="#cb5-59" aria-hidden="true" tabindex="-1"></a>對小訊號磁通偏差 $\boldsymbol\Phi$，無損線性化電路滿足</span>
+<span id="cb5-60"><a href="#cb5-60" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-61"><a href="#cb5-61" aria-hidden="true" tabindex="-1"></a>::: {.askr-derivation}</span>
+<span id="cb5-62"><a href="#cb5-62" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-63"><a href="#cb5-63" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb5-64"><a href="#cb5-64" aria-hidden="true" tabindex="-1"></a>\mathbf C\ddot{\boldsymbol\Phi}+\mathbf K\boldsymbol\Phi=0。</span>
+<span id="cb5-65"><a href="#cb5-65" aria-hidden="true" tabindex="-1"></a>$$ {#eq-circuit-motion}</span>
+<span id="cb5-66"><a href="#cb5-66" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-67"><a href="#cb5-67" aria-hidden="true" tabindex="-1"></a>其中 $\mathbf C$ 是電容矩陣，$\mathbf K$ 是位能對磁通的 Hessian。代入諧振模態 $\boldsymbol\Phi(t)=\mathbf v_m e^{i\omega_m t}$，可得</span>
+<span id="cb5-68"><a href="#cb5-68" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-69"><a href="#cb5-69" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb5-70"><a href="#cb5-70" aria-hidden="true" tabindex="-1"></a>\mathbf K\mathbf v_m=\omega_m^2\mathbf C\mathbf v_m。</span>
+<span id="cb5-71"><a href="#cb5-71" aria-hidden="true" tabindex="-1"></a>$$ {#eq-normal-mode}</span>
+<span id="cb5-72"><a href="#cb5-72" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-73"><a href="#cb5-73" aria-hidden="true" tabindex="-1"></a>將諧振形式代入 @eq-circuit-motion，即得到廣義本徵值問題 @eq-normal-mode。其本徵值給出候選角頻率與各島的相對分布；單靠頻率無法決定局部電場。</span>
+<span id="cb5-74"><a href="#cb5-74" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-75"><a href="#cb5-75" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb5-76"><a href="#cb5-76" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-77"><a href="#cb5-77" aria-hidden="true" tabindex="-1"></a>::: {.notes}</span>
+<span id="cb5-78"><a href="#cb5-78" aria-hidden="true" tabindex="-1"></a>解讀模態前，先說明工作點與座標慣例。這裡採用無損小訊號模型，不用來預測器件壽命。</span>
+<span id="cb5-79"><a href="#cb5-79" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb5-80"><a href="#cb5-80" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-81"><a href="#cb5-81" aria-hidden="true" tabindex="-1"></a>:::: {.content-visible when-format="revealjs"}</span>
+<span id="cb5-82"><a href="#cb5-82" aria-hidden="true" tabindex="-1"></a>::: {.footer}</span>
+<span id="cb5-83"><a href="#cb5-83" aria-hidden="true" tabindex="-1"></a>模態頻率如何由模型得出？</span>
+<span id="cb5-84"><a href="#cb5-84" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb5-85"><a href="#cb5-85" aria-hidden="true" tabindex="-1"></a>::::</span>
+<span id="cb5-86"><a href="#cb5-86" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-87"><a href="#cb5-87" aria-hidden="true" tabindex="-1"></a><span class="fu">## 用適當的模型解讀模態 {#field-and-energy .askr-section data-askr-header='["驗證"]'}</span></span>
+<span id="cb5-88"><a href="#cb5-88" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-89"><a href="#cb5-89" aria-hidden="true" tabindex="-1"></a><span class="fu">### 區分頻率與局部電場 {#frequency-vs-field data-askr-header='["驗證","頻率與電場"]'}</span></span>
+<span id="cb5-90"><a href="#cb5-90" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-91"><a href="#cb5-91" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 階段 <span class="pp">|</span> 結果 <span class="pp">|</span> 還需要什麼 <span class="pp">|</span></span>
+<span id="cb5-92"><a href="#cb5-92" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span>:--<span class="pp">|</span>:--<span class="pp">|</span>:--<span class="pp">|</span></span>
+<span id="cb5-93"><a href="#cb5-93" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 電路模型 <span class="pp">|</span> 候選頻率與模態形狀 <span class="pp">|</span> 靜電場解 <span class="pp">|</span></span>
+<span id="cb5-94"><a href="#cb5-94" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 場重建 <span class="pp">|</span> 由端點響應組合出的空間電場 <span class="pp">|</span> 明確定義的材料區域 <span class="pp">|</span></span>
+<span id="cb5-95"><a href="#cb5-95" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 區域電能 <span class="pp">|</span> 指定區域內的參與率 <span class="pp">|</span> 用於估算壽命的損耗參數 <span class="pp">|</span></span>
+<span id="cb5-96"><a href="#cb5-96" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-97"><a href="#cb5-97" aria-hidden="true" tabindex="-1"></a>:::: {.content-visible when-format="revealjs"}</span>
+<span id="cb5-98"><a href="#cb5-98" aria-hidden="true" tabindex="-1"></a>::: {.footer}</span>
+<span id="cb5-99"><a href="#cb5-99" aria-hidden="true" tabindex="-1"></a>頻率無法告訴我們什麼？</span>
+<span id="cb5-100"><a href="#cb5-100" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb5-101"><a href="#cb5-101" aria-hidden="true" tabindex="-1"></a>::::</span></code></pre></div><button title="複製到剪貼簿" class="code-copy-button"><i class="bi"></i></button></div>
 <p>每個成為投影片的標題都有固定的 <code>id</code>（如 <code>{#circuit-model}</code>）。翻譯版本沿用相同的 ID，<a href="../slides/authoring-bilingual.html#paired-languages">雙語配對</a>才能保留目前投影片並共用講者備忘錄。圖片與說明適合用 <code>.columns</code> 並排；精簡比較可用 <code>.askr-row-guides</code>；公式需要緊湊排版時，可用 <code>.askr-derivation</code> 群組呈現。每張投影片聚焦在論述的一個步驟。</p>
 </section>
 <section id="從同一份來源建置兩種格式" class="level2">
 <h2 class="anchored" data-anchor-id="從同一份來源建置兩種格式">3. 從同一份來源建置兩種格式</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> render lesson/index.qmd <span class="at">--to</span> all</span></code></pre></div><button title="複製到剪貼簿" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> render lesson/index.qmd <span class="at">--to</span> all</span></code></pre></div><button title="複製到剪貼簿" class="code-copy-button"><i class="bi"></i></button></div>
+<p>使用本頁的預設專案設定時，開啟 <code>lesson/index.html</code> 與 <code>lesson/slides.html</code>。</p>
 <p>Quarto 會在專案設定的輸出目錄中，將兩份 HTML 放在同一個位置。一般網站專案若設定 <code>output-dir: _site</code>，輸出路徑會是 <code>_site/lesson/index.html</code> 與 <code>_site/lesson/slides.html</code>。簡報工具列的<strong>返回文章</strong>會開啟旁邊的 <code>index.html</code>。部署時請發布整個輸出目錄（通常是 <code>_site/</code>），不要只發布 <code>lesson/</code>：教材資源以及 Reveal.js、Bootstrap 等共用程式庫可能分別放在網站輸出目錄的不同位置，例如 <code>site_libs/</code>。</p>
 </section>
 <section id="預覽並檢查結果" class="level2">
@@ -2097,15 +2334,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="在表格中標出差異" class="level3">
 <h3 class="anchored" data-anchor-id="在表格中標出差異">在表格中標出差異</h3>
 <p>比較多組設定的表格，請把與基準不同的儲存格標出來，讓觀眾看出每一組改了什麼。將文字寫成 <code>[文字]{.mark}</code>，Pandoc 會產生原生的 <code>&lt;mark&gt;</code>。Askr 依目前的配色與亮暗模式為它上色，四種配色在亮色與暗色下，標記上的文字對比都至少 4.5:1；在 <code>.askr-row-guides</code> 與 <code>.askr-soft-bands</code> 表格中同樣清楚。不需要另外的 class 或 CSS。</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>::: {.askr-row-guides}</span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 參數 <span class="pp">|</span> 基準 <span class="pp">|</span> 比較 <span class="pp">|</span></span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span>:--<span class="pp">|</span>:--<span class="pp">|</span>:--<span class="pp">|</span></span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 耦合器寬度 <span class="pp">|</span> 12 µm <span class="pp">|</span> <span class="co">[</span><span class="ot">16 µm ▲ 已變更</span><span class="co">]</span>{.mark} <span class="pp">|</span></span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 間距 <span class="pp">|</span> 6 µm <span class="pp">|</span> 6 µm <span class="pp">|</span></span>
-<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 頻率 <span class="pp">|</span> 5.00 GHz <span class="pp">|</span> <span class="co">[</span><span class="ot">5.12 GHz ▲ 已變更</span><span class="co">]</span>{.mark} <span class="pp">|</span></span>
-<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div><button title="複製到剪貼簿" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>::: {.askr-row-guides}</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 參數 <span class="pp">|</span> 基準 <span class="pp">|</span> 比較 <span class="pp">|</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span>:--<span class="pp">|</span>:--<span class="pp">|</span>:--<span class="pp">|</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 耦合器寬度 <span class="pp">|</span> 12 µm <span class="pp">|</span> <span class="co">[</span><span class="ot">16 µm ▲ 已變更</span><span class="co">]</span>{.mark} <span class="pp">|</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 間距 <span class="pp">|</span> 6 µm <span class="pp">|</span> 6 µm <span class="pp">|</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 頻率 <span class="pp">|</span> 5.00 GHz <span class="pp">|</span> <span class="co">[</span><span class="ot">5.12 GHz ▲ 已變更</span><span class="co">]</span>{.mark} <span class="pp">|</span></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div><button title="複製到剪貼簿" class="code-copy-button"><i class="bi"></i></button></div>
 <p>每個標記都要搭配文字或符號（如上例的「▲ 已變更」），或在圖說或備註中說明標記的意思；只靠顏色，部分觀眾與灰階列印會看不出來。標記只表示「與基準不同」，不代表較好、較差或顯著；若有這類判斷，請用文字寫明。</p>
 </section>
 </section>
@@ -2134,16 +2371,17 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <tr class="odd">
 <td>需額外整合</td>
 <td>互動式 Plotly 圖表；翻譯版本；離線交付</td>
-<td><a href="../slides/authoring-bilingual.html">雙語簡報與互動圖表</a>；<a href="../slides/delivery.html">交付</a></td>
+<td><a href="../slides/authoring-bilingual.html">雙語版本</a>與<a href="../slides/authoring-charts.html">互動圖表</a>；<a href="../slides/delivery.html">交付</a></td>
 </tr>
 </tbody>
 </table>
 <p>目錄會以第一級標籤歸納連續投影片，再列出各頁標題供跳轉。沒有 <code>data-askr-header</code> 的投影片，沿用前一張有設定路徑的 <code>.askr-section</code> 章節頁路徑；章節頁沒有設定時，則沿用該章節頁標題。沒有 <code>.footer</code> 的投影片會顯示全份簡報的 <code>footer</code>（若有設定），頁碼則兩種情況都會顯示。<a href="../slides/authoring-html.html">獨立 HTML 範例</a>展示如何用這套方式組織沒有分隔頁的雙語簡報。</p>
 <p>封面由 Quarto 產生，因此頁首路徑要寫在 YAML。以行內 HTML 和 HTML 實體保留 JSON 的引號，避免 Quarto 做排版取代。</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">format</span><span class="kw">:</span></span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">askr-revealjs</span><span class="kw">:</span></span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">title-slide-attributes</span><span class="kw">:</span></span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">data-askr-header</span><span class="kw">:</span><span class="at"> </span><span class="st">'`[&amp;quot;導論&amp;quot;]`{=html}'</span></span></code></pre></div><button title="複製到剪貼簿" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">format</span><span class="kw">:</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">askr-revealjs</span><span class="kw">:</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">title-slide-attributes</span><span class="kw">:</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">data-askr-header</span><span class="kw">:</span><span class="at"> </span><span class="st">'`[&amp;quot;導論&amp;quot;]`{=html}'</span></span></code></pre></div><button title="複製到剪貼簿" class="code-copy-button"><i class="bi"></i></button></div>
+<p>完成第一份簡報後，依需要加入<a href="../slides/authoring-layout.html">版型與主題</a>、<a href="../slides/authoring-motion.html">動畫</a>、<a href="../slides/authoring-bilingual.html">雙語版本</a>與<a href="../slides/authoring-charts.html">互動圖表</a>。</p>
 </section>
 <section id="offline-delivery" class="level2">
 <h2 class="anchored" data-anchor-id="offline-delivery">交付簡報</h2>
@@ -3282,6 +3520,11 @@ document.addEventListener('DOMContentLoaded', function () {
     <div class="nav-footer-center">
       <ul class="footer-items list-unstyled">
     <li class="nav-item">
+    <a class="nav-link" href="../credits.html">
+<p>致謝</p>
+</a>
+  </li>  
+    <li class="nav-item">
     <a class="nav-link" href="https://github.com/arfiligol/askr/blob/main/README.md">
 <p>Maintenance guide (English)</p>
 </a>
@@ -3303,7 +3546,7 @@ document.addEventListener('DOMContentLoaded', function () {
     </div>
   </div>
 </footer>
-<template id="askr-footer-credit"><span class="askr-footer-credit">Powered by <a href="https://arfiligol.github.io/askr/">Askr</a><span aria-hidden="true">·</span><a href="https://github.com/arfiligol/askr/releases/tag/v0.22.0" aria-label="Askr version 0.22.0">0.22.0</a></span></template>
+<template id="askr-footer-credit"><span class="askr-footer-credit">Powered by <a href="https://arfiligol.github.io/askr/">Askr</a><span aria-hidden="true">·</span><a href="https://github.com/arfiligol/askr/releases/tag/v0.23.0" aria-label="Askr version 0.23.0">0.23.0</a></span></template>
 <template id="askr-viewer-config" data-loop="true"></template>
 <template id="askr-language-config"><div class="askr-language-selector dropdown"><button class="askr-language-toggle dropdown-toggle" type="button" id="askr-language-toggle" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Language: 繁體中文" title="Language: 繁體中文"><svg aria-hidden="true" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg></button><ul class="dropdown-menu dropdown-menu-end askr-language-menu" aria-labelledby="askr-language-toggle" aria-label="Available languages"><li><a class="dropdown-item" data-askr-language-pair="same-path" href="/askr/" lang="en" hreflang="en"><span class="askr-language-label">English</span><span class="askr-language-marker"></span></a></li><li><a class="dropdown-item active" aria-current="true" data-askr-language-pair="same-path" href="/askr/zh-TW/" lang="zh-TW" hreflang="zh-TW"><span class="askr-language-label">繁體中文</span><span class="askr-language-marker"><span class="askr-language-check" aria-hidden="true">✓</span><span class="visually-hidden">Current</span></span></a></li></ul></div></template>
 <template id="askr-version-config" data-up="0"></template>
@@ -3312,9 +3555,13 @@ document.addEventListener('DOMContentLoaded', function () {
   "longTitle": "Interferometric Purcell Filter",
   "versions": [
     {
-      "label": "0.22.0",
+      "label": "0.23.0",
       "root": "./",
       "latest": true
+    },
+    {
+      "label": "0.22.0",
+      "root": "../v0.22.0/zh-TW/"
     },
     {
       "label": "0.21.1",
