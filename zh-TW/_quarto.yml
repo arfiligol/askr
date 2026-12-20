@@ -193,6 +193,8 @@ website:
         - section: 範例
           href: slides/examples.qmd
           contents:
+            - text: "兩道波相遇時"
+              href: slides/examples/waves.qmd
             - text: 從 LC 能階到 Ramsey 條紋
               href: slides/examples/ramsey.qmd
             - text: 一輪 Agent 工作，縮時回放

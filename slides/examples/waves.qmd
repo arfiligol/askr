@@ -1,0 +1,40 @@
+---
+title: Two waves meet
+description: How can two waves of the same frequency cancel completely when added?
+---
+
+This classroom demonstration has four slides including the cover, in English and Traditional Chinese. Ask for a prediction before revealing the sum.
+
+::: {.askr-example-preview}
+[![](../assets/examples/waves-cover-en-light.webp){.light-content alt=""}![](../assets/examples/waves-cover-en-dark.webp){.dark-content alt=""}](../waves/slides.html "Play the preview"){.askr-example-play}
+:::
+
+::: {.askr-slides-actions role="group" aria-label="Wave deck actions"}
+[Open the slides](../waves/slides.html){.btn .askr-slides-action .askr-slides-action-primary}
+[Try the interference slide](../waves/slides.html#/motion){.btn .askr-slides-action}
+[Download the source project](../../documents/waves.zip){.btn .askr-slides-action download=""}
+:::
+
+## Story line
+
+**Waves** · Phase difference · Interference
+
+Compare the [technical article](../../documents/waves.qmd) and [interactive story](../../stories/waves.qmd) on the same question.
+
+## Askr features
+
+- [Step stages](../authoring-motion.qmd#step-stage): reveal the sum one step at a time.
+- [Scripted figures](../authoring-motion.qmd#scripted-figure): connect vectors and waveforms during playback.
+- [Header paths and footers](../authoring-quarto.qmd#headers-footers): identify the section and question.
+- [Bilingual](../authoring-bilingual.qmd#paired-languages): switch languages while keeping your place.
+
+## Palettes and modes
+
+Each link opens the deck in that palette and mode. While presenting, change both from the deck's toolbar.
+
+| Palette | Light | Dark |
+|---|---|---|
+| Spring Glass | [Light](../waves/slides.html?theme=spring-glass&mode=light){aria-label="Spring Glass Light"} | [Dark](../waves/slides.html?theme=spring-glass&mode=dark){aria-label="Spring Glass Dark"} |
+| Tech Slate | [Light](../waves/slides.html?theme=tech-slate&mode=light){aria-label="Tech Slate Light"} | [Dark](../waves/slides.html?theme=tech-slate&mode=dark){aria-label="Tech Slate Dark"} |
+| Nordic Calm | [Light](../waves/slides.html?theme=nordic-calm&mode=light){aria-label="Nordic Calm Light"} | [Dark](../waves/slides.html?theme=nordic-calm&mode=dark){aria-label="Nordic Calm Dark"} |
+| Coffee Terminal | [Light](../waves/slides.html?theme=coffee-terminal&mode=light){aria-label="Coffee Terminal Light"} | [Dark](../waves/slides.html?theme=coffee-terminal&mode=dark){aria-label="Coffee Terminal Dark"} |

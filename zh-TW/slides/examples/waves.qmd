@@ -1,0 +1,40 @@
+---
+title: 兩道波相遇時
+description: 兩道頻率相同的波，為什麼相加後可以完全消失？
+---
+
+這份課堂短講有中英文兩版，含封面共四張投影片。先讓學生預測，再逐步揭曉合成波。
+
+::: {.askr-example-preview}
+[![](../assets/examples/waves-cover-zh-TW-light.webp){.light-content alt=""}![](../assets/examples/waves-cover-zh-TW-dark.webp){.dark-content alt=""}](../waves/slides.html "播放預覽"){.askr-example-play}
+:::
+
+::: {.askr-slides-actions role="group" aria-label="波動簡報操作"}
+[開啟簡報](../waves/slides.html){.btn .askr-slides-action .askr-slides-action-primary}
+[試用干涉投影片](../waves/slides.html#/motion){.btn .askr-slides-action}
+[下載原始教材](../../documents/waves.zip){.btn .askr-slides-action download=""}
+:::
+
+## 故事線
+
+**波動**　相位差 · 干涉
+
+比較同一題材的[技術文章](../../documents/waves.qmd)與[互動故事](../../stories/waves.qmd)。
+
+## 用到的 Askr 能力
+
+- [步驟舞台](../authoring-motion.qmd#step-stage)：逐步揭曉兩道波的合成結果。
+- [腳本圖形](../authoring-motion.qmd#scripted-figure)：圖形隨投影片播放，示範向量和波形的關係。
+- [頁首路徑與頁尾](../authoring-quarto.qmd#headers-footers)：標示段落與問題。
+- [雙語](../authoring-bilingual.qmd#paired-languages)：切換語言時保留投影片位置。
+
+## 配色與亮暗
+
+每個連結都用該配色與亮暗開啟簡報。播放時也可以從簡報的工具列切換。
+
+| 配色 | 淺色 | 深色 |
+|---|---|---|
+| Spring Glass | [淺色](../waves/slides.html?theme=spring-glass&mode=light){aria-label="Spring Glass 淺色"} | [深色](../waves/slides.html?theme=spring-glass&mode=dark){aria-label="Spring Glass 深色"} |
+| Tech Slate | [淺色](../waves/slides.html?theme=tech-slate&mode=light){aria-label="Tech Slate 淺色"} | [深色](../waves/slides.html?theme=tech-slate&mode=dark){aria-label="Tech Slate 深色"} |
+| Nordic Calm | [淺色](../waves/slides.html?theme=nordic-calm&mode=light){aria-label="Nordic Calm 淺色"} | [深色](../waves/slides.html?theme=nordic-calm&mode=dark){aria-label="Nordic Calm 深色"} |
+| Coffee Terminal | [淺色](../waves/slides.html?theme=coffee-terminal&mode=light){aria-label="Coffee Terminal 淺色"} | [深色](../waves/slides.html?theme=coffee-terminal&mode=dark){aria-label="Coffee Terminal 深色"} |

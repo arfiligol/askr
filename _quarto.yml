@@ -210,6 +210,8 @@ website:
         - section: "Examples"
           href: slides/examples.qmd
           contents:
+            - text: "Two waves meet"
+              href: slides/examples/waves.qmd
             - text: "From LC levels to Ramsey fringes"
               href: slides/examples/ramsey.qmd
             - text: "One agent round, replayed"
