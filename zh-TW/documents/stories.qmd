@@ -9,7 +9,7 @@ title: 製作互動故事
 下載並解壓縮[原始教材](waves.zip)，在包含 `_quarto.yml` 的資料夾執行以下指令。
 
 ```bash
-quarto add arfiligol/askr@v0.22.0 --no-prompt
+quarto add arfiligol/askr@v0.23.0 --no-prompt
 quarto render
 ```
 

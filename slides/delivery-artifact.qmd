@@ -9,10 +9,10 @@ Choose this output when an audience will view the slides in Claude's artifact ga
 
 ## Write the artifact directly {#make}
 
-1. Fetch the template for the Askr version you are using. The example pins 0.22.0.
+1. Fetch the template for the Askr version you are using. The example pins 0.23.0.
 
    ```bash
-   curl -fsSL -o talk-claude.html https://cdn.jsdelivr.net/npm/askr-slides@0.22.0/dist/artifact-template.html
+   curl -fsSL -o talk-claude.html https://cdn.jsdelivr.net/npm/askr-slides@0.23.0/dist/artifact-template.html
    ```
 
 2. Read the template. Set the page description and update `<title>`. Replace the four `<section>` elements inside `.reveal .slides` with your content, keeping stable IDs, header paths, footer questions and speaker notes. Follow the [standalone HTML tutorial](authoring-html.qmd) for slide markup and [Motion and time-lapse](authoring-motion.qmd) for animation. Uncomment the pinned Plotly script if needed.

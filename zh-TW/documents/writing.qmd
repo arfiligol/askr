@@ -9,7 +9,7 @@ description: 從問題與證據出發，建立易讀的 Quarto 文章。
 
 ```bash
 quarto create-project . --type website
-quarto add arfiligol/askr@v0.22.0 --no-prompt
+quarto add arfiligol/askr@v0.23.0 --no-prompt
 ```
 
 在 `_quarto.yml` 將 HTML 格式設為 `askr-html`。網站導覽放在這個檔案，文章則寫在 `index.qmd`。
