@@ -5,6 +5,16 @@ derive from these entries; an Unreleased entry is not a published release.
 
 ## Unreleased
 
+### Added
+
+- Slides can explain a word on demand (#204). Link a word to a note on the same
+  slide with the `.askr-preview` and `.askr-link-summary` syntax of documents.
+  Click or tap the word, or press I, to open the note as a card; both windows of
+  Presenter View show it, and the PDF keeps the notes as footnotes. See
+  [Explain a word on demand](https://arfiligol.github.io/askr/slides/authoring-quarto.html#hint-cards).
+  A deck that already used this syntax showed its notes on the slide; they are
+  cards now.
+
 ## 0.23.1 — 2026-12-22
 
 ### Added

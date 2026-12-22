@@ -405,7 +405,16 @@
       const ReceiverEvent = destination.ownerDocument.defaultView.Event;
       destination.dispatchEvent(new ReceiverEvent("input", { bubbles: true }));
     };
+    // The audience decides which hint card is open (slides-hints.html); the preview asks and follows.
+    const alignHint = () => {
+      const hints = preview?.isReady?.() && previewDocument.defaultView?.AskrHints;
+      if (hints) hints.show(matchingSlides() ? window.AskrHints.index : null);
+    };
+    const forwardHint = ({ detail }) => {
+      if (matchingSlides()) window.AskrHints?.[detail.action](detail.index);
+    };
     const alignPreview = () => {
+      alignHint();
       const slides = matchingSlides();
       if (!slides) return;
       for (const control of slides.audienceSlide.querySelectorAll(rangeSelector)) copyValue(control, slides.previewSlide);
@@ -504,6 +513,7 @@
       unbindHover?.();
       previewDocument?.removeEventListener("input", forwardInput);
       previewDocument?.removeEventListener("pointermove", bindHover, true);
+      previewDocument?.removeEventListener("askr:hint-request", forwardHint);
       preview?.off("ready", alignPreview);
       preview?.off("slidechanged", activeSlideChanged);
       previewDocument = undefined;
@@ -520,16 +530,19 @@
       previewDocument = nextDocument;
       previewDocument.addEventListener("input", forwardInput);
       previewDocument.addEventListener("pointermove", bindHover, true);
+      previewDocument.addEventListener("askr:hint-request", forwardHint);
       preview.on("ready", alignPreview);
       preview.on("slidechanged", activeSlideChanged);
       alignPreview();
     };
     audience?.on("slidechanged", activeSlideChanged);
     document.addEventListener("input", forwardInput);
+    document.addEventListener("askr:hint-change", alignHint);
     return {
       bindPreview,
       disconnect() {
         document.removeEventListener("input", forwardInput);
+        document.removeEventListener("askr:hint-change", alignHint);
         audience?.off("slidechanged", activeSlideChanged);
         unbindPreview();
       }
@@ -739,6 +752,12 @@
       if (event.target?.closest?.("input, textarea, select, [contenteditable='true'], .askr-presenter-memo, .askr-presenter-files")) return;
       if (event.key === "Escape") {
         if (contents?.open || helpDialog?.open) return;
+        if (window.AskrHints?.index != null) {
+          event.preventDefault();
+          event.stopPropagation();
+          window.AskrHints.close();
+          return;
+        }
         const previewReveal = livePreviewFrame()?.contentWindow?.Reveal;
         if (previewReveal?.isReady?.() && previewReveal.isOverview()) {
           event.preventDefault();
@@ -762,10 +781,11 @@
         if (previewReveal?.isReady?.()) previewReveal.toggleOverview();
         return;
       }
-      if (!target) return;
+      if (key === "i") window.AskrHints?.next();
+      else if (!target) return;
       event.preventDefault();
       event.stopPropagation();
-      target.click();
+      target?.click();
     };
 
     const layoutAudience = () => {

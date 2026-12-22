@@ -57,6 +57,7 @@ contributes:
         - slides-contents.html
         - slides-help.html
         - slides-laser.html
+        - slides-hints.html
         - slides-presenter.html
       filters:
         - path: slides-mathjax.lua

@@ -1,0 +1,156 @@
+<script>
+// Hint cards. `[word](#why){.askr-preview}` opens the note `::: {#why .askr-link-summary}`
+// on the same slide: click or tap the word, or press I to go through the words.
+//
+// The theme shows a note as a footnote. Only a note that a word opens becomes a card
+// here, so a wrong ID leaves its text on the slide, and print keeps every note.
+//
+// The audience deck decides which card is open. A presenter preview asks for a change
+// with `askr:hint-request` and shows what slides-presenter.html passes back through
+// `AskrHints.show`, so the presenter never sees a card the audience does not.
+(() => {
+  const root = document.documentElement;
+  const slides = document.querySelector(".reveal .slides");
+  if (!slides) return;
+  const query = new URLSearchParams(location.search);
+  const receiver = root.dataset.askrSlidesReceiver === "true" || query.has("receiver");
+
+  // ---- Words and their notes ----
+  const noteOf = new Map();
+  const targetOf = (word) => {
+    const id = word.getAttribute("href").replace(/^#\/?/, "");
+    try { return document.getElementById(decodeURIComponent(id)); } catch { return document.getElementById(id); }
+  };
+  const nameTheWord = (note, word) => {
+    const term = document.createElement("strong");
+    term.className = "askr-hint-term";
+    for (const child of word.childNodes) term.append(child.cloneNode(true));
+    term.querySelectorAll("[id]").forEach((element) => element.removeAttribute("id"));
+    term.append(/^zh(?:-|$)/i.test(root.lang) ? "：" : ": ");
+    (note.querySelector(":scope > p:first-child") ?? note).prepend(term);
+  };
+  for (const word of slides.querySelectorAll("a.askr-preview[href^='#']")) {
+    const note = targetOf(word);
+    const slide = word.closest("section");
+    if (!note?.matches(".askr-link-summary") || note.closest("section") !== slide) {
+      console.warn(`Askr: "${word.textContent}" has no .askr-link-summary note ${word.getAttribute("href")} on its slide.`);
+      continue;
+    }
+    if (!note.hasAttribute("data-askr-card")) {
+      note.setAttribute("data-askr-card", "");
+      nameTheWord(note, word);
+      slide.append(note);
+    }
+    word.setAttribute("data-askr-hint", "");
+    word.setAttribute("aria-controls", note.id);
+    word.setAttribute("aria-expanded", "false");
+    noteOf.set(word, note);
+  }
+  if (query.has("print-pdf")) return;
+
+  // ---- One card at a time ----
+  let open = null;
+  const wordsHere = () => {
+    const slide = window.Reveal?.getCurrentSlide?.();
+    return Array.from(noteOf.keys()).filter((word) => word.closest("section") === slide);
+  };
+  const canBeSeen = (word) => word.getClientRects().length > 0 && getComputedStyle(word).visibility === "visible";
+
+  // Next to the word, inside the slide, and never over the word. A presenter preview that
+  // is still loading has no layout yet; Reveal's `resize` places the card once it has one.
+  const place = () => {
+    const note = noteOf.get(open);
+    note.removeAttribute("style");
+    const host = note.offsetParent;
+    if (!host) return;
+    const origin = host.getBoundingClientRect();
+    const scale = origin.width / host.offsetWidth;
+    const area = (note.closest(".scroll-page-content") ?? slides).getBoundingClientRect();
+    const word = open.getBoundingClientRect();
+    const gap = 10 * scale;
+    const edge = 16 * scale;
+    const below = area.bottom - edge - word.bottom - gap;
+    const above = word.top - gap - area.top - edge;
+    const under = note.getBoundingClientRect().height <= below || below >= above;
+    note.style.maxHeight = `${(under ? below : above) / scale}px`;
+    const card = note.getBoundingClientRect();
+    const left = Math.max(area.left + edge, Math.min(word.left, area.right - edge - card.width));
+    const top = under ? word.bottom + gap : word.top - gap - card.height;
+    note.style.left = `${(left - origin.left) / scale}px`;
+    note.style.top = `${(top - origin.top) / scale}px`;
+  };
+  const setOpen = (word) => {
+    if (word === open) return;
+    if (open) {
+      open.setAttribute("aria-expanded", "false");
+      noteOf.get(open).removeAttribute("data-askr-open");
+    }
+    open = word;
+    if (open) {
+      open.setAttribute("aria-expanded", "true");
+      noteOf.get(open).setAttribute("data-askr-open", "");
+      place();
+    }
+    document.dispatchEvent(new CustomEvent("askr:hint-change"));
+  };
+  const close = () => setOpen(null);
+  const update = () => {
+    if (!open) return;
+    if (receiver || canBeSeen(open)) place();
+    else close();
+  };
+
+  const AskrHints = {
+    /** Position of the open word among the words of its slide, or null. */
+    get index() { return open ? wordsHere().indexOf(open) : null; },
+    show(index) { setOpen(wordsHere()[index] ?? null); },
+    toggle(index) { this.show(index === this.index ? null : index); },
+    /** Open the first card, then the next one, then none. Words not shown yet are left out. */
+    next() {
+      if (window.Reveal?.isOverview?.()) return;
+      const words = wordsHere().filter(canBeSeen);
+      const later = open ? words.slice(words.indexOf(open) + 1) : words;
+      setOpen(later.find((word) => noteOf.get(word) !== noteOf.get(open)) ?? null);
+    },
+    close
+  };
+  window.AskrHints = AskrHints;
+
+  // ---- Mouse, touch and keyboard ----
+  const act = (action, index) => {
+    if (!receiver) AskrHints[action](index);
+    else document.dispatchEvent(new CustomEvent("askr:hint-request", { detail: { action, index } }));
+  };
+  // Before Reveal, which answers every `#` link by going to its slide. In the overview a
+  // click still picks the slide.
+  document.addEventListener("click", (event) => {
+    const word = event.target.closest?.("a.askr-preview");
+    if (!noteOf.has(word) || window.Reveal?.isOverview?.()) return;
+    event.preventDefault();
+    event.stopPropagation();
+    // A focused link would keep the arrow keys from changing slides in the offline presenter window.
+    if (event.detail) word.blur();
+    act("toggle", wordsHere().indexOf(word));
+  }, true);
+  document.addEventListener("keydown", (event) => {
+    if (event.defaultPrevented || event.repeat || event.ctrlKey || event.metaKey || event.altKey) return;
+    if (document.querySelector("dialog[open]")) return;
+    if (event.target.closest?.("input, textarea, select, [contenteditable], .js-plotly-plot")) return;
+    const action = event.key.toLowerCase() === "i" ? "next" : event.key === "Escape" && open ? "close" : null;
+    if (!action) return;
+    event.preventDefault();
+    event.stopPropagation();
+    act(action);
+  }, true);
+
+  const followSlides = () => {
+    window.Reveal.on("slidechanged", close);
+    window.Reveal.on("overviewshown", close);
+    for (const name of ["fragmentshown", "fragmenthidden", "resize"]) window.Reveal.on(name, update);
+    // A step that fades a word out ends after its event.
+    slides.addEventListener("transitionend", update);
+  };
+  if (window.Reveal) followSlides();
+  else window.addEventListener("load", () => window.Reveal && followSlides(), { once: true });
+})();
+</script>

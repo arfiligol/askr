@@ -32,7 +32,7 @@ files below; files not named in `_extension.yml` are loaded by a Lua filter
 | --- | --- |
 | Theme SCSS | `slides.scss` (slide palette, Reveal canvas, controls toolbar) on top of Quarto's own Reveal layer. No built-in theme (`simple`, `default`) sits in between: each imports web fonts Askr never uses |
 | `include-in-header` | `slides-theme-init.html` (reads `?theme=` and `?mode=`, sets the palette) |
-| `include-after-body` | `slides-controls.html` (toolbar), `slides-chrome.html` (footer label, slide chrome, and a Reveal re-layout when stretched media loads), `slides-motion.html` (step stages and the `AskrMotion` scripted-figure runtime), `slides-timeline.html` (the `askr-timeline` figure that replays an `askr-timeline/1` record), `slides-contents.html` (contents dialog), `slides-help.html` (help dialog), `slides-laser.html` (laser pointer), `slides-presenter.html` (presenter and receiver windows) |
+| `include-after-body` | `slides-controls.html` (toolbar), `slides-chrome.html` (footer label, slide chrome, and a Reveal re-layout when stretched media loads), `slides-motion.html` (step stages and the `AskrMotion` scripted-figure runtime), `slides-timeline.html` (the `askr-timeline` figure that replays an `askr-timeline/1` record), `slides-contents.html` (contents dialog), `slides-help.html` (help dialog), `slides-laser.html` (laser pointer), `slides-hints.html` (cards that explain a word), `slides-presenter.html` (presenter and receiver windows) |
 | Filter | `slides-mathjax.lua` (post-quarto; MathJax 4) |
 
 **Viewer JS and CSS** (loaded by the filters above, never by `_extension.yml`): `image-viewer.js` and `image-viewer.css` (one camera for inline and modal images), `chart-viewer.js` and `chart-viewer.css` (chart frame), `reading.js` (focusable regions for scrolling content).
@@ -57,10 +57,11 @@ files below; files not named in `_extension.yml` are loaded by a Lua filter
 | `prepare_html_starter.py` | Prepares the pinned local browser tree (MathJax, fonts) for the HTML starter | `build_2q1c_portable.py`, manual |
 | `build_html_starter.py` | Builds two no-Quarto Reveal pages from `html_starter/` and the prepared assets | `build_2q1c_portable.py`, manual |
 | `build_chart_demo.py` | Rebuilds the public Plotly sine-curve demo from a hash-pinned npm tarball | manual (see `THIRD_PARTY.md`) |
-| `build_npm_slides.py` | Builds `packages/askr-slides/dist/`: the compiled slide theme and fonts, the eight `slides-*.html` fragments concatenated into `askr-slides.js`, the versioned artifact template, and the notices. Renders a one-slide deck with the pinned Quarto to get the theme | CI (`check-gallery.yml`, `publish-npm.yml`), `check_slide_motion.py`, manual |
+| `build_npm_slides.py` | Builds `packages/askr-slides/dist/`: the compiled slide theme and fonts, the nine `slides-*.html` fragments concatenated into `askr-slides.js`, the versioned artifact template, and the notices. Renders a one-slide deck with the pinned Quarto to get the theme | CI (`check-gallery.yml`, `publish-npm.yml`), `check_slide_motion.py`, manual |
 | `build_example_thumbnails.py` | After `quarto render` and `build_2q1c_portable.py`: screenshots each deck in its `EXAMPLES` from the real rendered decks, in each language and mode, and writes the WebP thumbnails in `slides/assets/examples/`: the representative slide at its final picture for the card, and the cover for the preview poster | manual, when a cover or a representative slide changes or an example is added (not in CI) |
 | `check_consistency.py` | Checks that each slide deck is registered in every place of the Gallery, that this file names each part of the repository, that the archived sites agree with every list of them and stay within the five series kept, that the Askr version, Quarto build version and supported Quarto range agree across metadata, manifest, changelog, workflows, scripts and docs, that `ASSET_MANIFEST.md` hashes match, and that the `askr-slides` package (version, repository, files, license, ignored `dist/`, version-free template) is consistent | CI (`verify.yml`), manual |
 | `check_slide_motion.py` | Opens the motion examples deck in headless Chromium and checks the lifecycle of `slides-motion.html` and `slides-timeline.html` (print pages, overview, scroll view, presenter previews, theme changes, touch, language switch, offline package, each Gallery single file in `VIEWER_DECKS` in a sandboxed viewer frame and from `file://`, and the artifact build: the directly authored template in a sandbox with versioned CDN request checks) | manual, optional (not in CI) |
+| `check_slide_hints.py` | Renders its own small bilingual deck and checks the hint cards of `slides-hints.html` in headless Chromium: mouse, touch and keyboard, place on the slide, eight themes, print, scroll view and Presenter View; `--outputs` adds the offline file and the artifact template | manual, optional (not in CI) |
 | `update_project.py` | Opens the pull request that moves a project to the latest Askr release: replaces its copy, names files edited there, quotes the changelog. Reads its state from the files and earlier pull requests, so a missed run needs no repair | `update-askr.yml`, in each project; `--dry-run` by hand |
 | `check_update_flow.py` | Walks `update_project.py`'s rule through every order of releases, runs, merges, declined updates and failures, and prints the shortest path to a broken promise | CI (`verify.yml`), manual |
 | `check_chart_paths.py` | Renders one page per chart path and checks that `askr-chart-view` shows the file the path opens, or stops the render | CI (`check-gallery.yml`), manual |
@@ -170,6 +171,12 @@ The check opens `slides/motion-examples/` in headless Chromium. It checks each l
 `--portable` also packages the deck and opens it from `file://`; this needs Quarto and npm.
 
 The check does not use the network for the deck: it answers the MathJax requests to `cdn.jsdelivr.net` from the pinned npm packages (fetched once per run with `npm pack`, integrity-checked) and aborts any other off-machine request. Each wait is for a condition, not a delay, so a loaded machine gives the same result.
+
+A change to `slides-hints.html`, the presenter window or the styles of the cards needs the check of the hint cards. It renders its own deck, so it needs no built site:
+
+```bash
+uv run --with playwright==1.57.0 python _scripts/check_slide_hints.py --outputs
+```
 
 ## Publishing askr-slides
 
