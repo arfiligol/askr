@@ -166,20 +166,10 @@ def main() -> None:
     )
     for resource in ("home.js", "home-opening.js", "home.css", "stories/assets"):
         copy_required(ROOT / resource, child / resource)
-    for slide_assets in (
-        Path("slides/deck-kit"),
-        # The example pages' styles, preview script and cover thumbnails.
-        Path("slides/assets"),
-        Path("slides/floating-2q1c/assets"),
-        Path("slides/motion-examples/assets"),
-        Path("slides/ramsey/assets"),
-        Path("slides/agent-round/assets"),
-        Path("slides/purcell-filter/assets"),
-        Path("slides/s21-linewidth/assets"),
-        Path("slides/four-wave-mixing/assets"),
-        Path("slides/maxwell-circuit/assets"),
-    ):
-        copy_required(ROOT / slide_assets, child / slide_assets)
+    # What the decks share, the example pages' files, and each deck's own assets.
+    slides = ROOT / "slides"
+    for assets in (slides / "deck-kit", slides / "assets", *slides.glob("*/assets")):
+        copy_required(assets, child / assets.relative_to(ROOT))
     subprocess.run(["quarto", "render", str(child)], cwd=ROOT, check=True)
     build_waves()
 

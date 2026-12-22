@@ -16,14 +16,7 @@ _site/
 /zh-TW/components/references.bib
 /zh-TW/askr-versions.json
 /zh-TW/slides/assets/
-/zh-TW/slides/floating-2q1c/assets/
-/zh-TW/slides/motion-examples/assets/
-/zh-TW/slides/ramsey/assets/
-/zh-TW/slides/agent-round/assets/
-/zh-TW/slides/purcell-filter/assets/
-/zh-TW/slides/s21-linewidth/assets/
-/zh-TW/slides/four-wave-mixing/assets/
-/zh-TW/slides/maxwell-circuit/assets/
+/zh-TW/slides/*/assets/
 /zh-TW/slides/deck-kit/
 __pycache__/
 
