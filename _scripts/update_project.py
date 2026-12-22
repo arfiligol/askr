@@ -7,8 +7,9 @@ projects use Askr or what was sent last: each run compares the installed copy wi
 the latest release and reads the earlier pull requests from GitHub, so a missed or
 failed run is made up by the next one.
 
-A release is data here: its files are compared and copied, never run, and one that
-holds anything but plain files stops the update before it reads or copies any.
+A release is the commit its tag names, and nothing else. Its files are read from
+that commit in Git, never from a folder where they could have changed, and are only
+compared and written, never run.
 
     python3 updater/_scripts/update_project.py --askr askr --release refs/tags/vX.Y.Z \\
         --project docs --dry-run
@@ -17,16 +18,16 @@ holds anything but plain files stops the update before it reads or copies any.
 """
 
 import argparse
-import filecmp
+import hashlib
 import json
 import re
 import shlex
 import shutil
 import subprocess
 import sys
-import tempfile
 from dataclasses import dataclass
 from pathlib import Path
+from subprocess import PIPE
 
 
 INSTALLED = "_extensions/arfiligol/askr"
@@ -35,8 +36,24 @@ BRANCH = "askr/v"
 CHANGELOG_LIMIT = 40_000  # characters; a pull request body holds 65,536
 RELEASE_URL = "https://github.com/arfiligol/askr/releases/tag/v"
 NOT_PERMITTED = "not permitted to create or approve pull requests"
+MANIFEST = "_extension.yml"
+PLAIN_FILE = "100644"  # Git's mode for a file that is no link and no program
 Version = tuple[int, int, int]
 RELEASE_REF = re.compile(r"refs/tags/v(\d+)\.(\d+)\.(\d+)")
+
+
+@dataclass(frozen=True)
+class Release:
+    """An Askr release: its version, its commit and the files a project installs."""
+
+    askr: Path  # a clone of Askr that has the commit
+    version: Version
+    commit: str
+    files: dict[str, str]  # path in the extension folder: Git blob id
+
+    def read(self, path: str) -> bytes:
+        """Return a file of the release, by its path in the repository."""
+        return git_bytes(self.askr, "cat-file", "blob", f"{self.commit}:{path}")
 
 
 @dataclass(frozen=True)
@@ -53,10 +70,9 @@ def main() -> int:
     if args.latest_release:
         print(f"ref={latest_release()}")
         return 0
-    require_plain_files(args.askr)
-    latest = released_version(args.askr, args.release)
+    release = read_release(args.askr, args.release)
     extension = args.project / INSTALLED
-    installed = version_in(extension)
+    installed, latest = installed_version(extension), release.version
     earlier = [] if args.dry_run else update_pull_requests(args.project)
     decision = decide(
         installed,
@@ -71,17 +87,18 @@ def main() -> int:
     if decision != "open":
         return 0
 
-    edited = locally_edited(extension, args.askr, installed)
-    body = describe(args.askr, installed, latest, edited)
+    body = describe(release, installed, edited_files(extension, args.askr, installed))
     if args.dry_run:
-        replace_extension(extension, args.askr / SOURCE)
+        write_extension(extension, release)
         print(body)
         return 0
     # The update goes into the branch the project was checked out on.
     base = run(args.project, "git branch --show-current")
-    branch = BRANCH + text(latest)
+    # The name holds the commit: a branch left by a failed run is used again only
+    # for the very same files, also when a tag was moved in between.
+    branch = f"{BRANCH}{text(latest)}-{release.commit[:12]}"
     if not branch_exists(args.project, branch):
-        replace_extension(extension, args.askr / SOURCE)
+        write_extension(extension, release)
         commit_and_push(args.project, branch, installed, latest)
     number = open_pull_request(args.project, base, branch, latest, body)
     if number:
@@ -100,10 +117,10 @@ def parse_arguments() -> argparse.Namespace:
         help="print the ref of Askr's latest release for the workflow",
     )
     task.add_argument(
-        "--askr", type=Path, help="Askr checkout at the latest release, with tags"
+        "--askr", type=Path, help="clone of Askr with its tags; its files are not used"
     )
     parser.add_argument(
-        "--release", help="the ref --latest-release printed, which --askr is at"
+        "--release", help="tag ref of the release, as --latest-release prints it"
     )
     parser.add_argument(
         "--project",
@@ -160,104 +177,113 @@ def latest_release() -> str:
     return ref
 
 
-def released_version(askr: Path, ref: str) -> Version:
-    """Return the version the release's tag names, once its files agree.
+def read_release(askr: Path, ref: str) -> Release:
+    """Read the release a tag names from its commit.
 
-    The tag alone says which release this is. Files from another commit, or a
-    manifest that states another version, would become an update under a wrong name.
+    Only plain files are taken: a symbolic link could point at any file of the
+    machine that runs the update. The manifest has to state the tag's version, so
+    the pull request cannot carry one release under the name of another.
     """
-    match = RELEASE_REF.fullmatch(ref)
-    if not match:
+    if not RELEASE_REF.fullmatch(ref):
         raise SystemExit(f"{ref!r} is not the tag of an Askr release")
-    version = tuple(int(part) for part in match.groups())
-    commits = [
-        run(askr, f"git rev-parse --verify {name}")
-        for name in ("HEAD", f"{ref}^{{commit}}")
-    ]
-    stated = version_in(askr / SOURCE)
-    if commits[0] != commits[1] or stated != version:
-        raise SystemExit(
-            f"{ref} is commit {commits[1]}; the files are from {commits[0]} and "
-            f"state version {text(stated)}. Nothing was changed."
-        )
-    return version
-
-
-def require_plain_files(askr: Path) -> None:
-    """Stop when what the update reads from a release is not plain files and folders.
-
-    A symbolic link could point at any file of the machine that runs the update,
-    and reading or copying it would publish that file in the pull request.
-    """
-    source = askr / SOURCE
-    for path in (askr / "CHANGELOG.md", source.parent, source, *source.rglob("*")):
-        if path.is_symlink() or not (path.is_file() or path.is_dir()):
-            raise SystemExit(
-                f"The release holds something other than plain files: "
-                f"{path.relative_to(askr)}. Nothing was changed."
-            )
+    commit = run(askr, f"git rev-parse --verify {ref}^{{commit}}")
+    files = {}
+    for path, (mode, blob) in tree(askr, commit, SOURCE, "CHANGELOG.md").items():
+        if mode != PLAIN_FILE:
+            raise SystemExit(f"{path} in {ref} is not a plain file (mode {mode})")
+        if path.startswith(f"{SOURCE}/"):
+            files[path.removeprefix(f"{SOURCE}/")] = blob
+    release = Release(askr, version_of(ref.removeprefix("refs/tags/v")), commit, files)
+    stated = stated_version(release.read(f"{SOURCE}/{MANIFEST}").decode())
+    if stated != text(release.version):
+        raise SystemExit(f"{ref} holds a manifest that states version {stated}")
+    return release
 
 
 # ---- Versions and files ----
 
 
-def version_in(extension: Path) -> Version:
-    """Read the version an extension folder declares."""
-    metadata = extension / "_extension.yml"
-    if not metadata.is_file():
-        raise SystemExit(f"No Askr in {extension}. Set the folder that holds it.")
-    match = re.search(
-        r"^version:\s*[\"']?(\d+)\.(\d+)\.(\d+)",
-        metadata.read_text(encoding="utf-8"),
-        re.M,
-    )
-    if not match:
-        raise SystemExit(f"{metadata} declares no release version")
-    return tuple(int(part) for part in match.groups())
+def stated_version(manifest: str) -> str:
+    """Return the whole `version` value of an extension's manifest."""
+    match = re.search(r"^version:[ \t]*(.*?)[ \t]*$", manifest, re.M)
+    return match.group(1).strip("\"'") if match else "(none)"
+
+
+def version_of(value: str) -> Version:
+    if not re.fullmatch(r"\d+\.\d+\.\d+", value):
+        raise SystemExit(f"{value} is not the version of an Askr release")
+    return tuple(int(part) for part in value.split("."))
 
 
 def text(version: Version) -> str:
     return ".".join(str(part) for part in version)
 
 
-def locally_edited(extension: Path, askr: Path, installed: Version) -> list[str]:
+def installed_version(extension: Path) -> Version:
+    """Read the version of the project's copy."""
+    manifest = extension / MANIFEST
+    if not manifest.is_file():
+        raise SystemExit(f"No Askr in {extension}. Set the folder that holds it.")
+    return version_of(stated_version(manifest.read_text(encoding="utf-8")))
+
+
+def edited_files(extension: Path, askr: Path, installed: Version) -> list[str] | None:
     """List installed files that differ from the release they came from.
 
     The update replaces them, so the pull request names them instead of dropping
-    someone's edit without a word.
+    someone's edit without a word. None when Askr has no tag for that version.
     """
-    with tempfile.TemporaryDirectory() as work:
-        released = Path(work) / SOURCE
-        archive = subprocess.run(
-            ["git", "-C", askr, "archive", f"v{text(installed)}", SOURCE],
-            check=True,
-            capture_output=True,
-        ).stdout
-        subprocess.run(["tar", "-x", "-C", work], input=archive, check=True)
-        return sorted(
-            str(path.relative_to(extension))
-            for path in extension.rglob("*")
-            if path.is_file()
-            and not same_file(path, released / path.relative_to(extension))
-        )
+    tag = f"refs/tags/v{text(installed)}"
+    if not run(askr, f"git for-each-ref {tag}"):
+        return None
+    released = tree(askr, tag, SOURCE)
+    return sorted(
+        name
+        for path in extension.rglob("*")
+        if path.is_file() or path.is_symlink()
+        for name in [path.relative_to(extension).as_posix()]
+        if blob_id(path) != released.get(f"{SOURCE}/{name}", ("", ""))[1]
+    )
 
 
-def same_file(path: Path, released: Path) -> bool:
-    return released.is_file() and filecmp.cmp(path, released, shallow=False)
+def blob_id(path: Path) -> str:
+    """Return the id Git gives a file's bytes, without reading through a link."""
+    if path.is_symlink():
+        return "a link"
+    content = path.read_bytes()
+    return hashlib.sha1(b"blob %d\0" % len(content) + content).hexdigest()
 
 
-def replace_extension(extension: Path, source: Path) -> None:
+def write_extension(extension: Path, release: Release) -> None:
+    """Replace the project's copy with the files of the release."""
+    contents = {name: release.read(f"{SOURCE}/{name}") for name in release.files}
     shutil.rmtree(extension)
-    shutil.copytree(source, extension)
+    for name, content in contents.items():
+        path = extension / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(content)
+
+
+def tree(askr: Path, commit: str, *paths: str) -> dict[str, tuple[str, str]]:
+    """List the files under paths of a commit, each with its Git mode and blob id."""
+    listing = git_bytes(askr, "ls-tree", "-r", "-z", "--full-tree", commit, *paths)
+    entries = (entry.split("\t", 1) for entry in listing.decode().split("\0") if entry)
+    return {path: (about.split()[0], about.split()[2]) for about, path in entries}
+
+
+def git_bytes(folder: Path, *arguments: str) -> bytes:
+    command = ["git", *arguments]
+    return subprocess.run(command, cwd=folder, check=True, stdout=PIPE).stdout
 
 
 # ---- The pull request ----
 
 
-def describe(askr: Path, installed: Version, latest: Version, edited: list[str]) -> str:
+def describe(release: Release, installed: Version, edited: list[str] | None) -> str:
     """Write the pull request body: what changes, what it replaces, what to check."""
-    metadata = (askr / SOURCE / "_extension.yml").read_text(encoding="utf-8")
-    quarto = re.search(r"^quarto-required:\s*[\"']?([^\"'\n]+)", metadata, re.M)
+    latest = release.version
+    manifest = release.read(f"{SOURCE}/{MANIFEST}").decode()
+    quarto = re.search(r"^quarto-required:\s*[\"']?([^\"'\n]+)", manifest, re.M)
     parts = [
         f"Moves this project's copy of Askr from {text(installed)} to "
         f"[{text(latest)}]({RELEASE_URL}{text(latest)}). It replaces "
@@ -269,27 +295,32 @@ def describe(askr: Path, installed: Version, latest: Version, edited: list[str])
         "- Close this pull request to skip this release. The next one opens a new "
         "pull request.",
     ]
-    if edited:
+    if edited is None:
+        parts.append(
+            f"## Edited here?\n\nAskr has no release {text(installed)} to compare this "
+            "project's copy with. Check the diff for edits you still need."
+        )
+    elif edited:
         parts.append(
             "## Edited here\n\nThese files differ from the "
             f"{text(installed)} release and are replaced. Move an edit you still "
             "need to your own stylesheet, or propose it to Askr.\n\n"
             + "\n".join(f"- `{name}`" for name in edited)
         )
-    parts.append("## What changed in Askr\n\n" + changes(askr, installed, latest))
+    parts.append("## What changed in Askr\n\n" + changes(release, installed))
     return "\n\n".join(parts) + "\n"
 
 
-def changes(askr: Path, installed: Version, latest: Version) -> str:
+def changes(release: Release, installed: Version) -> str:
     """Quote the changelog of each release after the installed one, newest first."""
-    changelog = (askr / "CHANGELOG.md").read_text(encoding="utf-8")
+    changelog = release.read("CHANGELOG.md").decode()
     quoted = ""
     for section in re.split(r"^## (?=\d)", changelog, flags=re.M)[1:]:
         heading, _, entry = section.partition("\n")
         number = tuple(
             int(part) for part in re.match(r"(\d+)\.(\d+)\.(\d+)", heading).groups()
         )
-        if not installed < number <= latest:
+        if not installed < number <= release.version:
             continue
         # Askr's `#12` is an Askr Issue, not one of this project's.
         entry = re.sub(r"(?<![\w/])#(\d+)", r"arfiligol/askr#\1", entry.strip())
@@ -310,7 +341,8 @@ def update_pull_requests(project: Path) -> list[PullRequest]:
     found = []
     for item in json.loads(listing):
         match = re.fullmatch(
-            re.escape(BRANCH) + r"(\d+)\.(\d+)\.(\d+)", item["headRefName"]
+            re.escape(BRANCH) + r"(\d+)\.(\d+)\.(\d+)(?:-[0-9a-f]+)?",
+            item["headRefName"],
         )
         if match:
             version = tuple(int(part) for part in match.groups())
@@ -377,7 +409,7 @@ def run(project: Path, command: str) -> str:
         shlex.split(command),
         cwd=project,
         check=True,
-        stdout=subprocess.PIPE,
+        stdout=PIPE,
         text=True,
     ).stdout.strip()
 

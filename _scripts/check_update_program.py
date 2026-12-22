@@ -1,21 +1,24 @@
 #!/usr/bin/env python3
-"""Run `update_project.py` on small releases and see what it refuses.
+"""Run `update_project.py` on small releases and see what reaches the project.
 
 `check_update_flow.py` checks the rule that decides; this checks the program around
-it, with real files and Git, and a stand-in for `gh`. Each case is a way a release or
-its lookup could put something into a project that nobody released.
+it, with real files and Git, and a stand-in for `gh`. A project must get exactly the
+files of the commit the release's tag names, or keep what it has.
 """
 
 import os
 import subprocess
 import sys
 import tempfile
+from collections.abc import Callable
 from pathlib import Path
 
 from update_project import INSTALLED, SOURCE
 
 
 PROGRAM = Path(__file__).with_name("update_project.py")
+TAG = "refs/tags/v1.1.0"
+RELEASED = "body { color: green }\n"
 SECRET = "a file of the machine that runs the update"
 # What `gh` prints and its exit status, for lookups that name no release.
 BAD_LOOKUPS = {
@@ -26,110 +29,218 @@ BAD_LOOKUPS = {
     "a pre-release": ("v1.0.0-rc.1", 0),
     "two lines": ("v1.0.0\\nref=develop", 0),
 }
-LINKS = {  # path in the release, and what it points at
-    "a linked file": (f"{SOURCE}/linked.css", "private/secret.txt"),
-    "a linked folder": (f"{SOURCE}/linked", "private"),
-    "a linked manifest": (f"{SOURCE}/_extension.yml", "private/secret.txt"),
-    "a linked changelog": ("CHANGELOG.md", "private/secret.txt"),
-}
-TAG = "refs/tags/v1.1.0"
-MISMATCHES = {  # the manifest's version, whether a commit follows the tag, the ref
-    "a manifest of another version": ("1.0.5", False, TAG),
-    "files from another commit": ("1.1.0", True, TAG),
-    "a branch instead of a tag": ("1.1.0", False, "refs/heads/main"),
-}
-PLAIN = ("1.1.0", False, TAG)
+# A `gh` that lists no pull requests and records or refuses the one it should open.
+GH = """#!/bin/sh
+case "$1 $2" in
+  "pr list") echo "[]" ;;
+  "pr create")
+    cat > /dev/null
+    [ -e "$GH_LOG" ] || { echo "HTTP 502" >&2; touch "$GH_LOG"; exit 1; }
+    echo "$@" >> "$GH_LOG"
+    echo "https://github.com/x/y/pull/1" ;;
+esac
+"""
 
 
 def main() -> int:
     problems = []
     with tempfile.TemporaryDirectory(prefix="askr-update-") as name:
         work = Path(name)
-        problems += lookup_problems(work)
-        cases = {"a plain release": (PLAIN, None)}
-        cases |= {case: (PLAIN, link) for case, link in LINKS.items()}
-        cases |= {case: (release, None) for case, release in MISMATCHES.items()}
-        for case, (release, link) in cases.items():
-            folder = work / case.replace(" ", "-")
-            problems += release_problems(folder, case, release, link)
+        problems += lookup_problems(work / "lookups")
+        for number, (case, (spoil, message)) in enumerate(REFUSED.items()):
+            problems += refusal_problems(
+                work / f"refused-{number}", case, spoil, message
+            )
+        for number, (case, change) in enumerate(INSTALLED_AS_TAGGED.items()):
+            problems += install_problems(work / f"installed-{number}", case, change)
+        problems += retry_problems(work / "retry")
     for problem in problems:
         print(problem)
     if problems:
         return 1
-    count = 1 + len(BAD_LOOKUPS) + len(cases)
-    print(f"{count} lookups and releases are used or refused as they should be.")
+    print("Projects get exactly the tagged files, or keep what they have.")
     return 0
 
 
-def lookup_problems(work: Path) -> list[str]:
+# ---- Releases that must be refused ----
+
+
+def link_to(path: str, target: str) -> Callable[[Path], None]:
+    def spoil(askr: Path) -> None:
+        (askr / path).unlink(missing_ok=True)
+        (askr / path).symlink_to((askr.parent / target).resolve())
+
+    return spoil
+
+
+def state_version(version: str) -> Callable[[Path], None]:
+    return lambda askr: write_copy(askr / SOURCE, version)
+
+
+# What is wrong in the tagged commit, and what the program must say about it.
+REFUSED = {
+    "a linked file": (link_to(f"{SOURCE}/x.css", "private/secret.txt"), "plain file"),
+    "a linked folder": (link_to(f"{SOURCE}/x", "private"), "plain file"),
+    "a linked manifest": (
+        link_to(f"{SOURCE}/_extension.yml", "private/secret.txt"),
+        "plain file",
+    ),
+    "a linked changelog": (link_to("CHANGELOG.md", "private/secret.txt"), "plain file"),
+    "another version": (state_version("1.0.5"), "states version 1.0.5"),
+    "a pre-release": (state_version("1.1.0-rc.1"), "states version 1.1.0-rc.1"),
+}
+
+
+def refusal_problems(
+    folder: Path, case: str, spoil: Callable[[Path], None], message: str
+) -> list[str]:
+    askr, project = make_askr(folder, spoil), make_project(folder)
+    result = dry_run(askr, project)
+    problems = []
+    if not result.returncode or message not in result.stderr:
+        problems.append(f"release with {case}: not refused for it: {result.stderr!r}")
+    if copy_of(project) != copy_of(make_project(folder / "untouched")):
+        problems.append(f"release with {case}: changed the project")
+    if SECRET in result.stdout + result.stderr:
+        problems.append(f"release with {case}: showed the linked file")
+    return problems
+
+
+# ---- Clones that differ from the release they hold ----
+
+
+def edit_checkout(askr: Path) -> None:
+    (askr / SOURCE / "theme.css").write_text("edited after the release\n")
+    (askr / SOURCE / "extra.css").write_text("not released\n")
+
+
+def commit_more(askr: Path) -> None:
+    edit_checkout(askr)
+    commit(askr)
+
+
+# Whatever happened in the clone after the tag, the tagged files are installed.
+INSTALLED_AS_TAGGED = {
+    "nothing else": lambda askr: None,
+    "edited and extra files": edit_checkout,
+    "a later commit": commit_more,
+}
+
+
+def install_problems(
+    folder: Path, case: str, change: Callable[[Path], None]
+) -> list[str]:
+    askr, project = make_askr(folder), make_project(folder)
+    change(askr)
+    result = dry_run(askr, project)
+    if result.returncode or copy_of(project) != tagged_copy(askr):
+        return [f"clone with {case}: installed {copy_of(project)} {result.stderr}"]
+    if "`theme.css`" not in result.stdout:
+        return [f"clone with {case}: did not name the project's edited file"]
+    branch = run(askr, "--release", "refs/heads/main", "--project", str(project))
+    if not branch.returncode or "not the tag" not in branch.stderr:
+        return [f"clone with {case}: took a branch for a release"]
+    return []
+
+
+# ---- A run that failed half way ----
+
+
+def retry_problems(folder: Path) -> list[str]:
+    """Push, fail to open the pull request, correct the tag, and run again.
+
+    The branch of the first run holds the old files, so the second must not use it.
+    """
+    askr, project = make_askr(folder), make_project(folder)
+    git(project, "init", "--quiet", "--initial-branch", "main")
+    commit(project)
+    remote = folder / "remote.git"
+    git(folder, "clone", "--quiet", "--bare", str(project), str(remote))
+    (folder / "bin").mkdir()
+    (folder / "bin/gh").write_text(GH)
+    (folder / "bin/gh").chmod(0o755)
+    env = environment(folder / "bin") | {"GH_LOG": str(folder / "gh.log")}
+
+    def weekly_run(name: str) -> int:
+        git(folder, "clone", "--quiet", str(remote), name)
+        arguments = ("--release", TAG, "--project", str(folder / name))
+        return run(askr, *arguments, env=env).returncode
+
+    first = weekly_run("first")
+    (askr / SOURCE / "theme.css").write_text("corrected\n")
+    commit(askr)
+    git(askr, "tag", "--force", "v1.1.0")
+    second = weekly_run("second")
+    opened = (folder / "gh.log").read_text().split()
+    branch = opened[opened.index("--head") + 1] if opened else "(none)"
+    theme = f"{branch}:{INSTALLED}/theme.css"
+    proposed = git(remote, "show", theme) if opened else ""
+    if (bool(first), second, proposed) != (True, 0, "corrected\n"):
+        return [f"retry: exits {first}, {second}; {branch} proposes {proposed!r}"]
+    return []
+
+
+# ---- The lookup of the latest release ----
+
+
+def lookup_problems(folder: Path) -> list[str]:
     """Check that only one release tag becomes a ref."""
     problems = []
-    lookups = {"a release": ("v1.2.3", 0), **BAD_LOOKUPS}
-    for case, (output, status) in lookups.items():
-        gh = work / "bin/gh"
-        gh.parent.mkdir(exist_ok=True)
+    folder.mkdir()
+    gh = folder / "gh"
+    for case, (output, status) in {"a release": ("v1.2.3", 0), **BAD_LOOKUPS}.items():
         gh.write_text(f"#!/bin/sh\nprintf '{output}\\n'\nexit {status}\n")
         gh.chmod(0o755)
-        path = f"{gh.parent}{os.pathsep}{os.environ['PATH']}"
-        result = run("--latest-release", env={**os.environ, "PATH": path})
+        result = run(None, "--latest-release", env=environment(folder))
         expected = "ref=refs/tags/v1.2.3" if case == "a release" else ""
-        if result.stdout.strip() != expected or (
-            not expected and not result.returncode
-        ):
+        refused = bool(result.returncode)
+        if result.stdout.strip() != expected or refused == bool(expected):
             problems.append(f"lookup, {case}: printed {result.stdout.strip()!r}")
     return problems
 
 
-def release_problems(
-    folder: Path,
-    case: str,
-    made: tuple[str, bool, str],
-    link: tuple[str, str] | None,
-) -> list[str]:
-    """Check that a sound release is installed and any other changes nothing."""
-    version, commit_after_tag, ref = made
-    release = folder / "askr"
+# ---- Samples ----
+
+
+def make_askr(folder: Path, spoil: Callable[[Path], None] | None = None) -> Path:
+    """Make a clone of Askr with the releases 1.0.0 and 1.1.0."""
     (folder / "private").mkdir(parents=True)
     (folder / "private/secret.txt").write_text(SECRET)
-    write_version(release / SOURCE, "1.0.0")
-    git(release, "init", "--quiet", "--initial-branch", "main")
-    commit(release, tag="v1.0.0")
-    write_version(release / SOURCE, version)
-    (release / "CHANGELOG.md").write_text("## 1.1.0 — today\n\n- New.\n")
-    commit(release, tag="v1.1.0")
-    if commit_after_tag:
-        commit(release)
-    if link:
-        path, target = release / link[0], folder / link[1]
-        path.unlink(missing_ok=True)
-        path.symlink_to(target.resolve())
-    sound = made == PLAIN and not link
+    askr = folder / "askr"
+    write_copy(askr / SOURCE, "1.0.0", theme="body { color: red }\n")
+    git(askr, "init", "--quiet", "--initial-branch", "main")
+    commit(askr, tag="v1.0.0")
+    write_copy(askr / SOURCE, "1.1.0")
+    (askr / "CHANGELOG.md").write_text("## 1.1.0 — today\n\n- New.\n")
+    if spoil:
+        spoil(askr)
+    commit(askr, tag="v1.1.0")
+    return askr
 
+
+def make_project(folder: Path) -> Path:
+    """Make a project with 1.0.0 installed and its theme edited."""
     project = folder / "project"
-    write_version(project / INSTALLED, "1.0.0")
-    source = ("--askr", str(release), "--release", ref)
-    result = run(*source, "--project", str(project), "--dry-run")
-    manifest = (project / INSTALLED / "_extension.yml").read_text()
-    installed = manifest.split("\n")[0].removeprefix("version: ")
-    files = "".join(
-        path.read_text(errors="replace")
-        for path in project.rglob("*")
-        if path.is_file()
-    )
-    if SECRET in files + result.stdout + result.stderr:
-        return [f"release, {case}: the linked file reached the project or the log"]
-    if installed != ("1.1.0" if sound else "1.0.0"):
-        return [f"release, {case}: left {installed} installed. {result.stderr[-200:]}"]
-    if bool(result.returncode) == sound:
-        return [f"release, {case}: exit status {result.returncode}"]
-    return []
+    write_copy(project / INSTALLED, "1.0.0", theme="body { color: mine }\n")
+    return project
 
 
-def write_version(extension: Path, version: str) -> None:
+def write_copy(extension: Path, version: str, theme: str = RELEASED) -> None:
     extension.mkdir(parents=True, exist_ok=True)
-    (extension / "_extension.yml").write_text(
-        f'version: {version}\nquarto-required: ">=1.9"\n'
-    )
+    manifest = f'version: {version}\nquarto-required: ">=1.9"\n'
+    (extension / "_extension.yml").write_text(manifest)
+    (extension / "theme.css").write_text(theme)
+
+
+def copy_of(project: Path) -> dict[str, str]:
+    root = project / INSTALLED
+    files = (path for path in root.rglob("*") if path.is_file())
+    return {str(path.relative_to(root)): path.read_text() for path in files}
+
+
+def tagged_copy(askr: Path) -> dict[str, str]:
+    names = ("_extension.yml", "theme.css")
+    return {name: git(askr, "show", f"{TAG}:{SOURCE}/{name}") for name in names}
 
 
 def commit(folder: Path, tag: str | None = None) -> None:
@@ -139,14 +250,40 @@ def commit(folder: Path, tag: str | None = None) -> None:
         git(folder, "tag", tag)
 
 
-def git(folder: Path, *arguments: str) -> None:
-    identity = ("-c", "user.name=check", "-c", "user.email=check@example.invalid")
-    subprocess.run(["git", *identity, *arguments], cwd=folder, check=True)
+# ---- Commands ----
 
 
-def run(*arguments: str, env: dict[str, str] | None = None):
-    command = [sys.executable, str(PROGRAM), *arguments]
+def dry_run(askr: Path, project: Path) -> subprocess.CompletedProcess[str]:
+    return run(askr, "--release", TAG, "--project", str(project), "--dry-run")
+
+
+def run(
+    askr: Path | None, *arguments: str, env: dict[str, str] | None = None
+) -> subprocess.CompletedProcess[str]:
+    clone = ("--askr", str(askr)) if askr else ()
+    command = [sys.executable, str(PROGRAM), *clone, *arguments]
     return subprocess.run(command, capture_output=True, text=True, env=env, timeout=30)
+
+
+def environment(tools: Path) -> dict[str, str]:
+    """Return an environment that finds `gh` in `tools` and can commit."""
+    identity = {
+        f"GIT_{role}_{field}": value
+        for role in ("AUTHOR", "COMMITTER")
+        for field, value in (("NAME", "check"), ("EMAIL", "check@example.invalid"))
+    }
+    return os.environ | identity | {"PATH": f"{tools}{os.pathsep}{os.environ['PATH']}"}
+
+
+def git(folder: Path, *arguments: str) -> str:
+    return subprocess.run(
+        ["git", *arguments],
+        cwd=folder,
+        check=True,
+        env=environment(folder),
+        stdout=subprocess.PIPE,
+        text=True,
+    ).stdout
 
 
 if __name__ == "__main__":
