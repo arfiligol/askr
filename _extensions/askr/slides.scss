@@ -677,6 +677,7 @@ body.print-pdf .askr-slides-controls { display: none !important; }
 /* A note is a footnote. slides-hints.html marks the notes that a word opens; on screen those are cards. */
 .reveal .askr-link-summary {
   border-top: 1px solid var(--askr-slide-line);
+  break-inside: avoid;
   box-sizing: border-box;
   color: var(--askr-slide-text);
   font-size: 16px;
@@ -715,6 +716,9 @@ body.print-pdf .askr-slides-controls { display: none !important; }
       z-index: 20;
     }
     .askr-link-summary[data-askr-open] { display: block; }
+    &.overview .askr-link-summary[data-askr-open] { display: none; }
+    /* The hover color of links is too pale on the card. */
+    .askr-link-summary[data-askr-card] a { color: inherit; text-decoration: underline; }
     .askr-link-summary[data-askr-card] .askr-hint-term { display: none; }
   }
 }

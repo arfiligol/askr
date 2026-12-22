@@ -77,7 +77,7 @@ Later: [a hidden word](#later){.askr-preview}.
 : Loss of the [chain](#why-loss){.askr-preview}. {#tbl-loss}
 
 ::: {#why-ratio .askr-link-summary}
-Compared with the same device, without the filter.
+Compared with the same device, without the filter. See [the source](https://example.org/).
 :::
 
 ::: {#what-kappa .askr-link-summary}
@@ -102,7 +102,16 @@ Footer
 
 ### Mistakes {#mistakes}
 
-A [wrong ID](#nowhere){.askr-preview} and [a note on another slide](#why-ratio){.askr-preview}.
+A [wrong ID](#nowhere){.askr-preview}, [a note on another slide](#why-ratio){.askr-preview}
+and [two notes with one ID](#twin){.askr-preview}.
+
+::: {#twin .askr-link-summary}
+First twin.
+:::
+
+::: {#twin .askr-link-summary}
+Second twin.
+:::
 
 ::: {#orphan .askr-link-summary}
 A note nobody points to.
@@ -135,7 +144,7 @@ Compared with the same device at the same drive power, averaged over four qubits
 
 # The open card of a deck, and whether it keeps its place.
 CARD = """() => {
-  const notes = [...document.querySelectorAll("[data-askr-open]")];
+  const notes = [...document.querySelectorAll("[data-askr-open]")].filter((note) => note.getClientRects().length);
   if (!notes.length) return null;
   const word = document.querySelector("a.askr-preview[aria-expanded=true]");
   const [card, term, slide] = [notes[0], word, document.querySelector(".reveal .slides")]
@@ -161,7 +170,8 @@ CONTRAST = """() => {
   const card = getComputedStyle(document.querySelector("[data-askr-open]"));
   const word = getComputedStyle(document.querySelector("#why-ratio").closest("section").querySelector("a[data-askr-hint]"));
   const slide = getComputedStyle(document.querySelector(".reveal")).backgroundColor;
-  return { text: ratio(card.color, card.backgroundColor), dots: ratio(word.borderBottomColor, slide) };
+  const source = getComputedStyle(document.querySelector("[data-askr-open] a"));
+  return { text: ratio(card.color, card.backgroundColor), source: ratio(source.color, card.backgroundColor), dots: ratio(word.borderBottomColor, slide) };
 }"""
 
 
@@ -273,7 +283,7 @@ def check_opening(browser: Browser, url: str) -> Check:
 
 
 def check_step_back(browser: Browser, url: str) -> Check:
-    """A card closes with its word, and the overview shows none."""
+    """A card closes with its word; the overview covers it and gives it back."""
     with deck(browser, f"{url}#/readout") as (page, _):
         page.keyboard.press("ArrowRight")
         page.click(word("later"))
@@ -283,10 +293,13 @@ def check_step_back(browser: Browser, url: str) -> Check:
         page.keyboard.press("i")
         page.keyboard.press("o")
         page.wait_for_timeout(300)
-        overview = (page.evaluate("Reveal.isOverview()"), card(page))
+        overview = [page.evaluate("Reveal.isOverview()"), card(page)]
         page.keyboard.press("i")
-        overview += (card(page),)
-    passed = (opened, overview) == ("later", (True, None, None))
+        overview.append(card(page))
+        page.keyboard.press("Escape")
+        page.wait_for_timeout(300)
+        overview += [page.evaluate("Reveal.isOverview()"), card(page)]
+    passed = (opened, overview) == ("later", [True, None, None, False, "why-ratio"])
     return Check(
         "a card closes with its word", passed, {"opened": opened, "overview": overview}
     )
@@ -344,10 +357,12 @@ def check_palettes(browser: Browser, url: str) -> Check:
                     "([p, m]) => Object.assign(document.documentElement.dataset, {askrPalette: p, askrTheme: m})",
                     [palette, mode],
                 )
-                page.wait_for_timeout(250)  # the background fades for 0.18 s
+                page.hover("[data-askr-open] a")
+                page.wait_for_timeout(250)  # colors fade for 0.18 s
                 seen[f"{palette} {mode}"] = page.evaluate(CONTRAST)
     passed = len(seen) == 8 and all(
-        ratio["text"] >= 4.5 and ratio["dots"] >= 3 for ratio in seen.values()
+        min(ratio["text"], ratio["source"]) >= 4.5 and ratio["dots"] >= 3
+        for ratio in seen.values()
     )
     return Check("cards and dotted lines are readable in 8 themes", passed, seen)
 
@@ -363,11 +378,12 @@ def check_mistakes(browser: Browser, url: str) -> Check:
         page.keyboard.press("i")
         seen = page.evaluate(
             """() => ({ marked: document.querySelectorAll("#mistakes [data-askr-hint]").length,
-                        orphan: document.querySelector("#orphan").getBoundingClientRect().height > 0,
+                        notes: [...document.querySelectorAll("#mistakes .askr-link-summary")]
+                          .filter((note) => note.getBoundingClientRect().height > 0).length,
                         open: document.querySelectorAll("[data-askr-open]").length })"""
         )
-    named = [text for text in warnings if "has no .askr-link-summary note" in text]
-    passed = seen == {"marked": 0, "orphan": True, "open": 0} and len(named) == 2
+    named = [text for text in warnings if "needs one .askr-link-summary" in text]
+    passed = seen == {"marked": 0, "notes": 3, "open": 0} and len(named) == 3
     return Check("mistakes stay visible", passed, seen | {"warnings": named})
 
 
@@ -385,7 +401,7 @@ def check_print(browser: Browser, url: str) -> Check:
         )
     terms = {note["id"]: note["text"] for note in notes}
     passed = (
-        len(notes) == 9
+        len(notes) == 11
         and all(note["shown"] and note["onPage"] and note["clear"] for note in notes)
         and terms["why-ratio"].startswith("3.2 times: Compared")
         and terms["orphan"].startswith("A note nobody")
@@ -406,6 +422,28 @@ def check_scroll_view(browser: Browser, url: str) -> Check:
         )
     passed = seen == {"note": "why-ratio", "beside": True, "wide": True} and not errors
     return Check("scroll view", passed, {"seen": seen, "errors": errors})
+
+
+def check_leaving_scroll_view(browser: Browser, url: str) -> Check:
+    """Words still open their notes after Reveal rebuilds the slides."""
+    wide, narrow = VIEWPORT, {"width": 700, "height": 900}
+    with deck(browser, f"{url}?scrollActivationWidth=900#/readout") as (page, errors):
+        page.keyboard.press("i")
+        seen = [card(page)]
+        page.set_viewport_size(narrow)
+        wait_until(page, "Reveal.isScrollView()")
+        page.set_viewport_size(wide)
+        wait_until(page, "!Reveal.isScrollView()")
+        page.wait_for_timeout(300)
+        page.keyboard.press("Escape")
+        seen.append(card(page))
+        page.click(word("why-loss"))
+        seen.append(card(page))
+        page.keyboard.press("Escape")
+        page.keyboard.press("i")
+        seen.append(card(page))
+    passed = seen == ["why-ratio", None, "why-loss", "why-ratio"] and not errors
+    return Check("leaving scroll view", passed, {"seen": seen, "errors": errors})
 
 
 def check_presenter(browser: Browser, url: str) -> Check:
@@ -452,6 +490,12 @@ def drive_presenter(
         expected[step_name] = (note, note, None)
 
     after("open before the presenter window", "why-ratio")
+    window.keyboard.press("o")
+    current.wait_for_function("Reveal.isOverview()")
+    window.keyboard.press("i")  # the presenter could not see the next card
+    window.keyboard.press("Escape")
+    current.wait_for_function("!Reveal.isOverview()")
+    after("back from the presenter's overview", "why-ratio")
     window.keyboard.press("i")
     after("I in the presenter window", "what-kappa")
     window.keyboard.press("Escape")
@@ -548,6 +592,7 @@ SCENARIOS = [
     check_mistakes,
     check_print,
     check_scroll_view,
+    check_leaving_scroll_view,
     check_presenter,
 ]
 

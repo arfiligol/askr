@@ -747,23 +747,20 @@
     const onThemeChange = (event) => {
       mirrorTheme(event.detail?.family || event.detail?.palette, event.detail?.theme);
     };
+    const previewInOverview = () => {
+      const reveal = livePreviewFrame()?.contentWindow?.Reveal;
+      return Boolean(reveal?.isReady?.() && reveal.isOverview());
+    };
     const onPresenterKey = (event) => {
       if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey) return;
       if (event.target?.closest?.("input, textarea, select, [contenteditable='true'], .askr-presenter-memo, .askr-presenter-files")) return;
       if (event.key === "Escape") {
         if (contents?.open || helpDialog?.open) return;
-        if (window.AskrHints?.index != null) {
-          event.preventDefault();
-          event.stopPropagation();
-          window.AskrHints.close();
-          return;
-        }
-        const previewReveal = livePreviewFrame()?.contentWindow?.Reveal;
-        if (previewReveal?.isReady?.() && previewReveal.isOverview()) {
-          event.preventDefault();
-          event.stopPropagation();
-          previewReveal.toggleOverview();
-        }
+        if (!previewInOverview() && (window.AskrHints?.index ?? null) === null) return;
+        event.preventDefault();
+        event.stopPropagation();
+        if (previewInOverview()) livePreviewFrame().contentWindow.Reveal.toggleOverview();
+        else window.AskrHints.close();
         return;
       }
       const key = event.key.toLowerCase();
@@ -781,11 +778,17 @@
         if (previewReveal?.isReady?.()) previewReveal.toggleOverview();
         return;
       }
-      if (key === "i") window.AskrHints?.next();
-      else if (!target) return;
+      if (key === "i") {
+        event.preventDefault();
+        event.stopPropagation();
+        // The presenter would not see the card over the thumbnails.
+        if (!previewInOverview()) window.AskrHints?.next();
+        return;
+      }
+      if (!target) return;
       event.preventDefault();
       event.stopPropagation();
-      target?.click();
+      target.click();
     };
 
     const layoutAudience = () => {
