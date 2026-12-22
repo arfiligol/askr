@@ -39,12 +39,14 @@ NOT_PERMITTED = "not permitted to create or approve pull requests"
 MANIFEST = "_extension.yml"
 PLAIN_FILE = "100644"  # Git's mode for a file that is no link and no program
 Version = tuple[int, int, int]
-RELEASE_REF = re.compile(r"refs/tags/v(\d+)\.(\d+)\.(\d+)")
-# The whole value, with or without quotes and a comment. YAML would join an indented
-# next line to it, so there must be none.
+NUMBER = r"(?:0|[1-9][0-9]*)"  # one way to write each version: no 01, no other digits
+VERSION = rf"{NUMBER}\.{NUMBER}\.{NUMBER}"
+RELEASE_REF = re.compile(rf"refs/tags/v{VERSION}")
+# The whole value, with or without quotes and a comment. YAML would join the next
+# indented line to it, also after blank lines, so there must be none.
 VERSION_LINE = re.compile(
-    r"^version:[ \t]+([\"']?)(?P<version>\d+\.\d+\.\d+)\1[ \t]*(?:[ \t]#.*)?$"
-    r"(?!\n[ \t]+[^\s#])",
+    rf"^version:[ \t]+([\"']?)(?P<version>{VERSION})\1[ \t]*(?:[ \t]#.*)?$"
+    r"(?!\s*\n[ \t]+[^\s#])",
     re.M,
 )
 
@@ -80,6 +82,9 @@ def main() -> int:
     release = read_release(args.askr, args.release)
     extension = args.project / INSTALLED
     installed, latest = installed_version(extension), release.version
+    branch = f"{BRANCH}{text(latest)}"
+    # Read before the pull requests: what is pushed to the branch after this is kept.
+    left_over = "" if args.dry_run else remote_commit(args.project, branch)
     earlier = [] if args.dry_run else update_pull_requests(args.project)
     decision = decide(
         installed,
@@ -101,9 +106,8 @@ def main() -> int:
         return 0
     # The update goes into the branch the project was checked out on.
     base = run(args.project, "git branch --show-current")
-    branch = f"{BRANCH}{text(latest)}"
     write_extension(extension, release)
-    commit_and_push(args.project, branch, installed, latest)
+    commit_and_push(args.project, branch, left_over, installed, latest)
     number = open_pull_request(args.project, base, branch, latest, body)
     if number:
         close_outdated(args.project, earlier, f"Replaced by #{number}.")
@@ -345,23 +349,27 @@ def update_pull_requests(project: Path) -> list[PullRequest]:
     )
     found = []
     for item in json.loads(listing):
-        match = re.fullmatch(
-            re.escape(BRANCH) + r"(\d+)\.(\d+)\.(\d+)", item["headRefName"]
-        )
+        match = re.fullmatch(rf"{re.escape(BRANCH)}({VERSION})", item["headRefName"])
         if match:
-            version = tuple(int(part) for part in match.groups())
+            version = version_of(match[1])
             found.append(PullRequest(item["number"], version, item["state"]))
     return found
 
 
+def remote_commit(project: Path, branch: str) -> str:
+    """Return the commit a branch has on GitHub, or nothing when there is no branch."""
+    return run(project, f"git ls-remote origin refs/heads/{branch}").partition("\t")[0]
+
+
 def commit_and_push(
-    project: Path, branch: str, installed: Version, latest: Version
+    project: Path, branch: str, left_over: str, installed: Version, latest: Version
 ) -> None:
     """Push the update as one commit on the branch the project was checked out on.
 
     This runs only while the branch has no pull request, so a branch that is there
     already was left by a run that could not open one. It is replaced, not trusted:
-    it may start from another base or hold other files.
+    it may start from another base or hold other files. The push stops when the branch
+    is no longer at `left_over`: somebody works on it at this moment.
     """
     run(project, f"git switch --quiet --create {branch}")
     # `--force`: many projects ignore *.html, which would leave out Askr's fragments.
@@ -370,7 +378,8 @@ def commit_and_push(
     subprocess.run(
         ["git", "commit", "--quiet", "--message", message], cwd=project, check=True
     )
-    run(project, f"git push --quiet --force origin {branch}")
+    lease = f"--force-with-lease=refs/heads/{branch}:{left_over}"
+    run(project, f"git push --quiet {lease} origin {branch}")
 
 
 def open_pull_request(

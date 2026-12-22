@@ -27,12 +27,16 @@ BAD_LOOKUPS = {
     "empty": ("", 0),
     "a branch": ("develop", 0),
     "a pre-release": ("v1.0.0-rc.1", 0),
+    "a leading zero": ("v01.0.0", 0),
     "two lines": ("v1.0.0\\nref=develop", 0),
 }
 # A `gh` that lists no pull requests and records or refuses the one it should open.
+# With PUSH_FROM, somebody pushes to the update branch while the list is read.
 GH = """#!/bin/sh
 case "$1 $2" in
-  "pr list") echo "[]" ;;
+  "pr list")
+    [ -z "$PUSH_FROM" ] || git -C "$PUSH_FROM" push --quiet --force origin HEAD
+    echo "[]" ;;
   "pr create")
     cat > /dev/null
     [ -e "$GH_LOG" ] || { echo "HTTP 502" >&2; touch "$GH_LOG"; exit 1; }
@@ -90,6 +94,10 @@ REFUSED = {
     "a pre-release": (state_version("1.1.0-rc.1"), "states another version"),
     "a version over two lines": (
         state_version("1.1.0\n  -rc.1"),
+        "states another version",
+    ),
+    "a version after a blank line": (
+        state_version("1.1.0\n\n  -rc.1"),
         "states another version",
     ),
 }
@@ -169,11 +177,11 @@ def retry_problems(folder: Path) -> list[str]:
     (folder / "bin/gh").chmod(0o755)
     env = environment(folder / "bin") | {"GH_LOG": str(folder / "gh.log")}
 
-    def weekly_run(base: str) -> int:
-        checkout = folder / f"on-{base}"
+    def weekly_run(base: str, **more: str) -> int:
+        checkout = folder / f"on-{base}{''.join(more)}"
         git(folder, "clone", "--quiet", "--branch", base, str(remote), str(checkout))
         arguments = ("--release", TAG, "--project", str(checkout))
-        return run(askr, *arguments, env=env).returncode
+        return run(askr, *arguments, env=env | more).returncode
 
     branch = "askr/v1.1.0"
     first = weekly_run("main")
@@ -188,6 +196,11 @@ def retry_problems(folder: Path) -> list[str]:
     outside = [path for path in changed if not path.startswith(INSTALLED)]
     if (bool(first), second, theme, outside) != (True, 0, RELEASED, []):
         return [f"retry: exits {first}, {second}; proposes {changed} and {theme!r}"]
+
+    working = git(folder / "edited", "rev-parse", "HEAD")
+    during = weekly_run("main", PUSH_FROM=str(folder / "edited"))
+    if not during or git(remote, "rev-parse", branch) != working:
+        return ["retry: replaced a commit that was pushed during the run"]
     return []
 
 
