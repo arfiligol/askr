@@ -1,9 +1,15 @@
+# Publish the site when a GitHub Release is published, like the npm package.
+#
+# Its pages tell readers to install and call this version by name: the tag, the
+# workflow at that tag and the npm package. Publishing on the release, and stopping
+# when one of them is missing, keeps the site from naming what does not exist yet.
+# "Run workflow" on `main` publishes the released site again.
 name: Publish gallery
 
 on:
-  push:
-    branches:
-      - main
+  release:
+    types:
+      - published
   workflow_dispatch:
 
 permissions:
@@ -11,10 +17,19 @@ permissions:
 
 jobs:
   publish:
-    if: github.ref == 'refs/heads/main'
+    if: ${{ github.event_name == 'release' && !github.event.release.prerelease || github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: This commit is the release its pages name
+        run: |
+          tag="v$(sed -n 's/^version: *//p' _extensions/askr/_extension.yml)"
+          git fetch --quiet --depth 1 origin "refs/tags/$tag"
+          echo "main is $(git rev-parse HEAD); $tag is $(git rev-parse 'FETCH_HEAD^{commit}')"
+          test "$(git rev-parse HEAD)" = "$(git rev-parse 'FETCH_HEAD^{commit}')"
 
       - uses: actions/setup-python@v5
         with:
@@ -35,6 +50,17 @@ jobs:
 
       - name: Check that the site fits GitHub Pages
         run: python3 _scripts/check_site_size.py
+
+      # publish-npm.yml starts with the same release and npm takes a few minutes.
+      - name: The npm package its pages name is available
+        run: |
+          package="askr-slides@$(sed -n 's/^version: *//p' _extensions/askr/_extension.yml)"
+          for attempt in $(seq 20); do
+            if npm view "$package" version; then exit 0; fi
+            sleep 30
+          done
+          echo "$package is not on npm" >&2
+          exit 1
 
       - uses: quarto-dev/quarto-actions/publish@v2
         with:

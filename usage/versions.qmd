@@ -10,7 +10,7 @@ version and archive retention.
 
 | Site | Path | Status |
 | --- | --- | --- |
-| 0.23.1 | `/` | Current site |
+| 0.23.2 | `/` | Current site |
 | 0.22.0 | `/v0.22.0/` | Archived site |
 | 0.21.1 | `/v0.21.1/` | Archived site |
 | 0.20.0 | `/v0.20.0/` | Archived site |
@@ -27,7 +27,7 @@ the English Docs Sites currently retained.
   "mode": "inline",
   "longTitle": "Interferometric Purcell Filter",
   "versions": [
-    {"label": "0.23.1", "root": "/", "latest": true},
+    {"label": "0.23.2", "root": "/", "latest": true},
     {"label": "0.22.0", "root": "/v0.22.0/"},
     {"label": "0.21.1", "root": "/v0.21.1/"},
     {"label": "0.20.0", "root": "/v0.20.0/"},

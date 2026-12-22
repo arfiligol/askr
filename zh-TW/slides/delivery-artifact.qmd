@@ -9,10 +9,10 @@ description: 直接為 Claude 成品集撰寫簡報。
 
 ## 直接撰寫成品 {#make}
 
-1. 下載對應 Askr 版本的樣板。以下範例固定使用 0.23.1。
+1. 下載對應 Askr 版本的樣板。以下範例固定使用 0.23.2。
 
    ```bash
-   curl -fsSL -o talk-claude.html https://cdn.jsdelivr.net/npm/askr-slides@0.23.1/dist/artifact-template.html
+   curl -fsSL -o talk-claude.html https://cdn.jsdelivr.net/npm/askr-slides@0.23.2/dist/artifact-template.html
    ```
 
 2. 讀完樣板，填寫頁面描述並更新 `<title>`，再把 `.reveal .slides` 中的四個 `<section>` 換成自己的投影片，保留穩定的 ID、頁首路徑、頁尾問題與講者備註。投影片語法參考[獨立 HTML 教學](authoring-html.qmd)，動畫參考[動態與時間軸](authoring-motion.qmd)。需要 Plotly 時，啟用固定版本的腳本。
