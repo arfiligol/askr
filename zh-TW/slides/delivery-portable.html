@@ -2220,7 +2220,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><strong>穩定優先於大小。</strong> 檔案內嵌 MathJax NewCM 的每一個字型範圍，而不只是公式用到的範圍，所以每個公式在任何電腦、有沒有網路都用同一個字型顯示。字型約占 3 MB。兩種語言共用同一份字型、MathJax、主題和簡報程式，所以範例簡報的單檔總共是 7 到 8 MB。封裝器發現檔案超過 Claude 成品集 16 MiB 的上限時只會提醒，仍會寫出檔案；要放進成品集，請改用 <a href="../slides/delivery-artifact.html">Claude 成品版</a>。</li>
 <li><strong>是快照。</strong> 檔案是封裝當下的建置結果。要修改請改來源檔，再封裝一次。</li>
 <li><strong>只接受雙語成對輸入。</strong> 封裝器不接受單語簡報（見上方流程）。單語簡報可以建置並作為一般頁面分享，但不能走這條流程。需要單語封裝請另提功能需求，不要複製假翻譯來湊成對。</li>
-<li><strong>腳本在原始碼庫。</strong> <code>quarto add arfiligol/askr@v0.23.1</code> 安裝的是 extension（兩種格式及其執行環境）。準備與封裝腳本在 Askr 原始碼庫，文件站也是用它們建置下載檔；安裝 extension 並不會取得這些腳本。</li>
+<li><strong>腳本在原始碼庫。</strong> <code>quarto add arfiligol/askr@v0.23.2</code> 安裝的是 extension（兩種格式及其執行環境）。準備與封裝腳本在 Askr 原始碼庫，文件站也是用它們建置下載檔；安裝 extension 並不會取得這些腳本。</li>
 <li><strong>建置環境。</strong> 資源準備與封裝目前需要 Quarto 1.11.9，以及 Python 3 與 npm。</li>
 <li><strong>網路。</strong> 投影片連往外部網站的連結仍需要網路。</li>
 </ul>
@@ -3370,7 +3370,7 @@ document.addEventListener('DOMContentLoaded', function () {
     </div>
   </div>
 </footer>
-<template id="askr-footer-credit"><span class="askr-footer-credit">Powered by <a href="https://arfiligol.github.io/askr/">Askr</a><span aria-hidden="true">·</span><a href="https://github.com/arfiligol/askr/releases/tag/v0.23.1" aria-label="Askr version 0.23.1">0.23.1</a></span></template>
+<template id="askr-footer-credit"><span class="askr-footer-credit">Powered by <a href="https://arfiligol.github.io/askr/">Askr</a><span aria-hidden="true">·</span><a href="https://github.com/arfiligol/askr/releases/tag/v0.23.2" aria-label="Askr version 0.23.2">0.23.2</a></span></template>
 <template id="askr-viewer-config" data-loop="true"></template>
 <template id="askr-language-config"><div class="askr-language-selector dropdown"><button class="askr-language-toggle dropdown-toggle" type="button" id="askr-language-toggle" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Language: 繁體中文" title="Language: 繁體中文"><svg aria-hidden="true" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg></button><ul class="dropdown-menu dropdown-menu-end askr-language-menu" aria-labelledby="askr-language-toggle" aria-label="Available languages"><li><a class="dropdown-item" data-askr-language-pair="same-path" href="/askr/" lang="en" hreflang="en"><span class="askr-language-label">English</span><span class="askr-language-marker"></span></a></li><li><a class="dropdown-item active" aria-current="true" data-askr-language-pair="same-path" href="/askr/zh-TW/" lang="zh-TW" hreflang="zh-TW"><span class="askr-language-label">繁體中文</span><span class="askr-language-marker"><span class="askr-language-check" aria-hidden="true">✓</span><span class="visually-hidden">Current</span></span></a></li></ul></div></template>
 <template id="askr-version-config" data-up="0"></template>
@@ -3379,7 +3379,7 @@ document.addEventListener('DOMContentLoaded', function () {
   "longTitle": "Interferometric Purcell Filter",
   "versions": [
     {
-      "label": "0.23.1",
+      "label": "0.23.2",
       "root": "./",
       "latest": true
     },

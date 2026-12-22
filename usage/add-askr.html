@@ -2121,8 +2121,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p><code>0.23.1</code> is the current release. Use <code>askr-html</code> for documents and <a href="../slides/authoring-quarto.html"><code>askr-revealjs</code> for presentations</a>.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> add arfiligol/askr@v0.23.1 <span class="at">--no-prompt</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>0.23.2</code> is the current release. Use <code>askr-html</code> for documents and <a href="../slides/authoring-quarto.html"><code>askr-revealjs</code> for presentations</a>.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> add arfiligol/askr@v0.23.2 <span class="at">--no-prompt</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">project</span><span class="kw">:</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">type</span><span class="kw">:</span><span class="at"> website</span></span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -2152,22 +2152,23 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">permissions</span><span class="kw">:</span></span>
 <span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">contents</span><span class="kw">:</span><span class="at"> write</span></span>
 <span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">pull-requests</span><span class="kw">:</span><span class="at"> write</span></span>
-<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">uses</span><span class="kw">:</span><span class="at"> arfiligol/askr/.github/workflows/update-askr.yml@main</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">uses</span><span class="kw">:</span><span class="at"> arfiligol/askr/.github/workflows/update-askr.yml@v0.23.2</span></span>
 <span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">with</span><span class="kw">:</span></span>
 <span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">project</span><span class="kw">:</span><span class="at"> .</span><span class="co"> # the folder that holds _extensions/</span></span>
 <span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a><span class="co">      # branch: develop # when updates go into another branch than the default one</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
-<li><strong>Recommended: let it open the pull request.</strong> Turn on <strong>Allow GitHub Actions to create and approve pull requests</strong> in the repository’s <strong>Settings → Actions → General</strong>. Without it, the run still prepares the branch and links to the page where you open the pull request yourself.</li>
+<li><strong>Recommended: let it open the pull request.</strong> Turn on <strong>Allow GitHub Actions to create and approve pull requests</strong> in the repository’s <strong>Settings → Actions → General</strong>. Without it, the run still prepares the branch and links to the page where you open the pull request yourself. Open it before you add commits: until the branch has a pull request, every run writes it anew.</li>
 <li><strong>Recommended: run the checks before merging.</strong> GitHub holds them until someone with write access chooses <strong>Approve workflows to run</strong>. Then open the built site.</li>
+<li><strong>The part after <code>@</code> chooses the updater.</strong> It runs with write access to your repository. Newer releases of Askr arrive as files in a pull request; their code does not run. A tag runs the commit that the tag names at that moment, a full commit SHA always runs that same commit, and <code>@main</code> runs the tip of Askr’s <code>main</code> branch, which can be ahead of the latest release. Use 0.23.2 or later: the workflow of 0.23.1 ran the newest release’s code.</li>
 <li><strong>Skip a release</strong> by closing its pull request. The next release opens a new one.</li>
-<li><strong>Keep your own styles outside the copy.</strong> The update replaces <code>_extensions/arfiligol/askr</code> and lists any file you edited there.</li>
+<li><strong>Keep your own styles outside the copy.</strong> The update replaces <code>_extensions/arfiligol/askr</code> and lists any file you edited there. Your <code>.gitattributes</code> applies to the new files, as when you install Askr by hand.</li>
 <li><strong>A quiet repository stops asking.</strong> GitHub turns off scheduled workflows in a public repository after 60 days without activity. Turn it on again in the <strong>Actions</strong> tab.</li>
 </ul>
 <p>Without GitHub Actions, run the <code>quarto add</code> command above with the newer tag, render the project and commit the updated <code>_extensions</code> copy.</p>
 </section>
 <section id="quarto-compatibility" class="level2">
 <h2 class="anchored" data-anchor-id="quarto-compatibility">Quarto compatibility</h2>
-<p>Askr 0.23.1 supports stable Quarto releases in <code>&gt;=1.9.38 &lt;1.12</code>. The Gallery and its publishing workflow use Quarto 1.11.9.</p>
+<p>Askr 0.23.2 supports stable Quarto releases in <code>&gt;=1.9.38 &lt;1.12</code>. The Gallery and its publishing workflow use Quarto 1.11.9.</p>
 <p>To upgrade an existing project, install <a href="https://github.com/quarto-dev/quarto-cli/releases/tag/v1.11.9">Quarto 1.11.9</a> and check it with <code>quarto --version</code>. Quarto 1.11 requires macOS 12 or later on Mac. Run the Askr install command above and use <code>quarto preview</code> to check your site. You can also upgrade Askr with the supported Quarto version you already use.</p>
 <p>Set <code>respect-user-color-scheme: true</code> to follow the reader’s system preference. Set <code>smooth-scroll: false</code> for consumers using the RequireJS compatibility setup. These remain consumer-selected options; Askr’s format defaults are unchanged.</p>
 <p>The optional Logout and image viewer retain their existing configuration. See <a href="../usage/protected-docs.html">Protected docs and logout</a> and <a href="../usage/image-viewer.html">Image viewer</a> for configuration and ownership boundaries.</p>
@@ -3333,7 +3334,7 @@ document.addEventListener('DOMContentLoaded', function () {
     </div>
   </div>
 </footer>
-<template id="askr-footer-credit"><span class="askr-footer-credit">Powered by <a href="https://arfiligol.github.io/askr/">Askr</a><span aria-hidden="true">·</span><a href="https://github.com/arfiligol/askr/releases/tag/v0.23.1" aria-label="Askr version 0.23.1">0.23.1</a></span></template>
+<template id="askr-footer-credit"><span class="askr-footer-credit">Powered by <a href="https://arfiligol.github.io/askr/">Askr</a><span aria-hidden="true">·</span><a href="https://github.com/arfiligol/askr/releases/tag/v0.23.2" aria-label="Askr version 0.23.2">0.23.2</a></span></template>
 <template id="askr-viewer-config" data-loop="true"></template>
 <template id="askr-language-config"><div class="askr-language-selector dropdown"><button class="askr-language-toggle dropdown-toggle" type="button" id="askr-language-toggle" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Language: English" title="Language: English"><svg aria-hidden="true" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg></button><ul class="dropdown-menu dropdown-menu-end askr-language-menu" aria-labelledby="askr-language-toggle" aria-label="Available languages"><li><a class="dropdown-item active" aria-current="true" data-askr-language-pair="same-path" href="/askr/" lang="en" hreflang="en"><span class="askr-language-label">English</span><span class="askr-language-marker"><span class="askr-language-check" aria-hidden="true">✓</span><span class="visually-hidden">Current</span></span></a></li><li><a class="dropdown-item" data-askr-language-pair="same-path" href="/askr/zh-TW/" lang="zh-TW" hreflang="zh-TW"><span class="askr-language-label">繁體中文</span><span class="askr-language-marker"></span></a></li></ul></div></template>
 <template id="askr-version-config" data-up="0"></template>
@@ -3342,7 +3343,7 @@ document.addEventListener('DOMContentLoaded', function () {
   "longTitle": "Interferometric Purcell Filter",
   "versions": [
     {
-      "label": "0.23.1",
+      "label": "0.23.2",
       "root": "/",
       "latest": true
     },

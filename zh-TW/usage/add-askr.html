@@ -2120,8 +2120,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p>目前版本為 <code>0.23.1</code>。文件使用 <code>askr-html</code>，簡報使用 <a href="../slides/authoring-quarto.html"><code>askr-revealjs</code></a>。</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> add arfiligol/askr@v0.23.1 <span class="at">--no-prompt</span></span></code></pre></div><button title="複製到剪貼簿" class="code-copy-button"><i class="bi"></i></button></div>
+<p>目前版本為 <code>0.23.2</code>。文件使用 <code>askr-html</code>，簡報使用 <a href="../slides/authoring-quarto.html"><code>askr-revealjs</code></a>。</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> add arfiligol/askr@v0.23.2 <span class="at">--no-prompt</span></span></code></pre></div><button title="複製到剪貼簿" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">project</span><span class="kw">:</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">type</span><span class="kw">:</span><span class="at"> website</span></span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -2151,22 +2151,23 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">permissions</span><span class="kw">:</span></span>
 <span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">contents</span><span class="kw">:</span><span class="at"> write</span></span>
 <span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">pull-requests</span><span class="kw">:</span><span class="at"> write</span></span>
-<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">uses</span><span class="kw">:</span><span class="at"> arfiligol/askr/.github/workflows/update-askr.yml@main</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">uses</span><span class="kw">:</span><span class="at"> arfiligol/askr/.github/workflows/update-askr.yml@v0.23.2</span></span>
 <span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">with</span><span class="kw">:</span></span>
 <span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">project</span><span class="kw">:</span><span class="at"> .</span><span class="co"> # _extensions/ 所在的資料夾</span></span>
 <span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a><span class="co">      # branch: develop # 更新要進的分支不是預設分支時才需要</span></span></code></pre></div><button title="複製到剪貼簿" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
-<li><strong>建議：讓它自己開 pull request。</strong> 到儲存庫的 <strong>Settings → Actions → General</strong>，開啟 <strong>Allow GitHub Actions to create and approve pull requests</strong>。沒有開啟時，它一樣會準備好分支，並附上連結讓你自己開。</li>
+<li><strong>建議：讓它自己開 pull request。</strong> 到儲存庫的 <strong>Settings → Actions → General</strong>，開啟 <strong>Allow GitHub Actions to create and approve pull requests</strong>。沒有開啟時，它一樣會準備好分支，並附上連結讓你自己開。請先開 pull request 再加自己的提交：還沒開之前，每次檢查都會重做這個分支。</li>
 <li><strong>建議：先跑檢查再合併。</strong> GitHub 會先擋住這些檢查，等有寫入權限的人按 <strong>Approve workflows to run</strong> 才開始跑。跑完後打開建好的網站看一下。</li>
+<li><strong><code>@</code> 後面決定執行哪一版更新程式。</strong> 它有寫入你儲存庫的權限。之後的 Askr 新版只會以檔案的形式出現在 pull request 裡，裡面的程式不會執行。寫標籤，會執行該標籤當時指向的 commit；寫完整的 commit SHA，永遠執行同一個 commit；寫 <code>@main</code>，會執行 Askr <code>main</code> 分支最新的內容，可能比最新發布版還新。請用 0.23.2 以後的版本：0.23.1 的 workflow 會執行最新版裡的程式。</li>
 <li><strong>要跳過某一版</strong>，關閉它的 pull request 就好。下一版會另外開一張。</li>
-<li><strong>自己的樣式放在 Askr 資料夾外面。</strong> 更新會換掉整個 <code>_extensions/arfiligol/askr</code>，並列出你在裡面改過的檔案。</li>
+<li><strong>自己的樣式放在 Askr 資料夾外面。</strong> 更新會換掉整個 <code>_extensions/arfiligol/askr</code>，並列出你在裡面改過的檔案。你的 <code>.gitattributes</code> 也會套用到新檔案，和手動安裝時一樣。</li>
 <li><strong>太久沒動靜的專案會停止檢查。</strong> 公開儲存庫連續 60 天沒有活動時，GitHub 會停用定時工作，請到 <strong>Actions</strong> 分頁重新開啟。</li>
 </ul>
 <p>不使用 GitHub Actions 時，請用較新的標籤執行上方的 <code>quarto add</code>，重新建置專案，再提交更新後的 <code>_extensions</code> 複本。</p>
 </section>
 <section id="quarto-相容性" class="level2">
 <h2 class="anchored" data-anchor-id="quarto-相容性">Quarto 相容性</h2>
-<p>Askr 0.23.1 支援穩定版 Quarto <code>&gt;=1.9.38 &lt;1.12</code>。圖集與發布流程使用 Quarto 1.11.9。</p>
+<p>Askr 0.23.2 支援穩定版 Quarto <code>&gt;=1.9.38 &lt;1.12</code>。圖集與發布流程使用 Quarto 1.11.9。</p>
 <p>既有專案可先安裝 <a href="https://github.com/quarto-dev/quarto-cli/releases/tag/v1.11.9">Quarto 1.11.9</a>，用 <code>quarto --version</code> 確認版本。Mac 上的 Quarto 1.11 需要 macOS 12 或更新版本。接著執行上方的 Askr 安裝指令，再用 <code>quarto preview</code> 檢查網站。你也可以沿用支援範圍內的 Quarto 版本來更新 Askr。</p>
 <p>設定 <code>respect-user-color-scheme: true</code> 可依照讀者的系統偏好選擇配色。若使用 RequireJS 相容設定，請設定 <code>smooth-scroll: false</code>。這些是由使用專案選擇的選項；Askr 格式預設值不變。</p>
 <p>選用的 Logout 與圖片檢視器仍保留原有設定方式。設定與權責範圍請見<a href="../usage/protected-docs.html">受保護文件與登出</a>及<a href="../usage/image-viewer.html">圖片檢視器</a>。</p>
@@ -3327,7 +3328,7 @@ document.addEventListener('DOMContentLoaded', function () {
     </div>
   </div>
 </footer>
-<template id="askr-footer-credit"><span class="askr-footer-credit">Powered by <a href="https://arfiligol.github.io/askr/">Askr</a><span aria-hidden="true">·</span><a href="https://github.com/arfiligol/askr/releases/tag/v0.23.1" aria-label="Askr version 0.23.1">0.23.1</a></span></template>
+<template id="askr-footer-credit"><span class="askr-footer-credit">Powered by <a href="https://arfiligol.github.io/askr/">Askr</a><span aria-hidden="true">·</span><a href="https://github.com/arfiligol/askr/releases/tag/v0.23.2" aria-label="Askr version 0.23.2">0.23.2</a></span></template>
 <template id="askr-viewer-config" data-loop="true"></template>
 <template id="askr-language-config"><div class="askr-language-selector dropdown"><button class="askr-language-toggle dropdown-toggle" type="button" id="askr-language-toggle" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Language: 繁體中文" title="Language: 繁體中文"><svg aria-hidden="true" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg></button><ul class="dropdown-menu dropdown-menu-end askr-language-menu" aria-labelledby="askr-language-toggle" aria-label="Available languages"><li><a class="dropdown-item" data-askr-language-pair="same-path" href="/askr/" lang="en" hreflang="en"><span class="askr-language-label">English</span><span class="askr-language-marker"></span></a></li><li><a class="dropdown-item active" aria-current="true" data-askr-language-pair="same-path" href="/askr/zh-TW/" lang="zh-TW" hreflang="zh-TW"><span class="askr-language-label">繁體中文</span><span class="askr-language-marker"><span class="askr-language-check" aria-hidden="true">✓</span><span class="visually-hidden">Current</span></span></a></li></ul></div></template>
 <template id="askr-version-config" data-up="0"></template>
@@ -3336,7 +3337,7 @@ document.addEventListener('DOMContentLoaded', function () {
   "longTitle": "Interferometric Purcell Filter",
   "versions": [
     {
-      "label": "0.23.1",
+      "label": "0.23.2",
       "root": "./",
       "latest": true
     },
