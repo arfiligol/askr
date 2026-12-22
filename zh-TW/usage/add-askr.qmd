@@ -29,7 +29,7 @@ format:
 
 ## 讓 Askr 保持最新 {#update}
 
-在 GitHub 上的專案加入下面這個檔案。它每週比對一次專案裡的 Askr 和最新版；專案落後時，就開一張更新用的 pull request，附上新檔案，以及從你的版本到最新版改了什麼。
+建議在 GitHub 上的專案加入下面這個檔案。它每週比對一次專案裡的 Askr 和最新版；專案落後時，就開一張更新用的 pull request，附上新檔案，以及從你的版本到最新版改了什麼。
 
 ```yaml
 # .github/workflows/update-askr.yml
@@ -46,10 +46,11 @@ jobs:
     uses: arfiligol/askr/.github/workflows/update-askr.yml@main
     with:
       project: . # _extensions/ 所在的資料夾
+      # branch: develop # 更新要進的分支不是預設分支時才需要
 ```
 
-- **先允許一次。** 到儲存庫的 **Settings → Actions → General**，開啟 **Allow GitHub Actions to create and approve pull requests**。組織可以統一決定這項設定。
-- **和其他改動一樣審查。** GitHub 會先擋住這張 pull request 的檢查，等有寫入權限的人按 **Approve workflows to run** 才開始跑。打開建好的網站看過，再合併。
+- **建議：讓它自己開 pull request。** 到儲存庫的 **Settings → Actions → General**，開啟 **Allow GitHub Actions to create and approve pull requests**。沒有開啟時，它一樣會準備好分支，並附上連結讓你自己開。
+- **建議：先跑檢查再合併。** GitHub 會先擋住這些檢查，等有寫入權限的人按 **Approve workflows to run** 才開始跑。跑完後打開建好的網站看一下。
 - **要跳過某一版**，關閉它的 pull request 就好。下一版會另外開一張。
 - **自己的樣式放在 Askr 資料夾外面。** 更新會換掉整個 `_extensions/arfiligol/askr`，並列出你在裡面改過的檔案。
 - **太久沒動靜的專案會停止檢查。** 公開儲存庫連續 60 天沒有活動時，GitHub 會停用定時工作，請到 **Actions** 分頁重新開啟。
