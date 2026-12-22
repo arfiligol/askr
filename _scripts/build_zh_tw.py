@@ -10,7 +10,6 @@ from askr_build import ROOT, copy_required
 from build_waves import build_waves
 
 
-ZH_TW_MIN_VERSION = (0, 14, 0)
 # Offline single-file decks, 18 to 20 MB each, sit here in an archived site.
 OFFLINE_DECKS = "slides/assets/*.html"
 EXAMPLES_URL = "https://arfiligol.github.io/askr/{locale}slides/examples.html"
@@ -130,25 +129,13 @@ def stable_version(label: str) -> tuple[int, int, int] | None:
     return tuple(map(int, match.groups())) if match else None
 
 
-def zh_tw_manifest(source: dict) -> dict:
-    """Build a language-local manifest from the root manifest authority."""
-    manifest = copy.deepcopy(source)
-    manifest["versions"] = [
-        copy.deepcopy(item)
-        for item in source["versions"]
-        if (version := stable_version(str(item.get("label", "")))) is not None
-        and version >= ZH_TW_MIN_VERSION
-    ]
-    return manifest
-
-
 def zh_tw_target_root(item: dict) -> str:
     root = item.get("root", "/").strip("/")
     return posixpath.join(root, "zh-TW") + "/"
 
 
 def generate_zh_tw_manifest(path: Path, source: dict, site_root: str = "zh-TW") -> None:
-    manifest = zh_tw_manifest(source)
+    manifest = copy.deepcopy(source)
     for item in manifest["versions"]:
         item["root"] = relative_site_root(site_root, zh_tw_target_root(item))
         item.pop("href", None)
@@ -158,15 +145,9 @@ def generate_zh_tw_manifest(path: Path, source: dict, site_root: str = "zh-TW") 
 def generate_archive_zh_tw_manifests(
     output: Path, source: dict, archives: tuple[str, ...]
 ) -> None:
-    """Write manifests only into copied modern archives that contain zh-TW."""
     for archive in archives:
-        site = output / archive / "zh-TW"
-        if not site.is_dir():
-            continue
-        version = stable_version(archive.removeprefix("v"))
-        if version is None or version < ZH_TW_MIN_VERSION:
-            continue
-        generate_zh_tw_manifest(site / "askr-versions.json", source, f"{archive}/zh-TW")
+        path = output / archive / "zh-TW/askr-versions.json"
+        generate_zh_tw_manifest(path, source, f"{archive}/zh-TW")
 
 
 def main() -> None:
