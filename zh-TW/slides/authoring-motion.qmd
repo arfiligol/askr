@@ -59,7 +59,7 @@ $$H=\class{askr-hl-1}{\frac{Q^2}{2C}}+\class{askr-hl-2}{\frac{\Phi^2}{2L}}$$
 ## 練習改變第二步的角度 {#wave-exercise}
 
 1. [播放範例](waves/slides.html#/motion)，按三次右方向鍵。先看到合成波，再看到相位差變成 90°、180°。
-2. [下載教材](../documents/waves.zip)，解壓縮後在含有 `_quarto.yml` 的目錄執行 `quarto add arfiligol/askr@v0.23.0 --no-prompt`。
+2. [下載教材](../documents/waves.zip)，解壓縮後在含有 `_quarto.yml` 的目錄執行 `quarto add arfiligol/askr@v0.23.1 --no-prompt`。
 3. 在 `zh-TW/slides/waves/index.qmd` 的 `#motion` 投影片找到三個 `.askr-cue`。它們依序觸發同一資料夾裡 `interference.js` 的 `step(k)`。把 `[0,0,90,180]` 改為 `[0,0,120,180]`。
 4. 回到教材根目錄執行 `quarto render`，開啟 `_site/zh-TW/slides/waves/slides.html#/motion`。第二次按鍵後應顯示 120°，合成振幅為 1.00 A，第三次仍為 0.00 A。同步修正講者備註裡的角度說明。
 
