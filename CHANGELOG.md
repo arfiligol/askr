@@ -5,6 +5,30 @@ derive from these entries; an Unreleased entry is not a published release.
 
 ## Unreleased
 
+### Removed
+
+- The documentation sites before 0.18 are retired (#191). The remaining
+  archived sites keep their pages; their offline single-file decks now point
+  to the current version's. The published site had passed GitHub Pages' 1 GB
+  limit. Release tags are unchanged. Update regularly: an old version's
+  documentation does not stay online.
+
+### Changed
+
+- An offline single-file deck is less than half its former size: the Gallery's
+  went from 18–20 MB to 7–8 MB (#189). Both languages share one copy of the
+  fonts, MathJax, the theme and the deck's scripts, and the EOT and TrueType
+  copies that browsers never read are gone. The slides are unchanged.
+
+### Fixed
+
+- Slides no longer request Lato and News Cycle from Google Fonts, which Askr
+  never used (#188). A deck opens without waiting for that request, including
+  on networks that block it. Mermaid diagrams on slides now use the slide font.
+- The offline packager accepts a deck whose own CSS reads `--askr-slide-bg`
+  (#154), and an HTML deck that already links its packaged file with
+  `rel="askr-portable-html"` (#155).
+
 ## 0.23.0 — 2026-12-20
 
 ### Added
