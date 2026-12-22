@@ -7,8 +7,7 @@ reuses what the rest of the repository already produces; nothing here is a
 second runtime:
 
 - `theme/askr-slides.css` is the theme Quarto compiles from `slides.scss`
-  (all four palettes in light and dark), with the two remote font imports
-  removed, as for the HTML starter. `theme/fonts/` is Reveal's Source Sans.
+  (all four palettes in light and dark). `theme/fonts/` is Reveal's Source Sans.
 - `askr-slides.js` is the eight `slides-*.html` fragments the HTML starter
   pastes into a page (markup, styles and scripts), in the same order.
 - `askr-theme-init.js` is `slides-theme-init.html`, which runs in the head.
@@ -61,9 +60,6 @@ DIST_LICENSES = {
 }
 
 SCRIPT = re.compile(r"<script>(.*?)</script>", re.DOTALL)
-GOOGLE_FONT_IMPORT = re.compile(
-    r'@import\s*(?:url\()?"https://fonts\.googleapis\.com[^;]*;'
-)
 
 PROBE_DECK = """---
 title: Askr slides runtime sources
@@ -154,15 +150,7 @@ def write_theme(libs: Path, out: Path) -> None:
     themes = sorted((libs / "dist/theme").glob("quarto-*.css"))
     if len(themes) != 1:
         raise SystemExit(f"Expected one compiled Askr theme CSS, found {len(themes)}")
-    css = themes[0].read_text(encoding="utf-8")
-    css, removed = GOOGLE_FONT_IMPORT.subn("", css)
-    if removed != 2 or "fonts.googleapis.com" in css:
-        raise SystemExit(
-            f"Expected two remote font imports to remove; removed {removed}"
-        )
-    target = out / "theme/askr-slides.css"
-    target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_text(css, encoding="utf-8")
+    copy_required(themes[0], out / "theme/askr-slides.css")
     # The CSS imports ./fonts/source-sans-pro/source-sans-pro.css. Its `src` lists
     # eot, woff and ttf in that order; every browser Askr supports takes the woff,
     # so the eot and ttf files (two thirds of the folder) stay out of the package.
@@ -254,7 +242,7 @@ pinned versions, from their own npm packages and under their own licenses.
 | Material in `dist/` | License | Notice | Source |
 | --- | --- | --- | --- |
 | Askr runtime and theme (`askr-slides.js`, `askr-theme-init.js`, `theme/askr-slides.css`) | MIT | `licenses/askr-mit.txt` | https://github.com/arfiligol/askr |
-| Theme CSS compiled by Quarto from Askr's SCSS on top of Reveal.js {reveal}'s `simple` theme | MIT (Quarto, Reveal.js) | `licenses/quarto-mit.txt`, `licenses/reveal-mit.txt` | https://github.com/quarto-dev/quarto-cli, https://github.com/hakimel/reveal.js |
+| Theme CSS compiled by Quarto from Askr's SCSS on top of Quarto's Reveal.js {reveal} theme layer | MIT (Quarto, Reveal.js) | `licenses/quarto-mit.txt`, `licenses/reveal-mit.txt` | https://github.com/quarto-dev/quarto-cli, https://github.com/hakimel/reveal.js |
 | Source Sans Pro fonts (`theme/fonts/source-sans-pro/`, woff files and CSS from Reveal.js) | SIL OFL 1.1 | `licenses/source-sans-ofl.txt`, `theme/fonts/source-sans-pro/LICENSE` | https://github.com/adobe-fonts/source-sans |
 
 Loaded from the CDN, not redistributed: Reveal.js {reveal} (MIT), MathJax {mathjax}
