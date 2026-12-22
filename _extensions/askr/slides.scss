@@ -2,6 +2,23 @@
 $askr-slide-body-font: "Helvetica Neue", Arial, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif !default;
 $askr-slide-heading-font: "Helvetica Neue", Arial, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif !default;
 
+// Quarto's own Reveal layer sits under this file; these are the defaults Askr
+// needs from it. A built-in theme such as `simple` would set them too, but each
+// one also imports web fonts, so every deck would ask Google Fonts for typefaces
+// Askr never uses.
+$font-family-sans-serif: $askr-slide-body-font !default;
+$presentation-heading-font: $askr-slide-heading-font !default;
+$body-bg: #fff !default;
+$body-color: #000 !default;
+$link-color: #00008b !default;
+$presentation-heading-color: $body-color !default;
+$presentation-heading-text-shadow: none !default;
+$presentation-heading-text-transform: none !default;
+$selection-bg: rgba(0, 0, 0, 0.99) !default;
+$overlayElementBgColor: 0, 0, 0 !default;
+$overlayElementFgColor: 240, 240, 240 !default;
+$dark-bg-text-color: #fff !default;
+
 /*-- scss:rules --*/
 // Section index (search for "// ----" to jump to a section):
 //   - Slide palette tokens

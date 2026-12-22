@@ -67,8 +67,6 @@ VIEWPORT = {"width": 1280, "height": 776}
 # for it.
 CDN = "https://cdn.jsdelivr.net/npm/"
 CDN_PACKAGES = ("mathjax", "newcm", "reveal")
-# The theme asks Google Fonts for typefaces; an empty stylesheet leaves the system fonts.
-FONT_STYLESHEETS = "https://fonts.googleapis.com/css"
 # Any request that does not stay on this machine is answered here, never sent out.
 OFF_MACHINE = re.compile(r"^https?://(?!(127\.0\.0\.1|localhost)[:/])")
 
@@ -120,8 +118,7 @@ VIEWER_DECKS = (
     },
     {
         # The HTML starter's single-file example: `\mathsf T` needs MathJax's NewCM
-        # sans-serif range, which the file runs inline. Its theme CSS also
-        # carries an `@import` of a font stylesheet, which the file embeds.
+        # sans-serif range, which the file runs inline.
         "name": "HTML starter example",
         "file": "slides/assets/askr-slides-html-example.html",
         "math_slide": "frequency-is-not-field",
@@ -349,9 +346,7 @@ def serve_cdn_locally(context: BrowserContext) -> None:
     """Answer CDN requests from the pinned packages; abort any other off-machine request."""
 
     def answer(route: Route) -> None:
-        if route.request.url.split("?", 1)[0] == FONT_STYLESHEETS:
-            route.fulfill(body="", content_type="text/css")
-        elif file := cdn_file(route.request.url):
+        if file := cdn_file(route.request.url):
             fulfill_cdn(route, file)
         else:
             route.abort()
@@ -1406,7 +1401,7 @@ ARTIFACT_HOSTS = (
 )
 ARTIFACT_CSP = (
     f"default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob: {ARTIFACT_HOSTS}; "
-    f"style-src 'self' 'unsafe-inline' {ARTIFACT_HOSTS} https://fonts.googleapis.com; "
+    f"style-src 'self' 'unsafe-inline' {ARTIFACT_HOSTS}; "
     f"font-src 'self' data: {ARTIFACT_HOSTS}; img-src 'self' data: blob:; "
     "connect-src 'self'; worker-src 'self' blob:"
 )

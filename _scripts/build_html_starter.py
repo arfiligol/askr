@@ -108,20 +108,9 @@ def main() -> None:
         encoding="utf-8",
     )
 
-    # Preserve the Quarto-compiled source CSS verbatim, and derive its local-only
-    # counterpart by removing only the two unused Google Fonts imports.
-    copied_theme = out / "site_libs/revealjs/dist/theme" / theme_css[0].name
+    # The compiled theme, under a name that does not change with its content.
+    copied_theme = out / "site_libs/revealjs/dist/theme/askr-slides-offline.css"
     copy_required(theme_css[0], copied_theme)
-    css = copied_theme.read_text(encoding="utf-8")
-    css, removed = re.subn(
-        r'@import\s*(?:url\()?"https://fonts\.googleapis\.com[^;]*;', "", css
-    )
-    if removed != 2 or "fonts.googleapis.com" in css:
-        raise SystemExit(
-            f"Expected to remove exactly two remote font imports; removed {removed}"
-        )
-    offline_css = copied_theme.with_name("askr-slides-offline.css")
-    offline_css.write_text(css, encoding="utf-8")
 
     theme_init = (
         (repo / "_extensions/askr/slides-theme-init.html")
@@ -204,7 +193,6 @@ def main() -> None:
         },
         "theme_css_source": str(copied_theme.relative_to(out)),
         "theme_css_sha256": file_sha256(copied_theme),
-        "offline_theme_css_sha256": file_sha256(offline_css),
         "askr_fragment_sha256": fragment_hashes,
         "output_sha256": output_hashes,
         "source_sha256": {

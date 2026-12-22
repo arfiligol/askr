@@ -35,7 +35,7 @@ contributes:
       toc: true
       page-layout: article
     revealjs:
-      theme: [simple, slides.scss]
+      theme: slides.scss
       width: 1280
       height: 720
       margin: 0
