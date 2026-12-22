@@ -5,12 +5,6 @@ derive from these entries; an Unreleased entry is not a published release.
 
 ## Unreleased
 
-### Fixed
-
-- Slides no longer request Lato and News Cycle from Google Fonts, which Askr
-  never used. A deck opens without waiting for that request, including on
-  networks that block it. Mermaid diagrams on slides now use the slide font.
-
 ## 0.23.0 — 2026-12-20
 
 ### Added
