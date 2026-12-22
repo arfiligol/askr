@@ -8,6 +8,7 @@ small project with the installed Quarto and the extension of this checkout.
     python3 _scripts/check_chart_paths.py
 """
 
+import os
 import re
 import shutil
 import subprocess
@@ -19,21 +20,24 @@ from pathlib import Path
 from askr_build import EXTENSION
 
 
-# The `src` a page writes, and the file it must show; None when it must be refused.
+# The `src` a page writes, and what must come of it: the file in the chart frame, or
+# the shortcode's reason to stop. Each reason is the one for that path, so a case
+# cannot pass because its sample files are wrong.
 CASES = {
     "figures/b.html": "figures/b.html",
     "figures/../other/c.html": "other/c.html",
     "figures/./b.html": "figures/b.html",
-    "figures/a.html/../b.html": None,
-    "missing/../figures/b.html": None,
-    "figures/missing.html": None,
-    "../outside.html": None,
+    "figures/a.html/../b.html": "goes up (..) from something that is not a folder",
+    "locked/../figures/b.html": "does not open: locked/../figures/b.html",
+    "missing/../figures/b.html": "could not verify that chart source path components",
+    "figures/missing.html": "could not verify that chart source path components",
+    "../outside.html": "must remain inside the Quarto project",
 }
-REFUSED = "refused"
-MESSAGE = "askr-chart-view: "
 
 
 def main() -> int:
+    if os.geteuid() == 0:
+        raise SystemExit("Run this as an ordinary user: root can enter every folder.")
     with ThreadPoolExecutor(max_workers=4) as pool:
         problems = [problem for problem in pool.map(case_problem, CASES) if problem]
     for problem in problems:
@@ -45,29 +49,34 @@ def main() -> int:
 
 
 def case_problem(source: str) -> str | None:
-    """Render one path and describe a result other than the expected one.
-
-    Only the shortcode's own message counts as a refusal; a render that stops for
-    another reason proves nothing about the path.
-    """
-    expected = CASES[source] or REFUSED
+    """Render one path and describe a result other than the expected one."""
+    expected = CASES[source]
     with tempfile.TemporaryDirectory(prefix="askr-chart-") as work:
         project = write_project(Path(work) / "project", source)
-        result = subprocess.run(
-            ["quarto", "render", "index.qmd"],
-            cwd=project,
-            capture_output=True,
-            text=True,
-        )
-        if not result.returncode:
-            found = shown_chart(project / "index.html")
-        elif MESSAGE in result.stderr:
-            found = REFUSED
+        locked = project / "locked"
+        locked.chmod(0o400)  # Quarto can list it, but no path leads through it
+        try:
+            result = subprocess.run(
+                ["quarto", "render", "index.qmd"],
+                cwd=project,
+                capture_output=True,
+                text=True,
+            )
+        finally:
+            locked.chmod(0o700)
+        if result.returncode:
+            found = refusal(result.stderr)
+            passed = expected in found
         else:
-            found = f"another error: {result.stderr.strip()[-600:]}"
-    if found == expected:
-        return None
-    return f"{source}: expected {expected}, found {found}"
+            found = shown_chart(project / "index.html")
+            passed = found == expected
+    return None if passed else f"{source}: expected {expected!r}, found {found!r}"
+
+
+def refusal(stderr: str) -> str:
+    """Return the shortcode's own message, or the end of another error."""
+    message = re.search(r"askr-chart-view: (.+)", stderr)
+    return message.group(1) if message else f"another error: {stderr.strip()[-200:]}"
 
 
 def write_project(project: Path, source: str) -> Path:
@@ -77,6 +86,7 @@ def write_project(project: Path, source: str) -> Path:
     for chart in ("figures/a.html", "figures/b.html", "other/c.html"):
         (project / chart).parent.mkdir(exist_ok=True)
         (project / chart).write_text(f"<!doctype html><title>{chart}</title>")
+    (project / "locked").mkdir()
     (project.parent / "outside.html").write_text("<!doctype html><title>x</title>")
     shortcode = f'{{{{< askr-chart-view src="{source}" label="Chart" >}}}}'
     (project / "index.qmd").write_text(

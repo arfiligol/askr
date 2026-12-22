@@ -94,10 +94,15 @@ return {
     absolute = pandoc.path.normalize(absolute)
     local base = quarto.project.directory or pandoc.path.directory(quarto.doc.input_file)
     base = pandoc.path.normalize(base)
+    local as_written = absolute
     absolute = chart_path_within_base(absolute, base)
-    local file = io.open(absolute, 'rb')
-    if not file then fail('local HTML export not found: ' .. src) end
-    file:close()
+    -- The page shows the collapsed path, so the path as written has to open too:
+    -- the file system may refuse a folder that `..` leaves again.
+    for _, path in ipairs({absolute, as_written}) do
+      local file = io.open(path, 'rb')
+      if not file then fail('local HTML export does not open: ' .. src) end
+      file:close()
+    end
     local relative = pandoc.path.make_relative(absolute, pandoc.path.directory(quarto.doc.input_file), true)
     if not quarto.doc.is_format('html:js') then return pandoc.Link({pandoc.Str(label)}, relative) end
     if mode == 'inline' and context == 'inline' then fail('inline mode requires a standalone shortcode block.') end
