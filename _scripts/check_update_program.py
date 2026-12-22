@@ -32,6 +32,13 @@ LINKS = {  # path in the release, and what it points at
     "a linked manifest": (f"{SOURCE}/_extension.yml", "private/secret.txt"),
     "a linked changelog": ("CHANGELOG.md", "private/secret.txt"),
 }
+TAG = "refs/tags/v1.1.0"
+MISMATCHES = {  # the manifest's version, whether a commit follows the tag, the ref
+    "a manifest of another version": ("1.0.5", False, TAG),
+    "files from another commit": ("1.1.0", True, TAG),
+    "a branch instead of a tag": ("1.1.0", False, "refs/heads/main"),
+}
+PLAIN = ("1.1.0", False, TAG)
 
 
 def main() -> int:
@@ -39,14 +46,17 @@ def main() -> int:
     with tempfile.TemporaryDirectory(prefix="askr-update-") as name:
         work = Path(name)
         problems += lookup_problems(work)
-        for case, link in {"a plain release": None, **LINKS}.items():
+        cases = {"a plain release": (PLAIN, None)}
+        cases |= {case: (PLAIN, link) for case, link in LINKS.items()}
+        cases |= {case: (release, None) for case, release in MISMATCHES.items()}
+        for case, (release, link) in cases.items():
             folder = work / case.replace(" ", "-")
-            problems += release_problems(folder, case, link)
+            problems += release_problems(folder, case, release, link)
     for problem in problems:
         print(problem)
     if problems:
         return 1
-    count = len(BAD_LOOKUPS) + 1 + len(LINKS) + 1
+    count = 1 + len(BAD_LOOKUPS) + len(cases)
     print(f"{count} lookups and releases are used or refused as they should be.")
     return 0
 
@@ -71,27 +81,34 @@ def lookup_problems(work: Path) -> list[str]:
 
 
 def release_problems(
-    folder: Path, case: str, link: tuple[str, str] | None
+    folder: Path,
+    case: str,
+    made: tuple[str, bool, str],
+    link: tuple[str, str] | None,
 ) -> list[str]:
-    """Check that a plain release is installed and a linked one changes nothing."""
+    """Check that a sound release is installed and any other changes nothing."""
+    version, commit_after_tag, ref = made
     release = folder / "askr"
     (folder / "private").mkdir(parents=True)
     (folder / "private/secret.txt").write_text(SECRET)
     write_version(release / SOURCE, "1.0.0")
-    git(release, "init", "--quiet")
-    git(release, "add", "--all")
-    git(release, "commit", "--quiet", "--message", "1.0.0")
-    git(release, "tag", "v1.0.0")
-    write_version(release / SOURCE, "1.1.0")
+    git(release, "init", "--quiet", "--initial-branch", "main")
+    commit(release, tag="v1.0.0")
+    write_version(release / SOURCE, version)
     (release / "CHANGELOG.md").write_text("## 1.1.0 — today\n\n- New.\n")
+    commit(release, tag="v1.1.0")
+    if commit_after_tag:
+        commit(release)
     if link:
         path, target = release / link[0], folder / link[1]
         path.unlink(missing_ok=True)
         path.symlink_to(target.resolve())
+    sound = made == PLAIN and not link
 
     project = folder / "project"
     write_version(project / INSTALLED, "1.0.0")
-    result = run("--askr", str(release), "--project", str(project), "--dry-run")
+    source = ("--askr", str(release), "--release", ref)
+    result = run(*source, "--project", str(project), "--dry-run")
     manifest = (project / INSTALLED / "_extension.yml").read_text()
     installed = manifest.split("\n")[0].removeprefix("version: ")
     files = "".join(
@@ -101,9 +118,9 @@ def release_problems(
     )
     if SECRET in files + result.stdout + result.stderr:
         return [f"release, {case}: the linked file reached the project or the log"]
-    if installed != ("1.0.0" if link else "1.1.0"):
+    if installed != ("1.1.0" if sound else "1.0.0"):
         return [f"release, {case}: left {installed} installed. {result.stderr[-200:]}"]
-    if bool(result.returncode) != bool(link):
+    if bool(result.returncode) == sound:
         return [f"release, {case}: exit status {result.returncode}"]
     return []
 
@@ -113,6 +130,13 @@ def write_version(extension: Path, version: str) -> None:
     (extension / "_extension.yml").write_text(
         f'version: {version}\nquarto-required: ">=1.9"\n'
     )
+
+
+def commit(folder: Path, tag: str | None = None) -> None:
+    git(folder, "add", "--all")
+    git(folder, "commit", "--quiet", "--allow-empty", "--message", "Askr")
+    if tag:
+        git(folder, "tag", tag)
 
 
 def git(folder: Path, *arguments: str) -> None:

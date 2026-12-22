@@ -105,7 +105,7 @@ files below; files not named in `_extension.yml` are loaded by a Lua filter
 | `THIRD_PARTY.md`, `ASSET_MANIFEST.md` | Provenance and SHA-256 of bundled third-party material, rendered as Gallery pages |
 | `PLAN.md`, `VALIDATION.md` | Historical release records up to v0.14.0 (later release evidence lives in PRs); published as Gallery pages, not current rules |
 | `README.md` | Installation and maintenance guide for users |
-| `.github/workflows/` | `check-gallery.yml` (PRs into `develop` and `main`), `verify.yml` (lint, syntax and consistency checks; PRs into `develop` and `main`, push to `develop`), `issue-structure.yml` (the Issues a PR closes carry `ready` and hang under a Topic; every PR, except `develop` to `main`), `publish-pages.yml` (push to `main`), `update-askr.yml` (called by projects that use Askr, from their own weekly schedule: opens their update pull request), `publish-npm.yml` (GitHub Release published: publishes `askr-slides`; "Run workflow" dry-runs it); `pull_request_template.md` is the PR body template |
+| `.github/workflows/` | `check-gallery.yml` (PRs into `develop` and `main`), `verify.yml` (lint, syntax and consistency checks; PRs into `develop` and `main`, push to `develop`), `issue-structure.yml` (the Issues a PR closes carry `ready` and hang under a Topic; every PR, except `develop` to `main`), `publish-pages.yml` (GitHub Release published, or by hand on `main`: publishes the site, only from the commit its version's tag names and once that npm version is available), `update-askr.yml` (called by projects that use Askr, from their own weekly schedule: opens their update pull request), `publish-npm.yml` (GitHub Release published: publishes `askr-slides`; "Run workflow" dry-runs it); `pull_request_template.md` is the PR body template |
 
 `AGENTS.md` is excluded from the render list in `_quarto.yml` so it does not become a Gallery page.
 
@@ -195,6 +195,7 @@ No step depends on one person, agent or session remembering it. Whoever prepares
 | Retiring the oldest archived site | `check_consistency.py`: at most five archived series, and the manifest, `archives/` and both version tables agree |
 | A site too large for GitHub Pages | `check_site_size.py`, before publishing |
 | Publishing the npm package | `publish-npm.yml`, on the GitHub Release |
+| A site that names a version before its tag or npm package exists | `publish-pages.yml` runs on the GitHub Release and stops when either is missing |
 | Telling projects about a release | `update-askr.yml`: each project compares itself with the latest release every week and opens its own pull request |
 
 Askr keeps no list of the projects that use it and no access to them. A project joins by adding the workflow file in [Add Askr](usage/add-askr.qmd#update), and its own maintainers review and merge the update. When a release needs work in projects, say it first in the changelog entry: `update_project.py` quotes that entry in every pull request.
@@ -208,7 +209,7 @@ To prepare a release:
 ## Branches and delivery
 
 - `develop` is the integration branch and the default branch. Each Issue gets one branch and one PR into `develop`.
-- A release is a version-bump PR into `develop`, then a `develop` to `main` promotion PR, then the tag `vX.Y.Z`, the GitHub Release, and the Pages deploy from `main` (`publish-pages.yml`). The promotion PR carries only changes already merged and is exempt from the Issue-link rule (P-1). Merge it with a merge commit, never squash: a squashed promotion leaves `main` with a commit `develop` does not contain, and the next promotion conflicts on every file both releases touched.
+- A release is a version-bump PR into `develop`, then a `develop` to `main` promotion PR, then the GitHub Release with its tag `vX.Y.Z` on that `main` commit. Publishing the release publishes the npm package (`publish-npm.yml`) and the site (`publish-pages.yml`); merging into `main` publishes nothing. The promotion PR carries only changes already merged and is exempt from the Issue-link rule (P-1). Merge it with a merge commit, never squash: a squashed promotion leaves `main` with a commit `develop` does not contain, and the next promotion conflicts on every file both releases touched.
 - Codex reviews a PR when it is marked ready, so a later rebase or force-push can leave the review on a head that no longer exists (#159, #166). After rebasing or force-pushing an open PR, set it to draft and back to ready (`gh pr ready <N> --undo`, then `gh pr ready <N>`), and merge only once the Codex review names the current head.
 - Promotion to `main`, tags and releases are the Human's decisions unless the Human explicitly authorizes otherwise.
 - Work follows Agent-Workflow-Harness `github-flow`: Issues in Traditional Chinese; PRs, commits and reviews in English.

@@ -51,7 +51,7 @@ jobs:
 
 - **建議：讓它自己開 pull request。** 到儲存庫的 **Settings → Actions → General**，開啟 **Allow GitHub Actions to create and approve pull requests**。沒有開啟時，它一樣會準備好分支，並附上連結讓你自己開。
 - **建議：先跑檢查再合併。** GitHub 會先擋住這些檢查，等有寫入權限的人按 **Approve workflows to run** 才開始跑。跑完後打開建好的網站看一下。
-- **`@` 後面決定執行哪一版更新程式。** 它有寫入你儲存庫的權限。之後的 Askr 新版只會以檔案的形式出現在 pull request 裡，裡面的程式不會執行。寫標籤，會執行該標籤當時指向的 commit；寫完整的 commit SHA，永遠執行同一個 commit；寫 `@main`，會執行 Askr 最近發布的版本。請用 0.23.2 以後的版本：0.23.1 的 workflow 會執行最新版裡的程式。
+- **`@` 後面決定執行哪一版更新程式。** 它有寫入你儲存庫的權限。之後的 Askr 新版只會以檔案的形式出現在 pull request 裡，裡面的程式不會執行。寫標籤，會執行該標籤當時指向的 commit；寫完整的 commit SHA，永遠執行同一個 commit；寫 `@main`，會執行 Askr `main` 分支最新的內容，可能比最新發布版還新。請用 0.23.2 以後的版本：0.23.1 的 workflow 會執行最新版裡的程式。
 - **要跳過某一版**，關閉它的 pull request 就好。下一版會另外開一張。
 - **自己的樣式放在 Askr 資料夾外面。** 更新會換掉整個 `_extensions/arfiligol/askr`，並列出你在裡面改過的檔案。
 - **太久沒動靜的專案會停止檢查。** 公開儲存庫連續 60 天沒有活動時，GitHub 會停用定時工作，請到 **Actions** 分頁重新開啟。

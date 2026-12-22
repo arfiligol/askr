@@ -62,8 +62,9 @@ jobs:
 - **The part after `@` chooses the updater.** It runs with write access to your
   repository. Newer releases of Askr arrive as files in a pull request; their code
   does not run. A tag runs the commit that the tag names at that moment, a full
-  commit SHA always runs that same commit, and `@main` runs whatever Askr released
-  last. Use 0.23.2 or later: the workflow of 0.23.1 ran the newest release's code.
+  commit SHA always runs that same commit, and `@main` runs the tip of Askr's `main`
+  branch, which can be ahead of the latest release. Use 0.23.2 or later: the
+  workflow of 0.23.1 ran the newest release's code.
 - **Skip a release** by closing its pull request. The next release opens a new one.
 - **Keep your own styles outside the copy.** The update replaces
   `_extensions/arfiligol/askr` and lists any file you edited there.

@@ -10,7 +10,8 @@ failed run is made up by the next one.
 A release is data here: its files are compared and copied, never run, and one that
 holds anything but plain files stops the update before it reads or copies any.
 
-    python3 updater/_scripts/update_project.py --askr askr --project docs --dry-run
+    python3 updater/_scripts/update_project.py --askr askr --release refs/tags/vX.Y.Z \\
+        --project docs --dry-run
 
 `--dry-run` replaces the files and prints the pull request without sending it.
 """
@@ -35,6 +36,7 @@ CHANGELOG_LIMIT = 40_000  # characters; a pull request body holds 65,536
 RELEASE_URL = "https://github.com/arfiligol/askr/releases/tag/v"
 NOT_PERMITTED = "not permitted to create or approve pull requests"
 Version = tuple[int, int, int]
+RELEASE_REF = re.compile(r"refs/tags/v(\d+)\.(\d+)\.(\d+)")
 
 
 @dataclass(frozen=True)
@@ -52,8 +54,9 @@ def main() -> int:
         print(f"ref={latest_release()}")
         return 0
     require_plain_files(args.askr)
+    latest = released_version(args.askr, args.release)
     extension = args.project / INSTALLED
-    installed, latest = version_in(extension), version_in(args.askr / SOURCE)
+    installed = version_in(extension)
     earlier = [] if args.dry_run else update_pull_requests(args.project)
     decision = decide(
         installed,
@@ -100,13 +103,19 @@ def parse_arguments() -> argparse.Namespace:
         "--askr", type=Path, help="Askr checkout at the latest release, with tags"
     )
     parser.add_argument(
+        "--release", help="the ref --latest-release printed, which --askr is at"
+    )
+    parser.add_argument(
         "--project",
         type=Path,
         default=Path("."),
         help=f"folder that holds {INSTALLED} (default: here)",
     )
     parser.add_argument("--dry-run", action="store_true", help="send nothing")
-    return parser.parse_args()
+    args = parser.parse_args()
+    if args.askr and not args.release:
+        parser.error("--askr needs --release")
+    return args
 
 
 def decide(
@@ -142,13 +151,36 @@ def latest_release() -> str:
     result = subprocess.run(
         [*command, "--jq", ".tag_name"], capture_output=True, text=True
     )
-    tag = result.stdout.strip()
-    if result.returncode or not re.fullmatch(r"v\d+\.\d+\.\d+", tag):
+    ref = f"refs/tags/{result.stdout.strip()}"
+    if result.returncode or not RELEASE_REF.fullmatch(ref):
         raise SystemExit(
-            f"Askr's latest release could not be read (found {tag!r}). "
+            f"Askr's latest release could not be read (found {ref!r}). "
             f"{result.stderr.strip()}"
         )
-    return f"refs/tags/{tag}"
+    return ref
+
+
+def released_version(askr: Path, ref: str) -> Version:
+    """Return the version the release's tag names, once its files agree.
+
+    The tag alone says which release this is. Files from another commit, or a
+    manifest that states another version, would become an update under a wrong name.
+    """
+    match = RELEASE_REF.fullmatch(ref)
+    if not match:
+        raise SystemExit(f"{ref!r} is not the tag of an Askr release")
+    version = tuple(int(part) for part in match.groups())
+    commits = [
+        run(askr, f"git rev-parse --verify {name}")
+        for name in ("HEAD", f"{ref}^{{commit}}")
+    ]
+    stated = version_in(askr / SOURCE)
+    if commits[0] != commits[1] or stated != version:
+        raise SystemExit(
+            f"{ref} is commit {commits[1]}; the files are from {commits[0]} and "
+            f"state version {text(stated)}. Nothing was changed."
+        )
+    return version
 
 
 def require_plain_files(askr: Path) -> None:

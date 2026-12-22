@@ -79,7 +79,8 @@ jobs:
       - name: Open the update pull request when there is one to open
         env:
           PROJECT: ${{ inputs.project }}
+          RELEASE: ${{ steps.askr.outputs.ref }}
         run: |
           git config --global user.name 'github-actions[bot]'
           git config --global user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          python3 updater/_scripts/update_project.py --askr askr --project "project/$PROJECT"
+          python3 updater/_scripts/update_project.py --askr askr --release "$RELEASE" --project "project/$PROJECT"
