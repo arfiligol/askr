@@ -5,6 +5,14 @@ derive from these entries; an Unreleased entry is not a published release.
 
 ## Unreleased
 
+### Security
+
+- The weekly project update no longer runs code from a release the project has
+  not reviewed (#200). Its update program now comes from the version of the
+  workflow the project calls, and a newer release is only files for the pull
+  request. The guide calls a release tag instead of `@main`. A project that added
+  the workflow with 0.23.1 should change `@main` to `@v0.23.2`.
+
 ## 0.23.1 — 2026-12-22
 
 ### Added

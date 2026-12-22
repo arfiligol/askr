@@ -7,7 +7,9 @@ projects use Askr or what was sent last: each run compares the installed copy wi
 the latest release and reads the earlier pull requests from GitHub, so a missed or
 failed run is made up by the next one.
 
-    python3 askr/_scripts/update_project.py --askr askr --project docs --dry-run
+A release is data here: its files are compared and copied, never run.
+
+    python3 updater/_scripts/update_project.py --askr askr --project docs --dry-run
 
 `--dry-run` replaces the files and prints the pull request without sending it.
 """

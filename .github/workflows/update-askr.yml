@@ -3,7 +3,9 @@
 # updates itself: Askr holds no list of projects and no access to them.
 #
 # It runs with the calling project's token and opens at most one pull request, for
-# the latest release. `_scripts/update_project.py` decides and explains.
+# the latest release. `_scripts/update_project.py` decides and explains. That
+# program is the one from the version of this workflow the project calls: a newer
+# release is only files for the pull request, and none of its code runs here.
 name: Update Askr in a project
 
 on:
@@ -33,12 +35,30 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
     steps:
+      - name: Check out the updater the project chose
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          repository: arfiligol/askr
+          ref: ${{ job.workflow_sha }}
+          path: updater
+          sparse-checkout: _scripts
+          persist-credentials: false
+
+      # An empty ref would check out Askr's development branch without a word.
+      - name: Stop unless it is exactly that version
+        env:
+          CHOSEN: ${{ job.workflow_sha }}
+        run: |
+          found="$(git -C updater rev-parse HEAD)"
+          echo "Updater $found, chosen ${CHOSEN:-(none)}"
+          test -n "$CHOSEN" && test "$found" = "$CHOSEN"
+
       - name: Find the latest Askr release
         id: askr
         run: echo "tag=$(gh api repos/arfiligol/askr/releases/latest --jq .tag_name)" >> "$GITHUB_OUTPUT"
 
       - name: Check out the project
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           ref: ${{ inputs.branch }}
           path: project
@@ -46,16 +66,14 @@ jobs:
       # Every tag, to compare the installed files with the release they came from;
       # not the archived sites, which are most of the repository.
       - name: Check out that release of Askr
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           repository: arfiligol/askr
           ref: ${{ steps.askr.outputs.tag }}
           path: askr
           fetch-depth: 0
           filter: blob:none
-          sparse-checkout: |
-            _extensions
-            _scripts
+          sparse-checkout: _extensions
           persist-credentials: false
 
       - name: Open the update pull request when there is one to open
@@ -64,4 +82,4 @@ jobs:
         run: |
           git config --global user.name 'github-actions[bot]'
           git config --global user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          python3 askr/_scripts/update_project.py --askr askr --project "project/$PROJECT"
+          python3 updater/_scripts/update_project.py --askr askr --project "project/$PROJECT"
