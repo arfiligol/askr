@@ -30,6 +30,7 @@ SOURCE = "_extensions/askr"
 BRANCH = "askr/v"
 CHANGELOG_LIMIT = 40_000  # characters; a pull request body holds 65,536
 RELEASE_URL = "https://github.com/arfiligol/askr/releases/tag/v"
+NOT_PERMITTED = "not permitted to create or approve pull requests"
 Version = tuple[int, int, int]
 
 
@@ -71,7 +72,8 @@ def main() -> int:
         replace_extension(extension, args.askr / SOURCE)
         commit_and_push(args.project, branch, installed, latest)
     number = open_pull_request(args.project, branch, latest, body)
-    close_outdated(args.project, earlier, f"Replaced by #{number}.")
+    if number:
+        close_outdated(args.project, earlier, f"Replaced by #{number}.")
     return 0
 
 
@@ -179,7 +181,7 @@ def describe(askr: Path, installed: Version, latest: Version, edited: list[str])
         f"Moves this project's copy of Askr from {text(installed)} to "
         f"[{text(latest)}]({RELEASE_URL}{text(latest)}). It replaces "
         f"`{INSTALLED}` and touches nothing else.",
-        "## Before merging\n\n"
+        "## Recommended before merging\n\n"
         "- If GitHub holds the checks, choose **Approve workflows to run**.\n"
         "- Open the built site and look at one page of each kind it has.\n"
         f"- Askr {text(latest)} supports Quarto `{quarto.group(1).strip()}`.\n"
@@ -253,19 +255,29 @@ def commit_and_push(
     run(project, f"git push --quiet origin {branch}")
 
 
-def open_pull_request(project: Path, branch: str, latest: Version, body: str) -> int:
-    """Open the pull request and return its number."""
+def open_pull_request(
+    project: Path, branch: str, latest: Version, body: str
+) -> int | None:
+    """Open the pull request and return its number.
+
+    A project may keep GitHub Actions from opening pull requests. Its branch is
+    ready all the same, so the run ends well and links to the page that opens the
+    pull request by hand.
+    """
     command = ["gh", "pr", "create", "--head", branch, "--body-file", "-"]
     command += ["--title", f"Update Askr to {text(latest)}"]
     result = subprocess.run(
         command, cwd=project, input=body, capture_output=True, text=True
     )
-    if result.returncode:
-        raise SystemExit(
-            f"{result.stderr.strip()}\nThe branch {branch} is pushed. If GitHub "
-            "Actions may not create pull requests, allow it under Settings, "
-            "Actions, General; the next run opens this one."
+    if NOT_PERMITTED in result.stderr:
+        page = run(project, "gh repo view --json url --jq .url")
+        print(
+            f"::notice title=Askr {text(latest)} is ready::Open its pull request at "
+            f"{page}/compare/{branch}?expand=1"
         )
+        return None
+    if result.returncode:
+        raise SystemExit(result.stderr.strip())
     print(result.stdout.strip())
     return int(result.stdout.strip().rsplit("/", 1)[1])
 
