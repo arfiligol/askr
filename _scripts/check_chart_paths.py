@@ -20,13 +20,15 @@ from pathlib import Path
 from askr_build import EXTENSION
 
 
-# The `src` a page writes, and what must come of it: the file in the chart frame, or
-# the shortcode's reason to stop. Each reason is the one for that path, so a case
-# cannot pass because its sample files are wrong.
-CASES = {
+# The `src` a page writes, and the file its chart frame must show.
+SHOWN = {
     "figures/b.html": "figures/b.html",
     "figures/../other/c.html": "other/c.html",
     "figures/./b.html": "figures/b.html",
+}
+# The `src` a page writes, and the shortcode's reason to stop the render. Each reason
+# is the one for that path, so a case cannot pass because its sample files are wrong.
+REFUSED = {
     "figures/a.html/../b.html": "goes up (..) from something that is not a folder",
     "locked/../figures/b.html": "does not open: locked/../figures/b.html",
     "missing/../figures/b.html": "could not verify that chart source path components",
@@ -39,18 +41,21 @@ def main() -> int:
     if os.geteuid() == 0:
         raise SystemExit("Run this as an ordinary user: root can enter every folder.")
     with ThreadPoolExecutor(max_workers=4) as pool:
-        problems = [problem for problem in pool.map(case_problem, CASES) if problem]
+        problems = [
+            problem for problem in pool.map(case_problem, [*SHOWN, *REFUSED]) if problem
+        ]
     for problem in problems:
         print(problem)
     if problems:
         return 1
-    print(f"{len(CASES)} chart paths show the file they open, or stop the render.")
+    print(
+        f"{len(SHOWN) + len(REFUSED)} chart paths show the file they open, or stop the render."
+    )
     return 0
 
 
 def case_problem(source: str) -> str | None:
     """Render one path and describe a result other than the expected one."""
-    expected = CASES[source]
     with tempfile.TemporaryDirectory(prefix="askr-chart-") as work:
         project = write_project(Path(work) / "project", source)
         locked = project / "locked"
@@ -64,13 +69,20 @@ def case_problem(source: str) -> str | None:
             )
         finally:
             locked.chmod(0o700)
-        if result.returncode:
-            found = refusal(result.stderr)
-            passed = expected in found
-        else:
-            found = shown_chart(project / "index.html")
-            passed = found == expected
-    return None if passed else f"{source}: expected {expected!r}, found {found!r}"
+        shown = None if result.returncode else shown_chart(project / "index.html")
+    return judge(source, shown, refusal(result.stderr) if result.returncode else None)
+
+
+def judge(source: str, shown: str | None, refused: str | None) -> str | None:
+    """Compare a render that finished (`shown`) or stopped (`refused`) with its case."""
+    if source in SHOWN:
+        passed = refused is None and shown == SHOWN[source]
+        expected = f"to show {SHOWN[source]}"
+    else:
+        passed = refused is not None and REFUSED[source] in refused
+        expected = f"to be refused: {REFUSED[source]}"
+    found = f"refused: {refused}" if refused else f"showed {shown}"
+    return None if passed else f"{source}: expected {expected}; {found}"
 
 
 def refusal(stderr: str) -> str:
