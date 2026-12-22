@@ -5,6 +5,11 @@ derive from these entries; an Unreleased entry is not a published release.
 
 ## Unreleased
 
+### Fixed
+
+- `askr-chart-view` refuses a path that goes up from a file, such as
+  `a.html/../b.html`, instead of showing another chart under its label (#201).
+
 ## 0.23.1 — 2026-12-22
 
 ### Added

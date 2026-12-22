@@ -17,6 +17,9 @@ end
 -- leaves '..' components intact, so collapse them here while enforcing the
 -- base boundary and checking every traversed filesystem component for links.
 local function chart_path_within_base(path, base)
+  if type(pandoc.path.exists) ~= 'function' then
+    fail('safe chart source validation requires Pandoc 3.7.1 or newer.')
+  end
   if not pandoc.path.is_absolute(path) or not pandoc.path.is_absolute(base) then
     fail('could not resolve the chart path to an absolute local path.')
   end
@@ -35,6 +38,10 @@ local function chart_path_within_base(path, base)
       if #prefixes == 1 then
         fail('chart source must remain inside the Quarto project or document folder.')
       end
+      -- The file system goes up only from a folder: `a.html/../b.html` opens nothing.
+      if not pandoc.path.exists(prefixes[#prefixes], 'directory') then
+        fail('chart source goes up (..) from something that is not a folder.')
+      end
       prefixes[#prefixes] = nil
     else
       if windows then
@@ -49,9 +56,6 @@ local function chart_path_within_base(path, base)
       end
 
       local current = pandoc.path.join({prefixes[#prefixes], component})
-      if type(pandoc.path.exists) ~= 'function' then
-        fail('safe chart source validation requires Pandoc 3.7.1 or newer.')
-      end
       local ok, is_symlink = pcall(pandoc.path.exists, current, 'symlink')
       if not ok then fail('could not verify that chart source path components are not symbolic links.') end
       if is_symlink then fail('chart source must not pass through symbolic links.') end
