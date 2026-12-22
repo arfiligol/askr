@@ -5,7 +5,7 @@ derive from these entries; an Unreleased entry is not a published release.
 
 ## Unreleased
 
-## 0.23.2 — 2026-12-22
+## 0.23.2 — 2026-12-23
 
 ### Security
 
