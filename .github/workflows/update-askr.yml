@@ -13,6 +13,10 @@ on:
         description: Folder that holds _extensions/arfiligol/askr
         type: string
         default: .
+      branch:
+        description: Branch that takes the update, when it is not the default branch
+        type: string
+        default: ""
 
 permissions: {}
 
@@ -36,6 +40,7 @@ jobs:
       - name: Check out the project
         uses: actions/checkout@v4
         with:
+          ref: ${{ inputs.branch }}
           path: project
 
       # Every tag, to compare the installed files with the release they came from;
