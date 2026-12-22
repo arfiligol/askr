@@ -7,7 +7,8 @@ projects use Askr or what was sent last: each run compares the installed copy wi
 the latest release and reads the earlier pull requests from GitHub, so a missed or
 failed run is made up by the next one.
 
-A release is data here: its files are compared and copied, never run.
+A release is data here: its files are compared and copied, never run, and one that
+holds anything but plain files stops the update before it reads or copies any.
 
     python3 updater/_scripts/update_project.py --askr askr --project docs --dry-run
 
@@ -47,6 +48,10 @@ class PullRequest:
 
 def main() -> int:
     args = parse_arguments()
+    if args.latest_release:
+        print(f"ref={latest_release()}")
+        return 0
+    require_plain_files(args.askr)
     extension = args.project / INSTALLED
     installed, latest = version_in(extension), version_in(args.askr / SOURCE)
     earlier = [] if args.dry_run else update_pull_requests(args.project)
@@ -85,11 +90,14 @@ def parse_arguments() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
-    parser.add_argument(
-        "--askr",
-        type=Path,
-        required=True,
-        help="Askr checkout at the latest release, with tags",
+    task = parser.add_mutually_exclusive_group(required=True)
+    task.add_argument(
+        "--latest-release",
+        action="store_true",
+        help="print the ref of Askr's latest release for the workflow",
+    )
+    task.add_argument(
+        "--askr", type=Path, help="Askr checkout at the latest release, with tags"
     )
     parser.add_argument(
         "--project",
@@ -119,6 +127,43 @@ def decide(
     if latest in declined:
         return "declined; the next release opens a new pull request"
     return "open"
+
+
+# ---- The release ----
+
+
+def latest_release() -> str:
+    """Return the full tag ref of Askr's latest release.
+
+    Anything but one release tag stops the run. An empty ref would make the
+    checkout that follows take Askr's development branch without a word.
+    """
+    command = ["gh", "api", "repos/arfiligol/askr/releases/latest"]
+    result = subprocess.run(
+        [*command, "--jq", ".tag_name"], capture_output=True, text=True
+    )
+    tag = result.stdout.strip()
+    if result.returncode or not re.fullmatch(r"v\d+\.\d+\.\d+", tag):
+        raise SystemExit(
+            f"Askr's latest release could not be read (found {tag!r}). "
+            f"{result.stderr.strip()}"
+        )
+    return f"refs/tags/{tag}"
+
+
+def require_plain_files(askr: Path) -> None:
+    """Stop when what the update reads from a release is not plain files and folders.
+
+    A symbolic link could point at any file of the machine that runs the update,
+    and reading or copying it would publish that file in the pull request.
+    """
+    source = askr / SOURCE
+    for path in (askr / "CHANGELOG.md", source.parent, source, *source.rglob("*")):
+        if path.is_symlink() or not (path.is_file() or path.is_dir()):
+            raise SystemExit(
+                f"The release holds something other than plain files: "
+                f"{path.relative_to(askr)}. Nothing was changed."
+            )
 
 
 # ---- Versions and files ----

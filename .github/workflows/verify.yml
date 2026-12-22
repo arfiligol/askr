@@ -65,3 +65,7 @@ jobs:
       - name: Project updates never reach a dead end
         if: ${{ !cancelled() && steps.tools.outcome == 'success' }}
         run: python3 _scripts/check_update_flow.py
+
+      - name: Project updates take only released, plain files
+        if: ${{ !cancelled() && steps.tools.outcome == 'success' }}
+        run: python3 _scripts/check_update_program.py

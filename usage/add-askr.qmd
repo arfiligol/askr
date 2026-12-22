@@ -2,11 +2,11 @@
 title: "Add Askr"
 ---
 
-`0.23.1` is the current release. Use `askr-html` for documents and
+`0.23.2` is the current release. Use `askr-html` for documents and
 [`askr-revealjs` for presentations](../slides/authoring-quarto.qmd).
 
 ```bash
-quarto add arfiligol/askr@v0.23.1 --no-prompt
+quarto add arfiligol/askr@v0.23.2 --no-prompt
 ```
 
 ```yaml
@@ -47,7 +47,7 @@ jobs:
     permissions:
       contents: write
       pull-requests: write
-    uses: arfiligol/askr/.github/workflows/update-askr.yml@v0.23.1
+    uses: arfiligol/askr/.github/workflows/update-askr.yml@v0.23.2
     with:
       project: . # the folder that holds _extensions/
       # branch: develop # when updates go into another branch than the default one
@@ -59,11 +59,11 @@ jobs:
   where you open the pull request yourself.
 - **Recommended: run the checks before merging.** GitHub holds them until someone
   with write access chooses **Approve workflows to run**. Then open the built site.
-- **The part after `@` is the updater you trust.** It runs with write access to
-  your repository, and only that version of it ever runs; newer releases arrive as
-  files in a pull request. Move it to a newer tag when you want a newer updater, or
-  use a full commit SHA if your project pins actions that way. `@main` follows
-  Askr's released updater without asking you.
+- **The part after `@` chooses the updater.** It runs with write access to your
+  repository. Newer releases of Askr arrive as files in a pull request; their code
+  does not run. A tag runs the commit that the tag names at that moment, a full
+  commit SHA always runs that same commit, and `@main` runs whatever Askr released
+  last. Use 0.23.2 or later: the workflow of 0.23.1 ran the newest release's code.
 - **Skip a release** by closing its pull request. The next release opens a new one.
 - **Keep your own styles outside the copy.** The update replaces
   `_extensions/arfiligol/askr` and lists any file you edited there.
@@ -76,7 +76,7 @@ render the project and commit the updated `_extensions` copy.
 
 ## Quarto compatibility
 
-Askr 0.23.1 supports stable Quarto releases in `>=1.9.38 <1.12`.
+Askr 0.23.2 supports stable Quarto releases in `>=1.9.38 <1.12`.
 The Gallery and its publishing workflow use Quarto 1.11.9.
 
 To upgrade an existing project, install [Quarto 1.11.9](https://github.com/quarto-dev/quarto-cli/releases/tag/v1.11.9)

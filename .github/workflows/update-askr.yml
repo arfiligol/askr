@@ -55,7 +55,7 @@ jobs:
 
       - name: Find the latest Askr release
         id: askr
-        run: echo "tag=$(gh api repos/arfiligol/askr/releases/latest --jq .tag_name)" >> "$GITHUB_OUTPUT"
+        run: python3 updater/_scripts/update_project.py --latest-release >> "$GITHUB_OUTPUT"
 
       - name: Check out the project
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
@@ -69,7 +69,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           repository: arfiligol/askr
-          ref: ${{ steps.askr.outputs.tag }}
+          ref: ${{ steps.askr.outputs.ref }}
           path: askr
           fetch-depth: 0
           filter: blob:none
