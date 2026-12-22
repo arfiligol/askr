@@ -5,6 +5,8 @@ derive from these entries; an Unreleased entry is not a published release.
 
 ## Unreleased
 
+## 0.23.1 — 2026-12-22
+
 ### Added
 
 - A project can keep its copy of Askr up to date by itself. One workflow file
