@@ -10,7 +10,7 @@ Create one lesson in `.qmd` and render it as both an article and a presentation.
 Open a terminal in an empty folder and install Askr. Keep this folder for the longer lesson below.
 
 ```bash
-quarto add arfiligol/askr@v0.23.1 --no-prompt
+quarto add arfiligol/askr@v0.23.2 --no-prompt
 ```
 
 Create `_quarto.yml` alongside the installed extension folder so that Quarto can find Askr in the nested lesson too. If you already have a Quarto project, keep its existing configuration.

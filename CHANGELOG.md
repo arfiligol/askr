@@ -5,6 +5,22 @@ derive from these entries; an Unreleased entry is not a published release.
 
 ## Unreleased
 
+## 0.23.2 — 2026-12-23
+
+### Security
+
+- The weekly project update no longer runs code from a release the project has
+  not reviewed (#200). Its update program now comes from the version of the
+  workflow the project calls, and a newer release is only files for the pull
+  request. A release lookup that fails, or a release with symbolic links, stops the
+  update before it changes anything. If a project added the workflow with 0.23.1,
+  change `@main` to `@v0.23.2` or to that release's commit.
+
+### Fixed
+
+- `askr-chart-view` stops when the path as written does not open a file, such as
+  `a.html/../b.html`, instead of showing another chart under its label (#201).
+
 ## 0.23.1 — 2026-12-22
 
 ### Added

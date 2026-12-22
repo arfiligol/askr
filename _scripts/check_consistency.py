@@ -60,6 +60,7 @@ RELEASE = r"\d+\.\d+\.\d+"
 # release, so only these current-version sentences are compared.
 ASKR_VERSION_IN_DOCS = (
     re.compile(rf"quarto add arfiligol/askr@v(?P<value>{RELEASE})"),
+    re.compile(rf"update-askr\.yml@v(?P<value>{RELEASE})"),
     re.compile(rf"Askr `?v?(?P<value>{RELEASE})`? (?:supports|支援)"),
     re.compile(rf"`(?P<value>{RELEASE})` is the current release"),
     # The npm package is released with Askr, and docs show its pinned CDN URLs.
