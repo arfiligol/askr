@@ -28,6 +28,9 @@ jobs:
         with:
           version: "1.11.9"
 
+      - name: Charts show the file their path opens
+        run: python3 _scripts/check_chart_paths.py
+
       - name: Render the Gallery
         run: quarto render
 
