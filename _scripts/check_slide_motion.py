@@ -754,17 +754,17 @@ def check_milestone_list_scroll(browser: Browser, base: str) -> Check:
     )
 
 
-def touch_drag(page: Page, x: float, y: float, dx: float) -> None:
-    """Drag one finger from page point (x, y) by dx, through Reveal's own touch controller."""
+def touch_drag(page: Page, x: float, y: float, dx: float, dy: float = 0) -> None:
+    """Drag one finger from page point (x, y), through Reveal's own touch controller."""
     session = page.context.new_cdp_session(page)
     session.send(
         "Input.dispatchTouchEvent",
         {"type": "touchStart", "touchPoints": [{"x": x, "y": y}]},
     )
     for i in range(1, 11):
+        point = {"x": x + dx * i / 10, "y": y + dy * i / 10}
         session.send(
-            "Input.dispatchTouchEvent",
-            {"type": "touchMove", "touchPoints": [{"x": x + dx * i / 10, "y": y}]},
+            "Input.dispatchTouchEvent", {"type": "touchMove", "touchPoints": [point]}
         )
     session.send("Input.dispatchTouchEvent", {"type": "touchEnd", "touchPoints": []})
     page.wait_for_timeout(600)

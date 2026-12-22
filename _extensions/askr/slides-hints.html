@@ -25,7 +25,7 @@
   const findNote = (word) => {
     let id = word.getAttribute("href").replace(/^#\/?/, "");
     try { id = decodeURIComponent(id); } catch { /* A literal % is part of the ID. */ }
-    const [note, ...others] = slides.querySelectorAll(`[id="${CSS.escape(id)}"]`);
+    const [note, ...others] = document.querySelectorAll(`[id="${CSS.escape(id)}"]`);
     const usable = note?.matches(".askr-link-summary") && note.closest("section") === word.closest("section");
     return usable && !others.length ? note : null;
   };
@@ -158,6 +158,13 @@
     for (const name of ["fragmentshown", "fragmenthidden", "overviewhidden", "resize"]) window.Reveal.on(name, update);
     // A step that fades a word out ends after its event.
     slides.addEventListener("transitionend", update);
+    // Leaving the scroll view brings back the slides as they were on entering it, with the
+    // card that was open then. A card closes when slides are taken out or put in instead.
+    // (The overview moves only the backgrounds.)
+    new MutationObserver((changes) => {
+      const moved = changes.flatMap(({ addedNodes, removedNodes }) => [...addedNodes, ...removedNodes]);
+      if (moved.some((node) => node.nodeName === "SECTION")) close();
+    }).observe(slides, { childList: true });
   };
   if (window.Reveal) followSlides();
   else window.addEventListener("load", () => window.Reveal && followSlides(), { once: true });

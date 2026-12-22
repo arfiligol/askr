@@ -38,6 +38,7 @@ from check_slide_motion import (
     report,
     serve,
     serve_artifact_viewer,
+    touch_drag,
     wait_until,
 )
 from playwright.sync_api import Browser, Frame, Page, sync_playwright
@@ -57,6 +58,8 @@ format:
   askr-revealjs:
     slide-level: 3
     slide-number: c
+    include-before-body:
+      - text: <div id="taken"></div>
     include-in-header:
       - text: |
           <link rel="alternate" hreflang="OTHER" href="other.html">
@@ -103,7 +106,11 @@ Footer
 ### Mistakes {#mistakes}
 
 A [wrong ID](#nowhere){.askr-preview}, [a note on another slide](#why-ratio){.askr-preview}
-and [two notes with one ID](#twin){.askr-preview}.
+[two notes with one ID](#twin){.askr-preview} and [an ID the page uses](#taken){.askr-preview}.
+
+::: {#taken .askr-link-summary}
+A note whose ID is taken.
+:::
 
 ::: {#twin .askr-link-summary}
 First twin.
@@ -321,6 +328,44 @@ def check_place(browser: Browser, url: str) -> Check:
     return Check("cards stay on the slide and off their word", passed, seen)
 
 
+def check_touch_scroll(browser: Browser, url: str) -> Check:
+    """A finger scrolls a note that is too long; the slide and the card stay.
+
+    A slide below makes an upward swipe a slide change anywhere else.
+    """
+    with deck(browser, f"{url}#/corners", touch=True) as (page, _):
+        page.evaluate(
+            """() => {
+              const slide = Reveal.getCurrentSlide();
+              const [stack, below] = [0, 1].map(() => document.createElement("section"));
+              slide.before(stack);
+              stack.append(slide, below);
+              below.id = "below";
+              Reveal.sync();
+              Reveal.slide(3, 0);
+            }"""
+        )
+        touch_drag(page, 400, 250, 0, -120)
+        elsewhere = page.evaluate("Reveal.getCurrentSlide().id")
+        page.evaluate("Reveal.slide(3, 0)")
+        page.tap(word("note-long"))
+        page.wait_for_timeout(400)  # a drag at once would be a double tap
+        box = page.locator("#note-long").bounding_box()
+        middle = (box["x"] + box["width"] / 2, box["y"] + box["height"] / 2)
+        touch_drag(page, *middle, 0, -120)
+        scrolled = page.evaluate("document.querySelector('#note-long').scrollTop")
+        touch_drag(page, *middle, 200)
+        seen = {"elsewhere": elsewhere, "scrolled": scrolled, "card": card(page)}
+        seen["slide"] = page.evaluate("Reveal.getCurrentSlide().id")
+    passed = scrolled > 50 and seen == {
+        "elsewhere": "below",
+        "scrolled": scrolled,
+        "card": "note-long",
+        "slide": "corners",
+    }
+    return Check("a finger scrolls a long note", passed, seen)
+
+
 def check_late_layout(browser: Browser, url: str) -> Check:
     """A card opened before the deck has a layout is placed once it has one.
 
@@ -383,7 +428,7 @@ def check_mistakes(browser: Browser, url: str) -> Check:
                         open: document.querySelectorAll("[data-askr-open]").length })"""
         )
     named = [text for text in warnings if "needs one .askr-link-summary" in text]
-    passed = seen == {"marked": 0, "notes": 3, "open": 0} and len(named) == 3
+    passed = seen == {"marked": 0, "notes": 4, "open": 0} and len(named) == 4
     return Check("mistakes stay visible", passed, seen | {"warnings": named})
 
 
@@ -401,7 +446,7 @@ def check_print(browser: Browser, url: str) -> Check:
         )
     terms = {note["id"]: note["text"] for note in notes}
     passed = (
-        len(notes) == 11
+        len(notes) == 12
         and all(note["shown"] and note["onPage"] and note["clear"] for note in notes)
         and terms["why-ratio"].startswith("3.2 times: Compared")
         and terms["orphan"].startswith("A note nobody")
@@ -425,24 +470,24 @@ def check_scroll_view(browser: Browser, url: str) -> Check:
 
 
 def check_leaving_scroll_view(browser: Browser, url: str) -> Check:
-    """Words still open their notes after Reveal rebuilds the slides."""
+    """Reveal rebuilds the slides: no card comes back, and words still open their notes."""
     wide, narrow = VIEWPORT, {"width": 700, "height": 900}
     with deck(browser, f"{url}?scrollActivationWidth=900#/readout") as (page, errors):
         page.keyboard.press("i")
         seen = [card(page)]
         page.set_viewport_size(narrow)
         wait_until(page, "Reveal.isScrollView()")
+        seen.append(card(page))
         page.set_viewport_size(wide)
         wait_until(page, "!Reveal.isScrollView()")
         page.wait_for_timeout(300)
-        page.keyboard.press("Escape")
         seen.append(card(page))
         page.click(word("why-loss"))
         seen.append(card(page))
         page.keyboard.press("Escape")
         page.keyboard.press("i")
         seen.append(card(page))
-    passed = seen == ["why-ratio", None, "why-loss", "why-ratio"] and not errors
+    passed = seen == ["why-ratio", None, None, "why-loss", "why-ratio"] and not errors
     return Check("leaving scroll view", passed, {"seen": seen, "errors": errors})
 
 
@@ -587,6 +632,7 @@ SCENARIOS = [
     check_opening,
     check_step_back,
     check_place,
+    check_touch_scroll,
     check_late_layout,
     check_palettes,
     check_mistakes,
