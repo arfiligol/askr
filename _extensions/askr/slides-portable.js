@@ -1,27 +1,33 @@
 /*
  * Runtime for an exported, single-file Askr presentation.
  * The build step embeds the two Quarto documents and the native Reveal notes
- * shell in JSON script elements. This code uses a DOM bootstrap, not edits to
+ * shell in JSON script elements. What both languages repeat (fonts, MathJax, the
+ * theme, the deck's scripts) is stored once: a document is a list of its own text
+ * and indexes into that shared list. This code uses a DOM bootstrap, not edits to
  * compiled scripts or CSS strings.
  */
 (() => {
-  const payload = JSON.parse(document.getElementById("askr-slides-locale-documents").textContent);
+  const embedded = (id) => JSON.parse(document.getElementById(id).textContent);
+  const shared = embedded("askr-slides-shared-content");
+  const documents = embedded("askr-slides-locale-documents");
+  const deckDocument = (locale) =>
+    documents[locale].map((part) => (typeof part === "number" ? shared[part] : part)).join("");
   const printQuery = new URLSearchParams(location.search);
   if (printQuery.has("print-pdf")) {
     const locale = printQuery.get("locale");
-    if (payload[locale]) {
+    if (documents[locale]) {
       addEventListener("DOMContentLoaded", () => {
         document.open();
-        document.write(payload[locale]);
+        document.write(deckDocument(locale));
         document.close();
       }, { once: true });
       return;
     }
   }
-  const shell = JSON.parse(document.getElementById("askr-slides-speaker-shell").textContent);
+  const shell = embedded("askr-slides-speaker-shell");
   const host = document.getElementById("askr-slides-audience");
   const deckId = document.documentElement.dataset.askrSlidesDeckId;
-  const locales = Object.keys(payload);
+  const locales = Object.keys(documents);
   // The packager writes the author's first-open look on the root element. It
   // only seeds the session; later choices are read back from the audience.
   const startingValue = (name, allowed, fallback) => {
@@ -68,7 +74,7 @@
 
   const parseDeck = (locale, role, slideId = "") => {
     adoptAudienceTheme();
-    const doc = new DOMParser().parseFromString(payload[locale], "text/html");
+    const doc = new DOMParser().parseFromString(deckDocument(locale), "text/html");
     const root = doc.documentElement;
     root.dataset.askrSlidesStandalone = "true";
     root.dataset.askrSlidesDeckId = deckId;
@@ -460,7 +466,7 @@
   };
 
   const switchLocale = (source, locale) => {
-    if (source !== session.audience?.contentWindow || !payload[locale] || locale === session.locale) return;
+    if (source !== session.audience?.contentWindow || !documents[locale] || locale === session.locale) return;
     session.palette = source.document.documentElement.dataset.askrPalette || session.palette;
     session.mode = source.document.documentElement.dataset.askrTheme || session.mode;
     const id = activeId(source);
