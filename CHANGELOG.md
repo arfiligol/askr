@@ -10,6 +10,16 @@ derive from these entries; an Unreleased entry is not a published release.
 - Slides no longer request Lato and News Cycle from Google Fonts, which Askr
   never used. A deck opens without waiting for that request, including on
   networks that block it. Mermaid diagrams on slides now use the slide font.
+- The offline packager accepts a deck whose own CSS reads `--askr-slide-bg`
+  (#154), and an HTML deck that already links its packaged file with
+  `rel="askr-portable-html"` (#155).
+
+### Changed
+
+- An offline single-file deck is less than half its former size: the Gallery's
+  went from 18–20 MB to 7–8 MB. Both languages share one copy of the fonts,
+  MathJax, the theme and the deck's scripts, and the EOT and TrueType copies
+  that browsers never read are gone. The slides themselves are unchanged.
 
 ## 0.23.0 — 2026-12-20
 

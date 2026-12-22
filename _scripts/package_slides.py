@@ -112,6 +112,17 @@ MAP_FILES = ("base.json", "en.json", "nemeth.json")
 WORKER_IMPORT = "importScripts('${Gi(n)}');"
 MATHJAX_BUNDLE_MARKER = "var __webpack_modules__="
 VIEWER_FILE_LIMIT = 16 * 2**20  # per-file limit of Claude's artifact gallery
+# A property only Askr's compiled slide theme defines. A deck's own stylesheet may
+# read or override the palette tokens, so those do not tell the two apart.
+THEME_MARKER = re.compile(r"--askr-slides-dock-height\s*:")
+# Script and style bodies shorter than this stay in each language's document.
+SHARED_CONTENT_MINIMUM = 4096
+FONT_FACE = re.compile(r"@font-face\s*\{[^}]*\}", re.I)
+FONT_SOURCE = r"url\((?:\"[^\"]*\"|'[^']*'|[^)\"']*)\)(?:\s*format\([^)]*\))?"
+FONT_SOURCES = re.compile(
+    rf"src\s*:\s*(?P<sources>{FONT_SOURCE}(?:\s*,\s*{FONT_SOURCE})*)\s*;?", re.I
+)
+EMBEDDED_WOFF = re.compile(r"data:(?:font/|application/(?:x-)?font-)woff2?[;,]", re.I)
 
 
 class PackageError(ValueError):
@@ -346,6 +357,27 @@ def inline_style(tag: HtmlTag, css: str, *, is_theme: bool, path: Path) -> str:
     return f"{opening}>{css}</style>"
 
 
+def keep_woff_sources(css: str) -> str:
+    """Drop a font's embedded EOT and TrueType copies when it also embeds a WOFF.
+
+    Reveal's font files list EOT, WOFF and TrueType for each face. Every browser
+    Askr supports takes the WOFF, so the others are bytes no one reads.
+    """
+
+    def keep_woff(face: re.Match[str]) -> str:
+        if not EMBEDDED_WOFF.search(face.group(0)):
+            return face.group(0)
+
+        def only_woff(descriptor: re.Match[str]) -> str:
+            sources = re.findall(FONT_SOURCE, descriptor.group("sources"), re.I)
+            kept = [source for source in sources if EMBEDDED_WOFF.search(source)]
+            return f"src:{','.join(kept)};" if kept else ""
+
+        return FONT_SOURCES.sub(only_woff, face.group(0))
+
+    return FONT_FACE.sub(keep_woff, css)
+
+
 def blob_script_url(source: str) -> str:
     """JavaScript expression that turns embedded base64 script text into a blob: URL."""
     return (
@@ -448,13 +480,18 @@ def prepare_locale(
     edits: list[tuple[int, int, str]] = []
     theme_count = 0
     for tag in tags:
-        if tag.name != "link" or tag.attributes.get("rel", "").lower() != "stylesheet":
+        relation = (tag.attributes.get("rel") or "").lower()
+        if tag.name == "link" and "askr-portable-html" in relation.split():
+            # The link offers this very file as a download; inside it, it has no use.
+            edits.append((tag.start, tag.end, ""))
+            continue
+        if tag.name != "link" or relation != "stylesheet":
             continue
         href = tag.attributes.get("href") or ""
         if not href.startswith("data:text/css,"):
             continue
-        css = css_text_from_data_uri(href)
-        is_theme = "--askr-slide-bg" in css
+        css = keep_woff_sources(css_text_from_data_uri(href))
+        is_theme = bool(THEME_MARKER.search(css))
         theme_count += is_theme
         edits.append(
             (tag.start, tag.end, inline_style(tag, css, is_theme=is_theme, path=path))
@@ -629,6 +666,59 @@ def embed_newcm_fonts(prepared: str, assets_dir: Path, path: Path) -> str:
     )
 
 
+def element_bodies(document: str) -> list[tuple[int, int]]:
+    """Return the span of each script and style body long enough to share."""
+    lowered = document.lower()
+    spans = []
+    for tag in parse_tags(document):
+        if tag.name not in ("script", "style"):
+            continue
+        closing = lowered.find(f"</{tag.name}", tag.end)
+        if closing - tag.end >= SHARED_CONTENT_MINIMUM:
+            spans.append((tag.end, closing))
+    return spans
+
+
+def share_content(
+    documents: dict[str, str],
+) -> tuple[list[str], dict[str, list[str | int]]]:
+    """Store what every language's document repeats once.
+
+    Fonts, MathJax, the theme and the deck's scripts are the same bytes in each
+    language and make up nearly the whole file. Each document becomes a list of
+    its own text and indexes into the shared list; `slides-portable.js` joins
+    them back into the document that was checked, character for character.
+    """
+    bodies = {
+        locale: [document[start:end] for start, end in element_bodies(document)]
+        for locale, document in documents.items()
+    }
+    repeated = set.intersection(*(set(texts) for texts in bodies.values()))
+    shared = list(
+        dict.fromkeys(t for t in next(iter(bodies.values())) if t in repeated)
+    )
+    index_of = {text: index for index, text in enumerate(shared)}
+
+    parts: dict[str, list[str | int]] = {}
+    for locale, document in documents.items():
+        pieces: list[str | int] = []
+        position = 0
+        for start, end in element_bodies(document):
+            index = index_of.get(document[start:end])
+            if index is None:
+                continue
+            pieces += [document[position:start], index]
+            position = end
+        pieces.append(document[position:])
+        joined = "".join(shared[p] if isinstance(p, int) else p for p in pieces)
+        if joined != document:
+            raise PackageError(
+                f"{locale}: shared content does not rebuild the document"
+            )
+        parts[locale] = pieces
+    return shared, parts
+
+
 def asset_manifest(assets_dir: Path) -> list[dict[str, str]]:
     manifest = []
     for relative_path, pinned in PINNED_ASSETS.items():
@@ -680,7 +770,9 @@ def build_outer_document(
     starting_mode: str,
     title: str,
 ) -> str:
-    payload = safe_json_script({"en": english, "zh-TW": chinese})
+    shared, documents = share_content({"en": english, "zh-TW": chinese})
+    shared_payload = safe_json_script(shared)
+    payload = safe_json_script(documents)
     shell_payload = safe_json_script(speaker_shell)
     manifest_payload = safe_json_script(manifest)
     licenses_payload = safe_json_script(notices)
@@ -696,6 +788,7 @@ def build_outer_document(
 </head>
 <body>
   <main id="askr-slides-audience" aria-label="Presentation"></main>
+  <script id="askr-slides-shared-content" type="application/json">{shared_payload}</script>
   <script id="askr-slides-locale-documents" type="application/json">{payload}</script>
   <script id="askr-slides-speaker-shell" type="application/json">{shell_payload}</script>
   <script id="askr-slides-asset-integrity" type="application/json">{manifest_payload}</script>
@@ -830,6 +923,7 @@ def validate_inputs(inputs: PackageInputs) -> None:
         )
     for contract in (
         "askrStartingPalette",
+        "askr-slides-shared-content",
         "askr-slides-locale-documents",
         "askr-slides-speaker-shell",
         "askr-slides-audience",
