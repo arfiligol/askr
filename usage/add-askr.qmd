@@ -29,9 +29,44 @@ format:
 The installed copy lives at `_extensions/arfiligol/askr`. Askr does not fetch
 fonts, icons, or styles from a CDN.
 
-To move to a newer tag, install that tag and render the project again. Commit
-the updated `_extensions` copy. Reinstall a reviewed tag instead of editing
-files inside `_extensions/arfiligol/askr`.
+## Keep Askr up to date {#update}
+
+Add this file to a project on GitHub. Once a week it compares the project's copy
+with the latest release. When the project is behind, it opens one pull request
+with the new files and the changes since your version.
+
+```yaml
+# .github/workflows/update-askr.yml
+name: Update Askr
+on:
+  schedule:
+    - cron: "17 1 * * 1" # Mondays, 01:17 UTC
+  workflow_dispatch:
+jobs:
+  askr:
+    permissions:
+      contents: write
+      pull-requests: write
+    uses: arfiligol/askr/.github/workflows/update-askr.yml@main
+    with:
+      project: . # the folder that holds _extensions/
+```
+
+- **Allow it once.** In the repository's **Settings → Actions → General**, turn on
+  **Allow GitHub Actions to create and approve pull requests**. An organization
+  can decide this for its repositories.
+- **Review it like any change.** GitHub holds the pull request's checks until
+  someone with write access chooses **Approve workflows to run**. Open the built
+  site, then merge.
+- **Skip a release** by closing its pull request. The next release opens a new one.
+- **Keep your own styles outside the copy.** The update replaces
+  `_extensions/arfiligol/askr` and lists any file you edited there.
+- **A quiet repository stops asking.** GitHub turns off scheduled workflows in a
+  public repository after 60 days without activity. Turn it on again in the
+  **Actions** tab.
+
+Without GitHub Actions, run the `quarto add` command above with the newer tag,
+render the project and commit the updated `_extensions` copy.
 
 ## Quarto compatibility
 

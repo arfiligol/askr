@@ -1,0 +1,62 @@
+# Keep a project that uses Askr up to date. A project calls this workflow from its
+# own scheduled one (usage/add-askr.qmd shows the file), so each project asks for
+# updates itself: Askr holds no list of projects and no access to them.
+#
+# It runs with the calling project's token and opens at most one pull request, for
+# the latest release. `_scripts/update_project.py` decides and explains.
+name: Update Askr in a project
+
+on:
+  workflow_call:
+    inputs:
+      project:
+        description: Folder that holds _extensions/arfiligol/askr
+        type: string
+        default: .
+
+permissions: {}
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write  # push the branch askr/vX.Y.Z
+      pull-requests: write
+    concurrency:
+      group: update-askr
+      cancel-in-progress: false  # let a run finish between its push and its pull request
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Find the latest Askr release
+        id: askr
+        run: echo "tag=$(gh api repos/arfiligol/askr/releases/latest --jq .tag_name)" >> "$GITHUB_OUTPUT"
+
+      - name: Check out the project
+        uses: actions/checkout@v4
+        with:
+          path: project
+
+      # Every tag, to compare the installed files with the release they came from;
+      # not the archived sites, which are most of the repository.
+      - name: Check out that release of Askr
+        uses: actions/checkout@v4
+        with:
+          repository: arfiligol/askr
+          ref: ${{ steps.askr.outputs.tag }}
+          path: askr
+          fetch-depth: 0
+          filter: blob:none
+          sparse-checkout: |
+            _extensions
+            _scripts
+          persist-credentials: false
+
+      - name: Open the update pull request when there is one to open
+        env:
+          PROJECT: ${{ inputs.project }}
+        run: |
+          git config --global user.name 'github-actions[bot]'
+          git config --global user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          python3 askr/_scripts/update_project.py --askr askr --project "project/$PROJECT"

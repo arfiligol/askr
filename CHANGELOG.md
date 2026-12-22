@@ -5,6 +5,13 @@ derive from these entries; an Unreleased entry is not a published release.
 
 ## Unreleased
 
+### Added
+
+- A project can keep its copy of Askr up to date by itself. One workflow file
+  checks for a release every week and opens a pull request with the new files,
+  the changes since the installed version and any file edited in place. See
+  [Add Askr](https://arfiligol.github.io/askr/usage/add-askr.html#update).
+
 ### Removed
 
 - The documentation sites before 0.18 are retired (#191). The remaining

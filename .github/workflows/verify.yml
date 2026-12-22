@@ -60,3 +60,8 @@ jobs:
       - name: Versions and asset hashes agree
         if: ${{ !cancelled() && steps.tools.outcome == 'success' }}
         run: python3 _scripts/check_consistency.py
+
+      # Walks the update rule projects run weekly through every order of events.
+      - name: Project updates never reach a dead end
+        if: ${{ !cancelled() && steps.tools.outcome == 'success' }}
+        run: python3 _scripts/check_update_flow.py

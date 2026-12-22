@@ -59,8 +59,10 @@ files below; files not named in `_extension.yml` are loaded by a Lua filter
 | `build_chart_demo.py` | Rebuilds the public Plotly sine-curve demo from a hash-pinned npm tarball | manual (see `THIRD_PARTY.md`) |
 | `build_npm_slides.py` | Builds `packages/askr-slides/dist/`: the compiled slide theme and fonts, the eight `slides-*.html` fragments concatenated into `askr-slides.js`, the versioned artifact template, and the notices. Renders a one-slide deck with the pinned Quarto to get the theme | CI (`check-gallery.yml`, `publish-npm.yml`), `check_slide_motion.py`, manual |
 | `build_example_thumbnails.py` | After `quarto render` and `build_2q1c_portable.py`: screenshots each deck in its `EXAMPLES` from the real rendered decks, in each language and mode, and writes the WebP thumbnails in `slides/assets/examples/`: the representative slide at its final picture for the card, and the cover for the preview poster | manual, when a cover or a representative slide changes or an example is added (not in CI) |
-| `check_consistency.py` | Checks that each slide deck is registered in every place of the Gallery, that this file names each part of the repository, that the Askr version, Quarto build version and supported Quarto range agree across metadata, manifest, changelog, workflows, scripts and docs, that `ASSET_MANIFEST.md` hashes match, and that the `askr-slides` package (version, repository, files, license, ignored `dist/`, version-free template) is consistent | CI (`verify.yml`), manual |
+| `check_consistency.py` | Checks that each slide deck is registered in every place of the Gallery, that this file names each part of the repository, that the archived sites agree with every list of them and stay within the five series kept, that the Askr version, Quarto build version and supported Quarto range agree across metadata, manifest, changelog, workflows, scripts and docs, that `ASSET_MANIFEST.md` hashes match, and that the `askr-slides` package (version, repository, files, license, ignored `dist/`, version-free template) is consistent | CI (`verify.yml`), manual |
 | `check_slide_motion.py` | Opens the motion examples deck in headless Chromium and checks the lifecycle of `slides-motion.html` and `slides-timeline.html` (print pages, overview, scroll view, presenter previews, theme changes, touch, language switch, offline package, each Gallery single file in `VIEWER_DECKS` in a sandboxed viewer frame and from `file://`, and the artifact build: the directly authored template in a sandbox with versioned CDN request checks) | manual, optional (not in CI) |
+| `update_project.py` | Opens the pull request that moves a project to the latest Askr release: replaces its copy, names files edited there, quotes the changelog. Reads its state from the files and earlier pull requests, so a missed run needs no repair | `update-askr.yml`, in each project; `--dry-run` by hand |
+| `check_update_flow.py` | Walks `update_project.py`'s rule through every order of releases, runs, merges, declined updates and failures, and prints the shortest path to a broken promise | CI (`verify.yml`), manual |
 | `check_site_size.py` | Prints the size of each version in the built `_site` and fails when the total passes GitHub Pages' 1 GB | CI (`check-gallery.yml`, `publish-pages.yml`), manual |
 | `check_js_syntax.py` | Runs `node --check` on Askr's `.js` files and the inline `<script>` bodies of `_extensions/askr/*.html` and `html_starter/` | CI (`verify.yml`), manual |
 | `add_slides_export.lua` | Pandoc filter that adds the portable-export link to the hosted slide page | `build_2q1c_portable.py` |
@@ -102,7 +104,7 @@ files below; files not named in `_extension.yml` are loaded by a Lua filter
 | `THIRD_PARTY.md`, `ASSET_MANIFEST.md` | Provenance and SHA-256 of bundled third-party material, rendered as Gallery pages |
 | `PLAN.md`, `VALIDATION.md` | Historical release records up to v0.14.0 (later release evidence lives in PRs); published as Gallery pages, not current rules |
 | `README.md` | Installation and maintenance guide for users |
-| `.github/workflows/` | `check-gallery.yml` (PRs into `develop` and `main`), `verify.yml` (lint, syntax and consistency checks; PRs into `develop` and `main`, push to `develop`), `issue-structure.yml` (the Issues a PR closes carry `ready` and hang under a Topic; every PR, except `develop` to `main`), `publish-pages.yml` (push to `main`), `publish-npm.yml` (GitHub Release published: publishes `askr-slides`; "Run workflow" dry-runs it); `pull_request_template.md` is the PR body template |
+| `.github/workflows/` | `check-gallery.yml` (PRs into `develop` and `main`), `verify.yml` (lint, syntax and consistency checks; PRs into `develop` and `main`, push to `develop`), `issue-structure.yml` (the Issues a PR closes carry `ready` and hang under a Topic; every PR, except `develop` to `main`), `publish-pages.yml` (push to `main`), `update-askr.yml` (called by projects that use Askr, from their own weekly schedule: opens their update pull request), `publish-npm.yml` (GitHub Release published: publishes `askr-slides`; "Run workflow" dry-runs it); `pull_request_template.md` is the PR body template |
 
 `AGENTS.md` is excluded from the render list in `_quarto.yml` so it does not become a Gallery page.
 
@@ -180,6 +182,27 @@ The workflow skips the publish, with a log line, when `npm view askr-slides@<ver
 4. Later releases publish automatically when the GitHub Release is published.
 
 jsDelivr serves a version only after it is published, so publish before announcing a deck that pins it.
+
+## Releasing, and keeping projects up to date
+
+No step depends on one person, agent or session remembering it. Whoever prepares a release follows the list; a skipped step fails a check, or the next run makes up for it.
+
+| What could be forgotten | What catches it |
+| --- | --- |
+| A version stated in one of about twenty files | `check_consistency.py` names each stale copy |
+| A deck, script or folder that no list mentions | `check_consistency.py` |
+| Retiring the oldest archived site | `check_consistency.py`: at most five archived series, and the manifest, `archives/` and both version tables agree |
+| A site too large for GitHub Pages | `check_site_size.py`, before publishing |
+| Publishing the npm package | `publish-npm.yml`, on the GitHub Release |
+| Telling projects about a release | `update-askr.yml`: each project compares itself with the latest release every week and opens its own pull request |
+
+Askr keeps no list of the projects that use it and no access to them. A project joins by adding the workflow file in [Add Askr](usage/add-askr.qmd#update), and its own maintainers review and merge the update. When a release needs work in projects, say it first in the changelog entry: `update_project.py` quotes that entry in every pull request.
+
+To prepare a release:
+
+1. In one PR into `develop`: set the version in `_extensions/askr/_extension.yml`, then every copy `check_consistency.py` names; date the changelog's `Unreleased` section.
+2. For a new `X.Y` series, copy the published site of the previous one from `gh-pages` into `archives/vX.Y.Z/` without its own archived versions, and delete the oldest archive. Update `askr-versions.json` and both `usage/versions.qmd` pages.
+3. Promote, tag and publish as in Branches and delivery.
 
 ## Branches and delivery
 
