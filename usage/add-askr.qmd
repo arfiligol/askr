@@ -50,6 +50,7 @@ jobs:
     uses: arfiligol/askr/.github/workflows/update-askr.yml@main
     with:
       project: . # the folder that holds _extensions/
+      # branch: develop # when updates go into another branch than the default one
 ```
 
 - **Recommended: let it open the pull request.** Turn on **Allow GitHub Actions to

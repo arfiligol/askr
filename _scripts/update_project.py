@@ -67,11 +67,13 @@ def main() -> int:
         replace_extension(extension, args.askr / SOURCE)
         print(body)
         return 0
+    # The update goes into the branch the project was checked out on.
+    base = run(args.project, "git branch --show-current")
     branch = BRANCH + text(latest)
     if not branch_exists(args.project, branch):
         replace_extension(extension, args.askr / SOURCE)
         commit_and_push(args.project, branch, installed, latest)
-    number = open_pull_request(args.project, branch, latest, body)
+    number = open_pull_request(args.project, base, branch, latest, body)
     if number:
         close_outdated(args.project, earlier, f"Replaced by #{number}.")
     return 0
@@ -256,16 +258,16 @@ def commit_and_push(
 
 
 def open_pull_request(
-    project: Path, branch: str, latest: Version, body: str
+    project: Path, base: str, branch: str, latest: Version, body: str
 ) -> int | None:
-    """Open the pull request and return its number.
+    """Open the pull request into `base` and return its number.
 
     A project may keep GitHub Actions from opening pull requests. Its branch is
     ready all the same, so the run ends well and links to the page that opens the
     pull request by hand.
     """
-    command = ["gh", "pr", "create", "--head", branch, "--body-file", "-"]
-    command += ["--title", f"Update Askr to {text(latest)}"]
+    command = ["gh", "pr", "create", "--base", base, "--head", branch]
+    command += ["--title", f"Update Askr to {text(latest)}", "--body-file", "-"]
     result = subprocess.run(
         command, cwd=project, input=body, capture_output=True, text=True
     )
@@ -273,7 +275,7 @@ def open_pull_request(
         page = run(project, "gh repo view --json url --jq .url")
         print(
             f"::notice title=Askr {text(latest)} is ready::Open its pull request at "
-            f"{page}/compare/{branch}?expand=1"
+            f"{page}/compare/{base}...{branch}?expand=1"
         )
         return None
     if result.returncode:
