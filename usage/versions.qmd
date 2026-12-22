@@ -119,17 +119,18 @@ without rewriting old HTML.
 An archived site keeps its pages but not its offline single-file decks. Those
 links open a short page that points to the current version's downloads.
 
-Old sites are retired as projects move on; those before 0.18 are gone, and
-their source stays under the release tags. A project on a retired version keeps
+The Gallery keeps five earlier `X.Y` series. Each new series retires the oldest
+site; its source stays under the release tags. A project on a retired version keeps
 working, because it has its own copy of the extension, but its documentation is
-no longer online. [Update Askr](add-askr.qmd) regularly instead of staying on an
-old version.
+no longer online. [Let the project update itself](add-askr.qmd#update)
+instead of staying on an old version.
 
 ## Publishing a new version
 
 For an Askr Gallery release, update the root manifest with the current version
 and one entry per earlier `X.Y` series. A release in the same series replaces
-the previous site at the root. When moving to a new series, copy the previously
+the previous site at the root. When moving to a new series, retire the oldest
+archive and copy the previously
 published site into `archives/vX.Y.Z/`. For example, a move from 0.19.0 to
 0.20.0 preserves 0.19.0 in `archives/v0.19.0/` and serves it at `/v0.19.0/`.
 The Gallery build reads the archive list from the root manifest.

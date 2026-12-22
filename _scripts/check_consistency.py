@@ -49,6 +49,8 @@ CHANGELOG = "CHANGELOG.md"
 ASSET_MANIFEST = "ASSET_MANIFEST.md"
 HISTORY_FILES = frozenset({CHANGELOG, "VALIDATION.md", "PLAN.md"})
 REPOSITORY_MAP = "AGENTS.md"
+VERSION_PAGE = "usage/versions.qmd"
+ARCHIVED_SERIES_KEPT = 5  # the versions page promises this number
 THUMBNAIL_SCRIPT = "_scripts/build_example_thumbnails.py"
 THUMBNAILS = "slides/assets/examples"
 SITES = ("", "zh-TW/")  # the English site and its Traditional Chinese twin
@@ -110,6 +112,7 @@ def main() -> int:
         *check_quarto_supported_range(),
         *check_asset_manifest(),
         *check_npm_package(),
+        *check_archived_sites(),
         *check_slide_decks(),
         *check_repository_map(),
     ]
@@ -120,7 +123,7 @@ def main() -> int:
         return 1
     print(
         "Askr version, Quarto version, Quarto range, asset hashes, the npm package, "
-        "slide deck registrations and the repository map agree."
+        "archived sites, slide deck registrations and the repository map agree."
     )
     return 0
 
@@ -232,6 +235,38 @@ def check_npm_package() -> list[str]:
             for number, text in enumerate(read_lines(path), start=1)
             for match in re.finditer(rf"@{RELEASE}", text)
         ]
+    return problems
+
+
+def check_archived_sites() -> list[str]:
+    """Check which releases keep a site, and that every list of them agrees.
+
+    A new series archives the previous site and retires the oldest, so the published
+    site stays about the same size and nobody has to remember old versions.
+    """
+    entries = json.loads((ROOT / VERSION_MANIFEST).read_text(encoding="utf-8"))
+    listed = [item["label"] for item in entries["versions"] if not item.get("latest")]
+    folders = {path.split("/")[1] for path in tracked_files("archives/*")}
+    problems = []
+    if len(listed) > ARCHIVED_SERIES_KEPT:
+        problems.append(
+            f"{VERSION_MANIFEST}:1: lists {len(listed)} archived sites; the Gallery "
+            f"keeps {ARCHIVED_SERIES_KEPT}, so retire {listed[-1]}"
+        )
+    if folders != {f"v{label}" for label in listed}:
+        problems.append(
+            f"{VERSION_MANIFEST}:1: archived sites differ from the folders in archives/: "
+            f"{', '.join(sorted(folders ^ {f'v{label}' for label in listed}))}"
+        )
+    row = re.compile(rf"^\| ({RELEASE}) \| `/v", re.M)
+    for site in SITES:
+        path = f"{site}{VERSION_PAGE}"
+        shown = row.findall((ROOT / path).read_text(encoding="utf-8"))
+        if shown != listed:
+            problems.append(
+                f"{path}:1: the table shows {', '.join(shown)}; "
+                f"{VERSION_MANIFEST} lists {', '.join(listed)}"
+            )
     return problems
 
 
