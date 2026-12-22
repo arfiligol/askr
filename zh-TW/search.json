@@ -4,7 +4,7 @@
     "href": "usage/versions.html",
     "title": "文件版本",
     "section": "",
-    "text": "目前文件網站位於根目錄，保留的舊版則各自放在版本目錄。Askr 圖集只保留每個 X.Y 系列中修補版號最大的版本，並將根目錄目前版本視為該系列的保留版本。這是 Askr 文件網站自己的政策；使用 Askr 的專案可自行決定版本及封存方式。\n這些路徑以部署網站為基準，因此同一份清單也能用在 /askr/ 這類儲存庫前綴下。根目錄的 askr-versions.json 是唯一維護的版本清單來源。表格與下方 JSON 範例列出目前保留的英文文件網站；繁體中文標題列的版本選單從 v0.14.0 開始，較舊的中文快照保留凍結的版本清單：\n請將版本清單檔加入 project.resources。每個 root 都代表一個完整版本網站，路徑以該網站的部署根目錄為基準。版本選擇器由 Askr 提供；網站使用者需自行管理封存目錄與版本清單檔。圖集的來源快照存放在 archives/v*/；從儲存庫根目錄執行完整的 quarto render . 會建置英文與繁體中文網站，並將快照複製到公開的 _site/v*/。圖集建置會從這份根目錄清單推導封存站，並檢查每個 X.Y 系列只列出一個版本。目前繁體中文網站的最新項目會連至自身根目錄 (./)，封存站則使用各自網站為基準的路徑。這是圖集網站的建置設定，不是擴充套件功能。不需另行維護第二份版本清單；建置輔助工具不會隨 quarto add 安裝。\n若要指定固定目的地，請使用 href，而非 root。相對路徑與單斜線開頭的 href 都以網站為基準；絕對網址則保留原本的網域。固定目的地不會保留目前頁面的路徑。若版本選擇器的版本清單檔位於封存網站內，其 root 項目仍以該封存網站的根目錄為基準。圖集會從根目錄版本清單產生這些封存站專用的中繼資料。\ninline 模式會在短標題旁顯示目前版本；title 模式則顯示標題與箭頭，並在選單中顯示版本號。可試用長標題範例。longTitle 為選填欄位，只在 title 模式使用。\n同一份本機版本清單會提供選擇器的初始項目。若執行期間提供外部設定，仍以該設定為準；Askr 不會依主題版本中繼資料推測選擇器項目。請維護單一版本清單，避免在頁面標記中重複維護。",
+    "text": "目前文件網站位於根目錄，保留的舊版則各自放在版本目錄。Askr 圖集只保留每個 X.Y 系列中修補版號最大的版本，並將根目錄目前版本視為該系列的保留版本。這是 Askr 文件網站自己的政策；使用 Askr 的專案可自行決定版本及封存方式。\n這些路徑以部署網站為基準，因此同一份清單也能用在 /askr/ 這類儲存庫前綴下。根目錄的 askr-versions.json 是唯一維護的版本清單來源。表格與下方 JSON 範例列出目前保留的英文文件網站：\n請將版本清單檔加入 project.resources。每個 root 都代表一個完整版本網站，路徑以該網站的部署根目錄為基準。版本選擇器由 Askr 提供；網站使用者需自行管理封存目錄與版本清單檔。圖集的來源快照存放在 archives/v*/；從儲存庫根目錄執行完整的 quarto render . 會建置英文與繁體中文網站，並將快照複製到公開的 _site/v*/。圖集建置會從這份根目錄清單推導封存站，並檢查每個 X.Y 系列只列出一個版本。目前繁體中文網站的最新項目會連至自身根目錄 (./)，封存站則使用各自網站為基準的路徑。這是圖集網站的建置設定，不是擴充套件功能。不需另行維護第二份版本清單；建置輔助工具不會隨 quarto add 安裝。\n若要指定固定目的地，請使用 href，而非 root。相對路徑與單斜線開頭的 href 都以網站為基準；絕對網址則保留原本的網域。固定目的地不會保留目前頁面的路徑。若版本選擇器的版本清單檔位於封存網站內，其 root 項目仍以該封存網站的根目錄為基準。圖集會從根目錄版本清單產生這些封存站專用的中繼資料。\ninline 模式會在短標題旁顯示目前版本；title 模式則顯示標題與箭頭，並在選單中顯示版本號。可試用長標題範例。longTitle 為選填欄位，只在 title 模式使用。\n同一份本機版本清單會提供選擇器的初始項目。若執行期間提供外部設定，仍以該設定為準；Askr 不會依主題版本中繼資料推測選擇器項目。請維護單一版本清單，避免在頁面標記中重複維護。",
     "crumbs": [
       "文件",
       "撰寫技術文件",
@@ -43,7 +43,7 @@
     "href": "usage/versions.html#歷史版本網站",
     "title": "文件版本",
     "section": "歷史版本網站",
-    "text": "歷史版本網站\nAskr 圖集每個 X.Y 系列只保留修補版號最大的文件站。目前版本放在網站根目錄，表中其餘版本是歷史快照。Git 標籤和 GitHub Release 保留完整的發版紀錄。使用 Askr 的專案可自行決定要保留哪些文件版本。\n目前的版本選擇器在切換版本時會保留目前頁面的路徑、查詢參數與片段識別字。一般同源點擊會先檢查目的頁；若回應為 404，便開啟所選網站的首頁。若發生網路錯誤，則保留原目的頁。使用 Cmd／Ctrl 點擊或在新分頁開啟等特殊點擊，以及外部網址，都維持瀏覽器的原有行為；這些情況由網站主機顯示錯誤頁面。\n每個保留的新版封存站都只有一個值為 ./ 的站內 root，用來標示目前版本；其他版本連結會開啟各自設定的首頁。凍結版 0.3.0 的版本清單使用網域根目錄路徑與固定連結，讓 /askr/ 前綴下的導覽正常運作。圖集的建置輔助工具會依根目錄版本清單產生封存版本的清單檔，不會改寫舊版 HTML。\n0.3.0 快照沒有本頁。選擇該版本時會前往其首頁，而不會開啟不存在的頁面。",
+    "text": "歷史版本網站\nAskr 圖集每個 X.Y 系列只保留修補版號最大的文件站。目前版本放在網站根目錄，表中其餘版本是歷史快照。Git 標籤和 GitHub Release 保留完整的發版紀錄。使用 Askr 的專案可自行決定要保留哪些文件版本。\n目前的版本選擇器在切換版本時會保留目前頁面的路徑、查詢參數與片段識別字。一般同源點擊會先檢查目的頁；若回應為 404，便開啟所選網站的首頁。若發生網路錯誤，則保留原目的頁。使用 Cmd／Ctrl 點擊或在新分頁開啟等特殊點擊，以及外部網址，都維持瀏覽器的原有行為；這些情況由網站主機顯示錯誤頁面。\n每個封存站都只有一個值為 ./ 的站內 root，用來標示目前版本；其他版本連結會開啟各自設定的首頁。圖集的建置輔助工具會依根目錄版本清單產生封存版本的清單檔，不會改寫舊版 HTML。\n封存站保留頁面，但不再提供離線單檔簡報；那些連結會開啟一頁簡短說明，指向目前版本的下載。\n圖集保留五個較早的 X.Y 系列。每進入一個新系列，就撤下最舊的網站；原始碼仍可從發布標籤取得。停在舊版的專案照常運作，因為專案裡有自己的一份套件，但線上不再有那一版的文件。請讓專案自動更新，不要停在舊版。",
     "crumbs": [
       "文件",
       "撰寫技術文件",
@@ -56,7 +56,7 @@
     "href": "usage/versions.html#發布新版本",
     "title": "文件版本",
     "section": "發布新版本",
-    "text": "發布新版本\n發布 Askr 圖集時，在根目錄清單列出目前版本，以及過去各 X.Y 系列保留的版本。同一系列的新修補版會直接取代根目錄上的網站。進入新系列時，將原本發布的網站複製到 archives/vX.Y.Z/。例如從 0.19.0 升至 0.20.0 時，將 0.19.0 放在 archives/v0.19.0/，公開路徑為 /v0.19.0/。圖集建置會從根目錄清單取得要發布的封存站。\n圖集也提供長標題範例。其版本清單欄位 longTitle 為選填，不會影響版本導覽。",
+    "text": "發布新版本\n發布 Askr 圖集時，在根目錄清單列出目前版本，以及過去各 X.Y 系列保留的版本。同一系列的新修補版會直接取代根目錄上的網站。進入新系列時，撤下最舊的封存站，並將原本發布的網站複製到 archives/vX.Y.Z/。例如從 0.19.0 升至 0.20.0 時，將 0.19.0 放在 archives/v0.19.0/，公開路徑為 /v0.19.0/。圖集建置會從根目錄清單取得要發布的封存站。\n圖集也提供長標題範例。其版本清單欄位 longTitle 為選填，不會影響版本導覽。",
     "crumbs": [
       "文件",
       "撰寫技術文件",
@@ -630,7 +630,7 @@
     "href": "slides/delivery-portable.html#怎麼做",
     "title": "離線單檔",
     "section": "怎麼做",
-    "text": "怎麼做\n取得檔案有三種方式，請依簡報的寫法選擇。\n\n下載作者已打包好的檔案\n若簡報提供可攜式檔案，請按 S 開啟講者檢視，再從講者工具列選擇講者檔案 → 匯出 HTML。只有作者已連結打包檔案時，才會出現這個選項。將 .html 檔存下後可直接用瀏覽器開啟；播放時不需要 Quarto 或網站伺服器。簡報所需的播放程式與資源都包在檔案內，因此可離線播放。投影片連往外部網站的連結仍需網路。\n匯出的簡報是來源檔建置後的靜態版本。來源中撰寫的講者備註仍是唯讀；可編輯的講者備忘錄是另一份草稿，請用講者檔案 → 匯出 JSON保存，再於講者檢視中用匯入 JSON繼續編輯。\n可以在浮接式 2Q1C 投影片範例的英文或繁中簡報試試看。瀏覽器下載的是事先打包好的檔案；講者檢視不會在你點擊當下即時打包。請在 .qmd 來源檔繼續編輯，並以獨立 JSON 檔匯出講者備忘錄。\n\n\n封裝自訂 Quarto 簡報\n要建置文件站的可攜範例（2Q1C 教材，以及腳本 DECKS 列出的各份旗艦簡報），先執行 quarto render，再執行 python3 _scripts/build_2q1c_portable.py。每份範例的中英文版各有自己的下載入口。\n流程依序為：以 embed-resources 與 self-contained-math 建置兩種語言的簡報，準備固定版本資源，與本機 Speaker View 外殼及 Askr wrapper 封裝，發布封裝成品，再以 rel=\"askr-portable-html\" 連結。講者檢視的匯出 HTML 下載的是這份已發布的成品，點擊當下並不會執行封裝。這些腳本位於 Askr 原始碼庫，不在 quarto add 安裝的 extension 內。封裝器需要雙語成對輸入：--en-html 與 --zh-tw-html 必須互相以 alternate 連結，並具有相符的投影片 ID，因此單語簡報目前不能使用這條流程。只嵌入資源並不代表已驗證可攜式講者功能。請在已建置一般網站、含 _site 的 Askr 原始碼庫執行 Python 腳本，並將每個 &lt;...&gt; 替換成專案路徑。資源準備與封裝目前需要在 Quarto 1.11.9 建置環境執行。\n打包成品來自固定的步驟：\n\n以 embed-resources 與 self-contained-math 建置每種語言。\n準備固定版本的離線資源。\n對兩份建置結果執行 portable 封裝器。\n將封裝成品隨網站發布。\n在每份簡報以 rel=\"askr-portable-html\" 連結它；匯出 HTML 下載的就是這個連結的檔案。\n\nquarto render &lt;英文來源.qmd&gt; --to askr-revealjs -M embed-resources:true -M self-contained-math:true\nquarto render &lt;繁體中文來源.qmd&gt; --to askr-revealjs -M embed-resources:true -M self-contained-math:true\npython3 _scripts/prepare_slides_assets.py --quarto-site _site --out &lt;新的資源資料夾&gt;\npython3 _scripts/package_slides.py \\\n  --en-html &lt;已嵌入資源的英文簡報.html&gt; \\\n  --zh-tw-html &lt;已嵌入資源的繁中簡報.html&gt; \\\n  --speaker-shell _site/site_libs/revealjs/plugin/notes/speaker-view.html \\\n  --wrapper-js _extensions/askr/slides-portable.js \\\n  --assets-dir &lt;新的資源資料夾&gt;/assets \\\n  --licenses-dir &lt;新的資源資料夾&gt;/licenses \\\n  --deck-id &lt;固定的簡報識別碼&gt; \\\n  --starting-locale zh-TW \\\n  --output &lt;可攜式簡報.html&gt;\n將輸出檔放到發布網站，再於兩種語言來源檔的 askr-revealjs 設定下，以相對路徑加入 include-in-header。請提供一條指向同站已部署 .html 封裝檔的連結，讓講者檔案選單可顯示匯出 HTML。\nformat:\n  askr-revealjs:\n    include-in-header:\n      - text: |\n          &lt;link rel=\"askr-portable-html\" href=\"../assets/portable-deck.html\"&gt;\n從每份簡報輸出目錄到同一個網站封裝檔的相對路徑可能不同。分享前，請分別開啟兩種語言的簡報及講者檢視，確認選單能下載檔案，並實際開啟檢查。\n\n\n封裝獨立 HTML 簡報\n解壓縮後的入門範例仍是可編輯的多檔案專案。若要產生一個可攜式播放檔，請在入門範例根目錄執行封裝器。準備固定版本資源需要 Python 3 與 npm；接收者可直接用瀏覽器開啟輸出的 HTML，不需要 Quarto、npm 或伺服器。外部連結仍需要網路。講者備忘錄草稿仍以獨立 JSON 檔保存。\naskr_repo=/path/to/askr\npython3 \"$askr_repo/_scripts/prepare_slides_assets.py\" --reveal-dir site_libs/revealjs --out portable-assets\npython3 \"$askr_repo/_scripts/package_html_slides.py\" \\\n  --asset-root . \\\n  --en-html en/index.html \\\n  --zh-tw-html zh-TW/index.html \\\n  --speaker-shell site_libs/revealjs/plugin/notes/speaker-view.html \\\n  --assets-dir portable-assets/assets \\\n  --licenses-dir portable-assets/licenses \\\n  --deck-id floating-2q1c-html \\\n  --starting-locale zh-TW \\\n  --output portable-deck.html\naskr_repo 請設為含有封裝腳本的 Askr 原始碼庫路徑。若要預設先開英文投影片，將 --starting-locale 改為 en。\n\n\n選擇開場外觀\n若要讓檔案以不同外觀開啟，加入 --starting-palette（spring-glass、tech-slate、nordic-calm 或 coffee-terminal）與 --starting-mode（light 或 dark）。預設為 spring-glass 與 light；其他值會使建置失敗並顯示錯誤。package_html_slides.py 接受相同的兩個選項。\n  --starting-palette nordic-calm \\\n  --starting-mode dark \\\n這組設定只決定檔案開啟時的第一個狀態。觀看者切換配色、亮暗模式或語言，或開啟講者檢視後，系統會保留觀看者目前的選擇。",
+    "text": "怎麼做\n取得檔案有三種方式，請依簡報的寫法選擇。\n\n下載作者已打包好的檔案\n若簡報提供可攜式檔案，請按 S 開啟講者檢視，再從講者工具列選擇講者檔案 → 匯出 HTML。只有作者已連結打包檔案時，才會出現這個選項。將 .html 檔存下後可直接用瀏覽器開啟；播放時不需要 Quarto 或網站伺服器。簡報所需的播放程式與資源都包在檔案內，因此可離線播放。投影片連往外部網站的連結仍需網路。\n匯出的簡報是來源檔建置後的靜態版本。來源中撰寫的講者備註仍是唯讀；可編輯的講者備忘錄是另一份草稿，請用講者檔案 → 匯出 JSON保存，再於講者檢視中用匯入 JSON繼續編輯。\n可以在浮接式 2Q1C 投影片範例的英文或繁中簡報試試看。瀏覽器下載的是事先打包好的檔案；講者檢視不會在你點擊當下即時打包。請在 .qmd 來源檔繼續編輯，並以獨立 JSON 檔匯出講者備忘錄。\n\n\n封裝自訂 Quarto 簡報\n要建置文件站的可攜範例（2Q1C 教材，以及腳本 DECKS 列出的各份旗艦簡報），先執行 quarto render，再執行 python3 _scripts/build_2q1c_portable.py。每份範例的中英文版各有自己的下載入口。\n流程依序為：以 embed-resources 與 self-contained-math 建置兩種語言的簡報，準備固定版本資源，與本機 Speaker View 外殼及 Askr wrapper 封裝，發布封裝成品，再以 rel=\"askr-portable-html\" 連結。講者檢視的匯出 HTML 下載的是這份已發布的成品，點擊當下並不會執行封裝。這些腳本位於 Askr 原始碼庫，不在 quarto add 安裝的 extension 內。封裝器需要雙語成對輸入：--en-html 與 --zh-tw-html 必須互相以 alternate 連結，並具有相符的投影片 ID，因此單語簡報目前不能使用這條流程。只嵌入資源並不代表已驗證可攜式講者功能。請在已建置一般網站、含 _site 的 Askr 原始碼庫執行 Python 腳本，並將每個 &lt;...&gt; 替換成專案路徑。資源準備與封裝目前需要在 Quarto 1.11.9 建置環境執行。\n打包成品來自固定的步驟：\n\n以 embed-resources 與 self-contained-math 建置每種語言。\n準備固定版本的離線資源。\n對兩份建置結果執行 portable 封裝器。\n將封裝成品隨網站發布。\n在每份簡報以 rel=\"askr-portable-html\" 連結它；匯出 HTML 下載的就是這個連結的檔案。\n\nquarto render &lt;英文來源.qmd&gt; --to askr-revealjs -M embed-resources:true -M self-contained-math:true\nquarto render &lt;繁體中文來源.qmd&gt; --to askr-revealjs -M embed-resources:true -M self-contained-math:true\npython3 _scripts/prepare_slides_assets.py --quarto-site _site --out &lt;新的資源資料夾&gt;\npython3 _scripts/package_slides.py \\\n  --en-html &lt;已嵌入資源的英文簡報.html&gt; \\\n  --zh-tw-html &lt;已嵌入資源的繁中簡報.html&gt; \\\n  --speaker-shell _site/site_libs/revealjs/plugin/notes/speaker-view.html \\\n  --wrapper-js _extensions/askr/slides-portable.js \\\n  --assets-dir &lt;新的資源資料夾&gt;/assets \\\n  --licenses-dir &lt;新的資源資料夾&gt;/licenses \\\n  --deck-id &lt;固定的簡報識別碼&gt; \\\n  --starting-locale zh-TW \\\n  --output &lt;可攜式簡報.html&gt;\n將輸出檔放到發布網站，再於兩種語言來源檔的 askr-revealjs 設定下，以相對路徑加入 include-in-header。請提供一條指向同站已部署 .html 封裝檔的連結，讓講者檔案選單可顯示匯出 HTML。\nformat:\n  askr-revealjs:\n    include-in-header:\n      - text: |\n          &lt;link rel=\"askr-portable-html\" href=\"../assets/portable-deck.html\"&gt;\n從每份簡報輸出目錄到同一個網站封裝檔的相對路徑可能不同。分享前，請分別開啟兩種語言的簡報及講者檢視，確認選單能下載檔案，並實際開啟檢查。\n\n\n封裝獨立 HTML 簡報\n解壓縮後的入門範例仍是可編輯的多檔案專案。若要產生一個可攜式播放檔，請在入門範例根目錄執行封裝器。準備固定版本資源需要 Python 3 與 npm；接收者可直接用瀏覽器開啟輸出的 HTML，不需要 Quarto、npm 或伺服器。外部連結仍需要網路。講者備忘錄草稿仍以獨立 JSON 檔保存。\naskr_repo=/path/to/askr\npython3 \"$askr_repo/_scripts/prepare_slides_assets.py\" --reveal-dir site_libs/revealjs --out portable-assets\npython3 \"$askr_repo/_scripts/package_html_slides.py\" \\\n  --asset-root . \\\n  --en-html en/index.html \\\n  --zh-tw-html zh-TW/index.html \\\n  --speaker-shell site_libs/revealjs/plugin/notes/speaker-view.html \\\n  --assets-dir portable-assets/assets \\\n  --licenses-dir portable-assets/licenses \\\n  --deck-id floating-2q1c-html \\\n  --starting-locale zh-TW \\\n  --output portable-deck.html\naskr_repo 請設為含有封裝腳本的 Askr 原始碼庫路徑。若要預設先開英文投影片，將 --starting-locale 改為 en。\n若也要把可編輯的網頁放上網站，請在 en/index.html 和 zh-TW/index.html 的 &lt;head&gt; 加上 &lt;link rel=\"askr-portable-html\" href=\"../portable-deck.html\"&gt;。講者檢視的匯出 HTML 就會下載封裝好的檔案。重新封裝時不必拿掉這一行，封裝器會自動略過它。\n\n\n選擇開場外觀\n若要讓檔案以不同外觀開啟，加入 --starting-palette（spring-glass、tech-slate、nordic-calm 或 coffee-terminal）與 --starting-mode（light 或 dark）。預設為 spring-glass 與 light；其他值會使建置失敗並顯示錯誤。package_html_slides.py 接受相同的兩個選項。\n  --starting-palette nordic-calm \\\n  --starting-mode dark \\\n這組設定只決定檔案開啟時的第一個狀態。觀看者切換配色、亮暗模式或語言，或開啟講者檢視後，系統會保留觀看者目前的選擇。",
     "crumbs": [
       "文件",
       "製作簡報",
@@ -643,7 +643,7 @@
     "href": "slides/delivery-portable.html#限制",
     "title": "離線單檔",
     "section": "限制",
-    "text": "限制\n\n穩定優先於大小。 檔案內嵌 MathJax NewCM 的每一個字型範圍，而不只是公式用到的範圍，所以每個公式在任何電腦、有沒有網路都用同一個字型顯示。檔案約增加 5 MB。封裝器發現檔案超過 Claude 成品集 16 MiB 的上限時只會提醒，仍會寫出檔案；要放進成品集，請改用 Claude 成品版。\n是快照。 檔案是封裝當下的建置結果。要修改請改來源檔，再封裝一次。\n只接受雙語成對輸入。 封裝器不接受單語簡報（見上方流程）。單語簡報可以建置並作為一般頁面分享，但不能走這條流程。需要單語封裝請另提功能需求，不要複製假翻譯來湊成對。\n腳本在原始碼庫。 quarto add arfiligol/askr@v0.23.0 安裝的是 extension（兩種格式及其執行環境）。準備與封裝腳本在 Askr 原始碼庫，文件站也是用它們建置下載檔；安裝 extension 並不會取得這些腳本。\n建置環境。 資源準備與封裝目前需要 Quarto 1.11.9，以及 Python 3 與 npm。\n網路。 投影片連往外部網站的連結仍需要網路。\n\n\n在沙箱檢視器中檢視\n同一份檔案也能在沙箱檢視器（例如 Claude 成品集）中開啟。這類檢視器會擋下從 data: 網址載入的樣式表與 script、彈出視窗，以及連到其他網站的請求。因此封裝器把每份樣式表寫成 inline &lt;style&gt;，把 MathJax 的 boldsymbol 與 html 擴充以 inline script 執行並標示為已載入（不再下載任何東西），語音 Worker 則在檔案開啟時改由 blob: 網址啟動。若產出仍有從 data: 或 blob: 網址載入的樣式表或 script，封裝會失敗並說明原因。\n在這類檢視器中，版面、公式（含 \\class 強調色）、動畫，以及語言與主題控制都能使用。若檢視器也禁止 Worker，公式仍會排版，只是沒有語音描述。講者檢視需要彈出視窗，所以按鈕只會顯示提示；要帶講者備註放映，請直接用瀏覽器開啟檔案。檢視器也限制單檔不得超過 16 MiB，輸出超過時封裝器會警告。每個數學字型都以字型記錄內嵌在行內 &lt;style&gt; 裡，MathJax 的字型範圍檔也以行內方式執行，所以在這類檢視器中，公式不需要網路。\n要把簡報發布成 Claude 成品（檔案必須小到 Agent 讀得完），請改用 Claude 成品版：它從 CDN 載入函式庫，不內嵌。",
+    "text": "限制\n\n穩定優先於大小。 檔案內嵌 MathJax NewCM 的每一個字型範圍，而不只是公式用到的範圍，所以每個公式在任何電腦、有沒有網路都用同一個字型顯示。字型約占 3 MB。兩種語言共用同一份字型、MathJax、主題和簡報程式，所以範例簡報的單檔總共是 7 到 8 MB。封裝器發現檔案超過 Claude 成品集 16 MiB 的上限時只會提醒，仍會寫出檔案；要放進成品集，請改用 Claude 成品版。\n是快照。 檔案是封裝當下的建置結果。要修改請改來源檔，再封裝一次。\n只接受雙語成對輸入。 封裝器不接受單語簡報（見上方流程）。單語簡報可以建置並作為一般頁面分享，但不能走這條流程。需要單語封裝請另提功能需求，不要複製假翻譯來湊成對。\n腳本在原始碼庫。 quarto add arfiligol/askr@v0.23.1 安裝的是 extension（兩種格式及其執行環境）。準備與封裝腳本在 Askr 原始碼庫，文件站也是用它們建置下載檔；安裝 extension 並不會取得這些腳本。\n建置環境。 資源準備與封裝目前需要 Quarto 1.11.9，以及 Python 3 與 npm。\n網路。 投影片連往外部網站的連結仍需要網路。\n\n\n在沙箱檢視器中檢視\n同一份檔案也能在沙箱檢視器（例如 Claude 成品集）中開啟。這類檢視器會擋下從 data: 網址載入的樣式表與 script、彈出視窗，以及連到其他網站的請求。因此封裝器把每份樣式表寫成 inline &lt;style&gt;，把 MathJax 的 boldsymbol 與 html 擴充以 inline script 執行並標示為已載入（不再下載任何東西），語音 Worker 則在檔案開啟時改由 blob: 網址啟動。若產出仍有從 data: 或 blob: 網址載入的樣式表或 script，封裝會失敗並說明原因。\n在這類檢視器中，版面、公式（含 \\class 強調色）、動畫，以及語言與主題控制都能使用。若檢視器也禁止 Worker，公式仍會排版，只是沒有語音描述。講者檢視需要彈出視窗，所以按鈕只會顯示提示；要帶講者備註放映，請直接用瀏覽器開啟檔案。檢視器也限制單檔不得超過 16 MiB，輸出超過時封裝器會警告。每個數學字型都以字型記錄內嵌在行內 &lt;style&gt; 裡，MathJax 的字型範圍檔也以行內方式執行，所以在這類檢視器中，公式不需要網路。\n要把簡報發布成 Claude 成品（檔案必須小到 Agent 讀得完），請改用 Claude 成品版：它從 CDN 載入函式庫，不內嵌。",
     "crumbs": [
       "文件",
       "製作簡報",
@@ -748,7 +748,7 @@
     "href": "slides/authoring-quarto.html#先播放第一份簡報",
     "title": "Quarto 專案",
     "section": "先播放第一份簡報",
-    "text": "先播放第一份簡報\n在空資料夾開啟終端機，安裝 Askr。後面的練習也沿用這個資料夾。\nquarto add arfiligol/askr@v0.23.0 --no-prompt\n在同一層建立 _quarto.yml，讓 Quarto 在建置子目錄裡的教材時也能找到 Askr。已有 Quarto 專案時，沿用原有設定。\nproject:\n  type: default\n在同一層建立 index.qmd，內容如下。\n---\ntitle: 兩道波相遇時\nformat:\n  askr-revealjs:\n    output-file: slides.html\n    slide-level: 2\n---\n\n## 兩道波何時相消？\n\n先請觀眾預測，再揭曉答案。\n\n## 相位差\n\n相位相差半個週期時，等振幅的兩道波會相消。\n執行 quarto render index.qmd，開啟 slides.html。確認封面和兩張內容頁都能正常切換。把 title 換成自己的問題，再建置一次。",
+    "text": "先播放第一份簡報\n在空資料夾開啟終端機，安裝 Askr。後面的練習也沿用這個資料夾。\nquarto add arfiligol/askr@v0.23.1 --no-prompt\n在同一層建立 _quarto.yml，讓 Quarto 在建置子目錄裡的教材時也能找到 Askr。已有 Quarto 專案時，沿用原有設定。\nproject:\n  type: default\n在同一層建立 index.qmd，內容如下。\n---\ntitle: 兩道波相遇時\nformat:\n  askr-revealjs:\n    output-file: slides.html\n    slide-level: 2\n---\n\n## 兩道波何時相消？\n\n先請觀眾預測，再揭曉答案。\n\n## 相位差\n\n相位相差半個週期時，等振幅的兩道波會相消。\n執行 quarto render index.qmd，開啟 slides.html。確認封面和兩張內容頁都能正常切換。把 title 換成自己的問題，再建置一次。",
     "crumbs": [
       "文件",
       "製作簡報",
@@ -1080,7 +1080,7 @@
     "href": "documents/writing.html",
     "title": "撰寫技術文件",
     "section": "",
-    "text": "安裝 Quarto，建立資料夾後，在資料夾中執行下列指令。\nquarto create-project . --type website\nquarto add arfiligol/askr@v0.23.0 --no-prompt\n在 _quarto.yml 將 HTML 格式設為 askr-html。網站導覽放在這個檔案，文章則寫在 index.qmd。\nproject:\n  type: website\nformat: askr-html",
+    "text": "安裝 Quarto，建立資料夾後，在資料夾中執行下列指令。\nquarto create-project . --type website\nquarto add arfiligol/askr@v0.23.1 --no-prompt\n在 _quarto.yml 將 HTML 格式設為 askr-html。網站導覽放在這個檔案，文章則寫在 index.qmd。\nproject:\n  type: website\nformat: askr-html",
     "crumbs": [
       "文件",
       "撰寫技術文件"
@@ -1091,7 +1091,7 @@
     "href": "documents/writing.html#建立專案",
     "title": "撰寫技術文件",
     "section": "",
-    "text": "安裝 Quarto，建立資料夾後，在資料夾中執行下列指令。\nquarto create-project . --type website\nquarto add arfiligol/askr@v0.23.0 --no-prompt\n在 _quarto.yml 將 HTML 格式設為 askr-html。網站導覽放在這個檔案，文章則寫在 index.qmd。\nproject:\n  type: website\nformat: askr-html",
+    "text": "安裝 Quarto，建立資料夾後，在資料夾中執行下列指令。\nquarto create-project . --type website\nquarto add arfiligol/askr@v0.23.1 --no-prompt\n在 _quarto.yml 將 HTML 格式設為 askr-html。網站導覽放在這個檔案，文章則寫在 index.qmd。\nproject:\n  type: website\nformat: askr-html",
     "crumbs": [
       "文件",
       "撰寫技術文件"
@@ -2137,7 +2137,7 @@
     "href": "documents/stories.html#開啟範例",
     "title": "製作互動故事",
     "section": "1. 開啟範例",
-    "text": "1. 開啟範例\n下載並解壓縮原始教材，在包含 _quarto.yml 的資料夾執行以下指令。\nquarto add arfiligol/askr@v0.23.0 --no-prompt\nquarto render\n開啟本機 _site/zh-TW/stories/waves.html，依序比較推導、講者演示、閱讀與探索。",
+    "text": "1. 開啟範例\n下載並解壓縮原始教材，在包含 _quarto.yml 的資料夾執行以下指令。\nquarto add arfiligol/askr@v0.23.1 --no-prompt\nquarto render\n開啟本機 _site/zh-TW/stories/waves.html，依序比較推導、講者演示、閱讀與探索。",
     "crumbs": [
       "文件",
       "製作互動故事"
@@ -2563,7 +2563,7 @@
     "href": "slides/authoring-motion.html#wave-exercise",
     "title": "動畫與縮時回放",
     "section": "練習改變第二步的角度",
-    "text": "練習改變第二步的角度\n\n播放範例，按三次右方向鍵。先看到合成波，再看到相位差變成 90°、180°。\n下載教材，解壓縮後在含有 _quarto.yml 的目錄執行 quarto add arfiligol/askr@v0.23.0 --no-prompt。\n在 zh-TW/slides/waves/index.qmd 的 #motion 投影片找到三個 .askr-cue。它們依序觸發同一資料夾裡 interference.js 的 step(k)。把 [0,0,90,180] 改為 [0,0,120,180]。\n回到教材根目錄執行 quarto render，開啟 _site/zh-TW/slides/waves/slides.html#/motion。第二次按鍵後應顯示 120°，合成振幅為 1.00 A，第三次仍為 0.00 A。同步修正講者備註裡的角度說明。",
+    "text": "練習改變第二步的角度\n\n播放範例，按三次右方向鍵。先看到合成波，再看到相位差變成 90°、180°。\n下載教材，解壓縮後在含有 _quarto.yml 的目錄執行 quarto add arfiligol/askr@v0.23.1 --no-prompt。\n在 zh-TW/slides/waves/index.qmd 的 #motion 投影片找到三個 .askr-cue。它們依序觸發同一資料夾裡 interference.js 的 step(k)。把 [0,0,90,180] 改為 [0,0,120,180]。\n回到教材根目錄執行 quarto render，開啟 _site/zh-TW/slides/waves/slides.html#/motion。第二次按鍵後應顯示 120°，合成振幅為 1.00 A，第三次仍為 0.00 A。同步修正講者備註裡的角度說明。",
     "crumbs": [
       "文件",
       "製作簡報",
@@ -2722,7 +2722,7 @@
     "href": "slides/delivery-artifact.html#make",
     "title": "Claude Artifacts",
     "section": "直接撰寫成品",
-    "text": "直接撰寫成品\n\n下載對應 Askr 版本的樣板。以下範例固定使用 0.23.0。\ncurl -fsSL -o talk-claude.html https://cdn.jsdelivr.net/npm/askr-slides@0.23.0/dist/artifact-template.html\n讀完樣板，填寫頁面描述並更新 &lt;title&gt;，再把 .reveal .slides 中的四個 &lt;section&gt; 換成自己的投影片，保留穩定的 ID、頁首路徑、頁尾問題與講者備註。投影片語法參考獨立 HTML 教學，動畫參考動態與時間軸。需要 Plotly 時，啟用固定版本的腳本。\nReveal.js、MathJax 與 Askr runtime 維持固定版本的 CDN 網址。依各自的教學另外撰寫 Quarto 與離線來源，再依離線流程封裝。\n比較各版本的投影片順序、標題、公式、圖表、備註與主題設定。在各自支援的檢視器測試互動。",
+    "text": "直接撰寫成品\n\n下載對應 Askr 版本的樣板。以下範例固定使用 0.23.1。\ncurl -fsSL -o talk-claude.html https://cdn.jsdelivr.net/npm/askr-slides@0.23.1/dist/artifact-template.html\n讀完樣板，填寫頁面描述並更新 &lt;title&gt;，再把 .reveal .slides 中的四個 &lt;section&gt; 換成自己的投影片，保留穩定的 ID、頁首路徑、頁尾問題與講者備註。投影片語法參考獨立 HTML 教學，動畫參考動態與時間軸。需要 Plotly 時，啟用固定版本的腳本。\nReveal.js、MathJax 與 Askr runtime 維持固定版本的 CDN 網址。依各自的教學另外撰寫 Quarto 與離線來源，再依離線流程封裝。\n比較各版本的投影片順序、標題、公式、圖表、備註與主題設定。在各自支援的檢視器測試互動。",
     "crumbs": [
       "文件",
       "製作簡報",
@@ -3314,7 +3314,20 @@
     "href": "usage/add-askr.html",
     "title": "安裝 Askr",
     "section": "",
-    "text": "目前版本為 0.23.0。文件使用 askr-html，簡報使用 askr-revealjs。\n安裝後的擴充套件位於 _extensions/arfiligol/askr。Askr 不會從 CDN 載入字型、圖示或樣式。\n若要升級，請安裝較新的標籤版本，並重新建置專案。將更新後的 _extensions 複本提交至專案。請重新安裝經審查的標籤版本，不要直接編輯 _extensions/arfiligol/askr 內的檔案。",
+    "text": "目前版本為 0.23.1。文件使用 askr-html，簡報使用 askr-revealjs。\n安裝後的擴充套件位於 _extensions/arfiligol/askr。Askr 不會從 CDN 載入字型、圖示或樣式。",
+    "crumbs": [
+      "文件",
+      "撰寫技術文件",
+      "網站設定",
+      "安裝 Askr"
+    ]
+  },
+  {
+    "objectID": "usage/add-askr.html#update",
+    "href": "usage/add-askr.html#update",
+    "title": "安裝 Askr",
+    "section": "讓 Askr 保持最新",
+    "text": "讓 Askr 保持最新\n建議在 GitHub 上的專案加入下面這個檔案。它每週比對一次專案裡的 Askr 和最新版；專案落後時，就開一張更新用的 pull request，附上新檔案，以及從你的版本到最新版改了什麼。\n# .github/workflows/update-askr.yml\nname: Update Askr\non:\n  schedule:\n    - cron: \"17 1 * * 1\" # 每週一 01:17（UTC）\n  workflow_dispatch:\njobs:\n  askr:\n    permissions:\n      contents: write\n      pull-requests: write\n    uses: arfiligol/askr/.github/workflows/update-askr.yml@main\n    with:\n      project: . # _extensions/ 所在的資料夾\n      # branch: develop # 更新要進的分支不是預設分支時才需要\n\n建議：讓它自己開 pull request。 到儲存庫的 Settings → Actions → General，開啟 Allow GitHub Actions to create and approve pull requests。沒有開啟時，它一樣會準備好分支，並附上連結讓你自己開。\n建議：先跑檢查再合併。 GitHub 會先擋住這些檢查，等有寫入權限的人按 Approve workflows to run 才開始跑。跑完後打開建好的網站看一下。\n要跳過某一版，關閉它的 pull request 就好。下一版會另外開一張。\n自己的樣式放在 Askr 資料夾外面。 更新會換掉整個 _extensions/arfiligol/askr，並列出你在裡面改過的檔案。\n太久沒動靜的專案會停止檢查。 公開儲存庫連續 60 天沒有活動時，GitHub 會停用定時工作，請到 Actions 分頁重新開啟。\n\n不使用 GitHub Actions 時，請用較新的標籤執行上方的 quarto add，重新建置專案，再提交更新後的 _extensions 複本。",
     "crumbs": [
       "文件",
       "撰寫技術文件",
@@ -3327,7 +3340,7 @@
     "href": "usage/add-askr.html#quarto-相容性",
     "title": "安裝 Askr",
     "section": "Quarto 相容性",
-    "text": "Quarto 相容性\nAskr 0.23.0 支援穩定版 Quarto &gt;=1.9.38 &lt;1.12。圖集與發布流程使用 Quarto 1.11.9。\n既有專案可先安裝 Quarto 1.11.9，用 quarto --version 確認版本。Mac 上的 Quarto 1.11 需要 macOS 12 或更新版本。接著執行上方的 Askr 安裝指令，再用 quarto preview 檢查網站。你也可以沿用支援範圍內的 Quarto 版本來更新 Askr。\n設定 respect-user-color-scheme: true 可依照讀者的系統偏好選擇配色。若使用 RequireJS 相容設定，請設定 smooth-scroll: false。這些是由使用專案選擇的選項；Askr 格式預設值不變。\n選用的 Logout 與圖片檢視器仍保留原有設定方式。設定與權責範圍請見受保護文件與登出及圖片檢視器。",
+    "text": "Quarto 相容性\nAskr 0.23.1 支援穩定版 Quarto &gt;=1.9.38 &lt;1.12。圖集與發布流程使用 Quarto 1.11.9。\n既有專案可先安裝 Quarto 1.11.9，用 quarto --version 確認版本。Mac 上的 Quarto 1.11 需要 macOS 12 或更新版本。接著執行上方的 Askr 安裝指令，再用 quarto preview 檢查網站。你也可以沿用支援範圍內的 Quarto 版本來更新 Askr。\n設定 respect-user-color-scheme: true 可依照讀者的系統偏好選擇配色。若使用 RequireJS 相容設定，請設定 smooth-scroll: false。這些是由使用專案選擇的選項；Askr 格式預設值不變。\n選用的 Logout 與圖片檢視器仍保留原有設定方式。設定與權責範圍請見受保護文件與登出及圖片檢視器。",
     "crumbs": [
       "文件",
       "撰寫技術文件",

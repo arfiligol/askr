@@ -2091,7 +2091,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">Sections</h2>
    
   <ul>
-  <li><a href="#quarto-compatibility" id="toc-quarto-compatibility" class="nav-link active" data-scroll-target="#quarto-compatibility">Quarto compatibility</a></li>
+  <li><a href="#update" id="toc-update" class="nav-link active" data-scroll-target="#update">Keep Askr up to date</a></li>
+  <li><a href="#quarto-compatibility" id="toc-quarto-compatibility" class="nav-link" data-scroll-target="#quarto-compatibility">Quarto compatibility</a></li>
   <li><a href="#optional-language-selector" id="toc-optional-language-selector" class="nav-link" data-scroll-target="#optional-language-selector">Optional language selector</a></li>
   <li><a href="#dense-scientific-pages" id="toc-dense-scientific-pages" class="nav-link" data-scroll-target="#dense-scientific-pages">Dense scientific pages</a></li>
   </ul>
@@ -2120,8 +2121,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p><code>0.23.0</code> is the current release. Use <code>askr-html</code> for documents and <a href="../slides/authoring-quarto.html"><code>askr-revealjs</code> for presentations</a>.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> add arfiligol/askr@v0.23.0 <span class="at">--no-prompt</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>0.23.1</code> is the current release. Use <code>askr-html</code> for documents and <a href="../slides/authoring-quarto.html"><code>askr-revealjs</code> for presentations</a>.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> add arfiligol/askr@v0.23.1 <span class="at">--no-prompt</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">project</span><span class="kw">:</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">type</span><span class="kw">:</span><span class="at"> website</span></span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -2137,10 +2138,36 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">respect-user-color-scheme</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
 <span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">smooth-scroll</span><span class="kw">:</span><span class="at"> </span><span class="ch">false</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>The installed copy lives at <code>_extensions/arfiligol/askr</code>. Askr does not fetch fonts, icons, or styles from a CDN.</p>
-<p>To move to a newer tag, install that tag and render the project again. Commit the updated <code>_extensions</code> copy. Reinstall a reviewed tag instead of editing files inside <code>_extensions/arfiligol/askr</code>.</p>
+<section id="update" class="level2">
+<h2 class="anchored" data-anchor-id="update">Keep Askr up to date</h2>
+<p>We recommend adding this file to a project on GitHub. Once a week it compares the project’s copy with the latest release. When the project is behind, it opens one pull request with the new files and the changes since your version.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># .github/workflows/update-askr.yml</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">name</span><span class="kw">:</span><span class="at"> Update Askr</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="fu">on</span><span class="kw">:</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">schedule</span><span class="kw">:</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="fu">cron</span><span class="kw">:</span><span class="at"> </span><span class="st">"17 1 * * 1"</span><span class="co"> # Mondays, 01:17 UTC</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">workflow_dispatch</span><span class="kw">:</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="fu">jobs</span><span class="kw">:</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">askr</span><span class="kw">:</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">permissions</span><span class="kw">:</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">contents</span><span class="kw">:</span><span class="at"> write</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">pull-requests</span><span class="kw">:</span><span class="at"> write</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">uses</span><span class="kw">:</span><span class="at"> arfiligol/askr/.github/workflows/update-askr.yml@main</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">with</span><span class="kw">:</span></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">project</span><span class="kw">:</span><span class="at"> .</span><span class="co"> # the folder that holds _extensions/</span></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a><span class="co">      # branch: develop # when updates go into another branch than the default one</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li><strong>Recommended: let it open the pull request.</strong> Turn on <strong>Allow GitHub Actions to create and approve pull requests</strong> in the repository’s <strong>Settings → Actions → General</strong>. Without it, the run still prepares the branch and links to the page where you open the pull request yourself.</li>
+<li><strong>Recommended: run the checks before merging.</strong> GitHub holds them until someone with write access chooses <strong>Approve workflows to run</strong>. Then open the built site.</li>
+<li><strong>Skip a release</strong> by closing its pull request. The next release opens a new one.</li>
+<li><strong>Keep your own styles outside the copy.</strong> The update replaces <code>_extensions/arfiligol/askr</code> and lists any file you edited there.</li>
+<li><strong>A quiet repository stops asking.</strong> GitHub turns off scheduled workflows in a public repository after 60 days without activity. Turn it on again in the <strong>Actions</strong> tab.</li>
+</ul>
+<p>Without GitHub Actions, run the <code>quarto add</code> command above with the newer tag, render the project and commit the updated <code>_extensions</code> copy.</p>
+</section>
 <section id="quarto-compatibility" class="level2">
 <h2 class="anchored" data-anchor-id="quarto-compatibility">Quarto compatibility</h2>
-<p>Askr 0.23.0 supports stable Quarto releases in <code>&gt;=1.9.38 &lt;1.12</code>. The Gallery and its publishing workflow use Quarto 1.11.9.</p>
+<p>Askr 0.23.1 supports stable Quarto releases in <code>&gt;=1.9.38 &lt;1.12</code>. The Gallery and its publishing workflow use Quarto 1.11.9.</p>
 <p>To upgrade an existing project, install <a href="https://github.com/quarto-dev/quarto-cli/releases/tag/v1.11.9">Quarto 1.11.9</a> and check it with <code>quarto --version</code>. Quarto 1.11 requires macOS 12 or later on Mac. Run the Askr install command above and use <code>quarto preview</code> to check your site. You can also upgrade Askr with the supported Quarto version you already use.</p>
 <p>Set <code>respect-user-color-scheme: true</code> to follow the reader’s system preference. Set <code>smooth-scroll: false</code> for consumers using the RequireJS compatibility setup. These remain consumer-selected options; Askr’s format defaults are unchanged.</p>
 <p>The optional Logout and image viewer retain their existing configuration. See <a href="../usage/protected-docs.html">Protected docs and logout</a> and <a href="../usage/image-viewer.html">Image viewer</a> for configuration and ownership boundaries.</p>
@@ -2148,26 +2175,26 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="optional-language-selector" class="level2">
 <h2 class="anchored" data-anchor-id="optional-language-selector">Optional language selector</h2>
 <p>Askr 0.10.0 adds an optional Header language selector. It is absent unless <code>askr.languages</code> is configured; all other defaults remain unchanged. Each language project sets its own <code>current</code> code. Askr follows configured links and does not infer a language from the URL or translate pages.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">askr</span><span class="kw">:</span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">languages</span><span class="kw">:</span></span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">current</span><span class="kw">:</span><span class="at"> en</span></span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">items</span><span class="kw">:</span></span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="fu">code</span><span class="kw">:</span><span class="at"> en</span></span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">label</span><span class="kw">:</span><span class="at"> English</span></span>
-<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">href</span><span class="kw">:</span><span class="at"> https://example.github.io/project/en/</span></span>
-<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="fu">code</span><span class="kw">:</span><span class="at"> zh-TW</span></span>
-<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">label</span><span class="kw">:</span><span class="at"> 繁體中文</span></span>
-<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">href</span><span class="kw">:</span><span class="at"> https://example.github.io/project/</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">askr</span><span class="kw">:</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">languages</span><span class="kw">:</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">current</span><span class="kw">:</span><span class="at"> en</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">items</span><span class="kw">:</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="fu">code</span><span class="kw">:</span><span class="at"> en</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">label</span><span class="kw">:</span><span class="at"> English</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">href</span><span class="kw">:</span><span class="at"> https://example.github.io/project/en/</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="fu">code</span><span class="kw">:</span><span class="at"> zh-TW</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">label</span><span class="kw">:</span><span class="at"> 繁體中文</span></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">href</span><span class="kw">:</span><span class="at"> https://example.github.io/project/</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Each entry needs a unique nonempty code, nonempty label and HTTPS URL or domain-root path. See <a href="../usage/languages.html">Language selector</a> for validation, accessibility and menu behavior.</p>
 </section>
 <section id="dense-scientific-pages" class="level2">
 <h2 class="anchored" data-anchor-id="dense-scientific-pages">Dense scientific pages</h2>
 <p>Use site-level <code>askr.reading-width: wide</code> for a 780px body base; <code>normal</code> keeps 630px. Both follow Askr’s responsive scaling and preserve native width escapes.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">askr</span><span class="kw">:</span></span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">reading-width</span><span class="kw">:</span><span class="at"> wide</span></span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">page-facts</span><span class="kw">:</span></span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="kw">{</span><span class="fu">key</span><span class="kw">:</span><span class="at"> node-role</span><span class="kw">,</span><span class="at"> </span><span class="fu">label</span><span class="kw">:</span><span class="at"> Role</span><span class="kw">}</span></span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="kw">{</span><span class="fu">key</span><span class="kw">:</span><span class="at"> reader-task</span><span class="kw">,</span><span class="at"> </span><span class="fu">label</span><span class="kw">:</span><span class="at"> Reader task</span><span class="kw">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">askr</span><span class="kw">:</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">reading-width</span><span class="kw">:</span><span class="at"> wide</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">page-facts</span><span class="kw">:</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="kw">{</span><span class="fu">key</span><span class="kw">:</span><span class="at"> node-role</span><span class="kw">,</span><span class="at"> </span><span class="fu">label</span><span class="kw">:</span><span class="at"> Role</span><span class="kw">}</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="kw">{</span><span class="fu">key</span><span class="kw">:</span><span class="at"> reader-task</span><span class="kw">,</span><span class="at"> </span><span class="fu">label</span><span class="kw">:</span><span class="at"> Reader task</span><span class="kw">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Pages keep flat front matter such as <code>node-role: Concept</code> and <code>reader-task: "Distinguish the modes and their response."</code>. Askr places set values below the description and preserves native author/date metadata. Unset values produce no facts row. See <a href="../components/tables.html">Tables</a>, <a href="../components/mathematics.html">Mathematics</a> and <a href="../usage/figures.html">Figures</a> for table classes, three-level Copy settings and the wide-figure utility.</p>
 <p>The prior compatibility checks for native grouped tabs and Sass changes are recorded in <a href="../VALIDATION.html">the validation receipt</a>.</p>
 
@@ -3306,7 +3333,7 @@ document.addEventListener('DOMContentLoaded', function () {
     </div>
   </div>
 </footer>
-<template id="askr-footer-credit"><span class="askr-footer-credit">Powered by <a href="https://arfiligol.github.io/askr/">Askr</a><span aria-hidden="true">·</span><a href="https://github.com/arfiligol/askr/releases/tag/v0.23.0" aria-label="Askr version 0.23.0">0.23.0</a></span></template>
+<template id="askr-footer-credit"><span class="askr-footer-credit">Powered by <a href="https://arfiligol.github.io/askr/">Askr</a><span aria-hidden="true">·</span><a href="https://github.com/arfiligol/askr/releases/tag/v0.23.1" aria-label="Askr version 0.23.1">0.23.1</a></span></template>
 <template id="askr-viewer-config" data-loop="true"></template>
 <template id="askr-language-config"><div class="askr-language-selector dropdown"><button class="askr-language-toggle dropdown-toggle" type="button" id="askr-language-toggle" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Language: English" title="Language: English"><svg aria-hidden="true" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg></button><ul class="dropdown-menu dropdown-menu-end askr-language-menu" aria-labelledby="askr-language-toggle" aria-label="Available languages"><li><a class="dropdown-item active" aria-current="true" data-askr-language-pair="same-path" href="/askr/" lang="en" hreflang="en"><span class="askr-language-label">English</span><span class="askr-language-marker"><span class="askr-language-check" aria-hidden="true">✓</span><span class="visually-hidden">Current</span></span></a></li><li><a class="dropdown-item" data-askr-language-pair="same-path" href="/askr/zh-TW/" lang="zh-TW" hreflang="zh-TW"><span class="askr-language-label">繁體中文</span><span class="askr-language-marker"></span></a></li></ul></div></template>
 <template id="askr-version-config" data-up="0"></template>
@@ -3315,7 +3342,7 @@ document.addEventListener('DOMContentLoaded', function () {
   "longTitle": "Interferometric Purcell Filter",
   "versions": [
     {
-      "label": "0.23.0",
+      "label": "0.23.1",
       "root": "/",
       "latest": true
     },
@@ -3338,46 +3365,6 @@ document.addEventListener('DOMContentLoaded', function () {
     {
       "label": "0.18.4",
       "root": "/v0.18.4/"
-    },
-    {
-      "label": "0.17.1",
-      "root": "/v0.17.1/"
-    },
-    {
-      "label": "0.16.2",
-      "root": "/v0.16.2/"
-    },
-    {
-      "label": "0.15.4",
-      "root": "/v0.15.4/"
-    },
-    {
-      "label": "0.14.0",
-      "root": "/v0.14.0/"
-    },
-    {
-      "label": "0.13.3",
-      "root": "/v0.13.3/"
-    },
-    {
-      "label": "0.12.1",
-      "root": "/v0.12.1/"
-    },
-    {
-      "label": "0.11.0",
-      "root": "/v0.11.0/"
-    },
-    {
-      "label": "0.10.0",
-      "root": "/v0.10.0/"
-    },
-    {
-      "label": "0.9.0",
-      "root": "/v0.9.0/"
-    },
-    {
-      "label": "0.3.0",
-      "root": "/v0.3.0/"
     }
   ]
 }

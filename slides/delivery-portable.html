@@ -2204,6 +2204,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">--deck-id</span> floating-2q1c-html <span class="dt">\</span></span>
 <span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>  <span class="at">--output</span> portable-deck.html</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>The <code>askr_repo</code> value points to an Askr checkout containing the packaging scripts. Set <code>--starting-locale zh-TW</code> to open the Traditional Chinese slides first.</p>
+<p>If you also host the editable pages, add <code>&lt;link rel="askr-portable-html" href="../portable-deck.html"&gt;</code> to the <code>&lt;head&gt;</code> of <code>en/index.html</code> and <code>zh-TW/index.html</code>. <strong>Export HTML</strong> in Presenter View then downloads the packaged file. Leave the link in when you package again: the packager drops it from the output, which is that file.</p>
 </section>
 <section id="starting-look" class="level3">
 <h3 class="anchored" data-anchor-id="starting-look">Choose the first look</h3>
@@ -2216,10 +2217,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="limits" class="level2">
 <h2 class="anchored" data-anchor-id="limits">Limits</h2>
 <ul>
-<li><strong>Stability over size.</strong> The file carries every MathJax NewCM font range, not only the ranges your formulas use, so each formula renders in the same font on any computer, with or without a network. That adds about 5 MB to the file. When the packager reports a file over the 16 MiB limit of Claude’s artifact gallery, it only warns and still writes the file; for the gallery use the <a href="../slides/delivery-artifact.html">Claude artifact build</a>.</li>
+<li><strong>Stability over size.</strong> The file carries every MathJax NewCM font range, not only the ranges your formulas use, so each formula renders in the same font on any computer, with or without a network. They take about 3 MB; a Gallery deck is 7 to 8 MB in total, because both languages share one copy of the fonts, MathJax, the theme and the deck’s scripts. When the packager reports a file over the 16 MiB limit of Claude’s artifact gallery, it only warns and still writes the file; for the gallery use the <a href="../slides/delivery-artifact.html">Claude artifact build</a>.</li>
 <li><strong>A snapshot.</strong> The file is the rendered source at packaging time. Edit the source and package again.</li>
 <li><strong>Bilingual pair only.</strong> The packager takes a bilingual pair, not a single-language deck (see the chain above). A single-language deck can be rendered and shared as an ordinary page, but it does not go through this chain. Request single-language packaging as a new feature rather than copying a placeholder translation.</li>
-<li><strong>Scripts live in a source checkout.</strong> <code>quarto add arfiligol/askr@v0.23.0</code> installs the extension (the two formats and their runtime). The prepare and package scripts live in an Askr source checkout, which is also where the Gallery builds its downloads; installing the extension does not give you them.</li>
+<li><strong>Scripts live in a source checkout.</strong> <code>quarto add arfiligol/askr@v0.23.1</code> installs the extension (the two formats and their runtime). The prepare and package scripts live in an Askr source checkout, which is also where the Gallery builds its downloads; installing the extension does not give you them.</li>
 <li><strong>Build machine.</strong> Asset preparation and packaging currently require Quarto 1.11.9 on the build machine, plus Python 3 and npm.</li>
 <li><strong>Network.</strong> Links from the slides to external websites still need an internet connection.</li>
 </ul>
@@ -3374,7 +3375,7 @@ document.addEventListener('DOMContentLoaded', function () {
     </div>
   </div>
 </footer>
-<template id="askr-footer-credit"><span class="askr-footer-credit">Powered by <a href="https://arfiligol.github.io/askr/">Askr</a><span aria-hidden="true">·</span><a href="https://github.com/arfiligol/askr/releases/tag/v0.23.0" aria-label="Askr version 0.23.0">0.23.0</a></span></template>
+<template id="askr-footer-credit"><span class="askr-footer-credit">Powered by <a href="https://arfiligol.github.io/askr/">Askr</a><span aria-hidden="true">·</span><a href="https://github.com/arfiligol/askr/releases/tag/v0.23.1" aria-label="Askr version 0.23.1">0.23.1</a></span></template>
 <template id="askr-viewer-config" data-loop="true"></template>
 <template id="askr-language-config"><div class="askr-language-selector dropdown"><button class="askr-language-toggle dropdown-toggle" type="button" id="askr-language-toggle" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Language: English" title="Language: English"><svg aria-hidden="true" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg></button><ul class="dropdown-menu dropdown-menu-end askr-language-menu" aria-labelledby="askr-language-toggle" aria-label="Available languages"><li><a class="dropdown-item active" aria-current="true" data-askr-language-pair="same-path" href="/askr/" lang="en" hreflang="en"><span class="askr-language-label">English</span><span class="askr-language-marker"><span class="askr-language-check" aria-hidden="true">✓</span><span class="visually-hidden">Current</span></span></a></li><li><a class="dropdown-item" data-askr-language-pair="same-path" href="/askr/zh-TW/" lang="zh-TW" hreflang="zh-TW"><span class="askr-language-label">繁體中文</span><span class="askr-language-marker"></span></a></li></ul></div></template>
 <template id="askr-version-config" data-up="0"></template>
@@ -3383,7 +3384,7 @@ document.addEventListener('DOMContentLoaded', function () {
   "longTitle": "Interferometric Purcell Filter",
   "versions": [
     {
-      "label": "0.23.0",
+      "label": "0.23.1",
       "root": "/",
       "latest": true
     },
@@ -3406,46 +3407,6 @@ document.addEventListener('DOMContentLoaded', function () {
     {
       "label": "0.18.4",
       "root": "/v0.18.4/"
-    },
-    {
-      "label": "0.17.1",
-      "root": "/v0.17.1/"
-    },
-    {
-      "label": "0.16.2",
-      "root": "/v0.16.2/"
-    },
-    {
-      "label": "0.15.4",
-      "root": "/v0.15.4/"
-    },
-    {
-      "label": "0.14.0",
-      "root": "/v0.14.0/"
-    },
-    {
-      "label": "0.13.3",
-      "root": "/v0.13.3/"
-    },
-    {
-      "label": "0.12.1",
-      "root": "/v0.12.1/"
-    },
-    {
-      "label": "0.11.0",
-      "root": "/v0.11.0/"
-    },
-    {
-      "label": "0.10.0",
-      "root": "/v0.10.0/"
-    },
-    {
-      "label": "0.9.0",
-      "root": "/v0.9.0/"
-    },
-    {
-      "label": "0.3.0",
-      "root": "/v0.3.0/"
     }
   ]
 }
