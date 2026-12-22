@@ -10,7 +10,7 @@ description: 以同一份 Quarto 教材建置 Askr 文章與簡報。
 在空資料夾開啟終端機，安裝 Askr。後面的練習也沿用這個資料夾。
 
 ```bash
-quarto add arfiligol/askr@v0.23.0 --no-prompt
+quarto add arfiligol/askr@v0.23.1 --no-prompt
 ```
 
 在同一層建立 `_quarto.yml`，讓 Quarto 在建置子目錄裡的教材時也能找到 Askr。已有 Quarto 專案時，沿用原有設定。

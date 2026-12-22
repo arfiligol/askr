@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check that the versions and hashes Askr repeats across files agree.
+"""Check that the facts Askr repeats across files agree.
 
 Askr states its release version, its Quarto build version and its supported
 Quarto range in many places: the extension metadata, the version manifest,
@@ -11,6 +11,10 @@ Verify workflow runs this check on every pull request.
 The npm package `askr-slides` (`packages/askr-slides/`) carries the Askr version
 too, and its `dist/` is built, not committed; `check_npm_package` keeps the
 manifest, the license copy, the ignore rule and the template's version pins honest.
+
+Two lists are checked against the files themselves: each slide deck is registered
+everywhere a reader or a script looks for it, and `AGENTS.md` names each part of
+the repository.
 
 Each fact has one authority, and every other statement of it is compared with
 that authority. Each mismatch is printed as `path:line: message`. The check
@@ -44,6 +48,12 @@ DIST_IGNORE_RULE = f"/{PACKAGE_DIRECTORY}/dist/"
 CHANGELOG = "CHANGELOG.md"
 ASSET_MANIFEST = "ASSET_MANIFEST.md"
 HISTORY_FILES = frozenset({CHANGELOG, "VALIDATION.md", "PLAN.md"})
+REPOSITORY_MAP = "AGENTS.md"
+VERSION_PAGE = "usage/versions.qmd"
+ARCHIVED_SERIES_KEPT = 5  # the versions page promises this number
+THUMBNAIL_SCRIPT = "_scripts/build_example_thumbnails.py"
+THUMBNAILS = "slides/assets/examples"
+SITES = ("", "zh-TW/")  # the English site and its Traditional Chinese twin
 RELEASE = r"\d+\.\d+\.\d+"
 
 # Docs also say "Askr 0.12.0 introduced ...", which stays true after a
@@ -102,6 +112,9 @@ def main() -> int:
         *check_quarto_supported_range(),
         *check_asset_manifest(),
         *check_npm_package(),
+        *check_archived_sites(),
+        *check_slide_decks(),
+        *check_repository_map(),
     ]
     for problem in problems:
         print(problem)
@@ -109,7 +122,8 @@ def main() -> int:
         print(f"{len(problems)} consistency problem(s).", file=sys.stderr)
         return 1
     print(
-        "Askr version, Quarto version, Quarto range, asset hashes and the npm package agree."
+        "Askr version, Quarto version, Quarto range, asset hashes, the npm package, "
+        "archived sites, slide deck registrations and the repository map agree."
     )
     return 0
 
@@ -222,6 +236,111 @@ def check_npm_package() -> list[str]:
             for match in re.finditer(rf"@{RELEASE}", text)
         ]
     return problems
+
+
+def check_archived_sites() -> list[str]:
+    """Check which releases keep a site, and that every list of them agrees.
+
+    A new series archives the previous site and retires the oldest, so the published
+    site stays about the same size and nobody has to remember old versions.
+    """
+    entries = json.loads((ROOT / VERSION_MANIFEST).read_text(encoding="utf-8"))
+    listed = [item["label"] for item in entries["versions"] if not item.get("latest")]
+    folders = {path.split("/")[1] for path in tracked_files("archives/*")}
+    problems = []
+    if len(listed) > ARCHIVED_SERIES_KEPT:
+        problems.append(
+            f"{VERSION_MANIFEST}:1: lists {len(listed)} archived sites; the Gallery "
+            f"keeps {ARCHIVED_SERIES_KEPT}, so retire {listed[-1]}"
+        )
+    if folders != {f"v{label}" for label in listed}:
+        problems.append(
+            f"{VERSION_MANIFEST}:1: archived sites differ from the folders in archives/: "
+            f"{', '.join(sorted(folders ^ {f'v{label}' for label in listed}))}"
+        )
+    row = re.compile(rf"^\| ({RELEASE}) \| `/v", re.M)
+    for site in SITES:
+        path = f"{site}{VERSION_PAGE}"
+        shown = row.findall((ROOT / path).read_text(encoding="utf-8"))
+        if shown != listed:
+            problems.append(
+                f"{path}:1: the table shows {', '.join(shown)}; "
+                f"{VERSION_MANIFEST} lists {', '.join(listed)}"
+            )
+    return problems
+
+
+def check_slide_decks() -> list[str]:
+    """Check that each slide deck is registered in every place of the Gallery.
+
+    A deck is a folder with `slides/<deck>/index.qmd`. Readers find it through its
+    example page, its card and the sidebar in both languages, and the thumbnail
+    script draws it. A place that misses one deck leaves it unreachable there, and
+    nothing else fails.
+    """
+    decks = {path.split("/")[1] for path in tracked_files("slides/*/index.qmd")}
+    pages = {Path(path).stem for path in tracked_files("slides/examples/*.qmd")}
+    return [
+        problem for name in sorted(decks | pages) for problem in deck_problems(name)
+    ]
+
+
+def deck_problems(name: str) -> list[str]:
+    """List the places that do not register one deck or example page."""
+    problems = []
+    files = [f"{THUMBNAILS}/{name}-{shot}.webp" for shot in thumbnail_shots()]
+    entries = [(THUMBNAIL_SCRIPT, rf'ExampleDeck\(\s*"{re.escape(name)}"')]
+    for site in SITES:
+        files.append(f"{site}slides/examples/{name}.qmd")
+        page = re.escape(f"examples/{name}.qmd")
+        entries.append((f"{site}slides/examples.qmd", rf"\]\({page}\)"))
+        entries.append((f"{site}_quarto.yml", rf"href: slides/{page}\s"))
+    problems += [
+        f"{path}:1: missing; slide deck {name} needs it"
+        for path in files
+        if not (ROOT / path).is_file()
+    ]
+    problems += [
+        f"{path}:1: does not register slide deck {name}"
+        for path, pattern in entries
+        if not re.search(pattern, (ROOT / path).read_text(encoding="utf-8"))
+    ]
+    return problems
+
+
+def thumbnail_shots() -> list[str]:
+    """Name the thumbnails of one deck: card and cover, per language and mode."""
+    return [
+        f"{kind}-{locale}-{mode}"
+        for kind in ("slide", "cover")
+        for locale in ("en", "zh-TW")
+        for mode in ("light", "dark")
+    ]
+
+
+def check_repository_map() -> list[str]:
+    """Check that AGENTS.md names each part a contributor would look for.
+
+    The parts are the top-level entries, each file of the extension, each build
+    script and each folder under `slides/`. A new one without a line in the map
+    leaves the next reader to work out what it is.
+    """
+    text = (ROOT / REPOSITORY_MAP).read_text(encoding="utf-8")
+    parts = set()
+    for path in tracked_files():
+        folders = path.split("/")
+        if folders[0] in ("_scripts", "slides") or path.startswith(
+            f"{EXTENSION_DIRECTORY}/"
+        ):
+            depth = 3 if folders[0] == "_extensions" else 2
+            parts.add("/".join(folders[:depth]))
+        parts.add(folders[0])
+    return [
+        f"{REPOSITORY_MAP}:1: the repository map does not name {part}"
+        for part in sorted(parts)
+        if not part.startswith(".")
+        and not re.search(rf"(?<![\w-]){re.escape(Path(part).name)}(?![\w-])", text)
+    ]
 
 
 def asset_row_problems(row: AssetRow) -> list[str]:

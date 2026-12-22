@@ -34,6 +34,9 @@ jobs:
       - name: Build and verify standalone slide downloads
         run: python3 _scripts/build_2q1c_portable.py
 
+      - name: Check that the site fits GitHub Pages
+        run: python3 _scripts/check_site_size.py
+
       # The npm package askr-slides is built from the extension; this keeps its
       # build and file list working on every PR (publishing is publish-npm.yml).
       - name: Build the npm package

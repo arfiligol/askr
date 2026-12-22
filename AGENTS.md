@@ -21,7 +21,7 @@ files below; files not named in `_extension.yml` are loaded by a Lua filter
 | --- | --- |
 | Theme SCSS | `qdk.scss` (light theme; defaults, tokens and all rules), `qdk-dark.scss` (dark overrides, loaded after `qdk.scss`) |
 | `include-in-header` | `theme-color.html` (theme-color meta, layout gate, Areas drawer behavior, theme runtime), `link-previews.html` (hover preview cards) |
-| `include-after-body` | `copy-controls.html` (code and math copy), `viewer-controls.html` (logout link), `footer-links.html` (credit in the footer), `language-controls.html` (language selector behavior) |
+| `include-after-body` | `copy-controls.html` (code and math copy), `viewer-controls.html` (logout link), `graph-view.html` (the concept graph: direct relations in the article, the full graph in a dialog, from site-provided JSON), `footer-links.html` (credit in the footer), `language-controls.html` (language selector behavior) |
 | Filters, in order | `mermaid-view.lua` (pre-ast; validates Mermaid blocks), `callout-title.lua` (post-render; drops the duplicate callout title attribute), `viewer-prepare.lua` (captures lightbox settings; registers `image-viewer.js` and `image-viewer.css`), `math-copy.lua` (copy source attributes on math), `link-preview-math.lua` (keeps the MathJax URL for previews), `reading.lua` (`askr.reading-width` and `askr.page-facts`; registers `reading.js`), `footer-credit.lua` (appends the package credit; reads the version from `_extension.yml`), `viewer-config.lua` (post-render; registers rendered figures), `language-config.lua` (post-render; language selector data), `version-config.lua` (post-render; embeds `askr-versions.json` for the version selector) |
 
 **Shortcodes**: `image-view.lua` (`{{< image-view >}}` inline and modal image views), `chart-view.lua` (`{{< chart-view >}}` trusted local HTML charts; registers `chart-viewer.js` and `chart-viewer.css`).
@@ -30,7 +30,7 @@ files below; files not named in `_extension.yml` are loaded by a Lua filter
 
 | Part | Files |
 | --- | --- |
-| Theme SCSS | `slides.scss` (slide palette, Reveal canvas, controls toolbar) on top of Reveal's `simple` |
+| Theme SCSS | `slides.scss` (slide palette, Reveal canvas, controls toolbar) on top of Quarto's own Reveal layer. No built-in theme (`simple`, `default`) sits in between: each imports web fonts Askr never uses |
 | `include-in-header` | `slides-theme-init.html` (reads `?theme=` and `?mode=`, sets the palette) |
 | `include-after-body` | `slides-controls.html` (toolbar), `slides-chrome.html` (footer label, slide chrome, and a Reveal re-layout when stretched media loads), `slides-motion.html` (step stages and the `AskrMotion` scripted-figure runtime), `slides-timeline.html` (the `askr-timeline` figure that replays an `askr-timeline/1` record), `slides-contents.html` (contents dialog), `slides-help.html` (help dialog), `slides-laser.html` (laser pointer), `slides-presenter.html` (presenter and receiver windows) |
 | Filter | `slides-mathjax.lua` (post-quarto; MathJax 4) |
@@ -49,6 +49,7 @@ files below; files not named in `_extension.yml` are loaded by a Lua filter
 | --- | --- | --- |
 | `askr_build.py` | Shared module: the checkout path (`ROOT`), every pinned third-party version (MathJax, NewCM, Reveal.js, Plotly, Quarto), the npm packages and assets pinned by hash, where each bundled license notice comes from (`LICENSE_NOTICE_SOURCES`), and the file helpers (hashing, copying, data URIs, listing tracked files) | imported by the other scripts; runs nothing itself |
 | `build_zh_tw.py` | Copies archives into `_site`, generates version manifests, copies the extension and shared assets into `zh-TW/`, then renders `zh-TW/` | `_quarto.yml` `post-render`, on full renders only |
+| `build_waves.py` | Renders the bilingual wave deck (`slides/waves/`) as a standalone Quarto project, so its page is the deck itself, and zips the matching article, story and deck as `documents/waves.zip` | `build_zh_tw.py` |
 | `build_2q1c_portable.py` | After `quarto render`: builds the bilingual offline slide file of each Gallery deck in `DECKS` (2Q1C, Ramsey, agent round, Purcell filter, S₂₁ linewidth, four-wave mixing, fields to a circuit) and the HTML starter zip, and adds the download links to the hosted slide pages | CI (`check-gallery.yml`, `publish-pages.yml`), manual |
 | `package_slides.py` | Packs the two Quarto Reveal outputs into one offline bilingual HTML file | `build_2q1c_portable.py`, `package_html_slides.py`, manual |
 | `package_html_slides.py` | Normalizes hand-written Reveal HTML pairs, then calls `package_slides.py` | manual (see `slides/delivery-portable.qmd`) |
@@ -58,8 +59,11 @@ files below; files not named in `_extension.yml` are loaded by a Lua filter
 | `build_chart_demo.py` | Rebuilds the public Plotly sine-curve demo from a hash-pinned npm tarball | manual (see `THIRD_PARTY.md`) |
 | `build_npm_slides.py` | Builds `packages/askr-slides/dist/`: the compiled slide theme and fonts, the eight `slides-*.html` fragments concatenated into `askr-slides.js`, the versioned artifact template, and the notices. Renders a one-slide deck with the pinned Quarto to get the theme | CI (`check-gallery.yml`, `publish-npm.yml`), `check_slide_motion.py`, manual |
 | `build_example_thumbnails.py` | After `quarto render` and `build_2q1c_portable.py`: screenshots each deck in its `EXAMPLES` from the real rendered decks, in each language and mode, and writes the WebP thumbnails in `slides/assets/examples/`: the representative slide at its final picture for the card, and the cover for the preview poster | manual, when a cover or a representative slide changes or an example is added (not in CI) |
-| `check_consistency.py` | Checks that the Askr version, Quarto build version and supported Quarto range agree across metadata, manifest, changelog, workflows, scripts and docs, that `ASSET_MANIFEST.md` hashes match, and that the `askr-slides` package (version, repository, files, license, ignored `dist/`, version-free template) is consistent | CI (`verify.yml`), manual |
+| `check_consistency.py` | Checks that each slide deck is registered in every place of the Gallery, that this file names each part of the repository, that the archived sites agree with every list of them and stay within the five series kept, that the Askr version, Quarto build version and supported Quarto range agree across metadata, manifest, changelog, workflows, scripts and docs, that `ASSET_MANIFEST.md` hashes match, and that the `askr-slides` package (version, repository, files, license, ignored `dist/`, version-free template) is consistent | CI (`verify.yml`), manual |
 | `check_slide_motion.py` | Opens the motion examples deck in headless Chromium and checks the lifecycle of `slides-motion.html` and `slides-timeline.html` (print pages, overview, scroll view, presenter previews, theme changes, touch, language switch, offline package, each Gallery single file in `VIEWER_DECKS` in a sandboxed viewer frame and from `file://`, and the artifact build: the directly authored template in a sandbox with versioned CDN request checks) | manual, optional (not in CI) |
+| `update_project.py` | Opens the pull request that moves a project to the latest Askr release: replaces its copy, names files edited there, quotes the changelog. Reads its state from the files and earlier pull requests, so a missed run needs no repair | `update-askr.yml`, in each project; `--dry-run` by hand |
+| `check_update_flow.py` | Walks `update_project.py`'s rule through every order of releases, runs, merges, declined updates and failures, and prints the shortest path to a broken promise | CI (`verify.yml`), manual |
+| `check_site_size.py` | Prints the size of each version in the built `_site` and fails when the total passes GitHub Pages' 1 GB | CI (`check-gallery.yml`, `publish-pages.yml`), manual |
 | `check_js_syntax.py` | Runs `node --check` on Askr's `.js` files and the inline `<script>` bodies of `_extensions/askr/*.html` and `html_starter/` | CI (`verify.yml`), manual |
 | `add_slides_export.lua` | Pandoc filter that adds the portable-export link to the hosted slide page | `build_2q1c_portable.py` |
 | `html_starter/` | Source of the editable HTML starter: `page.html`, `deck.css`, `slides/`, `README-standalone-authoring.md` | `build_html_starter.py` |
@@ -83,21 +87,24 @@ files below; files not named in `_extension.yml` are loaded by a Lua filter
 | --- | --- |
 | `_quarto.yml` | Site config: render list, navbar and sidebars, `post-render`, `resources`; the `askr-html` theme list and Gallery-only `gallery-assets.scss` |
 | `index.qmd`, `components.qmd`, `credits.qmd`, `license.qmd`, `notebook-output.qmd`, `404.qmd` | Top-level pages |
+| `home.css`, `home.js`, `home-opening.js` | The homepage's layout, its interactive wave, and the opening that turns one note into a document, a story and slides. Gallery only |
+| `documents/` | The Documents area: how to write a document, create a story and create slides, the reading sample (`reading.qmd`) and the wave article (`waves.qmd`) |
+| `stories/` | The Stories area: `waves.qmd` is the scroll-driven story that teaches the pattern; its script, styles and figures in `stories/assets/` belong to that example, not to the extension |
 | `usage/` | How consumers adopt Askr, one feature per page |
 | `components/` | One page per Askr component (headings, callouts, code, tables, viewers, ...), with `images/` and `references.bib` |
-| `slides/` | Slides area, in four parts: overview (`index.qmd`, with the write-by-deliver matrix) and examples (`examples.qmd`, a wall of one card per deck, and `examples/<deck>.qmd`, one page per deck; see [Add a Slides example](#add-a-slides-example)); writing (`authoring.qmd`, `authoring-quarto.qmd`, `authoring-html.qmd`, `authoring-motion.qmd`, `authoring-bilingual.qmd`); delivery (`delivery.qmd` compares formats, `delivery-site.qmd`, `delivery-portable.qmd` holds all packaging and offline content, `delivery-artifact.qmd` for Claude Artifacts and `delivery-sites.qmd` for ChatGPT Sites; each follows when to use, how to make it, limits, how to check); presenting (`controls.qmd`). A renamed page keeps its old URL through `aliases`; `floating-2q1c/` is the bilingual 2Q1C lesson deck and its assets; `motion-examples/` is the bilingual deck that runs the examples of `authoring-motion.qmd`; `ramsey/`, `purcell-filter/`, `s21-linewidth/`, `four-wave-mixing/` and `maxwell-circuit/` are bilingual flagship motion decks with their own figure scripts (`maxwell-circuit/` solves its fields in the page with its own 2D finite-element solver, `assets/field-solver.js`, checked by the by-hand `node slides/maxwell-circuit/check_solver.mjs`), and `deck-kit/` holds the figure helper (`figure-kit.js`: lifecycle, drawing, complex numbers, plot and slider helpers) and stylesheet (`deck.css`, including the predict-then-reveal panel) they share; `agent-round/` is the bilingual flagship time-lapse deck of one agent round, with `build_timeline.py`, the by-hand generator of its JSON from GitHub records; `assets/` holds the example pages' Gallery-only `examples.css`, `examples.js` (the click-to-load preview) and the thumbnails in `assets/examples/` (`build_zh_tw.py` copies the folder into `zh-TW/`) |
+| `slides/` | Slides area, in four parts: overview (`index.qmd`, with the write-by-deliver matrix) and examples (`examples.qmd`, a wall of one card per deck, and `examples/<deck>.qmd`, one page per deck; see [Add a Slides example](#add-a-slides-example)); writing (`authoring.qmd`, `authoring-quarto.qmd`, `authoring-html.qmd`, `authoring-layout.qmd`, `authoring-motion.qmd`, `authoring-bilingual.qmd`, `authoring-charts.qmd`); delivery (`delivery.qmd` compares formats, `delivery-site.qmd`, `delivery-portable.qmd` holds all packaging and offline content, `delivery-artifact.qmd` for Claude Artifacts and `delivery-sites.qmd` for ChatGPT Sites; each follows when to use, how to make it, limits, how to check); presenting (`controls.qmd`). A renamed page keeps its old URL through `aliases`; `floating-2q1c/` is the bilingual 2Q1C lesson deck and its assets; `motion-examples/` is the bilingual deck that runs the examples of `authoring-motion.qmd`; `waves/` is the short deck that pairs with the wave article and story; `ramsey/`, `purcell-filter/`, `s21-linewidth/`, `four-wave-mixing/` and `maxwell-circuit/` are bilingual flagship motion decks with their own figure scripts (`maxwell-circuit/` solves its fields in the page with its own 2D finite-element solver, `assets/field-solver.js`, checked by the by-hand `node slides/maxwell-circuit/check_solver.mjs`), and `deck-kit/` holds the figure helper (`figure-kit.js`: lifecycle, drawing, complex numbers, plot and slider helpers) and stylesheet (`deck.css`, including the predict-then-reveal panel) they share; `agent-round/` is the bilingual flagship time-lapse deck of one agent round, with `build_timeline.py`, the by-hand generator of its JSON from GitHub records; `assets/` holds the example pages' Gallery-only `examples.css`, `examples.js` (the click-to-load preview) and the thumbnails in `assets/examples/` (`build_zh_tw.py` copies the folder into `zh-TW/`) |
 | `gallery/` | Layout, rhythm and callout demonstration pages and the long-list page |
 | `notebooks/`, `_includes/` | Saved notebook output example and the shared cells pages include |
 | `examples/` | Consumer override example (`consumer-override.yml`, `styles.scss`) |
 | `docs/images/` | Images used by `README.md` |
 | `zh-TW/` | Traditional Chinese copy of the site, with its own `_quarto.yml`; rendered by `build_zh_tw.py`, which also copies the extension into it. Edit its pages by hand; do not edit the copied `zh-TW/_extensions/` |
-| `archives/` | Frozen builds of past releases, served under `/vX.Y.Z/`. Never edited |
+| `archives/` | Frozen builds of past releases, served under `/vX.Y.Z/`. Never edited. `build_zh_tw.py` publishes their pages but not their offline single-file decks: each is replaced by a page that points to the current version's. To retire a version, delete its folder and its entries in `askr-versions.json` and `usage/versions.qmd`; its tag keeps the source |
 | `askr-versions.json` | Single manifest of released versions and their roots; drives the version selector and which archives are copied |
 | `CHANGELOG.md` | Release notes per version |
 | `THIRD_PARTY.md`, `ASSET_MANIFEST.md` | Provenance and SHA-256 of bundled third-party material, rendered as Gallery pages |
 | `PLAN.md`, `VALIDATION.md` | Historical release records up to v0.14.0 (later release evidence lives in PRs); published as Gallery pages, not current rules |
 | `README.md` | Installation and maintenance guide for users |
-| `.github/workflows/` | `check-gallery.yml` (PRs into `develop` and `main`), `verify.yml` (lint, syntax and consistency checks; PRs into `develop` and `main`, push to `develop`), `issue-structure.yml` (the Issues a PR closes carry `ready` and hang under a Topic; every PR, except `develop` to `main`), `publish-pages.yml` (push to `main`), `publish-npm.yml` (GitHub Release published: publishes `askr-slides`; "Run workflow" dry-runs it); `pull_request_template.md` is the PR body template |
+| `.github/workflows/` | `check-gallery.yml` (PRs into `develop` and `main`), `verify.yml` (lint, syntax and consistency checks; PRs into `develop` and `main`, push to `develop`), `issue-structure.yml` (the Issues a PR closes carry `ready` and hang under a Topic; every PR, except `develop` to `main`), `publish-pages.yml` (push to `main`), `update-askr.yml` (called by projects that use Askr, from their own weekly schedule: opens their update pull request), `publish-npm.yml` (GitHub Release published: publishes `askr-slides`; "Run workflow" dry-runs it); `pull_request_template.md` is the PR body template |
 
 `AGENTS.md` is excluded from the render list in `_quarto.yml` so it does not become a Gallery page.
 
@@ -109,6 +116,8 @@ Each Gallery deck has one example page, `slides/examples/<deck>.qmd`, named afte
 2. Write the story line as one line per section of the deck's header path (`data-askr-header`): the section name as the deck shows it, then its second-level names, or its slide titles when it has none. Link each feature to the Write page that teaches it.
 3. Add a card with the deck's folder name as its `id` to `slides/examples.qmd` and its twin, and the page to the Examples section of the Slides sidebar in `_quarto.yml` and `zh-TW/_quarto.yml`.
 4. Add the deck and its representative slide to `EXAMPLES` in `_scripts/build_example_thumbnails.py`. The representative slide is the one the page's try button opens and the card shows, so pick a slide with a vivid figure. Render, run the script and commit the eight new thumbnails: `<deck>-slide-*` for the card and `<deck>-cover-*` for the preview poster.
+
+`check_consistency.py` fails while a deck folder misses its example pages, cards, sidebar entries, `EXAMPLES` entry or thumbnails, and names the file that lacks it.
 
 The preview loads the deck only when clicked, in the site's light or dark mode, and follows the site's toggle through the deck's own light/dark button (`#askr-slides-mode`), checking that the mode took and trying again when one of the deck's dialogs closes. A single file ignores `?theme=` and `?mode=` and opens on its first slide, so its page explains its toolbar instead of a palette table.
 
@@ -136,6 +145,7 @@ Each check prints a problem as `path:line: message`. A release or a Quarto upgra
 python -m pip install jupyter ipykernel pyyaml   # Python 3.12
 quarto render                                     # Quarto 1.11.9, as pinned in askr_build.py and the workflows
 python3 _scripts/build_2q1c_portable.py
+python3 _scripts/check_site_size.py
 ```
 
 `quarto render` also runs `build_zh_tw.py` (post-render) and executes the notebook cells in the pages. A change to SCSS, filters or scripts is checked by rendering before and after and comparing the files in `_site`.
@@ -172,6 +182,27 @@ The workflow skips the publish, with a log line, when `npm view askr-slides@<ver
 4. Later releases publish automatically when the GitHub Release is published.
 
 jsDelivr serves a version only after it is published, so publish before announcing a deck that pins it.
+
+## Releasing, and keeping projects up to date
+
+No step depends on one person, agent or session remembering it. Whoever prepares a release follows the list; a skipped step fails a check, or the next run makes up for it.
+
+| What could be forgotten | What catches it |
+| --- | --- |
+| A version stated in one of about twenty files | `check_consistency.py` names each stale copy |
+| A deck, script or folder that no list mentions | `check_consistency.py` |
+| Retiring the oldest archived site | `check_consistency.py`: at most five archived series, and the manifest, `archives/` and both version tables agree |
+| A site too large for GitHub Pages | `check_site_size.py`, before publishing |
+| Publishing the npm package | `publish-npm.yml`, on the GitHub Release |
+| Telling projects about a release | `update-askr.yml`: each project compares itself with the latest release every week and opens its own pull request |
+
+Askr keeps no list of the projects that use it and no access to them. A project joins by adding the workflow file in [Add Askr](usage/add-askr.qmd#update), and its own maintainers review and merge the update. When a release needs work in projects, say it first in the changelog entry: `update_project.py` quotes that entry in every pull request.
+
+To prepare a release:
+
+1. In one PR into `develop`: set the version in `_extensions/askr/_extension.yml`, then every copy `check_consistency.py` names; date the changelog's `Unreleased` section.
+2. For a new `X.Y` series, copy the published site of the previous one from `gh-pages` into `archives/vX.Y.Z/` without its own archived versions, and delete the oldest archive. Update `askr-versions.json` and both `usage/versions.qmd` pages.
+3. Promote, tag and publish as in Branches and delivery.
 
 ## Branches and delivery
 

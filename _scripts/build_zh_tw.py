@@ -10,9 +10,19 @@ from askr_build import ROOT, copy_required
 from build_waves import build_waves
 
 
-PUBLIC_SITE_PREFIX = "/askr/"
-ZH_TW_MIN_VERSION = (0, 14, 0)
-LEGACY_ARCHIVE = "v0.3.0"
+# Offline single-file decks, 18 to 20 MB each, sit here in an archived site.
+OFFLINE_DECKS = "slides/assets/*.html"
+EXAMPLES_URL = "https://arfiligol.github.io/askr/{locale}slides/examples.html"
+RETIRED_DECK_PAGE = """<!doctype html>
+<html lang="{lang}">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<style>body{{font:1.1rem/1.7 system-ui,sans-serif;max-width:34rem;margin:20vh auto;padding:0 1.5rem;color-scheme:light dark}}</style>
+<h1>{title}</h1>
+<p>{text} <a href="{url}">{link}</a></p>
+</html>
+"""
 
 
 def archived_sites(manifest: dict) -> tuple[str, ...]:
@@ -53,7 +63,36 @@ def version_manifest() -> dict:
 
 def copy_archives(output: Path, archives: tuple[str, ...]) -> None:
     for archive in archives:
-        copy_required(ROOT / "archives" / archive, output / archive)
+        site = output / archive
+        copy_required(ROOT / "archives" / archive, site)
+        for locale in ("", "zh-TW/"):
+            for deck in sorted(site.glob(locale + OFFLINE_DECKS)):
+                deck.write_text(retired_deck_page(archive, locale), encoding="utf-8")
+
+
+def retired_deck_page(archive: str, locale: str) -> str:
+    """Say where to get an offline deck that an archived page still links to.
+
+    An archived site keeps its pages, not its offline decks: those alone would
+    put the published site over GitHub Pages' limit. The original files stay in
+    `archives/`.
+    """
+    url = EXAMPLES_URL.format(locale=locale)
+    if locale:
+        return RETIRED_DECK_PAGE.format(
+            lang="zh-TW",
+            title="這份離線簡報已不在舊版網站提供",
+            text=f"Askr {archive} 的網站只保留頁面。",
+            url=url,
+            link="到目前版本下載離線簡報",
+        )
+    return RETIRED_DECK_PAGE.format(
+        lang="en",
+        title="This offline deck is no longer kept here",
+        text=f"The Askr {archive} site keeps its pages only.",
+        url=url,
+        link="Download the offline decks of the current version",
+    )
 
 
 def relative_site_root(archive: str, root: str) -> str:
@@ -74,8 +113,6 @@ def generate_archive_manifests(
     output: Path, source: dict, archives: tuple[str, ...]
 ) -> None:
     for archive in archives:
-        if archive == LEGACY_ARCHIVE:
-            continue
         modern = copy.deepcopy(source)
         for item in modern["versions"]:
             root = relative_site_root(archive, item["root"])
@@ -86,35 +123,10 @@ def generate_archive_manifests(
                 item.pop("root", None)
         write_manifest(output / archive / "askr-versions.json", modern)
 
-    if LEGACY_ARCHIVE not in archives:
-        return
-
-    # The frozen 0.3 selector matches origin-root paths and resolves fixed hrefs
-    # from the origin. Supply its repository prefix without changing its HTML.
-    legacy = copy.deepcopy(source)
-    for item in legacy["versions"]:
-        suffix = item["root"].strip("/")
-        root = PUBLIC_SITE_PREFIX + (suffix + "/" if suffix else "")
-        item["root"] = root
-        item["href"] = root
-    write_manifest(output / LEGACY_ARCHIVE / "askr-versions.json", legacy)
-
 
 def stable_version(label: str) -> tuple[int, int, int] | None:
     match = re.fullmatch(r"(\d+)\.(\d+)\.(\d+)", label)
     return tuple(map(int, match.groups())) if match else None
-
-
-def zh_tw_manifest(source: dict) -> dict:
-    """Build a language-local manifest from the root manifest authority."""
-    manifest = copy.deepcopy(source)
-    manifest["versions"] = [
-        copy.deepcopy(item)
-        for item in source["versions"]
-        if (version := stable_version(str(item.get("label", "")))) is not None
-        and version >= ZH_TW_MIN_VERSION
-    ]
-    return manifest
 
 
 def zh_tw_target_root(item: dict) -> str:
@@ -123,7 +135,7 @@ def zh_tw_target_root(item: dict) -> str:
 
 
 def generate_zh_tw_manifest(path: Path, source: dict, site_root: str = "zh-TW") -> None:
-    manifest = zh_tw_manifest(source)
+    manifest = copy.deepcopy(source)
     for item in manifest["versions"]:
         item["root"] = relative_site_root(site_root, zh_tw_target_root(item))
         item.pop("href", None)
@@ -133,17 +145,9 @@ def generate_zh_tw_manifest(path: Path, source: dict, site_root: str = "zh-TW") 
 def generate_archive_zh_tw_manifests(
     output: Path, source: dict, archives: tuple[str, ...]
 ) -> None:
-    """Write manifests only into copied modern archives that contain zh-TW."""
     for archive in archives:
-        if archive == LEGACY_ARCHIVE:
-            continue
-        site = output / archive / "zh-TW"
-        if not site.is_dir():
-            continue
-        version = stable_version(archive.removeprefix("v"))
-        if version is None or version < ZH_TW_MIN_VERSION:
-            continue
-        generate_zh_tw_manifest(site / "askr-versions.json", source, f"{archive}/zh-TW")
+        path = output / archive / "zh-TW/askr-versions.json"
+        generate_zh_tw_manifest(path, source, f"{archive}/zh-TW")
 
 
 def main() -> None:
@@ -166,20 +170,10 @@ def main() -> None:
     )
     for resource in ("home.js", "home-opening.js", "home.css", "stories/assets"):
         copy_required(ROOT / resource, child / resource)
-    for slide_assets in (
-        Path("slides/deck-kit"),
-        # The example pages' styles, preview script and cover thumbnails.
-        Path("slides/assets"),
-        Path("slides/floating-2q1c/assets"),
-        Path("slides/motion-examples/assets"),
-        Path("slides/ramsey/assets"),
-        Path("slides/agent-round/assets"),
-        Path("slides/purcell-filter/assets"),
-        Path("slides/s21-linewidth/assets"),
-        Path("slides/four-wave-mixing/assets"),
-        Path("slides/maxwell-circuit/assets"),
-    ):
-        copy_required(ROOT / slide_assets, child / slide_assets)
+    # What the decks share, the example pages' files, and each deck's own assets.
+    slides = ROOT / "slides"
+    for assets in (slides / "deck-kit", slides / "assets", *slides.glob("*/assets")):
+        copy_required(assets, child / assets.relative_to(ROOT))
     subprocess.run(["quarto", "render", str(child)], cwd=ROOT, check=True)
     build_waves()
 

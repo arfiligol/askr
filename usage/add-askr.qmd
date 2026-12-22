@@ -2,11 +2,11 @@
 title: "Add Askr"
 ---
 
-`0.23.0` is the current release. Use `askr-html` for documents and
+`0.23.1` is the current release. Use `askr-html` for documents and
 [`askr-revealjs` for presentations](../slides/authoring-quarto.qmd).
 
 ```bash
-quarto add arfiligol/askr@v0.23.0 --no-prompt
+quarto add arfiligol/askr@v0.23.1 --no-prompt
 ```
 
 ```yaml
@@ -29,13 +29,49 @@ format:
 The installed copy lives at `_extensions/arfiligol/askr`. Askr does not fetch
 fonts, icons, or styles from a CDN.
 
-To move to a newer tag, install that tag and render the project again. Commit
-the updated `_extensions` copy. Reinstall a reviewed tag instead of editing
-files inside `_extensions/arfiligol/askr`.
+## Keep Askr up to date {#update}
+
+We recommend adding this file to a project on GitHub. Once a week it compares the project's copy
+with the latest release. When the project is behind, it opens one pull request
+with the new files and the changes since your version.
+
+```yaml
+# .github/workflows/update-askr.yml
+name: Update Askr
+on:
+  schedule:
+    - cron: "17 1 * * 1" # Mondays, 01:17 UTC
+  workflow_dispatch:
+jobs:
+  askr:
+    permissions:
+      contents: write
+      pull-requests: write
+    uses: arfiligol/askr/.github/workflows/update-askr.yml@main
+    with:
+      project: . # the folder that holds _extensions/
+      # branch: develop # when updates go into another branch than the default one
+```
+
+- **Recommended: let it open the pull request.** Turn on **Allow GitHub Actions to
+  create and approve pull requests** in the repository's **Settings → Actions →
+  General**. Without it, the run still prepares the branch and links to the page
+  where you open the pull request yourself.
+- **Recommended: run the checks before merging.** GitHub holds them until someone
+  with write access chooses **Approve workflows to run**. Then open the built site.
+- **Skip a release** by closing its pull request. The next release opens a new one.
+- **Keep your own styles outside the copy.** The update replaces
+  `_extensions/arfiligol/askr` and lists any file you edited there.
+- **A quiet repository stops asking.** GitHub turns off scheduled workflows in a
+  public repository after 60 days without activity. Turn it on again in the
+  **Actions** tab.
+
+Without GitHub Actions, run the `quarto add` command above with the newer tag,
+render the project and commit the updated `_extensions` copy.
 
 ## Quarto compatibility
 
-Askr 0.23.0 supports stable Quarto releases in `>=1.9.38 <1.12`.
+Askr 0.23.1 supports stable Quarto releases in `>=1.9.38 <1.12`.
 The Gallery and its publishing workflow use Quarto 1.11.9.
 
 To upgrade an existing project, install [Quarto 1.11.9](https://github.com/quarto-dev/quarto-cli/releases/tag/v1.11.9)
