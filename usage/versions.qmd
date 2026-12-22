@@ -21,11 +21,6 @@ version and archive retention.
 | 0.15.4 | `/v0.15.4/` | Snapshot of the published 0.15.4 site |
 | 0.14.0 | `/v0.14.0/` | Snapshot of the published 0.14.0 site |
 | 0.13.3 | `/v0.13.3/` | Snapshot of the actual published 0.13.3 site |
-| 0.12.1 | `/v0.12.1/` | Snapshot of the actual published 0.12.1 site |
-| 0.11.0 | `/v0.11.0/` | Snapshot of the actual published 0.11.0 site |
-| 0.10.0 | `/v0.10.0/` | Snapshot of the actual published 0.10.0 site |
-| 0.9.0 | `/v0.9.0/` | Snapshot of the actual published 0.9.0 site |
-| 0.3.0 | `/v0.3.0/` | Frozen historical site |
 
 These paths are relative to the deployed site, so the same list works under a
 repository prefix such as `/askr/`. Askr's root `askr-versions.json` is the
@@ -48,12 +43,7 @@ menu begins at v0.14.0; older Chinese snapshots keep their frozen manifests.
     {"label": "0.16.2", "root": "/v0.16.2/"},
     {"label": "0.15.4", "root": "/v0.15.4/"},
     {"label": "0.14.0", "root": "/v0.14.0/"},
-    {"label": "0.13.3", "root": "/v0.13.3/"},
-    {"label": "0.12.1", "root": "/v0.12.1/"},
-    {"label": "0.11.0", "root": "/v0.11.0/"},
-    {"label": "0.10.0", "root": "/v0.10.0/"},
-    {"label": "0.9.0", "root": "/v0.9.0/"},
-    {"label": "0.3.0", "root": "/v0.3.0/"}
+    {"label": "0.13.3", "root": "/v0.13.3/"}
   ]
 }
 ```
@@ -132,14 +122,14 @@ the original destination. Modified clicks (Cmd/Ctrl-click or a new tab) and
 external URLs keep normal browser behavior, so the host's error page owns
 those cases.
 
-Each retained modern archive has a single archive-local `root` (`./`) for its
+Each archive has a single archive-local `root` (`./`) for its
 current-version marker; other version links open their configured homepages.
-The frozen 0.3.0 manifest uses origin-root paths and fixed links so navigation
-works under `/askr/`. This Gallery's build helper generates archive manifests
-from the root list without rewriting old HTML.
+This Gallery's build helper generates archive manifests from the root list
+without rewriting old HTML.
 
-This page is absent from the 0.3.0 snapshot. Selecting that version opens its
-homepage rather than a missing page.
+An archived site keeps its pages but not its offline single-file decks. Those
+links open a short page that points to the current version's downloads.
+Versions before 0.13 are retired; their source stays under the release tags.
 
 ## Publishing a new version
 

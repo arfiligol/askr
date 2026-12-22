@@ -5,6 +5,13 @@ derive from these entries; an Unreleased entry is not a published release.
 
 ## Unreleased
 
+### Removed
+
+- The documentation sites of 0.3.0, 0.9.0, 0.10.0, 0.11.0 and 0.12.1 are
+  retired. The remaining archived sites keep their pages; their offline
+  single-file decks now point to the current version's. The published site had
+  passed GitHub Pages' 1 GB limit. Release tags are unchanged.
+
 ## 0.23.0 — 2026-12-20
 
 ### Added

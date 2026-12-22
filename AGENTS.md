@@ -60,6 +60,7 @@ files below; files not named in `_extension.yml` are loaded by a Lua filter
 | `build_example_thumbnails.py` | After `quarto render` and `build_2q1c_portable.py`: screenshots each deck in its `EXAMPLES` from the real rendered decks, in each language and mode, and writes the WebP thumbnails in `slides/assets/examples/`: the representative slide at its final picture for the card, and the cover for the preview poster | manual, when a cover or a representative slide changes or an example is added (not in CI) |
 | `check_consistency.py` | Checks that the Askr version, Quarto build version and supported Quarto range agree across metadata, manifest, changelog, workflows, scripts and docs, that `ASSET_MANIFEST.md` hashes match, and that the `askr-slides` package (version, repository, files, license, ignored `dist/`, version-free template) is consistent | CI (`verify.yml`), manual |
 | `check_slide_motion.py` | Opens the motion examples deck in headless Chromium and checks the lifecycle of `slides-motion.html` and `slides-timeline.html` (print pages, overview, scroll view, presenter previews, theme changes, touch, language switch, offline package, each Gallery single file in `VIEWER_DECKS` in a sandboxed viewer frame and from `file://`, and the artifact build: the directly authored template in a sandbox with versioned CDN request checks) | manual, optional (not in CI) |
+| `check_site_size.py` | Prints the size of each version in the built `_site` and fails when the total passes GitHub Pages' 1 GB | CI (`check-gallery.yml`, `publish-pages.yml`), manual |
 | `check_js_syntax.py` | Runs `node --check` on Askr's `.js` files and the inline `<script>` bodies of `_extensions/askr/*.html` and `html_starter/` | CI (`verify.yml`), manual |
 | `add_slides_export.lua` | Pandoc filter that adds the portable-export link to the hosted slide page | `build_2q1c_portable.py` |
 | `html_starter/` | Source of the editable HTML starter: `page.html`, `deck.css`, `slides/`, `README-standalone-authoring.md` | `build_html_starter.py` |
@@ -91,7 +92,7 @@ files below; files not named in `_extension.yml` are loaded by a Lua filter
 | `examples/` | Consumer override example (`consumer-override.yml`, `styles.scss`) |
 | `docs/images/` | Images used by `README.md` |
 | `zh-TW/` | Traditional Chinese copy of the site, with its own `_quarto.yml`; rendered by `build_zh_tw.py`, which also copies the extension into it. Edit its pages by hand; do not edit the copied `zh-TW/_extensions/` |
-| `archives/` | Frozen builds of past releases, served under `/vX.Y.Z/`. Never edited |
+| `archives/` | Frozen builds of past releases, served under `/vX.Y.Z/`. Never edited. `build_zh_tw.py` publishes their pages but not their offline single-file decks: each is replaced by a page that points to the current version's. To retire a version, delete its folder and its entries in `askr-versions.json` and `usage/versions.qmd`; its tag keeps the source |
 | `askr-versions.json` | Single manifest of released versions and their roots; drives the version selector and which archives are copied |
 | `CHANGELOG.md` | Release notes per version |
 | `THIRD_PARTY.md`, `ASSET_MANIFEST.md` | Provenance and SHA-256 of bundled third-party material, rendered as Gallery pages |
@@ -136,6 +137,7 @@ Each check prints a problem as `path:line: message`. A release or a Quarto upgra
 python -m pip install jupyter ipykernel pyyaml   # Python 3.12
 quarto render                                     # Quarto 1.11.9, as pinned in askr_build.py and the workflows
 python3 _scripts/build_2q1c_portable.py
+python3 _scripts/check_site_size.py
 ```
 
 `quarto render` also runs `build_zh_tw.py` (post-render) and executes the notebook cells in the pages. A change to SCSS, filters or scripts is checked by rendering before and after and comparing the files in `_site`.
