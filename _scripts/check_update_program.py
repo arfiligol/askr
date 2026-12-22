@@ -86,8 +86,12 @@ REFUSED = {
         "plain file",
     ),
     "a linked changelog": (link_to("CHANGELOG.md", "private/secret.txt"), "plain file"),
-    "another version": (state_version("1.0.5"), "states version 1.0.5"),
-    "a pre-release": (state_version("1.1.0-rc.1"), "states version 1.1.0-rc.1"),
+    "another version": (state_version("1.0.5"), "states another version"),
+    "a pre-release": (state_version("1.1.0-rc.1"), "states another version"),
+    "a version over two lines": (
+        state_version("1.1.0\n  -rc.1"),
+        "states another version",
+    ),
 }
 
 
@@ -147,12 +151,16 @@ def install_problems(
 
 
 def retry_problems(folder: Path) -> list[str]:
-    """Push, fail to open the pull request, correct the tag, and run again.
+    """Push, fail to open the pull request, and run again on another branch.
 
-    The branch of the first run holds the old files, so the second must not use it.
+    In between, somebody edits the branch the first run left. The second run has to
+    propose the release on its own base, whatever that branch holds.
     """
     askr, project = make_askr(folder), make_project(folder)
     git(project, "init", "--quiet", "--initial-branch", "main")
+    commit(project)
+    git(project, "switch", "--quiet", "--create", "develop")
+    (project / "develop.md").write_text("only on develop\n")
     commit(project)
     remote = folder / "remote.git"
     git(folder, "clone", "--quiet", "--bare", str(project), str(remote))
@@ -161,22 +169,25 @@ def retry_problems(folder: Path) -> list[str]:
     (folder / "bin/gh").chmod(0o755)
     env = environment(folder / "bin") | {"GH_LOG": str(folder / "gh.log")}
 
-    def weekly_run(name: str) -> int:
-        git(folder, "clone", "--quiet", str(remote), name)
-        arguments = ("--release", TAG, "--project", str(folder / name))
+    def weekly_run(base: str) -> int:
+        checkout = folder / f"on-{base}"
+        git(folder, "clone", "--quiet", "--branch", base, str(remote), str(checkout))
+        arguments = ("--release", TAG, "--project", str(checkout))
         return run(askr, *arguments, env=env).returncode
 
-    first = weekly_run("first")
-    (askr / SOURCE / "theme.css").write_text("corrected\n")
-    commit(askr)
-    git(askr, "tag", "--force", "v1.1.0")
-    second = weekly_run("second")
-    opened = (folder / "gh.log").read_text().split()
-    branch = opened[opened.index("--head") + 1] if opened else "(none)"
-    theme = f"{branch}:{INSTALLED}/theme.css"
-    proposed = git(remote, "show", theme) if opened else ""
-    if (bool(first), second, proposed) != (True, 0, "corrected\n"):
-        return [f"retry: exits {first}, {second}; {branch} proposes {proposed!r}"]
+    branch = "askr/v1.1.0"
+    first = weekly_run("main")
+    git(folder, "clone", "--quiet", "--branch", branch, str(remote), "edited")
+    (folder / "edited" / INSTALLED / "theme.css").write_text("somebody's edit\n")
+    (folder / "edited/other.md").write_text("somebody's file\n")
+    commit(folder / "edited")
+    git(folder / "edited", "push", "--quiet", "origin", branch)
+    second = weekly_run("develop")
+    changed = git(remote, "diff", "--name-only", f"develop...{branch}").split()
+    theme = git(remote, "show", f"{branch}:{INSTALLED}/theme.css")
+    outside = [path for path in changed if not path.startswith(INSTALLED)]
+    if (bool(first), second, theme, outside) != (True, 0, RELEASED, []):
+        return [f"retry: exits {first}, {second}; proposes {changed} and {theme!r}"]
     return []
 
 
@@ -221,7 +232,8 @@ def make_askr(folder: Path, spoil: Callable[[Path], None] | None = None) -> Path
 def make_project(folder: Path) -> Path:
     """Make a project with 1.0.0 installed and its theme edited."""
     project = folder / "project"
-    write_copy(project / INSTALLED, "1.0.0", theme="body { color: mine }\n")
+    noted = "'1.0.0' # a note of the project"
+    write_copy(project / INSTALLED, noted, theme="body { color: mine }\n")
     return project
 
 

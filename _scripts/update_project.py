@@ -40,6 +40,13 @@ MANIFEST = "_extension.yml"
 PLAIN_FILE = "100644"  # Git's mode for a file that is no link and no program
 Version = tuple[int, int, int]
 RELEASE_REF = re.compile(r"refs/tags/v(\d+)\.(\d+)\.(\d+)")
+# The whole value, with or without quotes and a comment. YAML would join an indented
+# next line to it, so there must be none.
+VERSION_LINE = re.compile(
+    r"^version:[ \t]+([\"']?)(?P<version>\d+\.\d+\.\d+)\1[ \t]*(?:[ \t]#.*)?$"
+    r"(?!\n[ \t]+[^\s#])",
+    re.M,
+)
 
 
 @dataclass(frozen=True)
@@ -94,12 +101,9 @@ def main() -> int:
         return 0
     # The update goes into the branch the project was checked out on.
     base = run(args.project, "git branch --show-current")
-    # The name holds the commit: a branch left by a failed run is used again only
-    # for the very same files, also when a tag was moved in between.
-    branch = f"{BRANCH}{text(latest)}-{release.commit[:12]}"
-    if not branch_exists(args.project, branch):
-        write_extension(extension, release)
-        commit_and_push(args.project, branch, installed, latest)
+    branch = f"{BRANCH}{text(latest)}"
+    write_extension(extension, release)
+    commit_and_push(args.project, branch, installed, latest)
     number = open_pull_request(args.project, base, branch, latest, body)
     if number:
         close_outdated(args.project, earlier, f"Replaced by #{number}.")
@@ -194,25 +198,23 @@ def read_release(askr: Path, ref: str) -> Release:
         if path.startswith(f"{SOURCE}/"):
             files[path.removeprefix(f"{SOURCE}/")] = blob
     release = Release(askr, version_of(ref.removeprefix("refs/tags/v")), commit, files)
-    stated = stated_version(release.read(f"{SOURCE}/{MANIFEST}").decode())
-    if stated != text(release.version):
-        raise SystemExit(f"{ref} holds a manifest that states version {stated}")
+    if stated_version(release.read(f"{SOURCE}/{MANIFEST}").decode()) != release.version:
+        raise SystemExit(f"{ref} holds a manifest that states another version")
     return release
 
 
 # ---- Versions and files ----
 
 
-def stated_version(manifest: str) -> str:
-    """Return the whole `version` value of an extension's manifest."""
-    match = re.search(r"^version:[ \t]*(.*?)[ \t]*$", manifest, re.M)
-    return match.group(1).strip("\"'") if match else "(none)"
+def stated_version(manifest: str) -> Version | None:
+    """Return the version of a manifest, or None when it is not plainly `X.Y.Z`."""
+    match = VERSION_LINE.search(manifest)
+    return version_of(match["version"]) if match else None
 
 
 def version_of(value: str) -> Version:
-    if not re.fullmatch(r"\d+\.\d+\.\d+", value):
-        raise SystemExit(f"{value} is not the version of an Askr release")
-    return tuple(int(part) for part in value.split("."))
+    major, minor, patch = value.split(".")
+    return int(major), int(minor), int(patch)
 
 
 def text(version: Version) -> str:
@@ -224,7 +226,10 @@ def installed_version(extension: Path) -> Version:
     manifest = extension / MANIFEST
     if not manifest.is_file():
         raise SystemExit(f"No Askr in {extension}. Set the folder that holds it.")
-    return version_of(stated_version(manifest.read_text(encoding="utf-8")))
+    version = stated_version(manifest.read_text(encoding="utf-8"))
+    if version is None:
+        raise SystemExit(f"{manifest} does not state the version of an Askr release")
+    return version
 
 
 def edited_files(extension: Path, askr: Path, installed: Version) -> list[str] | None:
@@ -341,8 +346,7 @@ def update_pull_requests(project: Path) -> list[PullRequest]:
     found = []
     for item in json.loads(listing):
         match = re.fullmatch(
-            re.escape(BRANCH) + r"(\d+)\.(\d+)\.(\d+)(?:-[0-9a-f]+)?",
-            item["headRefName"],
+            re.escape(BRANCH) + r"(\d+)\.(\d+)\.(\d+)", item["headRefName"]
         )
         if match:
             version = tuple(int(part) for part in match.groups())
@@ -350,14 +354,15 @@ def update_pull_requests(project: Path) -> list[PullRequest]:
     return found
 
 
-def branch_exists(project: Path, branch: str) -> bool:
-    """A run that pushed and then failed to open its pull request left the branch."""
-    return bool(run(project, f"git ls-remote --heads origin refs/heads/{branch}"))
-
-
 def commit_and_push(
     project: Path, branch: str, installed: Version, latest: Version
 ) -> None:
+    """Push the update as one commit on the branch the project was checked out on.
+
+    This runs only while the branch has no pull request, so a branch that is there
+    already was left by a run that could not open one. It is replaced, not trusted:
+    it may start from another base or hold other files.
+    """
     run(project, f"git switch --quiet --create {branch}")
     # `--force`: many projects ignore *.html, which would leave out Askr's fragments.
     run(project, f"git add --force --all {INSTALLED}")
@@ -365,7 +370,7 @@ def commit_and_push(
     subprocess.run(
         ["git", "commit", "--quiet", "--message", message], cwd=project, check=True
     )
-    run(project, f"git push --quiet origin {branch}")
+    run(project, f"git push --quiet --force origin {branch}")
 
 
 def open_pull_request(
