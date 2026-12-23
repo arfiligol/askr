@@ -31,6 +31,12 @@ jobs:
       - name: Charts show the file their path opens
         run: python3 _scripts/check_chart_paths.py
 
+      # Uses the Google Chrome of the runner; only the Python package is installed.
+      - name: Viewers speak the language of their page
+        run: |
+          python -m pip install playwright==1.57.0
+          python _scripts/check_viewer_language.py
+
       - name: Render the Gallery
         run: quarto render
 

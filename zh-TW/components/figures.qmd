@@ -165,7 +165,7 @@ flowchart LR
   end
   subgraph reader["閱讀"]
     direction TB
-    article["圖表顯示於<br/>文章中"] --> open["選擇「檢視圖表」"] --> inspect["在浮動檢視器中<br/>縮放、平移或 Fit"] --> close["關閉並返回<br/>文章"]
+    article["圖表顯示於<br/>文章中"] --> open["選擇「檢視圖表」"] --> inspect["在浮動檢視器中<br/>縮放、平移或符合視窗"] --> close["關閉並返回<br/>文章"]
   end
   wrapper --> render
   publish --> article

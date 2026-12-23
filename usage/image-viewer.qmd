@@ -45,7 +45,7 @@ Or show only a button:
 
 Specify exactly one of `target` or `src`. Targets use the figure ID without `#`
 and must identify a single eligible image on the page. `label` defaults to
-`View image`; the `src` form has no caption. Paths are relative to the document.
+`View image`, or `檢視圖片` on a Chinese page; the `src` form has no caption. Paths are relative to the document.
 
 ## Inspect inline, then expand
 
@@ -115,7 +115,8 @@ flowchart LR
 :::
 ````
 
-`view-label` is optional and defaults to `View diagram`. The floating viewer
+`view-label` is optional and defaults to `View diagram`, or `檢視圖解` on a
+Chinese page. The floating viewer
 reuses the image viewer's zoom, pan and Fit controls, plus fullscreen where
 available and close with focus restoration.
 
