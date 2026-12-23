@@ -5,8 +5,12 @@
 // The theme shows a note as a footnote. Only a note that a word opens becomes a card
 // here, so a wrong ID leaves its text on the slide, and print keeps every note.
 //
-// The audience deck decides which card is open. A presenter preview asks for a change
-// with `askr:hint-request` and shows what slides-presenter.html passes back through
+// One state, one way to show it: `open` says which word of the current slide is open, and
+// `render` makes the slides match it. Whatever happens to the deck, `render` only runs
+// again, so no order of events needs a rule of its own. check_slide_hints.py tries them all.
+//
+// The audience deck holds the state. A presenter preview asks for a change with
+// `askr:hint-request` and gets the answer from slides-presenter.html through
 // `AskrHints.show`, so the presenter never sees a card the audience does not.
 (() => {
   const root = document.documentElement;
@@ -16,11 +20,10 @@
   const receiver = root.dataset.askrSlidesReceiver === "true" || query.has("receiver");
 
   // ---- Words and their notes ----
-  // Which card is open, and which note a word opens, is read from the slides every time:
-  // Reveal rebuilds them from HTML when it leaves its scroll view.
+  // Elements are looked up each time: Reveal rebuilds the slides from HTML when it leaves
+  // its scroll view.
   const HINT = "a[data-askr-hint]";
   const noteOf = (word) => document.getElementById(word.getAttribute("aria-controls"));
-  const openWord = () => slides.querySelector(`${HINT}[aria-expanded="true"]`);
 
   const findNote = (word) => {
     let id = word.getAttribute("href").replace(/^#\/?/, "");
@@ -54,7 +57,8 @@
   }
   if (query.has("print-pdf")) return;
 
-  // ---- One card at a time ----
+  // ---- The state and what the slides show ----
+  let open = null;  // position among the words of the current slide
   const inOverview = () => Boolean(window.Reveal?.isOverview?.());
   const wordsHere = () => Array.from(window.Reveal?.getCurrentSlide?.()?.querySelectorAll(HINT) ?? []);
   const canBeSeen = (word) => word.getClientRects().length > 0 && getComputedStyle(word).visibility === "visible";
@@ -82,47 +86,37 @@
     note.style.left = `${(left - origin.left) / scale}px`;
     note.style.top = `${(top - origin.top) / scale}px`;
   };
-  const announce = () => document.dispatchEvent(new CustomEvent("askr:hint-change"));
-  const setOpen = (word) => {
-    const before = openWord();
-    if (word === before) return;
-    if (before) {
-      before.setAttribute("aria-expanded", "false");
-      noteOf(before).removeAttribute("data-askr-open");
-    }
-    if (word) {
-      word.setAttribute("aria-expanded", "true");
-      noteOf(word).setAttribute("data-askr-open", "");
-      place(word);
-    }
-    announce();
-  };
-  const close = () => setOpen(null);
-  // The slide may have changed under the card: a step, the window size, a rebuilt slide.
-  const update = () => {
-    const word = openWord();
-    if (word && !receiver && !canBeSeen(word)) return close();
+  const render = () => {
+    const word = wordsHere()[open];
+    const note = word && noteOf(word);
+    for (const each of slides.querySelectorAll(HINT)) each.setAttribute("aria-expanded", String(each === word));
+    for (const each of slides.querySelectorAll("[data-askr-card]")) each.toggleAttribute("data-askr-open", each === note);
     if (word) place(word);
-    announce();
+  };
+  const setOpen = (index) => {
+    open = index;
+    render();
+    document.dispatchEvent(new CustomEvent("askr:hint-change"));
+  };
+  // Something happened to the deck: the card stays as long as its word can be seen.
+  const refresh = () => {
+    const word = wordsHere()[open];
+    setOpen(receiver || (word && canBeSeen(word)) ? open : null);
   };
 
   const AskrHints = {
-    /** Position of the open word among the words of its slide, or null. */
-    get index() {
-      const word = openWord();
-      return word ? wordsHere().indexOf(word) : null;
-    },
-    show(index) { setOpen(wordsHere()[index] ?? null); },
-    toggle(index) { this.show(index === this.index ? null : index); },
+    get index() { return open; },
+    show(index) { setOpen(wordsHere()[index] ? index : null); },
+    toggle(index) { this.show(index === open ? null : index); },
     /** Open the first card, then the next one, then none. Words not shown yet are left out. */
     next() {
       if (inOverview()) return;
-      const word = openWord();
-      const words = wordsHere().filter(canBeSeen);
-      const later = words.slice(words.indexOf(word) + 1);
-      setOpen(later.find((other) => !word || noteOf(other) !== noteOf(word)) ?? null);
+      const words = wordsHere();
+      const note = words[open] && noteOf(words[open]);
+      const later = words.findIndex((word, index) => index > (open ?? -1) && canBeSeen(word) && noteOf(word) !== note);
+      setOpen(later < 0 ? null : later);
     },
-    close
+    close() { setOpen(null); }
   };
   window.AskrHints = AskrHints;
 
@@ -146,7 +140,7 @@
     if (event.defaultPrevented || event.repeat || event.ctrlKey || event.metaKey || event.altKey) return;
     if (document.querySelector("dialog[open]") || inOverview()) return;
     if (event.target.closest?.("input, textarea, select, [contenteditable], .js-plotly-plot")) return;
-    const action = event.key.toLowerCase() === "i" ? "next" : event.key === "Escape" && openWord() ? "close" : null;
+    const action = event.key.toLowerCase() === "i" ? "next" : event.key === "Escape" && open !== null ? "close" : null;
     if (!action) return;
     event.preventDefault();
     event.stopPropagation();
@@ -154,17 +148,10 @@
   }, true);
 
   const followSlides = () => {
-    window.Reveal.on("slidechanged", close);
-    for (const name of ["fragmentshown", "fragmenthidden", "overviewhidden", "resize"]) window.Reveal.on(name, update);
-    // A step that fades a word out ends after its event.
-    slides.addEventListener("transitionend", update);
-    // Leaving the scroll view brings back the slides as they were on entering it, with the
-    // card that was open then. A card closes when slides are taken out or put in instead.
-    // (The overview moves only the backgrounds.)
-    new MutationObserver((changes) => {
-      const moved = changes.flatMap(({ addedNodes, removedNodes }) => [...addedNodes, ...removedNodes]);
-      if (moved.some((node) => node.nodeName === "SECTION")) close();
-    }).observe(slides, { childList: true });
+    window.Reveal.on("slidechanged", AskrHints.close);
+    for (const name of ["fragmentshown", "fragmenthidden", "overviewhidden", "resize"]) window.Reveal.on(name, refresh);
+    slides.addEventListener("transitionend", refresh);  // a step fades a word out after its event
+    new MutationObserver(refresh).observe(slides, { childList: true });  // scroll view: slides rebuilt
   };
   if (window.Reveal) followSlides();
   else window.addEventListener("load", () => window.Reveal && followSlides(), { once: true });

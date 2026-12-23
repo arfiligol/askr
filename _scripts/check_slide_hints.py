@@ -13,6 +13,11 @@ presenter window or the slide styles change:
 `askr-slides` artifact template, and opens both (needs npm). Requests to the CDN are
 answered from pinned packages, as in `check_slide_motion.py`.
 
+`explore` is the heart of it. It walks the running deck through every state it can reach
+and tries every action in each, so no order of actions is left for a reader to find.
+`promised` says what must come out, written from the guide and not from the runtime. The
+other checks cover what a state does not show: place, colors, print and the outputs.
+
 What must never happen: a card over the word it explains or outside the slide, a card
 left on the next slide, a card in one window of Presenter View only, or a note that
 can be neither seen nor opened.
@@ -23,6 +28,9 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from collections import deque
+from collections.abc import Callable
+from dataclasses import dataclass, replace
 from pathlib import Path
 
 from askr_build import ROOT
@@ -241,6 +249,263 @@ def word(note: str) -> str:
 
 def step(target: Page | Frame) -> int:
     return target.evaluate("Reveal.getIndices().f")
+
+
+# ---- Every order of actions ----
+
+
+@dataclass(frozen=True)
+class State:
+    """What a person can tell about the deck, read from the page."""
+
+    slide: str
+    step: int  # how many steps of the slide are shown
+    view: str  # slides, overview or scroll
+    open: int | None  # position of the open word on its slide
+    preview: str = "none"  # the view of the presenter's preview, when there is one
+
+
+@dataclass(frozen=True)
+class Words:
+    """The words of the current slide: which can be seen, and the note each opens."""
+
+    seen: tuple[int, ...]
+    notes: tuple[str, ...]
+
+
+Reading = tuple[State, Words, list[str]]  # and what is wrong whatever came before
+Possible = Callable[[State, Words], list[str]]
+
+READ = """() => {
+  const slide = Reveal.getCurrentSlide();
+  const words = [...slide.querySelectorAll("a.askr-preview[data-askr-hint]")];
+  const open = words.findIndex((word) => word.getAttribute("aria-expanded") === "true");
+  return {
+    state: { slide: slide.id, step: slide.querySelectorAll(".fragment.visible").length,
+      view: Reveal.isOverview() ? "overview" : Reveal.isScrollView() ? "scroll" : "slides",
+      open: open < 0 ? null : open },
+    seen: words.flatMap((word, i) => getComputedStyle(word).visibility === "visible" ? [i] : []),
+    notes: words.map((word) => word.getAttribute("aria-controls")),
+    marked: document.querySelectorAll("a.askr-preview[aria-expanded=true]").length,
+  };
+}"""
+
+
+# Slide and step. The two windows tell each other through messages, so it can lag.
+PLACE = """(() => { const slide = Reveal.getCurrentSlide();
+  return slide.id + " " + slide.querySelectorAll(".fragment.visible").length; })"""
+
+
+def read(target: Page | Frame) -> Reading:
+    """Read the state, and check that the slides show exactly what it says."""
+    page = target.evaluate(READ)
+    state = State(**page["state"])
+    words = Words(tuple(page["seen"]), tuple(page["notes"]))
+    faults = []
+    if page["marked"] != (state.open is not None):
+        faults.append(f"{page['marked']} words are marked as open")
+    shown = target.evaluate(CARD)
+    hidden = state.open is None or state.view == "overview"
+    if hidden and shown:
+        faults.append(f"shows {shown['note']}")
+    elif not hidden and (not shown or shown["note"] != words.notes[state.open]):
+        faults.append(f"shows {shown and shown['note']}")
+    elif not hidden and not (shown["one"] and shown["apart"]):
+        faults.append("covers the word or shows a second card")
+    elif not hidden and state.view == "slides" and not shown["inside"]:
+        faults.append("leaves the slide")
+    return state, words, faults
+
+
+def promised(before: State, action: str, words: Words, after: Reading) -> int | None:
+    """Return the word whose card has to be open after an action, by the guide."""
+    who, what, *which = action.split()
+    covered = before.view == "overview"
+    covered |= who == "presenter" and before.preview == "overview"
+    word = before.open
+    if what == "click":
+        word = None if int(which[0]) == before.open else int(which[0])
+    elif what == "I" and not covered:
+        start = -1 if before.open is None else before.open
+        now = None if before.open is None else words.notes[before.open]
+        later = (i for i in words.seen if i > start and words.notes[i] != now)
+        word = next(later, None)
+    elif what == "Esc" and not covered:
+        word = None
+    # A card goes with its slide and its word.
+    state, words_after, _ = after
+    return word if state.slide == before.slide and word in words_after.seen else None
+
+
+def explore(
+    read_deck: Callable[[], Reading], act: Callable[[str], None], possible: Possible
+) -> Check:
+    """Try every possible action in every state the deck can reach.
+
+    The walk goes on from where it is and takes the shortest known way to the next
+    untried action.
+    """
+    known: dict[State, Words] = {}
+    tried: dict[State, dict[str, State]] = {}
+    problems: list[str] = []
+    state, words, problems = read_deck()
+    while len(problems) < 5:
+        known[state] = words
+        action = next_action(state, known, tried, possible)
+        if action is None:
+            break
+        act(action)
+        after = read_deck()
+        faults = list(after[2])
+        expected = promised(state, action, words, after)
+        if after[0].open != expected:
+            faults.append(f"word {expected} should be open")
+        closing = state.open is not None and state.view != "overview"
+        if action == "audience Esc" and closing and after[0].view != state.view:
+            faults.append("Esc has to close the card first")
+        problems += [f"{state}, {action} -> {after[0]}: {fault}" for fault in faults]
+        tried.setdefault(state, {})[action] = after[0]
+        state, words = after[0], after[1]
+    size = f"{len(known)} states, {sum(map(len, tried.values()))} actions"
+    return Check(size, not problems, problems)
+
+
+def next_action(
+    start: State,
+    known: dict[State, Words],
+    tried: dict[State, dict[str, State]],
+    possible: Possible,
+) -> str | None:
+    """Return an untried action here, or the first one on the shortest way to one."""
+    queue: deque[tuple[State, str | None]] = deque([(start, None)])
+    passed = {start}
+    while queue:
+        state, first = queue.popleft()
+        done = tried.get(state, {})
+        for action in possible(state, known[state]):
+            if action not in done:
+                return first or action
+        for action, after in done.items():
+            if after not in passed and after in known:
+                passed.add(after)
+                queue.append((after, first or action))
+    return None
+
+
+def click_word(target: Page | Frame, position: str) -> None:
+    """Click a word by its position, also when the open card lies over it."""
+    target.evaluate(
+        """(i) => Reveal.getCurrentSlide()
+             .querySelectorAll("a.askr-preview[data-askr-hint]")[i].click()""",
+        int(position),
+    )
+
+
+def check_every_order(browser: Browser, url: str) -> Check:
+    """One window: words, steps, slides, the overview and the scroll view."""
+    first, last = "readout", "mistakes"
+    wide, narrow = VIEWPORT, {"width": 700, "height": 900}
+    keys = {"I": "i", "Esc": "Escape", "O": "o", "next": "ArrowRight"}
+    keys["back"] = "ArrowLeft"
+    address = f"{url}?scrollActivationWidth=900#/{first}"
+    with deck(browser, address, reduced=True) as (page, errors):
+
+        def possible(state: State, words: Words) -> list[str]:
+            clicks = [f"click {i}" for i in words.seen]
+            if state.view == "overview":
+                names = ["I", "Esc", "O", f"pick {first}", f"pick {last}"]
+            elif state.view == "scroll":
+                names = [*clicks, "I", "widen"]
+                names += ["Esc"] if state.open is not None else []
+            else:
+                names = [*clicks, "I", "Esc", "O", "narrow"]
+                names += ["next"] if state.slide == first else ["back"]
+                names += ["back"] if state.slide == first and state.step else []
+            return [f"audience {name}" for name in names]
+
+        def act(action: str) -> None:
+            what, *which = action.split()[1:]
+            if what == "click":
+                click_word(page, which[0])
+            elif what == "pick":
+                page.evaluate("(id) => document.getElementById(id).click()", which[0])
+            elif what in ("narrow", "widen"):
+                page.set_viewport_size(narrow if what == "narrow" else wide)
+                wait_until(
+                    page, f"Reveal.isScrollView() === {str(what == 'narrow').lower()}"
+                )
+            else:
+                page.keyboard.press(keys[what])
+            page.evaluate(
+                "() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)))"
+            )
+
+        found = explore(lambda: read(page), act, possible)
+    return Check(
+        f"every order of actions in one window ({found.name})",
+        found.passed and not errors,
+        {"problems": found.seen, "errors": errors},
+    )
+
+
+def check_every_order_with_presenter(browser: Browser, url: str) -> Check:
+    """Two windows: either one acts, and both show the same card."""
+    first = "readout"
+    keys = {"I": "i", "Esc": "Escape", "O": "o", "next": "ArrowRight"}
+    keys["back"] = "ArrowLeft"
+    with deck(browser, f"{url}#/{first}", reduced=True) as (page, errors):
+        with page.expect_popup() as popup:
+            page.click("#askr-slides-speaker")
+        window = popup.value
+        window.on("pageerror", lambda error: errors.append(str(error)[:200]))
+        ready_previews(window, "true")
+        preview, upcoming = (
+            window.query_selector(f"#{name}-slide iframe").content_frame()
+            for name in ("current", "upcoming")
+        )
+
+        def read_both() -> Reading:
+            state, words, faults = read(page)
+            # Slides reach the preview through messages; the card may not come later.
+            place = page.evaluate(PLACE)
+            preview.wait_for_function(f"{PLACE}() === '{place}'", timeout=8_000)
+            theirs, _, their_faults = read(preview)
+            faults += [f"preview: {fault}" for fault in their_faults]
+            if theirs.open != state.open:
+                faults.append(f"the preview has word {theirs.open} open")
+            if upcoming.evaluate(CARD):
+                faults.append("the preview of the next slide shows a card")
+            return replace(state, preview=theirs.view), words, faults
+
+        def possible(state: State, words: Words) -> list[str]:
+            clicks = [f"click {i}" for i in words.seen]
+            closes = ["Esc"] if state.open is not None else []
+            actions = [f"audience {name}" for name in (*clicks, "I", *closes)]
+            if state.preview == "overview":
+                return actions + [f"presenter {name}" for name in ("I", "Esc", "O")]
+            moves = ["next"] if state.slide == first else ["back"]
+            moves += ["back"] if state.slide == first and state.step else []
+            theirs = (*clicks, "I", *closes, "O", *moves)
+            return actions + [f"presenter {name}" for name in theirs]
+
+        def act(action: str) -> None:
+            who, what, *which = action.split()
+            place = page.evaluate(PLACE)
+            if what == "click":
+                click_word(page if who == "audience" else preview, which[0])
+            elif who == "audience":
+                page.keyboard.press(keys[what])
+            else:
+                window.keyboard.press(keys[what])
+            if what in ("next", "back"):
+                page.wait_for_function(f"{PLACE}() !== '{place}'", timeout=8_000)
+
+        found = explore(read_both, act, possible)
+    return Check(
+        f"every order of actions in two windows ({found.name})",
+        found.passed and not errors,
+        {"problems": found.seen, "errors": errors},
+    )
 
 
 # ---- Scenarios ----
@@ -469,28 +734,6 @@ def check_scroll_view(browser: Browser, url: str) -> Check:
     return Check("scroll view", passed, {"seen": seen, "errors": errors})
 
 
-def check_leaving_scroll_view(browser: Browser, url: str) -> Check:
-    """Reveal rebuilds the slides: no card comes back, and words still open their notes."""
-    wide, narrow = VIEWPORT, {"width": 700, "height": 900}
-    with deck(browser, f"{url}?scrollActivationWidth=900#/readout") as (page, errors):
-        page.keyboard.press("i")
-        seen = [card(page)]
-        page.set_viewport_size(narrow)
-        wait_until(page, "Reveal.isScrollView()")
-        seen.append(card(page))
-        page.set_viewport_size(wide)
-        wait_until(page, "!Reveal.isScrollView()")
-        page.wait_for_timeout(300)
-        seen.append(card(page))
-        page.click(word("why-loss"))
-        seen.append(card(page))
-        page.keyboard.press("Escape")
-        page.keyboard.press("i")
-        seen.append(card(page))
-    passed = seen == ["why-ratio", None, None, "why-loss", "why-ratio"] and not errors
-    return Check("leaving scroll view", passed, {"seen": seen, "errors": errors})
-
-
 def check_presenter(browser: Browser, url: str) -> Check:
     """Either window opens and closes the card in both; the next slide shows none."""
     with deck(browser, f"{url}#/readout") as (page, errors):
@@ -629,6 +872,8 @@ def check_artifact(browser: Browser, work: Path) -> Check:
 
 
 SCENARIOS = [
+    check_every_order,
+    check_every_order_with_presenter,
     check_opening,
     check_step_back,
     check_place,
@@ -638,7 +883,6 @@ SCENARIOS = [
     check_mistakes,
     check_print,
     check_scroll_view,
-    check_leaving_scroll_view,
     check_presenter,
 ]
 
