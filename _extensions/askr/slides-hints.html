@@ -82,14 +82,16 @@
     const above = word.top - gap - ceiling;
     const needed = note.getBoundingClientRect();
     const under = needed.height <= below || below >= above;
-    if (sheet) note.style.scale = Math.min(1, (floor - ceiling) / needed.height, (area.width - 2 * edge) / needed.width);
+    // `zoom`, not `scale`: a box that is laid out taller than the page is cut at its end.
+    const zoom = sheet ? Math.min(1, (floor - ceiling) / needed.height, (area.width - 2 * edge) / needed.width) : 1;
+    if (sheet) note.style.zoom = zoom;
     else note.style.maxHeight = `${(under ? below : above) / scale}px`;
     const card = note.getBoundingClientRect();
     const left = Math.max(area.left + edge, Math.min(word.left, area.right - edge - card.width));
     const beside = under ? word.bottom + gap : word.top - gap - card.height;
     const top = Math.max(ceiling, Math.min(beside, floor - card.height));
-    note.style.left = `${(left - origin.left) / scale}px`;
-    note.style.top = `${(top - origin.top) / scale}px`;
+    note.style.left = `${(left - origin.left) / scale / zoom}px`;
+    note.style.top = `${(top - origin.top) / scale / zoom}px`;
   };
   const render = () => {
     const words = allWords();

@@ -44,17 +44,25 @@
   const stillView = () => printView() || reducedMotion.matches || presenterPreview();
   const slideOf = (element) => element.closest("section");
 
+  // Reveal marks the fragments of every step so far .visible, live and on each printed page.
   // Fragments that share a data-fragment-index form one step.
-  const countSteps = (slide, selector) => {
+  const stepOf = (slide) => {
     const steps = new Set();
-    for (const fragment of slide?.querySelectorAll(selector) ?? []) steps.add(fragment.dataset.fragmentIndex ?? fragment);
+    for (const fragment of slide?.querySelectorAll(".fragment.visible") ?? []) steps.add(fragment.dataset.fragmentIndex ?? fragment);
     return steps.size;
   };
-  // Live and one printed page per fragment: the fragments Reveal shows (it marks
-  // them .visible on each page). A single printed page per slide marks only
-  // .fragment:not(.fade-out) visible, so that page is at the last step: all of them.
-  const allFragmentsShown = () => printView() && window.Reveal?.getConfig?.().pdfSeparateFragments === false;
-  const stepOf = (slide) => countSteps(slide, allFragmentsShown() ? ".fragment" : ".fragment.visible");
+
+  // One printed page per slide is the slide after its last step. Reveal only shows what the
+  // steps add there; what they take away, or show for one step, would stay as it was.
+  const finishSteps = (slide) => {
+    const fragments = [...slide.querySelectorAll(".fragment")];
+    const indexOf = (fragment) => Number(fragment.dataset.fragmentIndex);
+    const last = Math.max(...fragments.map(indexOf));
+    for (const fragment of fragments) {
+      fragment.classList.add("visible");
+      fragment.classList.toggle("current-fragment", indexOf(fragment) === last);
+    }
+  };
 
   const setStage = (stage) => {
     const step = stepOf(slideOf(stage));
@@ -226,6 +234,7 @@
     // slides-hints.html adds. Then each page draws its own figures.
     reveal.on("pdf-ready", () => {
       printReady = true;
+      if (reveal.getConfig().pdfSeparateFragments === false) reveal.getSlides().forEach(finishSteps);
       for (const stage of document.querySelectorAll("[data-askr-steps]")) setStage(stage);
       document.dispatchEvent(new CustomEvent("askr:print-pages"));
       sync();

@@ -275,7 +275,10 @@ html.print-pdf body.reveal-viewport { height: 100vh; }
   --askr-slide-header-height: 48px;
   --askr-slide-master-padding: 50px var(--askr-slide-content-inset) 58px;
   background-color: var(--askr-slide-bg);
-  background-image: linear-gradient(to bottom, var(--askr-slide-surface) var(--askr-slide-header-height), transparent var(--askr-slide-header-height));
+  /* The band has its own height: a gradient that ends in transparent leaves a black line in a PDF. */
+  background-image: linear-gradient(var(--askr-slide-surface), var(--askr-slide-surface));
+  background-repeat: no-repeat;
+  background-size: 100% var(--askr-slide-header-height);
   height: 100%;
   padding: var(--askr-slide-master-padding);
 }
@@ -700,7 +703,6 @@ body.print-pdf .askr-slides-controls { display: none !important; }
   overflow-y: auto;
   padding: 12px 18px;
   position: absolute;
-  transform-origin: 0 0;
   width: max-content;
   z-index: 20;
   :is(p, ul, ol) { margin-block: 0 .4em; }

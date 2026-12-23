@@ -27,6 +27,12 @@ derive from these entries; an Unreleased entry is not a published release.
   slide**, or set `pdf-separate-fragments: false` under `askr-revealjs`. The slides
   of the talk and their numbers stay the same.
 
+### Fixed
+
+- A PDF of a deck has no black line under the header band any more (#204).
+- A PDF with one page per slide shows each slide as it is after its last step
+  (#204). Content that a step takes away used to stay on the page.
+
 ## 0.23.2 — 2026-12-23
 
 ### Security

@@ -7,7 +7,8 @@ headless Chromium. It does not run in CI; run it by hand when the runtime, the
 presenter window or the slide styles change:
 
     uv run --with playwright==1.57.0 playwright install chromium   # once
-    uv run --with playwright==1.57.0 python _scripts/check_slide_hints.py
+    uv run --with playwright==1.57.0 --with pypdfium2==5.16.0 --with pillow==13.0.0 \\
+        python _scripts/check_slide_hints.py
 
 `--outputs` also packages the deck as an offline single file and puts a hint into the
 `askr-slides` artifact template, and opens both (needs npm). Requests to the CDN are
@@ -29,10 +30,11 @@ import shutil
 import subprocess
 import sys
 import tempfile
-from base64 import b64encode
 from collections import deque
 from collections.abc import Callable
 from dataclasses import dataclass, replace
+from functools import reduce
+from io import BytesIO
 from pathlib import Path
 
 from askr_build import ROOT
@@ -51,7 +53,11 @@ from check_slide_motion import (
     touch_drag,
     wait_until,
 )
+from PIL import ImageChops, ImageFilter
+from PIL.Image import Image
+from PIL.Image import open as open_image
 from playwright.sync_api import Browser, ElementHandle, Frame, Page, sync_playwright
+from pypdfium2 import PdfDocument
 
 
 SLIDE = {"width": 1280, "height": 720}
@@ -186,6 +192,24 @@ Shown by a step of the figure.
 
 ::: {{#step .askr-link-summary}}
 Shown by its own word.
+:::
+
+### Replaced {{#replaced}}
+
+::: {{.fragment .fade-out fragment-index=1}}
+The old value, 3.
+:::
+
+::: {{.fragment fragment-index=1}}
+The new value, 4.
+:::
+
+::: {{.fragment .current-visible fragment-index=2}}
+Only during step two.
+:::
+
+::: {{.fragment .fade-in-then-semi-out fragment-index=3}}
+The last step.
 :::
 
 ### Wide {{#wide}}
@@ -808,8 +832,12 @@ stage 5 0 -
 stage 5 1 -
 stage 5 1 staged
 stage 5 1 step
-wide 6 0 -
-wide 6 0 note-wide
+replaced 6 0 -
+replaced 6 2 -
+replaced 6 3 -
+replaced 6 4 -
+wide 7 0 -
+wide 7 0 note-wide
 """.split("\n")[1:-1]
 ONE_PER_SLIDE = """
 title-slide - 0 -
@@ -817,7 +845,8 @@ readout 2 1 -
 mistakes 3 0 -
 corners 4 0 -
 stage 5 1 -
-wide 6 0 -
+replaced 6 4 -
+wide 7 0 -
 """.split("\n")[1:-1]
 
 
@@ -856,24 +885,31 @@ PRINT_MENU = {
 }
 
 
-# How many pixels of two pictures differ enough to see, and where.
-DIFFERENCE = """async (pictures) => {
-  const [one, two] = await Promise.all(pictures.map(async (picture) => {
-    const blob = await (await fetch("data:image/png;base64," + picture)).blob();
-    const canvas = new OffscreenCanvas(1280, 720).getContext("2d");
-    canvas.drawImage(await createImageBitmap(blob), 0, 0);
-    return canvas.getImageData(0, 0, 1280, 720).data;
-  }));
-  const at = [];
-  for (let i = 0; i < one.length; i += 4) {
-    if ([0, 1, 2].some((c) => Math.abs(one[i + c] - two[i + c]) > 24)) at.push([(i / 4) % 1280, Math.floor(i / 5120)]);
-  }
-  const range = (axis) => at.reduce(([low, high], spot) => [Math.min(low, spot[axis]), Math.max(high, spot[axis])], [9999, 0]);
-  return at.length && `${at.length} pixels differ, x ${range(0).join("-")}, y ${range(1).join("-")}`;
-}"""
+def difference(one: Image, two: Image, near: int, more_than: int) -> str | None:
+    """Say where two pictures differ by more than an amount of color.
+
+    `near` allows for the same edge drawn up to so many pixels away.
+    """
+    parts = []
+    for picture, other in ((one, two), (two, one)):
+        darkest = other.filter(ImageFilter.MinFilter(2 * near + 1))
+        lightest = other.filter(ImageFilter.MaxFilter(2 * near + 1))
+        parts.append(ImageChops.subtract(darkest, picture))
+        parts.append(ImageChops.subtract(picture, lightest))
+    channels = [channel for part in parts for channel in part.split()]
+    most = reduce(ImageChops.lighter, channels)
+    box = most.point(lambda amount: 255 * (amount > more_than)).getbbox()
+    return box and f"differs in x {box[0]}-{box[2]}, y {box[1]}-{box[3]}"
+
+
+def picture_of(png: bytes) -> Image:
+    return open_image(BytesIO(png)).convert("RGB")
+
+
 SHOW = """([slide, steps, note]) => {
   AskrHints.close();
-  Reveal.slide(Reveal.getIndices(document.getElementById(slide)).h, 0, steps - 1);
+  Reveal.slide(Reveal.getIndices(document.getElementById(slide)).h, 0, -1);
+  while (Reveal.getCurrentSlide().querySelectorAll(".fragment.visible").length < steps) Reveal.nextFragment();
   const words = [...document.querySelectorAll("a[data-askr-hint]")];
   if (note !== "-") AskrHints.show(words.findIndex((word) => word.getAttribute("aria-controls") === note));
 }"""
@@ -883,49 +919,56 @@ CHART = (
 
 
 def check_pages_are_the_screen(browser: Browser, url: str) -> Check:
-    """Every printed page is the picture that the screen shows in the same state.
+    """The real PDF shows what the screen shows in the same state, page by page.
 
     So nothing on a page can be missing, doubled, covered or one step off, whatever it is.
-    Only a note that scrolls on the screen is different: print shows all of it. Both decks
-    draw a real chart late, after the pages were made, and the pages go into a real PDF.
+    Two comparisons lead from one to the other: the PDF with the page it was made from,
+    where letters and thin lines are drawn a little differently, and that page with the
+    screen, where nothing may differ. Only a note that scrolls on the screen is left out
+    of the second one, because print shows all of it. A real chart draws late in both
+    decks, after the pages were made.
     """
-    whole = ("note-long", "note-wide")
+    scrolls = ("note-long", "note-wide")
     faults, pages = [], {}
-    for form, lines in (("true", EVERY_STEP), ("false", ONE_PER_SLIDE)):
+    forms = {"true": EVERY_STEP, "false": ONE_PER_SLIDE}
+    for form, lines in forms.items():
         address = f"{url}?print-pdf&pdfPageHeightOffset=0&pdfSeparateFragments={form}"
         with deck(browser, address) as (page, errors):
             printed(page)
             page.add_script_tag(path=PLOTLY)
             page.evaluate(CHART)
-            pdf = page.pdf(prefer_css_page_size=True)
-            count = len(re.findall(rb"/Type\s*/Page\b", pdf))
-            if count != len(lines):
-                faults.append(f"the PDF has {count} pages, not {len(lines)}")
+            pdf = PdfDocument(
+                page.pdf(prefer_css_page_size=True, print_background=True)
+            )
             sheets = page.query_selector_all(".pdf-page")
-            pages[form] = [sheet.screenshot() for sheet in sheets]
+            pages[form] = [picture_of(sheet.screenshot()) for sheet in sheets]
             faults += errors
+        if not len(pdf) == len(pages[form]) == len(lines):
+            faults.append(f"the PDF has {len(pdf)} pages, not {len(lines)}")
+        for line, sheet, picture in zip(lines, pdf, pages[form], strict=False):
+            in_pdf = sheet.render(scale=96 / 72).to_pil().convert("RGB")
+            if where := difference(in_pdf, picture, near=1, more_than=100):
+                faults.append(f"{line} (every step: {form}): the PDF {where}")
     size = {"width": 1280, "height": 776}  # the toolbar takes 56
-    compare = browser.new_page()
     with deck(browser, url, viewport=size, reduced=True) as (page, errors):
         page.add_script_tag(path=PLOTLY)
         page.evaluate(SHOW, ["stage", 1, "-"])
         page.evaluate(CHART)
-        for form, lines in (("true", EVERY_STEP), ("false", ONE_PER_SLIDE)):
+        for form, lines in forms.items():
             if form == "false":
                 plain = "a[data-askr-hint] { border-color: transparent !important; }"
                 page.add_style_tag(content=plain)
             for line, picture in zip(lines, pages[form], strict=False):
                 slide, _, steps, note, *_ = line.split()
+                if note in scrolls:
+                    continue
                 page.evaluate(SHOW, [slide, int(steps), note])
                 page.wait_for_timeout(300)
-                screen = page.screenshot(clip={"x": 0, "y": 0} | SLIDE)
-                pair = [b64encode(shot).decode() for shot in (picture, screen)]
-                difference = compare.evaluate(DIFFERENCE, pair)
-                if difference and note not in whole:
-                    faults.append(f"{line} (every step: {form}): {difference}")
+                screen = picture_of(page.screenshot(clip={"x": 0, "y": 0} | SLIDE))
+                if where := difference(picture, screen, near=0, more_than=24):
+                    faults.append(f"{line} (every step: {form}): the page {where}")
         faults += errors
-    compare.close()
-    return Check("every printed page is the screen", not faults, faults)
+    return Check("the PDF is the screen", not faults, faults)
 
 
 def check_print(browser: Browser, url: str) -> Check:
