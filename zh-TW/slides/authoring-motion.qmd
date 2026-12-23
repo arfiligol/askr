@@ -123,7 +123,7 @@ Askr 會自動處理滑桿：簡報載入時，它會在每個 `input[type=range
 
 Reveal 有時會複製投影片：
 
-- 每個 fragment 印成一頁時（`pdf-separate-fragments`，純 Reveal.js 預設開啟），每一步複製一份；
+- [每個步驟和說明各印一頁](controls.qmd#pdf)時，每一頁複製一份；
 - 離開捲動檢視時。
 
 每份複製都有自己的實例，從乾淨的元素重新建立。第一次建立前，runtime 會把元素的作者原始標記存進緊鄰它前方的惰性 `<template>`，複製出來的元素會先依這個 template 還原。請只在 `element` 之內建立內容與查找元素，不要依賴元素的 id。
@@ -267,7 +267,7 @@ Reveal 有時會複製投影片：
 
 | 情況 | 步驟 | 圖形 |
 |---|---|---|
-| `?print-pdf` | 每個列印頁自己的步驟：通常是最後一步，除非簡報每個 fragment 印一頁 | 該步驟的 `still()`；時間軸顯示終點狀態 |
+| `?print-pdf` | 每個列印頁自己的步驟：每個步驟一頁；選擇[每張投影片一頁](controls.qmd#pdf)時，是最後一步 | 該步驟的 `still()`；時間軸顯示終點狀態 |
 | `prefers-reduced-motion: reduce` | fragment 照常推進，淡入時間為 `0ms` | 目前步驟的 `still()` |
 | 講者預覽 | 跟著觀眾畫面 | `still()`；只有觀眾畫面會動 |
 | 總覽與捲動檢視 | 各投影片自己的步驟 | 不在目前頁的圖形呼叫 `still()`；目前頁照常播放 |

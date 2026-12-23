@@ -2,8 +2,7 @@
 // Hint cards. `[word](#why){.askr-preview}` opens the note `::: {#why .askr-link-summary}`
 // on the same slide: click or tap the word, or press I to go through the words.
 //
-// The theme shows a note as a footnote. Only a note that a word opens becomes a card
-// here, so a wrong ID leaves its text on the slide, and print keeps every note.
+// Only a note that a word opens becomes a card, so a wrong ID leaves its text on the slide.
 //
 // One state, one way to show it: `open` says which word of the deck is open, and `render`
 // makes the slides match it. Whatever happens to the deck, `render` only runs again, so no
@@ -12,6 +11,8 @@
 // The audience deck holds the state. A presenter preview asks for a change with
 // `askr:hint-request` and gets the answer from slides-presenter.html through
 // `AskrHints.show`, so the presenter never sees a card the audience does not.
+//
+// Print gives every note a page of its own; see the end of this script.
 (() => {
   const root = document.documentElement;
   const slides = document.querySelector(".reveal .slides");
@@ -23,7 +24,7 @@
   // Elements are looked up each time: Reveal rebuilds the slides from HTML when it leaves
   // its scroll view.
   const HINT = "a[data-askr-hint]";
-  const noteOf = (word) => document.getElementById(word.getAttribute("aria-controls"));
+  const noteOf = (word) => word.closest("section").querySelector(`[id="${CSS.escape(word.getAttribute("aria-controls"))}"]`);
 
   const findNote = (word) => {
     let id = word.getAttribute("href").replace(/^#\/?/, "");
@@ -31,14 +32,6 @@
     const [note, ...others] = document.querySelectorAll(`[id="${CSS.escape(id)}"]`);
     const usable = note?.matches(".askr-link-summary") && note.closest("section") === word.closest("section");
     return usable && !others.length ? note : null;
-  };
-  const nameTheWord = (note, word) => {
-    const term = document.createElement("strong");
-    term.className = "askr-hint-term";
-    for (const child of word.childNodes) term.append(child.cloneNode(true));
-    term.querySelectorAll("[id]").forEach((element) => element.removeAttribute("id"));
-    term.append(/^zh(?:-|$)/i.test(root.lang) ? "：" : ": ");
-    (note.querySelector(":scope > p:first-child") ?? note).prepend(term);
   };
   for (const word of slides.querySelectorAll("a.askr-preview[href^='#']")) {
     const note = findNote(word);
@@ -48,23 +41,21 @@
     }
     if (!note.hasAttribute("data-askr-card")) {
       note.setAttribute("data-askr-card", "");
-      nameTheWord(note, word);
       word.closest("section").append(note);
     }
     word.setAttribute("data-askr-hint", "");
     word.setAttribute("aria-controls", note.id);
     word.setAttribute("aria-expanded", "false");
   }
-  if (query.has("print-pdf")) return;
 
   // ---- The state and what the slides show ----
   let open = null;  // position among the words of the deck
   const allWords = () => Array.from(slides.querySelectorAll(HINT));
   const inOverview = () => Boolean(window.Reveal?.isOverview?.());
   const onCurrentSlide = (word) => Boolean(window.Reveal?.getCurrentSlide?.()?.contains(word));
+  const isShown = (word) => word.getClientRects().length > 0 && getComputedStyle(word).visibility === "visible";
   // The scroll view shows the slides one below the other, any other view one at a time.
-  const canBeSeen = (word) => (onCurrentSlide(word) || Boolean(window.Reveal?.isScrollView?.())) &&
-    word.getClientRects().length > 0 && getComputedStyle(word).visibility === "visible";
+  const canBeSeen = (word) => (onCurrentSlide(word) || Boolean(window.Reveal?.isScrollView?.())) && isShown(word);
 
   // Next to the word, inside the slide, and never over the word. A presenter preview that
   // is still loading has no layout yet; Reveal's `resize` places the card once it has one.
@@ -75,7 +66,7 @@
     if (!host) return;
     const origin = host.getBoundingClientRect();
     const scale = origin.width / host.offsetWidth;
-    const area = (note.closest(".scroll-page-content") ?? slides).getBoundingClientRect();
+    const area = (note.closest(".scroll-page-content, .pdf-page") ?? slides).getBoundingClientRect();
     const word = target.getBoundingClientRect();
     const gap = 10 * scale;
     const edge = 16 * scale;
@@ -159,6 +150,43 @@
     slides.addEventListener("transitionend", refresh);  // a step fades a word out after its event
     new MutationObserver(refresh).observe(slides, { childList: true });  // scroll view: slides rebuilt
   };
+
+  // ---- Print: a page for every note ----
+  // Each note gets a copy of the first page that shows its word, right after that page and
+  // with the card open. So the pages come in the order in which a talk would show them. A
+  // deck that prints one page per slide keeps its slides as they are, without a sign of notes.
+  const addNotePages = () => {
+    if (window.Reveal.getConfig().pdfSeparateFragments === false) {
+      for (const word of allWords()) word.replaceWith(...word.childNodes);
+      return;
+    }
+    const printed = new Set();
+    for (const page of slides.querySelectorAll(".pdf-page")) {
+      let last = page;
+      for (const [index, word] of page.querySelectorAll(HINT).entries()) {
+        const note = word.getAttribute("aria-controls");
+        if (printed.has(note) || !isShown(word)) continue;
+        printed.add(note);
+        const copy = page.cloneNode(true);
+        const opened = copy.querySelectorAll(HINT)[index];
+        opened.setAttribute("aria-expanded", "true");
+        noteOf(opened).setAttribute("data-askr-open", "");
+        last.after(copy);
+        last = copy;
+      }
+    }
+  };
+  const placeNotes = () => slides.querySelectorAll(`.pdf-page ${HINT}[aria-expanded="true"]`).forEach(place);
+
+  if (query.has("print-pdf")) {
+    document.addEventListener("askr:print-pages", () => {
+      addNotePages();
+      placeNotes();
+      document.fonts.addEventListener("loadingdone", placeNotes);  // the letters change size
+      window.addEventListener("beforeprint", placeNotes);
+    });
+    return;
+  }
   if (window.Reveal) followSlides();
   else window.addEventListener("load", () => window.Reveal && followSlides(), { once: true });
 })();

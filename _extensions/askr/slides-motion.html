@@ -5,7 +5,7 @@
 // Step stages. Every [data-askr-steps] element gets data-askr-step="k", where k
 // is the number of fragment steps shown on its slide (fragments that share a
 // data-fragment-index count once; under ?print-pdf, the step of the printed
-// page, which is the last step unless Reveal prints one page per fragment).
+// page, which is the last step when the PDF has one page per slide).
 // Descendants with data-askr-from="n" also get data-askr-reached once k >= n.
 // An empty `.fragment.askr-cue` advances a step without showing anything.
 //
@@ -222,8 +222,12 @@
     const reveal = window.Reveal;
     if (!reveal?.on) return;
     for (const name of ["ready", "slidechanged", "fragmentshown", "fragmenthidden", "overviewshown", "overviewhidden", "resize"]) reveal.on(name, sync);
+    // The printed pages. Their stages come first: what a page shows decides which pages
+    // slides-hints.html adds. Then each page draws its own figures.
     reveal.on("pdf-ready", () => {
       printReady = true;
+      for (const stage of document.querySelectorAll("[data-askr-steps]")) setStage(stage);
+      document.dispatchEvent(new CustomEvent("askr:print-pages"));
       sync();
     });
     sync();

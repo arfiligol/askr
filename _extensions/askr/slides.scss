@@ -674,18 +674,6 @@ body.print-pdf .askr-slides-controls { display: none !important; }
 }
 
 // ---- Hint cards ----
-/* A note is a footnote. slides-hints.html marks the notes that a word opens; on screen those are cards. */
-.reveal .askr-link-summary {
-  border-top: 1px solid var(--askr-slide-line);
-  break-inside: avoid;
-  box-sizing: border-box;
-  color: var(--askr-slide-text);
-  font-size: 16px;
-  margin-top: 12px;
-  padding-top: 8px;
-}
-.reveal .askr-link-summary :is(p, ul, ol) { margin-block: 0 .4em; }
-.reveal .askr-link-summary > :last-child { margin-bottom: 0; }
 /* A border also marks a word that is an equation; an underline would skip it. */
 .reveal a.askr-preview[data-askr-hint] {
   border-bottom: .11em dotted var(--askr-slide-accent-ink);
@@ -694,34 +682,33 @@ body.print-pdf .askr-slides-controls { display: none !important; }
   text-decoration: none;
 }
 .reveal a.askr-preview[data-askr-hint]:focus-visible { outline: 3px solid var(--askr-slide-accent-ink); outline-offset: 3px; }
-@media screen {
-  html:not(.print-pdf, .reveal-print) .reveal {
-    a.askr-preview[aria-expanded="true"] {
-      background: color-mix(in srgb, var(--askr-slide-accent) 20%, transparent);
-      border-bottom-style: solid;
-    }
-    .askr-link-summary[data-askr-card] {
-      background: var(--askr-slide-surface);
-      border: 2px solid var(--askr-slide-accent);
-      border-radius: 8px;
-      box-shadow: 0 8px 24px rgb(0 0 0 / .22);
-      display: none;
-      font-size: 20px;
-      margin: 0;
-      max-width: 560px;
-      overflow-y: auto;
-      padding: 12px 18px;
-      position: absolute;
-      width: max-content;
-      z-index: 20;
-    }
-    .askr-link-summary[data-askr-open] { display: block; }
-    &.overview .askr-link-summary[data-askr-open] { display: none; }
-    /* The hover color of links is too pale on the card. */
-    .askr-link-summary[data-askr-card] a { color: inherit; text-decoration: underline; }
-    .askr-link-summary[data-askr-card] .askr-hint-term { display: none; }
-  }
+.reveal a.askr-preview[aria-expanded="true"] {
+  background: color-mix(in srgb, var(--askr-slide-accent) 20%, transparent);
+  border-bottom-style: solid;
 }
+/* slides-hints.html marks the notes that a word opens. Any other note stays in the slide's text. */
+.reveal .askr-link-summary[data-askr-card] {
+  background: var(--askr-slide-surface);
+  border: 2px solid var(--askr-slide-accent);
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgb(0 0 0 / .22);
+  box-sizing: border-box;
+  color: var(--askr-slide-text);
+  display: none;
+  font-size: 20px;
+  max-width: 560px;
+  overflow-y: auto;
+  padding: 12px 18px;
+  position: absolute;
+  width: max-content;
+  z-index: 20;
+  :is(p, ul, ol) { margin-block: 0 .4em; }
+  > :last-child { margin-bottom: 0; }
+  /* The hover color of links is too pale on the card. */
+  a { color: inherit; text-decoration: underline; }
+}
+.reveal .askr-link-summary[data-askr-open] { display: block; }
+.reveal.overview .askr-link-summary[data-askr-open] { display: none; }
 
 // ---- Motion and highlight tokens ----
 /* Motion tokens: fast for fragments (Reveal's own 0.2 s), base for step stages, slow for figure morphs. */

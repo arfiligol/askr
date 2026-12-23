@@ -10,10 +10,22 @@ derive from these entries; an Unreleased entry is not a published release.
 - Slides can explain a word on demand (#204). Link a word to a note on the same
   slide with the `.askr-preview` and `.askr-link-summary` syntax of documents.
   Click or tap the word, or press I, to open the note as a card; both windows of
-  Presenter View show it, and the PDF keeps the notes as footnotes. See
+  Presenter View show it. See
   [Explain a word on demand](https://arfiligol.github.io/askr/slides/authoring-quarto.html#hint-cards).
   A deck that already used this syntax showed its notes on the slide; they are
   cards now.
+- **Presenter files** offers two PDFs (#204): one with a page for every step and
+  explanation, in the order of a talk, or one page per slide without
+  explanations. See
+  [Export a PDF](https://arfiligol.github.io/askr/slides/controls.html#pdf).
+
+### Changed
+
+- `?print-pdf` prints a page for every step of a slide in `askr-revealjs` decks
+  (#204). It used to print one page per slide with all steps shown, so an existing
+  deck with steps gets a longer PDF. For the old form choose **One page per
+  slide**, or set `pdf-separate-fragments: false` under `askr-revealjs`. The slides
+  of the talk and their numbers stay the same.
 
 ## 0.23.2 — 2026-12-23
 

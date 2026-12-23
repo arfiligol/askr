@@ -19,8 +19,8 @@ and tries every action in each, so no order of actions is left for a reader to f
 other checks cover what a state does not show: place, colors, print and the outputs.
 
 What must never happen: a card over the word it explains or outside the slide, a card
-left on the next slide, a card in one window of Presenter View only, or a note that
-can be neither seen nor opened.
+left on the next slide, a card in one window of Presenter View only, a note that can be
+neither seen nor opened, or a slide more on the screen because the PDF has more pages.
 """
 
 import argparse
@@ -49,7 +49,7 @@ from check_slide_motion import (
     touch_drag,
     wait_until,
 )
-from playwright.sync_api import Browser, Frame, Page, sync_playwright
+from playwright.sync_api import Browser, ElementHandle, Frame, Page, sync_playwright
 
 
 LONG = " ".join(["An explanation this long does not belong on a slide."] * 30)
@@ -160,15 +160,31 @@ Compared with the same device at the same drive power, averaged over four qubits
 ::: {{#note-long .askr-link-summary}}
 {LONG}
 :::
+
+### Stage {{#stage}}
+
+:::: {{data-askr-steps=""}}
+::: {{data-askr-from="1"}}
+A part of a figure with [a word](#staged){{.askr-preview}}.
+:::
+
+::: {{.fragment .askr-cue}}
+:::
+::::
+
+::: {{#staged .askr-link-summary}}
+Shown by a step of the figure.
+:::
 """
 )
 
-# The open card of a deck, and whether it keeps its place.
-CARD = """() => {
-  const notes = [...document.querySelectorAll("[data-askr-open]")].filter((note) => note.getClientRects().length);
+# The open card of a deck or of one printed page, and whether it keeps its place.
+CARD = """(sheet) => {
+  const scope = sheet ?? document;
+  const notes = [...scope.querySelectorAll("[data-askr-open]")].filter((note) => note.getClientRects().length);
   if (!notes.length) return null;
-  const word = document.querySelector("a.askr-preview[aria-expanded=true]");
-  const [card, term, slide] = [notes[0], word, document.querySelector(".reveal .slides")]
+  const word = scope.querySelector("a.askr-preview[aria-expanded=true]");
+  const [card, term, slide] = [notes[0], word, sheet ?? document.querySelector(".reveal .slides")]
     .map((element) => element.getBoundingClientRect());
   const apart = card.bottom <= term.top || card.top >= term.bottom ||
     card.right <= term.left || card.left >= term.right;
@@ -240,7 +256,7 @@ def render_sample(project: Path) -> Path:
 # ---- Reading and driving a deck ----
 
 
-def card(target: Page | Frame) -> str | None:
+def card(target: Page | Frame | ElementHandle) -> str | None:
     """Return the note on show, with what is wrong about its place if anything is."""
     seen = target.evaluate(CARD)
     if seen is None:
@@ -379,6 +395,9 @@ def explore(
         problems += [f"{state}, {action} -> {after[0]}: {fault}" for fault in faults]
         tried.setdefault(state, {})[action] = after[0]
         state, words = after[0], after[1]
+    for state, words in known.items():
+        if left := set(possible(state, words)) - set(tried.get(state, {})):
+            problems.append(f"{state}: no way back to try {sorted(left)}")
     size = f"{len(known)} states, {sum(map(len, tried.values()))} actions"
     return Check(size, not problems, problems)
 
@@ -415,7 +434,7 @@ def click_word(target: Page | Frame, position: str) -> None:
 
 def check_every_order(browser: Browser, url: str) -> Check:
     """One window: words, steps, slides, the overview and the scroll view."""
-    first, last = "readout", "mistakes"
+    cover, first, last = "title-slide", "readout", "mistakes"
     wide, narrow = VIEWPORT, {"width": 700, "height": 900}
     shorter = {"width": 700, "height": 800}
     keys = {"I": "i", "Esc": "Escape", "O": "o", "next": "ArrowRight"}
@@ -431,7 +450,8 @@ def check_every_order(browser: Browser, url: str) -> Check:
                 names = ["I", "Esc", "O", f"pick {first}", f"pick {last}"]
             elif state.view == "scroll":
                 names = [*clicks, "I", "widen", "resize"]
-                names += [f"scroll {last if state.slide == first else first}"]
+                others = {cover, first, last} - {state.slide}
+                names += [f"scroll {slide}" for slide in sorted(others)]
                 names += ["Esc"] if state.open is not None else []
             else:
                 names = [*clicks, "I", "Esc", "O", "narrow"]
@@ -457,6 +477,9 @@ def check_every_order(browser: Browser, url: str) -> Check:
                     page, f"Reveal.getCurrentSlide().id === '{which[0]}'", timeout=5000
                 )
             elif what in ("narrow", "widen"):
+                # Reveal would go back to where the scroll view was left. Without that the
+                # same action always has the same end; "scroll" gets to the other slides.
+                page.evaluate("sessionStorage.clear()")
                 page.set_viewport_size(narrow if what == "narrow" else wide)
                 wait_until(
                     page, f"Reveal.isScrollView() === {str(what == 'narrow').lower()}"
@@ -724,27 +747,100 @@ def check_mistakes(browser: Browser, url: str) -> Check:
     return Check("mistakes stay visible", passed, seen | {"warnings": named})
 
 
+# What the sample deck prints: slide, steps shown, open note. A note follows the first page
+# that shows its word, as in a talk.
+EVERY_STEP = """
+title-slide 0 -
+readout 0 -
+readout 0 why-ratio
+readout 0 what-kappa
+readout 0 why-loss
+readout 1 -
+readout 1 later
+mistakes 0 -
+mistakes 0 right
+corners 0 -
+corners 0 note-top-right
+corners 0 note-bottom-right
+corners 0 note-bottom-left
+corners 0 note-long
+stage 0 -
+stage 1 -
+stage 1 staged
+""".split("\n")[1:-1]
+ONE_PER_SLIDE = """
+title-slide 0 -
+readout 1 -
+mistakes 0 -
+corners 0 -
+stage 1 -
+""".split("\n")[1:-1]
+
+
+def printed(target: Page) -> list[str]:
+    """Say what each printed page shows, once the pages are there."""
+    wait_until(target, "document.querySelectorAll('.pdf-page').length > 0")
+    target.wait_for_timeout(500)
+    place = """(page) => page.querySelector("section").id + " " +
+      page.querySelectorAll(".fragment.visible").length"""
+    sheets = target.query_selector_all(".pdf-page")
+    return [f"{sheet.evaluate(place)} {card(sheet) or '-'}" for sheet in sheets]
+
+
+def print_menu(window: Page) -> dict[str, list[str]]:
+    """Open both print links of a presenter window and say what they print."""
+    # Not a mouse click: without its stylesheet, which the checks keep off, the window overlaps.
+    window.evaluate("document.querySelector('#askr-presenter-files-toggle').click()")
+    seen = {}
+    for link in window.query_selector_all("a.askr-presenter-files-pdf"):
+        sheet = window.context.new_page()
+        sheet.goto(link.evaluate("(link) => link.href"))
+        seen[link.inner_text()] = printed(sheet)
+        sheet.close()
+    return seen
+
+
+PRINT_MENU = {
+    "Print / PDF: every step and explanation": EVERY_STEP,
+    "Print / PDF: one page per slide": ONE_PER_SLIDE,
+}
+
+
 def check_print(browser: Browser, url: str) -> Check:
-    """In print every note is on its page, after its word, and hides nothing."""
-    with deck(browser, f"{url}?print-pdf") as (page, errors):
-        wait_until(page, "document.querySelectorAll('.pdf-page').length > 0")
-        notes = page.evaluate(
-            """() => [...document.querySelectorAll(".askr-link-summary")].map((note) => {
-                 const box = note.getBoundingClientRect(), sheet = note.closest(".pdf-page").getBoundingClientRect();
-                 const footer = note.closest("section").querySelector(".askr-slide-footer")?.getBoundingClientRect();
-                 return { id: note.id, text: note.textContent.trim().slice(0, 22), shown: box.height > 0,
-                   onPage: box.top >= sheet.top && box.bottom <= sheet.bottom + 1,
-                   clear: !footer || box.bottom <= footer.top || box.top >= footer.bottom }; })"""
-        )
-    terms = {note["id"]: note["text"] for note in notes}
-    passed = (
-        len(notes) == 13
-        and all(note["shown"] and note["onPage"] and note["clear"] for note in notes)
-        and terms["why-ratio"].startswith("3.2 times: Compared")
-        and terms["orphan"].startswith("A note nobody")
-        and not errors
+    """Print has a page for all that a talk can show, or one page per slide without notes.
+
+    The deck on the screen keeps its slides either way.
+    """
+    seen, faults = {}, []
+    slides = (
+        "[...document.querySelectorAll('.slides section')].map((slide) => slide.id)"
     )
-    return Check("print keeps every note", passed, {"notes": notes, "errors": errors})
+    with deck(browser, url) as (page, errors):
+        seen["screen"] = page.evaluate(slides)
+        faults += errors
+    with deck(browser, f"{url}?print-pdf") as (page, errors):
+        seen["every step"] = printed(page)
+        faults += errors
+    with deck(browser, f"{url}?print-pdf&pdfSeparateFragments=false") as (page, errors):
+        seen["one per slide"] = printed(page)
+        seen["traces of notes"] = page.evaluate(
+            """() => [...document.querySelectorAll("a[data-askr-hint], [data-askr-card]")]
+                 .filter((element) => element.getClientRects().length).map((element) => element.outerHTML)"""
+        )
+        faults += errors
+    expected = {
+        "screen": [line.split()[0] for line in ONE_PER_SLIDE],
+        "every step": EVERY_STEP,
+        "one per slide": ONE_PER_SLIDE,
+        "traces of notes": [],
+    }
+    passed = seen == expected and not faults
+    return Check(
+        "print has a page for every step and note, or one per slide",
+        passed,
+        {key: seen[key] for key in seen if seen[key] != expected[key]}
+        | {"errors": faults},
+    )
 
 
 def check_scroll_view(browser: Browser, url: str) -> Check:
@@ -771,6 +867,7 @@ def check_presenter(browser: Browser, url: str) -> Check:
         window.on("pageerror", lambda error: errors.append(str(error)[:200]))
         ready_previews(window, "true")
         seen, expected = drive_presenter(page, window, page)
+        seen["print menu"], expected["print menu"] = print_menu(window), PRINT_MENU
         page.keyboard.press("i")
         window.close()
         page.wait_for_timeout(500)
@@ -860,6 +957,7 @@ def check_offline_file(browser: Browser, site: Path, work: Path) -> Check:
     window.on("pageerror", lambda error: errors.append(str(error)[:200]))
     ready_previews(window, "true")
     seen, expected = drive_presenter(page, window, frame)
+    seen["print menu"], expected["print menu"] = print_menu(window), PRINT_MENU
     context.close()
     return Check(
         "offline single file",

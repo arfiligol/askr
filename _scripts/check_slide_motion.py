@@ -912,18 +912,19 @@ def check_slider_swipe_portable(browser: Browser, site: Path) -> Check:
 
 
 def check_print_pages(browser: Browser, base: str) -> Check:
-    """Print draws each page once at its own step, with or without one page per fragment."""
+    """Print draws each page once at its own step, in both forms of the PDF."""
     pages = """() => [...document.querySelectorAll('.pdf-page')].map(page => {
       const slide = page.querySelector('section')?.id;
       return [slide, page.querySelector('[data-askr-steps]')?.dataset.askrStep ?? '-',
         page.querySelectorAll('.askr-timeline-layout').length + page.querySelectorAll('[data-askr-motion=phasor] svg').length,
         [...page.querySelectorAll('[data-askr-motion]')].map(e => e.dataset.askrMotionState).join(',')].join(' ');
     }).filter(line => !line.startsWith('title-slide'))"""
-    per_fragment = reconfigure({"pdfSeparateFragments": True}, {"timeline": 2})
+    per_step = reconfigure({"pdfSeparateFragments": True}, {"timeline": 2})
+    per_slide = reconfigure({"pdfSeparateFragments": False})
     seen = {}
     for label, init in (
-        ("one page per fragment", per_fragment),
-        ("Askr default", None),
+        ("one page per step", per_step),
+        ("one page per slide", per_slide),
     ):
         with deck(browser, f"{base}/{DECK}?print-pdf", init=init) as (page, errors):
             wait_until(
@@ -937,7 +938,7 @@ def check_print_pages(browser: Browser, base: str) -> Check:
                 f"errors {len(errors)}",
             ]
     expected = {
-        "one page per fragment": [
+        "one page per step": [
             "step-stage 0 0 ",
             "step-stage 1 0 ",
             "step-stage 2 0 ",
@@ -949,7 +950,7 @@ def check_print_pages(browser: Browser, base: str) -> Check:
             "frames 0",
             "errors 0",
         ],
-        "Askr default": [
+        "one page per slide": [
             "step-stage 2 0 ",
             "scripted-figure 1 1 still",
             "timeline - 1 still",

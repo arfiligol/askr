@@ -45,6 +45,7 @@ contributes:
       progress: false
       transition: none
       slide-number: false
+      pdf-separate-fragments: true
       view: slide
       scroll-activation-width: 0
       html-math-method: plain

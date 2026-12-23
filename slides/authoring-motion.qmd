@@ -117,7 +117,7 @@ Askr handles sliders for you: it adds `data-prevent-swipe` to every `input[type=
 
 Reveal sometimes copies a slide:
 
-- when it prints one page per fragment (`pdf-separate-fragments`, on by default in plain Reveal.js), once per step;
+- when it prints a page for [every step and explanation](controls.qmd#pdf), once per page;
 - when it leaves scroll view.
 
 Each copy gets its own instance, built from a clean element. Before the first build, the runtime keeps the element's authored markup in an inert `<template>` just before it, and a copy is reset from that template. Build only inside `element`, look things up inside it, and do not rely on element ids.
@@ -261,7 +261,7 @@ In these views no frame loop runs, and each figure draws its resting frame:
 
 | View | Steps | Figures |
 |---|---|---|
-| `?print-pdf` | The step of each printed page: the last step, unless the deck prints one page per fragment | `still()` of that step; the timeline shows its end state |
+| `?print-pdf` | The step of each printed page: one page per step, or the last step when the PDF has [one page per slide](controls.qmd#pdf) | `still()` of that step; the timeline shows its end state |
 | `prefers-reduced-motion: reduce` | Fragments still advance; every fade takes `0ms` | `still()` of the current step |
 | Presenter previews | Follow the audience deck | `still()`; only the audience deck moves |
 | Overview and scroll view | Each slide's own step | `still()` for figures off the current slide; the current slide still moves |

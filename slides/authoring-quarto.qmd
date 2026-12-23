@@ -230,7 +230,7 @@ The word can stand in text, a table cell or a caption, and several words can ope
 - **Keep it to one to three sentences.** A card is at most 560 px wide on the 1280 px slide, and a note taller than the free space scrolls.
 - **Leave out** videos, live charts and other slides.
 
-In the PDF, notes follow the slide's content as footnotes, each after its word. A slide without room for them continues on another page.
+In the PDF, each note gets a page of its own, after the first page that shows its word. You can also [export one page per slide](controls.qmd#pdf), without notes. Neither adds slides to the talk itself.
 
 If a word has no dotted underline, check its ID: the note has to be on the same slide, and nothing else in the deck may have that ID. Until then the note stays visible on the slide, and the browser console names the word.
 
