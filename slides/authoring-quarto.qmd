@@ -222,7 +222,7 @@ Compared with the same device at the same drive power, without the filter.
 :::
 ```
 
-The word gets a dotted underline. Click or tap it, or press <kbd>I</kbd>, to open the note as a card beside it. The card stays until you close it or change slides, and Presenter View shows it in both windows. Try it on the [2Q1C topology slide](floating-2q1c/slides.html#/circuit-model). See [Presentation controls](controls.qmd) for the keys.
+The word gets a dotted underline. Click or tap it, or press <kbd>I</kbd>, to open the note as a card beside it. The card stays until you close it or change slides, and Presenter View shows it in both windows. In Reveal's scroll view, which Askr leaves off, the deck is one long page, so a card scrolls with its slide until you close it. Try it on the [2Q1C topology slide](floating-2q1c/slides.html#/circuit-model). See [Presentation controls](controls.qmd) for the keys.
 
 The word can stand in text, a table cell or a caption, and several words can open the same note. A note can hold short paragraphs, a list and equations.
 

@@ -58,7 +58,7 @@
   // slide like anything else there. Any other view has one slide at a time.
   const isOnPage = (word) => (onCurrentSlide(word) || Boolean(window.Reveal?.isScrollView?.())) && isShown(word);
 
-  // Next to the word, inside the slide, and never over the word. A presenter preview that
+  // Next to the word, inside the slide, and never over the word or the slide's footer. A presenter preview that
   // is still loading has no layout yet; Reveal's `resize` places the card once it has one.
   // Paper cannot scroll: a printed note is always whole. If it needs more than the space
   // beside its word it lies over the word, which the page before shows; if it needs more
@@ -75,16 +75,19 @@
     const word = target.getBoundingClientRect();
     const gap = 10 * scale;
     const edge = 16 * scale;
-    const below = area.bottom - edge - word.bottom - gap;
-    const above = word.top - gap - area.top - edge;
-    const needed = note.getBoundingClientRect().height;
-    const under = needed <= below || below >= above;
-    if (sheet) note.style.scale = Math.min(1, (area.height - 2 * edge) / needed);
+    const footer = note.parentElement.querySelector(":scope > .askr-slide-footer");
+    const floor = footer ? footer.getBoundingClientRect().top - gap : area.bottom - edge;
+    const ceiling = area.top + edge;
+    const below = floor - word.bottom - gap;
+    const above = word.top - gap - ceiling;
+    const needed = note.getBoundingClientRect();
+    const under = needed.height <= below || below >= above;
+    if (sheet) note.style.scale = Math.min(1, (floor - ceiling) / needed.height, (area.width - 2 * edge) / needed.width);
     else note.style.maxHeight = `${(under ? below : above) / scale}px`;
     const card = note.getBoundingClientRect();
     const left = Math.max(area.left + edge, Math.min(word.left, area.right - edge - card.width));
     const beside = under ? word.bottom + gap : word.top - gap - card.height;
-    const top = Math.max(area.top + edge, Math.min(beside, area.bottom - edge - card.height));
+    const top = Math.max(ceiling, Math.min(beside, floor - card.height));
     note.style.left = `${(left - origin.left) / scale}px`;
     note.style.top = `${(top - origin.top) / scale}px`;
   };
@@ -162,10 +165,10 @@
   // ---- Print: a page for every note ----
   // Each note gets a copy of the first page that shows its word, right after that page and
   // with the card open. So the pages come in the order in which a talk would show them. A
-  // deck that prints one page per slide keeps its slides as they are, without a sign of notes.
+  // deck that prints one page per slide has no notes, so its words have no dotted line.
   const addNotePages = () => {
     if (window.Reveal.getConfig().pdfSeparateFragments === false) {
-      for (const word of allWords()) word.replaceWith(...word.childNodes);
+      for (const word of allWords()) word.style.border = "none";
       return;
     }
     const printed = new Set();

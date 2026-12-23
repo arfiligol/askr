@@ -708,6 +708,10 @@ body.print-pdf .askr-slides-controls { display: none !important; }
   /* The hover color of links is too pale on the card. */
   a { color: inherit; text-decoration: underline; }
 }
+/* The copies of a chart (slides-chrome.html) are clipped by the shapes of the first one, also where that one is still hidden. */
+.reveal .pdf-page .js-plotly-plot clipPath * { visibility: visible; }
+/* Paper has no scroll bar: the widest equation decides. */
+.reveal .pdf-page .askr-link-summary[data-askr-card] { min-width: min-content; }
 .reveal .askr-link-summary[data-askr-open] { display: block; }
 .reveal.overview .askr-link-summary[data-askr-open] { display: none; }
 

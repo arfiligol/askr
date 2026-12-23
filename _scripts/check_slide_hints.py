@@ -29,6 +29,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from base64 import b64encode
 from collections import deque
 from collections.abc import Callable
 from dataclasses import dataclass, replace
@@ -53,8 +54,12 @@ from check_slide_motion import (
 from playwright.sync_api import Browser, ElementHandle, Frame, Page, sync_playwright
 
 
+SLIDE = {"width": 1280, "height": 720}
 PLOTLY = ROOT / "slides/floating-2q1c/assets/plotly-basic-3.1.0.min.js"
 LONG = " ".join(["An explanation this long does not belong on a slide."] * 30)
+EQUATIONS = "\n\n".join(
+    ["$$x = " + " + ".join(f"a_{{{i}}}" for i in range(24)) + "$$"] * 6
+)
 CORNERS = {
     "top-right": "right:48px; top:60px",
     "bottom-right": "right:48px; bottom:60px",
@@ -170,15 +175,28 @@ Compared with the same device at the same drive power, averaged over four qubits
 A part of a figure with [a word](#staged){{.askr-preview}}.
 :::
 
-::: {{.fragment .askr-cue}}
-:::
+[This word is the step.](#step){{.askr-preview .fragment}}
+
+<div id="chart" data-askr-from="1"></div>
 ::::
 
 ::: {{#staged .askr-link-summary}}
 Shown by a step of the figure.
 :::
 
-<div id="chart"></div>
+::: {{#step .askr-link-summary}}
+Shown by its own word.
+:::
+
+### Wide {{#wide}}
+
+::: {{style="position:absolute; right:200px; top:250px"}}
+[equations](#note-wide){{.askr-preview}}
+:::
+
+::: {{#note-wide .askr-link-summary}}
+{EQUATIONS}
+:::
 """
 )
 
@@ -195,9 +213,11 @@ CARD = """(sheet) => {
     card.right <= term.left || card.left >= term.right;
   const inside = card.left >= slide.left && card.right <= slide.right &&
     card.top >= slide.top && card.bottom <= slide.bottom;
-  return { note: notes[0].id, one: notes.length === 1, apart, inside, shown: card.width > 0 };
+  const footer = word.closest("section").querySelector(".askr-slide-footer")?.getBoundingClientRect();
+  const clear = !footer || card.bottom <= footer.top;
+  return { note: notes[0].id, one: notes.length === 1, apart, inside, clear, shown: card.width > 0 };
 }"""
-PLACED = {"one": True, "apart": True, "inside": True, "shown": True}
+PLACED = {key: True for key in ("one", "apart", "inside", "clear", "shown")}
 
 # WCAG contrast of the card's text and of the dotted line, as the screen shows them.
 CONTRAST = """() => {
@@ -787,6 +807,9 @@ corners 4 0 note-long apart
 stage 5 0 -
 stage 5 1 -
 stage 5 1 staged
+stage 5 1 step
+wide 6 0 -
+wide 6 0 note-wide
 """.split("\n")[1:-1]
 ONE_PER_SLIDE = """
 title-slide - 0 -
@@ -794,6 +817,7 @@ readout 2 1 -
 mistakes 3 0 -
 corners 4 0 -
 stage 5 1 -
+wide 6 0 -
 """.split("\n")[1:-1]
 
 
@@ -806,7 +830,7 @@ def printed(target: Page) -> list[str]:
         number.getClientRects().length).map((number) => number.textContent).join("+") || "-",
       page.querySelectorAll(".fragment.visible").length].join(" ")"""
     cut = """(page) => [...page.querySelectorAll("[data-askr-open]")].some((note) =>
-      note.scrollHeight > note.clientHeight) ? " cut off" : \"\""""
+      note.scrollHeight > note.clientHeight || note.scrollWidth > note.clientWidth) ? " cut off" : \"\""""
     return [
         f"{sheet.evaluate(place)} {card(sheet) or '-'}{sheet.evaluate(cut)}"
         for sheet in target.query_selector_all(".pdf-page")
@@ -832,28 +856,76 @@ PRINT_MENU = {
 }
 
 
-def check_late_chart(browser: Browser, url: str) -> Check:
-    """A chart that draws after the pages were made is on every page of its slide.
+# How many pixels of two pictures differ enough to see, and where.
+DIFFERENCE = """async (pictures) => {
+  const [one, two] = await Promise.all(pictures.map(async (picture) => {
+    const blob = await (await fetch("data:image/png;base64," + picture)).blob();
+    const canvas = new OffscreenCanvas(1280, 720).getContext("2d");
+    canvas.drawImage(await createImageBitmap(blob), 0, 0);
+    return canvas.getImageData(0, 0, 1280, 720).data;
+  }));
+  const at = [];
+  for (let i = 0; i < one.length; i += 4) {
+    if ([0, 1, 2].some((c) => Math.abs(one[i + c] - two[i + c]) > 24)) at.push([(i / 4) % 1280, Math.floor(i / 5120)]);
+  }
+  const range = (axis) => at.reduce(([low, high], spot) => [Math.min(low, spot[axis]), Math.max(high, spot[axis])], [9999, 0]);
+  return at.length && `${at.length} pixels differ, x ${range(0).join("-")}, y ${range(1).join("-")}`;
+}"""
+SHOW = """([slide, steps, note]) => {
+  AskrHints.close();
+  Reveal.slide(Reveal.getIndices(document.getElementById(slide)).h, 0, steps - 1);
+  const words = [...document.querySelectorAll("a[data-askr-hint]")];
+  if (note !== "-") AskrHints.show(words.findIndex((word) => word.getAttribute("aria-controls") === note));
+}"""
+CHART = (
+    "Plotly.newPlot('chart', [{ type: 'bar', y: [3, 1] }], { width: 500, height: 260 })"
+)
 
-    Plotly draws where it finds the ID, which is the first page only. This makes a real PDF.
+
+def check_pages_are_the_screen(browser: Browser, url: str) -> Check:
+    """Every printed page is the picture that the screen shows in the same state.
+
+    So nothing on a page can be missing, doubled, covered or one step off, whatever it is.
+    Only a note that scrolls on the screen is different: print shows all of it. Both decks
+    draw a real chart late, after the pages were made, and the pages go into a real PDF.
     """
-    bars = """() => [...document.querySelectorAll(".pdf-page")]
-      .filter((page) => page.querySelector("#stage"))
-      .map((page) => page.querySelectorAll("#chart .bars path").length)"""
-    with deck(browser, f"{url}?print-pdf") as (page, errors):
-        pages = printed(page)
+    whole = ("note-long", "note-wide")
+    faults, pages = [], {}
+    for form, lines in (("true", EVERY_STEP), ("false", ONE_PER_SLIDE)):
+        address = f"{url}?print-pdf&pdfPageHeightOffset=0&pdfSeparateFragments={form}"
+        with deck(browser, address) as (page, errors):
+            printed(page)
+            page.add_script_tag(path=PLOTLY)
+            page.evaluate(CHART)
+            pdf = page.pdf(prefer_css_page_size=True)
+            count = len(re.findall(rb"/Type\s*/Page\b", pdf))
+            if count != len(lines):
+                faults.append(f"the PDF has {count} pages, not {len(lines)}")
+            sheets = page.query_selector_all(".pdf-page")
+            pages[form] = [sheet.screenshot() for sheet in sheets]
+            faults += errors
+    size = {"width": 1280, "height": 776}  # the toolbar takes 56
+    compare = browser.new_page()
+    with deck(browser, url, viewport=size, reduced=True) as (page, errors):
         page.add_script_tag(path=PLOTLY)
-        page.evaluate("Plotly.newPlot('chart', [{ type: 'bar', y: [3, 1] }])")
-        before = page.evaluate(bars)
-        pdf = page.pdf(prefer_css_page_size=True)
-        seen = {"before": before, "in the PDF": page.evaluate(bars)}
-    seen["pages"] = len(re.findall(rb"/Type\s*/Page\b", pdf))
-    expected = {"before": [2, 0, 0], "in the PDF": [2, 2, 2], "pages": len(pages)}
-    return Check(
-        "a late chart is on every page of its slide",
-        seen == expected and not errors,
-        seen | {"errors": errors},
-    )
+        page.evaluate(SHOW, ["stage", 1, "-"])
+        page.evaluate(CHART)
+        for form, lines in (("true", EVERY_STEP), ("false", ONE_PER_SLIDE)):
+            if form == "false":
+                plain = "a[data-askr-hint] { border-color: transparent !important; }"
+                page.add_style_tag(content=plain)
+            for line, picture in zip(lines, pages[form], strict=False):
+                slide, _, steps, note, *_ = line.split()
+                page.evaluate(SHOW, [slide, int(steps), note])
+                page.wait_for_timeout(300)
+                screen = page.screenshot(clip={"x": 0, "y": 0} | SLIDE)
+                pair = [b64encode(shot).decode() for shot in (picture, screen)]
+                difference = compare.evaluate(DIFFERENCE, pair)
+                if difference and note not in whole:
+                    faults.append(f"{line} (every step: {form}): {difference}")
+        faults += errors
+    compare.close()
+    return Check("every printed page is the screen", not faults, faults)
 
 
 def check_print(browser: Browser, url: str) -> Check:
@@ -877,7 +949,8 @@ def check_print(browser: Browser, url: str) -> Check:
         seen["one per slide"] = printed(page)
         seen["traces of notes"] = page.evaluate(
             """() => [...document.querySelectorAll("a[data-askr-hint], [data-askr-card]")]
-                 .filter((element) => element.getClientRects().length).map((element) => element.outerHTML)"""
+                 .filter((element) => element.getClientRects().length && (element.matches("[data-askr-card]") ||
+                   getComputedStyle(element).borderBottomStyle !== "none")).map((element) => element.outerHTML)"""
         )
         faults += errors
     expected = {
@@ -1100,7 +1173,7 @@ SCENARIOS = [
     check_palettes,
     check_mistakes,
     check_print,
-    check_late_chart,
+    check_pages_are_the_screen,
     check_scroll_view,
     check_presenter,
 ]
