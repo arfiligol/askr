@@ -32,6 +32,11 @@ derive from these entries; an Unreleased entry is not a published release.
 - A PDF of a deck has no black line under the header band any more (#204).
 - A PDF with one page per slide shows each slide as it is after its last step
   (#204). Content that a step takes away used to stay on the page.
+- The image and Mermaid viewer speaks Traditional Chinese on a page whose
+  language starts with `zh` (#207): buttons, tooltips, the hint, names for screen
+  readers, loading and error messages. So do the default labels `View image`,
+  `View diagram` and `View chart`. A label you write yourself stays as it is, and
+  English pages do not change.
 
 ## 0.23.2 — 2026-12-23
 
