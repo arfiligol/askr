@@ -8,11 +8,11 @@ sees or hears of them is written down, also what is there only for a moment. The
 three ways for a text to reach a reader, and all are read: text of the page, spoken names
 and tooltips, and text that a style adds.
 
-- On a Chinese page, `zh-TW` or `ZH-TW`, nothing of it is English.
-- On an English page, nothing of it is Chinese.
-- Each place shows as many different texts in one language as in the other.
-- Every text in the tables `texts` was seen, in both languages. So a state that the walk
-  does not reach shows up as a text that nobody saw, and the walk grows with the viewers.
+- Everything that was written down is a text of the tables `texts`, in the language of the
+  page: `zh-TW` or `ZH-TW`, or English. Every entry of a table has both languages, so a
+  text with only one language has no way to a reader.
+- Every text of the tables was seen, in both languages. So a state that the walk does not
+  reach shows up as a text that nobody saw, and the walk grows with the viewers.
 
 It needs Quarto and a browser: Google Chrome when it is installed, as on GitHub's runners,
 or Playwright's Chromium.
@@ -44,10 +44,14 @@ TABLE = re.compile(r"^ *(?:const|local) texts = \{\n(.*?)\n *\};?\n", re.DOTALL 
 STRING = r"'((?:[^'\\\n]|\\.)+)'"
 ENTRY = re.compile(rf" *\w+(?::| =) [\[{{]{STRING}, {STRING}[\]}}],?")
 CHINESE = re.compile(r"[\u4e00-\u9fff]")
-ENGLISH = re.compile(r"[A-Za-z]{2,}")
-# The same in both languages, and the label that Quarto gives a figure: where file names
-# tell capitals apart, as on Linux, Quarto finds no words for `ZH-TW` and takes English.
-NAMES = re.compile(r"Mermaid|LaTeX|HTTPS?|Figure(?=\s\d)")
+# In a Chinese text only names and places to fill in have Latin letters.
+NAMES = re.compile(r"Mermaid|LaTeX|HTTPS?|\{\w+\}")
+LETTERS = re.compile(r"[A-Za-z\u4e00-\u9fff]")
+# The label that Quarto gives a figure is not a viewer's. Where file names tell capitals
+# apart, as on Linux, Quarto finds no words for `ZH-TW` and takes the English one.
+QUARTO_LABEL = re.compile(r"(?:Figure|圖)\s\d")
+REFUSAL = "Permissions check failed"  # what the browser says when it refuses fullscreen
+
 
 # Every public form of the viewers. The content of the page has only signs and digits, so
 # every word is a viewer's.
@@ -107,25 +111,21 @@ PICTURE = (
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 9 5"><path d="M0 0h9v5z"/>'
     "</svg>"
 )
-# Write down each text of the viewers from the first moment on, with the place it is at.
+# Write down each text of the viewers from the first moment on.
 RECORD = """
-  window.heard = {};
+  window.heard = new Set();
   const parts = ".askr-viewer, .askr-viewer-dialog, .askr-image-view, .askr-image-entry, [class*=askr-mermaid]," +
     "[class*=askr-chart], [class*=askr-copy], .askr-math-source";
   const spoken = ["title", "aria-label", "aria-description", "aria-valuetext", "alt", "placeholder"];
-  const note = (element, channel, text) => {
-    if (!text?.trim()) return;
-    const place = `${element.localName}.${[...element.classList].filter((name) => name.startsWith("askr")).join(".")} ${channel}`;
-    (heard[place] ??= new Set()).add(text.trim());
-  };
+  const note = (text) => { if (text?.trim()) heard.add(text.trim()); };
   const hear = (node) => {
     const element = node.nodeType === 3 ? node.parentElement : node;
     if (!element?.closest || !element.closest(parts) || element.closest("pre, svg, script, style, mjx-container")) return;
-    for (const child of element.childNodes) if (child.nodeType === 3) note(element, "text", child.data);
-    for (const name of spoken) note(element, name, element.getAttribute(name));
-    for (const side of ["::before", "::after"]) {
+    for (const child of element.childNodes) if (child.nodeType === 3) note(child.data);
+    for (const name of spoken) note(element.getAttribute(name));
+    for (const side of ["::before", "::after", "::marker"]) {
       const added = getComputedStyle(element, side).content;
-      if (added.startsWith('"')) note(element, side, added);
+      if (added.includes('"')) note(added);
     }
   };
   new MutationObserver((changes) => {
@@ -136,8 +136,8 @@ RECORD = """
   }).observe(document, { subtree: true, childList: true, characterData: true, attributes: true,
     attributeFilter: [...spoken, "class", "open", "hidden"] });
 """
-REFUSE_FULLSCREEN = """Element.prototype.requestFullscreen =
-  () => Promise.reject(new Error("Permissions check failed"));"""
+REFUSE_FULLSCREEN = f"""Element.prototype.requestFullscreen =
+  () => Promise.reject(new Error("{REFUSAL}"));"""
 CLIPBOARDS = {
     "works": "writeText: () => Promise.resolve()",
     "refuses": "writeText: () => Promise.reject(new DOMException('Denied', 'NotAllowedError'))",
@@ -145,7 +145,6 @@ CLIPBOARDS = {
     "missing": "",
     "insecure": "",
 }
-Heard = dict[str, set[str]]  # for each place, the texts it showed
 
 
 def main() -> int:
@@ -176,8 +175,11 @@ def texts_of(name: str) -> tuple[list[tuple[str, str]], list[str]]:
     texts, wrong = [], []
     for line in table[1].splitlines():
         entry = ENTRY.fullmatch(line)
-        if entry and entry[1].strip() and CHINESE.search(entry[2]):
-            texts.append(tuple(as_shown(text) for text in entry.groups()))
+        english, chinese = map(as_shown, entry.groups()) if entry else ("", "")
+        mixed = re.search(r"[A-Za-z]{2}", NAMES.sub("", chinese))
+        one_each = english.strip() and not CHINESE.search(english)
+        if one_each and CHINESE.search(chinese) and not mixed:
+            texts.append((english, chinese))
         else:
             wrong.append(f"write 'English', '中文' on one line: {line.strip()}")
     return texts, wrong
@@ -206,41 +208,44 @@ def render(project: Path) -> Path:
 
 
 def problems_on_pages(site: Path, tables: dict) -> list[str]:
+    problems = []
     with serve(site) as base, sync_playwright() as playwright:
         browser = launch(playwright.chromium.launch)
-        english = walk(browser, f"{base}/index.html")
-        problems = language_problems("index.html", english, tables, chinese=False)
-        for page in ("zh.html", "upper.html"):
-            heard = walk(browser, f"{base}/{page}")
-            problems += language_problems(page, heard, tables, chinese=True)
-            for place in sorted({*english, *heard}):
-                here, there = heard.get(place, set()), english.get(place, set())
-                if len(here) != len(there):
-                    problems.append(
-                        f"{page}: {place} has {sorted(here)}, in English {sorted(there)}"
-                    )
+        for page, chinese in (("index", False), ("zh", True), ("upper", True)):
+            heard = walk(browser, f"{base}/{page}.html")
+            # {reason} and {label} are filled in, so look for what is around them.
+            texts = {
+                part
+                for entries, _ in tables.values()
+                for entry in entries
+                for part in re.split(r"\{\w+\}", entry[chinese])
+                if LETTERS.search(part)
+            }
+            allowed = texts if chinese else {*texts, REFUSAL}
+            problems += [
+                f"{page}.html shows {text!r}" for text in strangers(heard, allowed)
+            ]
+            seen = "\n".join(heard)
+            problems += [
+                f"{page}.html never showed {text!r}"
+                for text in sorted(texts)
+                if text.strip() not in seen
+            ]
         browser.close()
     return problems
 
 
-def language_problems(
-    page: str, heard: Heard, tables: dict, *, chinese: bool
-) -> list[str]:
-    """Texts in the wrong language, and texts of the tables that nobody saw."""
-    foreign = ENGLISH if chinese else CHINESE
-    everything = set().union(*heard.values())
-    problems = [
-        f"{page} shows {text!r}"
-        for text in sorted(everything)
-        if foreign.search(NAMES.sub("", text))
-    ]
-    seen = "\n".join(everything)
-    for name, (texts, _) in tables.items():
-        for text in (pair[chinese] for pair in texts):
-            fixed = max(re.split(r"\{\w+\}", text), key=len)  # {reason} is filled in
-            if fixed.strip() not in seen:
-                problems.append(f"{name}: {page} never showed {text!r}")
-    return problems
+def strangers(heard: set[str], texts: set[str]) -> list[str]:
+    """Return what a reader saw that is not made of the texts of the tables."""
+    known = sorted((text.strip() for text in texts), key=len, reverse=True)
+    found = []
+    for text in sorted(heard):
+        rest = QUARTO_LABEL.sub("", text)
+        for part in known:
+            rest = rest.replace(part, "")
+        if LETTERS.search(rest):
+            found.append(text)
+    return found
 
 
 def launch(start: Callable[..., Browser]) -> Browser:
@@ -253,9 +258,9 @@ def launch(start: Callable[..., Browser]) -> Browser:
 # ---- The states of the viewers ----
 
 
-def walk(browser: Browser, url: str) -> Heard:
+def walk(browser: Browser, url: str) -> set[str]:
     """Go through every state; return everything the viewers showed or said."""
-    heard: Heard = {}
+    heard = set()
     for clipboard, answer in CLIPBOARDS.items():
         page = browser.new_page()
         page.add_init_script(RECORD)
@@ -273,10 +278,7 @@ def walk(browser: Browser, url: str) -> Heard:
             look_at_images(page)
             look_at_the_diagram(page)
             look_at_charts(page)
-        for place, texts in page.evaluate(
-            "Object.entries(heard).map(([place, texts]) => [place, [...texts]])"
-        ):
-            heard.setdefault(place, set()).update(texts)
+        heard |= set(page.evaluate("[...heard]"))
         page.close()
     return heard
 
@@ -301,6 +303,11 @@ def use_copy_buttons(page: Page) -> None:
 
 
 def look_at_images(page: Page) -> None:
+    for link in page.locator(".askr-image-view").all():
+        link.click()
+        page.locator(".askr-viewer-dialog[open] img").wait_for()
+        page.keyboard.press("Escape")
+        page.locator(".askr-viewer-dialog[open]").wait_for(state="hidden")
     page.locator('a.askr-image-entry[href*="a.svg"]').first.click()
     controls = page.locator(".askr-viewer-dialog .askr-viewer-toolbar button")
     controls.nth(4).click()  # fullscreen, which the browser refuses
