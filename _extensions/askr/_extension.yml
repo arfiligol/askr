@@ -45,6 +45,7 @@ contributes:
       progress: false
       transition: none
       slide-number: false
+      pdf-separate-fragments: true
       view: slide
       scroll-activation-width: 0
       html-math-method: plain
@@ -57,6 +58,8 @@ contributes:
         - slides-contents.html
         - slides-help.html
         - slides-laser.html
+        - slides-hints.html
+        - slides-print.html
         - slides-presenter.html
       filters:
         - path: slides-mathjax.lua

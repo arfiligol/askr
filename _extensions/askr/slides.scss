@@ -32,6 +32,7 @@ $dark-bg-text-color: #fff !default;
 //   - Presentation controls toolbar
 //   - Controls: responsive and motion rules
 //   - Slide footer label
+//   - Hint cards
 //   - Motion and highlight tokens
 //   - Motion: fragments, step stages and reduced motion
 //   - Motion: time-lapse timeline
@@ -274,7 +275,10 @@ html.print-pdf body.reveal-viewport { height: 100vh; }
   --askr-slide-header-height: 48px;
   --askr-slide-master-padding: 50px var(--askr-slide-content-inset) 58px;
   background-color: var(--askr-slide-bg);
-  background-image: linear-gradient(to bottom, var(--askr-slide-surface) var(--askr-slide-header-height), transparent var(--askr-slide-header-height));
+  /* The band has its own height: a gradient that ends in transparent leaves a black line in a PDF. */
+  background-image: linear-gradient(var(--askr-slide-surface), var(--askr-slide-surface));
+  background-repeat: no-repeat;
+  background-size: 100% var(--askr-slide-header-height);
   height: 100%;
   padding: var(--askr-slide-master-padding);
 }
@@ -667,10 +671,51 @@ body.print-pdf .askr-slides-controls { display: none !important; }
 .reveal .askr-slide-footer-label a { pointer-events: auto; }
 .reveal[data-askr-slide-chrome-applied="true"] .slides section.slide:not(.askr-section):not(#title-slide) > .footer,
 .reveal[data-askr-slide-footer-copied="true"] > .footer,
-.reveal[data-askr-slide-numbers-copied="true"] > .slide-number { display: none !important; }
+.reveal[data-askr-slide-numbers-copied="true"] .slide-number { display: none !important; }
 @media (max-width: 700px) {
   .reveal .slides section.slide:not(.askr-section):not(#title-slide) > .askr-slide-footer { bottom: 10px; font-size: 12px; }
 }
+
+// ---- Hint cards ----
+/* A border also marks a word that is an equation; an underline would skip it. */
+.reveal a.askr-preview[data-askr-hint] {
+  border-bottom: .11em dotted var(--askr-slide-accent-ink);
+  color: inherit;
+  cursor: pointer;
+  text-decoration: none;
+}
+.reveal a.askr-preview[data-askr-hint]:focus-visible { outline: 3px solid var(--askr-slide-accent-ink); outline-offset: 3px; }
+.reveal a.askr-preview[aria-expanded="true"] {
+  background: color-mix(in srgb, var(--askr-slide-accent) 20%, transparent);
+  border-bottom-style: solid;
+}
+/* slides-hints.html marks the notes that a word opens. Any other note stays in the slide's text. */
+.reveal .askr-link-summary[data-askr-card] {
+  background: var(--askr-slide-surface);
+  border: 2px solid var(--askr-slide-accent);
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgb(0 0 0 / .22);
+  box-sizing: border-box;
+  color: var(--askr-slide-text);
+  display: none;
+  font-size: 20px;
+  max-width: 560px;
+  overflow-y: auto;
+  padding: 12px 18px;
+  position: absolute;
+  width: max-content;
+  z-index: 20;
+  :is(p, ul, ol) { margin-block: 0 .4em; }
+  > :last-child { margin-bottom: 0; }
+  /* The hover color of links is too pale on the card. */
+  a { color: inherit; text-decoration: underline; }
+}
+/* The copies of a chart (slides-print.html) are clipped by the shapes of the first one, also where that one is still hidden. */
+.reveal .pdf-page .js-plotly-plot clipPath * { visibility: visible; }
+/* Paper has no scroll bar: the widest equation decides. */
+.reveal .pdf-page .askr-link-summary[data-askr-card] { min-width: min-content; }
+.reveal .askr-link-summary[data-askr-open] { display: block; }
+.reveal.overview .askr-link-summary[data-askr-open] { display: none; }
 
 // ---- Motion and highlight tokens ----
 /* Motion tokens: fast for fragments (Reveal's own 0.2 s), base for step stages, slow for figure morphs. */
@@ -754,6 +799,8 @@ html:is(.print-pdf, .reveal-print) {
   --askr-motion-fast: 0ms;
   --askr-motion-base: 0ms;
   --askr-motion-slow: 0ms;
+  /* A printed page is one state. A deck's own transition would leave it between two. */
+  .reveal .slides *, .reveal .slides *::before, .reveal .slides *::after { transition: none !important; }
 }
 @media (prefers-reduced-motion: reduce) {
   :root {

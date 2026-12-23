@@ -1,7 +1,7 @@
 <script>
 (() => {
   const root = document.documentElement;
-  if (root.dataset.askrSlidesReceiver === "true" || new URLSearchParams(location.search).has("print-pdf")) return;
+  if (root.dataset.askrSlidesReceiver === "true" || root.dataset.askrPrint) return;
 
   const toolbar = document.querySelector(".askr-slides-controls");
   const contents = document.getElementById("askr-slides-contents");
@@ -279,12 +279,21 @@
       }
     } catch { /* Previous memos can only be recovered when browser storage is readable. */ }
     const recoverButton = previousMemos.length ? addAction("recover", chinese ? "取回舊版備忘錄" : "Recover previous memos") : null;
-    const printLink = doc.createElement("a");
-    printLink.className = "askr-presenter-files-pdf";
-    printLink.textContent = chinese ? "列印／另存 PDF" : "Print / Save as PDF";
-    printLink.target = "_blank";
-    printLink.rel = "noopener";
-    actions.append(printLink);
+    // Two ways to print, told apart by Reveal's own setting in the address: a page for
+    // everything a talk can show, or one page per slide without notes (slides-hints.html).
+    const addPrintLink = (everyStep, label) => {
+      const link = doc.createElement("a");
+      link.className = "askr-presenter-files-pdf";
+      link.textContent = label;
+      link.target = "_blank";
+      link.rel = "noopener";
+      actions.append(link);
+      return { link, everyStep };
+    };
+    const printLinks = [
+      addPrintLink(true, chinese ? "列印／PDF：每個步驟和說明各一頁" : "Print / PDF: every step and explanation"),
+      addPrintLink(false, chinese ? "列印／PDF：每張投影片一頁" : "Print / PDF: one page per slide")
+    ];
     const portableLinks = document.head.querySelectorAll('link[rel~="askr-portable-html"]');
     const portableHref = portableLinks.length === 1 ? portableLinks[0].getAttribute("href")?.trim() : null;
     if (portableHref && /^https?:$/.test(location.protocol) && !/^(?:[a-z][a-z0-9+.-]*:|\/\/)|[\\\u0000-\u001f\u007f]/i.test(portableHref)) {
@@ -300,16 +309,22 @@
     }
     const recoverMemos = () => mergeNotes(previousMemos);
     const keepKeysLocal = (event) => event.stopPropagation();
+    const printUrl = () => {
+      if (root.hasAttribute("data-askr-slides-standalone") && typeof window.parent.askrPortablePrintUrl === "function") {
+        return window.parent.askrPortablePrintUrl(root.lang, root.dataset.askrPalette, root.dataset.askrTheme);
+      }
+      const url = new URL(location.href);
+      url.searchParams.set("print-pdf", "");
+      url.searchParams.set("showNotes", "false");
+      url.hash = "";
+      return url;
+    };
     const setFilesOpen = (open) => {
       if (open) {
-        if (root.hasAttribute("data-askr-slides-standalone") && typeof window.parent.askrPortablePrintUrl === "function") {
-          printLink.href = window.parent.askrPortablePrintUrl(root.lang, root.dataset.askrPalette, root.dataset.askrTheme).href;
-        } else {
-          const printUrl = new URL(location.href);
-          printUrl.searchParams.set("print-pdf", "");
-          printUrl.searchParams.set("showNotes", "false");
-          printUrl.hash = "";
-          printLink.href = printUrl.href;
+        for (const { link, everyStep } of printLinks) {
+          const url = printUrl();
+          url.searchParams.set("pdfSeparateFragments", String(everyStep));
+          link.href = url.href;
         }
       }
       actions.hidden = !open;
@@ -405,7 +420,16 @@
       const ReceiverEvent = destination.ownerDocument.defaultView.Event;
       destination.dispatchEvent(new ReceiverEvent("input", { bubbles: true }));
     };
+    // The audience decides which hint card is open (slides-hints.html); the preview asks and follows.
+    const alignHint = () => {
+      const hints = preview?.isReady?.() && previewDocument.defaultView?.AskrHints;
+      if (hints) hints.show(matchingSlides() ? window.AskrHints.index : null);
+    };
+    const forwardHint = ({ detail }) => {
+      if (matchingSlides()) window.AskrHints?.[detail.action](detail.index);
+    };
     const alignPreview = () => {
+      alignHint();
       const slides = matchingSlides();
       if (!slides) return;
       for (const control of slides.audienceSlide.querySelectorAll(rangeSelector)) copyValue(control, slides.previewSlide);
@@ -504,6 +528,7 @@
       unbindHover?.();
       previewDocument?.removeEventListener("input", forwardInput);
       previewDocument?.removeEventListener("pointermove", bindHover, true);
+      previewDocument?.removeEventListener("askr:hint-request", forwardHint);
       preview?.off("ready", alignPreview);
       preview?.off("slidechanged", activeSlideChanged);
       previewDocument = undefined;
@@ -520,16 +545,19 @@
       previewDocument = nextDocument;
       previewDocument.addEventListener("input", forwardInput);
       previewDocument.addEventListener("pointermove", bindHover, true);
+      previewDocument.addEventListener("askr:hint-request", forwardHint);
       preview.on("ready", alignPreview);
       preview.on("slidechanged", activeSlideChanged);
       alignPreview();
     };
     audience?.on("slidechanged", activeSlideChanged);
     document.addEventListener("input", forwardInput);
+    document.addEventListener("askr:hint-change", alignHint);
     return {
       bindPreview,
       disconnect() {
         document.removeEventListener("input", forwardInput);
+        document.removeEventListener("askr:hint-change", alignHint);
         audience?.off("slidechanged", activeSlideChanged);
         unbindPreview();
       }
@@ -734,17 +762,20 @@
     const onThemeChange = (event) => {
       mirrorTheme(event.detail?.family || event.detail?.palette, event.detail?.theme);
     };
+    const previewInOverview = () => {
+      const reveal = livePreviewFrame()?.contentWindow?.Reveal;
+      return Boolean(reveal?.isReady?.() && reveal.isOverview());
+    };
     const onPresenterKey = (event) => {
       if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey) return;
       if (event.target?.closest?.("input, textarea, select, [contenteditable='true'], .askr-presenter-memo, .askr-presenter-files")) return;
       if (event.key === "Escape") {
         if (contents?.open || helpDialog?.open) return;
-        const previewReveal = livePreviewFrame()?.contentWindow?.Reveal;
-        if (previewReveal?.isReady?.() && previewReveal.isOverview()) {
-          event.preventDefault();
-          event.stopPropagation();
-          previewReveal.toggleOverview();
-        }
+        if (!previewInOverview() && (window.AskrHints?.index ?? null) === null) return;
+        event.preventDefault();
+        event.stopPropagation();
+        if (previewInOverview()) livePreviewFrame().contentWindow.Reveal.toggleOverview();
+        else window.AskrHints.close();
         return;
       }
       const key = event.key.toLowerCase();
@@ -760,6 +791,13 @@
         if (contents?.open) contents.close();
         const previewReveal = livePreviewFrame()?.contentWindow?.Reveal;
         if (previewReveal?.isReady?.()) previewReveal.toggleOverview();
+        return;
+      }
+      if (key === "i") {
+        event.preventDefault();
+        event.stopPropagation();
+        // The presenter would not see the card over the thumbnails.
+        if (!previewInOverview()) window.AskrHints?.next();
         return;
       }
       if (!target) return;

@@ -41,7 +41,7 @@
   const query = new URLSearchParams(location.search);
   const receiver = document.documentElement.dataset.askrSlidesReceiver === "true" || query.has("receiver");
 
-  if ((!button && !receiver) || !surface || query.has("print-pdf")) return;
+  if ((!button && !receiver) || !surface || document.documentElement.dataset.askrPrint) return;
 
   const trail = document.createElement("canvas");
   trail.id = "askr-slides-laser-trail";

@@ -50,7 +50,11 @@
   padding: 0;
   perspective: 1400px;
 }
-.reveal .mx-card { height: 264px; margin: 0; position: relative; }
+/* --mx-turned is 1 once a card shows its back. */
+.reveal .mx-card { --mx-turned: 0; height: 264px; margin: 0; position: relative; }
+.reveal [data-askr-step="1"] .mx-card[data-mx-card="1"],
+.reveal [data-askr-step="2"] .mx-card:is([data-mx-card="1"], [data-mx-card="2"]),
+.reveal [data-askr-step="3"] .mx-card { --mx-turned: 1; }
 .reveal .mx-card-face {
   backface-visibility: hidden;
   background: color-mix(in srgb, var(--askr-slide-surface) 70%, transparent);
@@ -62,8 +66,12 @@
   position: absolute;
   transition: transform var(--askr-motion-slow) var(--askr-motion-ease);
 }
-.reveal .mx-card-front { transform: rotateY(0deg); }
-.reveal .mx-card-back { border-color: var(--askr-slide-accent); transform: rotateY(180deg); }
+.reveal .mx-card-front { transform: rotateY(calc(var(--mx-turned) * -180deg)); }
+.reveal .mx-card-back { border-color: var(--askr-slide-accent); transform: rotateY(calc((1 - var(--mx-turned)) * 180deg)); }
+/* A PDF also prints a face that is turned away, mirrored. Print lays both flat and shows one. */
+html.print-pdf .reveal .mx-card-face { transform: none; }
+html.print-pdf .reveal .mx-card-front { opacity: calc(1 - var(--mx-turned)); }
+html.print-pdf .reveal .mx-card-back { opacity: var(--mx-turned); }
 .reveal .mx-card-kind {
   color: var(--askr-slide-accent-ink);
   display: block;
@@ -77,12 +85,6 @@
 .reveal .mx-card-back p { font-size: 21px; line-height: 1.38; margin: 0 0 12px; }
 .reveal .mx-card-back b { font-weight: 650; }
 .reveal .mx-card-back .mx-card-file { color: var(--askr-slide-muted); font-family: var(--r-code-font, monospace); font-size: 16px; }
-.reveal [data-askr-step="1"] .mx-card[data-mx-card="1"] .mx-card-front,
-.reveal [data-askr-step="2"] .mx-card:is([data-mx-card="1"], [data-mx-card="2"]) .mx-card-front,
-.reveal [data-askr-step="3"] .mx-card .mx-card-front { transform: rotateY(-180deg); }
-.reveal [data-askr-step="1"] .mx-card[data-mx-card="1"] .mx-card-back,
-.reveal [data-askr-step="2"] .mx-card:is([data-mx-card="1"], [data-mx-card="2"]) .mx-card-back,
-.reveal [data-askr-step="3"] .mx-card .mx-card-back { transform: rotateY(0deg); }
 
 /* ---- Captions beside a figure ---- */
 .reveal .mx-maxwell .rf-step,

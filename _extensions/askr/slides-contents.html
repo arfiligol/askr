@@ -230,7 +230,7 @@
 <script>
 (() => {
   const root = document.documentElement;
-  if (root.dataset.askrSlidesReceiver === "true" || new URLSearchParams(location.search).has("print-pdf")) return;
+  if (root.dataset.askrSlidesReceiver === "true" || root.dataset.askrPrint) return;
 
   const dialog = document.getElementById("askr-slides-contents");
   const menuButton = document.getElementById("askr-slides-menu");

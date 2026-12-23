@@ -44,6 +44,8 @@ SLIDE_FRAGMENTS = (
     "slides-contents.html",
     "slides-help.html",
     "slides-laser.html",
+    "slides-hints.html",
+    "slides-print.html",
     "slides-presenter.html",
 )
 THEME_INIT_FRAGMENT = "slides-theme-init.html"

@@ -1,0 +1,204 @@
+<script>
+// Hint cards. `[word](#why){.askr-preview}` opens the note `::: {#why .askr-link-summary}`
+// on the same slide: click or tap the word, or press I to go through the words.
+//
+// Only a note that a word opens becomes a card, so a wrong ID leaves its text on the slide.
+//
+// One state, one way to change it, one way to show it: `open` says which word of the deck is
+// open, only `settle` changes it, and `render` makes the slides match it. Whatever happens
+// to the deck, `settle` only runs again, so no order of events needs a rule of its own.
+// check_slide_model.py proves the rules; check_slide_hints.py tries them on the deck.
+//
+// The audience deck holds the state. A presenter preview asks for a change with
+// `askr:hint-request` and gets the answer from slides-presenter.html through
+// `AskrHints.show`. It draws the card when its own slide shows the word, so it never has a
+// card that the audience does not have.
+//
+// Printed pages are made in slides-print.html.
+(() => {
+  const root = document.documentElement;
+  const slides = document.querySelector(".reveal .slides");
+  if (!slides) return;
+  const query = new URLSearchParams(location.search);
+  const receiver = root.dataset.askrSlidesReceiver === "true" || query.has("receiver");
+
+  // ---- Words and their notes ----
+  // Elements are looked up each time: Reveal rebuilds the slides from HTML when it leaves
+  // its scroll view.
+  const HINT = "a[data-askr-hint]";
+  const noteOf = (word) => word.closest("section").querySelector(`[id="${CSS.escape(word.getAttribute("aria-controls"))}"]`);
+
+  const findNote = (word) => {
+    let id = word.getAttribute("href").replace(/^#\/?/, "");
+    try { id = decodeURIComponent(id); } catch { /* A literal % is part of the ID. */ }
+    const [note, ...others] = document.querySelectorAll(`[id="${CSS.escape(id)}"]`);
+    const usable = note?.matches(".askr-link-summary") && note.closest("section") === word.closest("section");
+    return usable && !others.length ? note : null;
+  };
+  for (const word of slides.querySelectorAll("a.askr-preview[href^='#']")) {
+    const note = findNote(word);
+    if (!note) {
+      console.warn(`Askr: "${word.textContent}" needs one .askr-link-summary note ${word.getAttribute("href")} on its slide.`);
+      continue;
+    }
+    if (!note.hasAttribute("data-askr-card")) {
+      note.setAttribute("data-askr-card", "");
+      word.closest("section").append(note);
+    }
+    word.setAttribute("data-askr-hint", "");
+    word.setAttribute("aria-controls", note.id);
+    word.setAttribute("aria-expanded", "false");
+  }
+
+  // ---- The state and what the slides show ----
+  let open = null;  // position among the words of the deck
+  const allWords = () => Array.from(slides.querySelectorAll(HINT));
+  const inOverview = () => Boolean(window.Reveal?.isOverview?.());
+  const onCurrentSlide = (word) => Boolean(window.Reveal?.getCurrentSlide?.()?.contains(word));
+  // Also not inside something that is hidden or transparent: a step can fade its part in.
+  const isShown = (word) => word.checkVisibility({ checkVisibilityCSS: true, checkOpacity: true });
+  // The scroll view is one long page: every slide is on it, and a card scrolls with its
+  // slide like anything else there. Any other view has one slide at a time.
+  const isOnPage = (word) => (onCurrentSlide(word) || Boolean(window.Reveal?.isScrollView?.())) && isShown(word);
+
+  // Next to the word, inside the slide, and never over the word or the slide's footer. A
+  // presenter preview that is still loading has no layout yet; Reveal's `resize` places the
+  // card once it has one.
+  const place = (target) => {
+    const note = noteOf(target);
+    note.removeAttribute("style");
+    const host = note.offsetParent;
+    if (!host) return;
+    const origin = host.getBoundingClientRect();
+    const scale = origin.width / host.offsetWidth;
+    const sheet = note.closest(".pdf-page");
+    const area = (sheet ?? note.closest(".scroll-page-content") ?? slides).getBoundingClientRect();
+    const word = target.getBoundingClientRect();
+    const gap = 10 * scale;
+    const edge = 16 * scale;
+    const footer = note.parentElement.querySelector(":scope > .askr-slide-footer");
+    const floor = footer ? footer.getBoundingClientRect().top - gap : area.bottom - edge;
+    const ceiling = area.top + edge;
+    const below = floor - word.bottom - gap;
+    const above = word.top - gap - ceiling;
+    const under = note.getBoundingClientRect().height <= below || below >= above;
+    let zoom = 1;
+    if (sheet) zoom = fitOnPaper(note, area.width - 2 * edge, floor - ceiling);
+    else note.style.maxHeight = `${(under ? below : above) / scale}px`;
+    const card = note.getBoundingClientRect();
+    const left = Math.max(area.left + edge, Math.min(word.left, area.right - edge - card.width));
+    const beside = under ? word.bottom + gap : word.top - gap - card.height;
+    const top = Math.max(ceiling, Math.min(beside, floor - card.height));
+    note.style.left = `${(left - origin.left) / scale / zoom}px`;
+    note.style.top = `${(top - origin.top) / scale / zoom}px`;
+  };
+  // Paper cannot scroll, so a printed note is always whole. If it needs more than the space
+  // beside its word it lies over the word, which the page before shows. If it needs more
+  // than the page it gets wider, and then smaller; text wraps anew each time, so measure
+  // until it fits. `zoom`, not `scale`: a box laid out taller than the page is cut there.
+  const fitOnPaper = (note, width, height) => {
+    if (note.getBoundingClientRect().height > height) note.style.maxWidth = `${width}px`;
+    let zoom = 1;
+    for (let tries = 0; tries < 20; tries += 1) {
+      const box = note.getBoundingClientRect();
+      const share = Math.min(height / box.height, width / box.width);
+      if (share >= 1) break;
+      zoom *= Math.min(share, .98);
+      note.style.zoom = zoom;
+    }
+    return zoom;
+  };
+  /** Show a slide, or all of them, with the card of one word open, or with none. */
+  const render = (scope, word) => {
+    const note = word && noteOf(word);
+    for (const each of scope.querySelectorAll(HINT)) each.setAttribute("aria-expanded", String(each === word));
+    for (const each of scope.querySelectorAll("[data-askr-card]")) each.toggleAttribute("data-askr-open", each === note);
+    if (word) place(word);
+  };
+  // The only way to change the state. A card is there exactly as long as its word is on the
+  // page, whoever asks: a click, a key, the other window, or a deck that has changed. A
+  // preview that is behind remembers what the audience shows, and draws it once its own
+  // slide shows the word.
+  const settle = (index) => {
+    const word = allWords()[index];
+    const shown = Boolean(word) && isOnPage(word);
+    open = shown || (receiver && word) ? index : null;
+    render(slides, shown ? word : null);
+    document.dispatchEvent(new CustomEvent("askr:hint-change"));
+  };
+  const refresh = () => settle(open);
+
+  const AskrHints = {
+    get index() { return open; },
+    show(index) { settle(index); },
+    /** A click on a word. A preview that is behind can send one that the audience does not see. */
+    toggle(index) {
+      const word = allWords()[index];
+      if (word && isOnPage(word)) settle(index === open ? null : index);
+    },
+    /** Open the slide's first card, then the next one, then none; words not shown yet are left out. */
+    next() {
+      if (inOverview()) return;
+      const words = allWords();
+      const note = words[open] && noteOf(words[open]);
+      const later = words.findIndex((word, index) =>
+        index > (open ?? -1) && onCurrentSlide(word) && isOnPage(word) && noteOf(word) !== note);
+      settle(later < 0 ? null : later);
+    },
+    close() { settle(null); }
+  };
+  window.AskrHints = AskrHints;
+
+  // ---- Mouse, touch and keyboard ----
+  const act = (action, index) => {
+    if (!receiver) AskrHints[action](index);
+    else document.dispatchEvent(new CustomEvent("askr:hint-request", { detail: { action, index } }));
+  };
+  // Before Reveal, which answers every `#` link by going to its slide. In the overview a
+  // click still picks the slide.
+  document.addEventListener("click", (event) => {
+    const word = event.target.closest?.(HINT);
+    if (!word || inOverview()) return;
+    event.preventDefault();
+    event.stopPropagation();
+    // A focused link would keep the arrow keys from changing slides in the offline presenter window.
+    if (event.detail) word.blur();
+    act("toggle", allWords().indexOf(word));
+  }, true);
+  document.addEventListener("keydown", (event) => {
+    if (event.defaultPrevented || event.repeat || event.ctrlKey || event.metaKey || event.altKey) return;
+    if (document.querySelector("dialog[open]") || inOverview()) return;
+    if (event.target.closest?.("input, textarea, select, [contenteditable], .js-plotly-plot")) return;
+    const action = event.key.toLowerCase() === "i" ? "next" : event.key === "Escape" && open !== null ? "close" : null;
+    if (!action) return;
+    event.preventDefault();
+    event.stopPropagation();
+    act(action);
+  }, true);
+
+  const followSlides = () => {
+    for (const name of ["slidechanged", "fragmentshown", "fragmenthidden", "overviewhidden", "resize"]) {
+      window.Reveal.on(name, refresh);
+    }
+    slides.addEventListener("transitionend", refresh);  // a step fades a word out after its event
+    new MutationObserver(refresh).observe(slides, { childList: true });  // scroll view: slides rebuilt
+  };
+
+  // ---- Printed pages ----
+  // slides-print.html decides which pages there are; how a slide looks with a card is the
+  // same `render` as on the screen.
+  Object.assign(AskrHints, {
+    /** The words that a page shows: the note each opens and its position on the page. */
+    wordsShownOn: (page) => Array.from(page.querySelectorAll(HINT), (word, position) =>
+      ({ word, position, note: word.getAttribute("aria-controls") })).filter(({ word }) => isShown(word)),
+    renderOn(page, position) { render(page, page.querySelectorAll(HINT)[position]); },
+    placeOn(page) { page.querySelectorAll(`${HINT}[aria-expanded="true"]`).forEach(place); },
+    /** Pages without notes: no word says that it has one. */
+    hideWords() { for (const word of allWords()) word.style.border = "none"; }
+  });
+
+  if (root.dataset.askrPrint) return;
+  if (window.Reveal) followSlides();
+  else window.addEventListener("load", () => window.Reveal && followSlides(), { once: true });
+})();
+</script>

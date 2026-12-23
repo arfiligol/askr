@@ -5,8 +5,33 @@ derive from these entries; an Unreleased entry is not a published release.
 
 ## Unreleased
 
+### Added
+
+- Slides can explain a word on demand (#204). Link a word to a note on the same
+  slide with the `.askr-preview` and `.askr-link-summary` syntax of documents.
+  Click or tap the word, or press I, to open the note as a card; both windows of
+  Presenter View show it. See
+  [Explain a word on demand](https://arfiligol.github.io/askr/slides/authoring-quarto.html#hint-cards).
+  A deck that already used this syntax showed its notes on the slide; they are
+  cards now.
+- **Presenter files** offers two PDFs (#204): one with a page for every step and
+  explanation, in the order of a talk, or one page per slide without
+  explanations. See
+  [Export a PDF](https://arfiligol.github.io/askr/slides/controls.html#pdf).
+
+### Changed
+
+- `?print-pdf` prints a page for every step of a slide in `askr-revealjs` decks
+  (#204). It used to print one page per slide with all steps shown, so an existing
+  deck with steps gets a longer PDF. For the old form choose **One page per
+  slide**, or set `pdf-separate-fragments: false` under `askr-revealjs`. The slides
+  of the talk and their numbers stay the same.
+
 ### Fixed
 
+- A PDF of a deck has no black line under the header band any more (#204).
+- A PDF with one page per slide shows each slide as it is after its last step
+  (#204). Content that a step takes away used to stay on the page.
 - The image and Mermaid viewer speaks Traditional Chinese on a page whose
   language starts with `zh` (#207): buttons, tooltips, the hint, names for screen
   readers, loading and error messages. So do the default labels `View image`,
