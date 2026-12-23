@@ -36,6 +36,7 @@ CHINESE = re.compile(r"[\u4e00-\u9fff]")
 # Comments, regular expressions and strings, whichever comes first.
 TOKEN = re.compile(
     r"""(?P<comment>//[^\n]*|/\*.*?\*/|--[^\n]*)
+      | (?P<long>\[=*\[(?=[^\]\n]*[A-Za-z\u4e00-\u9fff]{2}[^\]\n]*\]=*\]))
       | (?P<pattern>(?<=[(,=:\[!&|?{};])/(?![/*])(?:[^/\\\n\[]|\\.|\[(?:[^\]\\\n]|\\.)*\])+/)
       | (?P<string>'(?:[^'\\\n]|\\.)*'|"(?:[^"\\\n]|\\.)*"|`(?:[^`\\]|\\.)*`)""",
     re.DOTALL | re.VERBOSE,
@@ -47,7 +48,7 @@ READS_LIKE_TEXT = re.compile(
 # Right before a string: it goes to the reader, or only to the author of a page.
 FOR_READERS = re.compile(
     r"""(?:(?:textContent|innerText|title|alt|placeholder)\s*=
-      |setAttribute\(\s*['"](?:title|alt|placeholder|aria-[a-z]+)['"]\s*,
+      |setAttribute\(\s*['"](?:title|alt|placeholder|aria-(?:label|description|roledescription|valuetext|placeholder))['"]\s*,
       |\b(?:button|mermaidButton)\((?:[^()]*,)?
       |\b(?:showStatus|createTextNode|append)\((?:[^()]*,)?)\s*$""",
     re.VERBOSE,
@@ -59,7 +60,6 @@ TECHNICAL = re.compile(
     r"use strict|xMidYMid meet|DOMContentLoaded|AbortError|Escape|Tab|Enter"
     r"|Arrow(?:Left|Right|Up|Down)?|translate\(px, px\) scale\(\)|(?:askr-[a-z-]+ ?)+"
 )
-VALUES = re.compile(r"dialog|status|region|img|true|false|polite|button|[0-9%]*")
 
 # Each of these has to be found: file, what to replace, and the mistake.
 MISTAKES = (
@@ -72,6 +72,8 @@ MISTAKES = (
     (IMAGE, "|| words.viewImage", "|| 'View image'"),
     (IMAGE, "words.failed", "words.broken"),
     (IMAGE, "b.title=label;", "b.title=label; b.setAttribute('title','reset');"),
+    (IMAGE, "b.title=label;", "b.title=label; b.setAttribute('title',\n  'reset');"),
+    (IMAGE, "b.title=label;", "b.title=label; b.setAttribute('title','Escape');"),
     (IMAGE, "b.title=label;", "b.title=label; const note='Reset the view';"),
     (IMAGE, "b.title=label;", "b.title=label; const note=`重設 ${label}`;"),
     (CHART, "region, words.failed, retry", "region, 'Try again later.', retry"),
@@ -81,6 +83,8 @@ MISTAKES = (
     (CHART_LUA, "or word('view', meta)", "or 'View chart'"),
     (CHART_LUA, "= word('source', meta)", "= 'Open source chart'"),
     (CHART_LUA, "'</a></div>'", "' Open it</a></div>'"),
+    (CHART_LUA, "'</a></div>'", "[[ (open in a new tab)]] .. '</a></div>'"),
+    (IMAGE_LUA, "or word('view', meta)", "or [==[View image]==]"),
 )
 FINE = (
     (IMAGE, "'Retry', '重試'", r"'Can\'t load; retry', '重試'"),
@@ -144,18 +148,20 @@ def problems_in(source: str) -> Iterator[str]:
 
 def loose_texts(source: str) -> Iterator[str]:
     for token in TOKEN.finditer(source):
+        line = source.count("\n", 0, token.start()) + 1
+        if token["long"]:
+            yield f"{line}: write a string in quotes; this check does not read [[…]]"
         if not token["string"]:
             continue
         content = re.sub(r"\$\{[^}]*\}", "", token["string"][1:-1])
         content = MARKUP.sub("", content)
-        before = source[source.rfind("\n", 0, token.start()) + 1 : token.start()]
-        if TECHNICAL.fullmatch(content) or FOR_AUTHORS.search(before):
+        before = source[max(0, token.start() - 300) : token.start()]
+        if FOR_AUTHORS.search(before):
             continue
+        # What goes to the reader may not even be a technical word.
         shown = FOR_READERS.search(before) and re.search(r"[A-Za-z]{2}", content)
-        if shown and VALUES.fullmatch(content):
-            shown = False
-        if shown or READS_LIKE_TEXT.search(content):
-            line = source.count("\n", 0, token.start()) + 1
+        text = READS_LIKE_TEXT.search(content) and not TECHNICAL.fullmatch(content)
+        if shown or text:
             yield f"{line}: move {token['string']} into the table `texts`"
 
 
