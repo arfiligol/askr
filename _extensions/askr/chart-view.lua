@@ -76,7 +76,8 @@ return {
     end
     local src = value(rawget(kwargs, 'src'))
     local mode = value(rawget(kwargs, 'mode')) or 'inline'
-    local label = value(rawget(kwargs, 'label')) or 'View chart'
+    local chinese = pandoc.utils.stringify(meta.lang or ''):match('^zh') ~= nil
+    local label = value(rawget(kwargs, 'label')) or (chinese and '檢視圖表' or 'View chart')
     if #args > 0 or not src or src == '' then fail('provide a local HTML file using src="plots/chart.html".') end
     if mode ~= 'inline' and mode ~= 'button' then fail('mode must be inline or button.') end
     if label == '' then fail('label must not be empty.') end
@@ -109,8 +110,6 @@ return {
     quarto.doc.add_resource(absolute)
     quarto.doc.add_html_dependency({name='askr-chart-viewer', version='1', scripts={'chart-viewer.js'}, stylesheets={'chart-viewer.css'}})
     serial = serial + 1
-    local lang = pandoc.utils.stringify(meta.lang or '')
-    local chinese = lang:match('^zh') ~= nil
     local source_label = chinese and '開啟原始圖表' or 'Open source chart'
     local title = escape(label)
     local url = escape(relative)

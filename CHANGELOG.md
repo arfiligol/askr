@@ -5,6 +5,14 @@ derive from these entries; an Unreleased entry is not a published release.
 
 ## Unreleased
 
+### Fixed
+
+- The image and Mermaid viewer speaks Traditional Chinese on a page whose
+  language starts with `zh` (#207): buttons, tooltips, the hint, names for screen
+  readers, loading and error messages. So do the default labels `View image`,
+  `View diagram` and `View chart`. A label you write yourself stays as it is, and
+  English pages do not change.
+
 ## 0.23.2 — 2026-12-23
 
 ### Security

@@ -3,9 +3,9 @@ title: "靜態圖片檢視器"
 subtitle: "SVG、PNG 與 JPEG 圖片"
 ---
 
-在正文或浮動視窗檢視靜態 SVG、PNG 與 JPEG。Askr 提供圖片縮放、平移與 Fit 控制項。
+在正文或浮動視窗檢視靜態 SVG、PNG 與 JPEG。Askr 提供圖片縮放、平移與符合視窗控制項。
 
-點選獨立圖形或其按鈕，即可開啟 Askr 浮動檢視器。使用 + / −、Fit、拖曳平移或雙指縮放。按 Escape 可返回文章。
+點選獨立圖形或其按鈕，即可開啟 Askr 浮動檢視器。使用 + / −、符合視窗、拖曳平移或雙指縮放。按 Escape 可返回文章。
 
 ![Embla 公開圖形，包含語意標記。](images/bars-semantic-markers.png){#fig-viewer}
 

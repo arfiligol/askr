@@ -30,7 +30,7 @@ its subdirectories. Use a regular file and directories within that boundary.
 Quarto stops the build if the source goes outside it or uses a symbolic link.
 
 `label` names the chart or button so readers can distinguish multiple entries.
-The default is `View chart`. Use `inline` or `button` for `mode`.
+The default is `View chart`, or `檢視圖表` on a Chinese page. Use `inline` or `button` for `mode`.
 
 If the Askr viewer script is unavailable, the inline frame and source link
 remain available; a button-only entry remains a link to the HTML. Chart

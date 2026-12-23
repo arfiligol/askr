@@ -21,7 +21,8 @@ return {
         return invalid('unknown argument ' .. key)
       end
     end
-    local label = value(rawget(kwargs, 'label')) or 'View image'
+    local chinese = pandoc.utils.stringify(meta.lang or ''):match('^zh') ~= nil
+    local label = value(rawget(kwargs, 'label')) or (chinese and '檢視圖片' or 'View image')
     if label == '' or target == '' or src == '' then
       return invalid('target, src, and label must not be empty.')
     end
