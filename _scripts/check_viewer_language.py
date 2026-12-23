@@ -36,8 +36,8 @@ STRING = r"'((?:[^'\\\n]|\\.)+)'"
 ENTRY = re.compile(rf" *\w+(?::| =) [\[{{]{STRING}, {STRING}[\]}}],?")
 CHINESE = re.compile(r"[\u4e00-\u9fff]")
 ENGLISH = re.compile(r"[A-Za-z]{2,}")
-# The same in both languages, and the label that Quarto gives a figure: it does not know
-# `ZH-TW` in capitals in every version.
+# The same in both languages, and the label that Quarto gives a figure: where file names
+# tell capitals apart, as on Linux, Quarto finds no words for `ZH-TW` and takes English.
 NAMES = re.compile(r"Mermaid|HTTPS?|Figure(?=\s\d)")
 
 # The content of the page has only signs and digits, so every word is a viewer's.
