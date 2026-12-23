@@ -36,7 +36,9 @@ STRING = r"'((?:[^'\\\n]|\\.)+)'"
 ENTRY = re.compile(rf" *\w+(?::| =) [\[{{]{STRING}, {STRING}[\]}}],?")
 CHINESE = re.compile(r"[\u4e00-\u9fff]")
 ENGLISH = re.compile(r"[A-Za-z]{2,}")
-NAMES = re.compile(r"Mermaid|HTTPS?")  # the same in both languages
+# The same in both languages, and the label that Quarto gives a figure: it does not know
+# `ZH-TW` in capitals in every version.
+NAMES = re.compile(r"Mermaid|HTTPS?|Figure(?=\s\d)")
 
 # The content of the page has only signs and digits, so every word is a viewer's.
 SAMPLE = """---
