@@ -12,6 +12,9 @@
   const mode = portable && ["dark", "light"].includes(portable.mode)
     ? portable.mode
     : modeParam === "dark" || modeParam === "light" ? modeParam : "light";
+  // The one place that says whether this page is a print view, by Reveal's own rule. Askr's
+  // menu writes `print-pdf`, the E key of a Quarto deck writes `view=print`.
+  if (/print-pdf/i.test(location.search) || query.get("view") === "print") root.dataset.askrPrint = "true";
   root.dataset.askrPalette = family;
   root.dataset.askrTheme = mode;
   if (portable) {

@@ -30,7 +30,6 @@
 // copies carry along, and a copy is reset from it before its own build.
 (() => {
   const root = document.documentElement;
-  const query = new URLSearchParams(location.search);
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const colorTokens = new Set(["accent", "text", "muted", "surface", "line", "bg", "hl-1", "hl-2", "hl-3", "hl-4"]);
   const factories = new Map();
@@ -39,7 +38,7 @@
   let themeVersion = 0;
   let printReady = false;
 
-  const printView = () => query.has("print-pdf") || root.classList.contains("print-pdf");
+  const printView = () => root.dataset.askrPrint === "true";
   const presenterPreview = () => root.dataset.askrSlidesReceiver === "true";
   const stillView = () => printView() || reducedMotion.matches || presenterPreview();
   const slideOf = (element) => element.closest("section");

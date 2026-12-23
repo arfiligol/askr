@@ -65,10 +65,10 @@ description: 用鍵盤瀏覽 Askr 簡報、切換配色，以及使用雙螢幕�
 | 選擇 | PDF 的內容 |
 |---|---|
 | **每個步驟和說明各一頁** | 簡報能呈現的每個畫面各一頁，順序是：投影片、上面每個詞的說明，再到下一個步驟 |
-| **每張投影片一頁** | 每張投影片一頁，步驟全部顯示，不含說明 |
+| **每張投影片一頁** | 每張投影片一頁，是走完最後一個步驟的畫面，不含說明 |
 
 角落的數字是投影片編號，所以同一張投影片的每一頁數字都相同，PDF 閱讀器顯示的總頁數也會比投影片張數多。滑桿、動態圖和圖表沒有固定的畫面數，所以每頁只印一個靜止畫面。
 
-網址結尾是 `?print-pdf` 時，會印出每個步驟和說明。如果希望這種網址預設每張投影片一頁，請在簡報的 `askr-revealjs` 底下設定 `pdf-separate-fragments: false`。
+網址結尾是 `?print-pdf` 時，或在 Quarto 簡報按 <kbd>E</kbd>，都會印出每個步驟和說明。如果希望這兩種方式預設每張投影片一頁，請在簡報的 `askr-revealjs` 底下設定 `pdf-separate-fragments: false`。
 
 等公式與圖片載入後再列印，並檢查 PDF 有無裁切。若互動圖表在列印時尚未顯示，請另外提供靜態圖。 [Reveal 匯出 PDF](https://quarto.org/docs/presentations/revealjs/presenting.html#print-to-pdf)。

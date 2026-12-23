@@ -799,6 +799,8 @@ html:is(.print-pdf, .reveal-print) {
   --askr-motion-fast: 0ms;
   --askr-motion-base: 0ms;
   --askr-motion-slow: 0ms;
+  /* A printed page is one state. A deck's own transition would leave it between two. */
+  .reveal .slides *, .reveal .slides *::before, .reveal .slides *::after { transition: none !important; }
 }
 @media (prefers-reduced-motion: reduce) {
   :root {

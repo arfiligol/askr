@@ -58,6 +58,7 @@ LONG = " ".join(["An explanation this long does not belong on a slide."] * 30)
 EQUATIONS = "\n\n".join(
     ["$$x = " + " + ".join(f"a_{{{i}}}" for i in range(24)) + "$$"] * 6
 )
+GONE_SLIDE = 6  # the slide where a step takes a word away
 CORNERS = {
     "top-right": "right:48px; top:60px",
     "bottom-right": "right:48px; bottom:60px",
@@ -202,6 +203,44 @@ Only during step two.
 
 ::: {{.fragment .fade-in-then-semi-out fragment-index=3}}
 The last step.
+:::
+
+### Gone {{#gone-slide}}
+
+::: {{.fragment .fade-out}}
+A [word that goes](#gone){{.askr-preview}}.
+:::
+
+A [word that stays](#stays){{.askr-preview}}.
+
+::: {{#gone .askr-link-summary}}
+Of a word that goes.
+:::
+
+::: {{#stays .askr-link-summary}}
+Of a word that stays.
+:::
+
+### Own style {{#own-style}}
+
+```{{=html}}
+<style>
+  .own-part {{ opacity: 0; transition: opacity .3s; }}
+  [data-askr-step="1"] .own-part {{ opacity: 1; }}
+</style>
+```
+
+:::: {{data-askr-steps=""}}
+::: {{.own-part}}
+Faded in by the [deck itself](#own){{.askr-preview}}.
+:::
+
+::: {{.fragment .askr-cue}}
+:::
+::::
+
+::: {{#own .askr-link-summary}}
+Of a word in a transparent part.
 :::
 
 ### Wide {{#wide}}
@@ -353,12 +392,13 @@ READ = """() => {
   const slide = Reveal.getCurrentSlide();
   const words = [...document.querySelectorAll("a.askr-preview[data-askr-hint]")];
   const open = words.flatMap((word, i) => word.getAttribute("aria-expanded") === "true" ? [i] : []);
+  const opacity = (part) => part ? Number(getComputedStyle(part).opacity) * opacity(part.parentElement) : 1;
   return {
     state: { slide: slide.id, step: document.querySelectorAll(".slides .fragment.visible").length,
       view: Reveal.isOverview() ? "overview" : Reveal.isScrollView() ? "scroll" : "slides",
       open: open[0] ?? null },
     seen: words.flatMap((word, i) => (Reveal.isScrollView() || slide.contains(word)) && word.getClientRects().length &&
-      getComputedStyle(word).visibility === "visible" ? [i] : []),
+      getComputedStyle(word).visibility === "visible" && opacity(word) ? [i] : []),
     notes: words.map((word) => word.getAttribute("aria-controls")),
     slides: words.map((word) => word.closest("section").id),
     marked: open.length,
@@ -399,7 +439,7 @@ def promised(before: State, action: str, words: Words, after: Reading) -> int | 
     if what == "click" or not covered:
         here = [i for i in words.seen if words.slides[i] == before.slide]
         clicked = int(which[0]) if what == "click" else -1
-        word = asked(what, before.open, words.notes, here, clicked)
+        word = asked(what, before.open, words.notes, here, words.seen, clicked)
     return kept(word, after[1].seen)
 
 
@@ -821,8 +861,15 @@ replaced 6 0 -
 replaced 6 2 -
 replaced 6 3 -
 replaced 6 4 -
-wide 7 0 -
-wide 7 0 note-wide
+gone-slide 7 0 -
+gone-slide 7 0 gone
+gone-slide 7 0 stays
+gone-slide 7 1 -
+own-style 8 0 -
+own-style 8 1 -
+own-style 8 1 own
+wide 9 0 -
+wide 9 0 note-wide
 """.split("\n")[1:-1]
 ONE_PER_SLIDE = """
 title-slide - 0 -
@@ -831,7 +878,9 @@ mistakes 3 0 -
 corners 4 0 -
 stage 5 1 -
 replaced 6 4 -
-wide 7 0 -
+gone-slide 7 1 -
+own-style 8 1 -
+wide 9 0 -
 """.split("\n")[1:-1]
 
 
@@ -883,8 +932,10 @@ def check_scroll_view(browser: Browser, url: str) -> Check:
 
         def note_after(action: str) -> None:
             page.wait_for_timeout(400)
-            current = page.evaluate("Reveal.getCurrentSlide().id")
-            seen.append(f"{action}: {card(page)}, on {current}")
+            seen.append(f"{action}: {card(page)}")
+
+        def current() -> str:
+            return page.evaluate("Reveal.getCurrentSlide().id")
 
         page.wait_for_timeout(600)
         scroll = (
@@ -894,8 +945,9 @@ def check_scroll_view(browser: Browser, url: str) -> Check:
         note_after("start")
         page.mouse.click(*middle_of(page, word("right")))
         note_after("click")
+        other = current() != "corners"
         page.mouse.click(*middle_of(page, word("note-top-right")))
-        note_after("click on the slide below")
+        note_after("click on a slide that is not the current one" if other else "?")
         page.evaluate(scroll, "stage")
         note_after("scroll away")
         page.evaluate(scroll, "mistakes")
@@ -903,12 +955,12 @@ def check_scroll_view(browser: Browser, url: str) -> Check:
         page.keyboard.press("Escape")
         note_after("Esc")
     expected = [
-        "start: None, on mistakes",
-        "click: right, on mistakes",
-        "click on the slide below: note-top-right, on mistakes",
-        "scroll away: note-top-right, on stage",
-        "scroll back: note-top-right, on mistakes",
-        "Esc: None, on mistakes",
+        "start: None",
+        "click: right",
+        "click on a slide that is not the current one: note-top-right",
+        "scroll away: note-top-right",
+        "scroll back: note-top-right",
+        "Esc: None",
     ]
     return Check(
         "scroll view", seen == expected and not errors, {"seen": seen, "errors": errors}
@@ -932,17 +984,8 @@ def check_presenter(browser: Browser, url: str) -> Check:
         ready_previews(window, "true")
         seen, expected = drive_presenter(page, window, page)
         seen["print menu"], expected["print menu"] = print_menu(window), PRINT_MENU
-        # The preview may be a step ahead: a word that the audience does not see yet.
-        ahead = """(note) => document.dispatchEvent(new CustomEvent("askr:hint-request", { detail: {
-          action: "toggle", index: [...document.querySelectorAll("a[data-askr-hint]")]
-            .findIndex((word) => word.getAttribute("aria-controls") === note) } }))"""
-        preview = window.query_selector("#current-slide iframe").content_frame()
-        page.evaluate("Reveal.slide(1, 0, -1)")
-        wait_until(preview, "Reveal.getIndices().h === 1 && Reveal.getIndices().f < 0")
-        page.wait_for_timeout(400)  # the step has faded out
-        preview.evaluate(ahead, "later")
-        seen["a word the audience does not see"] = page.evaluate("AskrHints.index")
-        expected["a word the audience does not see"] = None
+        for name, (found, wanted) in when_the_preview_is_behind(page, window).items():
+            seen[name], expected[name] = found, wanted
         page.keyboard.press("i")
         window.close()
         page.wait_for_timeout(500)
@@ -959,6 +1002,63 @@ def check_presenter(browser: Browser, url: str) -> Check:
         }
         | {"errors": errors},
     )
+
+
+def when_the_preview_is_behind(page: Page, window: Page) -> dict[str, tuple]:
+    """Hold the slides of the preview back; return what each side shows and should show."""
+    preview = window.query_selector("#current-slide iframe").content_frame()
+    at_step = (
+        "(step) => Reveal.getIndices().h === {slide} && Reveal.getIndices().f === step"
+    )
+    position = """(note) => [...document.querySelectorAll("a[data-askr-hint]")]
+      .findIndex((word) => word.getAttribute("aria-controls") === note)"""
+    seen = {}
+    # Messages move the slides of the preview; the card itself comes with a direct call.
+    preview.evaluate("() => { window.receive = window.postMessage; }")
+
+    def together(slide: int) -> None:
+        page.evaluate("(h) => Reveal.slide(h, 0, -1)", slide)
+        wait_until(preview, at_step.format(slide=slide), -1)
+        page.wait_for_timeout(400)  # a step has faded out
+        preview.evaluate("() => { window.postMessage = () => {}; }")
+
+    def catch_up() -> None:
+        preview.evaluate("() => { window.postMessage = window.receive; }")
+        preview.evaluate(
+            "(state) => Reveal.setState(state)", page.evaluate("Reveal.getState()")
+        )
+        page.wait_for_timeout(500)
+
+    together(1)
+    page.evaluate("Reveal.nextFragment()")
+    page.wait_for_timeout(400)
+    page.evaluate("(i) => AskrHints.show(i)", page.evaluate(position, "later"))
+    seen["a card for a word that the preview lacks"] = (
+        (card(page), card(preview)),
+        ("later", None),
+    )
+    catch_up()
+    seen["the same card once it has the word"] = (
+        (card(page), card(preview)),
+        ("later", "later"),
+    )
+
+    # The other way round: the preview still shows a word that the audience has lost.
+    together(GONE_SLIDE)
+    page.evaluate("Reveal.nextFragment()")
+    page.wait_for_timeout(400)
+    page.evaluate("(i) => AskrHints.show(i)", page.evaluate(position, "stays"))
+    preview.click(word("gone"))
+    page.wait_for_timeout(200)
+    seen["a click on a word that is gone"] = (
+        (card(page), card(preview)),
+        ("stays", "stays"),
+    )
+    page.keyboard.press("Escape")
+    catch_up()
+    page.evaluate("Reveal.slide(1, 0, -1)")
+    wait_until(preview, at_step.format(slide=1), -1)
+    return seen
 
 
 def drive_presenter(

@@ -11,7 +11,8 @@
 //
 // The audience deck holds the state. A presenter preview asks for a change with
 // `askr:hint-request` and gets the answer from slides-presenter.html through
-// `AskrHints.show`, so the presenter never sees a card the audience does not.
+// `AskrHints.show`. It draws the card when its own slide shows the word, so it never has a
+// card that the audience does not have.
 //
 // Printed pages are made in slides-print.html.
 (() => {
@@ -54,7 +55,8 @@
   const allWords = () => Array.from(slides.querySelectorAll(HINT));
   const inOverview = () => Boolean(window.Reveal?.isOverview?.());
   const onCurrentSlide = (word) => Boolean(window.Reveal?.getCurrentSlide?.()?.contains(word));
-  const isShown = (word) => word.getClientRects().length > 0 && getComputedStyle(word).visibility === "visible";
+  // Also not inside something that is hidden or transparent: a step can fade its part in.
+  const isShown = (word) => word.checkVisibility({ checkVisibilityCSS: true, checkOpacity: true });
   // The scroll view is one long page: every slide is on it, and a card scrolls with its
   // slide like anything else there. Any other view has one slide at a time.
   const isOnPage = (word) => (onCurrentSlide(word) || Boolean(window.Reveal?.isScrollView?.())) && isShown(word);
@@ -113,13 +115,15 @@
     for (const each of scope.querySelectorAll("[data-askr-card]")) each.toggleAttribute("data-askr-open", each === note);
     if (word) place(word);
   };
-  // The only way to change the state. A card is open exactly as long as its word is on the
+  // The only way to change the state. A card is there exactly as long as its word is on the
   // page, whoever asks: a click, a key, the other window, or a deck that has changed. A
-  // preview follows the audience, also while its own slide is still behind.
+  // preview that is behind remembers what the audience shows, and draws it once its own
+  // slide shows the word.
   const settle = (index) => {
     const word = allWords()[index];
-    open = word && (receiver || isOnPage(word)) ? index : null;
-    render(slides, allWords()[open]);
+    const shown = Boolean(word) && isOnPage(word);
+    open = shown || (receiver && word) ? index : null;
+    render(slides, shown ? word : null);
     document.dispatchEvent(new CustomEvent("askr:hint-change"));
   };
   const refresh = () => settle(open);
@@ -127,7 +131,11 @@
   const AskrHints = {
     get index() { return open; },
     show(index) { settle(index); },
-    toggle(index) { settle(index === open ? null : index); },
+    /** A click on a word. A preview that is behind can send one that the audience does not see. */
+    toggle(index) {
+      const word = allWords()[index];
+      if (word && isOnPage(word)) settle(index === open ? null : index);
+    },
     /** Open the slide's first card, then the next one, then none; words not shown yet are left out. */
     next() {
       if (inOverview()) return;
@@ -189,7 +197,7 @@
     hideWords() { for (const word of allWords()) word.style.border = "none"; }
   });
 
-  if (query.has("print-pdf")) return;
+  if (root.dataset.askrPrint) return;
   if (window.Reveal) followSlides();
   else window.addEventListener("load", () => window.Reveal && followSlides(), { once: true });
 })();

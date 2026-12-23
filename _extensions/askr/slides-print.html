@@ -9,7 +9,7 @@
 // There are two forms. `pdfSeparateFragments` (Reveal's own setting, also in the address)
 // gives a page for every step and note; without it, each slide has one page, without notes.
 (() => {
-  if (!new URLSearchParams(location.search).has("print-pdf")) return;
+  if (!document.documentElement.dataset.askrPrint) return;
   const slides = document.querySelector(".reveal .slides");
   if (!slides) return;
   const allPages = () => slides.querySelectorAll(".pdf-page");
