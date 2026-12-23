@@ -14,7 +14,7 @@
     fit: ['Fit', '符合視窗'],
     expand: ['Expand image viewer', '展開檢視器'],
     fullscreen: ['Toggle fullscreen', '切換全螢幕'],
-    fullscreenFailed: ['Fullscreen unavailable: ', '無法使用全螢幕：'],
+    fullscreenFailed: ['Fullscreen unavailable: {reason}', '無法使用全螢幕。'],
     close: ['Close image viewer', '關閉檢視器'],
     controls: ['Image controls: drag to pan; plus or minus to zoom; zero to fit; arrows to pan', '圖片操作：拖曳可移動；加號或減號可縮放；0 可符合視窗；方向鍵可移動'],
     retryLoading: ['Retry image loading', '重新載入圖片'],
@@ -165,7 +165,7 @@
         this.expand=button(words.expand,'↗',()=>open(this.entry,this.expand,this));
         this.full=button(words.fullscreen,'⛶',async()=>{
           try { if(document.fullscreenElement) await document.exitFullscreen(); else await this.root.requestFullscreen(); }
-          catch(e) { this.status.textContent=`${words.fullscreenFailed}${e.message}`; }
+          catch(e) { this.status.textContent=words.fullscreenFailed.replace('{reason}',()=>e.message); }
         });
         this.closeButton=button(words.close,'×',()=>close());
         this.toolbar.append(this.out,this.in,this.fitButton,this.percent,this.expand,this.full,this.closeButton);

@@ -8,6 +8,18 @@ local function invalid(message)
   assert(false, 'askr-image-view: ' .. message)
 end
 
+-- Every text of this shortcode, English and Traditional Chinese side by side.
+-- check_viewer_texts.py stops a text that has one language or stands elsewhere.
+local texts = {
+  view = {'View image', '檢視圖片'},
+}
+-- The same rule as in the viewer scripts: zh or zh-…, in any case.
+local function word(name, meta)
+  local lang = pandoc.utils.stringify(meta.lang or ''):lower()
+  local chinese = lang == 'zh' or lang:match('^zh%-') ~= nil
+  return texts[name][chinese and 2 or 1]
+end
+
 return {
   ['askr-image-view'] = function(args, kwargs, meta, raw_args, context)
     local target, src = value(rawget(kwargs, 'target')), value(rawget(kwargs, 'src'))
@@ -21,8 +33,7 @@ return {
         return invalid('unknown argument ' .. key)
       end
     end
-    local chinese = pandoc.utils.stringify(meta.lang or ''):match('^zh') ~= nil
-    local label = value(rawget(kwargs, 'label')) or (chinese and '檢視圖片' or 'View image')
+    local label = value(rawget(kwargs, 'label')) or word('view', meta)
     if label == '' or target == '' or src == '' then
       return invalid('target, src, and label must not be empty.')
     end
