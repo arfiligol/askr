@@ -1,15 +1,18 @@
 #!/usr/bin/env python3
-"""Check that the image, Mermaid and chart viewers speak the language of their page.
+"""Check that the viewers and copy buttons speak the language of their page.
 
 Source can put a text on a page in more ways than a check of the source can know. So this
-one looks at the result: Quarto renders a small page with every viewer, a browser goes
-through their states, and everything a reader sees or hears of the viewers on the way is
-written down, also what is there only for a moment.
+one looks at the result: Quarto renders a page with every public form of the image,
+Mermaid and chart viewers, a browser goes through their states, and everything a reader
+sees or hears of them is written down, also what is there only for a moment. There are
+three ways for a text to reach a reader, and all are read: text of the page, spoken names
+and tooltips, and text that a style adds.
 
 - On a Chinese page, `zh-TW` or `ZH-TW`, nothing of it is English.
 - On an English page, nothing of it is Chinese.
-- Every text in the table `texts` of a viewer was seen, in both languages. A text of a
-  state that the walk does not reach fails here, so the walk grows with the viewers.
+- Each place shows as many different texts in one language as in the other.
+- Every text in the tables `texts` was seen, in both languages. So a state that the walk
+  does not reach shows up as a text that nobody saw, and the walk grows with the viewers.
 
 It needs Quarto and a browser: Google Chrome when it is installed, as on GitHub's runners,
 or Playwright's Chromium.
@@ -30,7 +33,13 @@ from check_slide_motion import serve
 from playwright.sync_api import Browser, Error, Page, Route, sync_playwright
 
 
-VIEWERS = ("image-viewer.js", "chart-viewer.js", "image-view.lua", "chart-view.lua")
+VIEWERS = (
+    "image-viewer.js",
+    "chart-viewer.js",
+    "image-view.lua",
+    "chart-view.lua",
+    "copy-controls.html",
+)
 TABLE = re.compile(r"^ *(?:const|local) texts = \{\n(.*?)\n *\};?\n", re.DOTALL | re.M)
 STRING = r"'((?:[^'\\\n]|\\.)+)'"
 ENTRY = re.compile(rf" *\w+(?::| =) [\[{{]{STRING}, {STRING}[\]}}],?")
@@ -38,9 +47,10 @@ CHINESE = re.compile(r"[\u4e00-\u9fff]")
 ENGLISH = re.compile(r"[A-Za-z]{2,}")
 # The same in both languages, and the label that Quarto gives a figure: where file names
 # tell capitals apart, as on Linux, Quarto finds no words for `ZH-TW` and takes English.
-NAMES = re.compile(r"Mermaid|HTTPS?|Figure(?=\s\d)")
+NAMES = re.compile(r"Mermaid|LaTeX|HTTPS?|Figure(?=\s\d)")
 
-# The content of the page has only signs and digits, so every word is a viewer's.
+# Every public form of the viewers. The content of the page has only signs and digits, so
+# every word is a viewer's.
 SAMPLE = """---
 title: "1"
 lang: LANGUAGE
@@ -51,6 +61,11 @@ lightbox: auto
 ![1](a.svg){#fig-one}
 
 {{< askr-image-view target="fig-one" >}}
+{{< askr-image-view target="fig-one" label="5" >}}
+{{< askr-image-view src="a.svg" >}}
+{{< askr-image-view src="a.svg" label="6" >}}
+
+{{< askr-image-view src="a.svg" mode="inline" >}}
 
 ![2](a.svg){#fig-two}
 
@@ -64,6 +79,8 @@ lightbox: auto
 
 {{< askr-chart-view src="chart.html" mode="button" >}}
 
+{{< askr-chart-view src="chart.html" mode="button" label="7" >}}
+
 {{< askr-chart-view src="chart.html" mode="inline" >}}
 
 :::: {.askr-mermaid-view}
@@ -72,29 +89,52 @@ flowchart LR
   a["1"] --> b["2"]
 ```
 ::::
+
+:::: {.askr-mermaid-view view-label="8"}
+```{mermaid}
+flowchart LR
+  a["3"] --> b["4"]
+```
+::::
+
+```python
+1
+```
+
+$$1 + 1$$
 """
 PICTURE = (
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 9 5"><path d="M0 0h9v5z"/>'
     "</svg>"
 )
-# Write down each text and spoken name of the viewers from the first moment on.
+# Write down each text of the viewers from the first moment on, with the place it is at.
 RECORD = """
-  window.heard = new Set();
+  window.heard = {};
   const parts = ".askr-viewer, .askr-viewer-dialog, .askr-image-view, .askr-image-entry, [class*=askr-mermaid]," +
-    "[class*=askr-chart], [class*=askr-copy]";
+    "[class*=askr-chart], [class*=askr-copy], .askr-math-source";
   const spoken = ["title", "aria-label", "aria-description", "aria-valuetext", "alt", "placeholder"];
+  const note = (element, channel, text) => {
+    if (!text?.trim()) return;
+    const place = `${element.localName}.${[...element.classList].filter((name) => name.startsWith("askr")).join(".")} ${channel}`;
+    (heard[place] ??= new Set()).add(text.trim());
+  };
   const hear = (node) => {
     const element = node.nodeType === 3 ? node.parentElement : node;
-    if (!element?.closest || !element.closest(parts) || element.closest("pre, svg, script, style")) return;
-    for (const child of element.childNodes) if (child.nodeType === 3 && child.data.trim()) heard.add(child.data.trim());
-    for (const name of spoken) if (element.getAttribute(name)?.trim()) heard.add(element.getAttribute(name).trim());
+    if (!element?.closest || !element.closest(parts) || element.closest("pre, svg, script, style, mjx-container")) return;
+    for (const child of element.childNodes) if (child.nodeType === 3) note(element, "text", child.data);
+    for (const name of spoken) note(element, name, element.getAttribute(name));
+    for (const side of ["::before", "::after"]) {
+      const added = getComputedStyle(element, side).content;
+      if (added.startsWith('"')) note(element, side, added);
+    }
   };
   new MutationObserver((changes) => {
     for (const { target, addedNodes } of changes) {
       hear(target);
       for (const node of addedNodes) { hear(node); node.querySelectorAll?.("*").forEach(hear); }
     }
-  }).observe(document, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: spoken });
+  }).observe(document, { subtree: true, childList: true, characterData: true, attributes: true,
+    attributeFilter: [...spoken, "class", "open", "hidden"] });
 """
 REFUSE_FULLSCREEN = """Element.prototype.requestFullscreen =
   () => Promise.reject(new Error("Permissions check failed"));"""
@@ -102,7 +142,10 @@ CLIPBOARDS = {
     "works": "writeText: () => Promise.resolve()",
     "refuses": "writeText: () => Promise.reject(new DOMException('Denied', 'NotAllowedError'))",
     "fails": "writeText: () => Promise.reject(new Error('Broken'))",
+    "missing": "",
+    "insecure": "",
 }
+Heard = dict[str, set[str]]  # for each place, the texts it showed
 
 
 def main() -> int:
@@ -134,10 +177,16 @@ def texts_of(name: str) -> tuple[list[tuple[str, str]], list[str]]:
     for line in table[1].splitlines():
         entry = ENTRY.fullmatch(line)
         if entry and entry[1].strip() and CHINESE.search(entry[2]):
-            texts.append(tuple(text.replace("\\'", "'") for text in entry.groups()))
+            texts.append(tuple(as_shown(text) for text in entry.groups()))
         else:
             wrong.append(f"write 'English', '中文' on one line: {line.strip()}")
     return texts, wrong
+
+
+def as_shown(text: str) -> str:
+    """Return a string of the source as a reader sees it."""
+    text = re.sub(r"\\u([0-9a-fA-F]{4})", lambda code: chr(int(code[1], 16)), text)
+    return re.sub(r"\\(.)", r"\1", text)
 
 
 def render(project: Path) -> Path:
@@ -157,24 +206,40 @@ def render(project: Path) -> Path:
 
 
 def problems_on_pages(site: Path, tables: dict) -> list[str]:
-    problems = []
     with serve(site) as base, sync_playwright() as playwright:
         browser = launch(playwright.chromium.launch)
-        for page, chinese in (("index", False), ("zh", True), ("upper", True)):
-            heard = walk(browser, f"{base}/{page}.html")
-            foreign = ENGLISH if chinese else CHINESE
-            problems += [
-                f"{page}.html shows {text!r}"
-                for text in sorted(heard)
-                if foreign.search(NAMES.sub("", text))
-            ]
-            everything = "\n".join(heard)
-            for name, (texts, _) in tables.items():
-                for text in (pair[chinese] for pair in texts):
-                    fixed = text.partition("{")[0]  # {reason} is filled in
-                    if fixed not in everything:
-                        problems.append(f"{name}: {page}.html never showed {text!r}")
+        english = walk(browser, f"{base}/index.html")
+        problems = language_problems("index.html", english, tables, chinese=False)
+        for page in ("zh.html", "upper.html"):
+            heard = walk(browser, f"{base}/{page}")
+            problems += language_problems(page, heard, tables, chinese=True)
+            for place in sorted({*english, *heard}):
+                here, there = heard.get(place, set()), english.get(place, set())
+                if len(here) != len(there):
+                    problems.append(
+                        f"{page}: {place} has {sorted(here)}, in English {sorted(there)}"
+                    )
         browser.close()
+    return problems
+
+
+def language_problems(
+    page: str, heard: Heard, tables: dict, *, chinese: bool
+) -> list[str]:
+    """Texts in the wrong language, and texts of the tables that nobody saw."""
+    foreign = ENGLISH if chinese else CHINESE
+    everything = set().union(*heard.values())
+    problems = [
+        f"{page} shows {text!r}"
+        for text in sorted(everything)
+        if foreign.search(NAMES.sub("", text))
+    ]
+    seen = "\n".join(everything)
+    for name, (texts, _) in tables.items():
+        for text in (pair[chinese] for pair in texts):
+            fixed = max(re.split(r"\{\w+\}", text), key=len)  # {reason} is filled in
+            if fixed.strip() not in seen:
+                problems.append(f"{name}: {page} never showed {text!r}")
     return problems
 
 
@@ -188,35 +253,50 @@ def launch(start: Callable[..., Browser]) -> Browser:
 # ---- The states of the viewers ----
 
 
-def walk(browser: Browser, url: str) -> set[str]:
+def walk(browser: Browser, url: str) -> Heard:
     """Go through every state; return everything the viewers showed or said."""
-    heard = set()
-    for clipboard in CLIPBOARDS:
+    heard: Heard = {}
+    for clipboard, answer in CLIPBOARDS.items():
         page = browser.new_page()
         page.add_init_script(RECORD)
         page.add_init_script(REFUSE_FULLSCREEN)
         page.add_init_script(
-            "Object.defineProperty(navigator, 'clipboard', { value: { %s } });"
-            % CLIPBOARDS[clipboard]
+            f"Object.defineProperty(navigator, 'clipboard', {{ value: {{ {answer} }} }});"
+            f"Object.defineProperty(window, 'isSecureContext', {{ value: {str(clipboard != 'insecure').lower()} }});"
+            "document.execCommand = () => false;"
         )
         page.route("**/missing.svg", lambda route: route.abort())
         page.goto(url)
         page.wait_for_selector(".askr-mermaid-control:not([disabled])")
-        copy_the_source(page)
+        use_copy_buttons(page)
         if clipboard == "works":
             look_at_images(page)
             look_at_the_diagram(page)
             look_at_charts(page)
-        heard |= set(page.evaluate("[...heard]"))
+        for place, texts in page.evaluate(
+            "Object.entries(heard).map(([place, texts]) => [place, [...texts]])"
+        ):
+            heard.setdefault(place, set()).update(texts)
         page.close()
     return heard
 
 
-def copy_the_source(page: Page) -> None:
-    page.click(".askr-mermaid-source summary")
-    page.click(".askr-copy-mermaid")
+def use_copy_buttons(page: Page) -> None:
+    """Copy a diagram, code and an equation, and a diagram whose source is gone."""
+    page.locator(".askr-mermaid-source summary").first.click()
+    page.locator(".askr-mermaid-source summary").last.click()
+    page.evaluate(
+        """() => { [...document.querySelectorAll(".askr-mermaid-view")].at(-1).dataset.askrMermaidSource = " "; }"""
+    )
+    # Two diagrams, the code and the equation; each gets its button when it is ready.
     page.wait_for_function(
-        "document.querySelector('.askr-mermaid-source .askr-copy-status').textContent"
+        "document.querySelectorAll('.askr-copy-button').length === 4"
+    )
+    page.evaluate(
+        """async () => {
+          for (const button of document.querySelectorAll(".askr-copy-button")) button.click();
+          await new Promise((done) => setTimeout(done, 500));
+        }"""
     )
 
 
@@ -234,8 +314,8 @@ def look_at_images(page: Page) -> None:
 
 
 def look_at_the_diagram(page: Page) -> None:
-    page.click(".askr-mermaid-control")
-    page.locator(".askr-viewer-dialog[open]").wait_for()
+    page.locator(".askr-mermaid-control").first.click()
+    page.locator(".askr-viewer-dialog[open] img").wait_for()
     page.keyboard.press("Escape")
 
 
