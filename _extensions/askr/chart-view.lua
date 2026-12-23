@@ -70,7 +70,7 @@ local function chart_path_within_base(path, base)
 end
 
 -- Every text of this shortcode, English and Traditional Chinese side by side.
--- check_viewer_texts.py stops a text that has one language or stands elsewhere.
+-- check_viewer_language.py reads the viewers in a browser, in both languages.
 local texts = {
   view = {'View chart', '檢視圖表'},
   source = {'Open source chart', '開啟原始圖表'},

@@ -9,7 +9,7 @@ local function invalid(message)
 end
 
 -- Every text of this shortcode, English and Traditional Chinese side by side.
--- check_viewer_texts.py stops a text that has one language or stands elsewhere.
+-- check_viewer_language.py reads the viewers in a browser, in both languages.
 local texts = {
   view = {'View image', '檢視圖片'},
 }

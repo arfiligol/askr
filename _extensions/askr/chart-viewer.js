@@ -2,7 +2,7 @@
 (() => {
   'use strict';
   // Every text of the viewer, English and Traditional Chinese side by side.
-  // check_viewer_texts.py stops a text that has one language or stands elsewhere.
+  // check_viewer_language.py reads the viewers in a browser, in both languages.
   const texts = {
     expand: ['Expand chart', '展開圖表'],
     close: ['Close', '關閉'],

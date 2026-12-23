@@ -64,9 +64,9 @@ files below; files not named in `_extension.yml` are loaded by a Lua filter
 | `update_project.py` | Opens the pull request that moves a project to the latest Askr release: replaces its copy, names files edited there, quotes the changelog. Reads its state from the files and earlier pull requests, so a missed run needs no repair. Runs with the project's write token, so `update-askr.yml` takes it from the commit the project calls, never from the newest release | `update-askr.yml`, in each project; `--dry-run` by hand |
 | `check_update_flow.py` | Walks `update_project.py`'s rule through every order of releases, runs, merges, declined updates and failures, and prints the shortest path to a broken promise | CI (`verify.yml`), manual |
 | `check_update_program.py` | Runs `update_project.py` on small releases with real files and Git: a project gets exactly the files of the tagged commit or keeps what it has, whatever the lookup, the release, the clone or an earlier failed run holds | CI (`verify.yml`), manual |
+| `check_viewer_language.py` | Renders a small page with every image, Mermaid and chart viewer, goes through their states in a browser and writes down everything a reader sees or hears: nothing English on a Chinese page and nothing Chinese on an English one, and every text of the viewers' tables was seen | CI (`check-gallery.yml`), manual |
 | `check_chart_paths.py` | Renders one page per chart path and checks that `askr-chart-view` shows the file the path opens, or stops the render | CI (`check-gallery.yml`), manual |
 | `check_site_size.py` | Prints the size of each version in the built `_site` and fails when the total passes GitHub Pages' 1 GB | CI (`check-gallery.yml`, `publish-pages.yml`), manual |
-| `check_viewer_texts.py` | Checks that every text of the image and chart viewers, in their scripts and shortcodes, stands in the table of its file with English and Traditional Chinese. Any other string that reads like a text is stopped. Makes its own list of mistakes first, so it cannot go blind | CI (`verify.yml`), manual |
 | `check_js_syntax.py` | Runs `node --check` on Askr's `.js` files and the inline `<script>` bodies of `_extensions/askr/*.html` and `html_starter/` | CI (`verify.yml`), manual |
 | `add_slides_export.lua` | Pandoc filter that adds the portable-export link to the hosted slide page | `build_2q1c_portable.py` |
 | `html_starter/` | Source of the editable HTML starter: `page.html`, `deck.css`, `slides/`, `README-standalone-authoring.md` | `build_html_starter.py` |
@@ -137,7 +137,6 @@ uvx ruff@0.17.6 check _scripts
 uvx ruff@0.17.6 format --check _scripts
 git ls-files -z '*.lua' ':(exclude)archives/' | xargs -0 -n1 luac -p
 python3 _scripts/check_js_syntax.py
-python3 _scripts/check_viewer_texts.py
 python3 _scripts/check_consistency.py
 ```
 
