@@ -108,6 +108,25 @@
   document.addEventListener("load", relayoutStretchedMedia, true);
   document.addEventListener("loadedmetadata", relayoutStretchedMedia, true);
 
+  // In print a slide can have several pages, copies of its first one. A chart draws where it
+  // finds its ID, so only on the first page, and it can draw after the copies were made.
+  // Right before printing the copies get the picture of the chart.
+  const copyChartsToPages = () => {
+    for (const chart of document.querySelectorAll(".pdf-page .js-plotly-plot[id]")) {
+      const [first, ...others] = document.querySelectorAll(`.pdf-page [id="${CSS.escape(chart.id)}"]`);
+      if (chart !== first) continue;
+      const drawn = chart.querySelectorAll("canvas");  // WebGL traces; a cloned canvas is empty
+      for (const other of others) {
+        const picture = chart.cloneNode(true);
+        picture.querySelectorAll("canvas").forEach((canvas, index) => {
+          if (drawn[index].width && drawn[index].height) canvas.getContext("2d").drawImage(drawn[index], 0, 0);
+        });
+        other.replaceWith(picture);
+      }
+    }
+  };
+  window.addEventListener("beforeprint", copyChartsToPages);
+
   // Reveal's touch navigation treats a horizontal drag over about 40 px as a slide change
   // unless the touch starts inside [data-prevent-swipe]. Reveal does not exempt range inputs,
   // so every slider, and every control synced to the presenter, opts out here once.

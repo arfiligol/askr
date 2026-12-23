@@ -24,6 +24,7 @@ neither seen nor opened, or a slide more on the screen because the PDF has more 
 """
 
 import argparse
+import re
 import shutil
 import subprocess
 import sys
@@ -52,6 +53,7 @@ from check_slide_motion import (
 from playwright.sync_api import Browser, ElementHandle, Frame, Page, sync_playwright
 
 
+PLOTLY = ROOT / "slides/floating-2q1c/assets/plotly-basic-3.1.0.min.js"
 LONG = " ".join(["An explanation this long does not belong on a slide."] * 30)
 CORNERS = {
     "top-right": "right:48px; top:60px",
@@ -175,6 +177,8 @@ A part of a figure with [a word](#staged){{.askr-preview}}.
 ::: {{#staged .askr-link-summary}}
 Shown by a step of the figure.
 :::
+
+<div id="chart"></div>
 """
 )
 
@@ -184,7 +188,8 @@ CARD = """(sheet) => {
   const notes = [...scope.querySelectorAll("[data-askr-open]")].filter((note) => note.getClientRects().length);
   if (!notes.length) return null;
   const word = scope.querySelector("a.askr-preview[aria-expanded=true]");
-  const [card, term, slide] = [notes[0], word, sheet ?? document.querySelector(".reveal .slides")]
+  const slides = document.querySelector(".reveal .slides");
+  const [card, term, slide] = [notes[0], word, sheet ?? word.closest(".scroll-page-content") ?? slides]
     .map((element) => element.getBoundingClientRect());
   const apart = card.bottom <= term.top || card.top >= term.bottom ||
     card.right <= term.left || card.left >= term.right;
@@ -250,6 +255,11 @@ def render_sample(project: Path) -> Path:
         (project / name).write_text(text)
     render = ["quarto", "render", "index.qmd", "--to", "askr-revealjs"]
     subprocess.run(render, cwd=project, check=True, capture_output=True)
+    # A deck may have no title slide, which hides Reveal's own numbers.
+    deck_html = (project / "_site/index.html").read_text(encoding="utf-8")
+    before, title = deck_html.split('<section id="title-slide"', 1)
+    untitled = before + title.split("</section>", 1)[1]
+    (project / "_site/untitled.html").write_text(untitled, encoding="utf-8")
     return project / "_site"
 
 
@@ -289,10 +299,10 @@ class State:
 
 @dataclass(frozen=True)
 class Words:
-    """The words of the deck: which can be seen, the note each opens, and its slide.
+    """The words of the deck: which are on the page, the note each opens, and its slide.
 
-    The scroll view shows several slides at once, so a word can be used on a slide
-    that is not the current one.
+    The scroll view has all slides on one page, so a word can be used on a slide that
+    is not the current one.
     """
 
     seen: tuple[int, ...]
@@ -339,10 +349,8 @@ def read(target: Page | Frame) -> Reading:
         faults.append(f"shows {shown['note']}")
     elif not hidden and (not shown or shown["note"] != words.notes[state.open]):
         faults.append(f"shows {shown and shown['note']}")
-    elif not hidden and not (shown["one"] and shown["apart"]):
-        faults.append("covers the word or shows a second card")
-    elif not hidden and state.view == "slides" and not shown["inside"]:
-        faults.append("leaves the slide")
+    elif not hidden:
+        faults += [f"is not {key}" for key in PLACED if not shown[key]]
     return state, words, faults
 
 
@@ -362,7 +370,7 @@ def promised(before: State, action: str, words: Words, after: Reading) -> int | 
         word = next(later, None)
     elif what == "Esc" and not covered:
         word = None
-    # A card stays exactly as long as its word can be seen.
+    # A card stays exactly as long as its word is on the page.
     return word if word in after[1].seen else None
 
 
@@ -425,11 +433,22 @@ def next_action(
 
 
 def click_word(target: Page | Frame, position: str) -> None:
-    """Click a word by its position, also when the open card lies over it."""
-    target.evaluate(
-        "(i) => document.querySelectorAll('a.askr-preview[data-askr-hint]')[i].click()",
+    """Click a word by its position: with the mouse where it reaches the word.
+
+    Under the open card, and in a preview, as the Enter key does on a focused link.
+    """
+    spot = target.evaluate(
+        """(i) => {
+          const word = document.querySelectorAll("a.askr-preview[data-askr-hint]")[i];
+          const box = word.getClientRects()[0];
+          const spot = [box.x + box.width / 2, box.y + box.height / 2];
+          if (window === top && word.contains(document.elementFromPoint(...spot))) return spot;
+          word.click();
+        }""",
         int(position),
     )
+    if spot:
+        target.mouse.click(*spot)
 
 
 def check_every_order(browser: Browser, url: str) -> Check:
@@ -747,44 +766,51 @@ def check_mistakes(browser: Browser, url: str) -> Check:
     return Check("mistakes stay visible", passed, seen | {"warnings": named})
 
 
-# What the sample deck prints: slide, steps shown, open note. A note follows the first page
-# that shows its word, as in a talk.
+# What the sample deck prints: slide, number in the corner, steps shown, open note. A note
+# follows the first page that shows its word, as in a talk. The long one needs so much of
+# the page that it lies over its word.
 EVERY_STEP = """
-title-slide 0 -
-readout 0 -
-readout 0 why-ratio
-readout 0 what-kappa
-readout 0 why-loss
-readout 1 -
-readout 1 later
-mistakes 0 -
-mistakes 0 right
-corners 0 -
-corners 0 note-top-right
-corners 0 note-bottom-right
-corners 0 note-bottom-left
-corners 0 note-long
-stage 0 -
-stage 1 -
-stage 1 staged
+title-slide - 0 -
+readout 2 0 -
+readout 2 0 why-ratio
+readout 2 0 what-kappa
+readout 2 0 why-loss
+readout 2 1 -
+readout 2 1 later
+mistakes 3 0 -
+mistakes 3 0 right
+corners 4 0 -
+corners 4 0 note-top-right
+corners 4 0 note-bottom-right
+corners 4 0 note-bottom-left
+corners 4 0 note-long apart
+stage 5 0 -
+stage 5 1 -
+stage 5 1 staged
 """.split("\n")[1:-1]
 ONE_PER_SLIDE = """
-title-slide 0 -
-readout 1 -
-mistakes 0 -
-corners 0 -
-stage 1 -
+title-slide - 0 -
+readout 2 1 -
+mistakes 3 0 -
+corners 4 0 -
+stage 5 1 -
 """.split("\n")[1:-1]
 
 
 def printed(target: Page) -> list[str]:
-    """Say what each printed page shows, once the pages are there."""
+    """Say what a reader sees on each printed page, once the pages are there."""
     wait_until(target, "document.querySelectorAll('.pdf-page').length > 0")
     target.wait_for_timeout(500)
-    place = """(page) => page.querySelector("section").id + " " +
-      page.querySelectorAll(".fragment.visible").length"""
-    sheets = target.query_selector_all(".pdf-page")
-    return [f"{sheet.evaluate(place)} {card(sheet) or '-'}" for sheet in sheets]
+    place = """(page) => [page.querySelector("section").id,
+      [...page.querySelectorAll(".slide-number, .askr-slide-page-number")].filter((number) =>
+        number.getClientRects().length).map((number) => number.textContent).join("+") || "-",
+      page.querySelectorAll(".fragment.visible").length].join(" ")"""
+    cut = """(page) => [...page.querySelectorAll("[data-askr-open]")].some((note) =>
+      note.scrollHeight > note.clientHeight) ? " cut off" : \"\""""
+    return [
+        f"{sheet.evaluate(place)} {card(sheet) or '-'}{sheet.evaluate(cut)}"
+        for sheet in target.query_selector_all(".pdf-page")
+    ]
 
 
 def print_menu(window: Page) -> dict[str, list[str]]:
@@ -806,6 +832,30 @@ PRINT_MENU = {
 }
 
 
+def check_late_chart(browser: Browser, url: str) -> Check:
+    """A chart that draws after the pages were made is on every page of its slide.
+
+    Plotly draws where it finds the ID, which is the first page only. This makes a real PDF.
+    """
+    bars = """() => [...document.querySelectorAll(".pdf-page")]
+      .filter((page) => page.querySelector("#stage"))
+      .map((page) => page.querySelectorAll("#chart .bars path").length)"""
+    with deck(browser, f"{url}?print-pdf") as (page, errors):
+        pages = printed(page)
+        page.add_script_tag(path=PLOTLY)
+        page.evaluate("Plotly.newPlot('chart', [{ type: 'bar', y: [3, 1] }])")
+        before = page.evaluate(bars)
+        pdf = page.pdf(prefer_css_page_size=True)
+        seen = {"before": before, "in the PDF": page.evaluate(bars)}
+    seen["pages"] = len(re.findall(rb"/Type\s*/Page\b", pdf))
+    expected = {"before": [2, 0, 0], "in the PDF": [2, 2, 2], "pages": len(pages)}
+    return Check(
+        "a late chart is on every page of its slide",
+        seen == expected and not errors,
+        seen | {"errors": errors},
+    )
+
+
 def check_print(browser: Browser, url: str) -> Check:
     """Print has a page for all that a talk can show, or one page per slide without notes.
 
@@ -821,6 +871,8 @@ def check_print(browser: Browser, url: str) -> Check:
     with deck(browser, f"{url}?print-pdf") as (page, errors):
         seen["every step"] = printed(page)
         faults += errors
+    with deck(browser, f"{url.replace('index', 'untitled')}?print-pdf") as (page, _):
+        seen["without a title slide"] = printed(page)
     with deck(browser, f"{url}?print-pdf&pdfSeparateFragments=false") as (page, errors):
         seen["one per slide"] = printed(page)
         seen["traces of notes"] = page.evaluate(
@@ -831,6 +883,10 @@ def check_print(browser: Browser, url: str) -> Check:
     expected = {
         "screen": [line.split()[0] for line in ONE_PER_SLIDE],
         "every step": EVERY_STEP,
+        "without a title slide": [
+            re.sub(r" (\d)", lambda number: f" {int(number[1]) - 1}", line, count=1)
+            for line in EVERY_STEP[1:]
+        ],
         "one per slide": ONE_PER_SLIDE,
         "traces of notes": [],
     }
@@ -844,17 +900,54 @@ def check_print(browser: Browser, url: str) -> Check:
 
 
 def check_scroll_view(browser: Browser, url: str) -> Check:
-    """In Reveal's scroll view a card opens on the slide in view."""
-    with deck(browser, f"{url}?view=scroll#/readout") as (page, errors):
+    """In Reveal's scroll view a card opens on any slide in the window.
+
+    The compact layout shows two slides at once. A card scrolls with its slide and stays
+    until it is closed.
+    """
+    compact = f"{url}?view=scroll&scrollLayout=compact&scrollSnap=false#/readout"
+    window = {"width": 700, "height": 900}
+    seen = []
+    with deck(browser, compact, viewport=window) as (page, errors):
+
+        def note_after(action: str) -> None:
+            page.wait_for_timeout(400)
+            current = page.evaluate("Reveal.getCurrentSlide().id")
+            seen.append(f"{action}: {card(page)}, on {current}")
+
         page.wait_for_timeout(600)
-        page.click(word("why-ratio"))
-        seen = page.evaluate(
-            """() => { const note = document.querySelector("[data-askr-open]"); if (!note) return null;
-                 const box = note.getBoundingClientRect(), word = document.querySelector("a[aria-expanded=true]").getBoundingClientRect();
-                 return { note: note.id, beside: box.top >= word.bottom && box.top - word.bottom < 30, wide: box.width > 100 }; }"""
+        scroll = (
+            "(id) => document.getElementById(id).scrollIntoView({ block: 'center' })"
         )
-    passed = seen == {"note": "why-ratio", "beside": True, "wide": True} and not errors
-    return Check("scroll view", passed, {"seen": seen, "errors": errors})
+        page.evaluate(scroll, "mistakes")
+        note_after("start")
+        page.mouse.click(*middle_of(page, word("right")))
+        note_after("click")
+        page.mouse.click(*middle_of(page, word("note-top-right")))
+        note_after("click on the slide below")
+        page.evaluate(scroll, "stage")
+        note_after("scroll away")
+        page.evaluate(scroll, "mistakes")
+        note_after("scroll back")
+        page.keyboard.press("Escape")
+        note_after("Esc")
+    expected = [
+        "start: None, on mistakes",
+        "click: right, on mistakes",
+        "click on the slide below: note-top-right, on mistakes",
+        "scroll away: note-top-right, on stage",
+        "scroll back: note-top-right, on mistakes",
+        "Esc: None, on mistakes",
+    ]
+    return Check(
+        "scroll view", seen == expected and not errors, {"seen": seen, "errors": errors}
+    )
+
+
+def middle_of(page: Page, selector: str) -> tuple[float, float]:
+    """Return where to click an element without scrolling to it."""
+    box = page.locator(selector).bounding_box()
+    return box["x"] + box["width"] / 2, box["y"] + box["height"] / 2
 
 
 def check_presenter(browser: Browser, url: str) -> Check:
@@ -1007,6 +1100,7 @@ SCENARIOS = [
     check_palettes,
     check_mistakes,
     check_print,
+    check_late_chart,
     check_scroll_view,
     check_presenter,
 ]

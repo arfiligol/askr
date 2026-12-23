@@ -54,11 +54,15 @@
   const inOverview = () => Boolean(window.Reveal?.isOverview?.());
   const onCurrentSlide = (word) => Boolean(window.Reveal?.getCurrentSlide?.()?.contains(word));
   const isShown = (word) => word.getClientRects().length > 0 && getComputedStyle(word).visibility === "visible";
-  // The scroll view shows the slides one below the other, any other view one at a time.
-  const canBeSeen = (word) => (onCurrentSlide(word) || Boolean(window.Reveal?.isScrollView?.())) && isShown(word);
+  // The scroll view is one long page: every slide is on it, and a card scrolls with its
+  // slide like anything else there. Any other view has one slide at a time.
+  const isOnPage = (word) => (onCurrentSlide(word) || Boolean(window.Reveal?.isScrollView?.())) && isShown(word);
 
   // Next to the word, inside the slide, and never over the word. A presenter preview that
   // is still loading has no layout yet; Reveal's `resize` places the card once it has one.
+  // Paper cannot scroll: a printed note is always whole. If it needs more than the space
+  // beside its word it lies over the word, which the page before shows; if it needs more
+  // than the page it gets smaller.
   const place = (target) => {
     const note = noteOf(target);
     note.removeAttribute("style");
@@ -66,17 +70,21 @@
     if (!host) return;
     const origin = host.getBoundingClientRect();
     const scale = origin.width / host.offsetWidth;
-    const area = (note.closest(".scroll-page-content, .pdf-page") ?? slides).getBoundingClientRect();
+    const sheet = note.closest(".pdf-page");
+    const area = (sheet ?? note.closest(".scroll-page-content") ?? slides).getBoundingClientRect();
     const word = target.getBoundingClientRect();
     const gap = 10 * scale;
     const edge = 16 * scale;
     const below = area.bottom - edge - word.bottom - gap;
     const above = word.top - gap - area.top - edge;
-    const under = note.getBoundingClientRect().height <= below || below >= above;
-    note.style.maxHeight = `${(under ? below : above) / scale}px`;
+    const needed = note.getBoundingClientRect().height;
+    const under = needed <= below || below >= above;
+    if (sheet) note.style.scale = Math.min(1, (area.height - 2 * edge) / needed);
+    else note.style.maxHeight = `${(under ? below : above) / scale}px`;
     const card = note.getBoundingClientRect();
     const left = Math.max(area.left + edge, Math.min(word.left, area.right - edge - card.width));
-    const top = under ? word.bottom + gap : word.top - gap - card.height;
+    const beside = under ? word.bottom + gap : word.top - gap - card.height;
+    const top = Math.max(area.top + edge, Math.min(beside, area.bottom - edge - card.height));
     note.style.left = `${(left - origin.left) / scale}px`;
     note.style.top = `${(top - origin.top) / scale}px`;
   };
@@ -93,10 +101,10 @@
     render();
     document.dispatchEvent(new CustomEvent("askr:hint-change"));
   };
-  // Something happened to the deck: a card stays exactly as long as its word can be seen.
+  // Something happened to the deck: a card stays exactly as long as its word is on the page.
   const refresh = () => {
     const word = allWords()[open];
-    setOpen(receiver || (word && canBeSeen(word)) ? open : null);
+    setOpen(receiver || (word && isOnPage(word)) ? open : null);
   };
 
   const AskrHints = {
@@ -109,7 +117,7 @@
       const words = allWords();
       const note = words[open] && noteOf(words[open]);
       const later = words.findIndex((word, index) =>
-        index > (open ?? -1) && onCurrentSlide(word) && canBeSeen(word) && noteOf(word) !== note);
+        index > (open ?? -1) && onCurrentSlide(word) && isOnPage(word) && noteOf(word) !== note);
       setOpen(later < 0 ? null : later);
     },
     close() { setOpen(null); }
