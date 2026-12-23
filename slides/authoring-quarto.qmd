@@ -232,7 +232,7 @@ The word can stand in text, a table cell or a caption, and several words can ope
 
 In the PDF, notes follow the slide's content as footnotes, each after its word. A slide without room for them continues on another page.
 
-If a word has no dotted underline, its ID matches no note on that slide. The note then stays visible on the slide, and the browser console names the word.
+If a word has no dotted underline, check its ID: the note has to be on the same slide, and nothing else in the deck may have that ID. Until then the note stays visible on the slide, and the browser console names the word.
 
 ## Headers, footers, and what Askr provides {#headers-footers}
 

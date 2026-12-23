@@ -113,6 +113,12 @@ Footer
 
 ### Mistakes {#mistakes}
 
+One [right word](#right){.askr-preview} between mistakes.
+
+::: {#right .askr-link-summary}
+A note that opens.
+:::
+
 A [wrong ID](#nowhere){.askr-preview}, [a note on another slide](#why-ratio){.askr-preview}
 [two notes with one ID](#twin){.askr-preview} and [an ID the page uses](#taken){.askr-preview}.
 
@@ -259,18 +265,23 @@ class State:
     """What a person can tell about the deck, read from the page."""
 
     slide: str
-    step: int  # how many steps of the slide are shown
+    step: int  # how many steps of the deck are shown; the scroll view shows them too
     view: str  # slides, overview or scroll
-    open: int | None  # position of the open word on its slide
+    open: int | None  # position of the open word in the deck
     preview: str = "none"  # the view of the presenter's preview, when there is one
 
 
 @dataclass(frozen=True)
 class Words:
-    """The words of the current slide: which can be seen, and the note each opens."""
+    """The words of the deck: which can be seen, the note each opens, and its slide.
+
+    The scroll view shows several slides at once, so a word can be used on a slide
+    that is not the current one.
+    """
 
     seen: tuple[int, ...]
     notes: tuple[str, ...]
+    slides: tuple[str, ...]
 
 
 Reading = tuple[State, Words, list[str]]  # and what is wrong whatever came before
@@ -278,15 +289,17 @@ Possible = Callable[[State, Words], list[str]]
 
 READ = """() => {
   const slide = Reveal.getCurrentSlide();
-  const words = [...slide.querySelectorAll("a.askr-preview[data-askr-hint]")];
-  const open = words.findIndex((word) => word.getAttribute("aria-expanded") === "true");
+  const words = [...document.querySelectorAll("a.askr-preview[data-askr-hint]")];
+  const open = words.flatMap((word, i) => word.getAttribute("aria-expanded") === "true" ? [i] : []);
   return {
-    state: { slide: slide.id, step: slide.querySelectorAll(".fragment.visible").length,
+    state: { slide: slide.id, step: document.querySelectorAll(".slides .fragment.visible").length,
       view: Reveal.isOverview() ? "overview" : Reveal.isScrollView() ? "scroll" : "slides",
-      open: open < 0 ? null : open },
-    seen: words.flatMap((word, i) => getComputedStyle(word).visibility === "visible" ? [i] : []),
+      open: open[0] ?? null },
+    seen: words.flatMap((word, i) => (Reveal.isScrollView() || slide.contains(word)) && word.getClientRects().length &&
+      getComputedStyle(word).visibility === "visible" ? [i] : []),
     notes: words.map((word) => word.getAttribute("aria-controls")),
-    marked: document.querySelectorAll("a.askr-preview[aria-expanded=true]").length,
+    slides: words.map((word) => word.closest("section").id),
+    marked: open.length,
   };
 }"""
 
@@ -300,7 +313,7 @@ def read(target: Page | Frame) -> Reading:
     """Read the state, and check that the slides show exactly what it says."""
     page = target.evaluate(READ)
     state = State(**page["state"])
-    words = Words(tuple(page["seen"]), tuple(page["notes"]))
+    words = Words(tuple(page["seen"]), tuple(page["notes"]), tuple(page["slides"]))
     faults = []
     if page["marked"] != (state.open is not None):
         faults.append(f"{page['marked']} words are marked as open")
@@ -328,13 +341,13 @@ def promised(before: State, action: str, words: Words, after: Reading) -> int | 
     elif what == "I" and not covered:
         start = -1 if before.open is None else before.open
         now = None if before.open is None else words.notes[before.open]
-        later = (i for i in words.seen if i > start and words.notes[i] != now)
+        here = (i for i in words.seen if words.slides[i] == before.slide)
+        later = (i for i in here if i > start and words.notes[i] != now)
         word = next(later, None)
     elif what == "Esc" and not covered:
         word = None
-    # A card goes with its slide and its word.
-    state, words_after, _ = after
-    return word if state.slide == before.slide and word in words_after.seen else None
+    # A card stays exactly as long as its word can be seen.
+    return word if word in after[1].seen else None
 
 
 def explore(
@@ -349,7 +362,7 @@ def explore(
     tried: dict[State, dict[str, State]] = {}
     problems: list[str] = []
     state, words, problems = read_deck()
-    while len(problems) < 5:
+    while len(problems) < 8:
         known[state] = words
         action = next_action(state, known, tried, possible)
         if action is None:
@@ -395,8 +408,7 @@ def next_action(
 def click_word(target: Page | Frame, position: str) -> None:
     """Click a word by its position, also when the open card lies over it."""
     target.evaluate(
-        """(i) => Reveal.getCurrentSlide()
-             .querySelectorAll("a.askr-preview[data-askr-hint]")[i].click()""",
+        "(i) => document.querySelectorAll('a.askr-preview[data-askr-hint]')[i].click()",
         int(position),
     )
 
@@ -405,17 +417,21 @@ def check_every_order(browser: Browser, url: str) -> Check:
     """One window: words, steps, slides, the overview and the scroll view."""
     first, last = "readout", "mistakes"
     wide, narrow = VIEWPORT, {"width": 700, "height": 900}
+    shorter = {"width": 700, "height": 800}
     keys = {"I": "i", "Esc": "Escape", "O": "o", "next": "ArrowRight"}
     keys["back"] = "ArrowLeft"
     address = f"{url}?scrollActivationWidth=900#/{first}"
     with deck(browser, address, reduced=True) as (page, errors):
 
         def possible(state: State, words: Words) -> list[str]:
-            clicks = [f"click {i}" for i in words.seen]
+            clicks = [
+                f"click {i}" for i in words.seen if words.slides[i] in (first, last)
+            ]
             if state.view == "overview":
                 names = ["I", "Esc", "O", f"pick {first}", f"pick {last}"]
             elif state.view == "scroll":
-                names = [*clicks, "I", "widen"]
+                names = [*clicks, "I", "widen", "resize"]
+                names += [f"scroll {last if state.slide == first else first}"]
                 names += ["Esc"] if state.open is not None else []
             else:
                 names = [*clicks, "I", "Esc", "O", "narrow"]
@@ -429,6 +445,17 @@ def check_every_order(browser: Browser, url: str) -> Check:
                 click_word(page, which[0])
             elif what == "pick":
                 page.evaluate("(id) => document.getElementById(id).click()", which[0])
+            elif what == "resize":
+                same = page.viewport_size == narrow
+                page.set_viewport_size(shorter if same else narrow)
+                page.wait_for_timeout(120)  # Reveal rebuilds its scroll triggers
+            elif what == "scroll":
+                page.evaluate(
+                    "(id) => document.getElementById(id).scrollIntoView()", which[0]
+                )
+                wait_until(
+                    page, f"Reveal.getCurrentSlide().id === '{which[0]}'", timeout=5000
+                )
             elif what in ("narrow", "widen"):
                 page.set_viewport_size(narrow if what == "narrow" else wide)
                 wait_until(
@@ -693,7 +720,7 @@ def check_mistakes(browser: Browser, url: str) -> Check:
                         open: document.querySelectorAll("[data-askr-open]").length })"""
         )
     named = [text for text in warnings if "needs one .askr-link-summary" in text]
-    passed = seen == {"marked": 0, "notes": 4, "open": 0} and len(named) == 4
+    passed = seen == {"marked": 1, "notes": 5, "open": 1} and len(named) == 4
     return Check("mistakes stay visible", passed, seen | {"warnings": named})
 
 
@@ -711,7 +738,7 @@ def check_print(browser: Browser, url: str) -> Check:
         )
     terms = {note["id"]: note["text"] for note in notes}
     passed = (
-        len(notes) == 12
+        len(notes) == 13
         and all(note["shown"] and note["onPage"] and note["clear"] for note in notes)
         and terms["why-ratio"].startswith("3.2 times: Compared")
         and terms["orphan"].startswith("A note nobody")
