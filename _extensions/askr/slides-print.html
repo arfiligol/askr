@@ -1,0 +1,86 @@
+<script>
+// Printed pages: the only runtime that makes or changes them.
+//
+// A printed page is the slide in one state of a talk: a step, and a note that is open or
+// not. Reveal makes a page for each step and says `pdf-ready`; what is left happens here,
+// in one order. The other runtimes only say how a slide looks in a given state, with the
+// same code as on the screen, so a page cannot look different.
+//
+// There are two forms. `pdfSeparateFragments` (Reveal's own setting, also in the address)
+// gives a page for every step and note; without it, each slide has one page, without notes.
+(() => {
+  if (!new URLSearchParams(location.search).has("print-pdf")) return;
+  const slides = document.querySelector(".reveal .slides");
+  if (!slides) return;
+  const allPages = () => slides.querySelectorAll(".pdf-page");
+  const tell = (what) => document.dispatchEvent(new CustomEvent(`askr:print-${what}`));
+
+  // One page per slide is the slide after its last step. Reveal only shows what the steps
+  // add there; what they take away, or show for one step, would stay as it was.
+  const finishSteps = (page) => {
+    const fragments = [...page.querySelectorAll(".fragment")];
+    const indexOf = (fragment) => Number(fragment.dataset.fragmentIndex);
+    const last = Math.max(...fragments.map(indexOf));
+    for (const fragment of fragments) {
+      fragment.classList.add("visible");
+      fragment.classList.toggle("current-fragment", indexOf(fragment) === last);
+    }
+  };
+
+  // Each note gets a copy of the first page that shows its word, right after that page and
+  // with the card open. So the pages come in the order in which a talk would show them.
+  const addNotePages = () => {
+    const printed = new Set();
+    for (const page of allPages()) {
+      let last = page;
+      window.AskrHints.wordsShownOn(page).forEach(({ note, position }) => {
+        if (printed.has(note)) return;
+        printed.add(note);
+        const copy = page.cloneNode(true);
+        last.after(copy);
+        last = copy;
+        window.AskrHints.renderOn(copy, position);
+      });
+    }
+  };
+
+  // A chart draws where it finds its ID, so only on the first page of its slide, and it can
+  // draw after the copies were made. The copies get the picture of the chart; whether a
+  // page shows it yet stays its own.
+  const copyCharts = () => {
+    for (const chart of slides.querySelectorAll(".pdf-page .js-plotly-plot[id]")) {
+      const [first, ...others] = slides.querySelectorAll(`.pdf-page [id="${CSS.escape(chart.id)}"]`);
+      if (chart !== first) continue;
+      const drawn = chart.querySelectorAll("canvas");  // WebGL traces; a cloned canvas is empty
+      for (const other of others) {
+        const picture = chart.cloneNode(true);
+        picture.querySelectorAll("canvas").forEach((canvas, index) => {
+          if (drawn[index].width && drawn[index].height) canvas.getContext("2d").drawImage(drawn[index], 0, 0);
+        });
+        other.classList.add("js-plotly-plot");
+        other.replaceChildren(...picture.childNodes);
+      }
+    }
+  };
+
+  // Letters and charts can arrive late and change the size of things.
+  const settle = () => {
+    copyCharts();
+    allPages().forEach((page) => window.AskrHints.placeOn(page));
+  };
+  const finishPages = () => {
+    const onePerSlide = window.Reveal.getConfig().pdfSeparateFragments === false;
+    if (onePerSlide) allPages().forEach(finishSteps);
+    tell("stages");  // slides-motion.html: what a page shows also depends on its step
+    if (onePerSlide) window.AskrHints.hideWords();
+    else addNotePages();
+    tell("figures");  // slides-motion.html: every page draws its own
+    settle();
+    document.fonts.addEventListener("loadingdone", settle);
+    window.addEventListener("beforeprint", settle);
+  };
+  const connect = () => window.Reveal?.on("pdf-ready", finishPages);
+  if (window.Reveal) connect();
+  else window.addEventListener("load", connect, { once: true });
+})();
+</script>

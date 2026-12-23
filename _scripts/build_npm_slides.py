@@ -8,7 +8,7 @@ second runtime:
 
 - `theme/askr-slides.css` is the theme Quarto compiles from `slides.scss`
   (all four palettes in light and dark). `theme/fonts/` is Reveal's Source Sans.
-- `askr-slides.js` is the nine `slides-*.html` fragments the HTML starter
+- `askr-slides.js` is the ten `slides-*.html` fragments the HTML starter
   pastes into a page (markup, styles and scripts), in the same order.
 - `askr-theme-init.js` is `slides-theme-init.html`, which runs in the head.
 - `artifact-template.html` is the HTML-authoring page, with the versions filled in.

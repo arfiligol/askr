@@ -52,18 +52,6 @@
     return steps.size;
   };
 
-  // One printed page per slide is the slide after its last step. Reveal only shows what the
-  // steps add there; what they take away, or show for one step, would stay as it was.
-  const finishSteps = (slide) => {
-    const fragments = [...slide.querySelectorAll(".fragment")];
-    const indexOf = (fragment) => Number(fragment.dataset.fragmentIndex);
-    const last = Math.max(...fragments.map(indexOf));
-    for (const fragment of fragments) {
-      fragment.classList.add("visible");
-      fragment.classList.toggle("current-fragment", indexOf(fragment) === last);
-    }
-  };
-
   const setStage = (stage) => {
     const step = stepOf(slideOf(stage));
     if (stage.dataset.askrStep !== String(step)) stage.dataset.askrStep = String(step);
@@ -178,8 +166,7 @@
     const reveal = window.Reveal;
     if (!reveal?.isReady?.()) return;
     const printing = printView();
-    // Reveal's print view copies a page once per fragment step before pdf-ready;
-    // drawing waits for it, so each printed page is drawn once, at its own step.
+    // Drawing waits until all printed pages are there, so each is drawn once, at its step.
     if (printing && !printReady) return;
     const showsAll = printing || reveal.isOverview?.() || reveal.isScrollView?.();
     const current = reveal.getCurrentSlide();
@@ -230,17 +217,16 @@
     const reveal = window.Reveal;
     if (!reveal?.on) return;
     for (const name of ["ready", "slidechanged", "fragmentshown", "fragmenthidden", "overviewshown", "overviewhidden", "resize"]) reveal.on(name, sync);
-    // The printed pages. Their stages come first: what a page shows decides which pages
-    // slides-hints.html adds. Then each page draws its own figures.
-    reveal.on("pdf-ready", () => {
-      printReady = true;
-      if (reveal.getConfig().pdfSeparateFragments === false) reveal.getSlides().forEach(finishSteps);
-      for (const stage of document.querySelectorAll("[data-askr-steps]")) setStage(stage);
-      document.dispatchEvent(new CustomEvent("askr:print-pages"));
-      sync();
-    });
     sync();
   };
+  // slides-print.html makes the pages: it needs their stages, and then their figures.
+  document.addEventListener("askr:print-stages", () => {
+    for (const stage of document.querySelectorAll("[data-askr-steps]")) setStage(stage);
+  });
+  document.addEventListener("askr:print-figures", () => {
+    printReady = true;
+    sync();
+  });
   if (window.Reveal) connect();
   else window.addEventListener("load", connect, { once: true });
 })();

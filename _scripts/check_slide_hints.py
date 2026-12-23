@@ -7,8 +7,7 @@ headless Chromium. It does not run in CI; run it by hand when the runtime, the
 presenter window or the slide styles change:
 
     uv run --with playwright==1.57.0 playwright install chromium   # once
-    uv run --with playwright==1.57.0 --with pypdfium2==5.16.0 --with pillow==13.0.0 \\
-        python _scripts/check_slide_hints.py
+    uv run --with playwright==1.57.0 python _scripts/check_slide_hints.py
 
 `--outputs` also packages the deck as an offline single file and puts a hint into the
 `askr-slides` artifact template, and opens both (needs npm). Requests to the CDN are
@@ -16,8 +15,9 @@ answered from pinned packages, as in `check_slide_motion.py`.
 
 `explore` is the heart of it. It walks the running deck through every state it can reach
 and tries every action in each, so no order of actions is left for a reader to find.
-`promised` says what must come out, written from the guide and not from the runtime. The
-other checks cover what a state does not show: place, colors, print and the outputs.
+`promised` says what must come out, by the rules that `check_slide_model.py` proves. The
+other checks cover what a state does not show: place, colors and the outputs. The pages of
+a PDF have a check of their own, `check_slide_print.py`.
 
 What must never happen: a card over the word it explains or outside the slide, a card
 left on the next slide, a card in one window of Presenter View only, a note that can be
@@ -25,7 +25,6 @@ neither seen nor opened, or a slide more on the screen because the PDF has more 
 """
 
 import argparse
-import re
 import shutil
 import subprocess
 import sys
@@ -33,11 +32,10 @@ import tempfile
 from collections import deque
 from collections.abc import Callable
 from dataclasses import dataclass, replace
-from functools import reduce
-from io import BytesIO
 from pathlib import Path
 
 from askr_build import ROOT
+from check_slide_model import asked, kept
 from check_slide_motion import (
     VIEWER_HOST,
     VIEWPORT,
@@ -53,15 +51,9 @@ from check_slide_motion import (
     touch_drag,
     wait_until,
 )
-from PIL import ImageChops, ImageFilter
-from PIL.Image import Image
-from PIL.Image import open as open_image
 from playwright.sync_api import Browser, ElementHandle, Frame, Page, sync_playwright
-from pypdfium2 import PdfDocument
 
 
-SLIDE = {"width": 1280, "height": 720}
-PLOTLY = ROOT / "slides/floating-2q1c/assets/plotly-basic-3.1.0.min.js"
 LONG = " ".join(["An explanation this long does not belong on a slide."] * 30)
 EQUATIONS = "\n\n".join(
     ["$$x = " + " + ".join(f"a_{{{i}}}" for i in range(24)) + "$$"] * 6
@@ -399,23 +391,16 @@ def read(target: Page | Frame) -> Reading:
 
 
 def promised(before: State, action: str, words: Words, after: Reading) -> int | None:
-    """Return the word whose card has to be open after an action, by the guide."""
+    """Return the word whose card has to be open after an action, by the proven rules."""
     who, what, *which = action.split()
     covered = before.view == "overview"
     covered |= who == "presenter" and before.preview == "overview"
     word = before.open
-    if what == "click":
-        word = None if int(which[0]) == before.open else int(which[0])
-    elif what == "I" and not covered:
-        start = -1 if before.open is None else before.open
-        now = None if before.open is None else words.notes[before.open]
-        here = (i for i in words.seen if words.slides[i] == before.slide)
-        later = (i for i in here if i > start and words.notes[i] != now)
-        word = next(later, None)
-    elif what == "Esc" and not covered:
-        word = None
-    # A card stays exactly as long as its word is on the page.
-    return word if word in after[1].seen else None
+    if what == "click" or not covered:
+        here = [i for i in words.seen if words.slides[i] == before.slide]
+        clicked = int(which[0]) if what == "click" else -1
+        word = asked(what, before.open, words.notes, here, clicked)
+    return kept(word, after[1].seen)
 
 
 def explore(
@@ -750,7 +735,7 @@ def check_late_layout(browser: Browser, url: str) -> Check:
     The preview of a presenter window can still be loading when it is told to show the
     card that is already open for the audience.
     """
-    with deck(browser, f"{url}#/readout") as (page, errors):
+    with deck(browser, f"{url}?receiver#/readout") as (page, errors):
         slides = "document.querySelector('.reveal .slides').style.display"
         page.evaluate(f"{slides} = 'none'; AskrHints.show(0); {slides} = ''")
         page.set_viewport_size({"width": 900, "height": 600})
@@ -885,136 +870,6 @@ PRINT_MENU = {
 }
 
 
-def difference(one: Image, two: Image, near: int, more_than: int) -> str | None:
-    """Say where two pictures differ by more than an amount of color.
-
-    `near` allows for the same edge drawn up to so many pixels away.
-    """
-    parts = []
-    for picture, other in ((one, two), (two, one)):
-        darkest = other.filter(ImageFilter.MinFilter(2 * near + 1))
-        lightest = other.filter(ImageFilter.MaxFilter(2 * near + 1))
-        parts.append(ImageChops.subtract(darkest, picture))
-        parts.append(ImageChops.subtract(picture, lightest))
-    channels = [channel for part in parts for channel in part.split()]
-    most = reduce(ImageChops.lighter, channels)
-    box = most.point(lambda amount: 255 * (amount > more_than)).getbbox()
-    return box and f"differs in x {box[0]}-{box[2]}, y {box[1]}-{box[3]}"
-
-
-def picture_of(png: bytes) -> Image:
-    return open_image(BytesIO(png)).convert("RGB")
-
-
-SHOW = """([slide, steps, note]) => {
-  AskrHints.close();
-  Reveal.slide(Reveal.getIndices(document.getElementById(slide)).h, 0, -1);
-  while (Reveal.getCurrentSlide().querySelectorAll(".fragment.visible").length < steps) Reveal.nextFragment();
-  const words = [...document.querySelectorAll("a[data-askr-hint]")];
-  if (note !== "-") AskrHints.show(words.findIndex((word) => word.getAttribute("aria-controls") === note));
-}"""
-CHART = (
-    "Plotly.newPlot('chart', [{ type: 'bar', y: [3, 1] }], { width: 500, height: 260 })"
-)
-
-
-def check_pages_are_the_screen(browser: Browser, url: str) -> Check:
-    """The real PDF shows what the screen shows in the same state, page by page.
-
-    So nothing on a page can be missing, doubled, covered or one step off, whatever it is.
-    Two comparisons lead from one to the other: the PDF with the page it was made from,
-    where letters and thin lines are drawn a little differently, and that page with the
-    screen, where nothing may differ. Only a note that scrolls on the screen is left out
-    of the second one, because print shows all of it. A real chart draws late in both
-    decks, after the pages were made.
-    """
-    scrolls = ("note-long", "note-wide")
-    faults, pages = [], {}
-    forms = {"true": EVERY_STEP, "false": ONE_PER_SLIDE}
-    for form, lines in forms.items():
-        address = f"{url}?print-pdf&pdfPageHeightOffset=0&pdfSeparateFragments={form}"
-        with deck(browser, address) as (page, errors):
-            printed(page)
-            page.add_script_tag(path=PLOTLY)
-            page.evaluate(CHART)
-            pdf = PdfDocument(
-                page.pdf(prefer_css_page_size=True, print_background=True)
-            )
-            sheets = page.query_selector_all(".pdf-page")
-            pages[form] = [picture_of(sheet.screenshot()) for sheet in sheets]
-            faults += errors
-        if not len(pdf) == len(pages[form]) == len(lines):
-            faults.append(f"the PDF has {len(pdf)} pages, not {len(lines)}")
-        for line, sheet, picture in zip(lines, pdf, pages[form], strict=False):
-            in_pdf = sheet.render(scale=96 / 72).to_pil().convert("RGB")
-            if where := difference(in_pdf, picture, near=1, more_than=100):
-                faults.append(f"{line} (every step: {form}): the PDF {where}")
-    size = {"width": 1280, "height": 776}  # the toolbar takes 56
-    with deck(browser, url, viewport=size, reduced=True) as (page, errors):
-        page.add_script_tag(path=PLOTLY)
-        page.evaluate(SHOW, ["stage", 1, "-"])
-        page.evaluate(CHART)
-        for form, lines in forms.items():
-            if form == "false":
-                plain = "a[data-askr-hint] { border-color: transparent !important; }"
-                page.add_style_tag(content=plain)
-            for line, picture in zip(lines, pages[form], strict=False):
-                slide, _, steps, note, *_ = line.split()
-                if note in scrolls:
-                    continue
-                page.evaluate(SHOW, [slide, int(steps), note])
-                page.wait_for_timeout(300)
-                screen = picture_of(page.screenshot(clip={"x": 0, "y": 0} | SLIDE))
-                if where := difference(picture, screen, near=0, more_than=24):
-                    faults.append(f"{line} (every step: {form}): the page {where}")
-        faults += errors
-    return Check("the PDF is the screen", not faults, faults)
-
-
-def check_print(browser: Browser, url: str) -> Check:
-    """Print has a page for all that a talk can show, or one page per slide without notes.
-
-    The deck on the screen keeps its slides either way.
-    """
-    seen, faults = {}, []
-    slides = (
-        "[...document.querySelectorAll('.slides section')].map((slide) => slide.id)"
-    )
-    with deck(browser, url) as (page, errors):
-        seen["screen"] = page.evaluate(slides)
-        faults += errors
-    with deck(browser, f"{url}?print-pdf") as (page, errors):
-        seen["every step"] = printed(page)
-        faults += errors
-    with deck(browser, f"{url.replace('index', 'untitled')}?print-pdf") as (page, _):
-        seen["without a title slide"] = printed(page)
-    with deck(browser, f"{url}?print-pdf&pdfSeparateFragments=false") as (page, errors):
-        seen["one per slide"] = printed(page)
-        seen["traces of notes"] = page.evaluate(
-            """() => [...document.querySelectorAll("a[data-askr-hint], [data-askr-card]")]
-                 .filter((element) => element.getClientRects().length && (element.matches("[data-askr-card]") ||
-                   getComputedStyle(element).borderBottomStyle !== "none")).map((element) => element.outerHTML)"""
-        )
-        faults += errors
-    expected = {
-        "screen": [line.split()[0] for line in ONE_PER_SLIDE],
-        "every step": EVERY_STEP,
-        "without a title slide": [
-            re.sub(r" (\d)", lambda number: f" {int(number[1]) - 1}", line, count=1)
-            for line in EVERY_STEP[1:]
-        ],
-        "one per slide": ONE_PER_SLIDE,
-        "traces of notes": [],
-    }
-    passed = seen == expected and not faults
-    return Check(
-        "print has a page for every step and note, or one per slide",
-        passed,
-        {key: seen[key] for key in seen if seen[key] != expected[key]}
-        | {"errors": faults},
-    )
-
-
 def check_scroll_view(browser: Browser, url: str) -> Check:
     """In Reveal's scroll view a card opens on any slide in the window.
 
@@ -1077,6 +932,17 @@ def check_presenter(browser: Browser, url: str) -> Check:
         ready_previews(window, "true")
         seen, expected = drive_presenter(page, window, page)
         seen["print menu"], expected["print menu"] = print_menu(window), PRINT_MENU
+        # The preview may be a step ahead: a word that the audience does not see yet.
+        ahead = """(note) => document.dispatchEvent(new CustomEvent("askr:hint-request", { detail: {
+          action: "toggle", index: [...document.querySelectorAll("a[data-askr-hint]")]
+            .findIndex((word) => word.getAttribute("aria-controls") === note) } }))"""
+        preview = window.query_selector("#current-slide iframe").content_frame()
+        page.evaluate("Reveal.slide(1, 0, -1)")
+        wait_until(preview, "Reveal.getIndices().h === 1 && Reveal.getIndices().f < 0")
+        page.wait_for_timeout(400)  # the step has faded out
+        preview.evaluate(ahead, "later")
+        seen["a word the audience does not see"] = page.evaluate("AskrHints.index")
+        expected["a word the audience does not see"] = None
         page.keyboard.press("i")
         window.close()
         page.wait_for_timeout(500)
@@ -1215,8 +1081,6 @@ SCENARIOS = [
     check_late_layout,
     check_palettes,
     check_mistakes,
-    check_print,
-    check_pages_are_the_screen,
     check_scroll_view,
     check_presenter,
 ]
