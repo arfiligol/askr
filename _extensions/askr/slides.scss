@@ -319,11 +319,10 @@ html.print-pdf body.reveal-viewport { height: 100vh; }
   padding: var(--askr-slide-master-padding);
   text-align: center;
 }
-/* Reveal resets print padding and offsets centered slides. The Askr masters already position their content. */
+/* Reveal resets print padding and moves the content of centered slides down. The Askr masters fill the page and
+   position their content themselves, so on the screen `center` does not move it either. */
 html.reveal-print .reveal .slides section:is(#title-slide, .slide) {
   padding: var(--askr-slide-master-padding, 0) !important;
-}
-html.reveal-print .reveal .slides section:is(#title-slide, .askr-section) {
   top: 0 !important;
 }
 .reveal .slides section.slide.askr-section > h2 {
