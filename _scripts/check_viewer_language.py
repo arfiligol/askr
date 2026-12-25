@@ -356,11 +356,13 @@ def look_at_the_diagram(page: Page) -> None:
 
 
 def look_at_charts(page: Page) -> None:
-    page.locator(".askr-chart-view .askr-chart-source").wait_for()
+    # A link by its role: seen by the eye and by a screen reader.
+    source = page.get_by_role("link").and_(page.locator(".askr-chart-source"))
+    source.and_(page.locator(".askr-chart-view *")).wait_for()
     opener = page.locator(".askr-chart-open-button")
     opener.last.click()
     page.locator(".askr-chart-dialog[open] iframe").wait_for()
-    page.locator(".askr-chart-dialog[open] .askr-chart-source").wait_for()
+    source.and_(page.locator(".askr-chart-dialog[open] *")).wait_for()
     page.evaluate("nameControls()")
     page.keyboard.press("Escape")
 

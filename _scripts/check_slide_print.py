@@ -14,7 +14,8 @@ of content that nobody thought of, so the script makes the combinations itself:
   stacked slides. In the real PDF the note has to be whole, down to its last letter, and
   clear of the number;
 - **charts**: a chart that draws late, in every kind of step, and different charts that
-  share an ID by mistake;
+  share an ID by mistake; and a late chart that makes its slide taller prints like one that
+  was there from the start, on centred slides and over more sheets too;
 - **settings** of Reveal that change its print view: a deck without steps, and a deck that
   asks for the print view itself;
 - **the sample deck** of `check_slide_hints.py`, rendered by Quarto, also with the E key.
@@ -79,6 +80,7 @@ def main() -> None:
             (check_without_steps, site, links),
             (check_sample_pages, site, links),
             *((check_charts, site, links, part) for part in range(3)),
+            (check_late_height, site, links),
             *((check_notes, site, links, part) for part in range(2)),
             *((check_steps, site, links, part) for part in range(4)),
         ]
@@ -591,6 +593,48 @@ def check_charts(
                 faults.append(f"{case}: the page {where}")
         faults += errors
     name = f"charts {part + 1} of 3: {len(cases)} slides, {len(states)} pages"
+    return Check(name, not faults, faults[:6])
+
+
+def check_late_height(browser: Browser, site: Path, base: str, links: Links) -> Check:
+    """A late chart changes how tall its slide is; the PDF is the same as with its place kept.
+
+    Reveal counts the sheets of a slide and centres it before the chart is there. The other
+    deck keeps the place of each chart free, so Reveal gets it right by itself.
+    """
+    cases = list(product(("", "center"), (1, 9, 13), ("", 'data-askr-from="1"')))
+    faults, counts = [], []
+    printed_pages = {}
+    for name, place in (("late", ""), ("kept", "height:240px")):
+        slides = [
+            f'<section id="s{number}" class="slide level3 {center}"><h3>Slide</h3>'
+            f"<p>{word(f'n{number}')}</p>{'<p>A line.</p>' * lines}"
+            f'<div data-askr-steps=""><div id="chart{number}" {step} style="{place}"></div>'
+            f"{cues(1) if step else ''}</div>{note_with(f'n{number}', '<p>Note.</p>')}</section>"
+            for number, (center, lines, step) in enumerate(cases)
+        ]
+        url = f"{base}/{write_deck(site, name, slides)}?{links['every step']}"
+        with deck(browser, url) as (page, errors):
+            wait_for_pages(page)
+            page.add_script_tag(path=PLOTLY)
+            page.evaluate(DRAW)
+            pdf = PdfDocument(
+                page.pdf(prefer_css_page_size=True, print_background=True)
+            )
+            printed_pages[name] = [
+                sheet.render(scale=96 / 72).to_pil().convert("RGB") for sheet in pdf
+            ]
+            counts.append(len(pdf))
+            wrappers = page.locator(".pdf-page").count()
+            faults += errors
+    if counts[0] != counts[1]:
+        faults.append(f"{counts[0]} sheets with late charts, {counts[1]} without")
+    if counts[1] <= wrappers:
+        faults.append("no slide goes on over a second sheet, so the case is not tried")
+    for number, (late, kept) in enumerate(zip(*printed_pages.values(), strict=False)):
+        if where := difference(late, kept, near=0, more_than=8):
+            faults.append(f"sheet {number + 1} {where}")
+    name = f"late charts on {len(cases)} short and tall slides, {counts[0]} sheets"
     return Check(name, not faults, faults[:6])
 
 
