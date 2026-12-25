@@ -87,6 +87,9 @@
   const locale = (document.documentElement.lang || "en").toLowerCase().startsWith("zh") ? "zh" : "en";
   const labels = copy[locale];
   const root = document.documentElement;
+  // The address says it in slides-theme-init.html. A deck can also ask for the print view in
+  // `Reveal.initialize`, which has run by now; this is the first runtime, so all others see it.
+  if (window.Reveal?.getConfig?.()?.view === "print") root.dataset.askrPrint = "true";
   if (root.dataset.askrSlidesReceiver || root.dataset.askrPrint) return;
   const toolbar = document.querySelector(".askr-slides-controls");
   const menuButton = document.getElementById("askr-slides-menu");

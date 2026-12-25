@@ -69,6 +69,8 @@ description: 用鍵盤瀏覽 Askr 簡報、切換配色，以及使用雙螢幕�
 
 角落的數字是投影片編號，所以同一張投影片的每一頁數字都相同，PDF 閱讀器顯示的總頁數也會比投影片張數多。滑桿、動態圖和圖表沒有固定的畫面數，所以每頁只印一個靜止畫面。
 
+投影片內容超過一頁時，兩種方式都會接著印在下一張紙，內容不會遺失。如果要像螢幕一樣只保留一頁，請在 `askr-revealjs` 底下設定 `pdf-max-pages-per-slide: 1`。
+
 網址結尾是 `?print-pdf` 時，或在 Quarto 簡報按 <kbd>E</kbd>，都會印出每個步驟和說明。如果希望這兩種方式預設每張投影片一頁，請在簡報的 `askr-revealjs` 底下設定 `pdf-separate-fragments: false`。
 
 等公式與圖片載入後再列印，並檢查 PDF 有無裁切。若互動圖表在列印時尚未顯示，請另外提供靜態圖。 [Reveal 匯出 PDF](https://quarto.org/docs/presentations/revealjs/presenting.html#print-to-pdf)。

@@ -13,7 +13,10 @@ of content that nobody thought of, so the script makes the combinations itself:
 - **notes**: every size and kind of content, with the word at nine places, on plain and
   stacked slides. In the real PDF the note has to be whole, down to its last letter, and
   clear of the number;
-- **charts**: a chart that draws late, in every kind of step;
+- **charts**: a chart that draws late, in every kind of step, and different charts that
+  share an ID by mistake;
+- **settings** of Reveal that change its print view: a deck without steps, and a deck that
+  asks for the print view itself;
 - **the sample deck** of `check_slide_hints.py`, rendered by Quarto, also with the E key.
 
 Every PDF is made from the links in the menu of Presenter files, as they are, and read
@@ -72,8 +75,10 @@ def main() -> None:
         jobs = [
             (check_sample, site, links),
             (check_shortcut, site, links),
+            (check_print_setting, site, links),
+            (check_without_steps, site, links),
             (check_sample_pages, site, links),
-            (check_charts, site, links),
+            *((check_charts, site, links, part) for part in range(3)),
             *((check_notes, site, links, part) for part in range(2)),
             *((check_steps, site, links, part) for part in range(4)),
         ]
@@ -116,9 +121,19 @@ def in_browser(
 # ---- Decks made of combinations ----
 
 
-def write_deck(site: Path, name: str, slides: Sequence[str]) -> str:
+def with_setting(html: str, name: str, value: str) -> str:
+    """Change a setting in the deck's `Reveal.initialize`."""
+    html, count = re.subn(rf"(?m)^( *{name}: )[^,\n]+", rf"\g<1>{value}", html)
+    if count != 1:
+        raise SystemExit(f"The deck sets `{name}` {count} times, not once.")
+    return html
+
+
+def write_deck(site: Path, name: str, slides: Sequence[str], **settings: str) -> str:
     """Put the slides into the sample deck in place of its own; return the page."""
     html = (site / "index.html").read_text(encoding="utf-8")
+    for setting, value in settings.items():
+        html = with_setting(html, setting, value)
     start = html.index('<section id="title-slide"')
     end = html.rindex("</section>") + len("</section>")
     page = f"{name}.html"
@@ -256,8 +271,26 @@ def check_steps(
     browser: Browser, site: Path, base: str, links: Links, part: int
 ) -> Check:
     """Two parts of every kind on a slide, with a note each or one for both."""
-    pairs = list(product(combinations_with_replacement(PARTS, 2), (False, True)))
-    chosen = pairs[part::4]
+    chosen = PAIRS[part::4]
+    page = write_deck(site, f"steps-{part}", slides_with(chosen))
+    count, faults = compare_forms(browser, f"{base}/{page}", links, chosen)
+    name = f"steps {part + 1} of 4: {len(chosen)} slides, {count} pages of real PDFs"
+    return Check(name, not faults, faults[:6])
+
+
+def check_without_steps(browser: Browser, site: Path, base: str, links: Links) -> Check:
+    """With `fragments: false` a talk shows every part all the time; so does the PDF."""
+    chosen = PAIRS[::12]
+    page = write_deck(site, "no-steps", slides_with(chosen), fragments="false")
+    count, faults = compare_forms(browser, f"{base}/{page}", links, chosen)
+    name = f"a deck without steps: {len(chosen)} slides, {count} pages of real PDFs"
+    return Check(name, not faults, faults[:6])
+
+
+PAIRS = list(product(combinations_with_replacement(PARTS, 2), (False, True)))
+
+
+def slides_with(chosen: Sequence[tuple]) -> list[str]:
     slides = []
     for number, ((one, two), shared) in enumerate(chosen):
         notes = [f"n{number}a", f"n{number}a" if shared else f"n{number}b"]
@@ -269,7 +302,13 @@ def check_steps(
             + "</section>"
         )
     slides[0] = slides[0].replace("<h3>", f"{OWN_STYLE}<h3>", 1)
-    url = f"{base}/{write_deck(site, f'steps-{part}', slides)}"
+    return slides
+
+
+def compare_forms(
+    browser: Browser, url: str, links: Links, chosen: Sequence[tuple]
+) -> tuple[int, list[str]]:
+    """Hold both forms of the PDF to the screen; return the number of pages and faults."""
     faults, count = [], 0
     with deck(browser, url, viewport=WINDOW, init=STILL) as (screen, errors):
         every = [
@@ -304,8 +343,7 @@ def check_steps(
                     missing, extra = letters - text, text - letters
                     faults.append(f"{case}: the PDF lacks {missing}, adds {extra}")
         faults += errors
-    name = f"steps {part + 1} of 4: {len(slides)} slides, {count} pages of real PDFs"
-    return Check(name, not faults, faults[:6])
+    return count, faults
 
 
 def read_pages(browser: Browser, address: str) -> list[tuple]:
@@ -487,14 +525,22 @@ def check_notes(
 
 # ---- Charts: late, in every kind of step ----
 
-DRAW = """() => Promise.all([...new Set([...document.querySelectorAll("[id^=chart]")].map((host) => host.id))]
-  .map((id) => Plotly.newPlot(id, [{ type: "bar", y: [3, 1, 2] }], { width: 420, height: 240, margin: { t: 20 } })))"""
+# A deck draws on the slides themselves, also when the pages were made before.
+DRAW = """() => {
+  const slides = new Map();
+  for (const slide of document.querySelectorAll(".slides section[id]")) if (!slides.has(slide.id)) slides.set(slide.id, slide);
+  const hosts = [...slides.values()].flatMap((slide) => [...slide.querySelectorAll("[id^=chart]")]);
+  return Promise.all(hosts.map((host) => Plotly.newPlot(host, [{ type: "bar", y: JSON.parse(host.dataset.y ?? "[3, 1, 2]") }],
+    { width: 420, height: 240, margin: { t: 20 } })));
+}"""
 
 
-def check_charts(browser: Browser, site: Path, base: str, links: Links) -> Check:
+def check_charts(
+    browser: Browser, site: Path, base: str, links: Links, part: int
+) -> Check:
     """A chart that draws after the pages were made is on each page that shows it."""
     kinds = [part for part in PARTS if part[0] != "word"]
-    cases = list(product(kinds, (False, True)))
+    cases = list(product(kinds, (False, True)))[part::3]
     slides = []
     for number, ((kind, fragment, step), itself) in enumerate(cases):
         state = {
@@ -510,8 +556,16 @@ def check_charts(browser: Browser, site: Path, base: str, links: Links) -> Check
             f'<p>{word(f"n{number}")}</p><div data-askr-steps="">{chart}{cues(2)}</div>'
             f"{note_with(f'n{number}', '<p>Note.</p>')}</section>"
         )
+    # Charts that share an ID, on two slides and on one, still print their own numbers.
+    for charts in ("[1, 2, 3]",), ("[3, 2, 1]",), ("[1, 3, 1]", "[2, 0, 2]"):
+        hosts = "".join(f'<div id="chart-same" data-y="{y}"></div>' for y in charts)
+        cases.append(("one ID for different charts", charts))
+        slides.append(
+            f'<section id="s{len(slides)}" class="slide level3"><h3>Slide</h3>'
+            f'<div style="display:flex">{hosts}</div>{cues(1)}</section>'
+        )
     slides[0] = slides[0].replace("<h3>", f"{OWN_STYLE}<h3>", 1)
-    url = f"{base}/{write_deck(site, 'charts', slides)}"
+    url = f"{base}/{write_deck(site, f'charts-{part}', slides)}"
     with deck(browser, f"{url}?{links['every step']}") as (page, errors):
         wait_for_pages(page)
         states = page.evaluate(PRINTED)
@@ -536,7 +590,7 @@ def check_charts(browser: Browser, site: Path, base: str, links: Links) -> Check
             if where := difference(sheet, screen, near=1, more_than=60):
                 faults.append(f"{case}: the page {where}")
         faults += errors
-    name = f"charts: {len(cases)} kinds of steps, {len(states)} pages"
+    name = f"charts {part + 1} of 3: {len(cases)} slides, {len(states)} pages"
     return Check(name, not faults, faults[:6])
 
 
@@ -607,6 +661,22 @@ def check_shortcut(browser: Browser, _site: Path, base: str, _links: Links) -> C
         f"the E key prints every step and note ({address})",
         seen == EVERY_STEP and not errors,
         {"pages": seen, "errors": errors},
+    )
+
+
+def check_print_setting(
+    browser: Browser, site: Path, base: str, _links: Links
+) -> Check:
+    """A deck can ask for the print view in `Reveal.initialize`, without an address."""
+    html = (site / "index.html").read_text(encoding="utf-8")
+    (site / "print.html").write_text(with_setting(html, "view", "'print'"), "utf-8")
+    with deck(browser, f"{base}/print.html") as (page, errors):
+        seen = printed(page)
+        tools = page.locator(".askr-slides-controls:visible").count()
+    return Check(
+        "a deck set to the print view prints every step and note",
+        seen == EVERY_STEP and not tools and not errors,
+        {"pages": seen, "toolbars": tools, "errors": errors},
     )
 
 

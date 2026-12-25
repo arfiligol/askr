@@ -47,6 +47,10 @@ Specify exactly one of `target` or `src`. Targets use the figure ID without `#`
 and must identify a single eligible image on the page. `label` defaults to
 `View image`, or `檢視圖片` on a Chinese page; the `src` form has no caption. Paths are relative to the document.
 
+The viewer shows a caption as it is on the page, with the label that Quarto gives a
+numbered figure. Quarto takes that label from `lang`: `zh-TW` gives 圖, while `zh` gives
+the Simplified Chinese 图.
+
 ## Inspect inline, then expand
 
 An inline viewer supplies controls directly in the article:

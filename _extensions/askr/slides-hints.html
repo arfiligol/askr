@@ -136,13 +136,11 @@
       const word = allWords()[index];
       if (word && isOnPage(word)) settle(index === open ? null : index);
     },
-    /** Open the slide's first card, then the next one, then none; words not shown yet are left out. */
+    /** Open the card of the slide's first word, then of the next, then none; words not shown yet are left out. */
     next() {
       if (inOverview()) return;
-      const words = allWords();
-      const note = words[open] && noteOf(words[open]);
-      const later = words.findIndex((word, index) =>
-        index > (open ?? -1) && onCurrentSlide(word) && isOnPage(word) && noteOf(word) !== note);
+      const later = allWords().findIndex((word, index) =>
+        index > (open ?? -1) && onCurrentSlide(word) && isShown(word));
       settle(later < 0 ? null : later);
     },
     close() { settle(null); }

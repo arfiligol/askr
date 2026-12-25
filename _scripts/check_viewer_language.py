@@ -13,6 +13,8 @@ and tooltips, and text that a style adds.
   text with only one language has no way to a reader.
 - Every text of the tables was seen, in both languages. So a state that the walk does not
   reach shows up as a text that nobody saw, and the walk grows with the viewers.
+- Every link and button of a viewer has a name at each place, also where two of them share
+  a text.
 
 It needs Quarto and a browser: Google Chrome when it is installed, as on GitHub's runners,
 or Playwright's Chromium.
@@ -135,6 +137,15 @@ RECORD = """
     }
   }).observe(document, { subtree: true, childList: true, characterData: true, attributes: true,
     attributeFilter: [...spoken, "class", "open", "hidden"] });
+  // A control without a name is written down too; no table has such a text.
+  window.nameControls = () => {
+    for (const control of document.querySelectorAll(":is(a, button, summary)")) {
+      if (!control.closest(parts) || !control.getClientRects().length) continue;
+      const alt = Array.from(control.querySelectorAll("img"), (picture) => picture.alt);
+      const name = [control.textContent, control.ariaLabel, control.title, ...alt].join("").trim();
+      if (!name) note(`a control without a name: ${control.cloneNode().outerHTML}`);
+    }
+  };
 """
 REFUSE_FULLSCREEN = f"""Element.prototype.requestFullscreen =
   () => Promise.reject(new Error("{REFUSAL}"));"""
@@ -273,6 +284,7 @@ def walk(browser: Browser, url: str) -> set[str]:
         page.route("**/missing.svg", lambda route: route.abort())
         page.goto(url)
         page.wait_for_selector(".askr-mermaid-control:not([disabled])")
+        page.evaluate("nameControls()")
         use_copy_buttons(page)
         if clipboard == "works":
             look_at_images(page)
@@ -306,6 +318,7 @@ def look_at_images(page: Page) -> None:
     for link in page.locator(".askr-image-view").all():
         link.click()
         page.locator(".askr-viewer-dialog[open] img").wait_for()
+        page.evaluate("nameControls()")
         page.keyboard.press("Escape")
         page.locator(".askr-viewer-dialog[open]").wait_for(state="hidden")
     page.locator('a.askr-image-entry[href*="a.svg"]').first.click()
@@ -317,12 +330,14 @@ def look_at_images(page: Page) -> None:
     page.keyboard.press("Escape")
     page.locator('a.askr-image-entry[href*="missing"]').click()
     page.locator(".askr-viewer-dialog .askr-viewer-stage button").wait_for()  # retry
+    page.evaluate("nameControls()")
     page.keyboard.press("Escape")
 
 
 def look_at_the_diagram(page: Page) -> None:
     page.locator(".askr-mermaid-control").first.click()
     page.locator(".askr-viewer-dialog[open] img").wait_for()
+    page.evaluate("nameControls()")
     page.keyboard.press("Escape")
 
 
@@ -330,6 +345,7 @@ def look_at_charts(page: Page) -> None:
     opener = page.locator(".askr-chart-open-button")
     opener.last.click()
     page.locator(".askr-chart-dialog[open] iframe").wait_for()
+    page.evaluate("nameControls()")
     page.keyboard.press("Escape")
 
     def gone(route: Route) -> None:
@@ -338,6 +354,7 @@ def look_at_charts(page: Page) -> None:
     page.route("**/chart.html", gone)
     opener.first.click()
     page.locator(".askr-chart-dialog .askr-chart-status button").wait_for()  # retry
+    page.evaluate("nameControls()")
     page.keyboard.press("Escape")
 
 
