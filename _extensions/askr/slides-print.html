@@ -88,12 +88,35 @@
     target.replaceChildren(...picture.childNodes);
   };
 
+  // Reveal counts the sheets of a slide and centers it once, before late charts are there. If
+  // the slide has another height since then, this does it again by the same rule, so a late
+  // chart prints like one that was there from the start.
+  const heights = new Map();
+  const heightOf = (page) => page.querySelector("section").scrollHeight;
+  const layOutPages = () => {
+    const { center, margin, pdfMaxPagesPerSlide, pdfPageHeightOffset } = window.Reveal.getConfig();
+    const sheet = Math.floor(window.Reveal.getComputedSlideSize(innerWidth, innerHeight).height * (1 + margin));
+    for (const pages of pagesBySlide()) {
+      const height = heightOf(pages[0]);
+      if (height === heights.get(pages[0])) continue;
+      heights.set(pages[0], height);
+      const sheets = Math.min(Math.max(Math.ceil(height / sheet), 1), pdfMaxPagesPerSlide);
+      for (const page of pages) {
+        const slide = page.querySelector("section");
+        page.style.height = `${(sheet + pdfPageHeightOffset) * sheets}px`;
+        if ((sheets === 1 && center) || slide.classList.contains("center")) slide.style.top = `${Math.max((sheet - height) / 2, 0)}px`;
+      }
+    }
+  };
+
   // Letters and charts can arrive late and change the size of things.
   const settle = () => {
     copyCharts();
+    layOutPages();
     allPages().forEach((page) => window.AskrHints.placeOn(page));
   };
   const finishPages = () => {
+    for (const [slide] of pagesBySlide()) heights.set(slide, heightOf(slide));
     const settings = window.Reveal.getConfig();
     const onePerSlide = settings.pdfSeparateFragments === false;
     if (settings.fragments === false) undoSteps();
