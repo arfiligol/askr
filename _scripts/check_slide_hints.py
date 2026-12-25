@@ -1090,8 +1090,10 @@ def drive_presenter(
     after("Esc in the presenter window", None)
     current.click(word("why-loss"))
     after("click in the preview", "why-loss")
+    window.keyboard.press("i")  # to the other word with this note
+    after("I after a click in the preview", "why-loss")
     window.keyboard.press("i")
-    after("I after a click in the preview", None)
+    after("I after the last word", None)
     audience.click(word("why-ratio"))
     after("click in the audience window", "why-ratio")
     current.click(word("why-ratio"))
