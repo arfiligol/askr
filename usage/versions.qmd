@@ -10,12 +10,12 @@ version and archive retention.
 
 | Site | Path | Status |
 | --- | --- | --- |
-| 0.23.2 | `/` | Current site |
+| 0.24.0 | `/` | Current site |
+| 0.23.2 | `/v0.23.2/` | Archived site |
 | 0.22.0 | `/v0.22.0/` | Archived site |
 | 0.21.1 | `/v0.21.1/` | Archived site |
 | 0.20.0 | `/v0.20.0/` | Archived site |
 | 0.19.0 | `/v0.19.0/` | Archived site |
-| 0.18.4 | `/v0.18.4/` | Archived site |
 
 These paths are relative to the deployed site, so the same list works under a
 repository prefix such as `/askr/`. Askr's root `askr-versions.json` is the
@@ -27,12 +27,12 @@ the English Docs Sites currently retained.
   "mode": "inline",
   "longTitle": "Interferometric Purcell Filter",
   "versions": [
-    {"label": "0.23.2", "root": "/", "latest": true},
+    {"label": "0.24.0", "root": "/", "latest": true},
+    {"label": "0.23.2", "root": "/v0.23.2/"},
     {"label": "0.22.0", "root": "/v0.22.0/"},
     {"label": "0.21.1", "root": "/v0.21.1/"},
     {"label": "0.20.0", "root": "/v0.20.0/"},
-    {"label": "0.19.0", "root": "/v0.19.0/"},
-    {"label": "0.18.4", "root": "/v0.18.4/"}
+    {"label": "0.19.0", "root": "/v0.19.0/"}
   ]
 }
 ```

@@ -1,0 +1,155 @@
+/*
+ * Slides examples: the card wall on slides/examples.qmd and the example pages
+ * in slides/examples/. Gallery-only; it builds on Askr's cards, labels and
+ * slide actions and uses only their --qdk-* tokens, so it follows light and
+ * dark with the rest of the page.
+ */
+
+/* ---- Card wall ---- */
+
+/* Cards in one row share a height, so their label rows line up. */
+#quarto-document-content .askr-example-wall { align-items: stretch; }
+#quarto-document-content .askr-example-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+  scroll-margin-top: calc(var(--qdk-nav-height, 3.5rem) + 1.5rem);
+  transition: border-color 150ms ease, box-shadow 150ms ease, transform 150ms ease;
+}
+#quarto-document-content .askr-example-card:hover {
+  box-shadow: 0 .6rem 1.6rem color-mix(in srgb, var(--qdk-text) 12%, transparent);
+  transform: translateY(-2px);
+}
+/* An old link such as examples.html#ramsey lands on its card; mark which one. */
+#quarto-document-content .askr-example-card:target {
+  border-color: var(--qdk-link);
+  box-shadow: 0 0 0 .2rem color-mix(in srgb, var(--qdk-link) 35%, transparent);
+}
+#quarto-document-content .askr-example-card .askr-card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+#quarto-document-content .askr-example-card .askr-card-body > p { color: var(--qdk-text); margin-bottom: 1rem; }
+/* The title link covers the card: one tab stop, one destination. Quarto's
+   heading anchor (.anchorjs-link) is a second link and must not cover it. */
+#quarto-document-content .askr-example-card :is(h2, h3, h4) > a:not(.anchorjs-link)::after {
+  content: "";
+  inset: 0;
+  position: absolute;
+}
+/* Under that overlay the heading anchor cannot be reached; do not show it. */
+#quarto-document-content .askr-example-card .anchorjs-link { display: none; }
+#quarto-document-content .askr-example-features { margin-top: auto; }
+#quarto-document-content .askr-example-features > p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+  margin: 0;
+}
+
+/* ---- Cover thumbnails (cards and preview posters) ---- */
+
+#quarto-document-content .askr-example-thumb {
+  aspect-ratio: 16 / 9;
+  background: var(--qdk-sidebar);
+  border-bottom: 1px solid var(--qdk-border);
+  overflow: hidden;
+}
+#quarto-document-content .askr-example-thumb > p { height: 100%; margin: 0; }
+#quarto-document-content :is(.askr-example-thumb, .askr-example-play) img {
+  display: block;
+  height: 100%;
+  margin: 0;
+  max-width: none;
+  object-fit: cover;
+  transition: transform 300ms ease;
+  width: 100%;
+}
+#quarto-document-content .askr-example-card:hover .askr-example-thumb img { transform: scale(1.025); }
+
+/* ---- Preview on an example page ---- */
+
+#quarto-document-content .askr-example-preview { margin-block: 1.5rem 1rem; }
+#quarto-document-content .askr-example-preview > p { margin: 0; }
+#quarto-document-content .askr-example-play,
+#quarto-document-content .askr-example-frame {
+  aspect-ratio: 16 / 9;
+  background: var(--qdk-sidebar);
+  border: 1px solid var(--qdk-border);
+  border-radius: var(--qdk-control-radius);
+  display: block;
+  overflow: hidden;
+  width: 100%;
+}
+#quarto-document-content .askr-example-play {
+  /* The pill's measures; the triangle is placed from the same numbers. */
+  --askr-play-inset: 1.25rem;
+  --askr-play-pad-x: 1.1rem;
+  --askr-play-pad-y: .55rem;
+  --askr-play-line: 1.5rem;
+  --askr-play-icon: .8rem;
+  --askr-play-size: .95rem;
+  position: relative;
+  transition: border-color 150ms ease;
+}
+@media (max-width: 575.98px) {
+  #quarto-document-content .askr-example-play {
+    --askr-play-inset: .6rem;
+    --askr-play-pad-x: .7rem;
+    --askr-play-pad-y: .3rem;
+    --askr-play-line: 1.2rem;
+    --askr-play-icon: .6rem;
+    --askr-play-size: .8rem;
+  }
+}
+/* The play button: a pill in the corner every cover leaves empty, labelled
+   with the link's own title so each language brings its own words. */
+#quarto-document-content .askr-example-play::before,
+#quarto-document-content .askr-example-play::after {
+  position: absolute;
+  transition: background-color 150ms ease, transform 150ms ease;
+}
+#quarto-document-content .askr-example-play::before {
+  background: var(--qdk-link);
+  border-radius: 999px;
+  bottom: var(--askr-play-inset);
+  box-shadow: 0 .4rem 1.2rem color-mix(in srgb, var(--qdk-text) 22%, transparent);
+  color: var(--qdk-canvas);
+  content: attr(title);
+  font-size: var(--askr-play-size);
+  font-weight: 600;
+  left: var(--askr-play-inset);
+  line-height: var(--askr-play-line);
+  padding: var(--askr-play-pad-y) var(--askr-play-pad-x) var(--askr-play-pad-y)
+    calc(var(--askr-play-pad-x) + 1.6 * var(--askr-play-icon));
+}
+#quarto-document-content .askr-example-play::after {
+  background: var(--qdk-canvas);
+  bottom: calc(var(--askr-play-inset) + var(--askr-play-pad-y) + (var(--askr-play-line) - var(--askr-play-icon)) / 2);
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+  content: "";
+  height: var(--askr-play-icon);
+  left: calc(var(--askr-play-inset) + var(--askr-play-pad-x));
+  width: calc(.875 * var(--askr-play-icon));
+}
+#quarto-document-content .askr-example-play:hover { border-color: var(--qdk-link); }
+#quarto-document-content .askr-example-play:hover::before { background: var(--qdk-link-hover); }
+#quarto-document-content .askr-example-play:focus-visible {
+  outline: var(--qdk-focus-width) solid var(--qdk-focus);
+  outline-offset: var(--qdk-focus-offset);
+}
+#quarto-document-content .askr-example-frame:focus-within {
+  border-color: var(--qdk-link);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #quarto-document-content .askr-example-card,
+  #quarto-document-content :is(.askr-example-thumb, .askr-example-play) img,
+  #quarto-document-content .askr-example-play,
+  #quarto-document-content .askr-example-play::before,
+  #quarto-document-content .askr-example-play::after { transition: none; }
+  #quarto-document-content .askr-example-card:hover,
+  #quarto-document-content .askr-example-card:hover .askr-example-thumb img { transform: none; }
+}

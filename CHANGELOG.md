@@ -3,7 +3,7 @@
 User-visible package changes are recorded here. PR and GitHub Release summaries
 derive from these entries; an Unreleased entry is not a published release.
 
-## Unreleased
+## 0.24.0 — 2026-12-25
 
 ### Added
 

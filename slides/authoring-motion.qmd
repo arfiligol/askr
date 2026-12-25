@@ -53,7 +53,7 @@ For other changes, write CSS for a selector such as `[data-askr-step="2"] .term`
 ## Change one angle in a reveal {#wave-exercise}
 
 1. [Play the example](waves/slides.html#/motion). Press the right arrow three times to reveal the sum, then rotate to 90° and 180°.
-2. [Download the project](../documents/waves.zip), unzip it and run `quarto add arfiligol/askr@v0.23.2 --no-prompt` in the directory containing `_quarto.yml`.
+2. [Download the project](../documents/waves.zip), unzip it and run `quarto add arfiligol/askr@v0.24.0 --no-prompt` in the directory containing `_quarto.yml`.
 3. Find the three `.askr-cue` fragments on the `#motion` slide in `slides/waves/index.qmd`. Each advances `step(k)` in the adjacent `interference.js`. Replace `[0,0,90,180]` with `[0,0,120,180]`.
 4. Run `quarto render` from the project root and open `_site/slides/waves/slides.html#/motion`. After the second press, expect 120° and an amplitude of 1.00 A. The third press should still give 0.00 A. Update the speaker notes to match the new angle.
 
