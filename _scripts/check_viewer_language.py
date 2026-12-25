@@ -356,9 +356,11 @@ def look_at_the_diagram(page: Page) -> None:
 
 
 def look_at_charts(page: Page) -> None:
+    page.locator(".askr-chart-view .askr-chart-source").wait_for()
     opener = page.locator(".askr-chart-open-button")
     opener.last.click()
     page.locator(".askr-chart-dialog[open] iframe").wait_for()
+    page.locator(".askr-chart-dialog[open] .askr-chart-source").wait_for()
     page.evaluate("nameControls()")
     page.keyboard.press("Escape")
 
