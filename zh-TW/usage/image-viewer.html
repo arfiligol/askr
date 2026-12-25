@@ -2135,10 +2135,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>若要開啟既有圖形，不必重複加入圖片或說明文字：</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="al">![Layout](images/layout.png)</span>{#fig-layout}</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>{{&lt; askr-image-view target="fig-layout" label="View image" &gt;}}</span></code></pre></div><button title="複製到剪貼簿" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>{{&lt; askr-image-view target="fig-layout" label="檢視圖片" &gt;}}</span></code></pre></div><button title="複製到剪貼簿" class="code-copy-button"><i class="bi"></i></button></div>
 <p>也可以只顯示按鈕：</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>{{&lt; askr-image-view src="images/layout.png" label="View image" &gt;}}</span></code></pre></div><button title="複製到剪貼簿" class="code-copy-button"><i class="bi"></i></button></div>
-<p><code>target</code> 與 <code>src</code> 必須擇一指定。Target 使用不含 <code>#</code> 的圖形 ID，且必須指向頁面中唯一且符合資格的圖片。<code>label</code> 預設為 <code>View image</code>；使用 <code>src</code> 時不會有圖片說明文字。路徑以文件位置為準。</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>{{&lt; askr-image-view src="images/layout.png" label="檢視圖片" &gt;}}</span></code></pre></div><button title="複製到剪貼簿" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>target</code> 與 <code>src</code> 必須擇一指定。Target 使用不含 <code>#</code> 的圖形 ID，且必須指向頁面中唯一且符合資格的圖片。<code>label</code> 預設為 <code>檢視圖片</code>；使用 <code>src</code> 時不會有圖片說明文字。路徑以文件位置為準。</p>
+<p>檢視器顯示的說明文字和頁面上相同，包含 Quarto 為編號圖形加上的標籤。這個標籤由 <code>lang</code> 決定：<code>zh-TW</code> 會顯示「圖」，<code>zh</code> 則會顯示簡體的「图」。</p>
 </section>
 <section id="先行內檢視再展開" class="level2">
 <h2 class="anchored" data-anchor-id="先行內檢視再展開">先行內檢視，再展開</h2>
@@ -2154,8 +2155,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="控制項與圖集" class="level2">
 <h2 class="anchored" data-anchor-id="控制項與圖集">控制項與圖集</h2>
 <ul>
-<li><strong>+ / −</strong> 以 1.25 倍縮放；<strong>Fit</strong> 會置中顯示整張圖片。</li>
-<li><strong>100%</strong> 代表 Fit，不代表原始像素尺寸。放大點陣圖片不會增加解析度；SVG 本身也可能包含點陣內容。</li>
+<li><strong>+ / −</strong> 以 1.25 倍縮放；<strong>符合視窗</strong>會置中顯示整張圖片。</li>
+<li><strong>100%</strong> 代表符合視窗，不代表原始像素尺寸。放大點陣圖片不會增加解析度；SVG 本身也可能包含點陣內容。</li>
 <li>拖曳可平移。觸控螢幕上以一指平移、兩指縮放。</li>
 <li>使用滾輪縮放前，請先讓焦點停在行內圖片區域；否則頁面會照常捲動。浮動檢視器則會在圖片區域內處理滾輪縮放。</li>
 <li>焦點位於圖片區域時，<code>+</code> / <code>−</code> 可縮放、<code>0</code> 可符合視窗，方向鍵可平移。</li>
@@ -2166,7 +2167,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="al">![First layout](images/first.png)</span>{group="layouts"}</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="al">![Second layout](images/second.jpg)</span>{group="layouts"}</span></code></pre></div><button title="複製到剪貼簿" class="code-copy-button"><i class="bi"></i></button></div>
-<p>使用上一張／下一張按鈕切換；每張圖片一開始都會 Fit。圖集預設會循環播放；設定 <code>lightbox: {match: auto, loop: false}</code> 可停用循環。展開行內檢視器時仍會停留在該圖片，不會切換並遺失原狀態。一指滑動用來平移，不會切換圖集圖片。</p>
+<p>使用上一張／下一張按鈕切換；每張圖片一開始都會符合視窗。圖集預設會循環播放；設定 <code>lightbox: {match: auto, loop: false}</code> 可停用循環。展開行內檢視器時仍會停留在該圖片，不會切換並遺失原狀態。一指滑動用來平移，不會切換圖集圖片。</p>
 </section>
 <section id="mermaid-viewer" class="level2">
 <h2 class="anchored" data-anchor-id="mermaid-viewer">Mermaid 圖表</h2>
@@ -2177,7 +2178,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>  Reader --&gt; Diagram</span>
 <span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div><button title="複製到剪貼簿" class="code-copy-button"><i class="bi"></i></button></div>
-<p><code>view-label</code> 為選填，預設為 <code>View diagram</code>。浮動檢視器沿用圖片檢視器的縮放、平移與 Fit 控制項；支援的瀏覽器也可全螢幕，並會在關閉時還原焦點。</p>
+<p><code>view-label</code> 為選填，預設為 <code>檢視圖解</code>。浮動檢視器沿用圖片檢視器的縮放、平移與符合視窗控制項；支援的瀏覽器也可全螢幕，並會在關閉時還原焦點。</p>
 <p>「Mermaid 原始碼」摺疊區會與檢視器按鈕相鄰，出現在圖表下方。展開後可在可捲動的程式碼框中查看作者撰寫的區塊；「複製」按鈕位於框內右上角，並會保留原始換行。複製成功後，按鈕本身會顯示「已複製！」並加上綠色外框，約兩秒後恢復為「複製」。Askr 不會另外加入第二份靜態原始碼或索引項目；Quarto 原生 Mermaid 來源的顯示與索引方式維持不變。</p>
 <p>每個 <code>.askr-mermaid-view</code> 區塊只能包含一個 Mermaid 區塊。Mermaid 沒有行內檢視模式。</p>
 <p>此功能只支援 HTML 輸出中由瀏覽器繪製的 Quarto 原生 Mermaid；若 Mermaid 設定為輸出圖片（例如使用 <code>mermaid-format</code>），建置時會回報不相容錯誤。這不是 GDS 檢視器，也不承諾提升圖表品質。停用 JavaScript 時，Quarto 仍依原生 Mermaid 行為呈現，Askr 檢視器控制項不會出現。</p>
@@ -2201,43 +2202,29 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   const attempts = new WeakMap();
 
   const chinese = /^zh(?:-|$)/i.test(document.documentElement.lang.trim());
-  const labels = chinese ? {
-    copy: '複製',
-    copied: '已複製！',
-    code: '複製程式碼',
-    math: '複製 LaTeX',
-    mermaid: '複製 Mermaid 原始碼',
-    copiedStatus: '已複製到剪貼簿。',
-    mathSource: 'LaTeX 原始碼',
-    insecure: '此 HTTP 頁面不屬於安全環境，瀏覽器無法使用剪貼簿。請改用 HTTPS。',
-    unavailable: '此瀏覽器未提供剪貼簿功能。',
-    denied: '瀏覽器拒絕剪貼簿存取，請檢查網站權限。',
-    missing: '找不到可複製的原始內容。',
-    failed: '無法複製。',
-    codeSource: '上方程式碼',
-    mathFallback: '公式下方的 LaTeX 原始碼',
-    mermaidSource: 'Mermaid 原始碼',
-    manualPrefix: '請選取',
-    manualSuffix: '並手動複製。'
-  } : {
-    copy: 'Copy',
-    copied: 'Copied!',
-    code: 'Copy code',
-    math: 'Copy LaTeX',
-    mermaid: 'Copy Mermaid source',
-    copiedStatus: 'Copied to clipboard.',
-    mathSource: 'LaTeX source',
-    insecure: 'This HTTP page is not a secure context, so the browser cannot access the clipboard. Use HTTPS.',
-    unavailable: 'Clipboard access is unavailable in this browser.',
-    denied: 'The browser denied clipboard access. Check the site permissions.',
-    missing: 'The source text is unavailable.',
-    failed: 'Copy failed.',
-    codeSource: 'the code above',
-    mathFallback: 'the LaTeX source below',
-    mermaidSource: 'the Mermaid source',
-    manualPrefix: 'Select ',
-    manualSuffix: ' and copy it manually.'
+  // Every text of the copy buttons, English and Traditional Chinese side by side.
+  // check_viewer_language.py reads them in a browser, in both languages.
+  const texts = {
+    copy: ['Copy', '複製'],
+    copied: ['Copied!', '已複製！'],
+    copiedLabel: ['{label} copied', '{label}，已複製'],
+    code: ['Copy code', '複製程式碼'],
+    math: ['Copy LaTeX', '複製 LaTeX'],
+    mermaid: ['Copy Mermaid source', '複製 Mermaid 原始碼'],
+    copiedStatus: ['Copied to clipboard.', '已複製到剪貼簿。'],
+    mathSource: ['LaTeX source', 'LaTeX 原始碼'],
+    insecure: ['This HTTP page is not a secure context, so the browser cannot access the clipboard. Use HTTPS.', '此 HTTP 頁面不屬於安全環境，瀏覽器無法使用剪貼簿。請改用 HTTPS。'],
+    unavailable: ['Clipboard access is unavailable in this browser.', '此瀏覽器未提供剪貼簿功能。'],
+    denied: ['The browser denied clipboard access. Check the site permissions.', '瀏覽器拒絕剪貼簿存取，請檢查網站權限。'],
+    missing: ['The source text is unavailable.', '找不到可複製的原始內容。'],
+    failed: ['Copy failed.', '無法複製。'],
+    codeSource: ['the code above', '上方程式碼'],
+    mathFallback: ['the LaTeX source below', '公式下方的 LaTeX 原始碼'],
+    mermaidSource: ['the Mermaid source', 'Mermaid 原始碼'],
+    manualPrefix: ['Select ', '請選取'],
+    manualSuffix: [' and copy it manually.', '並手動複製。']
   };
+  const labels = Object.fromEntries(Object.entries(texts).map(([name, [en, zh]]) => [name, chinese ? zh : en]));
 
   function statusFor(button) {
     if (button.dataset.askrCopyKind === 'math') {
@@ -2270,7 +2257,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     if (attempts.get(button) !== attempt) return;
     button.textContent = labels.copied;
     button.classList.add('is-copied');
-    const copiedLabel = chinese ? `${button.dataset.askrCopyLabel}，已複製` : `${button.dataset.askrCopyLabel} copied`;
+    const copiedLabel = labels.copiedLabel.replace('{label}', () => button.dataset.askrCopyLabel);
     button.setAttribute('aria-label', copiedLabel);
     button.title = copiedLabel;
     const status = statusFor(button);
@@ -3319,7 +3306,7 @@ document.addEventListener('DOMContentLoaded', function () {
     </div>
   </div>
 </footer>
-<template id="askr-footer-credit"><span class="askr-footer-credit">Powered by <a href="https://arfiligol.github.io/askr/">Askr</a><span aria-hidden="true">·</span><a href="https://github.com/arfiligol/askr/releases/tag/v0.23.2" aria-label="Askr version 0.23.2">0.23.2</a></span></template>
+<template id="askr-footer-credit"><span class="askr-footer-credit">Powered by <a href="https://arfiligol.github.io/askr/">Askr</a><span aria-hidden="true">·</span><a href="https://github.com/arfiligol/askr/releases/tag/v0.24.0" aria-label="Askr version 0.24.0">0.24.0</a></span></template>
 <template id="askr-viewer-config" data-loop="true"></template>
 <template id="askr-language-config"><div class="askr-language-selector dropdown"><button class="askr-language-toggle dropdown-toggle" type="button" id="askr-language-toggle" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Language: 繁體中文" title="Language: 繁體中文"><svg aria-hidden="true" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg></button><ul class="dropdown-menu dropdown-menu-end askr-language-menu" aria-labelledby="askr-language-toggle" aria-label="Available languages"><li><a class="dropdown-item" data-askr-language-pair="same-path" href="/askr/" lang="en" hreflang="en"><span class="askr-language-label">English</span><span class="askr-language-marker"></span></a></li><li><a class="dropdown-item active" aria-current="true" data-askr-language-pair="same-path" href="/askr/zh-TW/" lang="zh-TW" hreflang="zh-TW"><span class="askr-language-label">繁體中文</span><span class="askr-language-marker"><span class="askr-language-check" aria-hidden="true">✓</span><span class="visually-hidden">Current</span></span></a></li></ul></div></template>
 <template id="askr-version-config" data-up="0"></template>
@@ -3328,9 +3315,13 @@ document.addEventListener('DOMContentLoaded', function () {
   "longTitle": "Interferometric Purcell Filter",
   "versions": [
     {
-      "label": "0.23.2",
+      "label": "0.24.0",
       "root": "./",
       "latest": true
+    },
+    {
+      "label": "0.23.2",
+      "root": "../v0.23.2/zh-TW/"
     },
     {
       "label": "0.22.0",
@@ -3347,10 +3338,6 @@ document.addEventListener('DOMContentLoaded', function () {
     {
       "label": "0.19.0",
       "root": "../v0.19.0/zh-TW/"
-    },
-    {
-      "label": "0.18.4",
-      "root": "../v0.18.4/zh-TW/"
     }
   ]
 }

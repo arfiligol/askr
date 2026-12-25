@@ -2127,7 +2127,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>預設為 <code>mode="inline"</code>。外框會隨文章寬度調整，並提供「展開」控制項。若正文只需要開啟浮動視窗的按鈕：</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>{{&lt; askr-chart-view src="images/chart.html" mode="button" label="開啟圖表" &gt;}}</span></code></pre></div><button title="複製到剪貼簿" class="code-copy-button"><i class="bi"></i></button></div>
 <p>請將匯出的 <code>.html</code> 檔放在 Quarto 專案內。<code>src</code> 可使用相對於頁面的路徑，或以 <code>/</code> 開頭，從專案根目錄指定檔案。單獨建置文件時，請把圖表放在文件所在目錄或其子目錄。若來源超出這個範圍，或範圍內的路徑經過符號連結，Quarto 會停止建置。</p>
-<p><code>label</code> 為圖表或按鈕提供名稱，方便讀者區分多個入口，預設為 <code>View chart</code>。<code>mode</code> 可設定為 <code>inline</code> 或 <code>button</code>。</p>
+<p><code>label</code> 為圖表或按鈕提供名稱，方便讀者區分多個入口，預設為 <code>檢視圖表</code>。<code>mode</code> 可設定為 <code>inline</code> 或 <code>button</code>。</p>
 <p>Askr 檢視器腳本無法載入時，正文框架與來源連結仍會保留，只有按鈕的入口則維持為 HTML 連結。圖表互動仍需要匯出檔案內的 JavaScript。HTML 以外的輸出格式會保留來源檔案連結。</p>
 <p>請使用 Quarto 預覽或本地靜態伺服器，以 HTTP(S) 提供渲染後的網站，才能啟用浮動檢視器。直接以 <code>file://</code> 開啟頁面時，會保留原生正文框架與來源連結。系統只會自動複製 HTML；若匯出內容包含其他腳本或資料檔案，請在原生 <code>project.resources</code> 宣告，或改用獨立匯出檔案。</p>
 </section>
@@ -2143,7 +2143,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <tbody>
 <tr class="odd">
 <td>靜態 SVG、PNG 或 JPEG</td>
-<td><a href="../usage/image-viewer.html">圖片檢視器</a>提供圖片縮放、平移與 Fit。</td>
+<td><a href="../usage/image-viewer.html">圖片檢視器</a>提供圖片縮放、平移與符合視窗。</td>
 </tr>
 <tr class="even">
 <td>互動 HTML 圖表</td>
@@ -2176,43 +2176,29 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   const attempts = new WeakMap();
 
   const chinese = /^zh(?:-|$)/i.test(document.documentElement.lang.trim());
-  const labels = chinese ? {
-    copy: '複製',
-    copied: '已複製！',
-    code: '複製程式碼',
-    math: '複製 LaTeX',
-    mermaid: '複製 Mermaid 原始碼',
-    copiedStatus: '已複製到剪貼簿。',
-    mathSource: 'LaTeX 原始碼',
-    insecure: '此 HTTP 頁面不屬於安全環境，瀏覽器無法使用剪貼簿。請改用 HTTPS。',
-    unavailable: '此瀏覽器未提供剪貼簿功能。',
-    denied: '瀏覽器拒絕剪貼簿存取，請檢查網站權限。',
-    missing: '找不到可複製的原始內容。',
-    failed: '無法複製。',
-    codeSource: '上方程式碼',
-    mathFallback: '公式下方的 LaTeX 原始碼',
-    mermaidSource: 'Mermaid 原始碼',
-    manualPrefix: '請選取',
-    manualSuffix: '並手動複製。'
-  } : {
-    copy: 'Copy',
-    copied: 'Copied!',
-    code: 'Copy code',
-    math: 'Copy LaTeX',
-    mermaid: 'Copy Mermaid source',
-    copiedStatus: 'Copied to clipboard.',
-    mathSource: 'LaTeX source',
-    insecure: 'This HTTP page is not a secure context, so the browser cannot access the clipboard. Use HTTPS.',
-    unavailable: 'Clipboard access is unavailable in this browser.',
-    denied: 'The browser denied clipboard access. Check the site permissions.',
-    missing: 'The source text is unavailable.',
-    failed: 'Copy failed.',
-    codeSource: 'the code above',
-    mathFallback: 'the LaTeX source below',
-    mermaidSource: 'the Mermaid source',
-    manualPrefix: 'Select ',
-    manualSuffix: ' and copy it manually.'
+  // Every text of the copy buttons, English and Traditional Chinese side by side.
+  // check_viewer_language.py reads them in a browser, in both languages.
+  const texts = {
+    copy: ['Copy', '複製'],
+    copied: ['Copied!', '已複製！'],
+    copiedLabel: ['{label} copied', '{label}，已複製'],
+    code: ['Copy code', '複製程式碼'],
+    math: ['Copy LaTeX', '複製 LaTeX'],
+    mermaid: ['Copy Mermaid source', '複製 Mermaid 原始碼'],
+    copiedStatus: ['Copied to clipboard.', '已複製到剪貼簿。'],
+    mathSource: ['LaTeX source', 'LaTeX 原始碼'],
+    insecure: ['This HTTP page is not a secure context, so the browser cannot access the clipboard. Use HTTPS.', '此 HTTP 頁面不屬於安全環境，瀏覽器無法使用剪貼簿。請改用 HTTPS。'],
+    unavailable: ['Clipboard access is unavailable in this browser.', '此瀏覽器未提供剪貼簿功能。'],
+    denied: ['The browser denied clipboard access. Check the site permissions.', '瀏覽器拒絕剪貼簿存取，請檢查網站權限。'],
+    missing: ['The source text is unavailable.', '找不到可複製的原始內容。'],
+    failed: ['Copy failed.', '無法複製。'],
+    codeSource: ['the code above', '上方程式碼'],
+    mathFallback: ['the LaTeX source below', '公式下方的 LaTeX 原始碼'],
+    mermaidSource: ['the Mermaid source', 'Mermaid 原始碼'],
+    manualPrefix: ['Select ', '請選取'],
+    manualSuffix: [' and copy it manually.', '並手動複製。']
   };
+  const labels = Object.fromEntries(Object.entries(texts).map(([name, [en, zh]]) => [name, chinese ? zh : en]));
 
   function statusFor(button) {
     if (button.dataset.askrCopyKind === 'math') {
@@ -2245,7 +2231,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     if (attempts.get(button) !== attempt) return;
     button.textContent = labels.copied;
     button.classList.add('is-copied');
-    const copiedLabel = chinese ? `${button.dataset.askrCopyLabel}，已複製` : `${button.dataset.askrCopyLabel} copied`;
+    const copiedLabel = labels.copiedLabel.replace('{label}', () => button.dataset.askrCopyLabel);
     button.setAttribute('aria-label', copiedLabel);
     button.title = copiedLabel;
     const status = statusFor(button);
@@ -3294,7 +3280,7 @@ document.addEventListener('DOMContentLoaded', function () {
     </div>
   </div>
 </footer>
-<template id="askr-footer-credit"><span class="askr-footer-credit">Powered by <a href="https://arfiligol.github.io/askr/">Askr</a><span aria-hidden="true">·</span><a href="https://github.com/arfiligol/askr/releases/tag/v0.23.2" aria-label="Askr version 0.23.2">0.23.2</a></span></template>
+<template id="askr-footer-credit"><span class="askr-footer-credit">Powered by <a href="https://arfiligol.github.io/askr/">Askr</a><span aria-hidden="true">·</span><a href="https://github.com/arfiligol/askr/releases/tag/v0.24.0" aria-label="Askr version 0.24.0">0.24.0</a></span></template>
 <template id="askr-viewer-config" data-loop="true"></template>
 <template id="askr-language-config"><div class="askr-language-selector dropdown"><button class="askr-language-toggle dropdown-toggle" type="button" id="askr-language-toggle" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Language: 繁體中文" title="Language: 繁體中文"><svg aria-hidden="true" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg></button><ul class="dropdown-menu dropdown-menu-end askr-language-menu" aria-labelledby="askr-language-toggle" aria-label="Available languages"><li><a class="dropdown-item" data-askr-language-pair="same-path" href="/askr/" lang="en" hreflang="en"><span class="askr-language-label">English</span><span class="askr-language-marker"></span></a></li><li><a class="dropdown-item active" aria-current="true" data-askr-language-pair="same-path" href="/askr/zh-TW/" lang="zh-TW" hreflang="zh-TW"><span class="askr-language-label">繁體中文</span><span class="askr-language-marker"><span class="askr-language-check" aria-hidden="true">✓</span><span class="visually-hidden">Current</span></span></a></li></ul></div></template>
 <template id="askr-version-config" data-up="0"></template>
@@ -3303,9 +3289,13 @@ document.addEventListener('DOMContentLoaded', function () {
   "longTitle": "Interferometric Purcell Filter",
   "versions": [
     {
-      "label": "0.23.2",
+      "label": "0.24.0",
       "root": "./",
       "latest": true
+    },
+    {
+      "label": "0.23.2",
+      "root": "../v0.23.2/zh-TW/"
     },
     {
       "label": "0.22.0",
@@ -3322,10 +3312,6 @@ document.addEventListener('DOMContentLoaded', function () {
     {
       "label": "0.19.0",
       "root": "../v0.19.0/zh-TW/"
-    },
-    {
-      "label": "0.18.4",
-      "root": "../v0.18.4/zh-TW/"
     }
   ]
 }

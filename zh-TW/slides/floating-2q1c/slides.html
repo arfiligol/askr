@@ -37,7 +37,7 @@
     }
     .display.math{display: block; text-align: center; margin: 0.5rem auto;}
   </style>
-  <link rel="stylesheet" href="../../site_libs/revealjs/dist/theme/quarto-4ac7512020215040a7502f43761780fd.css">
+  <link rel="stylesheet" href="../../site_libs/revealjs/dist/theme/quarto-4b5ea446c026db688ffc684571c9346d.css">
   <link rel="stylesheet" href="assets/lesson.css">
   <link href="../../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="../../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
@@ -144,6 +144,10 @@
     const mode = portable && ["dark", "light"].includes(portable.mode)
       ? portable.mode
       : modeParam === "dark" || modeParam === "light" ? modeParam : "light";
+    // `askrPrint` says to every runtime that this page is a print view, by Reveal's own rule for
+    // the address: Askr's menu writes `print-pdf`, the E key of a Quarto deck `view=print`.
+    // slides-controls.html adds the decks that ask for it in their own settings.
+    if (/print-pdf/i.test(location.search) || query.get("view") === "print") root.dataset.askrPrint = "true";
     root.dataset.askrPalette = family;
     root.dataset.askrTheme = mode;
     if (portable) {
@@ -217,13 +221,16 @@ Askr 科學教材
 </tr>
 <tr class="odd">
 <td style="text-align: left;">每個島</td>
-<td style="text-align: left;">對參考端 <span class="math inline">\(G\)</span> 的電容</td>
+<td style="text-align: left;">對<a href="#/floating-reference" class="askr-preview">參考端 <span class="math inline">\(G\)</span></a> 的電容</td>
 </tr>
 </tbody>
 </table>
 </div>
 <p>其餘寄生項由完整的電容矩陣納入。</p>
 </div></div>
+<div id="floating-reference" class="askr-link-summary">
+<p>浮接島與參考端之間沒有直接導通路徑，對參考端的電容仍會進入電容矩陣。</p>
+</div>
 <div class="footer">
 <p>浮接島如何與參考地耦合？</p>
 </div>
@@ -525,7 +532,7 @@ U_R\propto \mathbf v_m^{\dagger}\mathbf C_R\mathbf v_m,
       Reveal.initialize({
 'controlsAuto': false,
 'previewLinksAuto': false,
-'pdfSeparateFragments': false,
+'pdfSeparateFragments': true,
 'autoAnimateEasing': "ease",
 'autoAnimateDuration': 1,
 'autoAnimateUnmatched': true,
@@ -788,7 +795,10 @@ U_R\propto \mathbf v_m^{\dagger}\mathbf C_R\mathbf v_m,
       const locale = (document.documentElement.lang || "en").toLowerCase().startsWith("zh") ? "zh" : "en";
       const labels = copy[locale];
       const root = document.documentElement;
-      if (root.dataset.askrSlidesReceiver || new URLSearchParams(location.search).has("print-pdf")) return;
+      // The address says it in slides-theme-init.html. A deck can also ask for the print view in
+      // `Reveal.initialize`, which has run by now; this is the first runtime, so all others see it.
+      if (window.Reveal?.getConfig?.()?.view === "print") root.dataset.askrPrint = "true";
+      if (root.dataset.askrSlidesReceiver || root.dataset.askrPrint) return;
       const toolbar = document.querySelector(".askr-slides-controls");
       const menuButton = document.getElementById("askr-slides-menu");
       const helpButton = document.getElementById("askr-slides-help");
@@ -1027,8 +1037,7 @@ U_R\propto \mathbf v_m^{\dagger}\mathbf C_R\mathbf v_m,
         const footerSource = revealElement.querySelector(":scope > .footer");
         const config = reveal.getConfig();
         const displayMode = config.showSlideNumber || "all";
-        const printView = document.documentElement.classList.contains("print-pdf") ||
-          document.body.classList.contains("print-pdf") || new URLSearchParams(location.search).has("print-pdf");
+        const printView = document.documentElement.dataset.askrPrint === "true";
         const slideNumberFormat = config.slideNumber === true ? "c/t" : config.slideNumber;
         const supportsStaticNumber = slideNumberFormat === "c";
         const showNumber = config.slideNumber !== false && supportsStaticNumber && (
@@ -1142,7 +1151,7 @@ U_R\propto \mathbf v_m^{\dagger}\mathbf C_R\mathbf v_m,
     // Step stages. Every [data-askr-steps] element gets data-askr-step="k", where k
     // is the number of fragment steps shown on its slide (fragments that share a
     // data-fragment-index count once; under ?print-pdf, the step of the printed
-    // page, which is the last step unless Reveal prints one page per fragment).
+    // page, which is the last step when the PDF has one page per slide).
     // Descendants with data-askr-from="n" also get data-askr-reached once k >= n.
     // An empty `.fragment.askr-cue` advances a step without showing anything.
     //
@@ -1167,7 +1176,6 @@ U_R\propto \mathbf v_m^{\dagger}\mathbf C_R\mathbf v_m,
     // copies carry along, and a copy is reset from it before its own build.
     (() => {
       const root = document.documentElement;
-      const query = new URLSearchParams(location.search);
       const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
       const colorTokens = new Set(["accent", "text", "muted", "surface", "line", "bg", "hl-1", "hl-2", "hl-3", "hl-4"]);
       const factories = new Map();
@@ -1176,22 +1184,18 @@ U_R\propto \mathbf v_m^{\dagger}\mathbf C_R\mathbf v_m,
       let themeVersion = 0;
       let printReady = false;
 
-      const printView = () => query.has("print-pdf") || root.classList.contains("print-pdf");
+      const printView = () => root.dataset.askrPrint === "true";
       const presenterPreview = () => root.dataset.askrSlidesReceiver === "true";
       const stillView = () => printView() || reducedMotion.matches || presenterPreview();
       const slideOf = (element) => element.closest("section");
 
+      // Reveal marks the fragments of every step so far .visible, live and on each printed page.
       // Fragments that share a data-fragment-index form one step.
-      const countSteps = (slide, selector) => {
+      const stepOf = (slide) => {
         const steps = new Set();
-        for (const fragment of slide?.querySelectorAll(selector) ?? []) steps.add(fragment.dataset.fragmentIndex ?? fragment);
+        for (const fragment of slide?.querySelectorAll(".fragment.visible") ?? []) steps.add(fragment.dataset.fragmentIndex ?? fragment);
         return steps.size;
       };
-      // Live and one printed page per fragment: the fragments Reveal shows (it marks
-      // them .visible on each page). A single printed page per slide marks only
-      // .fragment:not(.fade-out) visible, so that page is at the last step: all of them.
-      const allFragmentsShown = () => printView() && window.Reveal?.getConfig?.().pdfSeparateFragments === false;
-      const stepOf = (slide) => countSteps(slide, allFragmentsShown() ? ".fragment" : ".fragment.visible");
 
       const setStage = (stage) => {
         const step = stepOf(slideOf(stage));
@@ -1307,8 +1311,7 @@ U_R\propto \mathbf v_m^{\dagger}\mathbf C_R\mathbf v_m,
         const reveal = window.Reveal;
         if (!reveal?.isReady?.()) return;
         const printing = printView();
-        // Reveal's print view copies a page once per fragment step before pdf-ready;
-        // drawing waits for it, so each printed page is drawn once, at its own step.
+        // Drawing waits until all printed pages are there, so each is drawn once, at its step.
         if (printing && !printReady) return;
         const showsAll = printing || reveal.isOverview?.() || reveal.isScrollView?.();
         const current = reveal.getCurrentSlide();
@@ -1359,12 +1362,16 @@ U_R\propto \mathbf v_m^{\dagger}\mathbf C_R\mathbf v_m,
         const reveal = window.Reveal;
         if (!reveal?.on) return;
         for (const name of ["ready", "slidechanged", "fragmentshown", "fragmenthidden", "overviewshown", "overviewhidden", "resize"]) reveal.on(name, sync);
-        reveal.on("pdf-ready", () => {
-          printReady = true;
-          sync();
-        });
         sync();
       };
+      // slides-print.html makes the pages: it needs their stages, and then their figures.
+      document.addEventListener("askr:print-stages", () => {
+        for (const stage of document.querySelectorAll("[data-askr-steps]")) setStage(stage);
+      });
+      document.addEventListener("askr:print-figures", () => {
+        printReady = true;
+        sync();
+      });
       if (window.Reveal) connect();
       else window.addEventListener("load", connect, { once: true });
     })();
@@ -2020,7 +2027,7 @@ U_R\propto \mathbf v_m^{\dagger}\mathbf C_R\mathbf v_m,
     <script>
     (() => {
       const root = document.documentElement;
-      if (root.dataset.askrSlidesReceiver === "true" || new URLSearchParams(location.search).has("print-pdf")) return;
+      if (root.dataset.askrSlidesReceiver === "true" || root.dataset.askrPrint) return;
 
       const dialog = document.getElementById("askr-slides-contents");
       const menuButton = document.getElementById("askr-slides-menu");
@@ -2285,6 +2292,10 @@ U_R\propto \mathbf v_m^{\dagger}\mathbf C_R\mathbf v_m,
     <td data-help-en="Switch light or dark mode, or toggle the laser pointer." data-help-zh="切換亮暗模式，或開關雷射筆。">Switch light or dark mode, or toggle the laser pointer.</td>
     </tr>
     <tr class="even">
+    <th data-quarto-table-cell-role="th" scope="row"><kbd>I</kbd></th>
+    <td data-help-en="Open the explanation of a word with a dotted underline, then the next one, then close it. You can also click the word." data-help-zh="打開有點狀底線的詞的說明；再按換下一個，最後關閉。也可以直接點那個詞。">Open the explanation of a word with a dotted underline, then the next one, then close it. You can also click the word.</td>
+    </tr>
+    <tr class="odd">
     <th data-quarto-table-cell-role="th" scope="row"><kbd>S</kbd> / <kbd>?</kbd></th>
     <td data-help-en="Open Presenter View or this help panel." data-help-zh="開啟講者檢視或本操作說明。">Open Presenter View or this help panel.</td>
     </tr>
@@ -2339,6 +2350,10 @@ U_R\propto \mathbf v_m^{\dagger}\mathbf C_R\mathbf v_m,
     <td data-help-en="Enable the laser and point on the current-slide preview. Both windows show the trail." data-help-zh="開啟雷射筆後，在目前投影片的預覽上移動游標，兩邊都會看到軌跡。">Enable the laser and point on the current-slide preview. Both windows show the trail.</td>
     </tr>
     <tr class="even">
+    <th data-quarto-table-cell-role="th" scope="row"><kbd>I</kbd></th>
+    <td data-help-en="Open and close explanations in both windows. You can also click a word with a dotted underline in the current-slide preview." data-help-zh="在兩個視窗同時打開或關閉說明。也可以在目前投影片的預覽上點有點狀底線的詞。">Open and close explanations in both windows. You can also click a word with a dotted underline in the current-slide preview.</td>
+    </tr>
+    <tr class="odd">
     <th data-quarto-table-cell-role="th" scope="row" data-help-en="Presenter memo" data-help-zh="講者備忘錄">Presenter memo</th>
     <td data-help-en="Type plain text for the current slide. Open Presenter files in the presenter toolbar to import or export memos for this deck and language." data-help-zh="輸入目前這張投影片的純文字備忘。從講者工具列開啟「講者檔案」，可匯入或匯出目前簡報與語言版本的備忘錄。">Type plain text for the current slide. Open Presenter files in the presenter toolbar to import or export memos for this deck and language.</td>
     </tr>
@@ -2441,7 +2456,7 @@ U_R\propto \mathbf v_m^{\dagger}\mathbf C_R\mathbf v_m,
       const query = new URLSearchParams(location.search);
       const receiver = document.documentElement.dataset.askrSlidesReceiver === "true" || query.has("receiver");
 
-      if ((!button && !receiver) || !surface || query.has("print-pdf")) return;
+      if ((!button && !receiver) || !surface || document.documentElement.dataset.askrPrint) return;
 
       const trail = document.createElement("canvas");
       trail.id = "askr-slides-laser-trail";
@@ -2605,9 +2620,348 @@ U_R\propto \mathbf v_m^{\dagger}\mathbf C_R\mathbf v_m,
     })();
     </script>
     <script>
+    // Hint cards. `[word](#why){.askr-preview}` opens the note `::: {#why .askr-link-summary}`
+    // on the same slide: click or tap the word, or press I to go through the words.
+    //
+    // Only a note that a word opens becomes a card, so a wrong ID leaves its text on the slide.
+    //
+    // One state, one way to change it, one way to show it: `open` says which word of the deck is
+    // open, only `settle` changes it, and `render` makes the slides match it. Whatever happens
+    // to the deck, `settle` only runs again, so no order of events needs a rule of its own.
+    // check_slide_model.py proves the rules; check_slide_hints.py tries them on the deck.
+    //
+    // The audience deck holds the state. A presenter preview asks for a change with
+    // `askr:hint-request` and gets the answer from slides-presenter.html through
+    // `AskrHints.show`. It draws the card when its own slide shows the word, so it never has a
+    // card that the audience does not have.
+    //
+    // Printed pages are made in slides-print.html.
     (() => {
       const root = document.documentElement;
-      if (root.dataset.askrSlidesReceiver === "true" || new URLSearchParams(location.search).has("print-pdf")) return;
+      const slides = document.querySelector(".reveal .slides");
+      if (!slides) return;
+      const query = new URLSearchParams(location.search);
+      const receiver = root.dataset.askrSlidesReceiver === "true" || query.has("receiver");
+
+      // ---- Words and their notes ----
+      // Elements are looked up each time: Reveal rebuilds the slides from HTML when it leaves
+      // its scroll view.
+      const HINT = "a[data-askr-hint]";
+      const noteOf = (word) => word.closest("section").querySelector(`[id="${CSS.escape(word.getAttribute("aria-controls"))}"]`);
+
+      const findNote = (word) => {
+        let id = word.getAttribute("href").replace(/^#\/?/, "");
+        try { id = decodeURIComponent(id); } catch { /* A literal % is part of the ID. */ }
+        const [note, ...others] = document.querySelectorAll(`[id="${CSS.escape(id)}"]`);
+        const usable = note?.matches(".askr-link-summary") && note.closest("section") === word.closest("section");
+        return usable && !others.length ? note : null;
+      };
+      for (const word of slides.querySelectorAll("a.askr-preview[href^='#']")) {
+        const note = findNote(word);
+        if (!note) {
+          console.warn(`Askr: "${word.textContent}" needs one .askr-link-summary note ${word.getAttribute("href")} on its slide.`);
+          continue;
+        }
+        if (!note.hasAttribute("data-askr-card")) {
+          note.setAttribute("data-askr-card", "");
+          word.closest("section").append(note);
+        }
+        word.setAttribute("data-askr-hint", "");
+        word.setAttribute("aria-controls", note.id);
+        word.setAttribute("aria-expanded", "false");
+      }
+
+      // ---- The state and what the slides show ----
+      let open = null;  // position among the words of the deck
+      const allWords = () => Array.from(slides.querySelectorAll(HINT));
+      const inOverview = () => Boolean(window.Reveal?.isOverview?.());
+      const onCurrentSlide = (word) => Boolean(window.Reveal?.getCurrentSlide?.()?.contains(word));
+      // Also not inside something that is hidden or transparent: a step can fade its part in.
+      const isShown = (word) => word.checkVisibility({ checkVisibilityCSS: true, checkOpacity: true });
+      // The scroll view is one long page: every slide is on it, and a card scrolls with its
+      // slide like anything else there. Any other view has one slide at a time.
+      const isOnPage = (word) => (onCurrentSlide(word) || Boolean(window.Reveal?.isScrollView?.())) && isShown(word);
+
+      // Next to the word, inside the slide, and never over the word or the slide's footer. A
+      // presenter preview that is still loading has no layout yet; Reveal's `resize` places the
+      // card once it has one.
+      const place = (target) => {
+        const note = noteOf(target);
+        note.removeAttribute("style");
+        const host = note.offsetParent;
+        if (!host) return;
+        const origin = host.getBoundingClientRect();
+        const scale = origin.width / host.offsetWidth;
+        const sheet = note.closest(".pdf-page");
+        const area = (sheet ?? note.closest(".scroll-page-content") ?? slides).getBoundingClientRect();
+        const word = target.getBoundingClientRect();
+        const gap = 10 * scale;
+        const edge = 16 * scale;
+        const footer = note.parentElement.querySelector(":scope > .askr-slide-footer");
+        const floor = footer ? footer.getBoundingClientRect().top - gap : area.bottom - edge;
+        const ceiling = area.top + edge;
+        const below = floor - word.bottom - gap;
+        const above = word.top - gap - ceiling;
+        const under = note.getBoundingClientRect().height <= below || below >= above;
+        let zoom = 1;
+        if (sheet) zoom = fitOnPaper(note, area.width - 2 * edge, floor - ceiling);
+        else note.style.maxHeight = `${(under ? below : above) / scale}px`;
+        const card = note.getBoundingClientRect();
+        const left = Math.max(area.left + edge, Math.min(word.left, area.right - edge - card.width));
+        const beside = under ? word.bottom + gap : word.top - gap - card.height;
+        const top = Math.max(ceiling, Math.min(beside, floor - card.height));
+        note.style.left = `${(left - origin.left) / scale / zoom}px`;
+        note.style.top = `${(top - origin.top) / scale / zoom}px`;
+      };
+      // Paper cannot scroll, so a printed note is always whole. If it needs more than the space
+      // beside its word it lies over the word, which the page before shows. If it needs more
+      // than the page it gets wider, and then smaller; text wraps anew each time, so measure
+      // until it fits. `zoom`, not `scale`: a box laid out taller than the page is cut there.
+      const fitOnPaper = (note, width, height) => {
+        if (note.getBoundingClientRect().height > height) note.style.maxWidth = `${width}px`;
+        let zoom = 1;
+        for (let tries = 0; tries < 20; tries += 1) {
+          const box = note.getBoundingClientRect();
+          const share = Math.min(height / box.height, width / box.width);
+          if (share >= 1) break;
+          zoom *= Math.min(share, .98);
+          note.style.zoom = zoom;
+        }
+        return zoom;
+      };
+      /** Show a slide, or all of them, with the card of one word open, or with none. */
+      const render = (scope, word) => {
+        const note = word && noteOf(word);
+        for (const each of scope.querySelectorAll(HINT)) each.setAttribute("aria-expanded", String(each === word));
+        for (const each of scope.querySelectorAll("[data-askr-card]")) each.toggleAttribute("data-askr-open", each === note);
+        if (word) place(word);
+      };
+      // The only way to change the state. A card is there exactly as long as its word is on the
+      // page, whoever asks: a click, a key, the other window, or a deck that has changed. A
+      // preview that is behind remembers what the audience shows, and draws it once its own
+      // slide shows the word.
+      const settle = (index) => {
+        const word = allWords()[index];
+        const shown = Boolean(word) && isOnPage(word);
+        open = shown || (receiver && word) ? index : null;
+        render(slides, shown ? word : null);
+        document.dispatchEvent(new CustomEvent("askr:hint-change"));
+      };
+      const refresh = () => settle(open);
+
+      const AskrHints = {
+        get index() { return open; },
+        show(index) { settle(index); },
+        /** A click on a word. A preview that is behind can send one that the audience does not see. */
+        toggle(index) {
+          const word = allWords()[index];
+          if (word && isOnPage(word)) settle(index === open ? null : index);
+        },
+        /** Open the card of the slide's first word, then of the next, then none; words not shown yet are left out. */
+        next() {
+          if (inOverview()) return;
+          const later = allWords().findIndex((word, index) =>
+            index > (open ?? -1) && onCurrentSlide(word) && isShown(word));
+          settle(later < 0 ? null : later);
+        },
+        close() { settle(null); }
+      };
+      window.AskrHints = AskrHints;
+
+      // ---- Mouse, touch and keyboard ----
+      const act = (action, index) => {
+        if (!receiver) AskrHints[action](index);
+        else document.dispatchEvent(new CustomEvent("askr:hint-request", { detail: { action, index } }));
+      };
+      // Before Reveal, which answers every `#` link by going to its slide. In the overview a
+      // click still picks the slide.
+      document.addEventListener("click", (event) => {
+        const word = event.target.closest?.(HINT);
+        if (!word || inOverview()) return;
+        event.preventDefault();
+        event.stopPropagation();
+        // A focused link would keep the arrow keys from changing slides in the offline presenter window.
+        if (event.detail) word.blur();
+        act("toggle", allWords().indexOf(word));
+      }, true);
+      document.addEventListener("keydown", (event) => {
+        if (event.defaultPrevented || event.repeat || event.ctrlKey || event.metaKey || event.altKey) return;
+        if (document.querySelector("dialog[open]") || inOverview()) return;
+        if (event.target.closest?.("input, textarea, select, [contenteditable], .js-plotly-plot")) return;
+        const action = event.key.toLowerCase() === "i" ? "next" : event.key === "Escape" && open !== null ? "close" : null;
+        if (!action) return;
+        event.preventDefault();
+        event.stopPropagation();
+        act(action);
+      }, true);
+
+      const followSlides = () => {
+        for (const name of ["slidechanged", "fragmentshown", "fragmenthidden", "overviewhidden", "resize"]) {
+          window.Reveal.on(name, refresh);
+        }
+        slides.addEventListener("transitionend", refresh);  // a step fades a word out after its event
+        new MutationObserver(refresh).observe(slides, { childList: true });  // scroll view: slides rebuilt
+      };
+
+      // ---- Printed pages ----
+      // slides-print.html decides which pages there are; how a slide looks with a card is the
+      // same `render` as on the screen.
+      Object.assign(AskrHints, {
+        /** The words that a page shows: the note each opens and its position on the page. */
+        wordsShownOn: (page) => Array.from(page.querySelectorAll(HINT), (word, position) =>
+          ({ word, position, note: word.getAttribute("aria-controls") })).filter(({ word }) => isShown(word)),
+        renderOn(page, position) { render(page, page.querySelectorAll(HINT)[position]); },
+        placeOn(page) { page.querySelectorAll(`${HINT}[aria-expanded="true"]`).forEach(place); },
+        /** Pages without notes: no word says that it has one. */
+        hideWords() { for (const word of allWords()) word.style.border = "none"; }
+      });
+
+      if (root.dataset.askrPrint) return;
+      if (window.Reveal) followSlides();
+      else window.addEventListener("load", () => window.Reveal && followSlides(), { once: true });
+    })();
+    </script>
+    <script>
+    // Printed pages: the only runtime that makes or changes them.
+    //
+    // A printed page is the slide in one state of a talk: a step, and a note that is open or
+    // not. Reveal makes a page for each step and says `pdf-ready`; what is left happens here,
+    // in one order. The other runtimes only say how a slide looks in a given state, with the
+    // same code as on the screen, so a page cannot look different.
+    //
+    // There are two forms. `pdfSeparateFragments` (Reveal's own setting, also in the address)
+    // gives a page for every step and note; without it, each slide has one page, without notes.
+    (() => {
+      if (!document.documentElement.dataset.askrPrint) return;
+      const slides = document.querySelector(".reveal .slides");
+      if (!slides) return;
+      const allPages = () => slides.querySelectorAll(".pdf-page");
+      // The pages of each slide: first the slide itself, then its copies. Only the slide itself
+      // still has the background that Reveal made for it.
+      const pagesBySlide = () => {
+        const groups = [];
+        for (const page of allPages()) {
+          if (page.querySelector("section").slideBackgroundElement) groups.push([]);
+          groups.at(-1).push(page);
+        }
+        return groups;
+      };
+      const tell = (what) => document.dispatchEvent(new CustomEvent(`askr:print-${what}`));
+
+      // One page per slide is the slide after its last step. Reveal only shows what the steps
+      // add there; what they take away, or show for one step, would stay as it was.
+      const finishSteps = (page) => {
+        const fragments = [...page.querySelectorAll(".fragment")];
+        const indexOf = (fragment) => Number(fragment.dataset.fragmentIndex);
+        const last = Math.max(...fragments.map(indexOf));
+        for (const fragment of fragments) {
+          fragment.classList.add("visible");
+          fragment.classList.toggle("current-fragment", indexOf(fragment) === last);
+        }
+      };
+
+      // A deck with `fragments: false` has no steps: a talk shows every part all the time. Reveal
+      // still makes a page for each and hides them on the first one.
+      const undoSteps = () => {
+        for (const [slide, ...copies] of pagesBySlide()) {
+          copies.forEach((copy) => copy.remove());
+          for (const fragment of slide.querySelectorAll(".fragment")) {
+            fragment.classList.add("visible");
+            fragment.classList.remove("current-fragment");
+          }
+        }
+      };
+
+      // Each note gets a copy of the first page that shows its word, right after that page and
+      // with the card open. So the pages come in the order in which a talk would show them.
+      const addNotePages = () => {
+        const printed = new Set();
+        for (const page of allPages()) {
+          let last = page;
+          window.AskrHints.wordsShownOn(page).forEach(({ note, position }) => {
+            if (printed.has(note)) return;
+            printed.add(note);
+            const copy = page.cloneNode(true);
+            heights.set(copy, heights.get(page));
+            last.after(copy);
+            last = copy;
+            window.AskrHints.renderOn(copy, position);
+          });
+        }
+      };
+
+      // A chart draws on the slide itself, and it can do so after the copies were made. The
+      // copies of this slide get its picture; whether a page shows it yet stays its own. An ID
+      // that a deck uses twice by mistake has a chart at each place.
+      const copyCharts = () => {
+        for (const [slide, ...copies] of pagesBySlide()) {
+          for (const chart of slide.querySelectorAll(".js-plotly-plot[id]")) {
+            const sameId = `[id="${CSS.escape(chart.id)}"]`;
+            const place = [...slide.querySelectorAll(sameId)].indexOf(chart);
+            for (const copy of copies) copyChart(chart, copy.querySelectorAll(sameId)[place]);
+          }
+        }
+      };
+      const copyChart = (chart, target) => {
+        const drawn = chart.querySelectorAll("canvas");  // WebGL traces; a cloned canvas is empty
+        const picture = chart.cloneNode(true);
+        picture.querySelectorAll("canvas").forEach((canvas, index) => {
+          if (drawn[index].width && drawn[index].height) canvas.getContext("2d").drawImage(drawn[index], 0, 0);
+        });
+        target.classList.add("js-plotly-plot");
+        target.replaceChildren(...picture.childNodes);
+      };
+
+      // Reveal counts the sheets of a slide and centers it once, before late charts are there. If
+      // a page has another height since then, this does it again by the same rule, so a late chart
+      // prints like one that was there from the start. A page with an open note is like the page
+      // before it, because the card has no place yet.
+      const heights = new Map();
+      const heightOf = (page) => page.querySelector("section").scrollHeight;
+      const layOutPages = () => {
+        const { center, margin, pdfMaxPagesPerSlide, pdfPageHeightOffset } = window.Reveal.getConfig();
+        const sheet = Math.floor(window.Reveal.getComputedSlideSize(innerWidth, innerHeight).height * (1 + margin));
+        let height;
+        for (const page of allPages()) {
+          if (!page.querySelector("[data-askr-open]")) height = heightOf(page);
+          if (height === heights.get(page)) continue;
+          heights.set(page, height);
+          const slide = page.querySelector("section");
+          const sheets = Math.min(Math.max(Math.ceil(height / sheet), 1), pdfMaxPagesPerSlide);
+          page.style.height = `${(sheet + pdfPageHeightOffset) * sheets}px`;
+          if ((sheets === 1 && center) || slide.classList.contains("center")) slide.style.top = `${Math.max((sheet - height) / 2, 0)}px`;
+        }
+      };
+
+      // Letters and charts can arrive late and change the size of things.
+      const settle = () => {
+        copyCharts();
+        layOutPages();
+        allPages().forEach((page) => window.AskrHints.placeOn(page));
+      };
+      const finishPages = () => {
+        for (const page of allPages()) heights.set(page, heightOf(page));
+        const settings = window.Reveal.getConfig();
+        const onePerSlide = settings.pdfSeparateFragments === false;
+        if (settings.fragments === false) undoSteps();
+        else if (onePerSlide) allPages().forEach(finishSteps);
+        tell("stages");  // slides-motion.html: what a page shows also depends on its step
+        if (onePerSlide) window.AskrHints.hideWords();
+        else addNotePages();
+        tell("figures");  // slides-motion.html: every page draws its own
+        settle();
+        document.fonts.addEventListener("loadingdone", settle);
+        window.addEventListener("beforeprint", settle);
+      };
+      const connect = () => window.Reveal?.on("pdf-ready", finishPages);
+      if (window.Reveal) connect();
+      else window.addEventListener("load", connect, { once: true });
+    })();
+    </script>
+    <script>
+    (() => {
+      const root = document.documentElement;
+      if (root.dataset.askrSlidesReceiver === "true" || root.dataset.askrPrint) return;
 
       const toolbar = document.querySelector(".askr-slides-controls");
       const contents = document.getElementById("askr-slides-contents");
@@ -2885,12 +3239,21 @@ U_R\propto \mathbf v_m^{\dagger}\mathbf C_R\mathbf v_m,
           }
         } catch { /* Previous memos can only be recovered when browser storage is readable. */ }
         const recoverButton = previousMemos.length ? addAction("recover", chinese ? "取回舊版備忘錄" : "Recover previous memos") : null;
-        const printLink = doc.createElement("a");
-        printLink.className = "askr-presenter-files-pdf";
-        printLink.textContent = chinese ? "列印／另存 PDF" : "Print / Save as PDF";
-        printLink.target = "_blank";
-        printLink.rel = "noopener";
-        actions.append(printLink);
+        // Two ways to print, told apart by Reveal's own setting in the address: a page for
+        // everything a talk can show, or one page per slide without notes (slides-hints.html).
+        const addPrintLink = (everyStep, label) => {
+          const link = doc.createElement("a");
+          link.className = "askr-presenter-files-pdf";
+          link.textContent = label;
+          link.target = "_blank";
+          link.rel = "noopener";
+          actions.append(link);
+          return { link, everyStep };
+        };
+        const printLinks = [
+          addPrintLink(true, chinese ? "列印／PDF：每個步驟和說明各一頁" : "Print / PDF: every step and explanation"),
+          addPrintLink(false, chinese ? "列印／PDF：每張投影片一頁" : "Print / PDF: one page per slide")
+        ];
         const portableLinks = document.head.querySelectorAll('link[rel~="askr-portable-html"]');
         const portableHref = portableLinks.length === 1 ? portableLinks[0].getAttribute("href")?.trim() : null;
         if (portableHref && /^https?:$/.test(location.protocol) && !/^(?:[a-z][a-z0-9+.-]*:|\/\/)|[\\\u0000-\u001f\u007f]/i.test(portableHref)) {
@@ -2906,16 +3269,22 @@ U_R\propto \mathbf v_m^{\dagger}\mathbf C_R\mathbf v_m,
         }
         const recoverMemos = () => mergeNotes(previousMemos);
         const keepKeysLocal = (event) => event.stopPropagation();
+        const printUrl = () => {
+          if (root.hasAttribute("data-askr-slides-standalone") && typeof window.parent.askrPortablePrintUrl === "function") {
+            return window.parent.askrPortablePrintUrl(root.lang, root.dataset.askrPalette, root.dataset.askrTheme);
+          }
+          const url = new URL(location.href);
+          url.searchParams.set("print-pdf", "");
+          url.searchParams.set("showNotes", "false");
+          url.hash = "";
+          return url;
+        };
         const setFilesOpen = (open) => {
           if (open) {
-            if (root.hasAttribute("data-askr-slides-standalone") && typeof window.parent.askrPortablePrintUrl === "function") {
-              printLink.href = window.parent.askrPortablePrintUrl(root.lang, root.dataset.askrPalette, root.dataset.askrTheme).href;
-            } else {
-              const printUrl = new URL(location.href);
-              printUrl.searchParams.set("print-pdf", "");
-              printUrl.searchParams.set("showNotes", "false");
-              printUrl.hash = "";
-              printLink.href = printUrl.href;
+            for (const { link, everyStep } of printLinks) {
+              const url = printUrl();
+              url.searchParams.set("pdfSeparateFragments", String(everyStep));
+              link.href = url.href;
             }
           }
           actions.hidden = !open;
@@ -3011,7 +3380,16 @@ U_R\propto \mathbf v_m^{\dagger}\mathbf C_R\mathbf v_m,
           const ReceiverEvent = destination.ownerDocument.defaultView.Event;
           destination.dispatchEvent(new ReceiverEvent("input", { bubbles: true }));
         };
+        // The audience decides which hint card is open (slides-hints.html); the preview asks and follows.
+        const alignHint = () => {
+          const hints = preview?.isReady?.() && previewDocument.defaultView?.AskrHints;
+          if (hints) hints.show(matchingSlides() ? window.AskrHints.index : null);
+        };
+        const forwardHint = ({ detail }) => {
+          if (matchingSlides()) window.AskrHints?.[detail.action](detail.index);
+        };
         const alignPreview = () => {
+          alignHint();
           const slides = matchingSlides();
           if (!slides) return;
           for (const control of slides.audienceSlide.querySelectorAll(rangeSelector)) copyValue(control, slides.previewSlide);
@@ -3110,6 +3488,7 @@ U_R\propto \mathbf v_m^{\dagger}\mathbf C_R\mathbf v_m,
           unbindHover?.();
           previewDocument?.removeEventListener("input", forwardInput);
           previewDocument?.removeEventListener("pointermove", bindHover, true);
+          previewDocument?.removeEventListener("askr:hint-request", forwardHint);
           preview?.off("ready", alignPreview);
           preview?.off("slidechanged", activeSlideChanged);
           previewDocument = undefined;
@@ -3126,16 +3505,19 @@ U_R\propto \mathbf v_m^{\dagger}\mathbf C_R\mathbf v_m,
           previewDocument = nextDocument;
           previewDocument.addEventListener("input", forwardInput);
           previewDocument.addEventListener("pointermove", bindHover, true);
+          previewDocument.addEventListener("askr:hint-request", forwardHint);
           preview.on("ready", alignPreview);
           preview.on("slidechanged", activeSlideChanged);
           alignPreview();
         };
         audience?.on("slidechanged", activeSlideChanged);
         document.addEventListener("input", forwardInput);
+        document.addEventListener("askr:hint-change", alignHint);
         return {
           bindPreview,
           disconnect() {
             document.removeEventListener("input", forwardInput);
+            document.removeEventListener("askr:hint-change", alignHint);
             audience?.off("slidechanged", activeSlideChanged);
             unbindPreview();
           }
@@ -3340,17 +3722,20 @@ U_R\propto \mathbf v_m^{\dagger}\mathbf C_R\mathbf v_m,
         const onThemeChange = (event) => {
           mirrorTheme(event.detail?.family || event.detail?.palette, event.detail?.theme);
         };
+        const previewInOverview = () => {
+          const reveal = livePreviewFrame()?.contentWindow?.Reveal;
+          return Boolean(reveal?.isReady?.() && reveal.isOverview());
+        };
         const onPresenterKey = (event) => {
           if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey) return;
           if (event.target?.closest?.("input, textarea, select, [contenteditable='true'], .askr-presenter-memo, .askr-presenter-files")) return;
           if (event.key === "Escape") {
             if (contents?.open || helpDialog?.open) return;
-            const previewReveal = livePreviewFrame()?.contentWindow?.Reveal;
-            if (previewReveal?.isReady?.() && previewReveal.isOverview()) {
-              event.preventDefault();
-              event.stopPropagation();
-              previewReveal.toggleOverview();
-            }
+            if (!previewInOverview() && (window.AskrHints?.index ?? null) === null) return;
+            event.preventDefault();
+            event.stopPropagation();
+            if (previewInOverview()) livePreviewFrame().contentWindow.Reveal.toggleOverview();
+            else window.AskrHints.close();
             return;
           }
           const key = event.key.toLowerCase();
@@ -3366,6 +3751,13 @@ U_R\propto \mathbf v_m^{\dagger}\mathbf C_R\mathbf v_m,
             if (contents?.open) contents.close();
             const previewReveal = livePreviewFrame()?.contentWindow?.Reveal;
             if (previewReveal?.isReady?.()) previewReveal.toggleOverview();
+            return;
+          }
+          if (key === "i") {
+            event.preventDefault();
+            event.stopPropagation();
+            // The presenter would not see the card over the thumbnails.
+            if (!previewInOverview()) window.AskrHints?.next();
             return;
           }
           if (!target) return;

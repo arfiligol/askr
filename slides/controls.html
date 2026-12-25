@@ -1795,7 +1795,7 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#main-presentation-audience-display" id="toc-main-presentation-audience-display" class="nav-link" data-scroll-target="#main-presentation-audience-display">Main presentation (audience display)</a></li>
   <li><a href="#presenter-window" id="toc-presenter-window" class="nav-link" data-scroll-target="#presenter-window">Presenter window</a></li>
   </ul></li>
-  <li><a href="#check-print-output" id="toc-check-print-output" class="nav-link" data-scroll-target="#check-print-output">Check print output</a></li>
+  <li><a href="#pdf" id="toc-pdf" class="nav-link" data-scroll-target="#pdf">Export a PDF</a></li>
   </ul>
 </nav>
     </div>
@@ -1884,10 +1884,14 @@ ul.task-list li input[type="checkbox"] {
 <td>Toggle the laser pointer.</td>
 </tr>
 <tr class="even">
+<td><kbd>I</kbd></td>
+<td>Open the explanation of a word with a dotted underline. Press again for the next word on the slide; after the last one, the card closes. You can also click the word, and Esc closes the card outside fullscreen.</td>
+</tr>
+<tr class="odd">
 <td><kbd>S</kbd></td>
 <td>Open Presenter view.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><kbd>?</kbd></td>
 <td>Open the shortcut reference.</td>
 </tr>
@@ -1912,17 +1916,44 @@ ul.task-list li input[type="checkbox"] {
 <li><strong>Change slides</strong> with the toolbar or arrow keys. Use <kbd>M</kbd> for Contents, <kbd>O</kbd> for the thumbnail overview, <kbd>T</kbd> for light or dark mode, and <kbd>?</kbd> for the shortcut reference.</li>
 <li>In the floating 2Q1C deck, adjust the <strong>mixing angle slider</strong> in either the main presentation or the current-slide preview. The chart updates in both windows.</li>
 <li>Hover over a bar in the floating 2Q1C deck’s <strong>current-slide preview</strong> to show its tooltip on the main presentation. The tooltip follows the same bar even if the two charts are different sizes. Move off the bar to clear it.</li>
+<li>To open an <strong>explanation</strong>, press <kbd>I</kbd> or click a word with a dotted underline in the current-slide preview. The card opens and closes in both windows.</li>
 <li>To use the <strong>laser pointer</strong>, press <kbd>L</kbd> and move the pointer over the <strong>current</strong> slide preview. Both windows show the fading trail.</li>
 <li>The presenter window shows the <strong>current and upcoming slides</strong>, the timer, and the author’s read-only <a href="../slides/authoring.html">speaker notes</a> from the source <code>.qmd</code>. If the deck has a translation, switch languages in the toolbar to load the matching slides and notes and keep the timer running.</li>
 <li>Use <strong>Presenter memo</strong> to type plain text for the current slide. Matching slides in the two languages share the same memo. You can edit it from either version. Before closing the presenter window, open <strong>Presenter files</strong> in the toolbar and choose <strong>Export JSON</strong>. The file includes all nonempty memos for the slides in the current deck. To continue editing, open the same deck in the language you exported from and choose <strong>Presenter files</strong> → <strong>Import JSON</strong>. The imported memos are also available on matching slides in the other language. While the session has memos, supported browsers can ask before closing or reloading either window. Export again after editing and confirm the JSON has finished downloading before leaving, since closing the presenter window clears the drafts.</li>
 <li>If this browser has older memos for this deck and language, choose <strong>Presenter files</strong> → <strong>Recover previous memos</strong>, then export them to keep a copy. Import and recovery add memos to slides without one. If there is a conflict, the current draft stays in place.</li>
-<li><strong>Presenter files</strong> → <strong>Print / Save as PDF</strong> opens the complete deck in the current language in a new print-view tab. In the browser’s <strong>Print</strong> dialog, choose <strong>Save as PDF</strong>. The PDF contains only the slides. The 2Q1C chart uses its initial slider value in this view.</li>
+<li><strong>Presenter files</strong> → <strong>Print / PDF</strong> opens the complete deck in the current language in a new print-view tab, in one of <a href="#pdf">two forms</a>. In the browser’s <strong>Print</strong> dialog, choose <strong>Save as PDF</strong>. The PDF contains only the slides. The 2Q1C chart uses its initial slider value in this view.</li>
 </ul>
 <p>Closing the presenter window returns the toolbar to the main presentation. Open Presenter View from the presentation to pair the two windows.</p>
 </section>
 </section>
-<section id="check-print-output" class="level2">
-<h2 class="anchored" data-anchor-id="check-print-output">Check print output</h2>
+<section id="pdf" class="level2">
+<h2 class="anchored" data-anchor-id="pdf">Export a PDF</h2>
+<p>Presenter files offers two forms. Both leave the talk as it is; only the PDF gets more pages.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Choose</th>
+<th>The PDF contains</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Every step and explanation</strong></td>
+<td>A page for each picture the talk can show, in this order: the slide, each explanation of a word on it, then the next step</td>
+</tr>
+<tr class="even">
+<td><strong>One page per slide</strong></td>
+<td>Each slide once, as it is after its last step, without explanations</td>
+</tr>
+</tbody>
+</table>
+<p>The number in the corner is the number of the slide, so all pages of one slide have the same number, and the PDF viewer counts more pages than the talk has slides. Sliders, moving figures and charts have no fixed number of pictures; they print once per page, at rest.</p>
+<p>A slide that is taller than the page goes on over more sheets in both forms, so nothing is lost. To cut it after one sheet, as the screen does, set <code>pdf-max-pages-per-slide: 1</code> under <code>askr-revealjs</code>.</p>
+<p>An address that ends in <code>?print-pdf</code>, and the <kbd>E</kbd> key in a Quarto deck, print every step and explanation. To make one page per slide the default for both, set <code>pdf-separate-fragments: false</code> under <code>askr-revealjs</code> in the deck.</p>
 <p>Wait for equations and images to load, then check the PDF for clipped content. If a live chart is still missing in print, provide a static print figure. <a href="https://quarto.org/docs/presentations/revealjs/presenting.html#print-to-pdf">Reveal PDF export</a>.</p>
 
 
@@ -1937,43 +1968,29 @@ ul.task-list li input[type="checkbox"] {
   const attempts = new WeakMap();
 
   const chinese = /^zh(?:-|$)/i.test(document.documentElement.lang.trim());
-  const labels = chinese ? {
-    copy: '複製',
-    copied: '已複製！',
-    code: '複製程式碼',
-    math: '複製 LaTeX',
-    mermaid: '複製 Mermaid 原始碼',
-    copiedStatus: '已複製到剪貼簿。',
-    mathSource: 'LaTeX 原始碼',
-    insecure: '此 HTTP 頁面不屬於安全環境，瀏覽器無法使用剪貼簿。請改用 HTTPS。',
-    unavailable: '此瀏覽器未提供剪貼簿功能。',
-    denied: '瀏覽器拒絕剪貼簿存取，請檢查網站權限。',
-    missing: '找不到可複製的原始內容。',
-    failed: '無法複製。',
-    codeSource: '上方程式碼',
-    mathFallback: '公式下方的 LaTeX 原始碼',
-    mermaidSource: 'Mermaid 原始碼',
-    manualPrefix: '請選取',
-    manualSuffix: '並手動複製。'
-  } : {
-    copy: 'Copy',
-    copied: 'Copied!',
-    code: 'Copy code',
-    math: 'Copy LaTeX',
-    mermaid: 'Copy Mermaid source',
-    copiedStatus: 'Copied to clipboard.',
-    mathSource: 'LaTeX source',
-    insecure: 'This HTTP page is not a secure context, so the browser cannot access the clipboard. Use HTTPS.',
-    unavailable: 'Clipboard access is unavailable in this browser.',
-    denied: 'The browser denied clipboard access. Check the site permissions.',
-    missing: 'The source text is unavailable.',
-    failed: 'Copy failed.',
-    codeSource: 'the code above',
-    mathFallback: 'the LaTeX source below',
-    mermaidSource: 'the Mermaid source',
-    manualPrefix: 'Select ',
-    manualSuffix: ' and copy it manually.'
+  // Every text of the copy buttons, English and Traditional Chinese side by side.
+  // check_viewer_language.py reads them in a browser, in both languages.
+  const texts = {
+    copy: ['Copy', '複製'],
+    copied: ['Copied!', '已複製！'],
+    copiedLabel: ['{label} copied', '{label}，已複製'],
+    code: ['Copy code', '複製程式碼'],
+    math: ['Copy LaTeX', '複製 LaTeX'],
+    mermaid: ['Copy Mermaid source', '複製 Mermaid 原始碼'],
+    copiedStatus: ['Copied to clipboard.', '已複製到剪貼簿。'],
+    mathSource: ['LaTeX source', 'LaTeX 原始碼'],
+    insecure: ['This HTTP page is not a secure context, so the browser cannot access the clipboard. Use HTTPS.', '此 HTTP 頁面不屬於安全環境，瀏覽器無法使用剪貼簿。請改用 HTTPS。'],
+    unavailable: ['Clipboard access is unavailable in this browser.', '此瀏覽器未提供剪貼簿功能。'],
+    denied: ['The browser denied clipboard access. Check the site permissions.', '瀏覽器拒絕剪貼簿存取，請檢查網站權限。'],
+    missing: ['The source text is unavailable.', '找不到可複製的原始內容。'],
+    failed: ['Copy failed.', '無法複製。'],
+    codeSource: ['the code above', '上方程式碼'],
+    mathFallback: ['the LaTeX source below', '公式下方的 LaTeX 原始碼'],
+    mermaidSource: ['the Mermaid source', 'Mermaid 原始碼'],
+    manualPrefix: ['Select ', '請選取'],
+    manualSuffix: [' and copy it manually.', '並手動複製。']
   };
+  const labels = Object.fromEntries(Object.entries(texts).map(([name, [en, zh]]) => [name, chinese ? zh : en]));
 
   function statusFor(button) {
     if (button.dataset.askrCopyKind === 'math') {
@@ -2006,7 +2023,7 @@ ul.task-list li input[type="checkbox"] {
     if (attempts.get(button) !== attempt) return;
     button.textContent = labels.copied;
     button.classList.add('is-copied');
-    const copiedLabel = chinese ? `${button.dataset.askrCopyLabel}，已複製` : `${button.dataset.askrCopyLabel} copied`;
+    const copiedLabel = labels.copiedLabel.replace('{label}', () => button.dataset.askrCopyLabel);
     button.setAttribute('aria-label', copiedLabel);
     button.title = copiedLabel;
     const status = statusFor(button);
@@ -3060,7 +3077,7 @@ document.addEventListener('DOMContentLoaded', function () {
     </div>
   </div>
 </footer>
-<template id="askr-footer-credit"><span class="askr-footer-credit">Powered by <a href="https://arfiligol.github.io/askr/">Askr</a><span aria-hidden="true">·</span><a href="https://github.com/arfiligol/askr/releases/tag/v0.23.2" aria-label="Askr version 0.23.2">0.23.2</a></span></template>
+<template id="askr-footer-credit"><span class="askr-footer-credit">Powered by <a href="https://arfiligol.github.io/askr/">Askr</a><span aria-hidden="true">·</span><a href="https://github.com/arfiligol/askr/releases/tag/v0.24.0" aria-label="Askr version 0.24.0">0.24.0</a></span></template>
 <template id="askr-viewer-config" data-loop="true"></template>
 <template id="askr-language-config"><div class="askr-language-selector dropdown"><button class="askr-language-toggle dropdown-toggle" type="button" id="askr-language-toggle" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Language: English" title="Language: English"><svg aria-hidden="true" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg></button><ul class="dropdown-menu dropdown-menu-end askr-language-menu" aria-labelledby="askr-language-toggle" aria-label="Available languages"><li><a class="dropdown-item active" aria-current="true" data-askr-language-pair="same-path" href="/askr/" lang="en" hreflang="en"><span class="askr-language-label">English</span><span class="askr-language-marker"><span class="askr-language-check" aria-hidden="true">✓</span><span class="visually-hidden">Current</span></span></a></li><li><a class="dropdown-item" data-askr-language-pair="same-path" href="/askr/zh-TW/" lang="zh-TW" hreflang="zh-TW"><span class="askr-language-label">繁體中文</span><span class="askr-language-marker"></span></a></li></ul></div></template>
 <template id="askr-version-config" data-up="0"></template>
@@ -3069,9 +3086,13 @@ document.addEventListener('DOMContentLoaded', function () {
   "longTitle": "Interferometric Purcell Filter",
   "versions": [
     {
-      "label": "0.23.2",
+      "label": "0.24.0",
       "root": "/",
       "latest": true
+    },
+    {
+      "label": "0.23.2",
+      "root": "/v0.23.2/"
     },
     {
       "label": "0.22.0",
@@ -3088,10 +3109,6 @@ document.addEventListener('DOMContentLoaded', function () {
     {
       "label": "0.19.0",
       "root": "/v0.19.0/"
-    },
-    {
-      "label": "0.18.4",
-      "root": "/v0.18.4/"
     }
   ]
 }

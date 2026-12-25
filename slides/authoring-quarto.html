@@ -2100,6 +2100,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#choose-and-adapt-a-layout" id="toc-choose-and-adapt-a-layout" class="nav-link" data-scroll-target="#choose-and-adapt-a-layout">5. Choose and adapt a layout</a>
   <ul class="collapse">
   <li><a href="#mark-a-difference-in-a-table" id="toc-mark-a-difference-in-a-table" class="nav-link" data-scroll-target="#mark-a-difference-in-a-table">Mark a difference in a table</a></li>
+  <li><a href="#hint-cards" id="toc-hint-cards" class="nav-link" data-scroll-target="#hint-cards">Explain a word on demand</a></li>
   </ul></li>
   <li><a href="#headers-footers" id="toc-headers-footers" class="nav-link" data-scroll-target="#headers-footers">Headers, footers, and what Askr provides</a></li>
   <li><a href="#offline-delivery" id="toc-offline-delivery" class="nav-link" data-scroll-target="#offline-delivery">Deliver the deck</a></li>
@@ -2139,7 +2140,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="play-your-first-deck" class="level2">
 <h2 class="anchored" data-anchor-id="play-your-first-deck">Play your first deck</h2>
 <p>Open a terminal in an empty folder and install Askr. Keep this folder for the longer lesson below.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> add arfiligol/askr@v0.23.2 <span class="at">--no-prompt</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> add arfiligol/askr@v0.24.0 <span class="at">--no-prompt</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Create <code>_quarto.yml</code> alongside the installed extension folder so that Quarto can find Askr in the nested lesson too. If you already have a Quarto project, keep its existing configuration.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">project</span><span class="kw">:</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">type</span><span class="kw">:</span><span class="at"> default</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -2286,10 +2287,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="choose-and-adapt-a-layout" class="level2">
 <h2 class="anchored" data-anchor-id="choose-and-adapt-a-layout">5. Choose and adapt a layout</h2>
 <table class="caption-top table">
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
 <thead>
 <tr class="header">
 <th>Slide content</th>
@@ -2322,10 +2319,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td>Wrap the changed cell text in <code>[text]{.mark}</code>; see below.</td>
 </tr>
 <tr class="odd">
+<td>Explanation on demand</td>
+<td>Link a word to a note on the same slide with <code>.askr-preview</code>; see <a href="#hint-cards">Explain a word on demand</a>.</td>
+</tr>
+<tr class="even">
 <td>Equation derivation</td>
 <td>Wrap related equations and assumptions in <code>.askr-derivation</code>; give numbered equations stable IDs.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Speaker prompts</td>
 <td>Put private-to-the-audience cues and prompts in <code>::: {.notes}</code>.</td>
 </tr>
@@ -2345,6 +2346,24 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Pair every mark with words or a symbol, as the table does with “▲ changed”, or say in the caption or a note what the mark means. Color alone does not reach every viewer or a grayscale printout. A mark says only “different from the baseline”; it does not mean better, worse or significant, so state any such judgment in words.</p>
+</section>
+<section id="hint-cards" class="level3">
+<h3 class="anchored" data-anchor-id="hint-cards">Explain a word on demand</h3>
+<p>Some details should be at hand without taking up the slide: a definition, the baseline of a comparison, a unit or a source. Link the word to a note on the same slide, with the syntax of <a href="../components/prose.html">link previews</a> in documents:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>Readout is <span class="co">[</span><span class="ot">3.2 times</span><span class="co">](#why-ratio)</span>{.askr-preview} faster.</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>::: {#why-ratio .askr-link-summary}</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>Compared with the same device at the same drive power, without the filter.</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The word gets a dotted underline. Click or tap it, or press <kbd>I</kbd>, to open the note as a card beside it. The card stays until you close it or change slides, and Presenter View shows it in both windows. In Reveal’s scroll view, which Askr leaves off, the deck is one long page, so a card scrolls with its slide until you close it. Try it on the <a href="floating-2q1c/slides.html#/circuit-model">2Q1C topology slide</a>. See <a href="../slides/controls.html">Presentation controls</a> for the keys.</p>
+<p>The word can stand in text, a table cell or a caption, and several words can open the same note. A note can hold short paragraphs, a list and equations.</p>
+<ul>
+<li><strong>Put in a note</strong> what supports the slide. Keep the conclusion, and any limit that changes it, on the slide itself: the audience sees a note only when you open it.</li>
+<li><strong>Keep it to one to three sentences.</strong> A card is at most 560 px wide on the 1280 px slide, and a note taller than the free space scrolls.</li>
+<li><strong>Leave out</strong> videos, live charts and other slides.</li>
+</ul>
+<p>In the PDF, each note gets a page of its own, after the first page that shows its word, and is always printed whole. You can also <a href="../slides/controls.html#pdf">export one page per slide</a>, without notes. Neither adds slides to the talk itself.</p>
+<p>If a word has no dotted underline, check its ID: the note has to be on the same slide, and nothing else in the deck may have that ID. Until then the note stays visible on the slide, and the browser console names the word.</p>
 </section>
 </section>
 <section id="headers-footers" class="level2">
@@ -2378,10 +2397,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </table>
 <p>Contents groups consecutive slides by the first header level and links to each slide title. A slide without <code>data-askr-header</code> inherits the path of the preceding <code>.askr-section</code> divider that has one, otherwise that divider’s title. A slide without a <code>.footer</code> shows the deck-wide <code>footer</code> if one is set, and the page number appears either way. The <a href="../slides/authoring-html.html">standalone HTML example</a> organizes a bilingual deck this way without divider slides.</p>
 <p>The cover is generated by Quarto, so its header path goes in YAML. The raw HTML inline and entities keep Quarto from typographically changing the JSON quotation marks.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">format</span><span class="kw">:</span></span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">askr-revealjs</span><span class="kw">:</span></span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">title-slide-attributes</span><span class="kw">:</span></span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">data-askr-header</span><span class="kw">:</span><span class="at"> </span><span class="st">'`[&amp;quot;Introduction&amp;quot;]`{=html}'</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">format</span><span class="kw">:</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">askr-revealjs</span><span class="kw">:</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">title-slide-attributes</span><span class="kw">:</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">data-askr-header</span><span class="kw">:</span><span class="at"> </span><span class="st">'`[&amp;quot;Introduction&amp;quot;]`{=html}'</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>After your first deck, explore <a href="../slides/authoring-layout.html">layout and themes</a>, <a href="../slides/authoring-motion.html">animation</a>, <a href="../slides/authoring-bilingual.html">bilingual editions</a> and <a href="../slides/authoring-charts.html">interactive charts</a>.</p>
 </section>
 <section id="offline-delivery" class="level2">
@@ -2429,43 +2448,29 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   const attempts = new WeakMap();
 
   const chinese = /^zh(?:-|$)/i.test(document.documentElement.lang.trim());
-  const labels = chinese ? {
-    copy: '複製',
-    copied: '已複製！',
-    code: '複製程式碼',
-    math: '複製 LaTeX',
-    mermaid: '複製 Mermaid 原始碼',
-    copiedStatus: '已複製到剪貼簿。',
-    mathSource: 'LaTeX 原始碼',
-    insecure: '此 HTTP 頁面不屬於安全環境，瀏覽器無法使用剪貼簿。請改用 HTTPS。',
-    unavailable: '此瀏覽器未提供剪貼簿功能。',
-    denied: '瀏覽器拒絕剪貼簿存取，請檢查網站權限。',
-    missing: '找不到可複製的原始內容。',
-    failed: '無法複製。',
-    codeSource: '上方程式碼',
-    mathFallback: '公式下方的 LaTeX 原始碼',
-    mermaidSource: 'Mermaid 原始碼',
-    manualPrefix: '請選取',
-    manualSuffix: '並手動複製。'
-  } : {
-    copy: 'Copy',
-    copied: 'Copied!',
-    code: 'Copy code',
-    math: 'Copy LaTeX',
-    mermaid: 'Copy Mermaid source',
-    copiedStatus: 'Copied to clipboard.',
-    mathSource: 'LaTeX source',
-    insecure: 'This HTTP page is not a secure context, so the browser cannot access the clipboard. Use HTTPS.',
-    unavailable: 'Clipboard access is unavailable in this browser.',
-    denied: 'The browser denied clipboard access. Check the site permissions.',
-    missing: 'The source text is unavailable.',
-    failed: 'Copy failed.',
-    codeSource: 'the code above',
-    mathFallback: 'the LaTeX source below',
-    mermaidSource: 'the Mermaid source',
-    manualPrefix: 'Select ',
-    manualSuffix: ' and copy it manually.'
+  // Every text of the copy buttons, English and Traditional Chinese side by side.
+  // check_viewer_language.py reads them in a browser, in both languages.
+  const texts = {
+    copy: ['Copy', '複製'],
+    copied: ['Copied!', '已複製！'],
+    copiedLabel: ['{label} copied', '{label}，已複製'],
+    code: ['Copy code', '複製程式碼'],
+    math: ['Copy LaTeX', '複製 LaTeX'],
+    mermaid: ['Copy Mermaid source', '複製 Mermaid 原始碼'],
+    copiedStatus: ['Copied to clipboard.', '已複製到剪貼簿。'],
+    mathSource: ['LaTeX source', 'LaTeX 原始碼'],
+    insecure: ['This HTTP page is not a secure context, so the browser cannot access the clipboard. Use HTTPS.', '此 HTTP 頁面不屬於安全環境，瀏覽器無法使用剪貼簿。請改用 HTTPS。'],
+    unavailable: ['Clipboard access is unavailable in this browser.', '此瀏覽器未提供剪貼簿功能。'],
+    denied: ['The browser denied clipboard access. Check the site permissions.', '瀏覽器拒絕剪貼簿存取，請檢查網站權限。'],
+    missing: ['The source text is unavailable.', '找不到可複製的原始內容。'],
+    failed: ['Copy failed.', '無法複製。'],
+    codeSource: ['the code above', '上方程式碼'],
+    mathFallback: ['the LaTeX source below', '公式下方的 LaTeX 原始碼'],
+    mermaidSource: ['the Mermaid source', 'Mermaid 原始碼'],
+    manualPrefix: ['Select ', '請選取'],
+    manualSuffix: [' and copy it manually.', '並手動複製。']
   };
+  const labels = Object.fromEntries(Object.entries(texts).map(([name, [en, zh]]) => [name, chinese ? zh : en]));
 
   function statusFor(button) {
     if (button.dataset.askrCopyKind === 'math') {
@@ -2498,7 +2503,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     if (attempts.get(button) !== attempt) return;
     button.textContent = labels.copied;
     button.classList.add('is-copied');
-    const copiedLabel = chinese ? `${button.dataset.askrCopyLabel}，已複製` : `${button.dataset.askrCopyLabel} copied`;
+    const copiedLabel = labels.copiedLabel.replace('{label}', () => button.dataset.askrCopyLabel);
     button.setAttribute('aria-label', copiedLabel);
     button.title = copiedLabel;
     const status = statusFor(button);
@@ -3552,7 +3557,7 @@ document.addEventListener('DOMContentLoaded', function () {
     </div>
   </div>
 </footer>
-<template id="askr-footer-credit"><span class="askr-footer-credit">Powered by <a href="https://arfiligol.github.io/askr/">Askr</a><span aria-hidden="true">·</span><a href="https://github.com/arfiligol/askr/releases/tag/v0.23.2" aria-label="Askr version 0.23.2">0.23.2</a></span></template>
+<template id="askr-footer-credit"><span class="askr-footer-credit">Powered by <a href="https://arfiligol.github.io/askr/">Askr</a><span aria-hidden="true">·</span><a href="https://github.com/arfiligol/askr/releases/tag/v0.24.0" aria-label="Askr version 0.24.0">0.24.0</a></span></template>
 <template id="askr-viewer-config" data-loop="true"></template>
 <template id="askr-language-config"><div class="askr-language-selector dropdown"><button class="askr-language-toggle dropdown-toggle" type="button" id="askr-language-toggle" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Language: English" title="Language: English"><svg aria-hidden="true" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg></button><ul class="dropdown-menu dropdown-menu-end askr-language-menu" aria-labelledby="askr-language-toggle" aria-label="Available languages"><li><a class="dropdown-item active" aria-current="true" data-askr-language-pair="same-path" href="/askr/" lang="en" hreflang="en"><span class="askr-language-label">English</span><span class="askr-language-marker"><span class="askr-language-check" aria-hidden="true">✓</span><span class="visually-hidden">Current</span></span></a></li><li><a class="dropdown-item" data-askr-language-pair="same-path" href="/askr/zh-TW/" lang="zh-TW" hreflang="zh-TW"><span class="askr-language-label">繁體中文</span><span class="askr-language-marker"></span></a></li></ul></div></template>
 <template id="askr-version-config" data-up="0"></template>
@@ -3561,9 +3566,13 @@ document.addEventListener('DOMContentLoaded', function () {
   "longTitle": "Interferometric Purcell Filter",
   "versions": [
     {
-      "label": "0.23.2",
+      "label": "0.24.0",
       "root": "/",
       "latest": true
+    },
+    {
+      "label": "0.23.2",
+      "root": "/v0.23.2/"
     },
     {
       "label": "0.22.0",
@@ -3580,10 +3589,6 @@ document.addEventListener('DOMContentLoaded', function () {
     {
       "label": "0.19.0",
       "root": "/v0.19.0/"
-    },
-    {
-      "label": "0.18.4",
-      "root": "/v0.18.4/"
     }
   ]
 }

@@ -82,8 +82,7 @@
       locale: zh ? "zh-TW" : "en-US",
       modeBarButtonsToRemove: ["select2d", "lasso2d"]
     };
-    const isPrintView = document.documentElement.classList.contains("print-pdf") ||
-      document.body.classList.contains("print-pdf") || new URLSearchParams(location.search).has("print-pdf");
+    const isPrintView = document.documentElement.dataset.askrPrint === "true";
     const reveal = window.Reveal;
     let chartCreation = null;
     const resizeVisible = () => {

@@ -2221,7 +2221,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="image" class="level2">
 <h2 class="anchored" data-anchor-id="image">Image</h2>
 <p>Images in this document come from Embla. The chart below is its bars-and-markers figure, saved here as a static image. Quarto’s folded cell keeps the embed source behind Source and shows the image underneath.</p>
-<div id="719e8815" class="cell" data-execution_count="1">
+<div id="f56b8961" class="cell" data-execution_count="1">
 <details class="code-fold">
 <summary>Source</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> IPython.display <span class="im">import</span> Image</span>
@@ -2230,7 +2230,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="cell-output cell-output-display" data-execution_count="1">
 <div>
 <figure class="figure">
-<p><a href="figures_files/figure-html/cell-2-output-1.png" class="askr-image-entry" data-askr-gallery="" data-askr-image-key="1" data-askr-description=""><img src="figures_files/figure-html/cell-2-output-1.png" class="img-fluid figure-img"></a></p>
+<p><a href="figures_files/figure-html/cell-2-output-1.png" class="askr-image-entry" data-askr-gallery="" data-askr-description="" data-askr-image-key="1"><img src="figures_files/figure-html/cell-2-output-1.png" class="img-fluid figure-img"></a></p>
 </figure>
 </div>
 </div>
@@ -2245,7 +2245,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div id="fig-viewport-fit" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Tall flow diagram showing source, rendering and reading">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-viewport-fit-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="images/tall-diagram.svg" class="askr-image-entry" data-askr-gallery="" data-askr-image-key="2" data-askr-description=""><img src="images/tall-diagram.svg" class="img-fluid figure-img" alt="Tall flow diagram showing source, rendering and reading"></a>
+<a href="images/tall-diagram.svg" class="askr-image-entry" data-askr-gallery="" data-askr-description="" data-askr-image-key="2"><img src="images/tall-diagram.svg" class="img-fluid figure-img" alt="Tall flow diagram showing source, rendering and reading"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-viewport-fit-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;1: A tall public documentation flow showing how one authored source becomes a rendered page that a reader can follow, from top to bottom.
@@ -2263,7 +2263,7 @@ Figure&nbsp;1: A tall public documentation flow showing how one authored source 
 <h2 class="anchored" data-anchor-id="theme-toggle">Theme toggle</h2>
 <p>Quarto keeps two outputs from one cell and shows one of them. <code>body.quarto-dark</code> hides <code>.light-content</code>; <code>body.quarto-light</code> hides <code>.dark-content</code>. Askr’s dark stylesheet is marked <code>data-mode="dark"</code>, so the header toggle adds and removes <code>quarto-dark</code> with the stylesheet.</p>
 <p>Emit the light output first, then the dark output:</p>
-<div id="6b2c327b" class="cell" data-renderings="[&quot;light&quot;,&quot;dark&quot;]" data-execution_count="2">
+<div id="3908f384" class="cell" data-renderings="[&quot;light&quot;,&quot;dark&quot;]" data-execution_count="2">
 <details class="code-fold">
 <summary>Source</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> IPython.display <span class="im">import</span> HTML, display</span>
@@ -2444,43 +2444,29 @@ Figure&nbsp;1: A tall public documentation flow showing how one authored source 
   const attempts = new WeakMap();
 
   const chinese = /^zh(?:-|$)/i.test(document.documentElement.lang.trim());
-  const labels = chinese ? {
-    copy: '複製',
-    copied: '已複製！',
-    code: '複製程式碼',
-    math: '複製 LaTeX',
-    mermaid: '複製 Mermaid 原始碼',
-    copiedStatus: '已複製到剪貼簿。',
-    mathSource: 'LaTeX 原始碼',
-    insecure: '此 HTTP 頁面不屬於安全環境，瀏覽器無法使用剪貼簿。請改用 HTTPS。',
-    unavailable: '此瀏覽器未提供剪貼簿功能。',
-    denied: '瀏覽器拒絕剪貼簿存取，請檢查網站權限。',
-    missing: '找不到可複製的原始內容。',
-    failed: '無法複製。',
-    codeSource: '上方程式碼',
-    mathFallback: '公式下方的 LaTeX 原始碼',
-    mermaidSource: 'Mermaid 原始碼',
-    manualPrefix: '請選取',
-    manualSuffix: '並手動複製。'
-  } : {
-    copy: 'Copy',
-    copied: 'Copied!',
-    code: 'Copy code',
-    math: 'Copy LaTeX',
-    mermaid: 'Copy Mermaid source',
-    copiedStatus: 'Copied to clipboard.',
-    mathSource: 'LaTeX source',
-    insecure: 'This HTTP page is not a secure context, so the browser cannot access the clipboard. Use HTTPS.',
-    unavailable: 'Clipboard access is unavailable in this browser.',
-    denied: 'The browser denied clipboard access. Check the site permissions.',
-    missing: 'The source text is unavailable.',
-    failed: 'Copy failed.',
-    codeSource: 'the code above',
-    mathFallback: 'the LaTeX source below',
-    mermaidSource: 'the Mermaid source',
-    manualPrefix: 'Select ',
-    manualSuffix: ' and copy it manually.'
+  // Every text of the copy buttons, English and Traditional Chinese side by side.
+  // check_viewer_language.py reads them in a browser, in both languages.
+  const texts = {
+    copy: ['Copy', '複製'],
+    copied: ['Copied!', '已複製！'],
+    copiedLabel: ['{label} copied', '{label}，已複製'],
+    code: ['Copy code', '複製程式碼'],
+    math: ['Copy LaTeX', '複製 LaTeX'],
+    mermaid: ['Copy Mermaid source', '複製 Mermaid 原始碼'],
+    copiedStatus: ['Copied to clipboard.', '已複製到剪貼簿。'],
+    mathSource: ['LaTeX source', 'LaTeX 原始碼'],
+    insecure: ['This HTTP page is not a secure context, so the browser cannot access the clipboard. Use HTTPS.', '此 HTTP 頁面不屬於安全環境，瀏覽器無法使用剪貼簿。請改用 HTTPS。'],
+    unavailable: ['Clipboard access is unavailable in this browser.', '此瀏覽器未提供剪貼簿功能。'],
+    denied: ['The browser denied clipboard access. Check the site permissions.', '瀏覽器拒絕剪貼簿存取，請檢查網站權限。'],
+    missing: ['The source text is unavailable.', '找不到可複製的原始內容。'],
+    failed: ['Copy failed.', '無法複製。'],
+    codeSource: ['the code above', '上方程式碼'],
+    mathFallback: ['the LaTeX source below', '公式下方的 LaTeX 原始碼'],
+    mermaidSource: ['the Mermaid source', 'Mermaid 原始碼'],
+    manualPrefix: ['Select ', '請選取'],
+    manualSuffix: [' and copy it manually.', '並手動複製。']
   };
+  const labels = Object.fromEntries(Object.entries(texts).map(([name, [en, zh]]) => [name, chinese ? zh : en]));
 
   function statusFor(button) {
     if (button.dataset.askrCopyKind === 'math') {
@@ -2513,7 +2499,7 @@ Figure&nbsp;1: A tall public documentation flow showing how one authored source 
     if (attempts.get(button) !== attempt) return;
     button.textContent = labels.copied;
     button.classList.add('is-copied');
-    const copiedLabel = chinese ? `${button.dataset.askrCopyLabel}，已複製` : `${button.dataset.askrCopyLabel} copied`;
+    const copiedLabel = labels.copiedLabel.replace('{label}', () => button.dataset.askrCopyLabel);
     button.setAttribute('aria-label', copiedLabel);
     button.title = copiedLabel;
     const status = statusFor(button);
@@ -3567,7 +3553,7 @@ document.addEventListener('DOMContentLoaded', function () {
     </div>
   </div>
 </footer>
-<template id="askr-footer-credit"><span class="askr-footer-credit">Powered by <a href="https://arfiligol.github.io/askr/">Askr</a><span aria-hidden="true">·</span><a href="https://github.com/arfiligol/askr/releases/tag/v0.23.2" aria-label="Askr version 0.23.2">0.23.2</a></span></template>
+<template id="askr-footer-credit"><span class="askr-footer-credit">Powered by <a href="https://arfiligol.github.io/askr/">Askr</a><span aria-hidden="true">·</span><a href="https://github.com/arfiligol/askr/releases/tag/v0.24.0" aria-label="Askr version 0.24.0">0.24.0</a></span></template>
 <template id="askr-viewer-config" data-loop="true"></template>
 <template id="askr-language-config"><div class="askr-language-selector dropdown"><button class="askr-language-toggle dropdown-toggle" type="button" id="askr-language-toggle" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Language: English" title="Language: English"><svg aria-hidden="true" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg></button><ul class="dropdown-menu dropdown-menu-end askr-language-menu" aria-labelledby="askr-language-toggle" aria-label="Available languages"><li><a class="dropdown-item active" aria-current="true" data-askr-language-pair="same-path" href="/askr/" lang="en" hreflang="en"><span class="askr-language-label">English</span><span class="askr-language-marker"><span class="askr-language-check" aria-hidden="true">✓</span><span class="visually-hidden">Current</span></span></a></li><li><a class="dropdown-item" data-askr-language-pair="same-path" href="/askr/zh-TW/" lang="zh-TW" hreflang="zh-TW"><span class="askr-language-label">繁體中文</span><span class="askr-language-marker"></span></a></li></ul></div></template>
 <template id="askr-version-config" data-up="0"></template>
@@ -3576,9 +3562,13 @@ document.addEventListener('DOMContentLoaded', function () {
   "longTitle": "Interferometric Purcell Filter",
   "versions": [
     {
-      "label": "0.23.2",
+      "label": "0.24.0",
       "root": "/",
       "latest": true
+    },
+    {
+      "label": "0.23.2",
+      "root": "/v0.23.2/"
     },
     {
       "label": "0.22.0",
@@ -3595,10 +3585,6 @@ document.addEventListener('DOMContentLoaded', function () {
     {
       "label": "0.19.0",
       "root": "/v0.19.0/"
-    },
-    {
-      "label": "0.18.4",
-      "root": "/v0.18.4/"
     }
   ]
 }

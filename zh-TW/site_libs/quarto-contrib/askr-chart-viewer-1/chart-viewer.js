@@ -1,16 +1,18 @@
 /* Trusted same-site chart documents retain their own interactive controls. */
 (() => {
   'use strict';
-  const chinese = /^zh(?:-|$)/i.test(document.documentElement.lang);
-  const words = chinese ? {
-    expand: '展開圖表', close: '關閉',
-    loading: '正在載入圖表文件…', failed: '無法載入圖表文件。請重試，或開啟原始圖表查看。',
-    retry: '重試', source: '開啟原始圖表', unavailable: '這個瀏覽器無法開啟浮動檢視，請使用原始圖表連結。'
-  } : {
-    expand: 'Expand chart', close: 'Close',
-    loading: 'Loading chart document…', failed: 'Could not load the chart document. Retry or open the source chart.',
-    retry: 'Retry', source: 'Open source chart', unavailable: 'This browser cannot open a floating viewer. Use the source chart link.'
+  // Every text of the viewer, English and Traditional Chinese side by side.
+  // check_viewer_language.py reads the viewers in a browser, in both languages.
+  const texts = {
+    expand: ['Expand chart', '展開圖表'],
+    close: ['Close', '關閉'],
+    loading: ['Loading chart document…', '正在載入圖表文件…'],
+    failed: ['Could not load the chart document. Retry or open the source chart.', '無法載入圖表文件。請重試，或開啟原始圖表查看。'],
+    retry: ['Retry', '重試'],
+    source: ['Open source chart', '開啟原始圖表']
   };
+  const chinese = /^zh(?:-|$)/i.test(document.documentElement.lang);
+  const words = Object.fromEntries(Object.entries(texts).map(([name, [en, zh]]) => [name, chinese ? zh : en]));
   let dialog, title, stage, status, source, closeControl, current;
 
   function button(text, action, className) {

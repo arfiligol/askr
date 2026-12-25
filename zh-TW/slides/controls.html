@@ -1794,7 +1794,7 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#主簡報觀眾畫面" id="toc-主簡報觀眾畫面" class="nav-link" data-scroll-target="#主簡報觀眾畫面">主簡報（觀眾畫面）</a></li>
   <li><a href="#講者檢視" id="toc-講者檢視" class="nav-link" data-scroll-target="#講者檢視">講者檢視</a></li>
   </ul></li>
-  <li><a href="#檢查列印結果" id="toc-檢查列印結果" class="nav-link" data-scroll-target="#檢查列印結果">檢查列印結果</a></li>
+  <li><a href="#pdf" id="toc-pdf" class="nav-link" data-scroll-target="#pdf">匯出 PDF</a></li>
   </ul>
 </nav>
     </div>
@@ -1883,10 +1883,14 @@ ul.task-list li input[type="checkbox"] {
 <td>開啟或關閉雷射筆。</td>
 </tr>
 <tr class="even">
+<td><kbd>I</kbd></td>
+<td>打開有點狀底線的詞的說明。再按一次換到這張投影片的下一個詞，最後一個之後關閉。也可以直接點那個詞；不在全螢幕時，按 Esc 也能關閉。</td>
+</tr>
+<tr class="odd">
 <td><kbd>S</kbd></td>
 <td>開啟講者檢視。</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><kbd>?</kbd></td>
 <td>開啟快捷鍵說明。</td>
 </tr>
@@ -1911,17 +1915,44 @@ ul.task-list li input[type="checkbox"] {
 <li>用<strong>工具列或左右鍵</strong>翻頁。<kbd>M</kbd> 開啟目錄，<kbd>O</kbd> 開啟縮圖總覽，<kbd>T</kbd> 切換亮暗模式，<kbd>?</kbd> 開啟操作說明。</li>
 <li>在浮動式 2Q1C 簡報中，可從主簡報或講者檢視的目前投影片預覽調整<strong>混合角滑桿</strong>，兩個視窗的圖表會同步更新。</li>
 <li>將游標停在浮動式 2Q1C 簡報<strong>目前投影片預覽</strong>中的長條上，主簡報也會顯示該長條的提示。即使兩邊圖表的尺寸不同，提示仍會對應同一根長條。移開游標即可清除提示。</li>
+<li>要打開<strong>說明</strong>，按 <kbd>I</kbd>，或在目前投影片的預覽上點有點狀底線的詞。提示卡會在兩個視窗同時打開與關閉。</li>
 <li>按 <kbd>L</kbd> 開啟<strong>雷射筆</strong>，再在<strong>目前這張投影片</strong>的預覽上移動游標。兩個視窗都會顯示逐漸消失的軌跡。</li>
 <li>講者視窗會顯示<strong>目前與下一張投影片</strong>、計時，以及來源 <code>.qmd</code> 中作者撰寫的唯讀<a href="../slides/authoring.html">講者備註</a>。若有對應譯本，可在工具列切換語言，兩個視窗會載入對應投影片，備註會隨之切換，計時則會繼續。</li>
 <li>在<strong>講者備忘錄</strong>輸入目前這張投影片的純文字備忘。中英文的對應投影片共用同一則備忘，切換後可以接著編輯。關閉講者視窗前，請從工具列開啟<strong>講者檔案</strong>，再選擇<strong>匯出 JSON</strong>。檔案包含目前簡報中所有有內容的投影片備忘錄。要繼續編輯時，請用匯出時的語言開啟同一份簡報，再選擇<strong>講者檔案</strong> → <strong>匯入 JSON</strong>。匯入後，另一個語言的對應投影片也會顯示這些備忘錄。只要當次講者檢視仍有備忘錄，支援的瀏覽器可在關閉或重新整理任一視窗時顯示離開確認。講者視窗關閉後會清除草稿，每次修改後請重新匯出，離開前確認 JSON 已下載完成。</li>
 <li>如果這個瀏覽器曾存下這份簡報同語言版本的備忘錄，可選擇<strong>講者檔案</strong> → <strong>取回舊版備忘錄</strong>，再匯出留存。匯入和取回都只會把備忘錄填入沒有備忘錄的投影片，若有衝突會保留目前的草稿。</li>
-<li>選擇<strong>講者檔案</strong> → <strong>列印／另存 PDF</strong>，會在新分頁開啟目前語言版本的整份簡報列印畫面。從瀏覽器的<strong>列印</strong>對話框選擇<strong>另存為 PDF</strong>。PDF 只包含投影片，2Q1C 圖表在列印畫面會使用滑桿的初始值。</li>
+<li>選擇<strong>講者檔案</strong> → <strong>列印／PDF</strong>，會在新分頁開啟目前語言版本的整份簡報列印畫面，有<a href="#pdf">兩種方式</a>可選。從瀏覽器的<strong>列印</strong>對話框選擇<strong>另存為 PDF</strong>。PDF 只包含投影片，2Q1C 圖表在列印畫面會使用滑桿的初始值。</li>
 </ul>
 <p>關閉講者視窗後，工具列會回到主簡報。請從主簡報開啟講者檢視，讓兩個視窗配對。</p>
 </section>
 </section>
-<section id="檢查列印結果" class="level2">
-<h2 class="anchored" data-anchor-id="檢查列印結果">檢查列印結果</h2>
+<section id="pdf" class="level2">
+<h2 class="anchored" data-anchor-id="pdf">匯出 PDF</h2>
+<p>講者檔案裡有兩種方式。兩種都不會改變簡報本身，只有 PDF 的頁數會變多。</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>選擇</th>
+<th>PDF 的內容</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>每個步驟和說明各一頁</strong></td>
+<td>簡報能呈現的每個畫面各一頁，順序是：投影片、上面每個詞的說明，再到下一個步驟</td>
+</tr>
+<tr class="even">
+<td><strong>每張投影片一頁</strong></td>
+<td>每張投影片一頁，是走完最後一個步驟的畫面，不含說明</td>
+</tr>
+</tbody>
+</table>
+<p>角落的數字是投影片編號，所以同一張投影片的每一頁數字都相同，PDF 閱讀器顯示的總頁數也會比投影片張數多。滑桿、動態圖和圖表沒有固定的畫面數，所以每頁只印一個靜止畫面。</p>
+<p>投影片內容超過一頁時，兩種方式都會接著印在下一張紙，內容不會遺失。如果要像螢幕一樣只保留一頁，請在 <code>askr-revealjs</code> 底下設定 <code>pdf-max-pages-per-slide: 1</code>。</p>
+<p>網址結尾是 <code>?print-pdf</code> 時，或在 Quarto 簡報按 <kbd>E</kbd>，都會印出每個步驟和說明。如果希望這兩種方式預設每張投影片一頁，請在簡報的 <code>askr-revealjs</code> 底下設定 <code>pdf-separate-fragments: false</code>。</p>
 <p>等公式與圖片載入後再列印，並檢查 PDF 有無裁切。若互動圖表在列印時尚未顯示，請另外提供靜態圖。 <a href="https://quarto.org/docs/presentations/revealjs/presenting.html#print-to-pdf">Reveal 匯出 PDF</a>。</p>
 
 
@@ -1936,43 +1967,29 @@ ul.task-list li input[type="checkbox"] {
   const attempts = new WeakMap();
 
   const chinese = /^zh(?:-|$)/i.test(document.documentElement.lang.trim());
-  const labels = chinese ? {
-    copy: '複製',
-    copied: '已複製！',
-    code: '複製程式碼',
-    math: '複製 LaTeX',
-    mermaid: '複製 Mermaid 原始碼',
-    copiedStatus: '已複製到剪貼簿。',
-    mathSource: 'LaTeX 原始碼',
-    insecure: '此 HTTP 頁面不屬於安全環境，瀏覽器無法使用剪貼簿。請改用 HTTPS。',
-    unavailable: '此瀏覽器未提供剪貼簿功能。',
-    denied: '瀏覽器拒絕剪貼簿存取，請檢查網站權限。',
-    missing: '找不到可複製的原始內容。',
-    failed: '無法複製。',
-    codeSource: '上方程式碼',
-    mathFallback: '公式下方的 LaTeX 原始碼',
-    mermaidSource: 'Mermaid 原始碼',
-    manualPrefix: '請選取',
-    manualSuffix: '並手動複製。'
-  } : {
-    copy: 'Copy',
-    copied: 'Copied!',
-    code: 'Copy code',
-    math: 'Copy LaTeX',
-    mermaid: 'Copy Mermaid source',
-    copiedStatus: 'Copied to clipboard.',
-    mathSource: 'LaTeX source',
-    insecure: 'This HTTP page is not a secure context, so the browser cannot access the clipboard. Use HTTPS.',
-    unavailable: 'Clipboard access is unavailable in this browser.',
-    denied: 'The browser denied clipboard access. Check the site permissions.',
-    missing: 'The source text is unavailable.',
-    failed: 'Copy failed.',
-    codeSource: 'the code above',
-    mathFallback: 'the LaTeX source below',
-    mermaidSource: 'the Mermaid source',
-    manualPrefix: 'Select ',
-    manualSuffix: ' and copy it manually.'
+  // Every text of the copy buttons, English and Traditional Chinese side by side.
+  // check_viewer_language.py reads them in a browser, in both languages.
+  const texts = {
+    copy: ['Copy', '複製'],
+    copied: ['Copied!', '已複製！'],
+    copiedLabel: ['{label} copied', '{label}，已複製'],
+    code: ['Copy code', '複製程式碼'],
+    math: ['Copy LaTeX', '複製 LaTeX'],
+    mermaid: ['Copy Mermaid source', '複製 Mermaid 原始碼'],
+    copiedStatus: ['Copied to clipboard.', '已複製到剪貼簿。'],
+    mathSource: ['LaTeX source', 'LaTeX 原始碼'],
+    insecure: ['This HTTP page is not a secure context, so the browser cannot access the clipboard. Use HTTPS.', '此 HTTP 頁面不屬於安全環境，瀏覽器無法使用剪貼簿。請改用 HTTPS。'],
+    unavailable: ['Clipboard access is unavailable in this browser.', '此瀏覽器未提供剪貼簿功能。'],
+    denied: ['The browser denied clipboard access. Check the site permissions.', '瀏覽器拒絕剪貼簿存取，請檢查網站權限。'],
+    missing: ['The source text is unavailable.', '找不到可複製的原始內容。'],
+    failed: ['Copy failed.', '無法複製。'],
+    codeSource: ['the code above', '上方程式碼'],
+    mathFallback: ['the LaTeX source below', '公式下方的 LaTeX 原始碼'],
+    mermaidSource: ['the Mermaid source', 'Mermaid 原始碼'],
+    manualPrefix: ['Select ', '請選取'],
+    manualSuffix: [' and copy it manually.', '並手動複製。']
   };
+  const labels = Object.fromEntries(Object.entries(texts).map(([name, [en, zh]]) => [name, chinese ? zh : en]));
 
   function statusFor(button) {
     if (button.dataset.askrCopyKind === 'math') {
@@ -2005,7 +2022,7 @@ ul.task-list li input[type="checkbox"] {
     if (attempts.get(button) !== attempt) return;
     button.textContent = labels.copied;
     button.classList.add('is-copied');
-    const copiedLabel = chinese ? `${button.dataset.askrCopyLabel}，已複製` : `${button.dataset.askrCopyLabel} copied`;
+    const copiedLabel = labels.copiedLabel.replace('{label}', () => button.dataset.askrCopyLabel);
     button.setAttribute('aria-label', copiedLabel);
     button.title = copiedLabel;
     const status = statusFor(button);
@@ -3054,7 +3071,7 @@ document.addEventListener('DOMContentLoaded', function () {
     </div>
   </div>
 </footer>
-<template id="askr-footer-credit"><span class="askr-footer-credit">Powered by <a href="https://arfiligol.github.io/askr/">Askr</a><span aria-hidden="true">·</span><a href="https://github.com/arfiligol/askr/releases/tag/v0.23.2" aria-label="Askr version 0.23.2">0.23.2</a></span></template>
+<template id="askr-footer-credit"><span class="askr-footer-credit">Powered by <a href="https://arfiligol.github.io/askr/">Askr</a><span aria-hidden="true">·</span><a href="https://github.com/arfiligol/askr/releases/tag/v0.24.0" aria-label="Askr version 0.24.0">0.24.0</a></span></template>
 <template id="askr-viewer-config" data-loop="true"></template>
 <template id="askr-language-config"><div class="askr-language-selector dropdown"><button class="askr-language-toggle dropdown-toggle" type="button" id="askr-language-toggle" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Language: 繁體中文" title="Language: 繁體中文"><svg aria-hidden="true" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg></button><ul class="dropdown-menu dropdown-menu-end askr-language-menu" aria-labelledby="askr-language-toggle" aria-label="Available languages"><li><a class="dropdown-item" data-askr-language-pair="same-path" href="/askr/" lang="en" hreflang="en"><span class="askr-language-label">English</span><span class="askr-language-marker"></span></a></li><li><a class="dropdown-item active" aria-current="true" data-askr-language-pair="same-path" href="/askr/zh-TW/" lang="zh-TW" hreflang="zh-TW"><span class="askr-language-label">繁體中文</span><span class="askr-language-marker"><span class="askr-language-check" aria-hidden="true">✓</span><span class="visually-hidden">Current</span></span></a></li></ul></div></template>
 <template id="askr-version-config" data-up="0"></template>
@@ -3063,9 +3080,13 @@ document.addEventListener('DOMContentLoaded', function () {
   "longTitle": "Interferometric Purcell Filter",
   "versions": [
     {
-      "label": "0.23.2",
+      "label": "0.24.0",
       "root": "./",
       "latest": true
+    },
+    {
+      "label": "0.23.2",
+      "root": "../v0.23.2/zh-TW/"
     },
     {
       "label": "0.22.0",
@@ -3082,10 +3103,6 @@ document.addEventListener('DOMContentLoaded', function () {
     {
       "label": "0.19.0",
       "root": "../v0.19.0/zh-TW/"
-    },
-    {
-      "label": "0.18.4",
-      "root": "../v0.18.4/zh-TW/"
     }
   ]
 }
