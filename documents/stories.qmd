@@ -9,7 +9,7 @@ Turn a technical question into a story with diagrams, text and scrolling.
 Download and extract the [source project](waves.zip). Run these commands in the folder containing `_quarto.yml`.
 
 ```bash
-quarto add arfiligol/askr@v0.23.2 --no-prompt
+quarto add arfiligol/askr@v0.24.0 --no-prompt
 quarto render
 ```
 

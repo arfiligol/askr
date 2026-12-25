@@ -61,6 +61,11 @@ jobs:
         if: ${{ !cancelled() && steps.tools.outcome == 'success' }}
         run: python3 _scripts/check_consistency.py
 
+      # Walks the rules of the slide cards and PDF pages through every state of a model.
+      - name: Slide cards and PDF pages keep their promises
+        if: ${{ !cancelled() && steps.tools.outcome == 'success' }}
+        run: python3 _scripts/check_slide_model.py
+
       # Walks the update rule projects run weekly through every order of events.
       - name: Project updates never reach a dead end
         if: ${{ !cancelled() && steps.tools.outcome == 'success' }}

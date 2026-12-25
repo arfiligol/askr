@@ -69,6 +69,19 @@ local function chart_path_within_base(path, base)
   return checked_path
 end
 
+-- Every text of this shortcode, English and Traditional Chinese side by side.
+-- check_viewer_language.py reads the viewers in a browser, in both languages.
+local texts = {
+  view = {'View chart', '檢視圖表'},
+  source = {'Open source chart', '開啟原始圖表'},
+}
+-- The same rule as in the viewer scripts: zh or zh-…, in any case.
+local function word(name, meta)
+  local lang = pandoc.utils.stringify(meta.lang or ''):lower()
+  local chinese = lang == 'zh' or lang:match('^zh%-') ~= nil
+  return texts[name][chinese and 2 or 1]
+end
+
 return {
   ['askr-chart-view'] = function(args, kwargs, meta, raw_args, context)
     for key, _ in pairs(kwargs) do
@@ -76,7 +89,7 @@ return {
     end
     local src = value(rawget(kwargs, 'src'))
     local mode = value(rawget(kwargs, 'mode')) or 'inline'
-    local label = value(rawget(kwargs, 'label')) or 'View chart'
+    local label = value(rawget(kwargs, 'label')) or word('view', meta)
     if #args > 0 or not src or src == '' then fail('provide a local HTML file using src="plots/chart.html".') end
     if mode ~= 'inline' and mode ~= 'button' then fail('mode must be inline or button.') end
     if label == '' then fail('label must not be empty.') end
@@ -109,9 +122,7 @@ return {
     quarto.doc.add_resource(absolute)
     quarto.doc.add_html_dependency({name='askr-chart-viewer', version='1', scripts={'chart-viewer.js'}, stylesheets={'chart-viewer.css'}})
     serial = serial + 1
-    local lang = pandoc.utils.stringify(meta.lang or '')
-    local chinese = lang:match('^zh') ~= nil
-    local source_label = chinese and '開啟原始圖表' or 'Open source chart'
+    local source_label = word('source', meta)
     local title = escape(label)
     local url = escape(relative)
     local attr = ' class="askr-chart-view" data-askr-chart-mode="' .. mode .. '" data-askr-chart-title="' .. title .. '"'

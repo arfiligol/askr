@@ -1,0 +1,112 @@
+/* S₂₁ deck ("Reading a resonance"): the styles only this deck uses. The shared
+   layout and figure classes (rf-) are in ../../deck-kit/deck.css, which the
+   deck loads first; this deck's own classes use the sl- prefix.
+
+   The colour of each quantity is fixed for the whole deck:
+     askr-hl-1  the resonance: ω_r, the linewidth κ and the loaded Q_l
+     askr-hl-2  coupling loss: Q_c, the complex Q̂_c, its phase φ and the
+                circle's diameter Q_l/Q̂_c
+     askr-hl-3  internal loss: Q_i
+     askr-hl-4  the measurement chain outside the reference planes: τ, a_env,
+                α_env and S∞
+     rf-accent  the data: S₂₁ as measured or as corrected */
+
+/* ---- Cover: a sweep that draws itself once behind the title ---- */
+.reveal #title-slide .sl-cover {
+  inset: 70px 3.7% 140px 7.3%;
+  pointer-events: none;
+  position: absolute;
+  z-index: 0;
+}
+.reveal #title-slide .sl-cover svg { height: 100%; width: 100%; }
+.reveal #title-slide > :not(.sl-cover) { position: relative; z-index: 1; }
+.reveal #title-slide > :is(.quarto-title-authors, .date) { position: absolute; }
+
+/* ---- Why the linewidth matters: four cards ---- */
+.reveal .sl-cards {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+}
+.reveal .sl-cards > li {
+  background: color-mix(in srgb, var(--askr-slide-surface) 70%, transparent);
+  border: 1px solid var(--askr-slide-line);
+  border-radius: 4px;
+  border-top: 4px solid currentColor;
+  margin: 0;
+  min-height: 318px;
+  padding: 12px 16px;
+}
+.reveal .sl-cards .sl-symbol { display: block; font-size: 32px; font-weight: 650; line-height: 1.2; margin: 0 0 4px; }
+.reveal .sl-cards h4 { color: var(--askr-slide-text); font-size: 21px; line-height: 1.25; margin: 0 0 8px; }
+.reveal .sl-cards p { color: var(--askr-slide-text); font-size: 18px; line-height: 1.36; margin: 0 0 10px; }
+.reveal .sl-cards .sl-where { color: var(--askr-slide-muted); font-size: 16px; }
+
+/* ---- Write it down: a checklist that ticks item by item ---- */
+.reveal .sl-checklist {
+  display: grid;
+  gap: 16px 34px;
+  grid-auto-flow: column;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(3, auto);
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+}
+.reveal .sl-checklist > li {
+  align-items: start;
+  display: grid;
+  gap: 14px;
+  grid-template-columns: 34px minmax(0, 1fr);
+  margin: 0;
+  min-height: 112px;
+}
+.reveal .sl-checklist .sl-box {
+  border: 2px solid var(--askr-slide-line);
+  border-radius: 4px;
+  display: block;
+  height: 30px;
+  margin-top: 2px;
+  position: relative;
+  width: 30px;
+}
+.reveal .sl-checklist .sl-tick {
+  color: var(--askr-slide-accent-ink);
+  font-size: 26px;
+  font-weight: 700;
+  left: 3px;
+  line-height: 1;
+  position: absolute;
+  top: 0;
+}
+.reveal .sl-checklist strong { display: block; font-size: 23px; line-height: 1.3; }
+.reveal .sl-checklist .sl-why { color: var(--askr-slide-muted); display: block; font-size: 18px; line-height: 1.36; margin-top: 4px; }
+.reveal .sl-checklist p { margin: 0; }
+
+/* The frequency readout carries two decimals and a sign: a wider value column
+   on that slide only, so "−8.00 MHz" stays inside its own box. */
+.reveal #one-arrow .rf-control-grid label { grid-template-columns: 6.6em minmax(0, 1fr) 5.4em; }
+
+/* A transparent range input over a frequency plot (sweep.js, rangeOver): the
+   plot itself is the control, so the track and thumb draw nothing, the hit area
+   is the plot's height, and the thumb is 2 px so the value under the pointer is
+   the frequency under it. Keyboard focus shows as a ring around the plot. */
+.reveal .sl-scrub {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: ew-resize;
+  margin: 0;
+  padding: 0;
+  position: absolute;
+  touch-action: none;
+}
+.reveal .sl-scrub::-webkit-slider-runnable-track { background: transparent; border: 0; height: 100%; }
+.reveal .sl-scrub::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; background: transparent; border: 0; height: 100%; width: 2px; }
+.reveal .sl-scrub::-moz-range-track { background: transparent; border: 0; height: 100%; }
+.reveal .sl-scrub::-moz-range-thumb { background: transparent; border: 0; height: 100%; width: 2px; }
+.reveal .sl-scrub:focus { outline: none; }
+.reveal .sl-scrub:focus-visible { outline: 2px solid var(--askr-slide-accent-ink); outline-offset: 2px; }

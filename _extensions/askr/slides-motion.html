@@ -5,7 +5,7 @@
 // Step stages. Every [data-askr-steps] element gets data-askr-step="k", where k
 // is the number of fragment steps shown on its slide (fragments that share a
 // data-fragment-index count once; under ?print-pdf, the step of the printed
-// page, which is the last step unless Reveal prints one page per fragment).
+// page, which is the last step when the PDF has one page per slide).
 // Descendants with data-askr-from="n" also get data-askr-reached once k >= n.
 // An empty `.fragment.askr-cue` advances a step without showing anything.
 //
@@ -30,7 +30,6 @@
 // copies carry along, and a copy is reset from it before its own build.
 (() => {
   const root = document.documentElement;
-  const query = new URLSearchParams(location.search);
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const colorTokens = new Set(["accent", "text", "muted", "surface", "line", "bg", "hl-1", "hl-2", "hl-3", "hl-4"]);
   const factories = new Map();
@@ -39,22 +38,18 @@
   let themeVersion = 0;
   let printReady = false;
 
-  const printView = () => query.has("print-pdf") || root.classList.contains("print-pdf");
+  const printView = () => root.dataset.askrPrint === "true";
   const presenterPreview = () => root.dataset.askrSlidesReceiver === "true";
   const stillView = () => printView() || reducedMotion.matches || presenterPreview();
   const slideOf = (element) => element.closest("section");
 
+  // Reveal marks the fragments of every step so far .visible, live and on each printed page.
   // Fragments that share a data-fragment-index form one step.
-  const countSteps = (slide, selector) => {
+  const stepOf = (slide) => {
     const steps = new Set();
-    for (const fragment of slide?.querySelectorAll(selector) ?? []) steps.add(fragment.dataset.fragmentIndex ?? fragment);
+    for (const fragment of slide?.querySelectorAll(".fragment.visible") ?? []) steps.add(fragment.dataset.fragmentIndex ?? fragment);
     return steps.size;
   };
-  // Live and one printed page per fragment: the fragments Reveal shows (it marks
-  // them .visible on each page). A single printed page per slide marks only
-  // .fragment:not(.fade-out) visible, so that page is at the last step: all of them.
-  const allFragmentsShown = () => printView() && window.Reveal?.getConfig?.().pdfSeparateFragments === false;
-  const stepOf = (slide) => countSteps(slide, allFragmentsShown() ? ".fragment" : ".fragment.visible");
 
   const setStage = (stage) => {
     const step = stepOf(slideOf(stage));
@@ -170,8 +165,7 @@
     const reveal = window.Reveal;
     if (!reveal?.isReady?.()) return;
     const printing = printView();
-    // Reveal's print view copies a page once per fragment step before pdf-ready;
-    // drawing waits for it, so each printed page is drawn once, at its own step.
+    // Drawing waits until all printed pages are there, so each is drawn once, at its step.
     if (printing && !printReady) return;
     const showsAll = printing || reveal.isOverview?.() || reveal.isScrollView?.();
     const current = reveal.getCurrentSlide();
@@ -222,12 +216,16 @@
     const reveal = window.Reveal;
     if (!reveal?.on) return;
     for (const name of ["ready", "slidechanged", "fragmentshown", "fragmenthidden", "overviewshown", "overviewhidden", "resize"]) reveal.on(name, sync);
-    reveal.on("pdf-ready", () => {
-      printReady = true;
-      sync();
-    });
     sync();
   };
+  // slides-print.html makes the pages: it needs their stages, and then their figures.
+  document.addEventListener("askr:print-stages", () => {
+    for (const stage of document.querySelectorAll("[data-askr-steps]")) setStage(stage);
+  });
+  document.addEventListener("askr:print-figures", () => {
+    printReady = true;
+    sync();
+  });
   if (window.Reveal) connect();
   else window.addEventListener("load", connect, { once: true });
 })();

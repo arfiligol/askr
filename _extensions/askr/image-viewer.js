@@ -2,6 +2,38 @@
 // source and captions belong to the document, camera state to this page only.
 (() => {
   'use strict';
+  // Every text of the viewer, English and Traditional Chinese side by side.
+  // check_viewer_language.py reads the viewers in a browser, in both languages.
+  const texts = {
+    viewer: ['Image viewer', '圖片檢視器'],
+    interactiveViewer: ['Interactive image viewer', '互動圖片檢視器'],
+    zoomLevel: ['Zoom relative to Fit', '相對於「符合視窗」的縮放比例'],
+    zoomOut: ['Zoom out', '縮小'],
+    zoomIn: ['Zoom in', '放大'],
+    fitImage: ['Fit image', '讓圖片符合視窗'],
+    fit: ['Fit', '符合視窗'],
+    expand: ['Expand image viewer', '展開檢視器'],
+    fullscreen: ['Toggle fullscreen', '切換全螢幕'],
+    fullscreenFailed: ['Fullscreen unavailable: {reason}', '無法使用全螢幕。'],
+    close: ['Close image viewer', '關閉檢視器'],
+    controls: ['Image controls: drag to pan; plus or minus to zoom; zero to fit; arrows to pan', '圖片操作：拖曳可移動；加號或減號可縮放；0 可符合視窗；方向鍵可移動'],
+    retryLoading: ['Retry image loading', '重新載入圖片'],
+    retry: ['Retry', '重試'],
+    previous: ['Previous image', '上一張圖片'],
+    next: ['Next image', '下一張圖片'],
+    position: ['Image in gallery', '圖集中的位置'],
+    hint: ['Drag to pan · + / − to zoom · 0 to fit', '拖曳可移動 · + / − 縮放 · 0 符合視窗'],
+    loading: ['Loading image…', '正在載入圖片…'],
+    failed: ['Unable to load this image.', '無法載入這張圖片。'],
+    viewImage: ['View image', '檢視圖片'],
+    viewDiagram: ['View diagram', '檢視圖解'],
+    waiting: ['Waiting for the native Mermaid diagram.', '正在等待 Mermaid 圖解繪製完成。'],
+    mermaidSource: ['Mermaid source', 'Mermaid 原始碼'],
+    copySource: ['Copy Mermaid source', '複製 Mermaid 原始碼'],
+    copy: ['Copy', '複製']
+  };
+  const chinese = /^zh(?:-|$)/i.test(document.documentElement.lang.trim());
+  const words = Object.fromEntries(Object.entries(texts).map(([name, [en, zh]]) => [name, chinese ? zh : en]));
   const svgProperties = [
     'color','fill','fill-opacity','fill-rule','stroke','stroke-width','stroke-linecap',
     'stroke-linejoin','stroke-dasharray','stroke-dashoffset','stroke-opacity','opacity',
@@ -115,7 +147,7 @@
       return entries.find(e => e.anchor === anchor);
     }
     const dialog = document.createElement('dialog'); dialog.className='askr-viewer-dialog';
-    dialog.setAttribute('aria-label','Image viewer'); document.body.append(dialog);
+    dialog.setAttribute('aria-label',words.viewer); document.body.append(dialog);
     let active=null, trigger=null, home=null, group=[], index=0, scroll=0, overflow='', backdrop=false;
     function button(label,text,action) {
       const b=document.createElement('button'); b.type='button'; b.title=label;
@@ -125,31 +157,31 @@
       constructor(entry,label) {
         this.entry=entry; this.ratio=1; this.cx=this.cy=.5; this.points=new Map(); this.loaded=false; this.ticket=0;
         this.root=document.createElement('section'); this.root.className='askr-viewer';
-        this.root.setAttribute('aria-label',label || 'Interactive image viewer');
+        this.root.setAttribute('aria-label',label || words.interactiveViewer);
         this.toolbar=document.createElement('div'); this.toolbar.className='askr-viewer-toolbar';
-        this.percent=document.createElement('output'); this.percent.setAttribute('aria-label','Zoom relative to Fit');
-        this.out=button('Zoom out','−',()=>this.zoom(1/1.25)); this.in=button('Zoom in','+',()=>this.zoom(1.25));
-        this.fitButton=button('Fit image','Fit',()=>this.fit());
-        this.expand=button('Expand image viewer','↗',()=>open(this.entry,this.expand,this));
-        this.full=button('Toggle fullscreen','⛶',async()=>{
+        this.percent=document.createElement('output'); this.percent.setAttribute('aria-label',words.zoomLevel);
+        this.out=button(words.zoomOut,'−',()=>this.zoom(1/1.25)); this.in=button(words.zoomIn,'+',()=>this.zoom(1.25));
+        this.fitButton=button(words.fitImage,words.fit,()=>this.fit());
+        this.expand=button(words.expand,'↗',()=>open(this.entry,this.expand,this));
+        this.full=button(words.fullscreen,'⛶',async()=>{
           try { if(document.fullscreenElement) await document.exitFullscreen(); else await this.root.requestFullscreen(); }
-          catch(e) { this.status.textContent=`Fullscreen unavailable: ${e.message}`; }
+          catch(e) { this.status.textContent=words.fullscreenFailed.replace('{reason}',()=>e.message); }
         });
-        this.closeButton=button('Close image viewer','×',()=>close());
+        this.closeButton=button(words.close,'×',()=>close());
         this.toolbar.append(this.out,this.in,this.fitButton,this.percent,this.expand,this.full,this.closeButton);
         this.stage=document.createElement('div'); this.stage.className='askr-viewer-stage'; this.stage.tabIndex=0;
         this.stage.setAttribute('role','region');
-        this.stage.setAttribute('aria-label','Image controls: drag to pan; plus or minus to zoom; zero to fit; arrows to pan');
+        this.stage.setAttribute('aria-label',words.controls);
         this.image=document.createElement('img'); this.image.draggable=false;
         this.status=document.createElement('p'); this.status.className='askr-viewer-status'; this.status.setAttribute('role','status');
-        this.retry=button('Retry image loading','Retry',()=>this.load(this.entry));
+        this.retry=button(words.retryLoading,words.retry,()=>this.load(this.entry));
         this.stage.append(this.image,this.status,this.retry);
         this.caption=document.createElement('div'); this.caption.className='askr-viewer-caption';
         this.nav=document.createElement('div'); this.nav.className='askr-viewer-navigation';
-        this.prev=button('Previous image','←',()=>change(-1)); this.next=button('Next image','→',()=>change(1));
-        this.count=document.createElement('output'); this.count.setAttribute('aria-label','Image in gallery');
+        this.prev=button(words.previous,'←',()=>change(-1)); this.next=button(words.next,'→',()=>change(1));
+        this.count=document.createElement('output'); this.count.setAttribute('aria-label',words.position);
         this.nav.append(this.prev,this.count,this.next);
-        const hint=document.createElement('p'); hint.className='askr-viewer-hint'; hint.textContent='Drag to pan · + / − to zoom · 0 to fit';
+        const hint=document.createElement('p'); hint.className='askr-viewer-hint'; hint.textContent=words.hint;
         this.root.append(this.toolbar,this.stage,this.caption,this.nav,hint); this.modal(false);
         this.stage.addEventListener('wheel',e=>{
           if(active!==this && document.activeElement!==this.stage) return;
@@ -188,7 +220,7 @@
       }
       load(entry) {
         this.entry=entry; this.loaded=false; this.ratio=1; this.cx=this.cy=.5;
-        this.status.textContent='Loading image…'; this.retry.hidden=true; this.image.hidden=true;
+        this.status.textContent=words.loading; this.retry.hidden=true; this.image.hidden=true;
         this.in.disabled=this.out.disabled=this.fitButton.disabled=true; this.caption.replaceChildren();
         for(const text of [entry.caption,entry.description]) if(text) { const p=document.createElement('p'); p.textContent=text; this.caption.append(p); }
         this.caption.hidden=!this.caption.childElementCount;
@@ -199,7 +231,7 @@
           this.image.hidden=false; this.loaded=true; this.status.textContent=''; this.retry.hidden=true;
           this.in.disabled=this.out.disabled=this.fitButton.disabled=false; this.draw();
         };
-        loader.onerror=()=>{ if(ticket===this.ticket) { this.status.textContent='Unable to load this image.'; this.retry.hidden=false; } };
+        loader.onerror=()=>{ if(ticket===this.ticket) { this.status.textContent=words.failed; this.retry.hidden=false; } };
         loader.src=entry.src;
       }
       dims() { const w=this.stage.clientWidth,h=this.stage.clientHeight; return {w,h,fit:Math.min(w/this.nw,h/this.nh)}; }
@@ -255,7 +287,7 @@
     }
     for(const entry of entries) {
       entry.anchor.setAttribute('aria-haspopup','dialog');
-      entry.anchor.setAttribute('aria-label',entry.alt || entry.caption || 'View image');
+      entry.anchor.setAttribute('aria-label',entry.alt || entry.caption || words.viewImage);
       entry.anchor.addEventListener('click',e=>{ e.preventDefault(); open(entry,entry.anchor); });
     }
     for(const link of document.querySelectorAll('.askr-image-view')) {
@@ -272,10 +304,7 @@
     }
     function sourceDisclosure(wrapper) {
       const details=document.createElement('details'); details.className='askr-mermaid-source';
-      const zh=document.documentElement.lang.trim().toLowerCase().startsWith('zh');
-      const sourceLabel=zh ? 'Mermaid 原始碼' : 'Mermaid source';
-      const copyLabel=zh ? '複製 Mermaid 原始碼' : 'Copy Mermaid source';
-      const summary=document.createElement('summary'); summary.textContent=sourceLabel;
+      const summary=document.createElement('summary'); summary.textContent=words.mermaidSource;
       details.append(summary);
       let populated=false;
       details.addEventListener('toggle',()=>{
@@ -290,8 +319,8 @@
         status.setAttribute('role','status'); status.setAttribute('aria-live','polite');
         const copy=document.createElement('button'); copy.type='button';
         copy.className='askr-copy-button askr-copy-mermaid';
-        copy.dataset.askrCopyKind='mermaid'; copy.dataset.askrCopyLabel=copyLabel;
-        copy.textContent=zh ? '複製' : 'Copy'; copy.setAttribute('aria-label',copyLabel); copy.title=copyLabel;
+        copy.dataset.askrCopyKind='mermaid'; copy.dataset.askrCopyLabel=words.copySource;
+        copy.textContent=words.copy; copy.setAttribute('aria-label',words.copySource); copy.title=words.copySource;
         copyRow.append(status,copy);
         frame.append(copyRow,pre);
         details.append(frame);
@@ -299,23 +328,23 @@
       return details;
     }
     function watchMermaid(wrapper) {
-      const label=wrapper.dataset.askrMermaidLabel || 'View diagram';
+      const label=wrapper.dataset.askrMermaidLabel || words.viewDiagram;
       const view=mermaidButton(label,label,()=>{
         const svg=wrapper.querySelector('svg');
-        if(!readySvg(svg)) { view.disabled=true; status.textContent='Waiting for the native Mermaid diagram.'; return; }
+        if(!readySvg(svg)) { view.disabled=true; status.textContent=words.waiting; return; }
         open(createDiagramEntry(svg,label),view);
       });
       view.setAttribute('aria-haspopup','dialog');
       view.disabled=true;
       const details=sourceDisclosure(wrapper);
       const status=document.createElement('p'); status.className='askr-mermaid-status';
-      status.setAttribute('role','status'); status.textContent='Waiting for the native Mermaid diagram.';
+      status.setAttribute('role','status'); status.textContent=words.waiting;
       wrapper.append(view,details,status);
       let mutations, resizing;
       const stopWatching=()=>{ mutations.disconnect(); resizing.disconnect(); window.removeEventListener('pagehide',stopWatching); };
       const check=()=>{
         const ready=readySvg(wrapper.querySelector('svg'));
-        const waiting=ready?'':'Waiting for the native Mermaid diagram.';
+        const waiting=ready?'':words.waiting;
         if(view.disabled!==!ready) view.disabled=!ready;
         if(status.textContent!==waiting) status.textContent=waiting;
         if(ready) stopWatching();

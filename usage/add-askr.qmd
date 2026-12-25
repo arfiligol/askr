@@ -2,11 +2,11 @@
 title: "Add Askr"
 ---
 
-`0.23.2` is the current release. Use `askr-html` for documents and
+`0.24.0` is the current release. Use `askr-html` for documents and
 [`askr-revealjs` for presentations](../slides/authoring-quarto.qmd).
 
 ```bash
-quarto add arfiligol/askr@v0.23.2 --no-prompt
+quarto add arfiligol/askr@v0.24.0 --no-prompt
 ```
 
 ```yaml
@@ -47,7 +47,7 @@ jobs:
     permissions:
       contents: write
       pull-requests: write
-    uses: arfiligol/askr/.github/workflows/update-askr.yml@v0.23.2
+    uses: arfiligol/askr/.github/workflows/update-askr.yml@v0.24.0
     with:
       project: . # the folder that holds _extensions/
       # branch: develop # when updates go into another branch than the default one
@@ -79,7 +79,7 @@ render the project and commit the updated `_extensions` copy.
 
 ## Quarto compatibility
 
-Askr 0.23.2 supports stable Quarto releases in `>=1.9.38 <1.12`.
+Askr 0.24.0 supports stable Quarto releases in `>=1.9.38 <1.12`.
 The Gallery and its publishing workflow use Quarto 1.11.9.
 
 To upgrade an existing project, install [Quarto 1.11.9](https://github.com/quarto-dev/quarto-cli/releases/tag/v1.11.9)

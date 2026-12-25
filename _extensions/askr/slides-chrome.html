@@ -22,8 +22,7 @@
     const footerSource = revealElement.querySelector(":scope > .footer");
     const config = reveal.getConfig();
     const displayMode = config.showSlideNumber || "all";
-    const printView = document.documentElement.classList.contains("print-pdf") ||
-      document.body.classList.contains("print-pdf") || new URLSearchParams(location.search).has("print-pdf");
+    const printView = document.documentElement.dataset.askrPrint === "true";
     const slideNumberFormat = config.slideNumber === true ? "c/t" : config.slideNumber;
     const supportsStaticNumber = slideNumberFormat === "c";
     const showNumber = config.slideNumber !== false && supportsStaticNumber && (

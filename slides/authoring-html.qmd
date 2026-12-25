@@ -76,7 +76,7 @@ The toolbar already provides Spring Glass, Tech Slate, Nordic Calm, and Coffee T
 
 ## 4. Add equations, notes, and an interactive Plotly chart
 
-Use `\(...\)` for inline TeX and `\[...\]` for displayed equations. The starter already configures its local MathJax 4 bundle and font path. Keep the setup in `<head>` and the local script references intact. Write and translate speaker notes in `<aside class="notes">` for prerequisites and explanations. Speaker View shows the current slide's prewritten notes and provides a separate, editable presenter memo.
+Use `\(...\)` for inline TeX and `\[...\]` for displayed equations. The starter already configures its local MathJax 4 bundle and font path. Keep the setup in `<head>` and the local script references intact. Write and translate speaker notes in `<aside class="notes">` for prerequisites and explanations. Speaker View shows the current slide's prewritten notes and provides a separate, editable presenter memo. To [explain a word on demand](authoring-quarto.qmd#hint-cards), write `<a class="askr-preview" href="#why">word</a>` and put `<div id="why" class="askr-link-summary">…</div>` in the same slide.
 
 The starter includes a working Plotly chart and its local `assets/plotly-slide.js` module. Keep the Plotly.js and chart assets in place when editing either language page. The included `README-standalone-authoring.md` documents the chart markup and local asset paths.
 

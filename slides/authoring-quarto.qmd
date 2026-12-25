@@ -10,7 +10,7 @@ Create one lesson in `.qmd` and render it as both an article and a presentation.
 Open a terminal in an empty folder and install Askr. Keep this folder for the longer lesson below.
 
 ```bash
-quarto add arfiligol/askr@v0.23.2 --no-prompt
+quarto add arfiligol/askr@v0.24.0 --no-prompt
 ```
 
 Create `_quarto.yml` alongside the installed extension folder so that Quarto can find Askr in the nested lesson too. If you already have a Quarto project, keep its existing configuration.
@@ -186,6 +186,7 @@ Run `quarto preview .` from the project directory and open the lesson’s articl
 | Figure with explanation | Put `.columns` around `.column` blocks; set explicit widths and keep the caption with the figure. |
 | Comparison | Wrap a Markdown table in `.askr-row-guides` or `.askr-soft-bands`. |
 | Difference from a baseline | Wrap the changed cell text in `[text]{.mark}`; see below. |
+| Explanation on demand | Link a word to a note on the same slide with `.askr-preview`; see [Explain a word on demand](#hint-cards). |
 | Equation derivation | Wrap related equations and assumptions in `.askr-derivation`; give numbered equations stable IDs. |
 | Speaker prompts | Put private-to-the-audience cues and prompts in `::: {.notes}`. |
 
@@ -208,6 +209,30 @@ When a table compares settings, mark the cells that differ from the baseline so 
 ```
 
 Pair every mark with words or a symbol, as the table does with "▲ changed", or say in the caption or a note what the mark means. Color alone does not reach every viewer or a grayscale printout. A mark says only "different from the baseline"; it does not mean better, worse or significant, so state any such judgment in words.
+
+### Explain a word on demand {#hint-cards}
+
+Some details should be at hand without taking up the slide: a definition, the baseline of a comparison, a unit or a source. Link the word to a note on the same slide, with the syntax of [link previews](../components/prose.qmd) in documents:
+
+```markdown
+Readout is [3.2 times](#why-ratio){.askr-preview} faster.
+
+::: {#why-ratio .askr-link-summary}
+Compared with the same device at the same drive power, without the filter.
+:::
+```
+
+The word gets a dotted underline. Click or tap it, or press <kbd>I</kbd>, to open the note as a card beside it. The card stays until you close it or change slides, and Presenter View shows it in both windows. In Reveal's scroll view, which Askr leaves off, the deck is one long page, so a card scrolls with its slide until you close it. Try it on the [2Q1C topology slide](floating-2q1c/slides.html#/circuit-model). See [Presentation controls](controls.qmd) for the keys.
+
+The word can stand in text, a table cell or a caption, and several words can open the same note. A note can hold short paragraphs, a list and equations.
+
+- **Put in a note** what supports the slide. Keep the conclusion, and any limit that changes it, on the slide itself: the audience sees a note only when you open it.
+- **Keep it to one to three sentences.** A card is at most 560 px wide on the 1280 px slide, and a note taller than the free space scrolls.
+- **Leave out** videos, live charts and other slides.
+
+In the PDF, each note gets a page of its own, after the first page that shows its word, and is always printed whole. You can also [export one page per slide](controls.qmd#pdf), without notes. Neither adds slides to the talk itself.
+
+If a word has no dotted underline, check its ID: the note has to be on the same slide, and nothing else in the deck may have that ID. Until then the note stays visible on the slide, and the browser console names the word.
 
 ## Headers, footers, and what Askr provides {#headers-footers}
 

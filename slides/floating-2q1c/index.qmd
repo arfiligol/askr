@@ -71,7 +71,7 @@ Treat every floating island as a node before reducing the circuit.
 |:---|:---|
 | $Q_1$, $C$, $Q_2$ | Three junction branches and their shunt capacitance |
 | $P_1$, $P_2$ | Each pad couples capacitively to its adjacent qubit and both coupler terminals |
-| Every island | Capacitance to reference $G$ |
+| Every island | Capacitance to [reference $G$](#floating-reference){.askr-preview} |
 
 :::
 
@@ -81,9 +81,13 @@ The full capacitance matrix also includes the parasitic terms.
 
 :::::
 
+::: {#floating-reference .askr-link-summary}
+Floating islands have no direct conducting path to the reference. Their coupling to it enters the capacitance matrix.
+:::
+
 ::: {.content-hidden when-format="revealjs"}
 
-Floating islands have no direct conducting path to the reference. Their coupling to it enters the capacitance matrix. Solve for each island's voltage with the full network and its charge constraints before reducing to the three dynamical coordinates. The sketch adapts the conceptual floating-node topology discussed in the author's *Floating 2Q1C* research talk; device geometry and material parameters belong to the model inputs.
+Solve for each island's voltage with the full network and its charge constraints before reducing to the three dynamical coordinates. The sketch adapts the conceptual floating-node topology discussed in the author's *Floating 2Q1C* research talk; device geometry and material parameters belong to the model inputs.
 
 :::
 

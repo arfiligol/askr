@@ -76,7 +76,7 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 ## 4. 加入公式、講者備註與互動式 Plotly 圖
 
-行內 TeX 使用 `\(...\)`，獨立公式使用 `\[...\]`。範例已設定本機 MathJax 4 與字體路徑，請保留 `<head>` 內的設定及本機腳本連結。使用 `<aside class="notes">` 撰寫各語言的講者備註，補充先備知識與說明。Askr 講者檢視會顯示目前投影片上預先寫好的講者備註，並提供獨立的可編輯講者備忘錄。
+行內 TeX 使用 `\(...\)`，獨立公式使用 `\[...\]`。範例已設定本機 MathJax 4 與字體路徑，請保留 `<head>` 內的設定及本機腳本連結。使用 `<aside class="notes">` 撰寫各語言的講者備註，補充先備知識與說明。Askr 講者檢視會顯示目前投影片上預先寫好的講者備註，並提供獨立的可編輯講者備忘錄。要提供[需要時才展開的說明](authoring-quarto.qmd#hint-cards)，請寫 `<a class="askr-preview" href="#why">詞</a>`，並在同一張投影片放入 `<div id="why" class="askr-link-summary">…</div>`。
 
 範例已包含可操作的 Plotly 圖表與本機 `assets/plotly-slide.js` 模組。編輯任一語言頁時，請保留 Plotly.js 與圖表資源。圖表標記與本機資源路徑見 ZIP 內的 `README-standalone-authoring.md`。
 

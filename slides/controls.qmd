@@ -28,6 +28,7 @@ Use the toolbar and shortcuts in the main presentation.
 | <kbd>O</kbd> | Toggle the thumbnail overview. You can also open it from Contents. |
 | <kbd>T</kbd> | Switch between light and dark for the current palette. |
 | <kbd>L</kbd> | Toggle the laser pointer. |
+| <kbd>I</kbd> | Open the explanation of a word with a dotted underline. Press again for the next word on the slide; after the last one, the card closes. You can also click the word, and Esc closes the card outside fullscreen. |
 | <kbd>S</kbd> | Open Presenter view. |
 | <kbd>?</kbd> | Open the shortcut reference. |
 
@@ -48,15 +49,29 @@ For two displays, extend the desktop and open **Presenter View**. Keep the prese
 - **Change slides** with the toolbar or arrow keys. Use <kbd>M</kbd> for Contents, <kbd>O</kbd> for the thumbnail overview, <kbd>T</kbd> for light or dark mode, and <kbd>?</kbd> for the shortcut reference.
 - In the floating 2Q1C deck, adjust the **mixing angle slider** in either the main presentation or the current-slide preview. The chart updates in both windows.
 - Hover over a bar in the floating 2Q1C deck's **current-slide preview** to show its tooltip on the main presentation. The tooltip follows the same bar even if the two charts are different sizes. Move off the bar to clear it.
+- To open an **explanation**, press <kbd>I</kbd> or click a word with a dotted underline in the current-slide preview. The card opens and closes in both windows.
 - To use the **laser pointer**, press <kbd>L</kbd> and move the pointer over the **current** slide preview. Both windows show the fading trail.
 - The presenter window shows the **current and upcoming slides**, the timer, and the author's read-only [speaker notes](authoring.qmd) from the source `.qmd`. If the deck has a translation, switch languages in the toolbar to load the matching slides and notes and keep the timer running.
 - Use **Presenter memo** to type plain text for the current slide. Matching slides in the two languages share the same memo. You can edit it from either version. Before closing the presenter window, open **Presenter files** in the toolbar and choose **Export JSON**. The file includes all nonempty memos for the slides in the current deck. To continue editing, open the same deck in the language you exported from and choose **Presenter files** → **Import JSON**. The imported memos are also available on matching slides in the other language. While the session has memos, supported browsers can ask before closing or reloading either window. Export again after editing and confirm the JSON has finished downloading before leaving, since closing the presenter window clears the drafts.
 - If this browser has older memos for this deck and language, choose **Presenter files** → **Recover previous memos**, then export them to keep a copy. Import and recovery add memos to slides without one. If there is a conflict, the current draft stays in place.
-- **Presenter files** → **Print / Save as PDF** opens the complete deck in the current language in a new print-view tab. In the browser's **Print** dialog, choose **Save as PDF**. The PDF contains only the slides. The 2Q1C chart uses its initial slider value in this view.
+- **Presenter files** → **Print / PDF** opens the complete deck in the current language in a new print-view tab, in one of [two forms](#pdf). In the browser's **Print** dialog, choose **Save as PDF**. The PDF contains only the slides. The 2Q1C chart uses its initial slider value in this view.
 
 
 Closing the presenter window returns the toolbar to the main presentation. Open Presenter View from the presentation to pair the two windows.
 
-## Check print output
+## Export a PDF {#pdf}
+
+Presenter files offers two forms. Both leave the talk as it is; only the PDF gets more pages.
+
+| Choose | The PDF contains |
+|---|---|
+| **Every step and explanation** | A page for each picture the talk can show, in this order: the slide, each explanation of a word on it, then the next step |
+| **One page per slide** | Each slide once, as it is after its last step, without explanations |
+
+The number in the corner is the number of the slide, so all pages of one slide have the same number, and the PDF viewer counts more pages than the talk has slides. Sliders, moving figures and charts have no fixed number of pictures; they print once per page, at rest.
+
+A slide that is taller than the page goes on over more sheets in both forms, so nothing is lost. To cut it after one sheet, as the screen does, set `pdf-max-pages-per-slide: 1` under `askr-revealjs`.
+
+An address that ends in `?print-pdf`, and the <kbd>E</kbd> key in a Quarto deck, print every step and explanation. To make one page per slide the default for both, set `pdf-separate-fragments: false` under `askr-revealjs` in the deck.
 
 Wait for equations and images to load, then check the PDF for clipped content. If a live chart is still missing in print, provide a static print figure. [Reveal PDF export](https://quarto.org/docs/presentations/revealjs/presenting.html#print-to-pdf).

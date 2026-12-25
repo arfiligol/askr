@@ -53,7 +53,7 @@ For other changes, write CSS for a selector such as `[data-askr-step="2"] .term`
 ## Change one angle in a reveal {#wave-exercise}
 
 1. [Play the example](waves/slides.html#/motion). Press the right arrow three times to reveal the sum, then rotate to 90° and 180°.
-2. [Download the project](../documents/waves.zip), unzip it and run `quarto add arfiligol/askr@v0.23.2 --no-prompt` in the directory containing `_quarto.yml`.
+2. [Download the project](../documents/waves.zip), unzip it and run `quarto add arfiligol/askr@v0.24.0 --no-prompt` in the directory containing `_quarto.yml`.
 3. Find the three `.askr-cue` fragments on the `#motion` slide in `slides/waves/index.qmd`. Each advances `step(k)` in the adjacent `interference.js`. Replace `[0,0,90,180]` with `[0,0,120,180]`.
 4. Run `quarto render` from the project root and open `_site/slides/waves/slides.html#/motion`. After the second press, expect 120° and an amplitude of 1.00 A. The third press should still give 0.00 A. Update the speaker notes to match the new angle.
 
@@ -117,7 +117,7 @@ Askr handles sliders for you: it adds `data-prevent-swipe` to every `input[type=
 
 Reveal sometimes copies a slide:
 
-- when it prints one page per fragment (`pdf-separate-fragments`, on by default in plain Reveal.js), once per step;
+- when it prints a page for [every step and explanation](controls.qmd#pdf), once per page;
 - when it leaves scroll view.
 
 Each copy gets its own instance, built from a clean element. Before the first build, the runtime keeps the element's authored markup in an inert `<template>` just before it, and a copy is reset from that template. Build only inside `element`, look things up inside it, and do not rely on element ids.
@@ -261,7 +261,7 @@ In these views no frame loop runs, and each figure draws its resting frame:
 
 | View | Steps | Figures |
 |---|---|---|
-| `?print-pdf` | The step of each printed page: the last step, unless the deck prints one page per fragment | `still()` of that step; the timeline shows its end state |
+| `?print-pdf` | The step of each printed page: one page per step, or the last step when the PDF has [one page per slide](controls.qmd#pdf) | `still()` of that step; the timeline shows its end state |
 | `prefers-reduced-motion: reduce` | Fragments still advance; every fade takes `0ms` | `still()` of the current step |
 | Presenter previews | Follow the audience deck | `still()`; only the audience deck moves |
 | Overview and scroll view | Each slide's own step | `still()` for figures off the current slide; the current slide still moves |
