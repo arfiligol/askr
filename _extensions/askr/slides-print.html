@@ -59,6 +59,7 @@
         if (printed.has(note)) return;
         printed.add(note);
         const copy = page.cloneNode(true);
+        heights.set(copy, heights.get(page));
         last.after(copy);
         last = copy;
         window.AskrHints.renderOn(copy, position);
@@ -89,23 +90,23 @@
   };
 
   // Reveal counts the sheets of a slide and centers it once, before late charts are there. If
-  // the slide has another height since then, this does it again by the same rule, so a late
-  // chart prints like one that was there from the start.
+  // a page has another height since then, this does it again by the same rule, so a late chart
+  // prints like one that was there from the start. A page with an open note is like the page
+  // before it, because the card has no place yet.
   const heights = new Map();
   const heightOf = (page) => page.querySelector("section").scrollHeight;
   const layOutPages = () => {
     const { center, margin, pdfMaxPagesPerSlide, pdfPageHeightOffset } = window.Reveal.getConfig();
     const sheet = Math.floor(window.Reveal.getComputedSlideSize(innerWidth, innerHeight).height * (1 + margin));
-    for (const pages of pagesBySlide()) {
-      const height = heightOf(pages[0]);
-      if (height === heights.get(pages[0])) continue;
-      heights.set(pages[0], height);
+    let height;
+    for (const page of allPages()) {
+      if (!page.querySelector("[data-askr-open]")) height = heightOf(page);
+      if (height === heights.get(page)) continue;
+      heights.set(page, height);
+      const slide = page.querySelector("section");
       const sheets = Math.min(Math.max(Math.ceil(height / sheet), 1), pdfMaxPagesPerSlide);
-      for (const page of pages) {
-        const slide = page.querySelector("section");
-        page.style.height = `${(sheet + pdfPageHeightOffset) * sheets}px`;
-        if ((sheets === 1 && center) || slide.classList.contains("center")) slide.style.top = `${Math.max((sheet - height) / 2, 0)}px`;
-      }
+      page.style.height = `${(sheet + pdfPageHeightOffset) * sheets}px`;
+      if ((sheets === 1 && center) || slide.classList.contains("center")) slide.style.top = `${Math.max((sheet - height) / 2, 0)}px`;
     }
   };
 
@@ -116,7 +117,7 @@
     allPages().forEach((page) => window.AskrHints.placeOn(page));
   };
   const finishPages = () => {
-    for (const [slide] of pagesBySlide()) heights.set(slide, heightOf(slide));
+    for (const page of allPages()) heights.set(page, heightOf(page));
     const settings = window.Reveal.getConfig();
     const onePerSlide = settings.pdfSeparateFragments === false;
     if (settings.fragments === false) undoSteps();
