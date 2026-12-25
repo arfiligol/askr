@@ -606,6 +606,12 @@ def check_charts(
     return Check(name, not faults, faults[:6])
 
 
+# The printed pages whose chart goes on below their last sheet.
+CUT_CHARTS = """() => [...document.querySelectorAll(".pdf-page")].flatMap((page, index) =>
+  [...page.querySelectorAll("[id^=chart]")].filter((chart) =>
+    chart.getBoundingClientRect().bottom > page.getBoundingClientRect().bottom).map(() => index + 1))"""
+
+
 def check_late_height(browser: Browser, site: Path, base: str, links: Links) -> Check:
     """A late chart changes how tall its slide is; the PDF is the same as with its place kept.
 
@@ -614,9 +620,11 @@ def check_late_height(browser: Browser, site: Path, base: str, links: Links) -> 
     """
     classes = ("slide level3", "center")  # an Askr slide, and a plain centered one
     cases = list(product(classes, (1, 9, 13), ("", 'data-askr-from="1"')))
+    # A deck can also give a chart no place at all before its step.
+    own = """<style>[data-askr-step="0"] [style="own"] { display: none; }</style>"""
     faults, counts = [], []
     printed_pages = {}
-    for name, place in (("late", ""), ("kept", "height:240px")):
+    for name, place in (("late", ""), ("kept", "height:240px"), ("no place", "own")):
         slides = [
             f'<section id="s{number}" class="{classes}"><h3>Slide</h3>'
             f"<p>{word(f'n{number}')}</p>{'<p>A line.</p>' * lines}"
@@ -624,6 +632,7 @@ def check_late_height(browser: Browser, site: Path, base: str, links: Links) -> 
             f"{cues(1) if step else ''}</div>{note_with(f'n{number}', '<p>Note.</p>')}</section>"
             for number, (classes, lines, step) in enumerate(cases)
         ]
+        slides[0] = slides[0].replace("<h3>", f"{own}<h3>", 1)
         url = f"{base}/{write_deck(site, name, slides)}?{links['every step']}"
         with deck(browser, url) as (page, errors):
             wait_for_pages(page)
@@ -636,8 +645,11 @@ def check_late_height(browser: Browser, site: Path, base: str, links: Links) -> 
                 sheet.render(scale=96 / 72).to_pil().convert("RGB") for sheet in pdf
             ]
             counts.append(len(pdf))
+            if cut := page.evaluate(CUT_CHARTS):
+                faults.append(f"{name}: the chart is cut off on the pages {cut}")
             wrappers = page.locator(".pdf-page").count()
             faults += errors
+    del printed_pages["no place"]  # Reveal keeps no place for it either
     if counts[0] != counts[1]:
         faults.append(f"{counts[0]} sheets with late charts, {counts[1]} without")
     if counts[1] <= wrappers:
