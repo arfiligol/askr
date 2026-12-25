@@ -11,10 +11,10 @@ and tooltips, and text that a style adds.
 - Everything that was written down is a text of the tables `texts`, in the language of the
   page: `zh-TW` or `ZH-TW`, or English. Every entry of a table has both languages, so a
   text with only one language has no way to a reader.
-- Every text of the tables was seen, in both languages. So a state that the walk does not
-  reach shows up as a text that nobody saw, and the walk grows with the viewers.
-- Every link and button of a viewer has a name at each place, also where two of them share
-  a text.
+- Every text of the tables was seen, in both languages, at the place that its table is for.
+  So a state that the walk does not reach, or a control that is gone, shows up as a text
+  that nobody saw, and the walk grows with the viewers.
+- Every link and button of a viewer has a name.
 
 It needs Quarto and a browser: Google Chrome when it is installed, as on GitHub's runners,
 or Playwright's Chromium.
@@ -22,6 +22,7 @@ or Playwright's Chromium.
     uv run --with playwright==1.57.0 python _scripts/check_viewer_language.py
 """
 
+import json
 import re
 import shutil
 import subprocess
@@ -35,13 +36,15 @@ from check_slide_motion import serve
 from playwright.sync_api import Browser, Error, Page, Route, sync_playwright
 
 
-VIEWERS = (
-    "image-viewer.js",
-    "chart-viewer.js",
-    "image-view.lua",
-    "chart-view.lua",
-    "copy-controls.html",
-)
+# Each file with a table, and where its texts are shown. Two tables can have the same text,
+# such as the link to the source of a chart on the page and in the dialog.
+VIEWERS = {
+    "image-viewer.js": ".askr-viewer, .askr-viewer-dialog, .askr-image-entry, [class*=askr-mermaid]",
+    "chart-viewer.js": ".askr-chart-dialog, .askr-chart-open-button",
+    "image-view.lua": ".askr-image-view",
+    "chart-view.lua": "[class*=askr-chart]:not(.askr-chart-dialog, .askr-chart-dialog *)",
+    "copy-controls.html": "[class*=askr-copy], .askr-math-source",
+}
 TABLE = re.compile(r"^ *(?:const|local) texts = \{\n(.*?)\n *\};?\n", re.DOTALL | re.M)
 STRING = r"'((?:[^'\\\n]|\\.)+)'"
 ENTRY = re.compile(rf" *\w+(?::| =) [\[{{]{STRING}, {STRING}[\]}}],?")
@@ -114,20 +117,25 @@ PICTURE = (
     "</svg>"
 )
 # Write down each text of the viewers from the first moment on.
-RECORD = """
-  window.heard = new Set();
-  const parts = ".askr-viewer, .askr-viewer-dialog, .askr-image-view, .askr-image-entry, [class*=askr-mermaid]," +
-    "[class*=askr-chart], [class*=askr-copy], .askr-math-source";
+RECORD = (
+    f"""
+  const places = {json.dumps(VIEWERS)};"""
+    """
+  window.heard = Object.fromEntries(Object.keys(places).map((file) => [file, new Set()]));
+  const parts = Object.values(places).join(", ");
   const spoken = ["title", "aria-label", "aria-description", "aria-valuetext", "alt", "placeholder"];
-  const note = (text) => { if (text?.trim()) heard.add(text.trim()); };
+  const note = (element, text) => {
+    if (!text?.trim()) return;
+    for (const file in places) if (element.closest(places[file])) heard[file].add(text.trim());
+  };
   const hear = (node) => {
     const element = node.nodeType === 3 ? node.parentElement : node;
     if (!element?.closest || !element.closest(parts) || element.closest("pre, svg, script, style, mjx-container")) return;
-    for (const child of element.childNodes) if (child.nodeType === 3) note(child.data);
-    for (const name of spoken) note(element.getAttribute(name));
+    for (const child of element.childNodes) if (child.nodeType === 3) note(element, child.data);
+    for (const name of spoken) note(element, element.getAttribute(name));
     for (const side of ["::before", "::after", "::marker"]) {
       const added = getComputedStyle(element, side).content;
-      if (added.includes('"')) note(added);
+      if (added.includes('"')) note(element, added);
     }
   };
   new MutationObserver((changes) => {
@@ -143,10 +151,11 @@ RECORD = """
       if (!control.closest(parts) || !control.getClientRects().length) continue;
       const alt = Array.from(control.querySelectorAll("img"), (picture) => picture.alt);
       const name = [control.textContent, control.ariaLabel, control.title, ...alt].join("").trim();
-      if (!name) note(`a control without a name: ${control.cloneNode().outerHTML}`);
+      if (!name) note(control, `a control without a name: ${control.cloneNode().outerHTML}`);
     }
   };
 """
+)
 REFUSE_FULLSCREEN = f"""Element.prototype.requestFullscreen =
   () => Promise.reject(new Error("{REFUSAL}"));"""
 CLIPBOARDS = {
@@ -226,37 +235,41 @@ def problems_on_pages(site: Path, tables: dict) -> list[str]:
             heard = walk(browser, f"{base}/{page}.html")
             # {reason} and {label} are filled in, so look for what is around them.
             texts = {
-                part
-                for entries, _ in tables.values()
-                for entry in entries
-                for part in re.split(r"\{\w+\}", entry[chinese])
-                if LETTERS.search(part)
+                name: {
+                    part
+                    for entry in entries
+                    for part in re.split(r"\{\w+\}", entry[chinese])
+                    if LETTERS.search(part)
+                }
+                for name, (entries, _) in tables.items()
             }
-            allowed = texts if chinese else {*texts, REFUSAL}
-            problems += [
-                f"{page}.html shows {text!r}" for text in strangers(heard, allowed)
-            ]
-            seen = "\n".join(heard)
-            problems += [
-                f"{page}.html never showed {text!r}"
-                for text in sorted(texts)
-                if text.strip() not in seen
-            ]
+            allowed = set().union(*texts.values(), () if chinese else (REFUSAL,))
+            for name, own in heard.items():
+                seen, strange = made_of(own, allowed)
+                problems += [f"{page}.html shows {text!r}" for text in strange]
+                problems += [
+                    f"{page}.html never showed {text!r} of {name}"
+                    for text in sorted(texts[name] - seen)
+                ]
         browser.close()
     return problems
 
 
-def strangers(heard: set[str], texts: set[str]) -> list[str]:
-    """Return what a reader saw that is not made of the texts of the tables."""
-    known = sorted((text.strip() for text in texts), key=len, reverse=True)
-    found = []
+def made_of(heard: set[str], texts: set[str]) -> tuple[set[str], list[str]]:
+    """Return the texts of the tables in what a reader saw, and what is not made of them.
+
+    The longest text comes first: a sentence can contain the words of a button.
+    """
+    seen, strange = set(), []
     for text in sorted(heard):
         rest = QUARTO_LABEL.sub("", text)
-        for part in known:
-            rest = rest.replace(part, "")
+        for part in sorted(texts, key=len, reverse=True):
+            if part.strip() in rest:
+                seen.add(part)
+                rest = rest.replace(part.strip(), "")
         if LETTERS.search(rest):
-            found.append(text)
-    return found
+            strange.append(text)
+    return seen, strange
 
 
 def launch(start: Callable[..., Browser]) -> Browser:
@@ -269,9 +282,9 @@ def launch(start: Callable[..., Browser]) -> Browser:
 # ---- The states of the viewers ----
 
 
-def walk(browser: Browser, url: str) -> set[str]:
-    """Go through every state; return everything the viewers showed or said."""
-    heard = set()
+def walk(browser: Browser, url: str) -> dict[str, set[str]]:
+    """Go through every state; return what was shown or said at the place of each table."""
+    heard = {name: set() for name in VIEWERS}
     for clipboard, answer in CLIPBOARDS.items():
         page = browser.new_page()
         page.add_init_script(RECORD)
@@ -290,7 +303,8 @@ def walk(browser: Browser, url: str) -> set[str]:
             look_at_images(page)
             look_at_the_diagram(page)
             look_at_charts(page)
-        heard |= set(page.evaluate("[...heard]"))
+        for name, own in heard.items():
+            own |= set(page.evaluate("(name) => [...heard[name]]", name))
         page.close()
     return heard
 
