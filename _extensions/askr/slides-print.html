@@ -13,6 +13,16 @@
   const slides = document.querySelector(".reveal .slides");
   if (!slides) return;
   const allPages = () => slides.querySelectorAll(".pdf-page");
+  // The pages of each slide: first the slide itself, then its copies. Only the slide itself
+  // still has the background that Reveal made for it.
+  const pagesBySlide = () => {
+    const groups = [];
+    for (const page of allPages()) {
+      if (page.querySelector("section").slideBackgroundElement) groups.push([]);
+      groups.at(-1).push(page);
+    }
+    return groups;
+  };
   const tell = (what) => document.dispatchEvent(new CustomEvent(`askr:print-${what}`));
 
   // One page per slide is the slide after its last step. Reveal only shows what the steps
@@ -24,6 +34,18 @@
     for (const fragment of fragments) {
       fragment.classList.add("visible");
       fragment.classList.toggle("current-fragment", indexOf(fragment) === last);
+    }
+  };
+
+  // A deck with `fragments: false` has no steps: a talk shows every part all the time. Reveal
+  // still makes a page for each and hides them on the first one.
+  const undoSteps = () => {
+    for (const [slide, ...copies] of pagesBySlide()) {
+      copies.forEach((copy) => copy.remove());
+      for (const fragment of slide.querySelectorAll(".fragment")) {
+        fragment.classList.add("visible");
+        fragment.classList.remove("current-fragment");
+      }
     }
   };
 
@@ -44,23 +66,26 @@
     }
   };
 
-  // A chart draws where it finds its ID, so only on the first page of its slide, and it can
-  // draw after the copies were made. The copies get the picture of the chart; whether a
-  // page shows it yet stays its own.
+  // A chart draws on the slide itself, and it can do so after the copies were made. The
+  // copies of this slide get its picture; whether a page shows it yet stays its own. An ID
+  // that a deck uses twice by mistake has a chart at each place.
   const copyCharts = () => {
-    for (const chart of slides.querySelectorAll(".pdf-page .js-plotly-plot[id]")) {
-      const [first, ...others] = slides.querySelectorAll(`.pdf-page [id="${CSS.escape(chart.id)}"]`);
-      if (chart !== first) continue;
-      const drawn = chart.querySelectorAll("canvas");  // WebGL traces; a cloned canvas is empty
-      for (const other of others) {
-        const picture = chart.cloneNode(true);
-        picture.querySelectorAll("canvas").forEach((canvas, index) => {
-          if (drawn[index].width && drawn[index].height) canvas.getContext("2d").drawImage(drawn[index], 0, 0);
-        });
-        other.classList.add("js-plotly-plot");
-        other.replaceChildren(...picture.childNodes);
+    for (const [slide, ...copies] of pagesBySlide()) {
+      for (const chart of slide.querySelectorAll(".js-plotly-plot[id]")) {
+        const sameId = `[id="${CSS.escape(chart.id)}"]`;
+        const place = [...slide.querySelectorAll(sameId)].indexOf(chart);
+        for (const copy of copies) copyChart(chart, copy.querySelectorAll(sameId)[place]);
       }
     }
+  };
+  const copyChart = (chart, target) => {
+    const drawn = chart.querySelectorAll("canvas");  // WebGL traces; a cloned canvas is empty
+    const picture = chart.cloneNode(true);
+    picture.querySelectorAll("canvas").forEach((canvas, index) => {
+      if (drawn[index].width && drawn[index].height) canvas.getContext("2d").drawImage(drawn[index], 0, 0);
+    });
+    target.classList.add("js-plotly-plot");
+    target.replaceChildren(...picture.childNodes);
   };
 
   // Letters and charts can arrive late and change the size of things.
@@ -69,8 +94,10 @@
     allPages().forEach((page) => window.AskrHints.placeOn(page));
   };
   const finishPages = () => {
-    const onePerSlide = window.Reveal.getConfig().pdfSeparateFragments === false;
-    if (onePerSlide) allPages().forEach(finishSteps);
+    const settings = window.Reveal.getConfig();
+    const onePerSlide = settings.pdfSeparateFragments === false;
+    if (settings.fragments === false) undoSteps();
+    else if (onePerSlide) allPages().forEach(finishSteps);
     tell("stages");  // slides-motion.html: what a page shows also depends on its step
     if (onePerSlide) window.AskrHints.hideWords();
     else addNotePages();

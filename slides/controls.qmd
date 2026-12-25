@@ -70,6 +70,8 @@ Presenter files offers two forms. Both leave the talk as it is; only the PDF get
 
 The number in the corner is the number of the slide, so all pages of one slide have the same number, and the PDF viewer counts more pages than the talk has slides. Sliders, moving figures and charts have no fixed number of pictures; they print once per page, at rest.
 
+A slide that is taller than the page goes on over more sheets in both forms, so nothing is lost. To cut it after one sheet, as the screen does, set `pdf-max-pages-per-slide: 1` under `askr-revealjs`.
+
 An address that ends in `?print-pdf`, and the <kbd>E</kbd> key in a Quarto deck, print every step and explanation. To make one page per slide the default for both, set `pdf-separate-fragments: false` under `askr-revealjs` in the deck.
 
 Wait for equations and images to load, then check the PDF for clipped content. If a live chart is still missing in print, provide a static print figure. [Reveal PDF export](https://quarto.org/docs/presentations/revealjs/presenting.html#print-to-pdf).

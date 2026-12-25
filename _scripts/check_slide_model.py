@@ -16,6 +16,8 @@ windows agree on the card at once, and each may be on any slide and step at any 
 - A click in a preview that is behind, on a word that the audience does not see, changes
   nothing.
 - A card can always be closed, from either window that can see it.
+- I, pressed again and again, opens the card of every word that the slide shows, in order,
+  and then closes.
 
 **Which pages a PDF has.** For every slide with up to three steps and three words:
 
@@ -41,16 +43,14 @@ from itertools import combinations, product
 def asked(
     what: str,
     now: int | None,
-    notes: Sequence[str],
     here: Collection[int],
     on_page: Collection[int],
     word: int,
 ) -> int | None:
     """Return the word whose card an action asks for.
 
-    `notes` names the note of each word of the deck, `here` are the words that the
-    current slide shows, and `on_page` those of the whole page. They differ in the scroll
-    view. A click on a word that is not on the audience's page comes from a preview that
+    `here` are the words that the current slide shows, and `on_page` those of the whole
+    page. They differ in the scroll view. A click on a word that is not on the audience's page comes from a preview that
     is behind; it changes nothing.
     """
     if what == "click":
@@ -60,9 +60,7 @@ def asked(
     if what == "Esc":
         return None
     if what == "I":
-        shown = None if now is None else notes[now]
-        start = -1 if now is None else now
-        return next((i for i in sorted(here) if i > start and notes[i] != shown), None)
+        return min((i for i in here if now is None or i > now), default=None)
     return now
 
 
@@ -98,19 +96,17 @@ Place = tuple[int, int]  # slide and step
 @dataclass(frozen=True)
 class Word:
     slide: int
-    note: str
     steps: frozenset[int]  # the steps that show it
 
 
 WORDS = (
-    Word(0, "a", frozenset({0, 1, 2})),
-    Word(0, "b", frozenset({1, 2})),  # a step adds it
-    Word(0, "c", frozenset({0})),  # a step takes it away
-    Word(0, "a", frozenset({0, 1, 2})),  # a second word for the same note
-    Word(0, "d", frozenset({1})),  # there for one step
-    Word(1, "e", frozenset({0})),
+    Word(0, frozenset({0, 1, 2})),
+    Word(0, frozenset({1, 2})),  # a step adds it
+    Word(0, frozenset({0})),  # a step takes it away
+    Word(0, frozenset({0, 1, 2})),
+    Word(0, frozenset({1})),  # there for one step
+    Word(1, frozenset({0})),
 )
-NOTES = tuple(word.note for word in WORDS)
 PLACES: tuple[Place, ...] = ((0, 0), (0, 1), (0, 2), (1, 0))
 
 
@@ -193,10 +189,10 @@ def acting(
     here = shown_at(now.at) if now.view != "overview" else set()
     page = on_page(now)
     for word in clickable:
-        after = settled(now, asked("click", now.open, NOTES, here, page, word))
+        after = settled(now, asked("click", now.open, here, page, word))
         yield f"the {who} clicks word {word}", after
     if now.view != "overview":
-        after = settled(now, asked("I", now.open, NOTES, here, page, -1))
+        after = settled(now, asked("I", now.open, here, page, -1))
         yield f"the {who} presses I", after
     if now.open is not None:
         yield f"the {who} presses Esc", settled(now, None)
@@ -228,6 +224,15 @@ def broken_promise(now: Windows) -> str | None:
             who for who in seeing if f"the {who} presses Esc" not in closing
         }:
             return f"the {missing.pop()} cannot close the card"
+    if now.open is None and not covered:
+        opened = []
+        after = settled(now, asked("I", None, shown_at(now.at), on_page(now), -1))
+        while after.open is not None and len(opened) <= len(WORDS):
+            opened.append(after.open)
+            word = asked("I", after.open, shown_at(now.at), on_page(now), -1)
+            after = settled(after, word)
+        if opened != sorted(shown_at(now.at)):
+            return f"I opens the words {opened} of {sorted(shown_at(now.at))}"
     return None
 
 

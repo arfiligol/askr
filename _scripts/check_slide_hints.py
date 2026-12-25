@@ -439,7 +439,7 @@ def promised(before: State, action: str, words: Words, after: Reading) -> int | 
     if what == "click" or not covered:
         here = [i for i in words.seen if words.slides[i] == before.slide]
         clicked = int(which[0]) if what == "click" else -1
-        word = asked(what, before.open, words.notes, here, words.seen, clicked)
+        word = asked(what, before.open, here, words.seen, clicked)
     return kept(word, after[1].seen)
 
 
@@ -664,7 +664,7 @@ def check_opening(browser: Browser, url: str) -> Check:
         after("tap", word("why-ratio"))
         after("keyboard.press", "Escape")
         overview = page.evaluate("Reveal.isOverview()")
-        for _ in range(4):
+        for _ in range(5):
             after("keyboard.press", "i")
         after("click", word("why-ratio"))
         after("keyboard.press", "i")
@@ -679,7 +679,8 @@ def check_opening(browser: Browser, url: str) -> Check:
         after("keyboard.press", "i")
     expected = [
         *("why-ratio", None, "why-ratio", None),
-        *("why-ratio", "what-kappa", "why-loss", None),
+        # Two words share the note on the loss.
+        *("why-ratio", "what-kappa", "why-loss", "why-loss", None),
         *("why-ratio", "what-kappa", "what-kappa", "later"),
         *(None, "later", None, None, None),
     ]
