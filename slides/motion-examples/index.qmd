@@ -6,13 +6,17 @@ format:
   askr-revealjs:
     slide-level: 3
     slide-number: c
-    css: assets/examples.css
+    css:
+      - ../deck-kit/deck.css
+      - assets/examples.css
     include-in-header:
       - text: |
           <link rel="alternate" hreflang="zh-TW" href="../../zh-TW/slides/motion-examples/index.html">
     include-after-body:
       - text: |
+          <script src="../deck-kit/figure-kit.js"></script>
           <script src="assets/phasor.js"></script>
+          <script src="assets/figure-tools.js"></script>
 ---
 
 ### Energy moves between two terms {#step-stage}
@@ -47,6 +51,84 @@ Step stage: `data-askr-steps`, `data-askr-from` and two cue fragments.
 
 ::: footer
 Scripted figure: `AskrMotion.define("phasor", …)`; the next step adds the shadow.
+:::
+
+### A term stays for two steps {#step-window}
+
+::: {data-askr-steps=""}
+<p class="rf-equation">
+[$E_C$]{.askr-hl-1 data-askr-focus="1"}
++
+[$E_L$]{.askr-hl-2 data-askr-focus="2"}
+</p>
+
+[The capacitor term is on stage from the first step until the second.]{.askr-hl-1 data-askr-from="1" data-askr-to="2"}
+
+[This sentence is only on the last step.]{data-askr-at="3"}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+`data-askr-to`, `data-askr-at` and `data-askr-focus` bound a part to a window of steps.
+:::
+
+### Amplitude, then phase {#tween}
+
+::: {data-askr-steps=""}
+::: {data-askr-motion="tween-wave"}
+:::
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+`FigureKit.scene` tweens the numeric state of each step. Page time keeps the small wobble continuous.
+:::
+
+### One charge, then a pair {#field}
+
+::: {data-askr-steps=""}
+::: {data-askr-motion="field-pair"}
+:::
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+`FigureKit.fieldPlot` draws the scalar backdrop, arrows and equal-flux field lines.
+:::
+
+### A vector and its shadow on the floor {#oblique}
+
+::: {data-askr-steps=""}
+::: {data-askr-motion="oblique-split"}
+:::
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+`FigureKit.obliqueView` draws the floor, the vector, the drop and the right-angle mark.
 :::
 
 ### Two problems from one round {#timeline}

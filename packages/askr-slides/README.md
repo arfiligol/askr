@@ -27,6 +27,8 @@ What is in `dist/`:
 | `artifact-template.html` | The page for HTML authoring |
 | `theme/askr-slides.css` | Askr's slide theme: four palettes, light and dark |
 | `askr-theme-init.js`, `askr-slides.js` | Askr's slide runtime: toolbar, contents, help, laser, motion, timeline |
+| `figure-kit.js`, `deck.css` | Figure helpers for scripted slides: drawing, tweening, vector fields, oblique vectors |
+| `field-example.html` | A field animation that loads only files from this package |
 | `NOTICES.md`, `licenses/` | Third-party notices |
 
 The guide, with the steps to publish as a Claude artifact and the limits of this build:

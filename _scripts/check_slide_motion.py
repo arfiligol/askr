@@ -587,11 +587,14 @@ def check_contents_leave_and_return(browser: Browser, base: str) -> Check:
         heads = page.evaluate("window.__playheads")
     passed = (
         on_phasor["figures"]["phasor"] == "running"
-        and on_timeline["figures"] == {"phasor": "stopped", "askr-timeline": "running"}
-        and on_stage["figures"] == {"phasor": "stopped", "askr-timeline": "stopped"}
+        and on_timeline["figures"]["phasor"] == "stopped"
+        and on_timeline["figures"]["askr-timeline"] == "running"
+        and on_stage["figures"]["phasor"] == "stopped"
+        and on_stage["figures"]["askr-timeline"] == "stopped"
         and on_stage["frames"] == 0
         and frozen
-        and back["figures"] == {"phasor": "stopped", "askr-timeline": "running"}
+        and back["figures"]["phasor"] == "stopped"
+        and back["figures"]["askr-timeline"] == "running"
         and bool(heads)
         and heads[0] == 0
         and advanced
@@ -793,7 +796,7 @@ def check_touch_scrub(browser: Browser, base: str) -> Check:
     passed = (
         seen["timeline drag"]["slide"] == "timeline"
         and seen["timeline drag"]["playhead"][1] > before
-        and seen["title swipe"] == "scripted-figure"
+        and seen["title swipe"] == "oblique"
     )
     return Check("touch scrub keeps the slide; swipes elsewhere navigate", passed, seen)
 
@@ -944,6 +947,19 @@ def check_print_pages(browser: Browser, base: str) -> Check:
             "step-stage 2 0 ",
             "scripted-figure 0 1 still",
             "scripted-figure 1 1 still",
+            "step-window 0 0 ",
+            "step-window 1 0 ",
+            "step-window 2 0 ",
+            "step-window 3 0 ",
+            "tween 0 0 still",
+            "tween 1 0 still",
+            "tween 2 0 still",
+            "field 0 0 still",
+            "field 1 0 still",
+            "field 2 0 still",
+            "oblique 0 0 still",
+            "oblique 1 0 still",
+            "oblique 2 0 still",
             "timeline - 1 still",
             "timeline - 1 still",
             "timeline - 1 still",
@@ -953,6 +969,10 @@ def check_print_pages(browser: Browser, base: str) -> Check:
         "one page per slide": [
             "step-stage 2 0 ",
             "scripted-figure 1 1 still",
+            "step-window 3 0 ",
+            "tween 2 0 still",
+            "field 2 0 still",
+            "oblique 2 0 still",
             "timeline - 1 still",
             "frames 0",
             "errors 0",
@@ -1019,9 +1039,23 @@ def check_overview(browser: Browser, base: str) -> Check:
         go(page, "scripted-figure")
         revisit = state(page)
     passed = (
-        shown["figures"] == {"phasor": "still", "askr-timeline": "still"}
+        shown["figures"]
+        == {
+            "phasor": "still",
+            "askr-timeline": "still",
+            "tween-wave": "still",
+            "field-pair": "still",
+            "oblique-split": "still",
+        }
         and shown["frames"] == 0
-        and hidden["figures"] == {"phasor": "stopped", "askr-timeline": "stopped"}
+        and hidden["figures"]
+        == {
+            "phasor": "stopped",
+            "askr-timeline": "stopped",
+            "tween-wave": "stopped",
+            "field-pair": "stopped",
+            "oblique-split": "stopped",
+        }
         and revisit["figures"]["phasor"] == "running"
         and revisit["phasors"] == 1
         and revisit["layouts"] == 1
@@ -1662,6 +1696,9 @@ def build_portable(
 ) -> Path:
     """Package one deck per language with the commands in slides/delivery-portable.qmd."""
     rendered = {}
+    kit = ROOT / "slides/deck-kit"
+    if kit.is_dir():
+        shutil.copytree(kit, work / "deck-kit")
     for locale, source in sources.items():
         project = work / locale
         (project / "_extensions").mkdir(parents=True)

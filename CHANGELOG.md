@@ -3,6 +3,20 @@
 User-visible package changes are recorded here. PR and GitHub Release summaries
 derive from these entries; an Unreleased entry is not a published release.
 
+## Unreleased
+
+### Added
+
+- `askr-slides` ships `figure-kit.js` and `deck.css`, so a CDN-only page can
+  draw the same figures as the Gallery's flagship decks (#216). The package
+  also includes `field-example.html`, a field animation that loads only those
+  files.
+- FigureKit can tween a numeric state from step to step, plot a vector field
+  on a regular grid, and draw an oblique floor with a vector, its drop and a
+  right-angle mark. See [Motion and time-lapse](https://arfiligol.github.io/askr/slides/authoring-motion.html#figure-kit).
+- A step stage accepts `data-askr-to`, `data-askr-at` and `data-askr-focus`,
+  and `?askr-time=` freezes a moving figure at one second of the current step.
+
 ## 0.24.0 — 2026-12-25
 
 ### Added
