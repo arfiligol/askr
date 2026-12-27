@@ -2101,6 +2101,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#timeline-labels" id="toc-timeline-labels" class="nav-link" data-scroll-target="#timeline-labels">標籤寫給人看</a></li>
   <li><a href="#timeline-fields" id="toc-timeline-fields" class="nav-link" data-scroll-target="#timeline-fields"><code>askr-timeline/1</code> 的欄位</a></li>
   </ul></li>
+  <li><a href="#figure-kit" id="toc-figure-kit" class="nav-link" data-scroll-target="#figure-kit">FigureKit</a>
+  <ul class="collapse">
+  <li><a href="#tween" id="toc-tween" class="nav-link" data-scroll-target="#tween">步驟之間的補間</a></li>
+  <li><a href="#field" id="toc-field" class="nav-link" data-scroll-target="#field">向量場</a></li>
+  <li><a href="#oblique" id="toc-oblique" class="nav-link" data-scroll-target="#oblique">斜角向量</a></li>
+  </ul></li>
   <li><a href="#still-frames" id="toc-still-frames" class="nav-link" data-scroll-target="#still-frames">靜止畫面</a></li>
   <li><a href="#standalone" id="toc-standalone" class="nav-link" data-scroll-target="#standalone">獨立 HTML 與 portable 檔案</a></li>
   </ul>
@@ -2180,15 +2186,20 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>第 <code>n</code> 步之前，這部分隱藏，但保留位置。</li>
 <li>到第 <code>n</code> 步時，它在 <code>--askr-motion-base</code> 時間內淡入，runtime 也會在它上面加上 <code>data-askr-reached</code>。</li>
 </ul></li>
+<li><code>data-askr-to="m"</code> 在第 <code>m</code> 步之後隱藏這部分。和 <code>data-askr-from</code> 一起用，就能讓它只停在一段步驟裡。</li>
+<li><code>data-askr-at="k"</code> 只在第 <code>k</code> 步顯示這部分。同一個位置每一步換一句話時用它。</li>
+<li><code>data-askr-focus="k"</code> 讓這部分一直看得到，並在第 <code>k</code> 步加上 <code>data-askr-current</code>。其他被標出的部分會變淡，正在講的那一項保持清楚。</li>
 <li>空的 <code>.fragment.askr-cue</code> 只推進一步，本身不顯示任何內容。</li>
 </ul>
+<iframe class="askr-motion-example" src="motion-examples/index.html#/step-window" title="步驟範圍範例" loading="lazy" style="aspect-ratio: 16 / 9; border: 1px solid var(--qdk-border); border-radius: 6px; width: 100%;"></iframe>
+<p><a href="motion-examples/index.html#/step-window">以完整大小開啟這個例子</a></p>
 <p>其他變化可以寫 CSS，例如選取 <code>[data-askr-step="2"] .term</code>。在獨立 HTML 中用法相同，每個 cue 寫成 <code>&lt;div class="fragment askr-cue"&gt;&lt;/div&gt;</code>。</p>
 </section>
 <section id="wave-exercise" class="level2">
 <h2 class="anchored" data-anchor-id="wave-exercise">練習改變第二步的角度</h2>
 <ol type="1">
 <li><a href="waves/slides.html#/motion">播放範例</a>，按三次右方向鍵。先看到合成波，再看到相位差變成 90°、180°。</li>
-<li><a href="../documents/waves.zip">下載教材</a>，解壓縮後在含有 <code>_quarto.yml</code> 的目錄執行 <code>quarto add arfiligol/askr@v0.24.0 --no-prompt</code>。</li>
+<li><a href="../documents/waves.zip">下載教材</a>，解壓縮後在含有 <code>_quarto.yml</code> 的目錄執行 <code>quarto add arfiligol/askr@v0.25.0 --no-prompt</code>。</li>
 <li>在 <code>zh-TW/slides/waves/index.qmd</code> 的 <code>#motion</code> 投影片找到三個 <code>.askr-cue</code>。它們依序觸發同一資料夾裡 <code>interference.js</code> 的 <code>step(k)</code>。把 <code>[0,0,90,180]</code> 改為 <code>[0,0,120,180]</code>。</li>
 <li>回到教材根目錄執行 <code>quarto render</code>，開啟 <code>_site/zh-TW/slides/waves/slides.html#/motion</code>。第二次按鍵後應顯示 120°，合成振幅為 1.00 A，第三次仍為 0.00 A。同步修正講者備註裡的角度說明。</li>
 </ol>
@@ -2320,14 +2331,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td>列印、減少動態效果與講者預覽時為 <code>true</code>。</td>
 </tr>
 <tr class="odd">
+<td><code>ctx.frozen</code></td>
+<td>設了 <code>?askr-time=</code> 且不是靜止畫面時，為該參數的秒數；否則為 <code>null</code>。</td>
+</tr>
+<tr class="even">
 <td><code>ctx.reduced</code></td>
 <td>觀眾要求減少動態效果時為 <code>true</code>。</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>ctx.locale</code></td>
 <td><code>"en"</code> 或 <code>"zh-TW"</code>，依 <code>&lt;html lang&gt;</code> 判斷。</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>ctx.color(name)</code></td>
 <td>投影片顏色目前的值：<code>accent</code>、<code>text</code>、<code>muted</code>、<code>surface</code>、<code>line</code>、<code>bg</code> 或 <code>hl-1</code> 到 <code>hl-4</code>。畫 canvas 時用它；SVG 與 HTML 可以直接用 class。</td>
 </tr>
@@ -2651,6 +2666,78 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>不符合這些規則的紀錄會讓圖形停止。runtime 會記錄錯誤並指出欄位，例如 <code>askr-timeline: events[3] needs a label</code>。JSON 裡不可以出現 <code>&lt;/script&gt;</code> 這段文字。</p>
 </section>
 </section>
+<section id="figure-kit" class="level2">
+<h2 class="anchored" data-anchor-id="figure-kit">FigureKit</h2>
+<p>Gallery 的旗艦簡報共用 <code>FigureKit</code>（<code>slides/deck-kit/figure-kit.js</code>）與 <code>deck.css</code>。npm 套件 <code>askr-slides</code> 以和 runtime 相同的版本提供這兩個檔：</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode html code-with-copy"><code class="sourceCode html"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">link</span><span class="ot"> rel</span><span class="op">=</span><span class="st">"stylesheet"</span><span class="ot"> href</span><span class="op">=</span><span class="st">"https://cdn.jsdelivr.net/npm/askr-slides@0.25.0/dist/deck.css"</span><span class="dt">&gt;</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">script</span><span class="ot"> src</span><span class="op">=</span><span class="st">"https://cdn.jsdelivr.net/npm/askr-slides@0.25.0/dist/figure-kit.js"</span><span class="dt">&gt;&lt;/</span><span class="kw">script</span><span class="dt">&gt;</span></span></code></pre></div><button title="複製到剪貼簿" class="code-copy-button"><i class="bi"></i></button></div>
+<p>把它們載在 <code>askr-slides.js</code> 之後。Claude 成品只能載入 <code>cdn.jsdelivr.net/npm/</code>，所以成品頁用這些網址。顏色來自 Askr token 與 <code>rf-*</code>、<code>askr-hl-*</code> class，圖形不必寫死配色。</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>函式</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>canvas</code>、<code>svg</code>、<code>text</code>、<code>line</code>、<code>arrow</code></td>
+<td>建立以 <code>currentColor</code> 上色的 SVG 圖形。</td>
+</tr>
+<tr class="even">
+<td><code>timed(ctx, draw)</code></td>
+<td>依步驟與該步開始後的秒數來畫。</td>
+</tr>
+<tr class="odd">
+<td><code>scene(ctx, states, draw)</code></td>
+<td>在每一步的數值狀態之間補間。</td>
+</tr>
+<tr class="even">
+<td><code>makeGrid</code>、<code>sampleField</code>、<code>fieldLines</code>、<code>fieldPlot</code></td>
+<td>在規則的 <code>Ex</code>、<code>Ey</code> 網格上取樣，以相同通量播種場線，畫箭頭與可選的正負純量底色。</td>
+</tr>
+<tr class="odd">
+<td><code>obliqueView</code>、<code>drawFloor</code>、<code>obliqueArrow</code>、<code>dropPerp</code>、 <code>rightAngle</code></td>
+<td>斜角地板，加上向量、垂線與直角記號。</td>
+</tr>
+<tr class="even">
+<td><code>blochView</code>、<code>drawBloch</code></td>
+<td>Ramsey 簡報使用的 Bloch 球視角。</td>
+</tr>
+</tbody>
+</table>
+<section id="tween" class="level3">
+<h3 class="anchored" data-anchor-id="tween">步驟之間的補間</h3>
+<iframe class="askr-motion-example" src="motion-examples/index.html#/tween" title="步驟補間範例" loading="lazy" style="aspect-ratio: 16 / 9; border: 1px solid var(--qdk-border); border-radius: 6px; width: 100%;"></iframe>
+<p><a href="motion-examples/index.html#/tween">以完整大小開啟這個例子</a></p>
+<p>每一步寫一組數值狀態。<code>scene</code> 從畫面上目前的值補間過去，倒退也一樣。<code>draw(values, pageSeconds, step, stepSeconds)</code> 另外收到進頁後的時間，週期性的動作才不會在換步時重來。列印、減少動態效果與講者預覽直接給該步的目標狀態。</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="cf">return</span> FigureKit<span class="op">.</span><span class="fu">scene</span>(ctx<span class="op">,</span> [</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  { <span class="dt">amp</span><span class="op">:</span> <span class="fl">0.25</span><span class="op">,</span> <span class="dt">phase</span><span class="op">:</span> <span class="dv">0</span> }<span class="op">,</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>  { <span class="dt">amp</span><span class="op">:</span> <span class="dv">1</span><span class="op">,</span> <span class="dt">phase</span><span class="op">:</span> <span class="dv">0</span> }<span class="op">,</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>  { <span class="dt">amp</span><span class="op">:</span> <span class="dv">1</span><span class="op">,</span> <span class="dt">phase</span><span class="op">:</span> <span class="bu">Math</span><span class="op">.</span><span class="cn">PI</span> <span class="op">/</span> <span class="dv">2</span> }</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>]<span class="op">,</span> (state<span class="op">,</span> pageTime) <span class="kw">=&gt;</span> { <span class="co">/* 畫 */</span> })<span class="op">;</span></span></code></pre></div><button title="複製到剪貼簿" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="field" class="level3">
+<h3 class="anchored" data-anchor-id="field">向量場</h3>
+<iframe class="askr-motion-example" src="motion-examples/index.html#/field" title="向量場範例" loading="lazy" style="aspect-ratio: 16 / 9; border: 1px solid var(--qdk-border); border-radius: 6px; width: 100%;"></iframe>
+<p><a href="motion-examples/index.html#/field">以完整大小開啟這個例子</a></p>
+<p>把 <code>(x, y)</code> 的函式交給 <code>makeGrid</code>，回傳 <code>{ ex, ey, scalar }</code>。<code>fieldPlot</code> 以雙線性取樣，在固定格點上畫箭頭，長度取 <code>√|E|</code>，弱的地方也看得到；在邊界上以相同通量播種場線；並把有正負的純量場畫成一張 <code>&lt;image&gt;</code>，之後只改透明度，不必每格重畫。</p>
+<p>只載入 <code>askr-slides</code> 檔案的獨立頁，是 npm 套件裡的 <a href="https://cdn.jsdelivr.net/npm/askr-slides@0.25.0/dist/field-example.html"><code>field-example.html</code></a>。原始碼在 <code>packages/askr-slides/src/field-example.html</code>。</p>
+</section>
+<section id="oblique" class="level3">
+<h3 class="anchored" data-anchor-id="oblique">斜角向量</h3>
+<iframe class="askr-motion-example" src="motion-examples/index.html#/oblique" title="斜角向量範例" loading="lazy" style="aspect-ratio: 16 / 9; border: 1px solid var(--qdk-border); border-radius: 6px; width: 100%;"></iframe>
+<p><a href="motion-examples/index.html#/oblique">以完整大小開啟這個例子</a></p>
+<p><code>obliqueView</code> 用下面的式子投影地板：</p>
+<p><code>x = cx + S (u cos a − v sin a)</code>，<br>
+<code>y = cy − S · 0.4 (u sin a + v cos a) − S z</code>。</p>
+<p><code>obliqueAngle</code> 讓 <code>a</code> 來回擺 6°，地板看起來才有立體感。靜止畫面停在基準角。</p>
+</section>
+</section>
 <section id="still-frames" class="level2">
 <h2 class="anchored" data-anchor-id="still-frames">靜止畫面</h2>
 <p>下列情況不會執行 frame 迴圈，每個圖形都畫出靜止畫面：</p>
@@ -2686,6 +2773,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tbody>
 </table>
 <p>檢查簡報時，讀每個舞台上的 <code>data-askr-step</code>，以及每個圖形上的 <code>data-askr-motion-state</code>。</p>
+<p>加上 <code>?askr-time=2.5</code>，每個還在動的圖形會停在目前步驟的第 2.5 秒。列印、減少動態效果與講者預覽仍畫靜止畫面。<code>FigureKit.timed</code> 與 <code>FigureKit.scene</code> 會讀 <code>ctx.frozen</code>。</p>
 </section>
 <section id="standalone" class="level2">
 <h2 class="anchored" data-anchor-id="standalone">獨立 HTML 與 portable 檔案</h2>
@@ -3807,7 +3895,7 @@ document.addEventListener('DOMContentLoaded', function () {
     </div>
   </div>
 </footer>
-<template id="askr-footer-credit"><span class="askr-footer-credit">Powered by <a href="https://arfiligol.github.io/askr/">Askr</a><span aria-hidden="true">·</span><a href="https://github.com/arfiligol/askr/releases/tag/v0.24.0" aria-label="Askr version 0.24.0">0.24.0</a></span></template>
+<template id="askr-footer-credit"><span class="askr-footer-credit">Powered by <a href="https://arfiligol.github.io/askr/">Askr</a><span aria-hidden="true">·</span><a href="https://github.com/arfiligol/askr/releases/tag/v0.25.0" aria-label="Askr version 0.25.0">0.25.0</a></span></template>
 <template id="askr-viewer-config" data-loop="true"></template>
 <template id="askr-language-config"><div class="askr-language-selector dropdown"><button class="askr-language-toggle dropdown-toggle" type="button" id="askr-language-toggle" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Language: 繁體中文" title="Language: 繁體中文"><svg aria-hidden="true" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg></button><ul class="dropdown-menu dropdown-menu-end askr-language-menu" aria-labelledby="askr-language-toggle" aria-label="Available languages"><li><a class="dropdown-item" data-askr-language-pair="same-path" href="/askr/" lang="en" hreflang="en"><span class="askr-language-label">English</span><span class="askr-language-marker"></span></a></li><li><a class="dropdown-item active" aria-current="true" data-askr-language-pair="same-path" href="/askr/zh-TW/" lang="zh-TW" hreflang="zh-TW"><span class="askr-language-label">繁體中文</span><span class="askr-language-marker"><span class="askr-language-check" aria-hidden="true">✓</span><span class="visually-hidden">Current</span></span></a></li></ul></div></template>
 <template id="askr-version-config" data-up="0"></template>
@@ -3816,9 +3904,13 @@ document.addEventListener('DOMContentLoaded', function () {
   "longTitle": "Interferometric Purcell Filter",
   "versions": [
     {
-      "label": "0.24.0",
+      "label": "0.25.0",
       "root": "./",
       "latest": true
+    },
+    {
+      "label": "0.24.0",
+      "root": "../v0.24.0/zh-TW/"
     },
     {
       "label": "0.23.2",
@@ -3835,10 +3927,6 @@ document.addEventListener('DOMContentLoaded', function () {
     {
       "label": "0.20.0",
       "root": "../v0.20.0/zh-TW/"
-    },
-    {
-      "label": "0.19.0",
-      "root": "../v0.19.0/zh-TW/"
     }
   ]
 }

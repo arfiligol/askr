@@ -2102,6 +2102,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#timeline-labels" id="toc-timeline-labels" class="nav-link" data-scroll-target="#timeline-labels">Write labels for people</a></li>
   <li><a href="#timeline-fields" id="toc-timeline-fields" class="nav-link" data-scroll-target="#timeline-fields">Fields of <code>askr-timeline/1</code></a></li>
   </ul></li>
+  <li><a href="#figure-kit" id="toc-figure-kit" class="nav-link" data-scroll-target="#figure-kit">FigureKit</a>
+  <ul class="collapse">
+  <li><a href="#tween" id="toc-tween" class="nav-link" data-scroll-target="#tween">Step tweening</a></li>
+  <li><a href="#field" id="toc-field" class="nav-link" data-scroll-target="#field">Vector field</a></li>
+  <li><a href="#oblique" id="toc-oblique" class="nav-link" data-scroll-target="#oblique">Oblique vectors</a></li>
+  </ul></li>
   <li><a href="#still-frames" id="toc-still-frames" class="nav-link" data-scroll-target="#still-frames">Still frames</a></li>
   <li><a href="#standalone" id="toc-standalone" class="nav-link" data-scroll-target="#standalone">Standalone HTML and portable files</a></li>
   </ul>
@@ -2175,15 +2181,20 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>The part is hidden until step <code>n</code> and keeps its space while hidden.</li>
 <li>At step <code>n</code> it fades in over <code>--askr-motion-base</code>, and the runtime sets <code>data-askr-reached</code> on it.</li>
 </ul></li>
+<li><code>data-askr-to="m"</code> hides the part after step <code>m</code>. Combine it with <code>data-askr-from</code> to keep a part on stage for a window of steps.</li>
+<li><code>data-askr-at="k"</code> shows the part only on step <code>k</code>. Use it when the same place holds a different sentence on each step.</li>
+<li><code>data-askr-focus="k"</code> keeps the part visible and sets <code>data-askr-current</code> on step <code>k</code>. Other focused parts dim, so the term being named stays bright.</li>
 <li>An empty <code>.fragment.askr-cue</code> adds a step and shows nothing itself.</li>
 </ul>
+<iframe class="askr-motion-example" src="motion-examples/index.html#/step-window" title="Step window example" loading="lazy" style="aspect-ratio: 16 / 9; border: 1px solid var(--qdk-border); border-radius: 6px; width: 100%;"></iframe>
+<p><a href="motion-examples/index.html#/step-window">Open this example full size</a></p>
 <p>For other changes, write CSS for a selector such as <code>[data-askr-step="2"] .term</code>. The same markup works in standalone HTML: use <code>&lt;div class="fragment askr-cue"&gt;&lt;/div&gt;</code> for each cue.</p>
 </section>
 <section id="wave-exercise" class="level2">
 <h2 class="anchored" data-anchor-id="wave-exercise">Change one angle in a reveal</h2>
 <ol type="1">
 <li><a href="waves/slides.html#/motion">Play the example</a>. Press the right arrow three times to reveal the sum, then rotate to 90° and 180°.</li>
-<li><a href="../documents/waves.zip">Download the project</a>, unzip it and run <code>quarto add arfiligol/askr@v0.24.0 --no-prompt</code> in the directory containing <code>_quarto.yml</code>.</li>
+<li><a href="../documents/waves.zip">Download the project</a>, unzip it and run <code>quarto add arfiligol/askr@v0.25.0 --no-prompt</code> in the directory containing <code>_quarto.yml</code>.</li>
 <li>Find the three <code>.askr-cue</code> fragments on the <code>#motion</code> slide in <code>slides/waves/index.qmd</code>. Each advances <code>step(k)</code> in the adjacent <code>interference.js</code>. Replace <code>[0,0,90,180]</code> with <code>[0,0,120,180]</code>.</li>
 <li>Run <code>quarto render</code> from the project root and open <code>_site/slides/waves/slides.html#/motion</code>. After the second press, expect 120° and an amplitude of 1.00 A. The third press should still give 0.00 A. Update the speaker notes to match the new angle.</li>
 </ol>
@@ -2315,14 +2326,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td><code>true</code> in print, with reduced motion, and in presenter previews.</td>
 </tr>
 <tr class="odd">
+<td><code>ctx.frozen</code></td>
+<td>Seconds from <code>?askr-time=</code> when that parameter is set and the view is not still; otherwise <code>null</code>.</td>
+</tr>
+<tr class="even">
 <td><code>ctx.reduced</code></td>
 <td><code>true</code> when the viewer asked for reduced motion.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>ctx.locale</code></td>
 <td><code>"en"</code> or <code>"zh-TW"</code>, read from <code>&lt;html lang&gt;</code>.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>ctx.color(name)</code></td>
 <td>The current value of a slide colour: <code>accent</code>, <code>text</code>, <code>muted</code>, <code>surface</code>, <code>line</code>, <code>bg</code> or <code>hl-1</code> to <code>hl-4</code>. Use it for canvas drawing; SVG and HTML can use the classes instead.</td>
 </tr>
@@ -2646,6 +2661,78 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>A record that breaks these rules stops the figure. The runtime logs the error, naming the field, for example <code>askr-timeline: events[3] needs a label</code>. The JSON must not contain the text <code>&lt;/script&gt;</code>.</p>
 </section>
 </section>
+<section id="figure-kit" class="level2">
+<h2 class="anchored" data-anchor-id="figure-kit">FigureKit</h2>
+<p>The Gallery’s flagship decks share <code>FigureKit</code> (<code>slides/deck-kit/figure-kit.js</code>) and <code>deck.css</code>. The npm package <code>askr-slides</code> ships the same two files, at the same version as the runtime:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode html code-with-copy"><code class="sourceCode html"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">link</span><span class="ot"> rel</span><span class="op">=</span><span class="st">"stylesheet"</span><span class="ot"> href</span><span class="op">=</span><span class="st">"https://cdn.jsdelivr.net/npm/askr-slides@0.25.0/dist/deck.css"</span><span class="dt">&gt;</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">script</span><span class="ot"> src</span><span class="op">=</span><span class="st">"https://cdn.jsdelivr.net/npm/askr-slides@0.25.0/dist/figure-kit.js"</span><span class="dt">&gt;&lt;/</span><span class="kw">script</span><span class="dt">&gt;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Load them after <code>askr-slides.js</code>. A Claude artifact may load only <code>cdn.jsdelivr.net/npm/</code>, so these URLs are the ones that work there. Colours come from Askr tokens and the <code>rf-*</code> / <code>askr-hl-*</code> classes; a figure does not hard-code a palette.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Function</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>canvas</code>, <code>svg</code>, <code>text</code>, <code>line</code>, <code>arrow</code></td>
+<td>Build an SVG figure that paints with <code>currentColor</code>.</td>
+</tr>
+<tr class="even">
+<td><code>timed(ctx, draw)</code></td>
+<td>Draw from the step and the seconds since that step began.</td>
+</tr>
+<tr class="odd">
+<td><code>scene(ctx, states, draw)</code></td>
+<td>Tween numeric states from step to step.</td>
+</tr>
+<tr class="even">
+<td><code>makeGrid</code>, <code>sampleField</code>, <code>fieldLines</code>, <code>fieldPlot</code></td>
+<td>Sample a regular <code>Ex</code>, <code>Ey</code> grid, seed equal-flux lines, draw arrows and an optional signed scalar backdrop.</td>
+</tr>
+<tr class="odd">
+<td><code>obliqueView</code>, <code>drawFloor</code>, <code>obliqueArrow</code>, <code>dropPerp</code>, <code>rightAngle</code></td>
+<td>An oblique floor with a vector, its drop and a right-angle mark.</td>
+</tr>
+<tr class="even">
+<td><code>blochView</code>, <code>drawBloch</code></td>
+<td>The Bloch-sphere view used by the Ramsey deck.</td>
+</tr>
+</tbody>
+</table>
+<section id="tween" class="level3">
+<h3 class="anchored" data-anchor-id="tween">Step tweening</h3>
+<iframe class="askr-motion-example" src="motion-examples/index.html#/tween" title="Step tweening example" loading="lazy" style="aspect-ratio: 16 / 9; border: 1px solid var(--qdk-border); border-radius: 6px; width: 100%;"></iframe>
+<p><a href="motion-examples/index.html#/tween">Open this example full size</a></p>
+<p>Write one numeric state per step. <code>scene</code> interpolates from the values on screen, including when you step backward. <code>draw(values, pageSeconds, step, stepSeconds)</code> receives page time separately, so a periodic motion does not restart when the step changes. Print, reduced motion and presenter previews snap to the target of that step.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="cf">return</span> FigureKit<span class="op">.</span><span class="fu">scene</span>(ctx<span class="op">,</span> [</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  { <span class="dt">amp</span><span class="op">:</span> <span class="fl">0.25</span><span class="op">,</span> <span class="dt">phase</span><span class="op">:</span> <span class="dv">0</span> }<span class="op">,</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>  { <span class="dt">amp</span><span class="op">:</span> <span class="dv">1</span><span class="op">,</span> <span class="dt">phase</span><span class="op">:</span> <span class="dv">0</span> }<span class="op">,</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>  { <span class="dt">amp</span><span class="op">:</span> <span class="dv">1</span><span class="op">,</span> <span class="dt">phase</span><span class="op">:</span> <span class="bu">Math</span><span class="op">.</span><span class="cn">PI</span> <span class="op">/</span> <span class="dv">2</span> }</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>]<span class="op">,</span> (state<span class="op">,</span> pageTime) <span class="kw">=&gt;</span> { <span class="co">/* draw */</span> })<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="field" class="level3">
+<h3 class="anchored" data-anchor-id="field">Vector field</h3>
+<iframe class="askr-motion-example" src="motion-examples/index.html#/field" title="Vector field example" loading="lazy" style="aspect-ratio: 16 / 9; border: 1px solid var(--qdk-border); border-radius: 6px; width: 100%;"></iframe>
+<p><a href="motion-examples/index.html#/field">Open this example full size</a></p>
+<p>Give <code>makeGrid</code> a function of <code>(x, y)</code> that returns <code>{ ex, ey, scalar }</code>. <code>fieldPlot</code> samples the grid bilinearly, draws arrows on a fixed lattice with length <code>√|E|</code> so weak regions stay visible, seeds field lines at equal flux on the boundary, and paints a signed scalar field to one <code>&lt;image&gt;</code> whose opacity can change without redrawing every cell.</p>
+<p>A standalone page that loads only <code>askr-slides</code> files is <a href="https://cdn.jsdelivr.net/npm/askr-slides@0.25.0/dist/field-example.html"><code>field-example.html</code></a> in the npm package. Its source is <code>packages/askr-slides/src/field-example.html</code>.</p>
+</section>
+<section id="oblique" class="level3">
+<h3 class="anchored" data-anchor-id="oblique">Oblique vectors</h3>
+<iframe class="askr-motion-example" src="motion-examples/index.html#/oblique" title="Oblique vector example" loading="lazy" style="aspect-ratio: 16 / 9; border: 1px solid var(--qdk-border); border-radius: 6px; width: 100%;"></iframe>
+<p><a href="motion-examples/index.html#/oblique">Open this example full size</a></p>
+<p><code>obliqueView</code> projects a floor with</p>
+<p><code>x = cx + S (u cos a − v sin a)</code>,<br>
+<code>y = cy − S · 0.4 (u sin a + v cos a) − S z</code>.</p>
+<p><code>obliqueAngle</code> swings <code>a</code> by 6° so the floor reads as three-dimensional. A still frame holds the base angle.</p>
+</section>
+</section>
 <section id="still-frames" class="level2">
 <h2 class="anchored" data-anchor-id="still-frames">Still frames</h2>
 <p>In these views no frame loop runs, and each figure draws its resting frame:</p>
@@ -2681,6 +2768,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tbody>
 </table>
 <p>To check a deck, read <code>data-askr-step</code> on each stage and <code>data-askr-motion-state</code> on each figure.</p>
+<p>Add <code>?askr-time=2.5</code> to freeze every moving figure at 2.5 seconds of its current step. Print, reduced motion and presenter previews still draw the resting frame. <code>FigureKit.timed</code> and <code>FigureKit.scene</code> honour <code>ctx.frozen</code>.</p>
 </section>
 <section id="standalone" class="level2">
 <h2 class="anchored" data-anchor-id="standalone">Standalone HTML and portable files</h2>
@@ -3807,7 +3895,7 @@ document.addEventListener('DOMContentLoaded', function () {
     </div>
   </div>
 </footer>
-<template id="askr-footer-credit"><span class="askr-footer-credit">Powered by <a href="https://arfiligol.github.io/askr/">Askr</a><span aria-hidden="true">·</span><a href="https://github.com/arfiligol/askr/releases/tag/v0.24.0" aria-label="Askr version 0.24.0">0.24.0</a></span></template>
+<template id="askr-footer-credit"><span class="askr-footer-credit">Powered by <a href="https://arfiligol.github.io/askr/">Askr</a><span aria-hidden="true">·</span><a href="https://github.com/arfiligol/askr/releases/tag/v0.25.0" aria-label="Askr version 0.25.0">0.25.0</a></span></template>
 <template id="askr-viewer-config" data-loop="true"></template>
 <template id="askr-language-config"><div class="askr-language-selector dropdown"><button class="askr-language-toggle dropdown-toggle" type="button" id="askr-language-toggle" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Language: English" title="Language: English"><svg aria-hidden="true" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg></button><ul class="dropdown-menu dropdown-menu-end askr-language-menu" aria-labelledby="askr-language-toggle" aria-label="Available languages"><li><a class="dropdown-item active" aria-current="true" data-askr-language-pair="same-path" href="/askr/" lang="en" hreflang="en"><span class="askr-language-label">English</span><span class="askr-language-marker"><span class="askr-language-check" aria-hidden="true">✓</span><span class="visually-hidden">Current</span></span></a></li><li><a class="dropdown-item" data-askr-language-pair="same-path" href="/askr/zh-TW/" lang="zh-TW" hreflang="zh-TW"><span class="askr-language-label">繁體中文</span><span class="askr-language-marker"></span></a></li></ul></div></template>
 <template id="askr-version-config" data-up="0"></template>
@@ -3816,9 +3904,13 @@ document.addEventListener('DOMContentLoaded', function () {
   "longTitle": "Interferometric Purcell Filter",
   "versions": [
     {
-      "label": "0.24.0",
+      "label": "0.25.0",
       "root": "/",
       "latest": true
+    },
+    {
+      "label": "0.24.0",
+      "root": "/v0.24.0/"
     },
     {
       "label": "0.23.2",
@@ -3835,10 +3927,6 @@ document.addEventListener('DOMContentLoaded', function () {
     {
       "label": "0.20.0",
       "root": "/v0.20.0/"
-    },
-    {
-      "label": "0.19.0",
-      "root": "/v0.19.0/"
     }
   ]
 }

@@ -1822,7 +1822,7 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>A title and three slides, one per tool, in English and Traditional Chinese; the <a href="../../slides/authoring-motion.html">Motion and time-lapse</a> guide embeds each one next to its source.</p>
+<p>A title and slides for the motion tools, in English and Traditional Chinese; the <a href="../../slides/authoring-motion.html">Motion and time-lapse</a> guide embeds each one next to its source.</p>
 <div class="askr-example-preview">
 <p><a href="../motion-examples/index.html" class="askr-example-play" title="Play the preview"><img src="../assets/examples/motion-examples-cover-en-light.webp" class="light-content img-fluid" alt=""><img src="../assets/examples/motion-examples-cover-en-dark.webp" class="dark-content img-fluid" alt=""></a></p>
 </div>
@@ -1834,6 +1834,10 @@ ul.task-list li input[type="checkbox"] {
 <ol type="1">
 <li><strong>Step stage</strong>: Energy moves between two terms</li>
 <li><strong>Scripted figure</strong>: A phasor and its shadow</li>
+<li><strong>Step window</strong>: A term stays for two steps</li>
+<li><strong>Tween</strong>: Amplitude, then phase</li>
+<li><strong>Field</strong>: One charge, then a pair</li>
+<li><strong>Oblique</strong>: A vector and its shadow on the floor</li>
 <li><strong>Timeline</strong>: Two problems from one round</li>
 </ol>
 </section>
@@ -3004,7 +3008,7 @@ document.addEventListener('DOMContentLoaded', function () {
   </div>
 </footer>
 <script src="../assets/examples.js"></script>
-<template id="askr-footer-credit"><span class="askr-footer-credit">Powered by <a href="https://arfiligol.github.io/askr/">Askr</a><span aria-hidden="true">·</span><a href="https://github.com/arfiligol/askr/releases/tag/v0.24.0" aria-label="Askr version 0.24.0">0.24.0</a></span></template>
+<template id="askr-footer-credit"><span class="askr-footer-credit">Powered by <a href="https://arfiligol.github.io/askr/">Askr</a><span aria-hidden="true">·</span><a href="https://github.com/arfiligol/askr/releases/tag/v0.25.0" aria-label="Askr version 0.25.0">0.25.0</a></span></template>
 <template id="askr-viewer-config" data-loop="true"></template>
 <template id="askr-language-config"><div class="askr-language-selector dropdown"><button class="askr-language-toggle dropdown-toggle" type="button" id="askr-language-toggle" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Language: English" title="Language: English"><svg aria-hidden="true" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg></button><ul class="dropdown-menu dropdown-menu-end askr-language-menu" aria-labelledby="askr-language-toggle" aria-label="Available languages"><li><a class="dropdown-item active" aria-current="true" data-askr-language-pair="same-path" href="/askr/" lang="en" hreflang="en"><span class="askr-language-label">English</span><span class="askr-language-marker"><span class="askr-language-check" aria-hidden="true">✓</span><span class="visually-hidden">Current</span></span></a></li><li><a class="dropdown-item" data-askr-language-pair="same-path" href="/askr/zh-TW/" lang="zh-TW" hreflang="zh-TW"><span class="askr-language-label">繁體中文</span><span class="askr-language-marker"></span></a></li></ul></div></template>
 <template id="askr-version-config" data-up="0"></template>
@@ -3013,9 +3017,13 @@ document.addEventListener('DOMContentLoaded', function () {
   "longTitle": "Interferometric Purcell Filter",
   "versions": [
     {
-      "label": "0.24.0",
+      "label": "0.25.0",
       "root": "/",
       "latest": true
+    },
+    {
+      "label": "0.24.0",
+      "root": "/v0.24.0/"
     },
     {
       "label": "0.23.2",
@@ -3032,10 +3040,6 @@ document.addEventListener('DOMContentLoaded', function () {
     {
       "label": "0.20.0",
       "root": "/v0.20.0/"
-    },
-    {
-      "label": "0.19.0",
-      "root": "/v0.19.0/"
     }
   ]
 }

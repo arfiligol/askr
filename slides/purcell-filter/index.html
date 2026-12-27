@@ -37,7 +37,7 @@
     }
     .display.math{display: block; text-align: center; margin: 0.5rem auto;}
   </style>
-  <link rel="stylesheet" href="../../site_libs/revealjs/dist/theme/quarto-4b5ea446c026db688ffc684571c9346d.css">
+  <link rel="stylesheet" href="../../site_libs/revealjs/dist/theme/quarto-bca0e3aa3c383478a6c8358ba2255149.css">
   <link rel="stylesheet" href="../deck-kit/deck.css">
   <link rel="stylesheet" href="assets/purcell-deck.css">
   <link href="../../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
@@ -1737,7 +1737,13 @@ I-LI CHIU
     // data-fragment-index count once; under ?print-pdf, the step of the printed
     // page, which is the last step when the PDF has one page per slide).
     // Descendants with data-askr-from="n" also get data-askr-reached once k >= n.
+    // data-askr-to="m" keeps a part until step m; data-askr-at="k" shows it only
+    // on step k; data-askr-focus="k" marks the current term with data-askr-current
+    // and dims the others. The three visibility attributes combine.
     // An empty `.fragment.askr-cue` advances a step without showing anything.
+    // ?askr-time=<seconds> freezes every figure at that second of its current
+    // step, for screenshots and checks; print, reduced motion and presenter
+    // previews still draw the resting frame.
     //
     // Scripted figures. window.AskrMotion.define(name, factory) gives every
     // [data-askr-motion="name"] element one instance, created the first time its
@@ -1772,6 +1778,13 @@ I-LI CHIU
       const presenterPreview = () => root.dataset.askrSlidesReceiver === "true";
       const stillView = () => printView() || reducedMotion.matches || presenterPreview();
       const slideOf = (element) => element.closest("section");
+      // Seconds into the current step, or null when the URL does not freeze time.
+      const frozenTime = () => {
+        const raw = new URLSearchParams(window.location.search).get("askr-time");
+        if (raw === null || raw === "") return null;
+        const value = Number(raw);
+        return Number.isFinite(value) && value >= 0 ? value : null;
+      };
 
       // Reveal marks the fragments of every step so far .visible, live and on each printed page.
       // Fragments that share a data-fragment-index form one step.
@@ -1781,11 +1794,24 @@ I-LI CHIU
         return steps.size;
       };
 
+      const reachedAt = (item, step) => {
+        const from = item.dataset.askrFrom;
+        const to = item.dataset.askrTo;
+        const at = item.dataset.askrAt;
+        if (from !== undefined && step < Number(from)) return false;
+        if (to !== undefined && step > Number(to)) return false;
+        if (at !== undefined && step !== Number(at)) return false;
+        return from !== undefined || to !== undefined || at !== undefined;
+      };
+
       const setStage = (stage) => {
         const step = stepOf(slideOf(stage));
         if (stage.dataset.askrStep !== String(step)) stage.dataset.askrStep = String(step);
-        for (const item of stage.querySelectorAll("[data-askr-from]")) {
-          item.toggleAttribute("data-askr-reached", step >= Number(item.dataset.askrFrom));
+        for (const item of stage.querySelectorAll("[data-askr-from], [data-askr-to], [data-askr-at]")) {
+          item.toggleAttribute("data-askr-reached", reachedAt(item, step));
+        }
+        for (const item of stage.querySelectorAll("[data-askr-focus]")) {
+          item.toggleAttribute("data-askr-current", step === Number(item.dataset.askrFocus));
         }
       };
 
@@ -1809,6 +1835,11 @@ I-LI CHIU
       // figure's slide is current and the view is not still.
       const frameLoop = (figure, callback) => {
         if (!figure.active || figure.still || figure.failed) return () => {};
+        const frozen = frozenTime();
+        if (frozen !== null) {
+          guard(figure, () => callback(frozen));
+          return () => {};
+        }
         let handle = 0;
         let origin = null;
         const tick = (now) => {
@@ -1832,6 +1863,7 @@ I-LI CHIU
         frame: (callback) => frameLoop(figure, callback),
         get reduced() { return reducedMotion.matches; },
         get still() { return figure.still; },
+        get frozen() { return figure.still ? null : frozenTime(); },
         get locale() { return root.lang.toLowerCase().startsWith("zh") ? "zh-TW" : "en"; }
       });
 

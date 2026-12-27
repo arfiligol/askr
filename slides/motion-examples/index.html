@@ -35,7 +35,8 @@
     }
     .display.math{display: block; text-align: center; margin: 0.5rem auto;}
   </style>
-  <link rel="stylesheet" href="../../site_libs/revealjs/dist/theme/quarto-4b5ea446c026db688ffc684571c9346d.css">
+  <link rel="stylesheet" href="../../site_libs/revealjs/dist/theme/quarto-bca0e3aa3c383478a6c8358ba2255149.css">
+  <link rel="stylesheet" href="../deck-kit/deck.css">
   <link rel="stylesheet" href="assets/examples.css">
   <link href="../../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="../../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
@@ -203,6 +204,79 @@
 </div>
 <div class="footer">
 <p>Scripted figure: <code>AskrMotion.define("phasor", …)</code>; the next step adds the shadow.</p>
+</div>
+</section>
+<section id="step-window" class="slide level3">
+<h3>A term stays for two steps</h3>
+<div data-askr-steps="">
+<p class="rf-equation">
+<span class="askr-hl-1" data-askr-focus="1"><span class="math inline">\(E_C\)</span></span> + <span class="askr-hl-2" data-askr-focus="2"><span class="math inline">\(E_L\)</span></span>
+</p>
+<p><span class="askr-hl-1" data-askr-from="1" data-askr-to="2">The capacitor term is on stage from the first step until the second.</span></p>
+<p><span data-askr-at="3">This sentence is only on the last step.</span></p>
+</div>
+<div class="fragment askr-cue">
+
+</div>
+<div class="fragment askr-cue">
+
+</div>
+<div class="fragment askr-cue">
+
+</div>
+<div class="footer">
+<p><code>data-askr-to</code>, <code>data-askr-at</code> and <code>data-askr-focus</code> bound a part to a window of steps.</p>
+</div>
+</section>
+<section id="tween" class="slide level3">
+<h3>Amplitude, then phase</h3>
+<div data-askr-steps="">
+<div data-askr-motion="tween-wave">
+
+</div>
+</div>
+<div class="fragment askr-cue">
+
+</div>
+<div class="fragment askr-cue">
+
+</div>
+<div class="footer">
+<p><code>FigureKit.scene</code> tweens the numeric state of each step. Page time keeps the small wobble continuous.</p>
+</div>
+</section>
+<section id="field" class="slide level3">
+<h3>One charge, then a pair</h3>
+<div data-askr-steps="">
+<div data-askr-motion="field-pair">
+
+</div>
+</div>
+<div class="fragment askr-cue">
+
+</div>
+<div class="fragment askr-cue">
+
+</div>
+<div class="footer">
+<p><code>FigureKit.fieldPlot</code> draws the scalar backdrop, arrows and equal-flux field lines.</p>
+</div>
+</section>
+<section id="oblique" class="slide level3">
+<h3>A vector and its shadow on the floor</h3>
+<div data-askr-steps="">
+<div data-askr-motion="oblique-split">
+
+</div>
+</div>
+<div class="fragment askr-cue">
+
+</div>
+<div class="fragment askr-cue">
+
+</div>
+<div class="footer">
+<p><code>FigureKit.obliqueView</code> draws the floor, the vector, the drop and the right-angle mark.</p>
 </div>
 </section>
 <section id="timeline" class="slide level3">
@@ -1523,7 +1597,13 @@
     // data-fragment-index count once; under ?print-pdf, the step of the printed
     // page, which is the last step when the PDF has one page per slide).
     // Descendants with data-askr-from="n" also get data-askr-reached once k >= n.
+    // data-askr-to="m" keeps a part until step m; data-askr-at="k" shows it only
+    // on step k; data-askr-focus="k" marks the current term with data-askr-current
+    // and dims the others. The three visibility attributes combine.
     // An empty `.fragment.askr-cue` advances a step without showing anything.
+    // ?askr-time=<seconds> freezes every figure at that second of its current
+    // step, for screenshots and checks; print, reduced motion and presenter
+    // previews still draw the resting frame.
     //
     // Scripted figures. window.AskrMotion.define(name, factory) gives every
     // [data-askr-motion="name"] element one instance, created the first time its
@@ -1558,6 +1638,13 @@
       const presenterPreview = () => root.dataset.askrSlidesReceiver === "true";
       const stillView = () => printView() || reducedMotion.matches || presenterPreview();
       const slideOf = (element) => element.closest("section");
+      // Seconds into the current step, or null when the URL does not freeze time.
+      const frozenTime = () => {
+        const raw = new URLSearchParams(window.location.search).get("askr-time");
+        if (raw === null || raw === "") return null;
+        const value = Number(raw);
+        return Number.isFinite(value) && value >= 0 ? value : null;
+      };
 
       // Reveal marks the fragments of every step so far .visible, live and on each printed page.
       // Fragments that share a data-fragment-index form one step.
@@ -1567,11 +1654,24 @@
         return steps.size;
       };
 
+      const reachedAt = (item, step) => {
+        const from = item.dataset.askrFrom;
+        const to = item.dataset.askrTo;
+        const at = item.dataset.askrAt;
+        if (from !== undefined && step < Number(from)) return false;
+        if (to !== undefined && step > Number(to)) return false;
+        if (at !== undefined && step !== Number(at)) return false;
+        return from !== undefined || to !== undefined || at !== undefined;
+      };
+
       const setStage = (stage) => {
         const step = stepOf(slideOf(stage));
         if (stage.dataset.askrStep !== String(step)) stage.dataset.askrStep = String(step);
-        for (const item of stage.querySelectorAll("[data-askr-from]")) {
-          item.toggleAttribute("data-askr-reached", step >= Number(item.dataset.askrFrom));
+        for (const item of stage.querySelectorAll("[data-askr-from], [data-askr-to], [data-askr-at]")) {
+          item.toggleAttribute("data-askr-reached", reachedAt(item, step));
+        }
+        for (const item of stage.querySelectorAll("[data-askr-focus]")) {
+          item.toggleAttribute("data-askr-current", step === Number(item.dataset.askrFocus));
         }
       };
 
@@ -1595,6 +1695,11 @@
       // figure's slide is current and the view is not still.
       const frameLoop = (figure, callback) => {
         if (!figure.active || figure.still || figure.failed) return () => {};
+        const frozen = frozenTime();
+        if (frozen !== null) {
+          guard(figure, () => callback(frozen));
+          return () => {};
+        }
         let handle = 0;
         let origin = null;
         const tick = (now) => {
@@ -1618,6 +1723,7 @@
         frame: (callback) => frameLoop(figure, callback),
         get reduced() { return reducedMotion.matches; },
         get still() { return figure.still; },
+        get frozen() { return figure.still ? null : frozenTime(); },
         get locale() { return root.lang.toLowerCase().startsWith("zh") ? "zh-TW" : "en"; }
       });
 
@@ -4718,7 +4824,9 @@
         }
       });
       </script>
+    <script src="../deck-kit/figure-kit.js"></script>
     <script src="assets/phasor.js"></script>
+    <script src="assets/figure-tools.js"></script>
     
 
 </body></html>

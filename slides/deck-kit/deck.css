@@ -45,7 +45,7 @@
 .reveal .rf-strong { font-weight: 650; }
 
 /* SVG groups that a step reveals fade like Askr's step parts. */
-.reveal svg [data-askr-from] { transition: opacity var(--askr-motion-base) var(--askr-motion-ease); }
+.reveal svg :is([data-askr-from], [data-askr-to], [data-askr-at], [data-askr-focus]) { transition: opacity var(--askr-motion-base) var(--askr-motion-ease); }
 
 /* The hint line under a figure: the source page and what is illustrative. */
 .reveal .rf-source {
