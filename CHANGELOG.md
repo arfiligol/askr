@@ -3,7 +3,7 @@
 User-visible package changes are recorded here. PR and GitHub Release summaries
 derive from these entries; an Unreleased entry is not a published release.
 
-## Unreleased
+## 0.25.0 — 2026-12-28
 
 ### Added
 
@@ -14,8 +14,11 @@ derive from these entries; an Unreleased entry is not a published release.
 - FigureKit can tween a numeric state from step to step, plot a vector field
   on a regular grid, and draw an oblique floor with a vector, its drop and a
   right-angle mark. See [Motion and time-lapse](https://arfiligol.github.io/askr/slides/authoring-motion.html#figure-kit).
-- A step stage accepts `data-askr-to`, `data-askr-at` and `data-askr-focus`,
-  and `?askr-time=` freezes a moving figure at one second of the current step.
+  The Motion pages show each of these tools, in English and Traditional Chinese.
+- A step stage accepts `data-askr-to`, `data-askr-at` and `data-askr-focus`:
+  a part can leave after a step, appear on one step, or stay bright on the
+  step that names it. `?askr-time=` freezes a moving figure at one second of
+  the current step.
 
 ## 0.24.0 — 2026-12-25
 

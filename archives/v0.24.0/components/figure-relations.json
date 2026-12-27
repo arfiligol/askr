@@ -1,0 +1,59 @@
+{
+  "nodes": [
+    {
+      "id": "figure",
+      "title": "Figures",
+      "categories": [
+        "Presentation"
+      ],
+      "tools": [
+        "Quarto"
+      ],
+      "href": "figures.html#concept-graph"
+    },
+    {
+      "id": "viewer",
+      "title": "Figure viewer",
+      "categories": [
+        "Presentation"
+      ],
+      "tools": [
+        "Askr"
+      ],
+      "href": "figures.html#mermaid-viewer"
+    },
+    {
+      "id": "prose",
+      "title": "Prose",
+      "categories": [
+        "Documents"
+      ],
+      "tools": [
+        "Quarto"
+      ],
+      "href": "prose.html"
+    },
+    {
+      "id": "legibility",
+      "title": "Label legibility",
+      "categories": [
+        "Presentation"
+      ],
+      "tools": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "figure",
+      "to": "viewer"
+    },
+    {
+      "from": "prose",
+      "to": "figure"
+    },
+    {
+      "from": "viewer",
+      "to": "legibility"
+    }
+  ]
+}
