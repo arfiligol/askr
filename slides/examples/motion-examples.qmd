@@ -3,7 +3,7 @@ title: Motion examples
 description: What does each of Askr's three motion tools look like on a real slide?
 ---
 
-A title and three slides, one per tool, in English and Traditional Chinese; the [Motion and time-lapse](../authoring-motion.qmd) guide embeds each one next to its source.
+A title and slides for the motion tools, in English and Traditional Chinese; the [Motion and time-lapse](../authoring-motion.qmd) guide embeds each one next to its source.
 
 ::: {.askr-example-preview}
 [![](../assets/examples/motion-examples-cover-en-light.webp){.light-content alt=""}![](../assets/examples/motion-examples-cover-en-dark.webp){.dark-content alt=""}](../motion-examples/index.html "Play the preview"){.askr-example-play}
@@ -19,7 +19,11 @@ A title and three slides, one per tool, in English and Traditional Chinese; the 
 
 1. **Step stage**: Energy moves between two terms
 2. **Scripted figure**: A phasor and its shadow
-3. **Timeline**: Two problems from one round
+3. **Step window**: A term stays for two steps
+4. **Tween**: Amplitude, then phase
+5. **Field**: One charge, then a pair
+6. **Oblique**: A vector and its shadow on the floor
+7. **Timeline**: Two problems from one round
 
 ## Askr features
 

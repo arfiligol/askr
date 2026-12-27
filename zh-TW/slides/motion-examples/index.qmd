@@ -6,13 +6,17 @@ format:
   askr-revealjs:
     slide-level: 3
     slide-number: c
-    css: assets/examples.css
+    css:
+      - ../deck-kit/deck.css
+      - assets/examples.css
     include-in-header:
       - text: |
           <link rel="alternate" hreflang="en" href="../../../slides/motion-examples/index.html">
     include-after-body:
       - text: |
+          <script src="../deck-kit/figure-kit.js"></script>
           <script src="assets/phasor.js"></script>
+          <script src="assets/figure-tools.js"></script>
 ---
 
 ### 能量在兩項之間移動 {#step-stage}
@@ -47,6 +51,84 @@ $$H=\class{askr-hl-1}{\frac{Q^2}{2C}}+\class{askr-hl-2}{\frac{\Phi^2}{2L}}$$
 
 ::: footer
 腳本圖形：`AskrMotion.define("phasor", …)`；下一步加上投影。
+:::
+
+### 一項只停留兩步 {#step-window}
+
+::: {data-askr-steps=""}
+<p class="rf-equation">
+[$E_C$]{.askr-hl-1 data-askr-focus="1"}
++
+[$E_L$]{.askr-hl-2 data-askr-focus="2"}
+</p>
+
+[電容這一項從第一步出現，到第二步為止。]{.askr-hl-1 data-askr-from="1" data-askr-to="2"}
+
+[這句話只在最後一步。]{data-askr-at="3"}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+`data-askr-to`、`data-askr-at` 與 `data-askr-focus` 把一部分限制在一段步驟裡。
+:::
+
+### 先振幅，再相位 {#tween}
+
+::: {data-askr-steps=""}
+::: {data-askr-motion="tween-wave"}
+:::
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+`FigureKit.scene` 在每一步的數值狀態之間補間。進頁後的時間讓小波連續。
+:::
+
+### 一個電荷，再來是一對 {#field}
+
+::: {data-askr-steps=""}
+::: {data-askr-motion="field-pair"}
+:::
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+`FigureKit.fieldPlot` 畫純量底色、箭頭與通量相同的場線。
+:::
+
+### 向量與它在地板上的影子 {#oblique}
+
+::: {data-askr-steps=""}
+::: {data-askr-motion="oblique-split"}
+:::
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: footer
+`FigureKit.obliqueView` 畫地板、向量、垂線與直角記號。
 :::
 
 ### 一輪工作中的兩個問題 {#timeline}

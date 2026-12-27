@@ -57,6 +57,10 @@ jobs:
         if: ${{ !cancelled() && steps.tools.outcome == 'success' }}
         run: python3 _scripts/check_js_syntax.py
 
+      - name: FigureKit math
+        if: ${{ !cancelled() && steps.tools.outcome == 'success' }}
+        run: node --test slides/deck-kit/figure-kit.test.mjs
+
       - name: Versions and asset hashes agree
         if: ${{ !cancelled() && steps.tools.outcome == 'success' }}
         run: python3 _scripts/check_consistency.py

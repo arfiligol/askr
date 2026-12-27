@@ -12,6 +12,8 @@ second runtime:
   pastes into a page (markup, styles and scripts), in the same order.
 - `askr-theme-init.js` is `slides-theme-init.html`, which runs in the head.
 - `artifact-template.html` is the HTML-authoring page, with the versions filled in.
+- `figure-kit.js` and `deck.css` are the Gallery figure helpers, copied from
+  `slides/deck-kit/` so a CDN-only page can draw the same figures.
 
 `dist/` is not committed: it is built from sources that are, so a copy in git
 could only go stale. The publish workflow and the browser check build it.
@@ -40,6 +42,7 @@ from askr_build import (
     PLOTLY_VERSION,
     QUARTO_VERSION,
     REVEAL_VERSION,
+    ROOT,
     SLIDE_FRAGMENTS,
     SLIDES_PACKAGE,
     THEME_INIT_FRAGMENT,
@@ -51,6 +54,9 @@ from prepare_slides_assets import npm_archive, validate_package
 
 DEFAULT_OUT = SLIDES_PACKAGE / "dist"
 TEMPLATE = SLIDES_PACKAGE / "src/artifact-template.html"
+FIGURE_KIT = ROOT / "slides/deck-kit/figure-kit.js"
+DECK_CSS = ROOT / "slides/deck-kit/deck.css"
+FIELD_EXAMPLE = SLIDES_PACKAGE / "src/field-example.html"
 # Licenses shipped with `dist/`, from files the repository already keeps; the
 # Reveal text comes from the pinned npm archive, like the HTML starter's.
 DIST_LICENSES = {
@@ -79,8 +85,10 @@ def main() -> None:
         libs = render_quarto_libs(Path(work))
         write_theme(libs, out)
         write_runtime(out)
+        write_figure_kit(out)
         write_licenses(out, args.npm_cache, Path(work))
         write_template(out, version)
+        write_field_example(out, version)
     verify(out, version)
     print_listing(out, version)
 
@@ -202,8 +210,13 @@ def write_runtime(out: Path) -> None:
 # ---- The page and notices ----
 
 
-def write_template(out: Path, version: str) -> None:
-    text = TEMPLATE.read_text(encoding="utf-8")
+def write_figure_kit(out: Path) -> None:
+    """Copy the Gallery figure helpers so a CDN-only page can load them."""
+    copy_required(FIGURE_KIT, out / "figure-kit.js")
+    copy_required(DECK_CSS, out / "deck.css")
+
+
+def fill_tokens(text: str, version: str) -> str:
     values = {
         "JSDELIVR": JSDELIVR_NPM,
         "ASKR_SLIDES_VERSION": version,
@@ -214,7 +227,21 @@ def write_template(out: Path, version: str) -> None:
     }
     for token, value in values.items():
         text = text.replace("{{" + token + "}}", value)
-    (out / "artifact-template.html").write_text(text, encoding="utf-8")
+    return text
+
+
+def write_template(out: Path, version: str) -> None:
+    (out / "artifact-template.html").write_text(
+        fill_tokens(TEMPLATE.read_text(encoding="utf-8"), version), encoding="utf-8"
+    )
+
+
+def write_field_example(out: Path, version: str) -> None:
+    """Fill the npm-only field animation page."""
+    (out / "field-example.html").write_text(
+        fill_tokens(FIELD_EXAMPLE.read_text(encoding="utf-8"), version),
+        encoding="utf-8",
+    )
 
 
 def write_licenses(out: Path, npm_cache: Path | None, work: Path) -> None:
@@ -241,7 +268,7 @@ pinned versions, from their own npm packages and under their own licenses.
 
 | Material in `dist/` | License | Notice | Source |
 | --- | --- | --- | --- |
-| Askr runtime and theme (`askr-slides.js`, `askr-theme-init.js`, `theme/askr-slides.css`) | MIT | `licenses/askr-mit.txt` | https://github.com/arfiligol/askr |
+| Askr runtime, theme and figure helpers (`askr-slides.js`, `askr-theme-init.js`, `theme/askr-slides.css`, `figure-kit.js`, `deck.css`) | MIT | `licenses/askr-mit.txt` | https://github.com/arfiligol/askr |
 | Theme CSS compiled by Quarto from Askr's SCSS on top of Quarto's Reveal.js {reveal} theme layer | MIT (Quarto, Reveal.js) | `licenses/quarto-mit.txt`, `licenses/reveal-mit.txt` | https://github.com/quarto-dev/quarto-cli, https://github.com/hakimel/reveal.js |
 | Source Sans Pro fonts (`theme/fonts/source-sans-pro/`, woff files and CSS from Reveal.js) | SIL OFL 1.1 | `licenses/source-sans-ofl.txt`, `theme/fonts/source-sans-pro/LICENSE` | https://github.com/adobe-fonts/source-sans |
 
@@ -260,6 +287,9 @@ def verify(out: Path, version: str) -> None:
         "askr-slides.js",
         "askr-theme-init.js",
         "artifact-template.html",
+        "field-example.html",
+        "figure-kit.js",
+        "deck.css",
         "theme/askr-slides.css",
         "theme/fonts/source-sans-pro/source-sans-pro.css",
         "NOTICES.md",
@@ -268,19 +298,20 @@ def verify(out: Path, version: str) -> None:
     missing = [name for name in required if not (out / name).is_file()]
     if missing:
         raise SystemExit(f"dist is missing: {', '.join(missing)}")
-    template = (out / "artifact-template.html").read_text(encoding="utf-8")
-    if "{{" in template:
-        raise SystemExit("artifact-template.html still has an unfilled {{token}}")
     pin = f"{JSDELIVR_NPM}askr-slides@{version}/dist/"
-    if pin not in template:
-        raise SystemExit(f"artifact-template.html does not load {pin}")
+    for name in ("artifact-template.html", "field-example.html"):
+        page = (out / name).read_text(encoding="utf-8")
+        if "{{" in page:
+            raise SystemExit(f"{name} still has an unfilled {{{{token}}}}")
+        if pin not in page:
+            raise SystemExit(f"{name} does not load {pin}")
     if "@import" in (out / "theme/askr-slides.css").read_text(encoding="utf-8").replace(
         '@import"./fonts/source-sans-pro/source-sans-pro.css"', ""
     ):
         raise SystemExit(
             "theme/askr-slides.css imports something beyond the bundled font"
         )
-    for script in ("askr-slides.js", "askr-theme-init.js"):
+    for script in ("askr-slides.js", "askr-theme-init.js", "figure-kit.js"):
         subprocess.run(["node", "--check", str(out / script)], check=True)
 
 

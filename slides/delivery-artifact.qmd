@@ -15,7 +15,7 @@ Choose this output when an audience will view the slides in Claude's artifact ga
    curl -fsSL -o talk-claude.html https://cdn.jsdelivr.net/npm/askr-slides@0.24.0/dist/artifact-template.html
    ```
 
-2. Read the template. Set the page description and update `<title>`. Replace the four `<section>` elements inside `.reveal .slides` with your content, keeping stable IDs, header paths, footer questions and speaker notes. Follow the [standalone HTML tutorial](authoring-html.qmd) for slide markup and [Motion and time-lapse](authoring-motion.qmd) for animation. Uncomment the pinned Plotly script if needed.
+2. Read the template. Set the page description and update `<title>`. Replace the four `<section>` elements inside `.reveal .slides` with your content, keeping stable IDs, header paths, footer questions and speaker notes. Follow the [standalone HTML tutorial](authoring-html.qmd) for slide markup and [Motion and time-lapse](authoring-motion.qmd) for animation. Uncomment the pinned Plotly script if needed. A figure that needs `FigureKit` also loads `dist/deck.css` and `dist/figure-kit.js` from the same `askr-slides` version; [`field-example.html`](https://cdn.jsdelivr.net/npm/askr-slides@0.24.0/dist/field-example.html) is a page that uses only those files.
 3. Keep Reveal.js, MathJax and Askr runtime references pinned to their CDN versions. Write the requested Quarto and offline sources separately using their respective tutorials. Package the offline source using the [offline workflow](delivery-portable.qmd#html-portable).
 4. Compare slide order, headings, equations, figures, notes and theme settings across the requested outputs. Test interactions in each supported viewer.
 

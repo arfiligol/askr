@@ -1,0 +1,128 @@
+<!doctype html>
+<!--
+  Askr slides field example. One small file; every library and FigureKit come
+  from pinned jsDelivr URLs of askr-slides, with no copied repository files.
+  Guide: https://arfiligol.github.io/askr/slides/authoring-motion.html
+-->
+<html lang="en" data-askr-palette="spring-glass" data-askr-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A field that becomes a dipole</title>
+  <link rel="stylesheet" href="{{JSDELIVR}}reveal.js@{{REVEAL_VERSION}}/dist/reset.css">
+  <link rel="stylesheet" href="{{JSDELIVR}}reveal.js@{{REVEAL_VERSION}}/dist/reveal.css">
+  <link rel="stylesheet" href="{{JSDELIVR}}askr-slides@{{ASKR_SLIDES_VERSION}}/dist/theme/askr-slides.css">
+  <link rel="stylesheet" href="{{JSDELIVR}}askr-slides@{{ASKR_SLIDES_VERSION}}/dist/deck.css">
+  <style>
+    .reveal .slides section.askr-html-slide > :is(p, ul, ol) { font-size: 24px; line-height: 1.35; }
+    #dipole .rf-figure { margin-top: 8px; }
+  </style>
+  <script src="{{JSDELIVR}}askr-slides@{{ASKR_SLIDES_VERSION}}/dist/askr-theme-init.js"></script>
+  <script>
+    window.MathJax = {
+      output: {
+        fontURL: "{{JSDELIVR}}@mathjax/mathjax-newcm-font@{{NEWCM_VERSION}}/chtml/woff2",
+        dynamicPrefix: "{{JSDELIVR}}@mathjax/mathjax-newcm-font@{{NEWCM_VERSION}}/chtml/dynamic"
+      },
+      tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["\\[", "\\]"]] },
+      options: {
+        ignoreHtmlClass: "tex2jax_ignore|aria-status",
+        menuOptions: { settings: { speech: false, braille: false } }
+      }
+    };
+  </script>
+  <script defer src="{{JSDELIVR}}mathjax@{{MATHJAX_VERSION}}/tex-chtml.js"></script>
+</head>
+<body>
+  <div class="reveal">
+    <div class="slides">
+      <section id="title-slide" data-id="title-slide" class="quarto-title-block center" data-askr-header='["Introduction"]'>
+        <h1 class="title">A field that becomes a dipole</h1>
+        <p class="subtitle">FigureKit from askr-slides, with no copied files</p>
+        <div class="quarto-title-authors">Askr</div>
+      </section>
+
+      <section id="dipole" data-id="dipole" class="slide level3 askr-html-slide" data-askr-header='["Fields"]'>
+        <h3>One charge, then a pair</h3>
+        <div data-askr-steps="">
+          <div class="rf-figure" data-askr-motion="dipole"></div>
+          <p class="rf-claim" data-askr-at="0">A single positive charge sends the field outward.</p>
+          <p class="rf-claim" data-askr-at="1">A negative charge draws the lines across to itself.</p>
+          <p class="rf-claim" data-askr-at="2">The pair is a dipole: the potential changes sign between them.</p>
+        </div>
+        <div class="fragment askr-cue"></div>
+        <div class="fragment askr-cue"></div>
+        <div class="footer">Where do the field lines end?</div>
+      </section>
+    </div>
+  </div>
+  <script src="{{JSDELIVR}}reveal.js@{{REVEAL_VERSION}}/dist/reveal.js"></script>
+  <script>
+    Reveal.initialize({
+      hash: true,
+      scrollActivationWidth: 0,
+      controls: false,
+      progress: false,
+      menu: false,
+      width: 1280,
+      height: 720,
+      margin: 0,
+      center: false,
+      transition: "none",
+      slideNumber: "c",
+      showSlideNumber: "all"
+    });
+  </script>
+  <script src="{{JSDELIVR}}askr-slides@{{ASKR_SLIDES_VERSION}}/dist/askr-slides.js"></script>
+  <script src="{{JSDELIVR}}askr-slides@{{ASKR_SLIDES_VERSION}}/dist/figure-kit.js"></script>
+  <script>
+    const kit = FigureKit;
+    const VIEW = { x0: -1.6, x1: 1.6, y0: -1.15, y1: 1.15 };
+    const charge = (x, y, q, px, py) => {
+      const dx = x - px;
+      const dy = y - py;
+      const r2 = dx * dx + dy * dy + 0.04;
+      const r = Math.sqrt(r2);
+      return { ex: q * dx / (r2 * r), ey: q * dy / (r2 * r), scalar: q / r };
+    };
+    const fieldOf = (state) => (x, y) => {
+      const a = charge(x, y, state.qa, state.xa, 0);
+      const b = charge(x, y, state.qb, state.xb, 0);
+      return { ex: a.ex + b.ex, ey: a.ey + b.ey, scalar: a.scalar + b.scalar };
+    };
+
+    AskrMotion.define("dipole", (host, ctx) => {
+      const root = kit.canvas(host, 980, 460, kit.say(ctx, {
+        en: "Electric field of one charge, then of a dipole",
+        "zh-TW": "一個電荷、再來是電偶極的電場"
+      }));
+      const plot = kit.fieldPlot(root, {
+        box: { left: 40, right: 940, top: 16, bottom: 444 },
+        window: VIEW,
+        arrows: 13,
+        lines: 20
+      });
+      const marks = kit.svg("g", {}, root);
+      const plus = kit.svg("circle", { r: 11, class: "rf-fill askr-hl-1" }, marks);
+      const minus = kit.svg("circle", { r: 11, class: "rf-fill askr-hl-3" }, marks);
+      const labelPlus = kit.text(marks, 0, 0, "+q", { class: "rf-label askr-hl-1", "text-anchor": "middle" });
+      const labelMinus = kit.text(marks, 0, 0, "−q", { class: "rf-label askr-hl-3", "text-anchor": "middle" });
+
+      const paint = (state) => {
+        const grid = kit.makeGrid(49, 37, VIEW, fieldOf(state));
+        plot.draw(grid, ctx, { opacity: 0.92 });
+        kit.set(plus, { cx: plot.px(state.xa), cy: plot.py(0) });
+        kit.set(minus, { cx: plot.px(state.xb), cy: plot.py(0), opacity: state.qb === 0 ? 0 : 1 });
+        kit.set(labelPlus, { x: plot.px(state.xa), y: plot.py(0) - 18 });
+        kit.set(labelMinus, { x: plot.px(state.xb), y: plot.py(0) - 18, opacity: state.qb === 0 ? 0 : 1 });
+      };
+
+      return kit.scene(ctx, [
+        { qa: 1, qb: 0, xa: 0, xb: 0.7 },
+        { qa: 1, qb: -1, xa: -0.55, xb: 0.55 },
+        { qa: 1, qb: -1, xa: -0.85, xb: 0.85 }
+      ], paint);
+    });
+  </script>
+</body>
+</html>

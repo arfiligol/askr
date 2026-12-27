@@ -15,7 +15,7 @@ description: 直接為 Claude 成品集撰寫簡報。
    curl -fsSL -o talk-claude.html https://cdn.jsdelivr.net/npm/askr-slides@0.24.0/dist/artifact-template.html
    ```
 
-2. 讀完樣板，填寫頁面描述並更新 `<title>`，再把 `.reveal .slides` 中的四個 `<section>` 換成自己的投影片，保留穩定的 ID、頁首路徑、頁尾問題與講者備註。投影片語法參考[獨立 HTML 教學](authoring-html.qmd)，動畫參考[動態與時間軸](authoring-motion.qmd)。需要 Plotly 時，啟用固定版本的腳本。
+2. 讀完樣板，填寫頁面描述並更新 `<title>`，再把 `.reveal .slides` 中的四個 `<section>` 換成自己的投影片，保留穩定的 ID、頁首路徑、頁尾問題與講者備註。投影片語法參考[獨立 HTML 教學](authoring-html.qmd)，動畫參考[動態與時間軸](authoring-motion.qmd)。需要 Plotly 時，啟用固定版本的腳本。圖形若需要 `FigureKit`，再從同一個 `askr-slides` 版本載入 `dist/deck.css` 與 `dist/figure-kit.js`；[`field-example.html`](https://cdn.jsdelivr.net/npm/askr-slides@0.24.0/dist/field-example.html) 是只用這些檔案的一頁。
 3. Reveal.js、MathJax 與 Askr runtime 維持固定版本的 CDN 網址。依各自的教學另外撰寫 Quarto 與離線來源，再依[離線流程](delivery-portable.qmd#html-portable)封裝。
 4. 比較各版本的投影片順序、標題、公式、圖表、備註與主題設定。在各自支援的檢視器測試互動。
 

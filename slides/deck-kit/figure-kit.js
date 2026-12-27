@@ -273,13 +273,19 @@ window.FigureKit = (() => {
   // ---- Figure lifecycle ----
   // A figure whose drawing depends only on the step and the seconds since the
   // step began. draw(step, seconds, still) must accept seconds = Infinity,
-  // which is the resting frame of that step.
+  // which is the resting frame of that step. ?askr-time= freezes seconds at
+  // that value of the current step.
   const timed = (ctx, draw, { onStep } = {}) => {
     let step = 0;
     let now = 0;
     let since = 0;
     let running = false;
-    const render = () => draw(step, ctx.still || !running ? Infinity : now - since, ctx.still);
+    const elapsed = () => {
+      if (ctx.still || !running) return Infinity;
+      if (ctx.frozen != null) return ctx.frozen;
+      return now - since;
+    };
+    const render = () => draw(step, elapsed(), ctx.still);
     return {
       start() {
         running = true;
@@ -433,12 +439,388 @@ window.FigureKit = (() => {
     return group;
   };
 
+  // Linear mix of two numeric trees. Missing keys keep the value they had.
+  const mixState = (from, to, u) => {
+    if (typeof to === "number") return lerp(typeof from === "number" ? from : to, to, u);
+    if (!to || typeof to !== "object") return u < 1 ? from : to;
+    const out = Array.isArray(to) ? [] : {};
+    for (const key of Object.keys(to)) out[key] = mixState(from?.[key], to[key], u);
+    return out;
+  };
+
+  // Step tweening. The author lists one numeric state per step; the tool
+  // interpolates from the state on screen. draw(values, pageSeconds, step,
+  // stepSeconds) gets page time separately so a periodic motion does not jump
+  // when the step changes. Still views snap to the target of that step.
+  const scene = (ctx, states, draw, { glide = 0.9, still = 1.1 } = {}) => {
+    let step = 0;
+    let now = 0;
+    let since = 0;
+    let moving = false;
+    let from = mixState(states[0], states[0], 1);
+    const goal = () => states[Math.min(step, states.length - 1)] ?? states[0];
+    const pageTime = () => {
+      if (ctx.still || !moving) return still;
+      if (ctx.frozen != null) return ctx.frozen;
+      return now;
+    };
+    const stepTime = () => {
+      if (ctx.still || !moving) return 1e6;
+      if (ctx.frozen != null) return ctx.frozen;
+      return now - since;
+    };
+    const value = () => {
+      const to = goal();
+      if (ctx.still || !moving) return mixState(to, to, 1);
+      const span = ctx.frozen != null ? ctx.frozen : now - since;
+      return mixState(from, to, easeInOut(span / glide));
+    };
+    const render = () => draw(value(), pageTime(), step, stepTime());
+    return {
+      start() {
+        moving = true;
+        now = since = step = 0;
+        from = mixState(states[0], states[0], 1);
+        ctx.frame((seconds) => {
+          now = seconds;
+          render();
+        });
+      },
+      step(next) {
+        if (next !== step) {
+          from = value();
+          since = ctx.frozen != null ? 0 : now;
+          step = next;
+        }
+        render();
+      },
+      stop() {
+        moving = false;
+        step = 0;
+        now = 0;
+        since = 0;
+        from = mixState(states[0], states[0], 1);
+      },
+      still: render,
+      redraw: render
+    };
+  };
+
+  // Regular grid: { nx, ny, x0, y0, x1, y1, ex, ey, scalar? }. Values sit on
+  // the nodes, row-major with x running fastest. y increases upward.
+  const gridNode = (grid, i, j) => j * grid.nx + i;
+  const locate = (grid, x, y) => {
+    const u = clamp((x - grid.x0) / (grid.x1 - grid.x0), 0, 1) * (grid.nx - 1);
+    const v = clamp((y - grid.y0) / (grid.y1 - grid.y0), 0, 1) * (grid.ny - 1);
+    const i = Math.min(grid.nx - 2, Math.floor(u));
+    const j = Math.min(grid.ny - 2, Math.floor(v));
+    return { i, j, u: u - i, v: v - j };
+  };
+  const sampleArray = (grid, values, x, y) => {
+    if (!values) return 0;
+    const { i, j, u, v } = locate(grid, x, y);
+    const a = values[gridNode(grid, i, j)];
+    const b = values[gridNode(grid, i + 1, j)];
+    const c = values[gridNode(grid, i + 1, j + 1)];
+    const d = values[gridNode(grid, i, j + 1)];
+    return a * (1 - u) * (1 - v) + b * u * (1 - v) + c * u * v + d * (1 - u) * v;
+  };
+  const sampleField = (grid, x, y) => {
+    const ex = sampleArray(grid, grid.ex, x, y);
+    const ey = sampleArray(grid, grid.ey, x, y);
+    return { ex, ey, mag: Math.hypot(ex, ey), scalar: sampleArray(grid, grid.scalar, x, y) };
+  };
+
+  const insideGrid = (grid, x, y, pad = 0) =>
+    x >= grid.x0 + pad && x <= grid.x1 - pad && y >= grid.y0 + pad && y <= grid.y1 - pad;
+
+  // Equal-flux seeds on the boundary, then traces both ways along the field.
+  const fieldLines = (grid, { count = 18, step = 0.04, maxSteps = 800 } = {}) => {
+    const { x0, y0, x1, y1 } = grid;
+    const pieces = [];
+    const walk = (ax, ay, bx, by, nx, ny) => {
+      const length = Math.hypot(bx - ax, by - ay);
+      const parts = Math.max(8, Math.round(length / step));
+      for (let p = 0; p < parts; p += 1) {
+        const t = (p + 0.5) / parts;
+        const x = ax + (bx - ax) * t;
+        const y = ay + (by - ay) * t;
+        const sample = sampleField(grid, x, y);
+        pieces.push({ x, y, flux: Math.max(0, sample.ex * nx + sample.ey * ny) * (length / parts) });
+      }
+    };
+    walk(x0, y0, x1, y0, 0, -1);
+    walk(x1, y0, x1, y1, 1, 0);
+    walk(x1, y1, x0, y1, 0, 1);
+    walk(x0, y1, x0, y0, -1, 0);
+    const total = pieces.reduce((sum, piece) => sum + piece.flux, 0);
+    const seeds = [];
+    if (total > 0) {
+      let running = 0;
+      let next = total / count / 2;
+      for (const piece of pieces) {
+        while (running + piece.flux >= next && seeds.length < count) {
+          seeds.push(piece);
+          next += total / count;
+        }
+        running += piece.flux;
+      }
+    }
+    const trace = (x, y, sign) => {
+      const points = [[x, y]];
+      for (let k = 0; k < maxSteps; k += 1) {
+        const here = sampleField(grid, x, y);
+        if (here.mag < 1e-12) break;
+        const hx = x + (sign * step * here.ex) / here.mag / 2;
+        const hy = y + (sign * step * here.ey) / here.mag / 2;
+        const mid = sampleField(grid, hx, hy);
+        const mag = mid.mag || here.mag;
+        const nx = x + (sign * step * mid.ex) / mag;
+        const ny = y + (sign * step * mid.ey) / mag;
+        if (!insideGrid(grid, nx, ny)) {
+          points.push([
+            clamp(nx, grid.x0, grid.x1),
+            clamp(ny, grid.y0, grid.y1)
+          ]);
+          break;
+        }
+        x = nx;
+        y = ny;
+        points.push([x, y]);
+      }
+      return points;
+    };
+    return seeds.map((seed) => {
+      const back = trace(seed.x, seed.y, -1).reverse();
+      const forward = trace(seed.x, seed.y, 1);
+      return { points: [...back, ...forward.slice(1)] };
+    });
+  };
+
+  const parseRgb = (css) => {
+    const hex = /^#([0-9a-f]{6})$/i.exec(String(css).trim());
+    if (hex) {
+      const n = Number.parseInt(hex[1], 16);
+      return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+    }
+    const rgb = /rgba?\(\s*([\d.]+)\s*,\s*([\d.]+)\s*,\s*([\d.]+)/i.exec(css);
+    return rgb ? [Number(rgb[1]), Number(rgb[2]), Number(rgb[3])] : [128, 128, 128];
+  };
+  const mixRgb = (a, b, u) => a.map((c, i) => Math.round(c + (b[i] - c) * u));
+
+  // Paint a signed scalar field once to a canvas, then keep it as an <image>
+  // so a later frame only changes opacity.
+  const paintScalar = (grid, ctx, { width = 240, height = 240, strength = 0.55 } = {}) => {
+    const canvas = document.createElement("canvas");
+    canvas.width = width;
+    canvas.height = height;
+    const g = canvas.getContext("2d");
+    const image = g.createImageData(width, height);
+    const bg = parseRgb(ctx.color("bg") || "#ffffff");
+    const plus = parseRgb(ctx.color("hl-1") || "#357C3A");
+    const minus = parseRgb(ctx.color("hl-3") || "#B45309");
+    let peak = 1e-12;
+    if (grid.scalar) {
+      for (const value of grid.scalar) peak = Math.max(peak, Math.abs(value));
+    }
+    for (let row = 0; row < height; row += 1) {
+      const y = grid.y1 - ((row + 0.5) / height) * (grid.y1 - grid.y0);
+      for (let col = 0; col < width; col += 1) {
+        const x = grid.x0 + ((col + 0.5) / width) * (grid.x1 - grid.x0);
+        const value = sampleArray(grid, grid.scalar, x, y) / peak;
+        const tone = value >= 0 ? mixRgb(bg, plus, strength * value) : mixRgb(bg, minus, strength * -value);
+        const i = (row * width + col) * 4;
+        image.data[i] = tone[0];
+        image.data[i + 1] = tone[1];
+        image.data[i + 2] = tone[2];
+        image.data[i + 3] = 255;
+      }
+    }
+    g.putImageData(image, 0, 0);
+    return canvas.toDataURL("image/png");
+  };
+
+  // A vector-field plot in a box. Call draw(grid, ctx, options) each frame.
+  const fieldPlot = (parent, { box, window: view, arrows = 11, lines = 16 } = {}) => {
+    const group = svg("g", { class: "rf-field" }, parent);
+    const backdrop = svg("image", {
+      x: box.left, y: box.top, width: box.right - box.left, height: box.bottom - box.top,
+      preserveAspectRatio: "none"
+    }, group);
+    const lineLayer = svg("g", { class: "rf-text" }, group);
+    const arrowLayer = svg("g", { class: "rf-accent" }, group);
+    const px = (x) => lerp(box.left, box.right, (x - view.x0) / (view.x1 - view.x0));
+    const py = (y) => lerp(box.bottom, box.top, (y - view.y0) / (view.y1 - view.y0));
+    let painted = "";
+    const draw = (grid, ctx, { opacity = 1, showArrows = true, showLines = true, showScalar = true } = {}) => {
+      if (showScalar && grid.scalar) {
+        const mid = grid.scalar[(grid.scalar.length / 2) | 0];
+        const key = `${ctx.color("bg")}|${ctx.color("hl-1")}|${ctx.color("hl-3")}|${grid.nx}x${grid.ny}|${grid.scalar[0]}|${mid}|${grid.scalar[grid.scalar.length - 1]}`;
+        if (key !== painted) {
+          painted = key;
+          set(backdrop, { href: paintScalar(grid, ctx) });
+        }
+        set(backdrop, { opacity });
+      } else {
+        set(backdrop, { opacity: 0 });
+      }
+      lineLayer.replaceChildren();
+      arrowLayer.replaceChildren();
+      if (showLines) {
+        for (const line of fieldLines(grid, { count: lines })) {
+          const d = polyline(line.points.map(([x, y]) => [px(x), py(y)]));
+          svg("path", { d, class: "rf-stroke", "stroke-width": 1.4, opacity: 0.78 }, lineLayer);
+        }
+      }
+      if (showArrows) {
+        let peak = 1e-12;
+        const spots = [];
+        for (let j = 0; j < arrows; j += 1) {
+          for (let i = 0; i < arrows; i += 1) {
+            const x = lerp(view.x0, view.x1, (i + 0.5) / arrows);
+            const y = lerp(view.y0, view.y1, (j + 0.5) / arrows);
+            const sample = sampleField(grid, x, y);
+            peak = Math.max(peak, sample.mag);
+            spots.push({ x, y, sample });
+          }
+        }
+        const span = Math.min(box.right - box.left, box.bottom - box.top) / arrows;
+        for (const { x, y, sample } of spots) {
+          if (sample.mag < 1e-12) continue;
+          const length = span * 0.72 * Math.sqrt(sample.mag / peak);
+          const angle = Math.atan2(-sample.ey, sample.ex);
+          const x1 = px(x) + length * Math.cos(angle);
+          const y1 = py(y) + length * Math.sin(angle);
+          svg("path", {
+            d: `M${px(x).toFixed(1)} ${py(y).toFixed(1)} L${x1.toFixed(1)} ${y1.toFixed(1)} ${head(x1, y1, angle, Math.min(7, length * 0.55))}`,
+            class: "rf-stroke",
+            "stroke-width": 1.6
+          }, arrowLayer);
+        }
+      }
+    };
+    return { group, draw, px, py };
+  };
+
+  // Build a regular grid from a function of (x, y).
+  const makeGrid = (nx, ny, view, field) => {
+    const grid = {
+      nx, ny, x0: view.x0, y0: view.y0, x1: view.x1, y1: view.y1,
+      ex: new Float64Array(nx * ny),
+      ey: new Float64Array(nx * ny),
+      scalar: new Float64Array(nx * ny)
+    };
+    for (let j = 0; j < ny; j += 1) {
+      const y = lerp(view.y0, view.y1, ny === 1 ? 0 : j / (ny - 1));
+      for (let i = 0; i < nx; i += 1) {
+        const x = lerp(view.x0, view.x1, nx === 1 ? 0 : i / (nx - 1));
+        const sample = field(x, y);
+        const k = gridNode(grid, i, j);
+        grid.ex[k] = sample.ex;
+        grid.ey[k] = sample.ey;
+        grid.scalar[k] = sample.scalar ?? 0;
+      }
+    }
+    return grid;
+  };
+
+  // Oblique floor: x = cx + S (u cos a − v sin a),
+  // y = cy − S · tilt · (u sin a + v cos a) − S z.
+  const obliqueView = ({ cx, cy, scale: unit, azimuth = 28, tilt = 0.4 }) => {
+    const project = (u, v, z = 0, angle = azimuth) => {
+      const a = (angle * Math.PI) / 180;
+      return [
+        cx + unit * (u * Math.cos(a) - v * Math.sin(a)),
+        cy - unit * tilt * (u * Math.sin(a) + v * Math.cos(a)) - unit * z
+      ];
+    };
+    return { cx, cy, scale: unit, azimuth, tilt, project };
+  };
+
+  const drawFloor = (parent, view, { u0 = -1.2, u1 = 1.2, v0 = -1.2, v1 = 1.2, step = 0.4, angle } = {}) => {
+    const group = svg("g", { class: "rf-muted" }, parent);
+    const at = (u, v, z = 0) => view.project(u, v, z, angle ?? view.azimuth);
+    for (let u = u0; u <= u1 + 1e-9; u += step) {
+      const [x0, y0] = at(u, v0);
+      const [x1, y1] = at(u, v1);
+      line(group, x0, y0, x1, y1, { "stroke-width": 1.1, opacity: 0.7 });
+    }
+    for (let v = v0; v <= v1 + 1e-9; v += step) {
+      const [x0, y0] = at(u0, v);
+      const [x1, y1] = at(u1, v);
+      line(group, x0, y0, x1, y1, { "stroke-width": 1.1, opacity: 0.7 });
+    }
+    const origin = at(0, 0, 0);
+    const axis = (u, v, z, label, dx, dy) => {
+      const tip = at(u, v, z);
+      line(group, origin[0], origin[1], tip[0], tip[1], { class: "rf-stroke rf-text", "stroke-width": 1.4 });
+      if (label) text(group, tip[0] + dx, tip[1] + dy, label, { "text-anchor": "middle" });
+    };
+    axis(u1, 0, 0, "*u*", 12, 14);
+    axis(0, v1, 0, "*v*", 14, 6);
+    axis(0, 0, 1.15, "*z*", 0, -10);
+    return group;
+  };
+
+  const obliqueArrow = (parent, view, { className = "rf-accent", width = 3 } = {}) => {
+    const shaft = arrow(parent, { class: `rf-stroke ${className}`, "stroke-width": width });
+    return {
+      to(u, v, z, angle) {
+        const [x0, y0] = view.project(0, 0, 0, angle ?? view.azimuth);
+        const [x1, y1] = view.project(u, v, z, angle ?? view.azimuth);
+        shaft.to(x0, y0, x1, y1);
+        return [x1, y1];
+      }
+    };
+  };
+
+  const dropPerp = (parent, view, { className = "rf-muted" } = {}) => {
+    const stem = line(parent, 0, 0, 0, 0, { class: `rf-stroke ${className}`, "stroke-width": 1.5, "stroke-dasharray": "4 5" });
+    return {
+      to(u, v, z, angle) {
+        const [x0, y0] = view.project(u, v, z, angle ?? view.azimuth);
+        const [x1, y1] = view.project(u, v, 0, angle ?? view.azimuth);
+        set(stem, { x1: x0, y1: y0, x2: x1, y2: y1 });
+      }
+    };
+  };
+
+  const rightAngle = (parent, view, { size = 0.16, className = "rf-text" } = {}) => {
+    const mark = svg("path", { class: `rf-stroke ${className}`, "stroke-width": 1.6 }, parent);
+    return {
+      to(u, v, angle) {
+        const a = angle ?? view.azimuth;
+        const p0 = view.project(u, v, 0, a);
+        const pu = view.project(u + size * Math.sign(u || 1), v, 0, a);
+        const pz = view.project(u, v, size, a);
+        const ux = pu[0] - p0[0];
+        const uy = pu[1] - p0[1];
+        const zx = pz[0] - p0[0];
+        const zy = pz[1] - p0[1];
+        const ul = Math.hypot(ux, uy) || 1;
+        const zl = Math.hypot(zx, zy) || 1;
+        const s = 12;
+        set(mark, {
+          d: `M${(p0[0] + (s * ux) / ul).toFixed(1)} ${(p0[1] + (s * uy) / ul).toFixed(1)} L${(p0[0] + (s * ux) / ul + (s * zx) / zl).toFixed(1)} ${(p0[1] + (s * uy) / ul + (s * zy) / zl).toFixed(1)} L${(p0[0] + (s * zx) / zl).toFixed(1)} ${(p0[1] + (s * zy) / zl).toFixed(1)}`
+        });
+      }
+    };
+  };
+
+  // Gentle azimuth oscillation, frozen at 0 in a still view.
+  const obliqueAngle = (ctx, seconds, { base = 28, swing = 6, period = 8 } = {}) => {
+    if (ctx.still || !Number.isFinite(seconds)) return base;
+    return base + swing * Math.sin((TURN * seconds) / period);
+  };
+
   return {
     TURN, set, svg, canvas, text, write, say, line, polyline, head,
     clamp, lerp, easeOut, easeInOut, duration, random, keepKeys, SLIDER_KEYS,
     dot, cross, scale, norm, unit, rotate, evolve,
     blochView, blochCurve, circlePoints, drawBloch, blochArrow, timed, loop, cover,
     complex, add, subtract, times, divide, abs, phase, polar,
-    trim, axes, power, scientific, sample, dots, plane, arrow, marker
+    trim, axes, power, scientific, sample, dots, plane, arrow, marker,
+    mixState, scene, sampleField, fieldLines, makeGrid, fieldPlot, paintScalar,
+    obliqueView, drawFloor, obliqueArrow, dropPerp, rightAngle, obliqueAngle
   };
 })();

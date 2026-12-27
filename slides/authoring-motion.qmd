@@ -46,7 +46,16 @@ The attributes work like this:
 - `data-askr-from="n"` marks a part inside the container.
   - The part is hidden until step `n` and keeps its space while hidden.
   - At step `n` it fades in over `--askr-motion-base`, and the runtime sets `data-askr-reached` on it.
+- `data-askr-to="m"` hides the part after step `m`. Combine it with `data-askr-from` to keep a part on stage for a window of steps.
+- `data-askr-at="k"` shows the part only on step `k`. Use it when the same place holds a different sentence on each step.
+- `data-askr-focus="k"` keeps the part visible and sets `data-askr-current` on step `k`. Other focused parts dim, so the term being named stays bright.
 - An empty `.fragment.askr-cue` adds a step and shows nothing itself.
+
+```{=html}
+<iframe class="askr-motion-example" src="motion-examples/index.html#/step-window" title="Step window example" loading="lazy" style="aspect-ratio: 16 / 9; border: 1px solid var(--qdk-border); border-radius: 6px; width: 100%;"></iframe>
+```
+
+[Open this example full size](motion-examples/index.html#/step-window)
 
 For other changes, write CSS for a selector such as `[data-askr-step="2"] .term`. The same markup works in standalone HTML: use `<div class="fragment askr-cue"></div>` for each cue.
 
@@ -109,6 +118,7 @@ The `ctx` object gives a figure what it needs from the runtime:
 |---|---|
 | `ctx.frame(callback)` | Starts a frame loop. `callback(seconds)` receives the seconds since the loop started. The loop runs only while the slide is current and the view is not still. It returns a function that cancels it. |
 | `ctx.still` | `true` in print, with reduced motion, and in presenter previews. |
+| `ctx.frozen` | Seconds from `?askr-time=` when that parameter is set and the view is not still; otherwise `null`. |
 | `ctx.reduced` | `true` when the viewer asked for reduced motion. |
 | `ctx.locale` | `"en"` or `"zh-TW"`, read from `<html lang>`. |
 | `ctx.color(name)` | The current value of a slide colour: `accent`, `text`, `muted`, `surface`, `line`, `bg` or `hl-1` to `hl-4`. Use it for canvas drawing; SVG and HTML can use the classes instead. |
@@ -255,6 +265,71 @@ This minimal record comes from the same GitHub records as the example above. It 
 
 A record that breaks these rules stops the figure. The runtime logs the error, naming the field, for example `askr-timeline: events[3] needs a label`. The JSON must not contain the text `</script>`.
 
+## FigureKit {#figure-kit}
+
+The Gallery's flagship decks share `FigureKit` (`slides/deck-kit/figure-kit.js`) and `deck.css`. The npm package `askr-slides` ships the same two files, at the same version as the runtime:
+
+```html
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/askr-slides@0.24.0/dist/deck.css">
+<script src="https://cdn.jsdelivr.net/npm/askr-slides@0.24.0/dist/figure-kit.js"></script>
+```
+
+Load them after `askr-slides.js`. A Claude artifact may load only `cdn.jsdelivr.net/npm/`, so these URLs are the ones that work there. Colours come from Askr tokens and the `rf-*` / `askr-hl-*` classes; a figure does not hard-code a palette.
+
+| Function | What it does |
+|---|---|
+| `canvas`, `svg`, `text`, `line`, `arrow` | Build an SVG figure that paints with `currentColor`. |
+| `timed(ctx, draw)` | Draw from the step and the seconds since that step began. |
+| `scene(ctx, states, draw)` | Tween numeric states from step to step. |
+| `makeGrid`, `sampleField`, `fieldLines`, `fieldPlot` | Sample a regular `Ex`, `Ey` grid, seed equal-flux lines, draw arrows and an optional signed scalar backdrop. |
+| `obliqueView`, `drawFloor`, `obliqueArrow`, `dropPerp`, `rightAngle` | An oblique floor with a vector, its drop and a right-angle mark. |
+| `blochView`, `drawBloch` | The Bloch-sphere view used by the Ramsey deck. |
+
+### Step tweening {#tween}
+
+```{=html}
+<iframe class="askr-motion-example" src="motion-examples/index.html#/tween" title="Step tweening example" loading="lazy" style="aspect-ratio: 16 / 9; border: 1px solid var(--qdk-border); border-radius: 6px; width: 100%;"></iframe>
+```
+
+[Open this example full size](motion-examples/index.html#/tween)
+
+Write one numeric state per step. `scene` interpolates from the values on screen, including when you step backward. `draw(values, pageSeconds, step, stepSeconds)` receives page time separately, so a periodic motion does not restart when the step changes. Print, reduced motion and presenter previews snap to the target of that step.
+
+```js
+return FigureKit.scene(ctx, [
+  { amp: 0.25, phase: 0 },
+  { amp: 1, phase: 0 },
+  { amp: 1, phase: Math.PI / 2 }
+], (state, pageTime) => { /* draw */ });
+```
+
+### Vector field {#field}
+
+```{=html}
+<iframe class="askr-motion-example" src="motion-examples/index.html#/field" title="Vector field example" loading="lazy" style="aspect-ratio: 16 / 9; border: 1px solid var(--qdk-border); border-radius: 6px; width: 100%;"></iframe>
+```
+
+[Open this example full size](motion-examples/index.html#/field)
+
+Give `makeGrid` a function of `(x, y)` that returns `{ ex, ey, scalar }`. `fieldPlot` samples the grid bilinearly, draws arrows on a fixed lattice with length `√|E|` so weak regions stay visible, seeds field lines at equal flux on the boundary, and paints a signed scalar field to one `<image>` whose opacity can change without redrawing every cell.
+
+A standalone page that loads only `askr-slides` files is [`field-example.html`](https://cdn.jsdelivr.net/npm/askr-slides@0.24.0/dist/field-example.html) in the npm package. Its source is `packages/askr-slides/src/field-example.html`.
+
+### Oblique vectors {#oblique}
+
+```{=html}
+<iframe class="askr-motion-example" src="motion-examples/index.html#/oblique" title="Oblique vector example" loading="lazy" style="aspect-ratio: 16 / 9; border: 1px solid var(--qdk-border); border-radius: 6px; width: 100%;"></iframe>
+```
+
+[Open this example full size](motion-examples/index.html#/oblique)
+
+`obliqueView` projects a floor with
+
+`x = cx + S (u cos a − v sin a)`,  
+`y = cy − S · 0.4 (u sin a + v cos a) − S z`.
+
+`obliqueAngle` swings `a` by 6° so the floor reads as three-dimensional. A still frame holds the base angle.
+
 ## Still frames {#still-frames}
 
 In these views no frame loop runs, and each figure draws its resting frame:
@@ -267,6 +342,8 @@ In these views no frame loop runs, and each figure draws its resting frame:
 | Overview and scroll view | Each slide's own step | `still()` for figures off the current slide; the current slide still moves |
 
 To check a deck, read `data-askr-step` on each stage and `data-askr-motion-state` on each figure.
+
+Add `?askr-time=2.5` to freeze every moving figure at 2.5 seconds of its current step. Print, reduced motion and presenter previews still draw the resting frame. `FigureKit.timed` and `FigureKit.scene` honour `ctx.frozen`.
 
 ## Standalone HTML and portable files {#standalone}
 
