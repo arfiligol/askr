@@ -1,2 +1,6 @@
 /* Larger text for the step stage, so the example reads well when embedded in the guide. */
 .reveal #step-stage [data-askr-steps] { font-size: 1.35em; margin-top: 36px; }
+.reveal #step-window [data-askr-steps] { font-size: 1.2em; margin-top: 28px; }
+.reveal #tween .rf-canvas,
+.reveal #field .rf-canvas,
+.reveal #oblique .rf-canvas { margin: 8px auto 0; }

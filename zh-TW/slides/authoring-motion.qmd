@@ -52,14 +52,23 @@ $$H=\class{askr-hl-1}{\frac{Q^2}{2C}}+\class{askr-hl-2}{\frac{\Phi^2}{2L}}$$
 - `data-askr-from="n"` 標出容器裡的一部分。
   - 第 `n` 步之前，這部分隱藏，但保留位置。
   - 到第 `n` 步時，它在 `--askr-motion-base` 時間內淡入，runtime 也會在它上面加上 `data-askr-reached`。
+- `data-askr-to="m"` 在第 `m` 步之後隱藏這部分。和 `data-askr-from` 一起用，就能讓它只停在一段步驟裡。
+- `data-askr-at="k"` 只在第 `k` 步顯示這部分。同一個位置每一步換一句話時用它。
+- `data-askr-focus="k"` 讓這部分一直看得到，並在第 `k` 步加上 `data-askr-current`。其他被標出的部分會變淡，正在講的那一項保持清楚。
 - 空的 `.fragment.askr-cue` 只推進一步，本身不顯示任何內容。
+
+```{=html}
+<iframe class="askr-motion-example" src="motion-examples/index.html#/step-window" title="步驟範圍範例" loading="lazy" style="aspect-ratio: 16 / 9; border: 1px solid var(--qdk-border); border-radius: 6px; width: 100%;"></iframe>
+```
+
+[以完整大小開啟這個例子](motion-examples/index.html#/step-window)
 
 其他變化可以寫 CSS，例如選取 `[data-askr-step="2"] .term`。在獨立 HTML 中用法相同，每個 cue 寫成 `<div class="fragment askr-cue"></div>`。
 
 ## 練習改變第二步的角度 {#wave-exercise}
 
 1. [播放範例](waves/slides.html#/motion)，按三次右方向鍵。先看到合成波，再看到相位差變成 90°、180°。
-2. [下載教材](../documents/waves.zip)，解壓縮後在含有 `_quarto.yml` 的目錄執行 `quarto add arfiligol/askr@v0.24.0 --no-prompt`。
+2. [下載教材](../documents/waves.zip)，解壓縮後在含有 `_quarto.yml` 的目錄執行 `quarto add arfiligol/askr@v0.25.0 --no-prompt`。
 3. 在 `zh-TW/slides/waves/index.qmd` 的 `#motion` 投影片找到三個 `.askr-cue`。它們依序觸發同一資料夾裡 `interference.js` 的 `step(k)`。把 `[0,0,90,180]` 改為 `[0,0,120,180]`。
 4. 回到教材根目錄執行 `quarto render`，開啟 `_site/zh-TW/slides/waves/slides.html#/motion`。第二次按鍵後應顯示 120°，合成振幅為 1.00 A，第三次仍為 0.00 A。同步修正講者備註裡的角度說明。
 
@@ -115,6 +124,7 @@ format:
 |---|---|
 | `ctx.frame(callback)` | 啟動一個 frame 迴圈。`callback(seconds)` 收到迴圈開始後經過的秒數。迴圈只在投影片是目前頁、而且不是靜止畫面時執行。回傳一個可以取消它的函式。 |
 | `ctx.still` | 列印、減少動態效果與講者預覽時為 `true`。 |
+| `ctx.frozen` | 設了 `?askr-time=` 且不是靜止畫面時，為該參數的秒數；否則為 `null`。 |
 | `ctx.reduced` | 觀眾要求減少動態效果時為 `true`。 |
 | `ctx.locale` | `"en"` 或 `"zh-TW"`，依 `<html lang>` 判斷。 |
 | `ctx.color(name)` | 投影片顏色目前的值：`accent`、`text`、`muted`、`surface`、`line`、`bg` 或 `hl-1` 到 `hl-4`。畫 canvas 時用它；SVG 與 HTML 可以直接用 class。 |
@@ -261,6 +271,71 @@ Reveal 有時會複製投影片：
 
 不符合這些規則的紀錄會讓圖形停止。runtime 會記錄錯誤並指出欄位，例如 `askr-timeline: events[3] needs a label`。JSON 裡不可以出現 `</script>` 這段文字。
 
+## FigureKit {#figure-kit}
+
+Gallery 的旗艦簡報共用 `FigureKit`（`slides/deck-kit/figure-kit.js`）與 `deck.css`。npm 套件 `askr-slides` 以和 runtime 相同的版本提供這兩個檔：
+
+```html
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/askr-slides@0.25.0/dist/deck.css">
+<script src="https://cdn.jsdelivr.net/npm/askr-slides@0.25.0/dist/figure-kit.js"></script>
+```
+
+把它們載在 `askr-slides.js` 之後。Claude 成品只能載入 `cdn.jsdelivr.net/npm/`，所以成品頁用這些網址。顏色來自 Askr token 與 `rf-*`、`askr-hl-*` class，圖形不必寫死配色。
+
+| 函式 | 作用 |
+|---|---|
+| `canvas`、`svg`、`text`、`line`、`arrow` | 建立以 `currentColor` 上色的 SVG 圖形。 |
+| `timed(ctx, draw)` | 依步驟與該步開始後的秒數來畫。 |
+| `scene(ctx, states, draw)` | 在每一步的數值狀態之間補間。 |
+| `makeGrid`、`sampleField`、`fieldLines`、`fieldPlot` | 在規則的 `Ex`、`Ey` 網格上取樣，以相同通量播種場線，畫箭頭與可選的正負純量底色。 |
+| `obliqueView`、`drawFloor`、`obliqueArrow`、`dropPerp`、 `rightAngle` | 斜角地板，加上向量、垂線與直角記號。 |
+| `blochView`、`drawBloch` | Ramsey 簡報使用的 Bloch 球視角。 |
+
+### 步驟之間的補間 {#tween}
+
+```{=html}
+<iframe class="askr-motion-example" src="motion-examples/index.html#/tween" title="步驟補間範例" loading="lazy" style="aspect-ratio: 16 / 9; border: 1px solid var(--qdk-border); border-radius: 6px; width: 100%;"></iframe>
+```
+
+[以完整大小開啟這個例子](motion-examples/index.html#/tween)
+
+每一步寫一組數值狀態。`scene` 從畫面上目前的值補間過去，倒退也一樣。`draw(values, pageSeconds, step, stepSeconds)` 另外收到進頁後的時間，週期性的動作才不會在換步時重來。列印、減少動態效果與講者預覽直接給該步的目標狀態。
+
+```js
+return FigureKit.scene(ctx, [
+  { amp: 0.25, phase: 0 },
+  { amp: 1, phase: 0 },
+  { amp: 1, phase: Math.PI / 2 }
+], (state, pageTime) => { /* 畫 */ });
+```
+
+### 向量場 {#field}
+
+```{=html}
+<iframe class="askr-motion-example" src="motion-examples/index.html#/field" title="向量場範例" loading="lazy" style="aspect-ratio: 16 / 9; border: 1px solid var(--qdk-border); border-radius: 6px; width: 100%;"></iframe>
+```
+
+[以完整大小開啟這個例子](motion-examples/index.html#/field)
+
+把 `(x, y)` 的函式交給 `makeGrid`，回傳 `{ ex, ey, scalar }`。`fieldPlot` 以雙線性取樣，在固定格點上畫箭頭，長度取 `√|E|`，弱的地方也看得到；在邊界上以相同通量播種場線；並把有正負的純量場畫成一張 `<image>`，之後只改透明度，不必每格重畫。
+
+只載入 `askr-slides` 檔案的獨立頁，是 npm 套件裡的 [`field-example.html`](https://cdn.jsdelivr.net/npm/askr-slides@0.25.0/dist/field-example.html)。原始碼在 `packages/askr-slides/src/field-example.html`。
+
+### 斜角向量 {#oblique}
+
+```{=html}
+<iframe class="askr-motion-example" src="motion-examples/index.html#/oblique" title="斜角向量範例" loading="lazy" style="aspect-ratio: 16 / 9; border: 1px solid var(--qdk-border); border-radius: 6px; width: 100%;"></iframe>
+```
+
+[以完整大小開啟這個例子](motion-examples/index.html#/oblique)
+
+`obliqueView` 用下面的式子投影地板：
+
+`x = cx + S (u cos a − v sin a)`，  
+`y = cy − S · 0.4 (u sin a + v cos a) − S z`。
+
+`obliqueAngle` 讓 `a` 來回擺 6°，地板看起來才有立體感。靜止畫面停在基準角。
+
 ## 靜止畫面 {#still-frames}
 
 下列情況不會執行 frame 迴圈，每個圖形都畫出靜止畫面：
@@ -273,6 +348,8 @@ Reveal 有時會複製投影片：
 | 總覽與捲動檢視 | 各投影片自己的步驟 | 不在目前頁的圖形呼叫 `still()`；目前頁照常播放 |
 
 檢查簡報時，讀每個舞台上的 `data-askr-step`，以及每個圖形上的 `data-askr-motion-state`。
+
+加上 `?askr-time=2.5`，每個還在動的圖形會停在目前步驟的第 2.5 秒。列印、減少動態效果與講者預覽仍畫靜止畫面。`FigureKit.timed` 與 `FigureKit.scene` 會讀 `ctx.frozen`。
 
 ## 獨立 HTML 與 portable 檔案 {#standalone}
 

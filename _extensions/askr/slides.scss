@@ -786,13 +786,19 @@ body.print-pdf .askr-slides-controls { display: none !important; }
 }
 /* A cue fragment only advances the step of the [data-askr-steps] stages on its slide. */
 .reveal .slides section .fragment.askr-cue { display: none; }
-.reveal [data-askr-steps] [data-askr-from] {
+.reveal [data-askr-steps] :is([data-askr-from], [data-askr-to], [data-askr-at]) {
   transition: opacity var(--askr-motion-base) var(--askr-motion-ease), visibility 0s linear;
 }
-.reveal [data-askr-steps] [data-askr-from]:not([data-askr-reached]) {
+.reveal [data-askr-steps] :is([data-askr-from], [data-askr-to], [data-askr-at]):not([data-askr-reached]) {
   opacity: 0;
   transition: opacity var(--askr-motion-base) var(--askr-motion-ease), visibility 0s linear var(--askr-motion-base);
   visibility: hidden;
+}
+.reveal [data-askr-steps] [data-askr-focus] {
+  transition: opacity var(--askr-motion-base) var(--askr-motion-ease);
+}
+.reveal [data-askr-steps] [data-askr-focus]:not([data-askr-current]) {
+  opacity: 0.38;
 }
 html:is(.print-pdf, .reveal-print) {
   --askr-motion-fast: 0ms;

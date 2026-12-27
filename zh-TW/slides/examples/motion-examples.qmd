@@ -3,7 +3,7 @@ title: 動畫範例
 description: Askr 的三種動畫工具，放在真正的投影片上是什麼樣子？
 ---
 
-封面加三張投影片，一種工具一張，有英文與繁中兩版；[動畫與縮時回放](../authoring-motion.qmd)指南把每一張和它的原始碼放在一起。
+封面與動畫工具的投影片，有英文與繁中兩版；[動畫與縮時回放](../authoring-motion.qmd)指南把每一張和它的原始碼放在一起。
 
 ::: {.askr-example-preview}
 [![](../assets/examples/motion-examples-cover-zh-TW-light.webp){.light-content alt=""}![](../assets/examples/motion-examples-cover-zh-TW-dark.webp){.dark-content alt=""}](../motion-examples/index.html "播放預覽"){.askr-example-play}
@@ -19,7 +19,11 @@ description: Askr 的三種動畫工具，放在真正的投影片上是什麼�
 
 1. **步驟舞台**：能量在兩項之間移動
 2. **腳本圖形**：相量與它的投影
-3. **時間軸**：一輪工作中的兩個問題
+3. **步驟範圍**：一項只停留兩步
+4. **補間**：先振幅，再相位
+5. **向量場**：一個電荷，再來是一對
+6. **斜角向量**：向量與它在地板上的影子
+7. **時間軸**：一輪工作中的兩個問題
 
 ## 用到的 Askr 能力
 

@@ -1,0 +1,130 @@
+/* Agent round deck: layout and figure styles. Colours are classes that set
+   `color`; SVG shapes paint with currentColor, so palettes and modes apply live.
+   Deck classes use the ar- prefix; Askr's own classes keep the askr- prefix. */
+
+/* ---- Claim under the title ---- */
+.reveal .slides section .ar-claim {
+  color: var(--askr-slide-text);
+  font-size: 23px;
+  line-height: 1.3;
+  margin: -30px 0 10px;
+}
+.reveal .slides section .ar-claim p { margin: 0; }
+
+/* ---- Cover: a faint replay of the round draws itself once under the title ---- */
+.reveal #title-slide .ar-cover-lapse {
+  inset: 346px 3.7% 140px 7.3%;
+  pointer-events: none;
+  position: absolute;
+  z-index: 0;
+}
+.reveal #title-slide .ar-cover-lapse svg { height: 100%; width: 100%; }
+.reveal #title-slide > :not(.ar-cover-lapse) { position: relative; z-index: 1; }
+.reveal #title-slide > :is(.quarto-title-authors, .date) { position: absolute; }
+
+/* ---- Colours and text inside figures ---- */
+.reveal .ar-canvas { display: block; font-family: inherit; font-variant-numeric: tabular-nums; height: auto; overflow: visible; width: 100%; }
+.reveal .ar-text { color: var(--askr-slide-text); }
+.reveal .ar-muted { color: var(--askr-slide-muted); }
+.reveal .ar-line { color: var(--askr-slide-line); }
+.reveal .ar-accent { color: var(--askr-slide-accent); }
+.reveal .ar-surface { color: var(--askr-slide-surface); }
+.reveal .ar-fill { fill: currentColor; stroke: none; }
+.reveal .ar-soft { fill-opacity: .3; }
+.reveal .ar-stroke { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
+.reveal .ar-word { fill: currentColor; font-size: 16px; }
+.reveal .ar-word.ar-small { font-size: 13px; }
+.reveal .ar-word.ar-strong { font-weight: 650; }
+.reveal .ar-canvas a:hover text { text-decoration: underline; }
+.reveal .ar-canvas a:focus-visible { outline: 3px solid var(--askr-slide-accent-ink); outline-offset: 2px; }
+
+/* ---- The hint line under a figure: how a number is estimated, where it comes from ---- */
+.reveal .ar-source {
+  bottom: 54px;
+  color: var(--askr-slide-muted);
+  font-size: 16px;
+  left: var(--askr-slide-content-inset);
+  line-height: 1.3;
+  margin: 0;
+  position: absolute;
+  right: var(--askr-slide-content-inset);
+}
+.reveal .ar-source p { margin: 0; }
+.reveal .ar-source a { color: inherit; }
+.reveal .ar-tag {
+  border: 1px solid currentColor;
+  border-radius: 3px;
+  font-size: 13px;
+  font-weight: 650;
+  letter-spacing: .06em;
+  margin-right: 8px;
+  padding: 0 6px;
+  text-transform: uppercase;
+  vertical-align: 1px;
+}
+.reveal .ar-legend { align-items: center; color: var(--askr-slide-muted); display: flex; flex-wrap: wrap; font-size: 16px; gap: 6px 22px; margin: 4px 0 0; }
+.reveal .ar-legend p { margin: 0; }
+.reveal .ar-legend span { align-items: center; display: inline-flex; gap: 8px; white-space: nowrap; }
+.reveal .ar-legend i { border-radius: 2px; display: inline-block; height: 12px; width: 22px; }
+.reveal .ar-legend .ar-key-work { background: var(--askr-slide-accent); }
+.reveal .ar-legend .ar-key-wait { background: color-mix(in srgb, var(--askr-slide-accent) 30%, transparent); }
+.reveal .ar-legend .ar-key-fix { background: var(--askr-slide-hl-3); }
+.reveal .ar-legend .ar-key-mark { border: 2px solid var(--askr-slide-hl-3); border-radius: 0; height: 10px; width: 10px; }
+.reveal .ar-legend .ar-key-other { background: var(--askr-slide-muted); border-radius: 0; height: 10px; width: 10px; }
+
+/* ---- Slide 1: the answer ---- */
+.reveal .ar-stats { display: grid; gap: 14px; grid-template-columns: repeat(5, minmax(0, 1fr)); margin: 4px 0 18px; }
+.reveal .ar-stat {
+  background: color-mix(in srgb, var(--askr-slide-surface) 70%, transparent);
+  border: 1px solid var(--askr-slide-line);
+  border-radius: 4px;
+  padding: 12px 14px 10px;
+}
+.reveal .ar-stat-value { color: var(--askr-slide-accent-ink); display: block; font-size: 40px; font-variant-numeric: tabular-nums; font-weight: 700; line-height: 1.05; }
+.reveal .ar-stat-value small { font-size: 19px; font-weight: 600; vertical-align: baseline; }
+.reveal .ar-stat-name { color: var(--askr-slide-text); display: block; font-size: 18px; font-weight: 600; margin-top: 4px; }
+.reveal .ar-stat-note { color: var(--askr-slide-muted); display: block; font-size: 15px; line-height: 1.3; margin-top: 2px; }
+.reveal .ar-stat a { color: inherit; }
+.reveal .ar-points { counter-reset: ar-point; display: grid; gap: 14px; list-style: none; margin: 0; padding: 0; }
+.reveal .ar-points > li { border-left: 3px solid var(--askr-slide-line); counter-increment: ar-point; font-size: 22px; line-height: 1.35; margin: 0; padding: 2px 0 2px 56px; position: relative; }
+.reveal .ar-points > li::before { color: var(--askr-slide-accent-ink); content: counter(ar-point); font-size: 30px; font-weight: 700; left: 18px; line-height: 1; position: absolute; top: 4px; }
+.reveal .ar-points p { margin: 0; }
+.reveal .ar-points b { color: var(--askr-slide-accent-ink); font-variant-numeric: tabular-nums; }
+.reveal .ar-points small { color: var(--askr-slide-muted); display: block; font-size: 17px; margin-top: 2px; }
+
+/* ---- Slide 5: what is left ---- */
+.reveal .ar-left { display: grid; gap: 12px; list-style: none; margin: 4px 0 0; padding: 0; }
+.reveal .ar-left > li {
+  align-items: start;
+  background: color-mix(in srgb, var(--askr-slide-surface) 70%, transparent);
+  border: 1px solid var(--askr-slide-line);
+  border-radius: 4px;
+  display: grid;
+  gap: 4px 20px;
+  grid-template-columns: 152px minmax(0, 1fr);
+  margin: 0;
+  padding: 10px 16px;
+}
+.reveal .ar-left .ar-state { color: var(--askr-slide-accent-ink); font-size: 15px; font-weight: 700; grid-row: 1 / span 2; letter-spacing: .06em; padding-top: 4px; text-transform: uppercase; }
+.reveal .ar-left .ar-state.ar-decide { color: var(--askr-slide-hl-3); }
+.reveal .ar-left h4 { font-size: 22px; line-height: 1.25; margin: 0; }
+.reveal .ar-left p { color: var(--askr-slide-muted); font-size: 18px; line-height: 1.35; margin: 0; }
+.reveal .ar-left p a { color: var(--askr-slide-accent-ink); }
+.reveal .ar-done { color: var(--askr-slide-muted); font-size: 17px; margin: 12px 0 0; }
+.reveal .ar-done p { margin: 0; }
+
+/* ---- Slide 6: make one ---- */
+.reveal .ar-make { align-items: start; display: grid; gap: 28px; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); }
+.reveal .ar-make pre { font-size: 14px; line-height: 1.35; margin: 0; width: 100%; }
+.reveal .ar-make pre code { max-height: none; padding: 12px 14px; }
+.reveal .ar-make .ar-kicker, .reveal .ar-kicker { color: var(--askr-slide-accent-ink); display: block; font-size: 15px; font-weight: 700; letter-spacing: .06em; margin: 0 0 8px; text-transform: uppercase; }
+.reveal .ar-make ol { font-size: 19px; line-height: 1.35; margin: 0 0 0 1.1em; padding: 0; }
+.reveal .ar-make li { margin: 0 0 9px; }
+.reveal .ar-make code { font-size: .86em; }
+.reveal .ar-make p { font-size: 17px; line-height: 1.35; margin: 6px 0 0; }
+
+/* ---- Slide 2: eleven problem rows plus the coordination row need more height than the default
+   layout leaves. A wider side column narrows the plot, and the plot's height follows its width. ---- */
+.reveal #replay [data-askr-motion="askr-timeline"] { margin-top: -30px; }
+.reveal #replay .askr-timeline-layout { grid-template-columns: minmax(0, 1fr) 400px; }
+.reveal #replay .askr-timeline-milestones { max-height: 330px; }

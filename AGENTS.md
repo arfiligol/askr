@@ -83,9 +83,10 @@ files below; files not named in `_extension.yml` are loaded by a Lua filter
 | --- | --- |
 | `package.json`, `README.md`, `LICENSE` | The manifest (`repository.url` is exactly `git+https://github.com/arfiligol/askr.git`, with `directory: packages/askr-slides`, which Trusted Publishing matches), the package page, and a copy of the root `LICENSE` that `check_consistency.py` keeps equal |
 | `src/artifact-template.html` | The HTML-authoring page, with `{{TOKENS}}` for every version; `build_npm_slides.py` fills them from `askr_build.py` and the extension version |
+| `src/field-example.html` | The npm-only field animation page, filled the same way |
 | `dist/` | Built by `build_npm_slides.py`; ignored by git, never committed. A committed copy could only go stale: it is compiled from the extension, and its theme file name is a content hash. CI builds it (`check-gallery.yml`, `publish-npm.yml`) and `check_consistency.py` fails if a file under `dist/` is tracked |
 
-`dist/` holds `theme/askr-slides.css` and its fonts, `askr-theme-init.js`, `askr-slides.js` (the same eight fragments the HTML starter pastes into a page, not a second runtime), `artifact-template.html`, and `NOTICES.md` with `licenses/`.
+`dist/` holds `theme/askr-slides.css` and its fonts, `askr-theme-init.js`, `askr-slides.js` (the same eight fragments the HTML starter pastes into a page, not a second runtime), `artifact-template.html`, `figure-kit.js` and `deck.css` copied from `slides/deck-kit/`, `field-example.html`, and `NOTICES.md` with `licenses/`.
 
 ### The Gallery site
 
