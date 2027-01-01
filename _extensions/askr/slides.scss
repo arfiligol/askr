@@ -134,6 +134,15 @@ $dark-bg-text-color: #fff !default;
   --askr-slide-line: #4A3A2F;
 }
 
+// Keep fills between the chart grid and axis in lightness. In dark mode
+// the grid sits farther from the paper, so the first fill starts later.
+@mixin askr-region-fills($start) {
+  @for $i from 1 through 4 {
+    $ink: $start + ($i - 1) * 11%;
+    --askr-slide-fill-#{$i}: color-mix(in srgb, var(--askr-slide-text) #{$ink}, var(--askr-slide-bg));
+  }
+}
+
 /* Quarto Reveal renders MathJax and charts against these concrete palette tokens. */
 :root {
   --askr-chart-plot: var(--askr-slide-surface);
@@ -147,6 +156,7 @@ $dark-bg-text-color: #fff !default;
   --r-heading-color: var(--askr-slide-text);
   --r-link-color: var(--askr-slide-accent-ink);
   --r-link-color-hover: var(--askr-slide-accent);
+  @include askr-region-fills(23%);
   /* <mark> tint: each palette's accent mixed into its own background; text keeps the palette text color. */
   --askr-slide-mark: color-mix(in srgb, var(--askr-slide-accent) 55%, var(--askr-slide-bg));
   --askr-slide-mark-text: var(--askr-slide-text);
@@ -154,6 +164,7 @@ $dark-bg-text-color: #fff !default;
 
 // ---- Dark palette and dialog backdrop ----
 :root[data-askr-theme="dark"] {
+  @include askr-region-fills(33%);
   --askr-slide-dialog-backdrop: color-mix(in srgb, var(--askr-slide-bg) 62%, transparent);
   --askr-slide-mark: color-mix(in srgb, var(--askr-slide-accent) 45%, var(--askr-slide-bg));
 }

@@ -231,7 +231,7 @@ if (currentTheme) applyAskrChartTheme(currentTheme);
 
 低於 992px 時，提示框水平內距與標題內距會使用 ×.8。分頁標籤預設維持 `.9rem` 字級與 `.35rem` 垂直內距，隨根字級縮放，不會被另一組分頁尺寸取代。
 
-## 投影片強調色與動態 token {#slide-highlight-motion}
+## 投影片強調色、填色與動態 token {#slide-highlight-motion}
 
 這些 token 用於 `askr-revealjs` 投影片與獨立 HTML 入門範例，用法見[動畫與縮時回放](../slides/authoring-motion.qmd)。
 
@@ -247,6 +247,26 @@ if (currentTheme) applyAskrChartTheme(currentTheme);
 | Nordic Calm | 暗 | `#7CC58C` | `#F9BE78` | `#E68AAF` | `#D9C6FE` |
 | Coffee Terminal | 亮 | `#256EA4` | `#4A7A3F` | `#893059` | `#5D4089` |
 | Coffee Terminal | 暗 | `#78B9E7` | `#B0D99B` | `#DE90AE` | `#D7C8F8` |
+
+### 區域填色 {#slide-fills}
+
+用 `--askr-slide-fill-1` 到 `--askr-slide-fill-4` 區分類別或順序，例如兩個導體或四個步驟。第 1 階最接近背景，第 4 階最醒目。從 1 到 4，亮色模式下逐漸變暗，暗色模式下逐漸變亮。把標籤放在色帶旁，讓讀者不靠顏色也能辨認各區。
+
+下圖的四段色帶依序代表第 0 到 3 步。電容項在公式和說明中都沿用同一個強調色（`--askr-slide-hl-1`）。[圖表](../slides/authoring-charts.qmd)的繪圖區、軸線與格線則用 `--askr-chart-*`。試著在工具列切換配色和亮暗模式。
+
+```{=html}
+<iframe src="../slides/motion-examples/index.html#/step-window" title="四個步驟的填色" loading="lazy" style="aspect-ratio: 16 / 9; border: 1px solid var(--qdk-border); border-radius: 6px; width: 100%;"></iframe>
+```
+
+[開啟完整投影片](../slides/motion-examples/index.html#/step-window)
+
+在投影片的行內 SVG 中，第二段色帶這樣寫：
+
+```html
+<rect x="280" y="58" width="280" height="52" fill="var(--askr-slide-fill-2)"/>
+```
+
+### 動態時間
 
 | CSS 屬性 | 值 | 用途 |
 | --- | --- | --- |

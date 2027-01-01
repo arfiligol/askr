@@ -55,6 +55,25 @@ Scripted figure: `AskrMotion.define("phasor", …)`; the next step adds the shad
 
 ### A term stays for two steps {#step-window}
 
+```{=html}
+<svg viewBox="0 0 1120 190" width="100%" role="img" aria-label="Steps 0 to 3. The capacitor sentence appears on steps 1 and 2, the last sentence only on step 3." fill="currentColor" text-anchor="middle" font-size="28">
+  <text x="140" y="38">Step 0</text>
+  <text x="420" y="38">Step 1</text>
+  <text x="700" y="38">Step 2</text>
+  <text x="980" y="38">Step 3</text>
+  <rect x="0" y="58" width="280" height="52" fill="var(--askr-slide-fill-1)"/>
+  <rect x="280" y="58" width="280" height="52" fill="var(--askr-slide-fill-2)"/>
+  <rect x="560" y="58" width="280" height="52" fill="var(--askr-slide-fill-3)"/>
+  <rect x="840" y="58" width="280" height="52" fill="var(--askr-slide-fill-4)"/>
+  <g class="askr-hl-1" fill="currentColor">
+    <path d="M284 120v10h552v-10" stroke="currentColor" stroke-width="3" fill="none"/>
+    <text x="560" y="168">Capacitor sentence</text>
+  </g>
+  <path d="M844 120v10h272v-10" stroke="currentColor" stroke-width="3" fill="none"/>
+  <text x="980" y="168">Last sentence</text>
+</svg>
+```
+
 ::: {data-askr-steps=""}
 <p class="rf-equation">
 [$E_C$]{.askr-hl-1 data-askr-focus="1"}
