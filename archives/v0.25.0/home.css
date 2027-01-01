@@ -1,0 +1,60 @@
+#quarto-document-content:has(.askr-home){width:100%;max-width:none;grid-column:1/-1;margin:0;padding:0}
+#quarto-document-content:has(.askr-home)>header{display:none}
+body:has(.askr-home) #quarto-header{transform:none!important}
+.askr-home{--ink:#11243a;--accent:#007568;--muted:#43576a;--paper:var(--bs-body-bg);--rule:color-mix(in srgb,var(--ink) 16%,transparent);--nav:60px;color:var(--ink);overflow:clip}
+body.quarto-dark .askr-home{--ink:#eff7f7;--accent:#73e0cd;--muted:#c0cfd9}
+#quarto-document-content .askr-home :is(h1,h2,h3,p){color:inherit;letter-spacing:normal;padding:0;border:none;margin:0;text-wrap:pretty}
+#quarto-document-content .askr-home p{color:var(--muted);font-size:clamp(1.04rem,1.4vw,1.28rem);line-height:1.8;max-width:35em}
+#quarto-document-content .askr-home a[href]{display:inline-flex;align-items:center;justify-content:center;background:none;color:var(--accent);padding:0;text-decoration:none;font-weight:650}
+#quarto-document-content .askr-home a[href]:hover{text-decoration:underline;text-underline-offset:.3em}
+.front-intro,.front-scene{display:grid;grid-template-columns:44fr 56fr;align-items:center;gap:4vw;width:min(90%,1440px);margin:auto;min-height:calc(100svh - var(--nav) - 66px);padding:3rem 0}
+.front-intro{background:radial-gradient(ellipse 40% 65% at 72% 50%,#39b6ab18,transparent)}
+.signature{display:flex;align-items:center;gap:.45em;font:bold 2rem/1.1 "Schibsted Grotesk",sans-serif;letter-spacing:-.04em}
+#quarto-document-content .askr-home h1{font-size:clamp(2.6rem,5.1vw,5.4rem);line-height:1.1;letter-spacing:-.055em;margin:2rem 0 1.5rem}
+html:lang(zh) #quarto-document-content .askr-home h1{font-size:clamp(2rem,4.26vw,4.45rem);line-height:1.32;letter-spacing:-.055em}
+.askr-home h1 em{color:var(--accent);font-style:normal}
+.ways{margin-top:2rem;display:flex;flex-wrap:wrap;gap:1rem 1.5rem}
+#quarto-document-content .askr-home .ways a:first-child{color:var(--paper);background:var(--accent);padding:.8em 1.2em;border-radius:.45em}
+#askr-opening{aspect-ratio:1.24;min-width:0}
+#askr-opening svg{width:100%;height:auto}
+.front-path{display:flex;gap:clamp(1em,6vw,8em);justify-content:center;align-items:center;background:var(--paper);border-block:1px solid var(--rule);position:sticky;top:var(--nav);z-index:3}
+#quarto-document-content .askr-home .front-path a{height:62px;gap:.65em;color:var(--muted);border-radius:0;border-bottom:3px solid transparent}
+#quarto-document-content .askr-home .front-path a[aria-current]{color:var(--accent);border-color:currentColor}
+.front-path b,.front-label,.folio,.cue output{font:600 .85rem/1.5 "IBM Plex Mono",monospace;letter-spacing:.08em}
+.front-label,.folio{color:var(--accent)}
+.front-scene{scroll-margin-top:calc(var(--nav) + 64px)}
+.front-scene+.front-scene{border-top:1px solid var(--rule)}
+#quarto-document-content .askr-home h2{font-size:clamp(2rem,3.5vw,3.8rem);letter-spacing:-.04em;line-height:1.25;margin:1rem 0 1.5rem}
+.front-visual{min-width:0;background:var(--paper);border:1px solid var(--rule);padding:clamp(1.2rem,3.5vw,4rem);box-shadow:0 24px 58px #0c293611;border-radius:.6rem}
+#quarto-document-content .askr-home h3{font-size:clamp(1.35rem,2.15vw,2rem);margin:1rem 0}
+.manuscript{border-top:4px solid var(--accent)}
+.equation{font:clamp(1.4rem,2vw,2rem) Georgia,serif;text-align:center;margin:1.4em auto}
+.manuscript details{border-top:1px solid var(--rule);padding-top:1em}
+.manuscript summary{color:var(--accent);font-weight:650;cursor:pointer}
+.lab{background:color-mix(in srgb,var(--accent) 5%,var(--paper))}
+.lab label,.degrees,.cue{display:flex;align-items:center;justify-content:space-between}
+.lab label{margin-top:1em;font-weight:650}
+#home-phase{width:100%;accent-color:var(--accent)}
+.degrees{font-size:.85rem}
+.theater{background:#102637;color:white;--accent:#83e8d3}
+.cue{margin-top:1.5rem;border-top:1px solid #ffffff40;padding-top:1rem}
+.cue button{color:#102637;background:var(--accent);border:none;border-radius:.4rem;padding:.55em 1em;font-weight:650}
+.front-end{text-align:center;background:color-mix(in srgb,var(--accent) 6%,var(--paper));padding:10vh 5%}
+.front-end .ways{justify-content:center}
+@media(max-width:800px){
+ .front-intro,.front-scene{grid-template-columns:1fr;gap:2rem;min-height:auto;padding:2.5rem 0}
+ #askr-opening{width:min(100%,520px);margin:auto}
+ .front-path{gap:4vw;font-size:clamp(.77rem,2.9vw,1rem)}
+ .front-path b{display:none}
+ .ways{gap:1em;font-size:.93rem;margin-top:1.3rem}
+ html:lang(zh) #quarto-document-content .askr-home h1{font-size:9.3vw}
+ .signature{font-size:1.65rem}
+ .signature svg{width:32px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .front-scene.in-view .front-visual{animation:arrive .68s ease-out both}
+ @keyframes arrive{from{opacity:.3;transform:translateY(32px)}}
+}
+#quarto-document-content .askr-home .front-scene::before{content:none}
+#quarto-document-content .askr-home .front-scene{scroll-margin-top:calc(var(--nav) + 64px)}
+.front-copy,.front-visual{min-width:0}

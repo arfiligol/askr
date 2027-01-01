@@ -10,12 +10,12 @@ version and archive retention.
 
 | Site | Path | Status |
 | --- | --- | --- |
-| 0.25.0 | `/` | Current site |
+| 0.26.0 | `/` | Current site |
+| 0.25.0 | `/v0.25.0/` | Archived site |
 | 0.24.0 | `/v0.24.0/` | Archived site |
 | 0.23.2 | `/v0.23.2/` | Archived site |
 | 0.22.0 | `/v0.22.0/` | Archived site |
 | 0.21.1 | `/v0.21.1/` | Archived site |
-| 0.20.0 | `/v0.20.0/` | Archived site |
 
 These paths are relative to the deployed site, so the same list works under a
 repository prefix such as `/askr/`. Askr's root `askr-versions.json` is the
@@ -27,12 +27,12 @@ the English Docs Sites currently retained.
   "mode": "inline",
   "longTitle": "Interferometric Purcell Filter",
   "versions": [
-    {"label": "0.25.0", "root": "/", "latest": true},
+    {"label": "0.26.0", "root": "/", "latest": true},
+    {"label": "0.25.0", "root": "/v0.25.0/"},
     {"label": "0.24.0", "root": "/v0.24.0/"},
     {"label": "0.23.2", "root": "/v0.23.2/"},
     {"label": "0.22.0", "root": "/v0.22.0/"},
-    {"label": "0.21.1", "root": "/v0.21.1/"},
-    {"label": "0.20.0", "root": "/v0.20.0/"}
+    {"label": "0.21.1", "root": "/v0.21.1/"}
   ]
 }
 ```
@@ -132,7 +132,6 @@ and one entry per earlier `X.Y` series. A release in the same series replaces
 the previous site at the root. When moving to a new series, retire the oldest
 archive and copy the previously
 published site into `archives/vX.Y.Z/`. For example, a move from 0.19.0 to
-0.20.0 preserves 0.19.0 in `archives/v0.19.0/` and serves it at `/v0.19.0/`.
 The Gallery build reads the archive list from the root manifest.
 
 The Gallery's long-title specimen is available at
