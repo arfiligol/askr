@@ -55,6 +55,25 @@ $$H=\class{askr-hl-1}{\frac{Q^2}{2C}}+\class{askr-hl-2}{\frac{\Phi^2}{2L}}$$
 
 ### 一項只停留兩步 {#step-window}
 
+```{=html}
+<svg viewBox="0 0 1120 190" width="100%" role="img" aria-label="步驟 0 到 3。電容說明在第 1、2 步出現，末句只在第 3 步出現。" fill="currentColor" text-anchor="middle" font-size="28">
+  <text x="140" y="38">第 0 步</text>
+  <text x="420" y="38">第 1 步</text>
+  <text x="700" y="38">第 2 步</text>
+  <text x="980" y="38">第 3 步</text>
+  <rect x="0" y="58" width="280" height="52" fill="var(--askr-slide-fill-1)"/>
+  <rect x="280" y="58" width="280" height="52" fill="var(--askr-slide-fill-2)"/>
+  <rect x="560" y="58" width="280" height="52" fill="var(--askr-slide-fill-3)"/>
+  <rect x="840" y="58" width="280" height="52" fill="var(--askr-slide-fill-4)"/>
+  <g class="askr-hl-1" fill="currentColor">
+    <path d="M284 120v10h552v-10" stroke="currentColor" stroke-width="3" fill="none"/>
+    <text x="560" y="168">電容說明</text>
+  </g>
+  <path d="M844 120v10h272v-10" stroke="currentColor" stroke-width="3" fill="none"/>
+  <text x="980" y="168">末句</text>
+</svg>
+```
+
 ::: {data-askr-steps=""}
 <p class="rf-equation">
 [$E_C$]{.askr-hl-1 data-askr-focus="1"}

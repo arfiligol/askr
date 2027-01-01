@@ -301,7 +301,7 @@ Callout horizontal/header padding uses ×.8 below 992px.
 Tab labels stay `.9rem` with `.35rem` vertical padding by default, scaling
 with the root type rather than being replaced by another tab size.
 
-## Slide highlight and motion tokens {#slide-highlight-motion}
+## Slide highlights, fills and motion {#slide-highlight-motion}
 
 These tokens apply to `askr-revealjs` slides and the standalone HTML starter.
 [Motion and time-lapse](../slides/authoring-motion.qmd) explains how to use them.
@@ -322,6 +322,33 @@ slide background (`--askr-slide-bg`) of its palette and mode.
 | Nordic Calm | dark | `#7CC58C` | `#F9BE78` | `#E68AAF` | `#D9C6FE` |
 | Coffee Terminal | light | `#256EA4` | `#4A7A3F` | `#893059` | `#5D4089` |
 | Coffee Terminal | dark | `#78B9E7` | `#B0D99B` | `#DE90AE` | `#D7C8F8` |
+
+### Region fills {#slide-fills}
+
+Use `--askr-slide-fill-1` through `--askr-slide-fill-4` to distinguish categories
+or show order, such as two conductors or four steps. The first fill is closest
+to the background. Each successive fill gets darker in light mode and lighter
+in dark mode. Label the bands alongside the figure so readers can identify
+them without colour.
+
+Here the four bands mark steps 0 through 3. The capacitor term keeps one
+highlight (`--askr-slide-hl-1`) in the equation and its explanation. Use
+`--askr-chart-*` for the plot area, axes and grid of a [chart](../slides/authoring-charts.qmd).
+Try switching palettes and modes in the toolbar.
+
+```{=html}
+<iframe src="../slides/motion-examples/index.html#/step-window" title="Region fills for four steps" loading="lazy" style="aspect-ratio: 16 / 9; border: 1px solid var(--qdk-border); border-radius: 6px; width: 100%;"></iframe>
+```
+
+[Open the full slide](../slides/motion-examples/index.html#/step-window)
+
+In an inline SVG on the slide, draw the second band like this:
+
+```html
+<rect x="280" y="58" width="280" height="52" fill="var(--askr-slide-fill-2)"/>
+```
+
+### Motion timing
 
 | CSS property | Value | Used for |
 | --- | --- | --- |
