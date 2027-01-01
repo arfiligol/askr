@@ -1678,7 +1678,10 @@ body.quarto-dark .askr-label {
   }
 }
 
-// Full pages keep Quarto's named grid lines for column spans and margin notes.
+// Full pages keep Quarto's named lines for wide column spans.
+@media print {
+  .askr-sections-toggle { display: none !important; }
+}
 @media screen {
   html.askr-reading-full {
     #quarto-content.page-columns {
@@ -1697,6 +1700,13 @@ body.quarto-dark .askr-label {
     }
     #quarto-document-content :is(p:not(:has(img, svg, video, iframe)), ul, ol, blockquote) {
       max-inline-size: 72ch;
+    }
+    // Use Quarto's narrow-screen flow when there is no margin track.
+    // A one-line placeholder cannot reserve space for a wrapped note.
+    #quarto-document-content :is(.column-margin, .margin-caption, div.aside, aside:not(.footnotes):not(.sidebar)) {
+      grid-column: body-content-start / body-content-end !important;
+      height: auto;
+      min-width: 0;
     }
     #quarto-document-content .grid > * { min-width: 0; }
     #quarto-document-content :is(img, video, iframe) { max-width: 100%; }

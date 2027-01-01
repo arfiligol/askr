@@ -141,7 +141,8 @@ keeps its 780px base, and `normal` uses the 630px base by default. See
 
 In `full` mode, figures can use the available width, prose keeps a readable
 line length, and tables that exceed their container scroll horizontally
-within it. The header uses its compact navigation. **Areas** switches
+within it. On screen, margin notes and margin footnotes follow the text
+they describe. Margin captions sit below figures. The header uses its compact navigation. **Areas** switches
 between site areas. A separate **Pages** button opens Quarto's page list
 when the current area has a sidebar. **Sections** opens the current page's
 table of contents when one is present. Without a navbar, look for Sections at the start of the article. Set `toc: false` to hide it.

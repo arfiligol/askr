@@ -25,6 +25,24 @@ def below_header(page: Page, selector: str) -> None:
     )
 
 
+def check_annotations(page: Page) -> None:
+    """A margin note must occupy a real row and a caption must follow its image."""
+    for selector in ("#fn1", ".margin-aside", ".margin-caption", ".column-margin"):
+        note = page.locator("main " + selector).first
+        expect(note).to_be_visible()
+        assert note.evaluate(
+            """el => {
+              const box = el.closest('.column-margin') || el;
+              return box.clientWidth >= document.querySelector('main').clientWidth / 2
+                && box.scrollHeight <= box.clientHeight + 1;
+            }"""
+        ), selector
+    assert page.locator("#fig-line").evaluate(
+        """fig => fig.querySelector('figcaption').getBoundingClientRect().top >=
+            fig.querySelector('img').getBoundingClientRect().bottom"""
+    )
+
+
 def check(site: Path) -> None:
     """Exercise both drawer navigation and the ordinary article override."""
     shutil.copytree(ROOT / "_extensions/askr", site / "_extensions/arfiligol/askr")
@@ -62,6 +80,7 @@ toc: false
     (site / "details.qmd").write_text(
         """---
 title: Details
+reference-location: margin
 ---
 
 ## First
@@ -72,8 +91,24 @@ title: Details
 
 ## Last
 
+A paragraph with a margin footnote.[^1]
+
+[^1]: Readable footnote in the body.
+
+::: {.column-margin}
+A note with enough words to wrap in a narrow column.
+:::
+
+[An inline aside that should follow the text.]{.aside}
+
+![A readable figure caption.](line.svg){#fig-line fig-cap-location="margin"}
+
 End.
 """
+    )
+    (site / "line.svg").write_text(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 40">'
+        '<path d="M0 0L200 40" stroke="currentColor"/></svg>'
     )
     (site / "reference.qmd").write_text("# Reference\n\n## Reference section")
     (site / "ordinary.qmd").write_text(
@@ -108,6 +143,7 @@ End.
             page.evaluate("window.scrollBy(0, 140)")
             page.locator('#TOC a[href="#last"]').click()
             page.wait_for_url("**/details.html#last")
+            check_annotations(page)
             page.evaluate("window.scrollTo(0, 0)")
             page.locator(".navbar-toggler").click()
             below_header(page, "#navbarCollapse")
