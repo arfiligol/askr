@@ -1718,7 +1718,7 @@ body.quarto-dark .askr-label {
     #quarto-margin-sidebar:not(:has(*)) { display: none; }
     #TOC[popover] {
       position: fixed;
-      inset: calc(var(--askr-navbar-top, 0px) + var(--qdk-nav-height)) 0 0 auto;
+      inset: var(--askr-header-height, 0px) 0 0 auto;
       margin: 0;
       width: min(23rem, 100vw);
       height: auto;
@@ -1771,7 +1771,7 @@ body.quarto-dark .askr-label {
     }
     &:has(.quarto-btn-toggle) #quarto-sidebar {
       position: fixed !important;
-      inset: calc(var(--askr-navbar-top, 0px) + var(--qdk-nav-height)) auto 0 0 !important;
+      inset: var(--askr-header-height, var(--qdk-nav-height)) auto 0 0 !important;
       width: min(23rem, 100vw) !important;
       height: auto !important;
       max-height: none !important;

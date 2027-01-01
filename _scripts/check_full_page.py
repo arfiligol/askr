@@ -6,10 +6,23 @@ import tempfile
 from pathlib import Path
 
 from check_viewer_language import launch
-from playwright.sync_api import expect, sync_playwright
+from playwright.sync_api import Page, expect, sync_playwright
 
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def below_header(page: Page, selector: str) -> None:
+    """Check the open drawer against the rendered header, including wrapped notices."""
+    page.wait_for_function(
+        """selector => {
+          const drawer = document.querySelector(selector).getBoundingClientRect();
+          const header = document.querySelector('#quarto-header').getBoundingClientRect();
+          return drawer.height > 0 && Math.abs(drawer.top - header.bottom) < 1;
+        }""",
+        arg=selector,
+        timeout=3000,
+    )
 
 
 def check(site: Path) -> None:
@@ -20,6 +33,10 @@ def check(site: Path) -> None:
   type: website
 website:
   title: Askr
+  announcement:
+    content: "This is a preview of the documentation. Check the version before using it."
+    dismissable: true
+    position: above-navbar
   navbar:
     left: [index.qmd, reference.qmd]
   sidebar:
@@ -77,12 +94,14 @@ End.
             if width == 1440:
                 page.locator(".quarto-color-scheme-toggle").first.click()
             pages.click()
+            below_header(page, "#quarto-sidebar")
             expect(page.locator("#quarto-sidebarnav-toggle")).to_be_hidden()
             page.locator('#quarto-sidebar a[href$="details.html"]').click()
             page.wait_for_url("**/details.html")
             expect(sections).to_be_visible()
             sections.press("Enter")
             expect(page.locator("#TOC a").first).to_be_focused()
+            below_header(page, "#TOC")
             page.keyboard.press("Escape")
             expect(sections).to_be_focused()
             sections.click()
@@ -91,9 +110,14 @@ End.
             page.wait_for_url("**/details.html#last")
             page.evaluate("window.scrollTo(0, 0)")
             page.locator(".navbar-toggler").click()
+            below_header(page, "#navbarCollapse")
             page.locator('#navbarCollapse a[href$="reference.html"]').click()
             page.wait_for_url("**/reference.html")
+            if width == 1440:
+                page.locator(".askr-announcement-close").click()
+                expect(page.locator("#quarto-announcement")).to_be_hidden()
             pages.click()
+            below_header(page, "#quarto-sidebar")
             expect(
                 page.locator('#quarto-sidebar a[href$="details.html"]')
             ).to_have_count(0)
