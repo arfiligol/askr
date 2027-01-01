@@ -14,6 +14,7 @@ project:
     - "notebooks/*.ipynb"
     - "!README.md"
     - "!AGENTS.md"
+    - "!docs/maintenance/"
     - "!packages/"
     - "!zh-TW/"
   post-render: python3 _scripts/build_zh_tw.py

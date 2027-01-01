@@ -13,8 +13,8 @@ too, and its `dist/` is built, not committed; `check_npm_package` keeps the
 manifest, the license copy, the ignore rule and the template's version pins honest.
 
 Two lists are checked against the files themselves: each slide deck is registered
-everywhere a reader or a script looks for it, and `AGENTS.md` names each part of
-the repository.
+everywhere a reader or a script looks for it, and the guides linked from `AGENTS.md`
+name each part of the repository.
 
 Each fact has one authority, and every other statement of it is compared with
 that authority. Each mismatch is printed as `path:line: message`. The check
@@ -320,13 +320,30 @@ def thumbnail_shots() -> list[str]:
 
 
 def check_repository_map() -> list[str]:
-    """Check that AGENTS.md names each part a contributor would look for.
+    """Check the task index and the inventory reachable from it.
 
-    The parts are the top-level entries, each file of the extension, each build
-    script and each folder under `slides/`. A new one without a line in the map
-    leaves the next reader to work out what it is.
+    Keep the existing coverage of top-level entries, extension files,
+    build scripts and slide folders. An unlinked guide cannot supply names.
     """
-    text = (ROOT / REPOSITORY_MAP).read_text(encoding="utf-8")
+    index = (ROOT / REPOSITORY_MAP).read_text(encoding="utf-8")
+    links = set(re.findall(r"\[[^\]]+\]\((docs/maintenance/[^)]+)\)", index))
+    guides = {
+        path.relative_to(ROOT).as_posix()
+        for path in (ROOT / "docs/maintenance").glob("*.md")
+        if path.is_file()
+    }
+    problems = [
+        f"{REPOSITORY_MAP}:1: no link to maintenance guide {path}"
+        for path in sorted(guides - links)
+    ]
+    problems.extend(
+        f"{REPOSITORY_MAP}:1: missing maintenance guide {path}"
+        for path in sorted(links - guides)
+    )
+    sections = [index]
+    for path in sorted(links & guides):
+        sections.append((ROOT / path).read_text(encoding="utf-8"))
+    text = "\n".join(sections)
     parts = set()
     for path in tracked_files():
         folders = path.split("/")
@@ -336,7 +353,7 @@ def check_repository_map() -> list[str]:
             depth = 3 if folders[0] == "_extensions" else 2
             parts.add("/".join(folders[:depth]))
         parts.add(folders[0])
-    return [
+    return problems + [
         f"{REPOSITORY_MAP}:1: the repository map does not name {part}"
         for part in sorted(parts)
         if not part.startswith(".")
