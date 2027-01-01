@@ -1700,7 +1700,11 @@ body.quarto-dark .askr-label {
     }
     #quarto-document-content .grid > * { min-width: 0; }
     #quarto-document-content :is(img, video, iframe) { max-width: 100%; }
-    #quarto-header .askr-sections-toggle {
+    #quarto-header:not(:has(.navbar)):has(.quarto-btn-toggle) {
+      min-height: var(--qdk-nav-height);
+      background: var(--qdk-canvas);
+    }
+    :is(#quarto-header, #quarto-document-content) .askr-sections-toggle {
       display: inline-grid;
       place-content: center;
       width: calc(var(--qdk-control-size) * var(--qdk-ui) * var(--_qdk-ui-scale));

@@ -100,6 +100,16 @@ End.
         page.goto((site / "_site/ordinary.html").as_uri())
         expect(pages).to_be_hidden()
         expect(page.locator("#quarto-sidebar")).to_be_visible()
+        # The minimal website has no navbar or header to host the control.
+        (site / "_quarto.yml").write_text(
+            "project:\n  type: website\nformat: askr-html\naskr:\n  reading-width: full\n"
+        )
+        subprocess.run(["quarto", "render", "details.qmd"], cwd=site, check=True)
+        page.goto((site / "_site/details.html").as_uri())
+        expect(page.locator("#quarto-header")).to_have_count(0)
+        sections.click()
+        page.locator('#TOC a[href="#last"]').click()
+        page.wait_for_url("**/details.html#last")
         browser.close()
 
 

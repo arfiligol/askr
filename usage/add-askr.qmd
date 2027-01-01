@@ -144,7 +144,7 @@ line length, and tables that exceed their container scroll horizontally
 within it. The header uses its compact navigation. **Areas** switches
 between site areas. A separate **Pages** button opens Quarto's page list
 when the current area has a sidebar. **Sections** opens the current page's
-table of contents when one is present. Set `toc: false` to hide it.
+table of contents when one is present. Without a navbar, look for Sections at the start of the article. Set `toc: false` to hide it.
 
 ### Show page facts
 
