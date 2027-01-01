@@ -3,6 +3,30 @@
 User-visible package changes are recorded here. PR and GitHub Release summaries
 derive from these entries; an Unreleased entry is not a published release.
 
+## 0.27.0 — 2027-01-01
+
+### Added
+
+- Write numbered procedures with `.askr-steps` and `.askr-step`. Four named
+  role labels keep the same meaning in headings and Mermaid diagrams (#27).
+- Use `--askr-slide-fill-1` through `--askr-slide-fill-4` to distinguish
+  ordered regions across all four slide themes in light and dark modes (#158).
+- Choose an animation by what the audience needs to understand. The
+  repository skill and bilingual guide show eight techniques, including
+  a garden whose perimeter changes while its area stays fixed (#217).
+
+### Fixed
+
+- The homepage slider and reveal button wait for their diagrams to load
+  before accepting input (#171).
+- The bilingual HTML starter instructions now rebuild the starter from one
+  Reveal render without running the Gallery notebooks (#157, #82).
+
+### Maintenance
+
+- The contributor guide routes document, slide and publishing tasks to
+  focused maintenance notes. Verify checks the links and inventory (#94).
+
 ## 0.26.0 — 2027-01-01
 
 ### Added

@@ -4,6 +4,11 @@ Start in `_extensions/askr/`. Quarto loads the runtime in the order in
 `_extension.yml`. The HTML starter and npm build use `SLIDE_FRAGMENTS`
 in `_scripts/askr_build.py`.
 
+For explanatory animation, start with `.agents/skills/askr-slide-motion/SKILL.md`
+and the bilingual `slides/authoring-motion.qmd`. The examples in
+`slides/motion-examples/choices.qmd` share `assets/choices.js` with the
+Traditional Chinese deck.
+
 ## Hint cards, Presenter View and print
 
 For a card missing in an offline deck, follow `slides-hints.html` and
