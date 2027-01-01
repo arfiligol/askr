@@ -1,0 +1,98 @@
+---
+title: "Steps"
+---
+
+Use steps when readers need to do tasks in order. Add role labels to show who handles each task.
+
+## Example: Check links after renaming a page
+
+:::: {.askr-steps}
+::: {.askr-step}
+### Choose pages to check [Owner]{.askr-label .askr-role-owner}
+
+List the renamed pages and the articles that link to them.
+:::
+
+::: {.askr-step}
+### Update links and preview [Implementer]{.askr-label .askr-role-implementer} [Collaborator]{.askr-label .askr-role-collaborator}
+
+- Update links in the original article.
+- Ask the translator to update the translated article.
+
+<details>
+<summary>Show the preview command</summary>
+
+```bash
+quarto preview
+```
+
+</details>
+:::
+
+::: {.askr-step}
+### Follow each link [Reviewer]{.askr-label .askr-role-reviewer}
+
+| Link | Expected destination |
+|---|---|
+| [Labels](labels.qmd) | The page with the color palette |
+| [Tables](tables.qmd) | The table examples |
+:::
+::::
+
+## Write a sequence
+
+Wrap the procedure in one `.askr-steps` block. Each `.askr-step` goes directly inside it. Reordering blocks updates the numbers. Choose the heading level that fits your article, then add lists, tables or native `<details>` as needed.
+
+```markdown
+:::: {.askr-steps}
+::: {.askr-step}
+### Choose pages to check [Owner]{.askr-label .askr-role-owner}
+
+List the renamed pages.
+:::
+
+::: {.askr-step}
+### Update links [Implementer]{.askr-label .askr-role-implementer}
+
+- Update links in the original article.
+- Ask the translator to update the translated article.
+:::
+::::
+```
+
+## Role labels {#roles}
+
+Leave a space before each [label](labels.qmd) on any heading line. Labels wrap when space runs out. Keep the role name visible so readers can identify each role by text alone.
+
+| Role | Class alongside `.askr-label` | Task |
+|---|---|---|
+| [Owner]{.askr-label .askr-role-owner} | `.askr-role-owner` | Set the scope |
+| [Implementer]{.askr-label .askr-role-implementer} | `.askr-role-implementer` | Make the change |
+| [Reviewer]{.askr-label .askr-role-reviewer} | `.askr-role-reviewer` | Check the result |
+| [Collaborator]{.askr-label .askr-role-collaborator} | `.askr-role-collaborator` | Help with the change |
+
+## Match role colors in Mermaid
+
+Give each rectangle its role class. Askr sets the outline color using the matching CSS variable, such as `--askr-role-owner`. Use `classDef` for the line width. Switch between light and dark mode to see the outlines change with the labels.
+
+```{mermaid}
+flowchart TD
+  A[Owner]:::askr-role-owner --> B[Implementer]:::askr-role-implementer --> C[Reviewer]:::askr-role-reviewer
+  D[Collaborator]:::askr-role-collaborator --> B
+  classDef askr-role-owner stroke-width:2px
+  classDef askr-role-implementer stroke-width:2px
+  classDef askr-role-reviewer stroke-width:2px
+  classDef askr-role-collaborator stroke-width:2px
+```
+
+````markdown
+```{{mermaid}}
+flowchart TD
+  A[Owner]:::askr-role-owner --> B[Implementer]:::askr-role-implementer --> C[Reviewer]:::askr-role-reviewer
+  D[Collaborator]:::askr-role-collaborator --> B
+  classDef askr-role-owner stroke-width:2px
+  classDef askr-role-implementer stroke-width:2px
+  classDef askr-role-reviewer stroke-width:2px
+  classDef askr-role-collaborator stroke-width:2px
+```
+````

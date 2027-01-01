@@ -64,6 +64,10 @@ html { color-scheme: dark; }
 
 :root {
   --_askr-palette-theme: dark;
+  --askr-role-owner: #a6ceff;
+  --askr-role-implementer: #88e0d4;
+  --askr-role-reviewer: #deb6ff;
+  --askr-role-collaborator: #ffd084;
   --qdk-canvas: #{$body-bg};
   --qdk-text: #{$body-color};
   --qdk-heading: #{$headings-color};

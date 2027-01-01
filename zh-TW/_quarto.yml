@@ -101,6 +101,8 @@ website:
                   href: components/cards.qmd
                 - text: 標籤
                   href: components/labels.qmd
+                - text: "步驟"
+                  href: components/steps.qmd
                 - text: 程式碼
                   href: components/code.qmd
                 - text: 表格

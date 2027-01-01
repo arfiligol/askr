@@ -4,6 +4,8 @@ title: "Labels"
 
 Add a short label below a heading, in a paragraph, or in a table to show a document’s status, topic, or scope.
 
+Leave a space between a heading and its labels on the same line. The labels wrap when space runs out. To show who does what, use [role labels](steps.qmd#roles).
+
 ## Add a label
 
 Add `.askr-label` for the label style and a second class to select a color. This example uses deep navy for “Technical preview”.

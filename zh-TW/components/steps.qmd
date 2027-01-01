@@ -1,0 +1,98 @@
+---
+title: "步驟"
+---
+
+當讀者必須依序完成工作時，用步驟標明順序，再用角色標籤說明誰負責哪一項工作。
+
+## 範例：檢查文件連結
+
+:::: {.askr-steps}
+::: {.askr-step}
+### 選出要檢查的頁面 [負責]{.askr-label .askr-role-owner}
+
+列出這次改名的頁面，以及連到這些頁面的文章。
+:::
+
+::: {.askr-step}
+### 更新連結並預覽 [執行]{.askr-label .askr-role-implementer} [協作]{.askr-label .askr-role-collaborator}
+
+- 更新原文中的連結。
+- 請譯者同步更新譯文。
+
+<details>
+<summary>查看預覽指令</summary>
+
+```bash
+quarto preview
+```
+
+</details>
+:::
+
+::: {.askr-step}
+### 跟著讀者點一次 [審查]{.askr-label .askr-role-reviewer}
+
+| 連結 | 預期結果 |
+|---|---|
+| [標籤](labels.qmd) | 開啟標籤色盤所在的頁面 |
+| [表格](tables.qmd) | 開啟表格範例 |
+:::
+::::
+
+## 寫法
+
+用一個 `.askr-steps` 包住整段流程，每一步都是直接放在裡面的 `.askr-step`。調整順序時，編號會跟著更新。標題層級依文章調整，後面可以接清單、表格或原生 `<details>`。
+
+```markdown
+:::: {.askr-steps}
+::: {.askr-step}
+### 選出要檢查的頁面 [負責]{.askr-label .askr-role-owner}
+
+列出這次改名的頁面。
+:::
+
+::: {.askr-step}
+### 更新連結 [執行]{.askr-label .askr-role-implementer}
+
+- 更新原文中的連結。
+- 請譯者同步更新譯文。
+:::
+::::
+```
+
+## 角色標籤 {#roles}
+
+在任何標題後空一格再加上[標籤](labels.qmd)，放不下時會自動換行。請保留角色文字，讓讀者不靠顏色也能辨識分工。
+
+| 角色 | 搭配 `.askr-label` 的類別 | 工作 |
+|---|---|---|
+| [負責]{.askr-label .askr-role-owner} | `.askr-role-owner` | 決定範圍 |
+| [執行]{.askr-label .askr-role-implementer} | `.askr-role-implementer` | 實際修改 |
+| [審查]{.askr-label .askr-role-reviewer} | `.askr-role-reviewer` | 檢查成果 |
+| [協作]{.askr-label .askr-role-collaborator} | `.askr-role-collaborator` | 支援執行 |
+
+## 在 Mermaid 沿用角色配色
+
+為矩形節點加上角色類別，Askr 就會套用對應的框線色彩變數，例如 `--askr-role-owner`。再用 `classDef` 設定線寬。切換網站的深淺模式，框線會跟著標籤變色。
+
+```{mermaid}
+flowchart TD
+  A[負責]:::askr-role-owner --> B[執行]:::askr-role-implementer --> C[審查]:::askr-role-reviewer
+  D[協作]:::askr-role-collaborator --> B
+  classDef askr-role-owner stroke-width:2px
+  classDef askr-role-implementer stroke-width:2px
+  classDef askr-role-reviewer stroke-width:2px
+  classDef askr-role-collaborator stroke-width:2px
+```
+
+````markdown
+```{{mermaid}}
+flowchart TD
+  A[負責]:::askr-role-owner --> B[執行]:::askr-role-implementer --> C[審查]:::askr-role-reviewer
+  D[協作]:::askr-role-collaborator --> B
+  classDef askr-role-owner stroke-width:2px
+  classDef askr-role-implementer stroke-width:2px
+  classDef askr-role-reviewer stroke-width:2px
+  classDef askr-role-collaborator stroke-width:2px
+```
+````
