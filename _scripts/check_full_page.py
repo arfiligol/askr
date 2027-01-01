@@ -1,0 +1,90 @@
+"""Render a consumer website and follow real drawer links, including over wide figures."""
+
+import shutil
+import subprocess
+import tempfile
+from pathlib import Path
+
+from check_viewer_language import launch
+from playwright.sync_api import expect, sync_playwright
+
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def check(site: Path) -> None:
+    """Exercise both drawer navigation and the ordinary article override."""
+    shutil.copytree(ROOT / "_extensions/askr", site / "_extensions/arfiligol/askr")
+    shutil.copy(ROOT / "askr-versions.json", site)
+    (site / "_quarto.yml").write_text("""project:
+  type: website
+website:
+  title: Askr
+  navbar:
+    left: [index.qmd, reference.qmd]
+  sidebar:
+    - title: Guide
+      contents: [index.qmd, details.qmd, ordinary.qmd]
+    - title: Reference
+      contents: [reference.qmd]
+format: askr-html
+askr:
+  reading-width: full
+""")
+    (site / "index.qmd").write_text("""---
+title: Guide
+toc: false
+---
+
+::: {.column-screen-inset}
+<svg width="100%" viewBox="0 0 1200 300"><path d="M0 0L1200 300" stroke="currentColor"/></svg>
+:::
+
+<table style="min-width:1900px"><tr><td>Wide content</td></tr></table>
+""")
+    (site / "details.qmd").write_text(
+        "# Details\n\n## First\n\nText\n\n## Last\n\nEnd."
+    )
+    (site / "reference.qmd").write_text("# Reference\n\n## Reference section")
+    (site / "ordinary.qmd").write_text(
+        "---\ntitle: Ordinary\naskr:\n  reading-width: normal\n---\n\n## Ordinary article"
+    )
+    subprocess.run(["quarto", "render"], cwd=site, check=True)
+    with sync_playwright() as pw:
+        browser = launch(pw.chromium.launch)
+        page = browser.new_page()
+        pages = page.locator(".quarto-btn-toggle").first
+        sections = page.locator(".askr-sections-toggle")
+        for width in (390, 1440):
+            page.set_viewport_size({"width": width, "height": 860})
+            page.goto((site / "_site/index.html").as_uri())
+            expect(page.locator("#quarto-sidebar")).to_be_hidden()
+            expect(sections).to_have_count(0)
+            assert page.evaluate("document.body.scrollWidth <= innerWidth")
+            if width == 1440:
+                page.locator(".quarto-color-scheme-toggle").first.click()
+            pages.click()
+            expect(page.locator("#quarto-sidebarnav-toggle")).to_be_hidden()
+            page.locator('#quarto-sidebar a[href$="details.html"]').click()
+            page.wait_for_url("**/details.html")
+            expect(sections).to_be_visible()
+            sections.press("Enter")
+            expect(page.locator("#TOC a").first).to_be_focused()
+            page.keyboard.press("Escape")
+            expect(sections).to_be_focused()
+            page.locator(".navbar-toggler").click()
+            page.locator('#navbarCollapse a[href$="reference.html"]').click()
+            page.wait_for_url("**/reference.html")
+            pages.click()
+            expect(
+                page.locator('#quarto-sidebar a[href$="details.html"]')
+            ).to_have_count(0)
+        page.goto((site / "_site/ordinary.html").as_uri())
+        expect(pages).to_be_hidden()
+        expect(page.locator("#quarto-sidebar")).to_be_visible()
+        browser.close()
+
+
+if __name__ == "__main__":
+    with tempfile.TemporaryDirectory() as directory:
+        check(Path(directory).resolve())

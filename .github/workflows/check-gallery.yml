@@ -36,6 +36,7 @@ jobs:
         run: |
           python -m pip install playwright==1.57.0
           python _scripts/check_viewer_language.py
+          python _scripts/check_full_page.py
 
       - name: Render the Gallery
         run: quarto render
