@@ -18,6 +18,29 @@ description: 在 Askr 投影片加入步驟舞台、腳本圖形與縮時時間�
 - **同一個顏色代表同一個量。** 強調色把同一個量串起來，橫跨公式、圖形與文字。同一張投影片上，不要拿它表示別的東西。
 - **步驟跟著 fragment 走。** 步驟數由投影片上的 fragment 決定。離開投影片時動畫停止，回來時從頭重播。
 
+## 怎麼選畫法 {#choose}
+
+看完這頁，讀者要能說清楚什麼？拿掉動畫會少看懂什麼？第二題如果答不出來，就用靜態圖。
+
+| 想回答的問題 | 看圖時注意什麼 |
+|---|---|
+| 差在哪裡？ | [固定同一個 pump](four-wave-mixing/index.html#/two-endings)，比較相位匹配與不匹配時的增益。 |
+| 是什麼造成變化？ | [先看旋轉的箭頭](motion-examples/index.html#/scripted-figure)，再加上它在水平軸的投影。 |
+| 公式每一項代表什麼？ | [看兩項能量](motion-examples/index.html#/step-stage)，用顏色找出各自對應的元件。 |
+| 怎麼累加？ | [盯著相量鏈的末端](four-wave-mixing/index.html#/phasor-chain)，看每多一支箭頭，總和如何改變。 |
+| 最小值在哪裡？ | [改變花圃形狀](motion-examples/choices.html#/minimum)，面積固定時，哪種長方形用的圍籬最短？ |
+| 總量用到哪裡去了？ | [一次圍一條邊](motion-examples/choices.html#/parts)，檢查已用與剩餘長度加起來是否仍是 24 公尺。 |
+| 何時變化最快？ | [對齊閘門的開啟幅度與速率](motion-examples/choices.html#/slope)，上圖最陡的位置就在下圖的峰頂上方。 |
+| 縫隙有多小？ | [放大門閂，再拉回原比例](motion-examples/choices.html#/scale)，對照尺上兩端的讀數。 |
+
+打開花圃範例，按兩次 →，每次等畫面停下來。只有寬度 $w$ 能獨立改變。[FigureKit 的 scene](#tween) 每一格都從同一個寬度算出深度 $36/w$ 和周長 $2(w+36/w)$。若寬度、深度各自補間，動畫中途面積就會變。花圃與閘門都是數學示例。閘門在前兩秒內的位移為 $t^2(3-t)/4$ 公尺，$t$ 以秒計。
+
+### 讓 AI 使用簡報動畫技能 {#skill}
+
+[askr-slide-motion 技能](https://github.com/arfiligol/askr/tree/main/.agents/skills/askr-slide-motion) 放在 Askr 原始碼庫。要用在其他專案，請把整個資料夾複製到專案根目錄下的 `.agents/skills/askr-slide-motion/`，確認裡面直接放著 `SKILL.md`。單獨安裝 Quarto 擴充套件只會取得佈景和工具。
+
+在專案裡開新的 Codex 對話，輸入 `$`，查看清單裡有沒有 `askr-slide-motion`。當你說「做一頁簡報動畫，讓我看懂閘門何時開得最快」，Codex 可以依技能描述選用它。若想明確指定，就在要求開頭加上 `$askr-slide-motion`。
+
 ## 步驟舞台 {#step-stage}
 
 ```{=html}

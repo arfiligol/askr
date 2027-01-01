@@ -1,0 +1,90 @@
+---
+title: Four ways to explain a change
+lang: en
+format:
+  askr-revealjs:
+    slide-level: 3
+    slide-number: c
+    css:
+      - ../deck-kit/deck.css
+      - assets/examples.css
+    include-in-header:
+      - text: |
+          <link rel="alternate" hreflang="zh-TW" href="../../zh-TW/slides/motion-examples/choices.html">
+    include-after-body:
+      - text: |
+          <script src="../deck-kit/figure-kit.js"></script>
+          <script src="assets/choices.js"></script>
+---
+
+### How little fencing can enclose 36 m²? {#minimum}
+
+::: rf-claim
+Keep the garden rectangular. As the width changes, follow the dot on the perimeter curve.
+:::
+
+::: {data-askr-steps=""}
+::: {data-askr-motion="garden-minimum"}
+:::
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: notes
+The plot spans 3 to 12 m so its endpoints show the same rectangle turned through a right angle. Any positive width w is possible. At a fixed area of 36 m², the depth is 36/w metres and the perimeter is P = 2(w + 36/w). Then P − 24 = 2(w − 6)²/w ≥ 0, with equality only at w = 6.
+:::
+
+### Where did the 24 m of fencing go? {#parts}
+
+::: rf-claim
+Each 6 m side takes one quarter of the roll.
+:::
+
+::: {data-askr-steps=""}
+::: {data-askr-motion="garden-parts"}
+:::
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+### When does the gate open fastest? {#slope}
+
+::: rf-claim
+Follow the same instant on both curves. Speed measures the slope of the opening curve.
+:::
+
+::: {data-askr-steps=""}
+::: {data-askr-motion="garden-slope"}
+:::
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+### How wide is the gap at the latch? {#scale}
+
+::: rf-claim
+Keep your eye on the centre of the metre rule as the scale changes.
+:::
+
+::: {data-askr-steps=""}
+::: {data-askr-motion="garden-scale"}
+:::
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::

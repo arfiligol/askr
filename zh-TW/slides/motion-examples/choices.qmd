@@ -1,0 +1,90 @@
+---
+title: 說明變化的四種畫法
+lang: zh-TW
+format:
+  askr-revealjs:
+    slide-level: 3
+    slide-number: c
+    css:
+      - ../deck-kit/deck.css
+      - assets/examples.css
+    include-in-header:
+      - text: |
+          <link rel="alternate" hreflang="en" href="../../../slides/motion-examples/choices.html">
+    include-after-body:
+      - text: |
+          <script src="../deck-kit/figure-kit.js"></script>
+          <script src="assets/choices.js"></script>
+---
+
+### 圍出 36 平方公尺，最少要用多長的圍籬？ {#minimum}
+
+::: rf-claim
+花圃保持長方形。改變寬度時，沿著曲線看周長怎麼變。
+:::
+
+::: {data-askr-steps=""}
+::: {data-askr-motion="garden-minimum"}
+:::
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: notes
+圖中只畫寬度 3 到 12 公尺，讓你看見同一長方形轉向前後的兩個端點。寬度 w 可以是任意正數。面積固定為 36 平方公尺，深度就是 36/w 公尺，周長 P = 2(w + 36/w)。因此 P − 24 = 2(w − 6)²/w ≥ 0，只有 w = 6 時取等號。
+:::
+
+### 24 公尺的圍籬用到哪裡去了？ {#parts}
+
+::: rf-claim
+每圍好一條 6 公尺的邊，就用掉整卷的四分之一。
+:::
+
+::: {data-askr-steps=""}
+::: {data-askr-motion="garden-parts"}
+:::
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+### 閘門什麼時候開得最快？ {#slope}
+
+::: rf-claim
+上下兩圖看同一刻。開啟幅度曲線的斜率就是開啟速率。
+:::
+
+::: {data-askr-steps=""}
+::: {data-askr-motion="garden-slope"}
+:::
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+### 門閂的縫隙有多寬？ {#scale}
+
+::: rf-claim
+放大刻度時，盯住公尺尺的中央。
+:::
+
+::: {data-askr-steps=""}
+::: {data-askr-motion="garden-scale"}
+:::
+:::
+
+::: {.fragment .askr-cue}
+:::
+
+::: {.fragment .askr-cue}
+:::
