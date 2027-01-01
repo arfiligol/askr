@@ -39,13 +39,13 @@ format:
 <div class="ways"><a href="stories/waves.html#research">Explore the story ↗</a><a href="documents/stories.html">Build a story →</a></div></div>
 <div class="front-visual lab"><h3>What if crest meets trough?</h3><div id="home-wave"></div>
 <label for="home-phase">Phase difference <output id="home-value">0°</output></label>
-<input id="home-phase" type="range" min="0" max="180" value="0" step="1">
+<input id="home-phase" disabled autocomplete="off" type="range" min="0" max="180" value="0" step="1">
 <div class="degrees"><span>0°</span><span>90°</span><span>180°</span></div></div></section>
 <section class="front-scene" id="talk">
 <div class="front-copy"><div class="front-label">03　/　Slides</div><h2>Choose when to reveal the answer.</h2><p>On stage, give the audience time to predict the sum. Reveal it, then change the phase one step at a time. In the full deck, keep notes and the upcoming slide in a separate presenter window.</p>
 <div class="ways"><a href="slides/waves/slides.html#/motion">Play slides ↗</a><a href="slides/authoring.html">Make slides →</a></div></div>
 <div class="front-visual theater"><div class="folio">ASKR　/　Slide demo</div><h3>How large is the sum?</h3>
-<div id="demo-wave"></div><div class="cue"><output id="cue-status" aria-live="polite">01 / 04</output><button type="button" id="reveal-sum">Reveal →</button></div></div></section></div>
+<div id="demo-wave"></div><div class="cue"><output id="cue-status" aria-live="polite">01 / 04</output><button type="button" id="reveal-sum" disabled autocomplete="off">Reveal →</button></div></div></section></div>
 <div class="front-end"><h2>What’s in your notebook?</h2>
 <div class="ways"><a href="documents/">Start with a tutorial →</a><a href="documents/waves.zip">Download all three examples ↓</a></div></div></div>
 ```

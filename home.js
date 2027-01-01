@@ -34,6 +34,7 @@ slider.addEventListener('input',()=>{
  touched=true;labFrame?.();paint(slider.value);
 });
 paint(0);
+slider.disabled=false;
 const deck=root.querySelector('#demo-wave'),button=root.querySelector('#reveal-sum');
 const labels=zh?['揭曉','轉到 90°','轉到 180°','重新開始']:['Reveal','Rotate to 90°','Rotate to 180°','Restart'];
 let step=0;
@@ -52,6 +53,7 @@ function play(next){
 }
 play(0);
 button.addEventListener('click',()=>play((step+1)%4));
+button.disabled=false;
 function locate(){
  const h=header.offsetHeight;
  root.style.setProperty('--nav',h+'px');
