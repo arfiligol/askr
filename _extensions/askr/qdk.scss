@@ -1698,7 +1698,9 @@ body.quarto-dark .askr-label {
       max-width: none;
       overflow-wrap: anywhere;
     }
-    #quarto-document-content :is(p:not(:has(img, svg, video, iframe)), ul, ol, blockquote) {
+    // Limit prose, not the contents of figures, grids, tables or viewers.
+    :where(#quarto-document-content, #quarto-document-content section)
+      > :where(p:not(:has(img, svg, video, iframe)), ul, ol, blockquote) {
       max-inline-size: 72ch;
     }
     // Use Quarto's narrow-screen flow when there is no margin track.
@@ -1708,8 +1710,10 @@ body.quarto-dark .askr-label {
       height: auto;
       min-width: 0;
     }
-    #quarto-document-content .grid > * { min-width: 0; }
-    #quarto-document-content :is(img, video, iframe) { max-width: 100%; }
+    :where(#quarto-document-content, #quarto-document-content section) {
+      > .grid > * { min-width: 0; }
+      > iframe, > p > iframe { max-width: 100%; }
+    }
     #quarto-header:not(:has(.navbar)):has(.quarto-btn-toggle) {
       min-height: var(--qdk-nav-height);
       background: var(--qdk-canvas);
@@ -1801,5 +1805,6 @@ body.quarto-dark .askr-label {
   }
 }
 @media screen and (max-width: 629.98px) {
-  html.askr-reading-full #quarto-document-content .grid > * { grid-column: 1 / -1; }
+  html.askr-reading-full :where(#quarto-document-content, #quarto-document-content section)
+    > .grid > * { grid-column: 1 / -1; }
 }

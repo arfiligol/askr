@@ -43,6 +43,21 @@ def check_annotations(page: Page) -> None:
     )
 
 
+def check_media(page: Page) -> None:
+    """Only the wide wrapper should overflow, and its diagram must scroll."""
+    assert page.locator(".askr-wide-figure").evaluate(
+        """wide => {
+          const image = wide.querySelector('img');
+          const ordinary = document.querySelector('#ordinary-image');
+          wide.scrollLeft = 100;
+          return image.naturalWidth === 2000 && image.clientWidth === 2000
+            && wide.scrollLeft > 0 && ordinary.clientWidth > 0
+            && ordinary.clientWidth <= document.querySelector('main').clientWidth
+            && document.documentElement.scrollWidth <= innerWidth;
+        }"""
+    )
+
+
 def check(site: Path) -> None:
     """Exercise both drawer navigation and the ordinary article override."""
     shutil.copytree(ROOT / "_extensions/askr", site / "_extensions/arfiligol/askr")
@@ -91,6 +106,12 @@ reference-location: margin
 
 ## Last
 
+<img id="ordinary-image" src="wide.svg" alt="Fitted signal path">
+
+::: {.askr-wide-figure}
+<img src="wide.svg" alt="Scrollable signal path">
+:::
+
 A paragraph with a margin footnote.[^1]
 
 [^1]: Readable footnote in the body.
@@ -105,6 +126,10 @@ A note with enough words to wrap in a narrow column.
 
 End.
 """
+    )
+    (site / "wide.svg").write_text(
+        '<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="40">'
+        '<path d="M0 0L2000 40" stroke="currentColor"/></svg>'
     )
     (site / "line.svg").write_text(
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 40">'
@@ -144,6 +169,7 @@ End.
             page.locator('#TOC a[href="#last"]').click()
             page.wait_for_url("**/details.html#last")
             check_annotations(page)
+            check_media(page)
             page.evaluate("window.scrollTo(0, 0)")
             page.locator(".navbar-toggler").click()
             below_header(page, "#navbarCollapse")
