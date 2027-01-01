@@ -1,0 +1,67 @@
+/* Ramsey deck: the styles only this deck uses. The shared layout and figure
+   classes are in ../../deck-kit/deck.css, which the deck loads first.
+
+   The colour of each quantity is fixed for the whole deck:
+     askr-hl-1  Q, E_C and the detuning Δ_qd
+     askr-hl-2  Φ, E_L, E_J and the drive Ω (pulses)
+     askr-hl-3  the anharmonicity α
+     askr-hl-4  decoherence: envelopes, T₂, Γ₂, noise
+     rf-accent  the state or subject of the slide */
+
+/* ---- Cover: a fringe that draws itself once under the title, from the title's left edge ---- */
+.reveal #title-slide .rf-cover-fringe {
+  inset: 346px 3.7% 140px 7.3%;
+  pointer-events: none;
+  position: absolute;
+  z-index: 0;
+}
+.reveal #title-slide .rf-cover-fringe svg { height: 100%; width: 100%; }
+.reveal #title-slide > :not(.rf-cover-fringe) { position: relative; z-index: 1; }
+.reveal #title-slide > :is(.quarto-title-authors, .date) { position: absolute; }
+
+/* ---- Answer first ---- */
+.reveal .rf-answer { --rf-figure-width: 760px; }
+.reveal .rf-goals {
+  background: color-mix(in srgb, var(--askr-slide-surface) 70%, transparent);
+  border: 1px solid var(--askr-slide-line);
+  border-radius: 4px;
+  padding: 16px 20px 6px;
+}
+.reveal .rf-goals ol { font-size: 19px; line-height: 1.35; margin: 0 0 0 1.1em; padding: 0; }
+.reveal .rf-goals li { margin: 0 0 12px; }
+
+/* ---- History line: five points and a gap ---- */
+.reveal .rf-history[data-askr-step="1"] .rf-history-progress { width: 30%; }
+.reveal .rf-history[data-askr-step="2"] .rf-history-progress { width: 50%; }
+.reveal .rf-history[data-askr-step="3"] .rf-history-progress { width: 70%; }
+.reveal .rf-history[data-askr-step="4"] .rf-history-progress { width: 100%; }
+.reveal .rf-history-break {
+  background: var(--askr-slide-bg);
+  color: var(--askr-slide-muted);
+  font-size: 18px;
+  left: 60%;
+  padding: 0 6px;
+  position: absolute;
+  top: 31px;
+  transform: translateX(-50%);
+  z-index: 1;
+}
+
+/* ---- Hero: phase becomes population ---- */
+.reveal .rf-ramsey-head {
+  align-items: center;
+  display: flex;
+  gap: 24px;
+  justify-content: space-between;
+  margin-bottom: 2px;
+}
+.reveal .rf-ramsey-head .rf-equation { justify-content: flex-start; }
+
+/* ---- Predict, then reveal ---- */
+.reveal .rf-predict { --rf-figure-width: 520px; }
+.reveal .rf-predict-controls { display: grid; gap: 14px; margin-top: 6px; }
+.reveal .rf-predict-controls input[type="range"] { width: 230px; }
+.reveal .rf-predict-phase { color: var(--askr-slide-text); font-size: 20px; margin: 8px 0 0; }
+.reveal .rf-predict-rule { border-left: 3px solid var(--askr-slide-line); color: var(--askr-slide-muted); display: block; font-size: 19px; margin-top: 18px; padding-left: 12px; }
+
+.reveal .rf-label.rf-charge { font-size: 20px; font-weight: 650; }

@@ -62,7 +62,7 @@ For other changes, write CSS for a selector such as `[data-askr-step="2"] .term`
 ## Change one angle in a reveal {#wave-exercise}
 
 1. [Play the example](waves/slides.html#/motion). Press the right arrow three times to reveal the sum, then rotate to 90° and 180°.
-2. [Download the project](../documents/waves.zip), unzip it and run `quarto add arfiligol/askr@v0.25.0 --no-prompt` in the directory containing `_quarto.yml`.
+2. [Download the project](../documents/waves.zip), unzip it and run `quarto add arfiligol/askr@v0.26.0 --no-prompt` in the directory containing `_quarto.yml`.
 3. Find the three `.askr-cue` fragments on the `#motion` slide in `slides/waves/index.qmd`. Each advances `step(k)` in the adjacent `interference.js`. Replace `[0,0,90,180]` with `[0,0,120,180]`.
 4. Run `quarto render` from the project root and open `_site/slides/waves/slides.html#/motion`. After the second press, expect 120° and an amplitude of 1.00 A. The third press should still give 0.00 A. Update the speaker notes to match the new angle.
 
@@ -270,8 +270,8 @@ A record that breaks these rules stops the figure. The runtime logs the error, n
 The Gallery's flagship decks share `FigureKit` (`slides/deck-kit/figure-kit.js`) and `deck.css`. The npm package `askr-slides` ships the same two files, at the same version as the runtime:
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/askr-slides@0.25.0/dist/deck.css">
-<script src="https://cdn.jsdelivr.net/npm/askr-slides@0.25.0/dist/figure-kit.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/askr-slides@0.26.0/dist/deck.css">
+<script src="https://cdn.jsdelivr.net/npm/askr-slides@0.26.0/dist/figure-kit.js"></script>
 ```
 
 Load them after `askr-slides.js`. A Claude artifact may load only `cdn.jsdelivr.net/npm/`, so these URLs are the ones that work there. Colours come from Askr tokens and the `rf-*` / `askr-hl-*` classes; a figure does not hard-code a palette.
@@ -313,7 +313,7 @@ return FigureKit.scene(ctx, [
 
 Give `makeGrid` a function of `(x, y)` that returns `{ ex, ey, scalar }`. `fieldPlot` samples the grid bilinearly, draws arrows on a fixed lattice with length `√|E|` so weak regions stay visible, seeds field lines at equal flux on the boundary, and paints a signed scalar field to one `<image>` whose opacity can change without redrawing every cell.
 
-A standalone page that loads only `askr-slides` files is [`field-example.html`](https://cdn.jsdelivr.net/npm/askr-slides@0.25.0/dist/field-example.html) in the npm package. Its source is `packages/askr-slides/src/field-example.html`.
+A standalone page that loads only `askr-slides` files is [`field-example.html`](https://cdn.jsdelivr.net/npm/askr-slides@0.26.0/dist/field-example.html) in the npm package. Its source is `packages/askr-slides/src/field-example.html`.
 
 ### Oblique vectors {#oblique}
 
