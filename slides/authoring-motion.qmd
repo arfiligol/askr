@@ -12,6 +12,29 @@ The `askr-revealjs` format and the standalone HTML starter include a small motio
 - **Use one colour for one quantity.** A highlight token links the same quantity across the equation, the figure and the text. Do not reuse it for anything else on the slide.
 - **Let fragments drive the steps.** The step number comes from the slide's fragments. Leaving a slide stops its motion, and returning replays it from the start.
 
+## Choose a drawing {#choose}
+
+What should a reader be able to explain? What would a still leave out? If the answer to the second question is “nothing”, keep the picture still.
+
+| Question | What to watch |
+|---|---|
+| What differs? | [Keep the pump fixed](four-wave-mixing/index.html#/two-endings) and compare the gains with and without phase matching. |
+| What causes the change? | [Watch the rotating arrow](motion-examples/index.html#/scripted-figure), then add its shadow. |
+| What does each term mean? | [Match each energy term](motion-examples/index.html#/step-stage) to the component of the same colour. |
+| How does it add up? | [Follow the tip of the chain](four-wave-mixing/index.html#/phasor-chain) as each arrow joins the sum. |
+| Where is the minimum? | [Reshape a garden](motion-examples/choices.html#/minimum) while keeping its area fixed. Which rectangle needs the least fencing? |
+| Where did the total go? | [Unroll the fence](motion-examples/choices.html#/parts) one side at a time. Check that installed and unused lengths still add to 24 m. |
+| When does it change fastest? | [Line up the gate opening and speed](motion-examples/choices.html#/slope) at the same instant. The steepest slope sits above the peak speed. |
+| How small is the gap? | [Zoom into the latch](motion-examples/choices.html#/scale), then zoom out. Read both edges against the ruler. |
+
+In the garden example, press → twice, letting each change finish. Only width $w$ moves independently. The [FigureKit scene](#tween) computes depth $36/w$ and perimeter $2(w+36/w)$ from that same width on every frame. Interpolating width and depth separately would change the area mid-step. The garden and gate are mathematical examples. The gate travels $t^2(3-t)/4$ metres in the first two seconds, with $t$ in seconds.
+
+### Use the slide motion skill {#skill}
+
+The [askr-slide-motion skill](https://github.com/arfiligol/askr/tree/main/.agents/skills/askr-slide-motion) lives in the Askr repository. To use it in another project, copy that folder to `.agents/skills/askr-slide-motion/` at the project root, keeping `SKILL.md` directly inside. Installing the Quarto extension alone only installs the theme and its tools.
+
+Start a new Codex session in the project. Type `$` and look for `askr-slide-motion`. Its description lets Codex select it for requests such as “Animate a slide showing when the gate moves fastest.” To select it explicitly, start your request with `$askr-slide-motion`.
+
 ## Step stage {#step-stage}
 
 ```{=html}
