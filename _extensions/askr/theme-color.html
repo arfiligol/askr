@@ -359,7 +359,7 @@
     var tools = container.querySelector('.quarto-navbar-tools');
     var collapseTools = tools && area.contains(tools);
     var authoredTools = tools ? Array.from(tools.children).filter(function (el) {
-      return !el.matches('.quarto-color-scheme-toggle, .quarto-reader-toggle, .askr-logout, .askr-language-selector');
+      return !el.matches('.quarto-color-scheme-toggle, .quarto-reader-toggle, .askr-logout, .askr-language-selector, .askr-sections-toggle');
     }) : [];
     var panelTools;
     if (collapseTools) {
@@ -400,7 +400,7 @@
         var rect = control.getBoundingClientRect();
         return !rect.width || rect.right <= areaRect.left || rect.left >= areaRect.right;
       });
-      compact = mobile || !titleFits || !linksFit || brandRect.right > areaRect.left || !controlsFit;
+      compact = document.documentElement.classList.contains("askr-reading-full") || mobile || !titleFits || !linksFit || brandRect.right > areaRect.left || !controlsFit;
       header.classList.toggle("askr-areas-collapsed", compact);
       header.classList.remove("askr-areas-measuring");
       if (compact && collapseTools) authoredTools.forEach(function (el) { panelTools.appendChild(el); });
@@ -465,6 +465,48 @@
       control.title = "Pages";
     });
     drawerCoordinator = createDrawerCoordinator(area, pages, areaButton, pagesButton, areaGlass, pagesGlass);
+    if (document.documentElement.classList.contains("askr-reading-full")) {
+      if (pagesButton && pages) {
+        pagesButton.setAttribute("aria-controls", pages.id);
+        pagesButton.setAttribute("aria-expanded", "false");
+      }
+      [pages, area].forEach(function (panel) {
+        if (!panel) return;
+        panel.addEventListener("shown.bs.collapse", function (event) {
+          if (event.target === panel && panel.classList.contains("qdk-open")) {
+            var first = panel.querySelector("a[href], button");
+            if (first) first.focus({preventScroll: true});
+          }
+        });
+      });
+      var toc = document.querySelector("#quarto-margin-sidebar #TOC");
+      var tools = document.querySelector("#quarto-header .quarto-navbar-tools");
+      if (toc && tools) {
+        var sections = document.createElement("button");
+        sections.type = "button";
+        sections.className = "askr-sections-toggle";
+        sections.title = "Sections";
+        sections.setAttribute("aria-label", "Sections");
+        sections.setAttribute("aria-expanded", "false");
+        sections.setAttribute("aria-controls", toc.id);
+        sections.innerHTML = '<i class="bi bi-list-ol" aria-hidden="true"></i>';
+        tools.prepend(sections);
+        toc.setAttribute("popover", "auto");
+        sections.setAttribute("popovertarget", toc.id);
+        toc.addEventListener("toggle", function (event) {
+          var open = event.newState === "open";
+          sections.setAttribute("aria-expanded", String(open));
+          if (open) {
+            drawerCoordinator.closeWithoutControl(false);
+            var link = toc.querySelector("a[href]");
+            if (link) link.focus({preventScroll: true});
+          }
+        });
+        toc.addEventListener("click", function (event) {
+          if (event.target.closest("a[href]")) toc.hidePopover();
+        });
+      }
+    }
     if (area) {
       area.addEventListener("show.bs.collapse", function (event) {
         if (event.target !== area) return;

@@ -121,12 +121,35 @@ accessibility and menu behavior.
 
 ## Dense scientific pages
 
-Use site-level `askr.reading-width: wide` for a 780px body base; `normal` keeps
-630px. Both follow Askr's responsive scaling and preserve native width escapes.
+### Use the full page width {#reading-width}
+
+Set `askr.reading-width: full` in a page's front matter when it needs
+more room for figures, grids, or tables.
+
+```yaml
+---
+askr:
+  reading-width: full
+---
+```
+
+For a site-wide default, put the same `askr` setting in `_quarto.yml`.
+Set `askr.reading-width: normal` in a page's front matter to return to
+the standard reading layout on that page. The existing `wide` option
+keeps its 780px base, and `normal` uses the 630px base by default. See
+[Style tokens](tokens.qmd) for responsive scaling.
+
+In `full` mode, figures can use the available width, prose keeps a readable
+line length, and tables that exceed their container scroll horizontally
+within it. The header uses its compact navigation. **Areas** switches
+between site areas. A separate **Pages** button opens Quarto's page list
+when the current area has a sidebar. **Sections** opens the current page's
+table of contents when one is present. Set `toc: false` to hide it.
+
+### Show page facts
 
 ```yaml
 askr:
-  reading-width: wide
   page-facts:
     - {key: node-role, label: Role}
     - {key: reader-task, label: Reader task}

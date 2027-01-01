@@ -1677,3 +1677,109 @@ body.quarto-dark .askr-label {
     .askr-mermaid-view pre.mermaid-js { display: block; visibility: visible; }
   }
 }
+
+// Full pages keep Quarto's named grid lines for column spans and margin notes.
+@media screen {
+  html.askr-reading-full {
+    #quarto-content.page-columns {
+      --_qdk-sidebar-scale: 0;
+      --_qdk-margin-scale: 0;
+      grid-template-columns:
+        [screen-start screen-start-inset page-start page-start-inset body-start-outset body-start] var(--qdk-gutter)
+        [body-content-start] minmax(0, 1fr)
+        [body-content-end] var(--qdk-gutter)
+        [body-end body-end-outset page-end-inset page-end screen-end-inset screen-end];
+    }
+    #quarto-document-content {
+      width: 100%;
+      max-width: none;
+      overflow-wrap: anywhere;
+    }
+    #quarto-document-content :is(p:not(:has(img, svg, video, iframe)), ul, ol, blockquote) {
+      max-inline-size: 72ch;
+    }
+    #quarto-document-content .grid > * { min-width: 0; }
+    #quarto-document-content :is(img, video, iframe) { max-width: 100%; }
+    #quarto-header .askr-sections-toggle {
+      display: inline-grid;
+      place-content: center;
+      width: calc(var(--qdk-control-size) * var(--qdk-ui) * var(--_qdk-ui-scale));
+      height: calc(var(--qdk-control-size) * var(--qdk-ui) * var(--_qdk-ui-scale));
+      padding: 0;
+      color: var(--qdk-control-color);
+      background: transparent;
+      border: 1px solid var(--qdk-control-border);
+      border-radius: var(--qdk-control-radius);
+    }
+    #quarto-margin-sidebar:has(#TOC[popover]) {
+      display: contents !important;
+    }
+    #TOC[popover] {
+      position: fixed;
+      inset: calc(var(--askr-navbar-top, 0px) + var(--qdk-nav-height)) 0 0 auto;
+      margin: 0;
+      width: min(23rem, 100vw);
+      height: auto;
+      padding: 1rem;
+      background: var(--qdk-canvas);
+      color: var(--qdk-text);
+      border: 1px solid var(--qdk-control-border);
+      overflow: auto;
+    }
+    #TOC[popover]:not(:popover-open) { display: none !important; }
+    #TOC[popover]:popover-open { display: block !important; }
+    #TOC[popover]::backdrop { background: rgb(0 0 0 / 32%); }
+    &:has(.quarto-btn-toggle) #quarto-sidebar:not(.qdk-open) { visibility: hidden; }
+  }
+}
+@media screen and (min-width: 992px) {
+  html.askr-reading-full {
+    #quarto-header .quarto-secondary-nav {
+      display: flex !important;
+      position: absolute;
+      inset: var(--askr-navbar-top, 0px) auto auto .75rem;
+      height: var(--qdk-nav-height);
+      padding: 0;
+      border: 0;
+      align-items: center;
+    }
+    #quarto-header .quarto-secondary-nav .container-fluid { padding: 0; }
+    #quarto-header .quarto-page-breadcrumbs, #quarto-header .quarto-secondary-nav-title { display: none; }
+    #quarto-header .quarto-btn-toggle {
+      display: inline-flex !important;
+      justify-content: center;
+      align-items: center;
+      width: calc(var(--qdk-control-size) * var(--qdk-ui) * var(--_qdk-ui-scale));
+      height: calc(var(--qdk-control-size) * var(--qdk-ui) * var(--_qdk-ui-scale));
+      padding: 0;
+      color: var(--qdk-control-color);
+      border: 1px solid var(--qdk-control-border);
+      border-radius: var(--qdk-control-radius);
+    }
+    #quarto-header:has(.quarto-btn-toggle) .navbar-container {
+      padding-left: calc(.75rem + var(--qdk-control-size) * var(--qdk-ui) * var(--_qdk-ui-scale) + var(--qdk-nav-gap));
+    }
+    &:has(.quarto-btn-toggle) #quarto-sidebar {
+      position: fixed !important;
+      inset: calc(var(--askr-navbar-top, 0px) + var(--qdk-nav-height)) auto 0 0 !important;
+      width: min(23rem, 100vw) !important;
+      height: auto !important;
+      max-height: none !important;
+      padding: 1rem;
+      overflow-y: auto;
+      z-index: 1020;
+      background: var(--qdk-canvas);
+    }
+    #quarto-sidebar-glass.qdk-glass-in {
+      display: block !important;
+      position: fixed;
+      inset: 0;
+      height: auto !important;
+      background: rgb(0 0 0 / 32%);
+      z-index: 999;
+    }
+  }
+}
+@media screen and (max-width: 629.98px) {
+  html.askr-reading-full #quarto-document-content .grid > * { grid-column: 1 / -1; }
+}
