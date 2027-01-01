@@ -111,12 +111,17 @@ The extracted starter remains the editable multi-file project. Publish the compl
 
 ## Rebuild the editable HTML starter {#rebuild-html-starter}
 
-After rendering the Gallery, run the following commands from the Askr checkout. Choose fresh output directories. The resulting HTML project can be edited with a text editor and previewed over local HTTP.
+If you downloaded the ZIP, start at step 1. To rebuild the editable folder from source, run these commands from the root of the Askr repository with Quarto 1.11.9, Python 3.12 and npm (with network access to fetch the pinned packages). Choose new or empty output directories.
 
 ```bash
+quarto render slides/floating-2q1c/index.qmd --to askr-revealjs
 python3 _scripts/prepare_html_starter.py --quarto-site _site --out /tmp/askr-starter-assets
 python3 _scripts/build_html_starter.py --deps /tmp/askr-starter-assets --out /tmp/askr-standalone-html-minimal
 ```
+
+Rendering just the English 2Q1C deck supplies Reveal.js and the compiled Askr theme. The build script creates both language pages from the HTML templates. You can skip the full Gallery render, Jupyter and PyYAML.
+
+From `/tmp/askr-standalone-html-minimal`, run the HTTP server in step 1 and check that `en/index.html` and `zh-TW/index.html` each show eight slides.
 
 ## Agent-assisted authoring
 
