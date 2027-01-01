@@ -111,12 +111,17 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 ## 重建可編輯的 HTML 入門範本 {#rebuild-html-starter}
 
-建置 Askr 文件站後，在 Askr 原始碼庫執行以下命令。請使用新的輸出目錄。產出的 HTML 專案可用文字編輯器修改，並透過本機 HTTP 預覽。
+已下載 ZIP 的讀者可直接從第 1 步開始。若要從原始碼重建範本，請準備 Quarto 1.11.9、Python 3.12 和 npm，並連網下載指定版本的套件。在 Askr 原始碼庫根目錄執行以下命令，兩個輸出目錄請使用新目錄或空目錄。
 
 ```bash
+quarto render slides/floating-2q1c/index.qmd --to askr-revealjs
 python3 _scripts/prepare_html_starter.py --quarto-site _site --out /tmp/askr-starter-assets
 python3 _scripts/build_html_starter.py --deps /tmp/askr-starter-assets --out /tmp/askr-standalone-html-minimal
 ```
+
+只要渲染英文版 2Q1C 簡報，就能取得 Reveal.js 和編譯好的 Askr 主題。建置腳本會從 HTML 範本產生中英文兩份簡報，無須渲染整個文件站，也無須安裝 Jupyter 或 PyYAML。
+
+在 `/tmp/askr-standalone-html-minimal` 啟動第 1 步的 HTTP 伺服器，確認 `en/index.html` 和 `zh-TW/index.html` 各有八張投影片。
 
 ## Agent 協作
 
