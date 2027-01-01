@@ -83,9 +83,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-235be74f11d152e066c30ad4f5d8a79b.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-f804519f94a05879eb7ce9d6a4f3070b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-a965f6f721a91160525894e946d19610.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-f804519f94a05879eb7ce9d6a4f3070b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-6cec75e5ef687e292dc6252d504c12ee.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-f395bbe75cae6b7d2152ef75018c8598.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-6cec75e5ef687e292dc6252d504c12ee.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script src="../site_libs/quarto-contrib/askr-image-viewer-1/image-viewer.js"></script>
 <link href="../site_libs/quarto-contrib/askr-image-viewer-1/image-viewer.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/askr-reading-0.9.0/reading.js"></script>
@@ -476,7 +476,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     var tools = container.querySelector('.quarto-navbar-tools');
     var collapseTools = tools && area.contains(tools);
     var authoredTools = tools ? Array.from(tools.children).filter(function (el) {
-      return !el.matches('.quarto-color-scheme-toggle, .quarto-reader-toggle, .askr-logout, .askr-language-selector');
+      return !el.matches('.quarto-color-scheme-toggle, .quarto-reader-toggle, .askr-logout, .askr-language-selector, .askr-sections-toggle');
     }) : [];
     var panelTools;
     if (collapseTools) {
@@ -517,7 +517,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         var rect = control.getBoundingClientRect();
         return !rect.width || rect.right <= areaRect.left || rect.left >= areaRect.right;
       });
-      compact = mobile || !titleFits || !linksFit || brandRect.right > areaRect.left || !controlsFit;
+      compact = document.documentElement.classList.contains("askr-reading-full") || mobile || !titleFits || !linksFit || brandRect.right > areaRect.left || !controlsFit;
       header.classList.toggle("askr-areas-collapsed", compact);
       header.classList.remove("askr-areas-measuring");
       if (compact && collapseTools) authoredTools.forEach(function (el) { panelTools.appendChild(el); });
@@ -582,6 +582,51 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       control.title = "Pages";
     });
     drawerCoordinator = createDrawerCoordinator(area, pages, areaButton, pagesButton, areaGlass, pagesGlass);
+    if (document.documentElement.classList.contains("askr-reading-full")) {
+      if (pagesButton && pages) {
+        pagesButton.setAttribute("aria-controls", pages.id);
+        pagesButton.setAttribute("aria-expanded", "false");
+      }
+      [pages, area].forEach(function (panel) {
+        if (!panel) return;
+        panel.addEventListener("shown.bs.collapse", function (event) {
+          if (event.target === panel && panel.classList.contains("qdk-open")) {
+            var first = panel.querySelector("a[href], button");
+            if (first) first.focus({preventScroll: true});
+          }
+        });
+      });
+      var toc = document.querySelector("#quarto-margin-sidebar #TOC");
+      var tools = document.querySelector("#quarto-header .quarto-navbar-tools") ||
+        document.querySelector("#quarto-document-content");
+      if (toc && tools) {
+        var sections = document.createElement("button");
+        sections.type = "button";
+        sections.className = "askr-sections-toggle";
+        sections.title = "Sections";
+        sections.setAttribute("aria-label", "Sections");
+        sections.setAttribute("aria-expanded", "false");
+        sections.setAttribute("aria-controls", toc.id);
+        sections.innerHTML = '<i class="bi bi-list-ol" aria-hidden="true"></i>';
+        tools.prepend(sections);
+        // Keep the live TOC out of Quarto's sidebar roll-up and cloning logic.
+        document.body.appendChild(toc);
+        toc.setAttribute("popover", "auto");
+        sections.setAttribute("popovertarget", toc.id);
+        toc.addEventListener("toggle", function (event) {
+          var open = event.newState === "open";
+          sections.setAttribute("aria-expanded", String(open));
+          if (open) {
+            drawerCoordinator.closeWithoutControl(false);
+            var link = toc.querySelector("a[href]");
+            if (link) link.focus({preventScroll: true});
+          }
+        });
+        toc.addEventListener("click", function (event) {
+          if (event.target.closest("a[href]")) toc.hidePopover();
+        });
+      }
+    }
     if (area) {
       area.addEventListener("show.bs.collapse", function (event) {
         if (event.target !== area) return;
@@ -2093,7 +2138,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#update" id="toc-update" class="nav-link active" data-scroll-target="#update">讓 Askr 保持最新</a></li>
   <li><a href="#quarto-相容性" id="toc-quarto-相容性" class="nav-link" data-scroll-target="#quarto-相容性">Quarto 相容性</a></li>
   <li><a href="#選用語言選擇器" id="toc-選用語言選擇器" class="nav-link" data-scroll-target="#選用語言選擇器">選用語言選擇器</a></li>
-  <li><a href="#密集的科學文件" id="toc-密集的科學文件" class="nav-link" data-scroll-target="#密集的科學文件">密集的科學文件</a></li>
+  <li><a href="#密集的科學文件" id="toc-密集的科學文件" class="nav-link" data-scroll-target="#密集的科學文件">密集的科學文件</a>
+  <ul class="collapse">
+  <li><a href="#reading-width" id="toc-reading-width" class="nav-link" data-scroll-target="#reading-width">使用頁面的完整寬度</a></li>
+  <li><a href="#顯示頁面資訊" id="toc-顯示頁面資訊" class="nav-link" data-scroll-target="#顯示頁面資訊">顯示頁面資訊</a></li>
+  </ul></li>
   </ul>
 </nav>
     </div>
@@ -2120,8 +2169,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p>目前版本為 <code>0.25.0</code>。文件使用 <code>askr-html</code>，簡報使用 <a href="../slides/authoring-quarto.html"><code>askr-revealjs</code></a>。</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> add arfiligol/askr@v0.25.0 <span class="at">--no-prompt</span></span></code></pre></div><button title="複製到剪貼簿" class="code-copy-button"><i class="bi"></i></button></div>
+<p>目前版本為 <code>0.26.0</code>。文件使用 <code>askr-html</code>，簡報使用 <a href="../slides/authoring-quarto.html"><code>askr-revealjs</code></a>。</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> add arfiligol/askr@v0.26.0 <span class="at">--no-prompt</span></span></code></pre></div><button title="複製到剪貼簿" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">project</span><span class="kw">:</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">type</span><span class="kw">:</span><span class="at"> website</span></span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -2151,7 +2200,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">permissions</span><span class="kw">:</span></span>
 <span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">contents</span><span class="kw">:</span><span class="at"> write</span></span>
 <span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">pull-requests</span><span class="kw">:</span><span class="at"> write</span></span>
-<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">uses</span><span class="kw">:</span><span class="at"> arfiligol/askr/.github/workflows/update-askr.yml@v0.25.0</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">uses</span><span class="kw">:</span><span class="at"> arfiligol/askr/.github/workflows/update-askr.yml@v0.26.0</span></span>
 <span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">with</span><span class="kw">:</span></span>
 <span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">project</span><span class="kw">:</span><span class="at"> .</span><span class="co"> # _extensions/ 所在的資料夾</span></span>
 <span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a><span class="co">      # branch: develop # 更新要進的分支不是預設分支時才需要</span></span></code></pre></div><button title="複製到剪貼簿" class="code-copy-button"><i class="bi"></i></button></div>
@@ -2167,7 +2216,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="quarto-相容性" class="level2">
 <h2 class="anchored" data-anchor-id="quarto-相容性">Quarto 相容性</h2>
-<p>Askr 0.25.0 支援穩定版 Quarto <code>&gt;=1.9.38 &lt;1.12</code>。圖集與發布流程使用 Quarto 1.11.9。</p>
+<p>Askr 0.26.0 支援穩定版 Quarto <code>&gt;=1.9.38 &lt;1.12</code>。圖集與發布流程使用 Quarto 1.11.9。</p>
 <p>既有專案可先安裝 <a href="https://github.com/quarto-dev/quarto-cli/releases/tag/v1.11.9">Quarto 1.11.9</a>，用 <code>quarto --version</code> 確認版本。Mac 上的 Quarto 1.11 需要 macOS 12 或更新版本。接著執行上方的 Askr 安裝指令，再用 <code>quarto preview</code> 檢查網站。你也可以沿用支援範圍內的 Quarto 版本來更新 Askr。</p>
 <p>設定 <code>respect-user-color-scheme: true</code> 可依照讀者的系統偏好選擇配色。若使用 RequireJS 相容設定，請設定 <code>smooth-scroll: false</code>。這些是由使用專案選擇的選項；Askr 格式預設值不變。</p>
 <p>選用的 Logout 與圖片檢視器仍保留原有設定方式。設定與權責範圍請見<a href="../usage/protected-docs.html">受保護文件與登出</a>及<a href="../usage/image-viewer.html">圖片檢視器</a>。</p>
@@ -2189,16 +2238,27 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="密集的科學文件" class="level2">
 <h2 class="anchored" data-anchor-id="密集的科學文件">密集的科學文件</h2>
-<p>若要使用 780px 的內文基準寬度，請在網站層級設定 <code>askr.reading-width: wide</code>；<code>normal</code> 則維持 630px。兩者都會依 Askr 的自適應規則縮放，並保留 Quarto 原生的寬度擴展方式。</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">askr</span><span class="kw">:</span></span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">reading-width</span><span class="kw">:</span><span class="at"> wide</span></span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">page-facts</span><span class="kw">:</span></span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="kw">{</span><span class="fu">key</span><span class="kw">:</span><span class="at"> node-role</span><span class="kw">,</span><span class="at"> </span><span class="fu">label</span><span class="kw">:</span><span class="at"> Role</span><span class="kw">}</span></span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="kw">{</span><span class="fu">key</span><span class="kw">:</span><span class="at"> reader-task</span><span class="kw">,</span><span class="at"> </span><span class="fu">label</span><span class="kw">:</span><span class="at"> Reader task</span><span class="kw">}</span></span></code></pre></div><button title="複製到剪貼簿" class="code-copy-button"><i class="bi"></i></button></div>
+<section id="reading-width" class="level3">
+<h3 class="anchored" data-anchor-id="reading-width">使用頁面的完整寬度</h3>
+<p>如果圖形、網格版面或表格需要更多空間，請在頁面開頭的 YAML 中設定 <code>askr.reading-width: full</code>。</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">askr</span><span class="kw">:</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">reading-width</span><span class="kw">:</span><span class="at"> full</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span></code></pre></div><button title="複製到剪貼簿" class="code-copy-button"><i class="bi"></i></button></div>
+<p>也可以把同一個 <code>askr</code> 設定放入 <code>_quarto.yml</code>，作為全站預設值。若某一頁要回到標準閱讀版面，請在該頁設定 <code>askr.reading-width: normal</code>。既有的 <code>wide</code> 選項沿用 780px 的內文基準，<code>normal</code> 預設使用 630px。各種視窗寬度下的縮放方式請見<a href="../usage/tokens.html">樣式變數</a>。</p>
+<p>在 <code>full</code> 模式下，圖形可以使用完整的可用寬度，內文保留易讀的行長，超出容器的表格會在容器內水平捲動。螢幕上，旁註與頁邊註腳緊接相關正文，圖說則排在圖下。標題列採用精簡導覽。<strong>Areas</strong> 可切換網站區域。目前區域有側欄時，可使用獨立的 <strong>Pages</strong> 按鈕開啟 Quarto 原生頁面清單。目前頁面有目錄時，<strong>Sections</strong> 可開啟該目錄。網站未設導覽列時，Sections 按鈕位於文章開頭。若要隱藏目錄，請設定 <code>toc: false</code>。</p>
+</section>
+<section id="顯示頁面資訊" class="level3">
+<h3 class="anchored" data-anchor-id="顯示頁面資訊">顯示頁面資訊</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">askr</span><span class="kw">:</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">page-facts</span><span class="kw">:</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="kw">{</span><span class="fu">key</span><span class="kw">:</span><span class="at"> node-role</span><span class="kw">,</span><span class="at"> </span><span class="fu">label</span><span class="kw">:</span><span class="at"> Role</span><span class="kw">}</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="kw">{</span><span class="fu">key</span><span class="kw">:</span><span class="at"> reader-task</span><span class="kw">,</span><span class="at"> </span><span class="fu">label</span><span class="kw">:</span><span class="at"> Reader task</span><span class="kw">}</span></span></code></pre></div><button title="複製到剪貼簿" class="code-copy-button"><i class="bi"></i></button></div>
 <p>頁面可在 front matter 使用扁平欄位，例如 <code>node-role: Concept</code> 與 <code>reader-task: "Distinguish the modes and their response."</code>。Askr 會將已設定的資料放在描述下方，並保留原生作者與日期資訊。未設定的欄位不會形成資訊列。表格類別、三層 Copy 設定與寬圖工具，請見<a href="../components/tables.html">表格</a>、<a href="../components/mathematics.html">數學公式</a>與<a href="../usage/figures.html">圖形</a>。</p>
 <p>先前對 Quarto 原生分組分頁與 Sass 變更的相容性檢查，請見<a href="https://arfiligol.github.io/askr/VALIDATION.html">驗證紀錄（英文）</a>。</p>
 
 
+</section>
 </section>
 
 </main> <!-- /main -->
@@ -3314,7 +3374,7 @@ document.addEventListener('DOMContentLoaded', function () {
     </div>
   </div>
 </footer>
-<template id="askr-footer-credit"><span class="askr-footer-credit">Powered by <a href="https://arfiligol.github.io/askr/">Askr</a><span aria-hidden="true">·</span><a href="https://github.com/arfiligol/askr/releases/tag/v0.25.0" aria-label="Askr version 0.25.0">0.25.0</a></span></template>
+<template id="askr-footer-credit"><span class="askr-footer-credit">Powered by <a href="https://arfiligol.github.io/askr/">Askr</a><span aria-hidden="true">·</span><a href="https://github.com/arfiligol/askr/releases/tag/v0.26.0" aria-label="Askr version 0.26.0">0.26.0</a></span></template>
 <template id="askr-viewer-config" data-loop="true"></template>
 <template id="askr-language-config"><div class="askr-language-selector dropdown"><button class="askr-language-toggle dropdown-toggle" type="button" id="askr-language-toggle" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Language: 繁體中文" title="Language: 繁體中文"><svg aria-hidden="true" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg></button><ul class="dropdown-menu dropdown-menu-end askr-language-menu" aria-labelledby="askr-language-toggle" aria-label="Available languages"><li><a class="dropdown-item" data-askr-language-pair="same-path" href="/askr/" lang="en" hreflang="en"><span class="askr-language-label">English</span><span class="askr-language-marker"></span></a></li><li><a class="dropdown-item active" aria-current="true" data-askr-language-pair="same-path" href="/askr/zh-TW/" lang="zh-TW" hreflang="zh-TW"><span class="askr-language-label">繁體中文</span><span class="askr-language-marker"><span class="askr-language-check" aria-hidden="true">✓</span><span class="visually-hidden">Current</span></span></a></li></ul></div></template>
 <template id="askr-version-config" data-up="0"></template>
@@ -3323,9 +3383,13 @@ document.addEventListener('DOMContentLoaded', function () {
   "longTitle": "Interferometric Purcell Filter",
   "versions": [
     {
-      "label": "0.25.0",
+      "label": "0.26.0",
       "root": "./",
       "latest": true
+    },
+    {
+      "label": "0.25.0",
+      "root": "../v0.25.0/zh-TW/"
     },
     {
       "label": "0.24.0",
@@ -3342,10 +3406,6 @@ document.addEventListener('DOMContentLoaded', function () {
     {
       "label": "0.21.1",
       "root": "../v0.21.1/zh-TW/"
-    },
-    {
-      "label": "0.20.0",
-      "root": "../v0.20.0/zh-TW/"
     }
   ]
 }

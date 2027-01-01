@@ -83,9 +83,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-235be74f11d152e066c30ad4f5d8a79b.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-f804519f94a05879eb7ce9d6a4f3070b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-a965f6f721a91160525894e946d19610.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-f804519f94a05879eb7ce9d6a4f3070b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-6cec75e5ef687e292dc6252d504c12ee.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-f395bbe75cae6b7d2152ef75018c8598.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-6cec75e5ef687e292dc6252d504c12ee.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script src="../site_libs/quarto-contrib/askr-image-viewer-1/image-viewer.js"></script>
 <link href="../site_libs/quarto-contrib/askr-image-viewer-1/image-viewer.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/askr-reading-0.9.0/reading.js"></script>
@@ -476,7 +476,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     var tools = container.querySelector('.quarto-navbar-tools');
     var collapseTools = tools && area.contains(tools);
     var authoredTools = tools ? Array.from(tools.children).filter(function (el) {
-      return !el.matches('.quarto-color-scheme-toggle, .quarto-reader-toggle, .askr-logout, .askr-language-selector');
+      return !el.matches('.quarto-color-scheme-toggle, .quarto-reader-toggle, .askr-logout, .askr-language-selector, .askr-sections-toggle');
     }) : [];
     var panelTools;
     if (collapseTools) {
@@ -517,7 +517,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         var rect = control.getBoundingClientRect();
         return !rect.width || rect.right <= areaRect.left || rect.left >= areaRect.right;
       });
-      compact = mobile || !titleFits || !linksFit || brandRect.right > areaRect.left || !controlsFit;
+      compact = document.documentElement.classList.contains("askr-reading-full") || mobile || !titleFits || !linksFit || brandRect.right > areaRect.left || !controlsFit;
       header.classList.toggle("askr-areas-collapsed", compact);
       header.classList.remove("askr-areas-measuring");
       if (compact && collapseTools) authoredTools.forEach(function (el) { panelTools.appendChild(el); });
@@ -582,6 +582,51 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       control.title = "Pages";
     });
     drawerCoordinator = createDrawerCoordinator(area, pages, areaButton, pagesButton, areaGlass, pagesGlass);
+    if (document.documentElement.classList.contains("askr-reading-full")) {
+      if (pagesButton && pages) {
+        pagesButton.setAttribute("aria-controls", pages.id);
+        pagesButton.setAttribute("aria-expanded", "false");
+      }
+      [pages, area].forEach(function (panel) {
+        if (!panel) return;
+        panel.addEventListener("shown.bs.collapse", function (event) {
+          if (event.target === panel && panel.classList.contains("qdk-open")) {
+            var first = panel.querySelector("a[href], button");
+            if (first) first.focus({preventScroll: true});
+          }
+        });
+      });
+      var toc = document.querySelector("#quarto-margin-sidebar #TOC");
+      var tools = document.querySelector("#quarto-header .quarto-navbar-tools") ||
+        document.querySelector("#quarto-document-content");
+      if (toc && tools) {
+        var sections = document.createElement("button");
+        sections.type = "button";
+        sections.className = "askr-sections-toggle";
+        sections.title = "Sections";
+        sections.setAttribute("aria-label", "Sections");
+        sections.setAttribute("aria-expanded", "false");
+        sections.setAttribute("aria-controls", toc.id);
+        sections.innerHTML = '<i class="bi bi-list-ol" aria-hidden="true"></i>';
+        tools.prepend(sections);
+        // Keep the live TOC out of Quarto's sidebar roll-up and cloning logic.
+        document.body.appendChild(toc);
+        toc.setAttribute("popover", "auto");
+        sections.setAttribute("popovertarget", toc.id);
+        toc.addEventListener("toggle", function (event) {
+          var open = event.newState === "open";
+          sections.setAttribute("aria-expanded", String(open));
+          if (open) {
+            drawerCoordinator.closeWithoutControl(false);
+            var link = toc.querySelector("a[href]");
+            if (link) link.focus({preventScroll: true});
+          }
+        });
+        toc.addEventListener("click", function (event) {
+          if (event.target.closest("a[href]")) toc.hidePopover();
+        });
+      }
+    }
     if (area) {
       area.addEventListener("show.bs.collapse", function (event) {
         if (event.target !== area) return;
@@ -2094,7 +2139,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#update" id="toc-update" class="nav-link active" data-scroll-target="#update">Keep Askr up to date</a></li>
   <li><a href="#quarto-compatibility" id="toc-quarto-compatibility" class="nav-link" data-scroll-target="#quarto-compatibility">Quarto compatibility</a></li>
   <li><a href="#optional-language-selector" id="toc-optional-language-selector" class="nav-link" data-scroll-target="#optional-language-selector">Optional language selector</a></li>
-  <li><a href="#dense-scientific-pages" id="toc-dense-scientific-pages" class="nav-link" data-scroll-target="#dense-scientific-pages">Dense scientific pages</a></li>
+  <li><a href="#dense-scientific-pages" id="toc-dense-scientific-pages" class="nav-link" data-scroll-target="#dense-scientific-pages">Dense scientific pages</a>
+  <ul class="collapse">
+  <li><a href="#reading-width" id="toc-reading-width" class="nav-link" data-scroll-target="#reading-width">Use the full page width</a></li>
+  <li><a href="#show-page-facts" id="toc-show-page-facts" class="nav-link" data-scroll-target="#show-page-facts">Show page facts</a></li>
+  </ul></li>
   </ul>
 </nav>
     </div>
@@ -2121,8 +2170,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p><code>0.25.0</code> is the current release. Use <code>askr-html</code> for documents and <a href="../slides/authoring-quarto.html"><code>askr-revealjs</code> for presentations</a>.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> add arfiligol/askr@v0.25.0 <span class="at">--no-prompt</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>0.26.0</code> is the current release. Use <code>askr-html</code> for documents and <a href="../slides/authoring-quarto.html"><code>askr-revealjs</code> for presentations</a>.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> add arfiligol/askr@v0.26.0 <span class="at">--no-prompt</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">project</span><span class="kw">:</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">type</span><span class="kw">:</span><span class="at"> website</span></span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -2152,7 +2201,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">permissions</span><span class="kw">:</span></span>
 <span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">contents</span><span class="kw">:</span><span class="at"> write</span></span>
 <span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">pull-requests</span><span class="kw">:</span><span class="at"> write</span></span>
-<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">uses</span><span class="kw">:</span><span class="at"> arfiligol/askr/.github/workflows/update-askr.yml@v0.25.0</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">uses</span><span class="kw">:</span><span class="at"> arfiligol/askr/.github/workflows/update-askr.yml@v0.26.0</span></span>
 <span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">with</span><span class="kw">:</span></span>
 <span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">project</span><span class="kw">:</span><span class="at"> .</span><span class="co"> # the folder that holds _extensions/</span></span>
 <span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a><span class="co">      # branch: develop # when updates go into another branch than the default one</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -2168,7 +2217,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="quarto-compatibility" class="level2">
 <h2 class="anchored" data-anchor-id="quarto-compatibility">Quarto compatibility</h2>
-<p>Askr 0.25.0 supports stable Quarto releases in <code>&gt;=1.9.38 &lt;1.12</code>. The Gallery and its publishing workflow use Quarto 1.11.9.</p>
+<p>Askr 0.26.0 supports stable Quarto releases in <code>&gt;=1.9.38 &lt;1.12</code>. The Gallery and its publishing workflow use Quarto 1.11.9.</p>
 <p>To upgrade an existing project, install <a href="https://github.com/quarto-dev/quarto-cli/releases/tag/v1.11.9">Quarto 1.11.9</a> and check it with <code>quarto --version</code>. Quarto 1.11 requires macOS 12 or later on Mac. Run the Askr install command above and use <code>quarto preview</code> to check your site. You can also upgrade Askr with the supported Quarto version you already use.</p>
 <p>Set <code>respect-user-color-scheme: true</code> to follow the reader’s system preference. Set <code>smooth-scroll: false</code> for consumers using the RequireJS compatibility setup. These remain consumer-selected options; Askr’s format defaults are unchanged.</p>
 <p>The optional Logout and image viewer retain their existing configuration. See <a href="../usage/protected-docs.html">Protected docs and logout</a> and <a href="../usage/image-viewer.html">Image viewer</a> for configuration and ownership boundaries.</p>
@@ -2190,16 +2239,27 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="dense-scientific-pages" class="level2">
 <h2 class="anchored" data-anchor-id="dense-scientific-pages">Dense scientific pages</h2>
-<p>Use site-level <code>askr.reading-width: wide</code> for a 780px body base; <code>normal</code> keeps 630px. Both follow Askr’s responsive scaling and preserve native width escapes.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">askr</span><span class="kw">:</span></span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">reading-width</span><span class="kw">:</span><span class="at"> wide</span></span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">page-facts</span><span class="kw">:</span></span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="kw">{</span><span class="fu">key</span><span class="kw">:</span><span class="at"> node-role</span><span class="kw">,</span><span class="at"> </span><span class="fu">label</span><span class="kw">:</span><span class="at"> Role</span><span class="kw">}</span></span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="kw">{</span><span class="fu">key</span><span class="kw">:</span><span class="at"> reader-task</span><span class="kw">,</span><span class="at"> </span><span class="fu">label</span><span class="kw">:</span><span class="at"> Reader task</span><span class="kw">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<section id="reading-width" class="level3">
+<h3 class="anchored" data-anchor-id="reading-width">Use the full page width</h3>
+<p>Set <code>askr.reading-width: full</code> in a page’s front matter when it needs more room for figures, grids, or tables.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">askr</span><span class="kw">:</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">reading-width</span><span class="kw">:</span><span class="at"> full</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>For a site-wide default, put the same <code>askr</code> setting in <code>_quarto.yml</code>. Set <code>askr.reading-width: normal</code> in a page’s front matter to return to the standard reading layout on that page. The existing <code>wide</code> option keeps its 780px base, and <code>normal</code> uses the 630px base by default. See <a href="../usage/tokens.html">Style tokens</a> for responsive scaling.</p>
+<p>In <code>full</code> mode, figures can use the available width, prose keeps a readable line length, and tables that exceed their container scroll horizontally within it. On screen, margin notes and margin footnotes follow the text they describe. Margin captions sit below figures. The header uses its compact navigation. <strong>Areas</strong> switches between site areas. A separate <strong>Pages</strong> button opens Quarto’s page list when the current area has a sidebar. <strong>Sections</strong> opens the current page’s table of contents when one is present. Without a navbar, look for Sections at the start of the article. Set <code>toc: false</code> to hide it.</p>
+</section>
+<section id="show-page-facts" class="level3">
+<h3 class="anchored" data-anchor-id="show-page-facts">Show page facts</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">askr</span><span class="kw">:</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">page-facts</span><span class="kw">:</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="kw">{</span><span class="fu">key</span><span class="kw">:</span><span class="at"> node-role</span><span class="kw">,</span><span class="at"> </span><span class="fu">label</span><span class="kw">:</span><span class="at"> Role</span><span class="kw">}</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="kw">{</span><span class="fu">key</span><span class="kw">:</span><span class="at"> reader-task</span><span class="kw">,</span><span class="at"> </span><span class="fu">label</span><span class="kw">:</span><span class="at"> Reader task</span><span class="kw">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Pages keep flat front matter such as <code>node-role: Concept</code> and <code>reader-task: "Distinguish the modes and their response."</code>. Askr places set values below the description and preserves native author/date metadata. Unset values produce no facts row. See <a href="../components/tables.html">Tables</a>, <a href="../components/mathematics.html">Mathematics</a> and <a href="../usage/figures.html">Figures</a> for table classes, three-level Copy settings and the wide-figure utility.</p>
 <p>The prior compatibility checks for native grouped tabs and Sass changes are recorded in <a href="../VALIDATION.html">the validation receipt</a>.</p>
 
 
+</section>
 </section>
 
 </main> <!-- /main -->
@@ -3320,7 +3380,7 @@ document.addEventListener('DOMContentLoaded', function () {
     </div>
   </div>
 </footer>
-<template id="askr-footer-credit"><span class="askr-footer-credit">Powered by <a href="https://arfiligol.github.io/askr/">Askr</a><span aria-hidden="true">·</span><a href="https://github.com/arfiligol/askr/releases/tag/v0.25.0" aria-label="Askr version 0.25.0">0.25.0</a></span></template>
+<template id="askr-footer-credit"><span class="askr-footer-credit">Powered by <a href="https://arfiligol.github.io/askr/">Askr</a><span aria-hidden="true">·</span><a href="https://github.com/arfiligol/askr/releases/tag/v0.26.0" aria-label="Askr version 0.26.0">0.26.0</a></span></template>
 <template id="askr-viewer-config" data-loop="true"></template>
 <template id="askr-language-config"><div class="askr-language-selector dropdown"><button class="askr-language-toggle dropdown-toggle" type="button" id="askr-language-toggle" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Language: English" title="Language: English"><svg aria-hidden="true" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg></button><ul class="dropdown-menu dropdown-menu-end askr-language-menu" aria-labelledby="askr-language-toggle" aria-label="Available languages"><li><a class="dropdown-item active" aria-current="true" data-askr-language-pair="same-path" href="/askr/" lang="en" hreflang="en"><span class="askr-language-label">English</span><span class="askr-language-marker"><span class="askr-language-check" aria-hidden="true">✓</span><span class="visually-hidden">Current</span></span></a></li><li><a class="dropdown-item" data-askr-language-pair="same-path" href="/askr/zh-TW/" lang="zh-TW" hreflang="zh-TW"><span class="askr-language-label">繁體中文</span><span class="askr-language-marker"></span></a></li></ul></div></template>
 <template id="askr-version-config" data-up="0"></template>
@@ -3329,9 +3389,13 @@ document.addEventListener('DOMContentLoaded', function () {
   "longTitle": "Interferometric Purcell Filter",
   "versions": [
     {
-      "label": "0.25.0",
+      "label": "0.26.0",
       "root": "/",
       "latest": true
+    },
+    {
+      "label": "0.25.0",
+      "root": "/v0.25.0/"
     },
     {
       "label": "0.24.0",
@@ -3348,10 +3412,6 @@ document.addEventListener('DOMContentLoaded', function () {
     {
       "label": "0.21.1",
       "root": "/v0.21.1/"
-    },
-    {
-      "label": "0.20.0",
-      "root": "/v0.20.0/"
     }
   ]
 }

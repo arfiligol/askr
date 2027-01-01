@@ -84,9 +84,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-235be74f11d152e066c30ad4f5d8a79b.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-f804519f94a05879eb7ce9d6a4f3070b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-a965f6f721a91160525894e946d19610.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-f804519f94a05879eb7ce9d6a4f3070b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-6cec75e5ef687e292dc6252d504c12ee.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-f395bbe75cae6b7d2152ef75018c8598.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-6cec75e5ef687e292dc6252d504c12ee.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script src="../site_libs/quarto-contrib/askr-image-viewer-1/image-viewer.js"></script>
 <link href="../site_libs/quarto-contrib/askr-image-viewer-1/image-viewer.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/askr-reading-0.9.0/reading.js"></script>
@@ -477,7 +477,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     var tools = container.querySelector('.quarto-navbar-tools');
     var collapseTools = tools && area.contains(tools);
     var authoredTools = tools ? Array.from(tools.children).filter(function (el) {
-      return !el.matches('.quarto-color-scheme-toggle, .quarto-reader-toggle, .askr-logout, .askr-language-selector');
+      return !el.matches('.quarto-color-scheme-toggle, .quarto-reader-toggle, .askr-logout, .askr-language-selector, .askr-sections-toggle');
     }) : [];
     var panelTools;
     if (collapseTools) {
@@ -518,7 +518,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         var rect = control.getBoundingClientRect();
         return !rect.width || rect.right <= areaRect.left || rect.left >= areaRect.right;
       });
-      compact = mobile || !titleFits || !linksFit || brandRect.right > areaRect.left || !controlsFit;
+      compact = document.documentElement.classList.contains("askr-reading-full") || mobile || !titleFits || !linksFit || brandRect.right > areaRect.left || !controlsFit;
       header.classList.toggle("askr-areas-collapsed", compact);
       header.classList.remove("askr-areas-measuring");
       if (compact && collapseTools) authoredTools.forEach(function (el) { panelTools.appendChild(el); });
@@ -583,6 +583,51 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       control.title = "Pages";
     });
     drawerCoordinator = createDrawerCoordinator(area, pages, areaButton, pagesButton, areaGlass, pagesGlass);
+    if (document.documentElement.classList.contains("askr-reading-full")) {
+      if (pagesButton && pages) {
+        pagesButton.setAttribute("aria-controls", pages.id);
+        pagesButton.setAttribute("aria-expanded", "false");
+      }
+      [pages, area].forEach(function (panel) {
+        if (!panel) return;
+        panel.addEventListener("shown.bs.collapse", function (event) {
+          if (event.target === panel && panel.classList.contains("qdk-open")) {
+            var first = panel.querySelector("a[href], button");
+            if (first) first.focus({preventScroll: true});
+          }
+        });
+      });
+      var toc = document.querySelector("#quarto-margin-sidebar #TOC");
+      var tools = document.querySelector("#quarto-header .quarto-navbar-tools") ||
+        document.querySelector("#quarto-document-content");
+      if (toc && tools) {
+        var sections = document.createElement("button");
+        sections.type = "button";
+        sections.className = "askr-sections-toggle";
+        sections.title = "Sections";
+        sections.setAttribute("aria-label", "Sections");
+        sections.setAttribute("aria-expanded", "false");
+        sections.setAttribute("aria-controls", toc.id);
+        sections.innerHTML = '<i class="bi bi-list-ol" aria-hidden="true"></i>';
+        tools.prepend(sections);
+        // Keep the live TOC out of Quarto's sidebar roll-up and cloning logic.
+        document.body.appendChild(toc);
+        toc.setAttribute("popover", "auto");
+        sections.setAttribute("popovertarget", toc.id);
+        toc.addEventListener("toggle", function (event) {
+          var open = event.newState === "open";
+          sections.setAttribute("aria-expanded", String(open));
+          if (open) {
+            drawerCoordinator.closeWithoutControl(false);
+            var link = toc.querySelector("a[href]");
+            if (link) link.focus({preventScroll: true});
+          }
+        });
+        toc.addEventListener("click", function (event) {
+          if (event.target.closest("a[href]")) toc.hidePopover();
+        });
+      }
+    }
     if (area) {
       area.addEventListener("show.bs.collapse", function (event) {
         if (event.target !== area) return;
@@ -2220,7 +2265,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><strong>Stability over size.</strong> The file carries every MathJax NewCM font range, not only the ranges your formulas use, so each formula renders in the same font on any computer, with or without a network. They take about 3 MB; a Gallery deck is 7 to 8 MB in total, because both languages share one copy of the fonts, MathJax, the theme and the deck’s scripts. When the packager reports a file over the 16 MiB limit of Claude’s artifact gallery, it only warns and still writes the file; for the gallery use the <a href="../slides/delivery-artifact.html">Claude artifact build</a>.</li>
 <li><strong>A snapshot.</strong> The file is the rendered source at packaging time. Edit the source and package again.</li>
 <li><strong>Bilingual pair only.</strong> The packager takes a bilingual pair, not a single-language deck (see the chain above). A single-language deck can be rendered and shared as an ordinary page, but it does not go through this chain. Request single-language packaging as a new feature rather than copying a placeholder translation.</li>
-<li><strong>Scripts live in a source checkout.</strong> <code>quarto add arfiligol/askr@v0.25.0</code> installs the extension (the two formats and their runtime). The prepare and package scripts live in an Askr source checkout, which is also where the Gallery builds its downloads; installing the extension does not give you them.</li>
+<li><strong>Scripts live in a source checkout.</strong> <code>quarto add arfiligol/askr@v0.26.0</code> installs the extension (the two formats and their runtime). The prepare and package scripts live in an Askr source checkout, which is also where the Gallery builds its downloads; installing the extension does not give you them.</li>
 <li><strong>Build machine.</strong> Asset preparation and packaging currently require Quarto 1.11.9 on the build machine, plus Python 3 and npm.</li>
 <li><strong>Network.</strong> Links from the slides to external websites still need an internet connection.</li>
 </ul>
@@ -3361,7 +3406,7 @@ document.addEventListener('DOMContentLoaded', function () {
     </div>
   </div>
 </footer>
-<template id="askr-footer-credit"><span class="askr-footer-credit">Powered by <a href="https://arfiligol.github.io/askr/">Askr</a><span aria-hidden="true">·</span><a href="https://github.com/arfiligol/askr/releases/tag/v0.25.0" aria-label="Askr version 0.25.0">0.25.0</a></span></template>
+<template id="askr-footer-credit"><span class="askr-footer-credit">Powered by <a href="https://arfiligol.github.io/askr/">Askr</a><span aria-hidden="true">·</span><a href="https://github.com/arfiligol/askr/releases/tag/v0.26.0" aria-label="Askr version 0.26.0">0.26.0</a></span></template>
 <template id="askr-viewer-config" data-loop="true"></template>
 <template id="askr-language-config"><div class="askr-language-selector dropdown"><button class="askr-language-toggle dropdown-toggle" type="button" id="askr-language-toggle" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Language: English" title="Language: English"><svg aria-hidden="true" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg></button><ul class="dropdown-menu dropdown-menu-end askr-language-menu" aria-labelledby="askr-language-toggle" aria-label="Available languages"><li><a class="dropdown-item active" aria-current="true" data-askr-language-pair="same-path" href="/askr/" lang="en" hreflang="en"><span class="askr-language-label">English</span><span class="askr-language-marker"><span class="askr-language-check" aria-hidden="true">✓</span><span class="visually-hidden">Current</span></span></a></li><li><a class="dropdown-item" data-askr-language-pair="same-path" href="/askr/zh-TW/" lang="zh-TW" hreflang="zh-TW"><span class="askr-language-label">繁體中文</span><span class="askr-language-marker"></span></a></li></ul></div></template>
 <template id="askr-version-config" data-up="0"></template>
@@ -3370,9 +3415,13 @@ document.addEventListener('DOMContentLoaded', function () {
   "longTitle": "Interferometric Purcell Filter",
   "versions": [
     {
-      "label": "0.25.0",
+      "label": "0.26.0",
       "root": "/",
       "latest": true
+    },
+    {
+      "label": "0.25.0",
+      "root": "/v0.25.0/"
     },
     {
       "label": "0.24.0",
@@ -3389,10 +3438,6 @@ document.addEventListener('DOMContentLoaded', function () {
     {
       "label": "0.21.1",
       "root": "/v0.21.1/"
-    },
-    {
-      "label": "0.20.0",
-      "root": "/v0.20.0/"
     }
   ]
 }
