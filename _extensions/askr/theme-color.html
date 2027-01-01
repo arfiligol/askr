@@ -491,6 +491,8 @@
         sections.setAttribute("aria-controls", toc.id);
         sections.innerHTML = '<i class="bi bi-list-ol" aria-hidden="true"></i>';
         tools.prepend(sections);
+        // Keep the live TOC out of Quarto's sidebar roll-up and cloning logic.
+        document.body.appendChild(toc);
         toc.setAttribute("popover", "auto");
         sections.setAttribute("popovertarget", toc.id);
         toc.addEventListener("toggle", function (event) {

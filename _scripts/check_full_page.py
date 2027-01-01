@@ -43,7 +43,20 @@ toc: false
 <table style="min-width:1900px"><tr><td>Wide content</td></tr></table>
 """)
     (site / "details.qmd").write_text(
-        "# Details\n\n## First\n\nText\n\n## Last\n\nEnd."
+        """---
+title: Details
+---
+
+## First
+
+::: {.column-page}
+<svg width="100%" height="1100"><path d="M0 0L500 900" stroke="currentColor"/></svg>
+:::
+
+## Last
+
+End.
+"""
     )
     (site / "reference.qmd").write_text("# Reference\n\n## Reference section")
     (site / "ordinary.qmd").write_text(
@@ -72,6 +85,11 @@ toc: false
             expect(page.locator("#TOC a").first).to_be_focused()
             page.keyboard.press("Escape")
             expect(sections).to_be_focused()
+            sections.click()
+            page.evaluate("window.scrollBy(0, 140)")
+            page.locator('#TOC a[href="#last"]').click()
+            page.wait_for_url("**/details.html#last")
+            page.evaluate("window.scrollTo(0, 0)")
             page.locator(".navbar-toggler").click()
             page.locator('#navbarCollapse a[href$="reference.html"]').click()
             page.wait_for_url("**/reference.html")

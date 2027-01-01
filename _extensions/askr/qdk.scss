@@ -1711,9 +1711,7 @@ body.quarto-dark .askr-label {
       border: 1px solid var(--qdk-control-border);
       border-radius: var(--qdk-control-radius);
     }
-    #quarto-margin-sidebar:has(#TOC[popover]) {
-      display: contents !important;
-    }
+    #quarto-margin-sidebar:not(:has(*)) { display: none; }
     #TOC[popover] {
       position: fixed;
       inset: calc(var(--askr-navbar-top, 0px) + var(--qdk-nav-height)) 0 0 auto;
@@ -1731,10 +1729,8 @@ body.quarto-dark .askr-label {
     #TOC[popover]::backdrop { background: rgb(0 0 0 / 32%); }
     // Quarto rolls side columns into floating menus over wide figures.
     // In full mode the header already owns these controls and their contents.
-    &:has(.quarto-btn-toggle) #quarto-sidebarnav-toggle,
-    &:has(#TOC[popover]) #quarto-toc-toggle { display: none !important; }
-    #quarto-sidebar.qdk-open > *,
-    #quarto-margin-sidebar > #TOC[popover]:popover-open {
+    &:has(.quarto-btn-toggle) #quarto-sidebarnav-toggle { display: none !important; }
+    #quarto-sidebar.qdk-open > * {
       opacity: 1 !important;
       pointer-events: auto !important;
       overflow: auto !important;
