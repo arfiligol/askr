@@ -31,7 +31,7 @@ function tween(ms,draw){
  return ()=>cancelAnimationFrame(handle);
 }
 slider.addEventListener('input',()=>{
- touched=true;labFrame?.();paint(slider.value);
+ touched=true;clearTimeout(timer);labFrame?.();paint(slider.value);
 });
 paint(0);
 slider.disabled=false;
