@@ -91,7 +91,7 @@ $$H=\class{askr-hl-1}{\frac{Q^2}{2C}}+\class{askr-hl-2}{\frac{\Phi^2}{2L}}$$
 ## 練習改變第二步的角度 {#wave-exercise}
 
 1. [播放範例](waves/slides.html#/motion)，按三次右方向鍵。先看到合成波，再看到相位差變成 90°、180°。
-2. [下載教材](../documents/waves.zip)，解壓縮後在含有 `_quarto.yml` 的目錄執行 `quarto add arfiligol/askr@v0.26.0 --no-prompt`。
+2. [下載教材](../documents/waves.zip)，解壓縮後在含有 `_quarto.yml` 的目錄執行 `quarto add arfiligol/askr@v0.27.0 --no-prompt`。
 3. 在 `zh-TW/slides/waves/index.qmd` 的 `#motion` 投影片找到三個 `.askr-cue`。它們依序觸發同一資料夾裡 `interference.js` 的 `step(k)`。把 `[0,0,90,180]` 改為 `[0,0,120,180]`。
 4. 回到教材根目錄執行 `quarto render`，開啟 `_site/zh-TW/slides/waves/slides.html#/motion`。第二次按鍵後應顯示 120°，合成振幅為 1.00 A，第三次仍為 0.00 A。同步修正講者備註裡的角度說明。
 
@@ -299,8 +299,8 @@ Reveal 有時會複製投影片：
 Gallery 的旗艦簡報共用 `FigureKit`（`slides/deck-kit/figure-kit.js`）與 `deck.css`。npm 套件 `askr-slides` 以和 runtime 相同的版本提供這兩個檔：
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/askr-slides@0.26.0/dist/deck.css">
-<script src="https://cdn.jsdelivr.net/npm/askr-slides@0.26.0/dist/figure-kit.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/askr-slides@0.27.0/dist/deck.css">
+<script src="https://cdn.jsdelivr.net/npm/askr-slides@0.27.0/dist/figure-kit.js"></script>
 ```
 
 把它們載在 `askr-slides.js` 之後。Claude 成品只能載入 `cdn.jsdelivr.net/npm/`，所以成品頁用這些網址。顏色來自 Askr token 與 `rf-*`、`askr-hl-*` class，圖形不必寫死配色。
@@ -342,7 +342,7 @@ return FigureKit.scene(ctx, [
 
 把 `(x, y)` 的函式交給 `makeGrid`，回傳 `{ ex, ey, scalar }`。`fieldPlot` 以雙線性取樣，在固定格點上畫箭頭，長度取 `√|E|`，弱的地方也看得到；在邊界上以相同通量播種場線；並把有正負的純量場畫成一張 `<image>`，之後只改透明度，不必每格重畫。
 
-只載入 `askr-slides` 檔案的獨立頁，是 npm 套件裡的 [`field-example.html`](https://cdn.jsdelivr.net/npm/askr-slides@0.26.0/dist/field-example.html)。原始碼在 `packages/askr-slides/src/field-example.html`。
+只載入 `askr-slides` 檔案的獨立頁，是 npm 套件裡的 [`field-example.html`](https://cdn.jsdelivr.net/npm/askr-slides@0.27.0/dist/field-example.html)。原始碼在 `packages/askr-slides/src/field-example.html`。
 
 ### 斜角向量 {#oblique}
 
