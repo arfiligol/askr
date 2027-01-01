@@ -11,6 +11,17 @@ end
 
 function Pandoc(doc)
   if not quarto.doc.is_format('html:js') then return doc end
+  -- Keep the fenced blocks intact for section headings and native disclosures.
+  doc = doc:walk({Div=function(div)
+    if not div.classes:includes('askr-steps') then return nil end
+    div.attributes.role = 'list'
+    for _, step in ipairs(div.content) do
+      if step.t == 'Div' and step.classes:includes('askr-step') then
+        step.attributes.role = 'listitem'
+      end
+    end
+    return div
+  end})
   quarto.doc.add_html_dependency({name='askr-reading', version='0.9.0', scripts={'reading.js'}})
   local askr = doc.meta.askr or {}
   local width = askr['reading-width'] and text(askr['reading-width']) or 'normal'

@@ -191,7 +191,7 @@ $mermaid-node-bg-color: $body-bg !default;
 //   - Feedback and readouts
 //   - Site announcements
 //   - Shared header control transitions
-//   - Inline labels
+//   - Inline labels and steps
 
 // ---- Fonts ----
 @font-face { font-family: "Schibsted Grotesk"; src: url("#{$qdk-assets-root}/fonts/SchibstedGrotesk-Regular.woff2") format("woff2"); font-style: normal; font-weight: 400; font-display: swap; }
@@ -206,6 +206,10 @@ $mermaid-node-bg-color: $body-bg !default;
 // ---- Design tokens (:root custom properties, --qdk-*) ----
 :root {
   --_askr-palette-theme: light;
+  --askr-role-owner: #24579a;
+  --askr-role-implementer: #00665f;
+  --askr-role-reviewer: #704099;
+  --askr-role-collaborator: #865000;
   --qdk-canvas: #{$body-bg};
   --qdk-text: #{$body-color};
   --qdk-heading: #{$headings-color};
@@ -1661,6 +1665,74 @@ body.quarto-dark .askr-label {
   --askr-label-light: #6a3953;
   --askr-label-dark: #d5a8c0;
   --askr-label-tint: #a87093;
+}
+
+// Role names carry the meaning. The same theme tokens color Mermaid strokes.
+@each $role in owner, implementer, reviewer, collaborator {
+  svg.mermaid-js .node.askr-role-#{$role} > rect {
+    stroke: var(--askr-role-#{$role}) !important; // Mermaid scopes its default stroke by SVG id.
+  }
+
+  .askr-label.askr-role-#{$role} {
+    --askr-label-tint: var(--askr-role-#{$role});
+    --askr-label-light: var(--askr-role-#{$role});
+    --askr-label-dark: var(--askr-role-#{$role});
+  }
+}
+
+// Inline boxes wrap as units without splitting the heading or its anchor.
+:is(h1, h2, h3, h4, h5, h6) > .askr-label {
+  vertical-align: middle;
+  font: 500 .8rem/1.2 var(--qdk-body-font);
+  letter-spacing: normal;
+}
+
+.askr-steps {
+  counter-reset: askr-step;
+  margin-block: 1.5rem;
+}
+
+.askr-steps > .askr-step {
+  details > summary { color: var(--qdk-text); }
+
+  counter-increment: askr-step;
+  position: relative;
+  display: flow-root;
+  padding-inline-start: 2.5rem;
+
+  > :is(h1, h2, h3, h4, h5, h6) { overflow-wrap: anywhere; }
+
+  &::before {
+    content: counter(askr-step);
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    display: grid;
+    place-items: center;
+    width: 1.8rem;
+    height: 1.8rem;
+    border: 1px solid var(--qdk-muted-decoration);
+    border-radius: 50%;
+    font-size: .875rem;
+    font-weight: 600;
+    color: var(--qdk-heading);
+  }
+
+  &:not(:last-child) {
+    padding-block-end: 1rem;
+    &::after {
+      content: "";
+      position: absolute;
+      inset-block: 1.8rem 0;
+      inset-inline-start: .9rem;
+      border-inline-start: 1px solid var(--qdk-divider-content);
+    }
+  }
+
+  > :first-child,
+  > section:first-child > :first-child { margin-block-start: 0; }
+  > :is(p, ul, ol),
+  > section > :is(p, ul, ol) { max-inline-size: 36em; }
 }
 
 // Mermaid measures node labels before a collapsed callout is opened.

@@ -2,9 +2,7 @@
 title: "Components"
 ---
 
-Most pages show how Askr styles native Quarto article components. The Cards
-page documents one opt-in authoring pattern built from Quarto's native fenced
-divs. Each page below focuses on one family or pattern.
+Choose the components your article needs. Each page shows a working example, from native Quarto headings to cards and steps built with fenced divs.
 
 ## Already changed
 
@@ -17,6 +15,7 @@ divs. Each page below focuses on one family or pattern.
 - [Cards](components/cards.qmd). A CSS-only nested fenced-div pattern with a
   real heading and one title link.
 - [Labels](components/labels.qmd). Searchable inline labels in 20 translucent colors.
+- [Steps](components/steps.qmd). An automatically numbered sequence with role labels and an expandable example.
 - [Code](components/code.qmd). Inline code, fenced blocks, and local overflow.
 - [Tables](components/tables.qmd). Header and cell rules.
 - [Mathematics](components/mathematics.qmd). Display math scrolls inside the
