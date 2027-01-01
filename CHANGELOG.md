@@ -3,6 +3,16 @@
 User-visible package changes are recorded here. PR and GitHub Release summaries
 derive from these entries; an Unreleased entry is not a published release.
 
+## 0.26.0 — 2027-01-01
+
+### Added
+
+- Set `askr.reading-width: full` on a page or across a site to give figures
+  and other wide content the available width (#43). Prose keeps a readable
+  line length and wide tables scroll within their containers. The compact
+  header has separate controls for site areas, the current area's page
+  list, and the current page's table of contents when present.
+
 ## 0.25.0 — 2026-12-28
 
 ### Added

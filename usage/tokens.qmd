@@ -288,10 +288,15 @@ This preserves consumer bases at every width and retains the default geometry:
 
 For example a `680px` body base becomes `748px` at 1920px (×1.1)
 and `816px` at 2560px (×1.2). Mobile content fits the available container.
-Site option `askr.reading-width: wide` replaces the normal base with `780px`,
-giving `858px` at 1920px and `936px` at 2560px. Docked, floating and absent
-sidebars share the selected measure. Native width escapes and reader mode keep
-their Quarto behavior.
+With `askr.reading-width: wide`, the body base is `780px`, giving `858px`
+at 1920px and `936px` at 2560px. In `normal` and `wide`, docked, floating
+and absent sidebars share the selected measure, and native width escapes and
+reader mode follow Quarto's layout.
+
+With `askr.reading-width: full`, the layout uses the available page width
+while prose retains a readable measure. See [Use the full page width](add-askr.qmd#reading-width)
+for page and site settings.
+
 Callout horizontal/header padding uses ×.8 below 992px.
 Tab labels stay `.9rem` with `.35rem` vertical padding by default, scaling
 with the root type rather than being replaced by another tab size.

@@ -2,11 +2,11 @@
 title: "Add Askr"
 ---
 
-`0.25.0` is the current release. Use `askr-html` for documents and
+`0.26.0` is the current release. Use `askr-html` for documents and
 [`askr-revealjs` for presentations](../slides/authoring-quarto.qmd).
 
 ```bash
-quarto add arfiligol/askr@v0.25.0 --no-prompt
+quarto add arfiligol/askr@v0.26.0 --no-prompt
 ```
 
 ```yaml
@@ -47,7 +47,7 @@ jobs:
     permissions:
       contents: write
       pull-requests: write
-    uses: arfiligol/askr/.github/workflows/update-askr.yml@v0.25.0
+    uses: arfiligol/askr/.github/workflows/update-askr.yml@v0.26.0
     with:
       project: . # the folder that holds _extensions/
       # branch: develop # when updates go into another branch than the default one
@@ -79,7 +79,7 @@ render the project and commit the updated `_extensions` copy.
 
 ## Quarto compatibility
 
-Askr 0.25.0 supports stable Quarto releases in `>=1.9.38 <1.12`.
+Askr 0.26.0 supports stable Quarto releases in `>=1.9.38 <1.12`.
 The Gallery and its publishing workflow use Quarto 1.11.9.
 
 To upgrade an existing project, install [Quarto 1.11.9](https://github.com/quarto-dev/quarto-cli/releases/tag/v1.11.9)
@@ -121,12 +121,36 @@ accessibility and menu behavior.
 
 ## Dense scientific pages
 
-Use site-level `askr.reading-width: wide` for a 780px body base; `normal` keeps
-630px. Both follow Askr's responsive scaling and preserve native width escapes.
+### Use the full page width {#reading-width}
+
+Set `askr.reading-width: full` in a page's front matter when it needs
+more room for figures, grids, or tables.
+
+```yaml
+---
+askr:
+  reading-width: full
+---
+```
+
+For a site-wide default, put the same `askr` setting in `_quarto.yml`.
+Set `askr.reading-width: normal` in a page's front matter to return to
+the standard reading layout on that page. The existing `wide` option
+keeps its 780px base, and `normal` uses the 630px base by default. See
+[Style tokens](tokens.qmd) for responsive scaling.
+
+In `full` mode, figures can use the available width, prose keeps a readable
+line length, and tables that exceed their container scroll horizontally
+within it. On screen, margin notes and margin footnotes follow the text
+they describe. Margin captions sit below figures. The header uses its compact navigation. **Areas** switches
+between site areas. A separate **Pages** button opens Quarto's page list
+when the current area has a sidebar. **Sections** opens the current page's
+table of contents when one is present. Without a navbar, look for Sections at the start of the article. Set `toc: false` to hide it.
+
+### Show page facts
 
 ```yaml
 askr:
-  reading-width: wide
   page-facts:
     - {key: node-role, label: Role}
     - {key: reader-task, label: Reader task}

@@ -14,9 +14,9 @@ function Pandoc(doc)
   quarto.doc.add_html_dependency({name='askr-reading', version='0.9.0', scripts={'reading.js'}})
   local askr = doc.meta.askr or {}
   local width = askr['reading-width'] and text(askr['reading-width']) or 'normal'
-  assert(width == 'normal' or width == 'wide', 'askr.reading-width: expected normal or wide.')
-  if width == 'wide' then
-    quarto.doc.include_text('in-header', '<script>document.documentElement.classList.add("askr-reading-wide");</script>')
+  assert(width == 'normal' or width == 'wide' or width == 'full', 'askr.reading-width: expected normal, wide or full.')
+  if width ~= 'normal' then
+    quarto.doc.include_text('in-header', '<script>document.documentElement.classList.add("askr-reading-' .. width .. '");</script>')
   end
   local facts = askr['page-facts']
   if facts == nil then return doc end
