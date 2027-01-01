@@ -39,13 +39,13 @@ format:
 <div class="ways"><a href="stories/waves.html#research">體驗完整故事 ↗</a><a href="documents/stories.html">學做故事 →</a></div></div>
 <div class="front-visual lab"><h3>波峰遇上波谷，會怎樣？</h3><div id="home-wave"></div>
 <label for="home-phase">相位差 <output id="home-value">0°</output></label>
-<input id="home-phase" type="range" min="0" max="180" value="0" step="1">
+<input id="home-phase" disabled autocomplete="off" type="range" min="0" max="180" value="0" step="1">
 <div class="degrees"><span>0°</span><span>90°</span><span>180°</span></div></div></section>
 <section class="front-scene" id="talk">
 <div class="front-copy"><div class="front-label">03　/　簡報</div><h2>把揭曉的時機，<br>留給講者。</h2><p>上了講台，先讓觀眾猜一猜。按「揭曉」顯示合成波，再一步步轉動相位。正式播放時，講者還能在另一個視窗看備忘錄和下一頁。</p>
 <div class="ways"><a href="slides/waves/slides.html#/motion">播放簡報 ↗</a><a href="slides/authoring.html">學做簡報 →</a></div></div>
 <div class="front-visual theater"><div class="folio">ASKR　/　投影片演示</div><h3>兩道波相加，振幅有多大？</h3>
-<div id="demo-wave"></div><div class="cue"><output id="cue-status" aria-live="polite">01 / 04</output><button type="button" id="reveal-sum">揭曉 →</button></div></div></section></div>
+<div id="demo-wave"></div><div class="cue"><output id="cue-status" aria-live="polite">01 / 04</output><button type="button" id="reveal-sum" disabled autocomplete="off">揭曉 →</button></div></div></section></div>
 <div class="front-end"><h2>你的筆記裡，有什麼問題？</h2>
 <div class="ways"><a href="documents/">從製作教學開始 →</a><a href="documents/waves.zip">下載三種範例原始碼 ↓</a></div></div></div>
 ```
